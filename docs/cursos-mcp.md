@@ -13,7 +13,11 @@ respostas autorizadas. Conclusão de telas é evidência de percurso, não de do
 2. Use `profile_edit` com revisão esperada para corrigir ou remover campos. O
    alcance `retain` conserva cursos/respostas derivados; `delete_courses_and_answers`
    os remove explicitamente. Fontes independentes e exportações exigem tratamento
-   próprio. A operação antiga `profile_update` permanece compatível.
+   próprio. `profile_update` também exige `expectedRevision`. `fieldEvidence`
+   distingue `context` de `declared_knowledge`, com origem `holder_declaration`,
+   `administrator_report` ou `inference`. `authorId` e `recordedAt` são atribuídos
+   pelo servidor. Remover um campo por `profile_edit.removeFields` também remove
+   sua procedência; não inventa uma declaração nova nem apaga cópias derivadas.
 3. Prepare questionário finito com `questionnaire_save` e `questionnaire_publish`.
    `courseId:null` coleta repertório geral; um curso coleta diagnóstico específico.
    Texto é opcional. Respostas do titular no Chat usam `holder_chat`; relato do
@@ -26,10 +30,11 @@ respostas autorizadas. Conclusão de telas é evidência de percurso, não de do
 
 ## Escrever, reler, corrigir e publicar
 
-`course_prompt_get` fornece automaticamente os dois padrões, pedagógico e
-editorial. `course_prompt_save` cria versão ou restaura o padrão; cursos existentes
-conservam os textos/revisões aplicados. Os prompts estão separados em
-`src/course-prompts.ts`; não são um terceiro mecanismo de autoria.
+`course_prompt_get` fornece os dois padrões v3, pedagógico e editorial. Seus
+textos integrais, hashes e versões são persistidos em `um.course_prompt_templates`;
+`src/course-prompts.ts` conserva a referência versionada. `course_prompt_save`
+cria uma substituição por conta ou restaura o padrão, quando solicitado. Cursos e
+preparações existentes conservam o par de textos/revisões efetivamente aplicado.
 
 `course_draft_create` fixa os prompts e as revisões do perfil, curso, fontes e
 respostas usadas. Uma atualização parte da publicação completa anterior.
@@ -45,27 +50,43 @@ alternativa precisa de feedback. Recuperação de memória não deve revelar a
 resposta no título ou texto anterior. `reviewActivity` permite variante sobre o
 mesmo conhecimento, inclusive após uma aplicação com consulta.
 
-Mantenha `learningRevision` em correções editoriais; incremente quando a mudança
-do conhecimento exigido justificar refazer a tela. O hash integral continua
-invalidando inspeção em qualquer alteração. A identidade de aprendizagem separada
-preserva percurso em ajustes de título ou redação. Tentativas e marcações mantêm
-seu histórico, mesmo quando uma tela deixa a versão corrente.
+A identidade de aprendizagem muda automaticamente se blocos, conhecimentos,
+atividades, `reviewActivity` ou `learningRevision` mudarem. Não depende apenas do
+incremento manual de `learningRevision`. Ajustes de título ou referências preservam
+o percurso; alteração da explicação exige percorrer a nova tela. O hash integral
+invalida a inspeção em qualquer alteração. Tentativas e marcações mantêm seu
+histórico, mesmo quando uma tela deixa a versão corrente.
 
 O ciclo é obrigatório:
 
 1. `course_production_complete` verifica estrutura e entradas atuais.
 2. `course_review_read`, paginado, entrega integralmente os itens persistidos e
-   registra quais hashes foram entregues. `course_items` sozinho não cumpre isso.
+   registra revisão exata, IDs, hashes e leitor. Todas as telas da revisão corrente,
+   inclusive as inalteradas, precisam ser entregues. `course_items` não cumpre isso.
 3. O assistente examina o conteúdo recebido e chama `course_inspect`, com parecer
    curricular, conceitual, pedagógico, editorial, de atividades, representação e
-   fontes/privacidade, além de achados concretos e coerência global.
+   fontes/privacidade, além de achados concretos e coerência global. O relatório
+   exige `screens:[{screenId,hash,assessment,evidence}]` para cada tela;
+   `requirements:[{requirementId,screens:[{screenId,relationship,evidence}]}]` para
+   cada vínculo curricular; e `sources:[{sourceId,revision,evidence}]` para todas
+   as fontes. Os sete pareceres ficam em `dimensions`; `globalConsistency` é texto.
+   Achados usam `findingId` UUID, `screenId` ou `null`, `blocking`, `evidence`,
+   `correction` e `status:open|resolved`. Resolução exige
+   `resolution:{inspectionId,evidence}`, referindo achado anterior real e mudança
+   conferida. Achados abertos precisam ser mantidos ou resolvidos, nunca omitidos.
 4. Pendências impeditivas impedem publicação. Corrija, conclua de novo, releia os
-   itens atuais e reinspecione. `refreshInputs:true` atualiza as entradas depois
+   todos os itens da nova revisão e reinspecione. `refreshInputs:true` atualiza as entradas depois
    de tratar uma mudança de perfil, resposta ou fonte.
 5. `course_publish` revalida fontes, âncoras, entradas, inspeção e revisão ativa;
    ativa o pacote inteiro em uma transação. Até então o aluno continua vendo a
    versão anterior. `course_abandon` descarta a preparação; `course_delete` remove
    somente o curso explicitamente identificado, com revisão esperada.
+
+O legado também passa pelo portão: `authoring_production_complete`, leitura
+integral paginada por `authoring_review_read` e `authoring_save` de inspeção
+separada do conteúdo, com `reviewReport` por item. `bundle_publish` exige
+`draftId`, `expectedDraftRevision` e pacote igual ao salvo. Um booleano de
+inspeção enviado com a primeira gravação não prova segunda leitura.
 
 Entrega de bytes e validação estrutural não provam leitura cognitiva, correção
 pedagógica nem eficácia. Não declare revisão humana. Cada escrita tem
@@ -80,6 +101,10 @@ código somente com a pessoa destinatária. Ele aparece uma vez na resposta e n�
 padrão (máximo 365); a sessão até 30 dias, limitada pelo vencimento do código.
 O bearer opaco não é uma conta, um token OAuth ou uma autorização administrativa.
 
+No convite legado `invite_create`, `token` e `inviteUrl` agora aparecem no topo
+efêmero da resposta, fora de `result` e dos recibos persistidos. Repetição retorna
+`tokenUnavailable`: se a emissão se perder, revogue o convite e emita outro.
+
 `transfer_request` identifica uma conta de e-mail já confirmado. A pessoa
 destinatária aceita ou recusa no aplicativo (`transfer_accept`, fora do catálogo
 MCP). O perfil não é mesclado ao perfil próprio já existente: conserva IDs,
@@ -90,8 +115,10 @@ No aplicativo, curso abre pelo índice. Assuntos e fontes ficam em abas
 horizontais; `+` abre outro assunto ou disciplina sem descartar as demais.
 `course_study_event` separa posição, tela percorrida, marcação e tentativa. Avançar
 confirma percurso; pular a um assunto não conclui as telas intermediárias.
-Erros abrem uma pendência por conhecimento; acertar na revisão a resolve, sem
-apagar tentativas. Erro nunca bloqueia a próxima tela.
+Erros abrem uma pendência por conhecimento; acerto comum ou de revisão resolve
+somente a pendência pertinente, sem apagar tentativas. Uma tentativa atrasada de
+edição antiga não resolve um erro da nova. Reabrir a mesma atividade conserva o
+retorno já obtido; nova revisão começa sem antecipá-lo. Erro não bloqueia avanço.
 
 O cache usa a infraestrutura IndexedDB/fila/recibos existente, isolada por
 conta ou sessão e perfil. Conteúdo permitido fica disponível após visita online.
@@ -103,3 +130,11 @@ e não uma autorização irrestrita para baixar arquivos.
 
 Os contratos anteriores de projetos, convites, acervo, pacotes e estudo continuam
 disponíveis. Eles não são pré-requisito para novos cursos de concursos.
+
+O retorno de `course_prompt_get` inclui `templateHistory` (padrões persistidos) e
+`history` (versões da conta), com filtro `kind` e paginação `offset`/`limit`.
+A revisão 2 dos templates corresponde exatamente aos bytes UTF-8 do pacote v3.
+A migração de identidade preserva os snapshots de edições antigas; uma preparação
+com hash inconsistente precisa ser recriada com `useCurrentPrompts`, sem alterar
+a edição publicada que continua disponível. Instruções editáveis não dispensam
+autorização, fontes válidas, cobertura nem inspeção vigente.

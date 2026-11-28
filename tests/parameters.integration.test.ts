@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
 import {personalStudyFixture} from './personal-study-fixture.ts';
-import {execute} from '../src/service.ts';
+import {execute,reviewLegacyFixture} from './reviewed-legacy-fixture.ts';
 import {transaction} from '../src/db.ts';
 
 test('parâmetros por alcance preservam intenção, requisitos, isolamento e revisão aplicada',async()=>{
@@ -18,11 +18,12 @@ test('parâmetros por alcance preservam intenção, requisitos, isolamento e rev
   const personalUnits={...f.personal,revision:2,units:f.bundle.units};
   await assert.rejects(()=>f.call('bundle_publish',{operationId:uuid(),expectedRevision:1,bundle:personalUnits,reasons:f.reasons}),(e:any)=>e.code==='BUNDLE_PERSONAL');
   const draftId=(await f.call('authoring_create',{operationId:uuid(),projectId:f.projectId,profileId:null,expectedRevision:1,baseRevision:2,nextStep:'Preparar revisão'})).result.draftId;
-  await f.call('authoring_save',{operationId:uuid(),draftId,expectedRevision:1,nextStep:'Publicar após conferência',items:[{kind:'unit',position:0,body:f.bundle.units[0]},{kind:'coverage',position:0,body:f.bundle.coverage[0]}],inspection:f.bundle.inspection});
+  await f.call('authoring_save',{operationId:uuid(),draftId,expectedRevision:1,nextStep:'Publicar após conferência',items:[{kind:'unit',position:0,body:f.bundle.units[0]},{kind:'coverage',position:0,body:f.bundle.coverage[0]}]});
+  await reviewLegacyFixture(f.call,draftId,2,f.bundle.inspection);
   const account={operationId:uuid(),scope:'account',expectedRevision:0,configuration:{editorial:{language:'pt',order:'obra'},instructional:{examples:'concretos'}},requirements:['Distinguir fonte e interpretação'],intention:'Use exemplos menos abstratos e mantenha a ordem da obra.'};
   const receipt=await f.call('parameter_save',account);assert.deepEqual(await f.call('parameter_save',account),receipt);
-  const invalidated=(await f.call('authoring_get',{draftId})).draft;assert.equal(invalidated.inspection.completed,false);assert.equal(invalidated.revision,3);
-  await assert.rejects(()=>f.call('authoring_publish',{operationId:uuid(),draftId,expectedRevision:3}),(e:any)=>e.code==='BUNDLE_INSPECTION');
+  const invalidated=(await f.call('authoring_get',{draftId})).draft;assert.equal(invalidated.inspection.completed,false);assert.equal(invalidated.revision,4);
+  await assert.rejects(()=>f.call('authoring_publish',{operationId:uuid(),draftId,expectedRevision:4}),(e:any)=>e.code==='REVIEW_REQUIRED');
   await assert.rejects(()=>f.call('parameter_save',{...account,operationId:uuid()}),(e:any)=>e.code==='CONFLICT');
   const project=(await f.call('project_get',{projectId:f.projectId})).project;
   await assert.rejects(()=>f.call('project_update',{operationId:uuid(),projectId:f.projectId,expectedRevision:project.revision,metadata:{configuration:{editorial:{language:'en'},instructional:{}}}}),(e:any)=>e.code==='VALIDATION');
@@ -34,6 +35,7 @@ test('parâmetros por alcance preservam intenção, requisitos, isolamento e rev
   assert.deepEqual(policy.requirements,['Distinguir fonte e interpretação','Citar a passagem','Explicitar limites da analogia']);
   assert.equal(policy.layers[0].intention,account.intention);assert.equal(policy.layers[2].revision,1);assert.equal(policy.overrides.length,2);
   assert.deepEqual((await f.call('bundle_get',{projectId:f.projectId,profileId:null})),initial,'Alterar parâmetros não regenera publicação.');
+  const abandoned=await f.call('authoring_get',{draftId});await f.call('authoring_delete',{operationId:uuid(),draftId,expectedRevision:abandoned.draft.revision});
   const next=structuredClone(f.bundle) as any;next.revision=2;next.baseRevision=2;
   await assert.rejects(()=>f.call('bundle_publish',{operationId:uuid(),expectedRevision:1,bundle:next}),(e:any)=>e.code==='PARAMETERS_CHANGED');
   next.units[0].appliedConfiguration={...policy.effective,editorial:{...policy.effective.editorial,register:'claro'}};

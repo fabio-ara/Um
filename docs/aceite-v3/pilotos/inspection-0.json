@@ -1,0 +1,620 @@
+{
+  "dimensions": {
+    "curricular": "Os sete trechos da disciplina literal são relacionados abaixo às telas que efetivamente os desenvolvem. No outro curso, o escopo é apenas o assunto de consultas SQL dentro de Conhecimentos Específicos.",
+    "conceptual": "As inferências, operações e limites estão examinados por tela. Achados prevalecem sobre os juízos da versão corrigida quando esta inspeção registra defeitos.",
+    "pedagogical": "Perfil inicial parte de agendas/relações concretas; perfil com programação declarada recebe análise de estados, busca por restrições e reconstrução de processos. O diploma não constitui diagnóstico. As versões têm percurso e atividades próprios.",
+    "editorial": "Índice deve preservar a ordem pedagógica salva. Explicações, exemplos, perguntas e retornos são internos ao percurso; não há chat auxiliar necessário.",
+    "activities": "Gabaritos e distratores foram calculados e comparados por tela. Aplicação combina condições novas; recuperação tem tela sem antecipação de informação. O acerto também recebe distinções completas.",
+    "representation": "Tabelas, código e notação expressam as relações examinadas. A prova visual e de acessibilidade é separada desta inspeção de conteúdo.",
+    "sources_privacy": "Perfis, cenários e questões são sintéticos e próprios. Notas originais são identificadas como tal; o registro FCC identifica edital, cargo e retificação. A fonte de cada passagem deve corresponder à revisão corrente."
+  },
+  "screens": [
+    {
+      "screenId": "03336344-c9d1-4563-9651-af064bff96ba",
+      "hash": "17e405355d8895a21c3fa2e7e6f135ce128a1c78f32411d006dd6e573ff3bddd",
+      "assessment": "A definição de crítico é bicondicional. R tem responsável e não está vencido: é o contraexemplo que refuta a suficiência isolada do responsável. S não satisfaz a hipótese simplificada; T é um caso favorável que não prova a regra.",
+      "evidence": "Num arquivo fictício, um registro é crítico se e somente se tem responsável designado e prazo vencido. R tem responsável e prazo vigente; S não tem responsável e está vencido; T tem responsável e está vencido. Qual registro refuta a simplificação “ter responsável basta para ser crítico”? | opções: a: O registro S.; b: O registro T.; c: O registro R. | gabarito salvo: c"
+    },
+    {
+      "screenId": "07a9fe93-8fa7-46c4-af82-98eff8c1834f",
+      "hash": "888256e0a906abc2d0e162951161e772b3da80a78a76700905256e34a0511f57",
+      "assessment": "Ordem de eventos não implica durações iguais. 22h40+2h35=1h15 do dia seguinte; dias nomeados inclusivamente e tempo decorrido têm contagens diferentes.",
+      "evidence": "“A reunião termina antes da entrega” cria uma relação de ordem, não um horário exato. Se a revisão vem depois da reunião e antes da entrega, a ordem é reunião → revisão → entrega. Não deduza intervalos iguais.\n\nUma atividade começa às 22h40 e dura 2h35: 1h20 leva à meia-noite; faltam 1h15, terminando às 1h15 do dia seguinte. Em contagem inclusiva, segunda a quarta são três dias nomeados; entre o início de segunda e o início de quarta decorrem dois dias."
+    },
+    {
+      "screenId": "10bcd6d9-7a48-4814-b60d-354a28c350a9",
+      "hash": "4442f534402ce6ae4f81186abc5fb54cae22dfe58faae27d9810eebce29ffab8",
+      "assessment": "As duas leis de De Morgan são construídas com chegada de pessoas antes da notação. Negar a conjunção não exige que ambas falhem; negar a disjunção inclusiva exige ambas falsas.",
+      "evidence": "Negar p produz ¬p: verdadeiro vira falso, e falso vira verdadeiro. Para negar “Ana e Bia chegaram”, basta que ao menos uma não tenha chegado: “Ana não chegou ou Bia não chegou”. Não é necessário que ambas faltem.\n\nPara negar “Ana ou Bia chegou”, no sentido inclusivo, nenhuma pode ter chegado: “Ana não chegou e Bia não chegou”. São as leis de De Morgan: ¬(p ∧ q) equivale a ¬p ∨ ¬q; ¬(p ∨ q) equivale a ¬p ∧ ¬q."
+    },
+    {
+      "screenId": "155b0832-d068-44c8-8da3-20bed502210d",
+      "hash": "d02f1e5cbfc8173743ddfd6d5791cc655cc384fe46e22ed335768ba607bb267a",
+      "assessment": "As regras são deduzidas dos eixos: giro anti-horário (−y,x) e reflexão no eixo x (x,−y). A composição indicada envia P/Q/R a (0,1)/(0,2)/(2,1); o determinante da ordem passa de +2 a −2, portanto fica horária.",
+      "evidence": "Uma marca tem P=(1,0), Q=(2,0) e R=(1,2). Primeiro, reflexão no eixo x: (x,y)→(x,−y). Depois, rotação de 90° anti-horária em torno da origem: (x,y)→(−y,x). Qual resultado e diagnóstico são corretos? | opções: a: P′(0,1), Q′(0,2), R′(2,1); ordem final anti-horária.; b: P′(0,−1), Q′(0,−2), R′(−2,−1); ordem final horária.; c: P′(0,1), Q′(0,2), R′(2,−1); ordem final anti-horária.; d: P′(0,1), Q′(0,2), R′(2,1); ordem final horária. | gabarito salvo: d"
+    },
+    {
+      "screenId": "26c4c7cf-eedd-4733-b6bb-6d1c90a0c2f5",
+      "hash": "59462ebb442f3b95e2e5709833afa23ab9d6e914218f5d2f7ff1b12f2b8d38d9",
+      "assessment": "Pertencimento é separado de inclusão. União, interseção e inclusão própria são construídas por relações entre pessoas; ordem e repetição na representação não alteram o conjunto.",
+      "evidence": "Uma coleção de pessoas distintas pode ser representada como um conjunto; uma pessoa pode pertencer a ele. Repetir um nome ou mudar a ordem da lista usada para representá-lo não altera o conjunto. A relação “todo A é B” coloca o conjunto A dentro de B. Ela não afirma igualdade: B pode conter elementos fora de A.\n\nA interseção reúne quem pertence a A e B; a união reúne quem pertence a pelo menos um. Se nenhum A é B, a interseção é vazia. Se algum A é B, há pelo menos um elemento na interseção. Desenhar regiões ajuda a enxergar quais conclusões são necessárias e quais apenas possíveis."
+    },
+    {
+      "screenId": "2afd3271-eef3-4f8c-b0ed-19871892b3e7",
+      "hash": "e52244c518b1263e19e82eba946b547007ae53c145aa1c1b0902d7826a0ea9f5",
+      "assessment": "O primeiro perfil separa subsequências e obtém 7/14. O segundo distingue operações sucessivas de posições intercaladas e desfaz quatro atualizações em ordem inversa: 60→20→18→6→4.",
+      "evidence": "Em 1, 20, 3, 18, 5, 16, as posições ímpares aumentam 2 e as pares diminuem 2. Quais são os próximos dois termos? | opções: a: 7 e 14; b: 7 e 18; c: 6 e 14 | gabarito salvo: a"
+    },
+    {
+      "screenId": "3f4627dc-7acf-4983-a5f0-9d0753537c73",
+      "hash": "2ba59e26dd0ff1bda1564ea0359f0aa8d768c5f5f5c2ee62d64786ad82f636fe",
+      "assessment": "18+15−7=26 e o complemento em 30 é 4. As regiões exclusivas 11/8, a interseção 7 e o complemento 4 recompõem 30; a subtração corrige dupla contagem.",
+      "evidence": "Em um grupo de 30 pessoas, 18 estudam lógica, 15 estudam programação e 7 estudam as duas. Somar 18 e 15 conta essas 7 pessoas duas vezes. A união tem 18 + 15 − 7 = 26 pessoas; as outras 4 não estudam nenhuma dessas duas matérias.\n\n“Só lógica” tem 18 − 7 = 11 pessoas; “só programação”, 15 − 7 = 8. Confira o total pelas regiões separadas: 11 + 8 + 7 + 4 = 30.\n|A ∪ B| = |A| + |B| − |A ∩ B|"
+    },
+    {
+      "screenId": "460d9b62-42e9-4d40-b91e-45cdd1940e47",
+      "hash": "329682c10b91ac82290a1e595895742541ab7552395c6295e84109578e75f87d",
+      "assessment": "Taxas e unidades são explícitas, com hipóteses de constância, equivalência e divisibilidade. 24/3=8 itens/hora e 40/8=5 horas; o exemplo inverso não generaliza produtividade humana sem hipótese.",
+      "evidence": "Uma equipe revisa 24 itens em 3 horas, a uma taxa constante de 8 itens por hora. Mantidas as condições, 40 itens exigem 5 horas. A proporcionalidade depende dessas condições; não se conclui que dobrar pessoas sempre dobra produtividade.\n\nEm uma relação direta, dobrar uma grandeza dobra a outra; em uma inversa, o produto permanece constante. Para uma tarefa divisível de 24 horas-pessoa, 3 pessoas equivalentes levariam 8 horas. Verifique se a hipótese é aplicável e mantenha as unidades: itens/hora é diferente de horas/item."
+    },
+    {
+      "screenId": "59c1d6a5-1aef-4ad7-9f82-67fe0c49a07b",
+      "hash": "6eccd084762d9d17c76887f3224a3b6a6404b3c1369b5666dbeea725bf7a9bb6",
+      "assessment": "As quatro linhas de conjunção e disjunção inclusiva estão corretas. O texto contrasta exigir ambos com aceitar pelo menos um e reserva a leitura exclusiva ao contexto que a imponha.",
+      "evidence": "“Há inscrição e pagamento” exige as duas condições. Escrevemos p ∧ q: a conjunção só é verdadeira quando p e q são verdadeiras.\n\n“Há documento digital ou impresso”, no sentido inclusivo, admite ambos: p ∨ q só é falsa quando os dois são falsos. Se o enunciado exigir exatamente um, temos uma disjunção exclusiva. O contexto deve decidir; não troque silenciosamente “ou” inclusivo por exclusivo.\n{\"rows\":[[\"V\",\"V\",\"V\",\"V\"],[\"V\",\"F\",\"F\",\"V\"],[\"F\",\"V\",\"F\",\"V\"],[\"F\",\"F\",\"F\",\"F\"]],\"type\":\"table\",\"headers\":[\"p\",\"q\",\"p ∧ q\",\"p ∨ q\"]}"
+    },
+    {
+      "screenId": "5b337782-e0ca-4512-86b9-6b22560f9b5f",
+      "hash": "91da1c36afc5c898d9f22a0344853e4630b3c378d4a28791236b86f44dccb245",
+      "assessment": "Não há bloco explicativo antes da tentativa; título e enunciado não indicam p verdadeiro/q falso. Os quatro distratores cobrem as combinações, e cada retorno explica se viola ou respeita a regra.",
+      "evidence": "Qual combinação torna falsa a condicional p → q? | opções: a: p falsa e q verdadeira.; b: p falsa e q falsa.; c: p verdadeira e q falsa.; d: p verdadeira e q verdadeira. | gabarito salvo: c"
+    },
+    {
+      "screenId": "60f399c7-f2d0-480f-a79c-40d88d00df99",
+      "hash": "59dc813cd5e88bbda89ec1fa57a4ddcdb232006e7df4b68b6fe0e7efb22a80ba",
+      "assessment": "As letras representam proposições inteiras, com valores verdade/falsidade. Pergunta, ordem e variável livre não são confundidas com proposição fechada. A validade é distinguida da verdade dos fatos.",
+      "evidence": "“O relatório foi publicado” é uma afirmação à qual atribuímos verdadeiro ou falso. Na lógica clássica, isso é uma proposição. Uma pergunta, uma ordem ou “x é maior que 3” sem definição de x não determina uma proposição fechada.\n\nPodemos escrever p para a primeira afirmação. A letra substitui o enunciado inteiro; não indica uma pessoa ou um número. O valor lógico de p depende dos fatos considerados. A validade de uma inferência depende da forma como as proposições se relacionam."
+    },
+    {
+      "screenId": "647a7220-e182-426f-ae24-3e139b41c7c4",
+      "hash": "9a0566945a96ed9565bd6b46dcdb0ee430a9843c4e8c23f7c1ffce5b34467376",
+      "assessment": "A restrição liga capa e fecho: quatro capas aceitam quatro fechos e C3 aceita só F4, total 17. Os distratores correspondem a eliminar C3 inteira, subtrair só um par ou ignorar a restrição.",
+      "evidence": "Um kit combina uma entre cinco capas com um entre quatro fechos. Todas as combinações são permitidas, exceto para a capa C3, que exige F4 e rejeita os demais fechos. Quantos pares válidos existem? | opções: a: 16 pares; b: 17 pares; c: 19 pares; d: 20 pares | gabarito salvo: b"
+    },
+    {
+      "screenId": "7544edb7-9a0d-45ed-a877-06b8c86e33a9",
+      "hash": "b67259739b1ed442d6346ec0b5a8ddc1ae52a227fea72be7fe114ea1b2ab38ab",
+      "assessment": "A associação é explicitamente biunívoca. Ana fica com Python, Bia com PHP e Caio com Java; a tabela concorda com as exclusões e o texto explica por que a unicidade é indispensável.",
+      "evidence": "Ana, Bia e Caio usam, cada qual, uma linguagem diferente: Java, Python e PHP. Ana não usa Java nem PHP; Bia não usa Java. Marque as impossibilidades e depois as associações necessárias. Ana usa Python; essa opção deixa de existir para os demais. Bia usa PHP; sobra Java para Caio.\n\nA exclusão funciona porque o enunciado estabeleceu uma associação de um para um. Sem a regra de linguagens distintas, duas pessoas poderiam usar Python. Uma conclusão depende também dessas condições globais.\n{\"rows\":[[\"Ana\",\"Não\",\"Sim\",\"Não\"],[\"Bia\",\"Não\",\"Não\",\"Sim\"],[\"Caio\",\"Sim\",\"Não\",\"Não\"]],\"type\":\"table\",\"headers\":[\"Pessoa\",\"Java\",\"Python\",\"PHP\"]}"
+    },
+    {
+      "screenId": "7d6dc3b4-424c-4ac5-931e-89c55d66fcd5",
+      "hash": "7649097baa416b7f55d6e4c7f072f37bbcaeefd8998dca59c2cfd289ea0e390a",
+      "assessment": "A cadeia de classes não autoriza sua recíproca. Na aplicação, ausência de registro implica ausência de alerta e de falha por duas contraposições. Os distratores violam regras distintas.",
+      "evidence": "Se um serviço falha, emite alerta. Se emite alerta, gera registro. Não houve registro. O que decorre das regras? | opções: a: O serviço falhou sem emitir alerta.; b: Não houve falha nem alerta.; c: Houve alerta, mas ele não foi registrado. | gabarito salvo: b"
+    },
+    {
+      "screenId": "81b46535-dc03-43ff-a39a-6de9bc635b98",
+      "hash": "a8594bdcb80309a422f8fb2342735639bc5f177a3fe7f9493704e10c84db76c5",
+      "assessment": "Modus ponens e tollens são exemplificados com suas premissas; afirmar o consequente é recusado. Validade é ausência de premissas verdadeiras/conclusão falsa, sem certificar a verdade empírica das premissas.",
+      "evidence": "De “se há falha, o teste reprova” e “há falha”, concluímos que o teste reprova: p → q; p; logo q. É o modus ponens. De “se há falha, o teste reprova” e “o teste não reprovou”, concluímos “não há falha”: p → q; ¬q; logo ¬p. É o modus tollens.\n\nNão podemos concluir “há falha” apenas porque houve reprovação: outra condição pode reprovar o teste. Isso seria afirmar o consequente. Uma inferência válida não admite premissas verdadeiras com conclusão falsa; as premissas ainda podem não descrever a realidade."
+    },
+    {
+      "screenId": "85157ca5-9276-4510-bf4f-74bf4ea31b78",
+      "hash": "ba175f75d0ace323714dd06f556243aa54bf703b796f4cc03859e7b50ddbd7d6",
+      "assessment": "Suficiência e necessidade têm direções explicitadas. Somente se introduz a condição necessária; se e somente se exige as duas implicações e igualdade de valores lógicos.",
+      "evidence": "Em p → q, p é suficiente para q: quando p ocorre, q deve ocorrer. q é necessária para p: sem q, p não pode ocorrer sob a regra. Isso não significa que q baste para p.\n\n“Você entra somente se tem autorização” significa entrada → autorização. A expressão “somente se” introduz a condição necessária. Já “se tem autorização, você entra” expressa autorização → entrada. “Se e somente se” reúne as duas direções: p ↔ q, verdadeira quando p e q têm o mesmo valor."
+    },
+    {
+      "screenId": "869a8e72-b011-454e-ac69-39a019d37977",
+      "hash": "9eb26413e3ba6b210b18d51dcd71a89434de8b2d2858f91e0d494f326e46ce7b",
+      "assessment": "O produto conta combinações permitidas de etapas. Cargos distintos produzem 5×4=20 arranjos; dupla sem cargos produz 10. A decisão sobre ordem/repetição precede a fórmula.",
+      "evidence": "Para escolher um turno entre 3 e uma sala entre 4, há 3 × 4 = 12 pares, se todas as combinações forem permitidas. Esse é o princípio multiplicativo. Se uma restrição retirar combinações, conte-as separadamente ou divida em casos.\n\nPara escolher presidente e secretário entre 5 pessoas distintas, há 5 × 4 = 20 resultados: trocar os cargos muda o resultado. Para escolher apenas uma dupla, cada par foi contado duas vezes; há 20/2 = 10 duplas. Antes de usar uma fórmula, decida se a ordem importa e se pode haver repetição."
+    },
+    {
+      "screenId": "8b3c4e67-bad4-4bbc-9ba7-21c96ef25be4",
+      "hash": "868930e9d8285a4030e6758ef61accaa73208cba28749584b3796e6d13fa8dcf",
+      "assessment": "Referencial corporal e mapa fixo são distintos: de frente ao sul, a direita é oeste. O trajeto 3 leste+2 norte termina em (3,2), percorre 5 e tem distância direta √13.",
+      "evidence": "Em um mapa com norte para cima, leste fica à direita e oeste à esquerda. Mas “à direita de uma pessoa” depende de para onde ela olha. Quem está voltado ao sul tem oeste à sua direita.\n\nUma forma de conferir deslocamentos é fixar eixos: leste aumenta x, norte aumenta y. Partindo de (0, 0), caminhar 3 unidades a leste e 2 ao norte termina em (3, 2). A distância percorrida é 5 unidades; a distância em linha reta é √13. Posição, percurso e distância direta são grandezas distintas."
+    },
+    {
+      "screenId": "92db673f-ed44-4632-a0aa-1fa47cc1c21c",
+      "hash": "fa9a5cfa0b471ed7428eca6032d1aaff6b2b9b80eeb2ecb2a89ead8bd6127f29",
+      "assessment": "As ordens são enumeradas sob as restrições, sem escolher uma solução por preferência. No percurso inicial A vem primeiro; no percurso com quatro tarefas, inserir C na cadeia A–B–D deixa D em quarto. A pista de não adjacência elimina A–B–C–D e força B em terceiro.",
+      "evidence": "Em uma situação hipotética, três oficinas — A, B e C — ocupam segunda, terça e quarta, uma por dia. A ocorre antes de B; C não ocorre na segunda. Não precisamos adivinhar a agenda: podemos listar as posições e eliminar as que violam uma condição.\n\nSe A fosse na terça, B teria de ficar na quarta e C na segunda, contrariando o enunciado. Logo, A fica na segunda. Ainda restam duas ordens: A–B–C ou A–C–B. A conclusão certa é a posição de A; a ordem completa permanece indeterminada."
+    },
+    {
+      "screenId": "b731e51e-7b81-4c55-94fb-45e9a8dae835",
+      "hash": "20203d0f4d696a408250001b6b96cd937882b26171bf136787871a4d5a27dd58",
+      "assessment": "Uma exceção refuta uma universal; algum significa ao menos um e a universal não garante existência. A atividade revisada do primeiro perfil combina negação de conjunção e quantificadores. A do segundo usa o teste sem registro como testemunha de um teste não crítico.",
+      "evidence": "Qual frase nega “Todos os pedidos foram analisados e algum foi deferido”? | opções: a: Algum pedido não foi analisado e nenhum foi deferido.; b: Algum pedido não foi analisado ou nenhum foi deferido.; c: Todos os pedidos foram analisados ou algum foi deferido. | gabarito salvo: b"
+    },
+    {
+      "screenId": "b982bb52-2529-4952-89b3-e134cf57e463",
+      "hash": "fafaed9d44e58f5a688f9d7f14a8228a6ec09425f2fa8f99c78bb09b78995485",
+      "assessment": "17 dias deslocam três posições na semana. No ciclo A/B/C/D numerado desde 1, 18=4×4+2 corresponde a B. O texto explicita a convenção de contagem.",
+      "evidence": "Um rodízio repete A, B, C, D. A primeira posição é A. Qual letra ocupa a posição 18? | opções: a: A; b: B; c: C; d: D | gabarito salvo: b"
+    },
+    {
+      "screenId": "beb03a2f-ebfa-4f2b-9ee9-1d3a80358bb9",
+      "hash": "c3e8c2fd80780907395fa46df7e2c6e37f44fae95f240de9a0b79db081c5e4c8",
+      "assessment": "Os critérios de quadrado e primo são declarados, sem tratar uma sequência finita como extensão única. O texto pede comparar a mesma dimensão em palavras, posições e figuras.",
+      "evidence": "Os elementos 4, 9, 16 e 25 são quadrados de inteiros consecutivos. Já 2, 3, 5 e 7 são números primos. Uma classificação útil precisa dizer qual propriedade reúne os elementos; sem um critério, várias respostas podem parecer possíveis.\n\nEm séries de palavras ou figuras, compare primeiro a mesma dimensão: categoria, posição, forma, quantidade ou transformação. Um elemento pode destoar em mais de um aspecto. Use as condições e alternativas da questão para selecionar a regra, sem tratá-la como a única regra matematicamente possível."
+    },
+    {
+      "screenId": "cc5fa51a-ee3b-4eb6-b1ba-0162cba28029",
+      "hash": "48f9df155e94d7253de96a0324bf4d7935ac7361d466f69bc4c82a692571550b",
+      "assessment": "Rotação e reflexão são distinguidas pela orientação de uma marca assimétrica, além do contorno. Uma seta para cima girada 90° no sentido horário aponta à direita.",
+      "evidence": "Uma rotação gira a figura em torno de um ponto sem inverter sua orientação interna. Uma reflexão produz uma imagem espelhada e troca essa orientação. Uma seta virada para cima, girada 90° no sentido horário, aponta para a direita.\n\nPara comparar figuras, acompanhe uma marca assimétrica, como um ponto à esquerda de uma seta. Conferir apenas o contorno pode ocultar a diferença. Em dobraduras e planificações, imagine cada dobra ou face adjacente sem permitir atravessamentos; faça uma etapa por vez."
+    },
+    {
+      "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+      "hash": "56a4f6c69ea951cdf9b7d2384c149a4e1df0104f479edf43e88ee48cce93c97b",
+      "assessment": "A versão revisada inicial integra ordem, duração e intervalo: X 9h10–9h30, pausa até 9h40, Z até 9h55, Y até 10h20. No segundo perfil A–C–B é a única ordem com saldo 24 e dura 55 minutos, terminando às 00h30.",
+      "evidence": "Três oficinas X, Y e Z começam às 9h10 e acontecem uma por vez. X dura 20 minutos, Y dura 25 e Z dura 15. Há um único intervalo de 10 minutos entre a primeira e a segunda oficina; não há intervalo entre a segunda e a terceira. X ocorre antes de Y; Z não é a primeira; Y começa às 9h55. Qual ordem e término atendem a tudo? | opções: a: X–Y–Z; término às 10h20.; b: X–Z–Y; término às 10h10.; c: X–Z–Y; término às 10h20. | gabarito salvo: c"
+    },
+    {
+      "screenId": "d0d8fcf4-c169-4ce3-b8f4-2355349c515b",
+      "hash": "e9e642c395e7a905b992e807905214452d5239666387f1a092ac38e9621fb8cd",
+      "assessment": "No primeiro exemplo x+2x+x+6=42 dá 9/18/15. No segundo perfil, distingue estados antes/depois da transferência; x+4=2(44−x) dá 28/20, que viram 32/16. O total e a relação final são conferidos separadamente.",
+      "evidence": "Três pastas têm juntas 42 documentos. A segunda tem o dobro da primeira; a terceira tem 6 documentos a mais que a primeira. Se a primeira tem x, as outras têm 2x e x + 6. Então x + 2x + x + 6 = 42, ou 4x = 36. As quantidades são 9, 18 e 15.\n\nDefina a incógnita antes da conta e substitua a resposta no enunciado. Uma igualdade conserva seu valor quando aplicamos a mesma operação nos dois lados; divisão exige divisor diferente de zero. Não confunda “o dobro” com “dois a mais”."
+    },
+    {
+      "screenId": "d1593f39-1e69-42a5-a337-3231d38474fd",
+      "hash": "489e2221a65a8cc85bc4010f30d48b4616a360f19d0aefd90b5d00bdcb1b60d2",
+      "assessment": "A base muda após o aumento: 200×1,10×0,90=198, e não 200. O texto final distingue percentual relativo de pontos percentuais e os retornos identificam ignorar aumento ou usar bases iguais.",
+      "evidence": "Um valor de 200 aumenta 10% e depois diminui 10%. Qual é o valor final? | opções: a: 200; b: 198; c: 180 | gabarito salvo: b"
+    },
+    {
+      "screenId": "d4aed589-6dc1-4ae5-8655-be65e251c88c",
+      "hash": "eea9cbe457129b1ed90d0bdd1ef81742c8a7daa12346f8f3fc40bf7cf7a6e696",
+      "assessment": "Diferença e razão constantes são distinguidas; n−1 conta atualizações desde o primeiro termo. No segundo perfil, entre posições 2 e 5 há três atualizações; incremento 4 e início 7, não 8 ou 11.",
+      "evidence": "Na sequência 3, 7, 11, 15, a diferença entre vizinhos é 4. Mantida essa regra, o próximo termo é 19. Essa progressão aritmética tem termo aₙ = 3 + (n − 1) × 4.\n\nEm 2, 6, 18, 54, a razão entre vizinhos é 3: multiplicamos por 3 a cada passo, obtendo 162. É uma progressão geométrica, aₙ = 2 × 3ⁿ⁻¹. Uma lista finita admite muitas extensões; a questão precisa indicar a regra ou fornecer contexto e alternativas que a delimitem."
+    },
+    {
+      "screenId": "dfe0cd8b-2305-4a3e-bd65-5c28db2a46e6",
+      "hash": "710f62fe7dbbdd6c76f2dd8c0a5c42c36a05d4bbb788855002319fa8d456b35d",
+      "assessment": "Possibilidade exige um caso compatível e necessidade exige todos. Para L–M–N/M–L–N, N é último. No segundo perfil, os quatro estados satisfazem X→Y→Z; com Z=1, 001/011 demonstram Y possível e não necessário.",
+      "evidence": "Duas ordens satisfazem todas as pistas: L–M–N e M–L–N. Qual conclusão é necessária? | opções: a: L vem antes de M.; b: N ocupa a última posição.; c: M ocupa a primeira posição. | gabarito salvo: b"
+    },
+    {
+      "screenId": "dff1afa7-286d-4682-b3ad-6b5d388bc4e5",
+      "hash": "f07b5088930e72d575e9e606d65a2b6162d6397cc21a68ca95da2491c6d1d9dd",
+      "assessment": "Desde (2,1), os deslocamentos norte/oeste/sul/leste levam a (0,3). O percurso soma 4+3+2+1=10, enquanto (−2,2) representa deslocamento, não posição final.",
+      "evidence": "Um carrinho parte do ponto (2, 1) em uma grade com +x para leste e +y para norte. Ele percorre, nesta ordem, 4 unidades ao norte, 3 a oeste, 2 ao sul e 1 a leste. Qual resultado está correto? | opções: a: Posição (0, 3), percurso 8.; b: Posição (3, 3), percurso 10.; c: Posição (0, 3), percurso 10.; d: Posição (−2, 2), percurso 4. | gabarito salvo: c"
+    },
+    {
+      "screenId": "e84cedc0-e6d3-4acc-aa02-110cc9cf6433",
+      "hash": "b0a8eacd189da05851f9c4853a1aff219dabad9b76fd5499969f44ecdfcb4b74",
+      "assessment": "A tabela proíbe apenas antecedente verdadeiro/consequente falso e não afirma causalidade. No segundo perfil, distingue regra sobre estado de execução de if; os dois valores do selo violam uma das regras quando o arquivo está pronto e indisponível.",
+      "evidence": "Considere a regra hipotética: “Se a produção estiver concluída, o material será publicado”. Seja p a conclusão da produção e q a publicação. A regra p → q proíbe um caso: p verdadeira e q falsa.\n\nQuando p é falsa, a regra não determina q. O material pode ser publicado por outro motivo ou não ser publicado. Por isso, a implicação material é considerada verdadeira nos dois casos com antecedente falso; isso não afirma uma relação de causa. Em prova, distinga essa forma lógica dos usos cotidianos de “se”.\n{\"rows\":[[\"V\",\"V\",\"V\"],[\"V\",\"F\",\"F\"],[\"F\",\"V\",\"V\"],[\"F\",\"F\",\"V\"]],\"type\":\"table\",\"headers\":[\"Produção concluída (p)\",\"Publicado (q)\",\"p → q\"]}"
+    },
+    {
+      "screenId": "f974bac1-bc3f-416d-a18f-b34f25c7a87e",
+      "hash": "3a478c4751569e8fe1e4b75ee04cc9f9e15c18550667e0e87e89a3ff7c96fecb",
+      "assessment": "A contrapositiva nega e inverte as proposições, enquanto recíproca e inversa não decorrem isoladamente. A equivalência com ¬p∨q e a negação p∧¬q são corretas.",
+      "evidence": "Se todo material produzido é publicado, um material não publicado não pode ter sido produzido, dentro da hipótese. A regra p → q equivale a ¬q → ¬p, chamada contrapositiva.\n\nA recíproca q → p não é equivalente: publicação pode ocorrer por outra via. Tampouco vale a inversa ¬p → ¬q. Uma forma útil da condicional é ¬p ∨ q; para negar a condicional, mantenha p e negue q: p ∧ ¬q.\np → q ≡ ¬q → ¬p ≡ ¬p ∨ q"
+    }
+  ],
+  "requirements": [
+    {
+      "requirementId": "157ca4e3-a8d0-4549-be13-aaff1da44ea9",
+      "screens": [
+        {
+          "screenId": "92db673f-ed44-4632-a0aa-1fa47cc1c21c",
+          "relationship": "Modela relações arbitrárias, enumera ou elimina soluções e explicita a condição que permite a dedução.",
+          "evidence": "As ordens são enumeradas sob as restrições, sem escolher uma solução por preferência. No percurso inicial A vem primeiro; no percurso com quatro tarefas, inserir C na cadeia A–B–D deixa D em quarto. A pista de não adjacência elimina A–B–C–D e força B em terceiro."
+        },
+        {
+          "screenId": "7544edb7-9a0d-45ed-a877-06b8c86e33a9",
+          "relationship": "Modela relações arbitrárias, enumera ou elimina soluções e explicita a condição que permite a dedução.",
+          "evidence": "A associação é explicitamente biunívoca. Ana fica com Python, Bia com PHP e Caio com Java; a tabela concorda com as exclusões e o texto explica por que a unicidade é indispensável."
+        },
+        {
+          "screenId": "dfe0cd8b-2305-4a3e-bd65-5c28db2a46e6",
+          "relationship": "Modela relações arbitrárias, enumera ou elimina soluções e explicita a condição que permite a dedução.",
+          "evidence": "Possibilidade exige um caso compatível e necessidade exige todos. Para L–M–N/M–L–N, N é último. No segundo perfil, os quatro estados satisfazem X→Y→Z; com Z=1, 001/011 demonstram Y possível e não necessário."
+        },
+        {
+          "screenId": "7d6dc3b4-424c-4ac5-931e-89c55d66fcd5",
+          "relationship": "Modela relações arbitrárias, enumera ou elimina soluções e explicita a condição que permite a dedução.",
+          "evidence": "A cadeia de classes não autoriza sua recíproca. Na aplicação, ausência de registro implica ausência de alerta e de falha por duas contraposições. Os distratores violam regras distintas."
+        },
+        {
+          "screenId": "869a8e72-b011-454e-ac69-39a019d37977",
+          "relationship": "Modela relações arbitrárias, enumera ou elimina soluções e explicita a condição que permite a dedução.",
+          "evidence": "O produto conta combinações permitidas de etapas. Cargos distintos produzem 5×4=20 arranjos; dupla sem cargos produz 10. A decisão sobre ordem/repetição precede a fórmula."
+        },
+        {
+          "screenId": "647a7220-e182-426f-ae24-3e139b41c7c4",
+          "relationship": "Modela relações arbitrárias, enumera ou elimina soluções e explicita a condição que permite a dedução.",
+          "evidence": "A restrição liga capa e fecho: quatro capas aceitam quatro fechos e C3 aceita só F4, total 17. Os distratores correspondem a eliminar C3 inteira, subtrair só um par ou ignorar a restrição."
+        },
+        {
+          "screenId": "07a9fe93-8fa7-46c4-af82-98eff8c1834f",
+          "relationship": "Modela relações arbitrárias, enumera ou elimina soluções e explicita a condição que permite a dedução.",
+          "evidence": "Ordem de eventos não implica durações iguais. 22h40+2h35=1h15 do dia seguinte; dias nomeados inclusivamente e tempo decorrido têm contagens diferentes."
+        },
+        {
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Modela relações arbitrárias, enumera ou elimina soluções e explicita a condição que permite a dedução.",
+          "evidence": "A versão revisada inicial integra ordem, duração e intervalo: X 9h10–9h30, pausa até 9h40, Z até 9h55, Y até 10h20. No segundo perfil A–C–B é a única ordem com saldo 24 e dura 55 minutos, terminando às 00h30."
+        }
+      ]
+    },
+    {
+      "requirementId": "7231d342-05c9-439b-acdf-c451d12662c3",
+      "screens": [
+        {
+          "screenId": "dfe0cd8b-2305-4a3e-bd65-5c28db2a46e6",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "Possibilidade exige um caso compatível e necessidade exige todos. Para L–M–N/M–L–N, N é último. No segundo perfil, os quatro estados satisfazem X→Y→Z; com Z=1, 001/011 demonstram Y possível e não necessário."
+        },
+        {
+          "screenId": "60f399c7-f2d0-480f-a79c-40d88d00df99",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "As letras representam proposições inteiras, com valores verdade/falsidade. Pergunta, ordem e variável livre não são confundidas com proposição fechada. A validade é distinguida da verdade dos fatos."
+        },
+        {
+          "screenId": "59c1d6a5-1aef-4ad7-9f82-67fe0c49a07b",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "As quatro linhas de conjunção e disjunção inclusiva estão corretas. O texto contrasta exigir ambos com aceitar pelo menos um e reserva a leitura exclusiva ao contexto que a imponha."
+        },
+        {
+          "screenId": "10bcd6d9-7a48-4814-b60d-354a28c350a9",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "As duas leis de De Morgan são construídas com chegada de pessoas antes da notação. Negar a conjunção não exige que ambas falhem; negar a disjunção inclusiva exige ambas falsas."
+        },
+        {
+          "screenId": "b731e51e-7b81-4c55-94fb-45e9a8dae835",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "Uma exceção refuta uma universal; algum significa ao menos um e a universal não garante existência. A atividade revisada do primeiro perfil combina negação de conjunção e quantificadores. A do segundo usa o teste sem registro como testemunha de um teste não crítico."
+        },
+        {
+          "screenId": "e84cedc0-e6d3-4acc-aa02-110cc9cf6433",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "A tabela proíbe apenas antecedente verdadeiro/consequente falso e não afirma causalidade. No segundo perfil, distingue regra sobre estado de execução de if; os dois valores do selo violam uma das regras quando o arquivo está pronto e indisponível."
+        },
+        {
+          "screenId": "85157ca5-9276-4510-bf4f-74bf4ea31b78",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "Suficiência e necessidade têm direções explicitadas. Somente se introduz a condição necessária; se e somente se exige as duas implicações e igualdade de valores lógicos."
+        },
+        {
+          "screenId": "f974bac1-bc3f-416d-a18f-b34f25c7a87e",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "A contrapositiva nega e inverte as proposições, enquanto recíproca e inversa não decorrem isoladamente. A equivalência com ¬p∨q e a negação p∧¬q são corretas."
+        },
+        {
+          "screenId": "5b337782-e0ca-4512-86b9-6b22560f9b5f",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "Não há bloco explicativo antes da tentativa; título e enunciado não indicam p verdadeiro/q falso. Os quatro distratores cobrem as combinações, e cada retorno explica se viola ou respeita a regra."
+        },
+        {
+          "screenId": "81b46535-dc03-43ff-a39a-6de9bc635b98",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "Modus ponens e tollens são exemplificados com suas premissas; afirmar o consequente é recusado. Validade é ausência de premissas verdadeiras/conclusão falsa, sem certificar a verdade empírica das premissas."
+        },
+        {
+          "screenId": "26c4c7cf-eedd-4733-b6bb-6d1c90a0c2f5",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "Pertencimento é separado de inclusão. União, interseção e inclusão própria são construídas por relações entre pessoas; ordem e repetição na representação não alteram o conjunto."
+        },
+        {
+          "screenId": "03336344-c9d1-4563-9651-af064bff96ba",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "A definição de crítico é bicondicional. R tem responsável e não está vencido: é o contraexemplo que refuta a suficiência isolada do responsável. S não satisfaz a hipótese simplificada; T é um caso favorável que não prova a regra."
+        },
+        {
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Interpreta o alcance de afirmações e conectivos; distingue uma frase original de sua negação ou consequência.",
+          "evidence": "A versão revisada inicial integra ordem, duração e intervalo: X 9h10–9h30, pausa até 9h40, Z até 9h55, Y até 10h20. No segundo perfil A–C–B é a única ordem com saldo 24 e dura 55 minutos, terminando às 00h30."
+        }
+      ]
+    },
+    {
+      "requirementId": "2cd534df-0af8-4325-8089-8b1ec4e86395",
+      "screens": [
+        {
+          "screenId": "3f4627dc-7acf-4983-a5f0-9d0753537c73",
+          "relationship": "Traduz relações entre quantidades, controla bases/unidades e confere o resultado nas condições do problema.",
+          "evidence": "18+15−7=26 e o complemento em 30 é 4. As regiões exclusivas 11/8, a interseção 7 e o complemento 4 recompõem 30; a subtração corrige dupla contagem."
+        },
+        {
+          "screenId": "d0d8fcf4-c169-4ce3-b8f4-2355349c515b",
+          "relationship": "Traduz relações entre quantidades, controla bases/unidades e confere o resultado nas condições do problema.",
+          "evidence": "No primeiro exemplo x+2x+x+6=42 dá 9/18/15. No segundo perfil, distingue estados antes/depois da transferência; x+4=2(44−x) dá 28/20, que viram 32/16. O total e a relação final são conferidos separadamente."
+        },
+        {
+          "screenId": "460d9b62-42e9-4d40-b91e-45cdd1940e47",
+          "relationship": "Traduz relações entre quantidades, controla bases/unidades e confere o resultado nas condições do problema.",
+          "evidence": "Taxas e unidades são explícitas, com hipóteses de constância, equivalência e divisibilidade. 24/3=8 itens/hora e 40/8=5 horas; o exemplo inverso não generaliza produtividade humana sem hipótese."
+        },
+        {
+          "screenId": "d1593f39-1e69-42a5-a337-3231d38474fd",
+          "relationship": "Traduz relações entre quantidades, controla bases/unidades e confere o resultado nas condições do problema.",
+          "evidence": "A base muda após o aumento: 200×1,10×0,90=198, e não 200. O texto final distingue percentual relativo de pontos percentuais e os retornos identificam ignorar aumento ou usar bases iguais."
+        },
+        {
+          "screenId": "869a8e72-b011-454e-ac69-39a019d37977",
+          "relationship": "Traduz relações entre quantidades, controla bases/unidades e confere o resultado nas condições do problema.",
+          "evidence": "O produto conta combinações permitidas de etapas. Cargos distintos produzem 5×4=20 arranjos; dupla sem cargos produz 10. A decisão sobre ordem/repetição precede a fórmula."
+        },
+        {
+          "screenId": "647a7220-e182-426f-ae24-3e139b41c7c4",
+          "relationship": "Traduz relações entre quantidades, controla bases/unidades e confere o resultado nas condições do problema.",
+          "evidence": "A restrição liga capa e fecho: quatro capas aceitam quatro fechos e C3 aceita só F4, total 17. Os distratores correspondem a eliminar C3 inteira, subtrair só um par ou ignorar a restrição."
+        },
+        {
+          "screenId": "d4aed589-6dc1-4ae5-8655-be65e251c88c",
+          "relationship": "Traduz relações entre quantidades, controla bases/unidades e confere o resultado nas condições do problema.",
+          "evidence": "Diferença e razão constantes são distinguidas; n−1 conta atualizações desde o primeiro termo. No segundo perfil, entre posições 2 e 5 há três atualizações; incremento 4 e início 7, não 8 ou 11."
+        },
+        {
+          "screenId": "b982bb52-2529-4952-89b3-e134cf57e463",
+          "relationship": "Traduz relações entre quantidades, controla bases/unidades e confere o resultado nas condições do problema.",
+          "evidence": "17 dias deslocam três posições na semana. No ciclo A/B/C/D numerado desde 1, 18=4×4+2 corresponde a B. O texto explicita a convenção de contagem."
+        },
+        {
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Traduz relações entre quantidades, controla bases/unidades e confere o resultado nas condições do problema.",
+          "evidence": "A versão revisada inicial integra ordem, duração e intervalo: X 9h10–9h30, pausa até 9h40, Z até 9h55, Y até 10h20. No segundo perfil A–C–B é a única ordem com saldo 24 e dura 55 minutos, terminando às 00h30."
+        }
+      ]
+    },
+    {
+      "requirementId": "76729b4f-3b92-4d37-a506-f62ee214cfea",
+      "screens": [
+        {
+          "screenId": "beb03a2f-ebfa-4f2b-9ee9-1d3a80358bb9",
+          "relationship": "Descreve a regra de atualização, posição ou ciclo e verifica o efeito da transformação indicada.",
+          "evidence": "Os critérios de quadrado e primo são declarados, sem tratar uma sequência finita como extensão única. O texto pede comparar a mesma dimensão em palavras, posições e figuras."
+        },
+        {
+          "screenId": "d4aed589-6dc1-4ae5-8655-be65e251c88c",
+          "relationship": "Descreve a regra de atualização, posição ou ciclo e verifica o efeito da transformação indicada.",
+          "evidence": "Diferença e razão constantes são distinguidas; n−1 conta atualizações desde o primeiro termo. No segundo perfil, entre posições 2 e 5 há três atualizações; incremento 4 e início 7, não 8 ou 11."
+        },
+        {
+          "screenId": "2afd3271-eef3-4f8c-b0ed-19871892b3e7",
+          "relationship": "Descreve a regra de atualização, posição ou ciclo e verifica o efeito da transformação indicada.",
+          "evidence": "O primeiro perfil separa subsequências e obtém 7/14. O segundo distingue operações sucessivas de posições intercaladas e desfaz quatro atualizações em ordem inversa: 60→20→18→6→4."
+        },
+        {
+          "screenId": "b982bb52-2529-4952-89b3-e134cf57e463",
+          "relationship": "Descreve a regra de atualização, posição ou ciclo e verifica o efeito da transformação indicada.",
+          "evidence": "17 dias deslocam três posições na semana. No ciclo A/B/C/D numerado desde 1, 18=4×4+2 corresponde a B. O texto explicita a convenção de contagem."
+        },
+        {
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Descreve a regra de atualização, posição ou ciclo e verifica o efeito da transformação indicada.",
+          "evidence": "A versão revisada inicial integra ordem, duração e intervalo: X 9h10–9h30, pausa até 9h40, Z até 9h55, Y até 10h20. No segundo perfil A–C–B é a única ordem com saldo 24 e dura 55 minutos, terminando às 00h30."
+        }
+      ]
+    },
+    {
+      "requirementId": "969fcea8-4da7-4d8f-a4b3-20f7234773c6",
+      "screens": [
+        {
+          "screenId": "8b3c4e67-bad4-4bbc-9ba7-21c96ef25be4",
+          "relationship": "Fixa referencial, ordem, intervalo ou transformação espacial e confere o resultado sem confundir posição com percurso.",
+          "evidence": "Referencial corporal e mapa fixo são distintos: de frente ao sul, a direita é oeste. O trajeto 3 leste+2 norte termina em (3,2), percorre 5 e tem distância direta √13."
+        },
+        {
+          "screenId": "dff1afa7-286d-4682-b3ad-6b5d388bc4e5",
+          "relationship": "Fixa referencial, ordem, intervalo ou transformação espacial e confere o resultado sem confundir posição com percurso.",
+          "evidence": "Desde (2,1), os deslocamentos norte/oeste/sul/leste levam a (0,3). O percurso soma 4+3+2+1=10, enquanto (−2,2) representa deslocamento, não posição final."
+        },
+        {
+          "screenId": "cc5fa51a-ee3b-4eb6-b1ba-0162cba28029",
+          "relationship": "Fixa referencial, ordem, intervalo ou transformação espacial e confere o resultado sem confundir posição com percurso.",
+          "evidence": "Rotação e reflexão são distinguidas pela orientação de uma marca assimétrica, além do contorno. Uma seta para cima girada 90° no sentido horário aponta à direita."
+        },
+        {
+          "screenId": "155b0832-d068-44c8-8da3-20bed502210d",
+          "relationship": "Fixa referencial, ordem, intervalo ou transformação espacial e confere o resultado sem confundir posição com percurso.",
+          "evidence": "As regras são deduzidas dos eixos: giro anti-horário (−y,x) e reflexão no eixo x (x,−y). A composição indicada envia P/Q/R a (0,1)/(0,2)/(2,1); o determinante da ordem passa de +2 a −2, portanto fica horária."
+        },
+        {
+          "screenId": "07a9fe93-8fa7-46c4-af82-98eff8c1834f",
+          "relationship": "Fixa referencial, ordem, intervalo ou transformação espacial e confere o resultado sem confundir posição com percurso.",
+          "evidence": "Ordem de eventos não implica durações iguais. 22h40+2h35=1h15 do dia seguinte; dias nomeados inclusivamente e tempo decorrido têm contagens diferentes."
+        },
+        {
+          "screenId": "b982bb52-2529-4952-89b3-e134cf57e463",
+          "relationship": "Fixa referencial, ordem, intervalo ou transformação espacial e confere o resultado sem confundir posição com percurso.",
+          "evidence": "17 dias deslocam três posições na semana. No ciclo A/B/C/D numerado desde 1, 18=4×4+2 corresponde a B. O texto explicita a convenção de contagem."
+        },
+        {
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Fixa referencial, ordem, intervalo ou transformação espacial e confere o resultado sem confundir posição com percurso.",
+          "evidence": "A versão revisada inicial integra ordem, duração e intervalo: X 9h10–9h30, pausa até 9h40, Z até 9h55, Y até 10h20. No segundo perfil A–C–B é a única ordem com saldo 24 e dura 55 minutos, terminando às 00h30."
+        }
+      ]
+    },
+    {
+      "requirementId": "50c4057c-c313-4e12-ba7f-3385bcff63d8",
+      "screens": [
+        {
+          "screenId": "60f399c7-f2d0-480f-a79c-40d88d00df99",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "As letras representam proposições inteiras, com valores verdade/falsidade. Pergunta, ordem e variável livre não são confundidas com proposição fechada. A validade é distinguida da verdade dos fatos."
+        },
+        {
+          "screenId": "59c1d6a5-1aef-4ad7-9f82-67fe0c49a07b",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "As quatro linhas de conjunção e disjunção inclusiva estão corretas. O texto contrasta exigir ambos com aceitar pelo menos um e reserva a leitura exclusiva ao contexto que a imponha."
+        },
+        {
+          "screenId": "10bcd6d9-7a48-4814-b60d-354a28c350a9",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "As duas leis de De Morgan são construídas com chegada de pessoas antes da notação. Negar a conjunção não exige que ambas falhem; negar a disjunção inclusiva exige ambas falsas."
+        },
+        {
+          "screenId": "b731e51e-7b81-4c55-94fb-45e9a8dae835",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "Uma exceção refuta uma universal; algum significa ao menos um e a universal não garante existência. A atividade revisada do primeiro perfil combina negação de conjunção e quantificadores. A do segundo usa o teste sem registro como testemunha de um teste não crítico."
+        },
+        {
+          "screenId": "26c4c7cf-eedd-4733-b6bb-6d1c90a0c2f5",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "Pertencimento é separado de inclusão. União, interseção e inclusão própria são construídas por relações entre pessoas; ordem e repetição na representação não alteram o conjunto."
+        },
+        {
+          "screenId": "beb03a2f-ebfa-4f2b-9ee9-1d3a80358bb9",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "Os critérios de quadrado e primo são declarados, sem tratar uma sequência finita como extensão única. O texto pede comparar a mesma dimensão em palavras, posições e figuras."
+        },
+        {
+          "screenId": "03336344-c9d1-4563-9651-af064bff96ba",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "A definição de crítico é bicondicional. R tem responsável e não está vencido: é o contraexemplo que refuta a suficiência isolada do responsável. S não satisfaz a hipótese simplificada; T é um caso favorável que não prova a regra."
+        },
+        {
+          "screenId": "3f4627dc-7acf-4983-a5f0-9d0753537c73",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "18+15−7=26 e o complemento em 30 é 4. As regiões exclusivas 11/8, a interseção 7 e o complemento 4 recompõem 30; a subtração corrige dupla contagem."
+        },
+        {
+          "screenId": "d4aed589-6dc1-4ae5-8655-be65e251c88c",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "Diferença e razão constantes são distinguidas; n−1 conta atualizações desde o primeiro termo. No segundo perfil, entre posições 2 e 5 há três atualizações; incremento 4 e início 7, não 8 ou 11."
+        },
+        {
+          "screenId": "2afd3271-eef3-4f8c-b0ed-19871892b3e7",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "O primeiro perfil separa subsequências e obtém 7/14. O segundo distingue operações sucessivas de posições intercaladas e desfaz quatro atualizações em ordem inversa: 60→20→18→6→4."
+        },
+        {
+          "screenId": "cc5fa51a-ee3b-4eb6-b1ba-0162cba28029",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "Rotação e reflexão são distinguidas pela orientação de uma marca assimétrica, além do contorno. Uma seta para cima girada 90° no sentido horário aponta à direita."
+        },
+        {
+          "screenId": "155b0832-d068-44c8-8da3-20bed502210d",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "As regras são deduzidas dos eixos: giro anti-horário (−y,x) e reflexão no eixo x (x,−y). A composição indicada envia P/Q/R a (0,1)/(0,2)/(2,1); o determinante da ordem passa de +2 a −2, portanto fica horária."
+        },
+        {
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Define a propriedade relevante e distingue categorias ou operações por um caso que separa seus efeitos.",
+          "evidence": "A versão revisada inicial integra ordem, duração e intervalo: X 9h10–9h30, pausa até 9h40, Z até 9h55, Y até 10h20. No segundo perfil A–C–B é a única ordem com saldo 24 e dura 55 minutos, terminando às 00h30."
+        }
+      ]
+    },
+    {
+      "requirementId": "d24cceef-fd76-49a0-849a-a9ea8d18b49e",
+      "screens": [
+        {
+          "screenId": "92db673f-ed44-4632-a0aa-1fa47cc1c21c",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "As ordens são enumeradas sob as restrições, sem escolher uma solução por preferência. No percurso inicial A vem primeiro; no percurso com quatro tarefas, inserir C na cadeia A–B–D deixa D em quarto. A pista de não adjacência elimina A–B–C–D e força B em terceiro."
+        },
+        {
+          "screenId": "7544edb7-9a0d-45ed-a877-06b8c86e33a9",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "A associação é explicitamente biunívoca. Ana fica com Python, Bia com PHP e Caio com Java; a tabela concorda com as exclusões e o texto explica por que a unicidade é indispensável."
+        },
+        {
+          "screenId": "dfe0cd8b-2305-4a3e-bd65-5c28db2a46e6",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "Possibilidade exige um caso compatível e necessidade exige todos. Para L–M–N/M–L–N, N é último. No segundo perfil, os quatro estados satisfazem X→Y→Z; com Z=1, 001/011 demonstram Y possível e não necessário."
+        },
+        {
+          "screenId": "59c1d6a5-1aef-4ad7-9f82-67fe0c49a07b",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "As quatro linhas de conjunção e disjunção inclusiva estão corretas. O texto contrasta exigir ambos com aceitar pelo menos um e reserva a leitura exclusiva ao contexto que a imponha."
+        },
+        {
+          "screenId": "10bcd6d9-7a48-4814-b60d-354a28c350a9",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "As duas leis de De Morgan são construídas com chegada de pessoas antes da notação. Negar a conjunção não exige que ambas falhem; negar a disjunção inclusiva exige ambas falsas."
+        },
+        {
+          "screenId": "b731e51e-7b81-4c55-94fb-45e9a8dae835",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "Uma exceção refuta uma universal; algum significa ao menos um e a universal não garante existência. A atividade revisada do primeiro perfil combina negação de conjunção e quantificadores. A do segundo usa o teste sem registro como testemunha de um teste não crítico."
+        },
+        {
+          "screenId": "e84cedc0-e6d3-4acc-aa02-110cc9cf6433",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "A tabela proíbe apenas antecedente verdadeiro/consequente falso e não afirma causalidade. No segundo perfil, distingue regra sobre estado de execução de if; os dois valores do selo violam uma das regras quando o arquivo está pronto e indisponível."
+        },
+        {
+          "screenId": "85157ca5-9276-4510-bf4f-74bf4ea31b78",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "Suficiência e necessidade têm direções explicitadas. Somente se introduz a condição necessária; se e somente se exige as duas implicações e igualdade de valores lógicos."
+        },
+        {
+          "screenId": "f974bac1-bc3f-416d-a18f-b34f25c7a87e",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "A contrapositiva nega e inverte as proposições, enquanto recíproca e inversa não decorrem isoladamente. A equivalência com ¬p∨q e a negação p∧¬q são corretas."
+        },
+        {
+          "screenId": "5b337782-e0ca-4512-86b9-6b22560f9b5f",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "Não há bloco explicativo antes da tentativa; título e enunciado não indicam p verdadeiro/q falso. Os quatro distratores cobrem as combinações, e cada retorno explica se viola ou respeita a regra."
+        },
+        {
+          "screenId": "81b46535-dc03-43ff-a39a-6de9bc635b98",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "Modus ponens e tollens são exemplificados com suas premissas; afirmar o consequente é recusado. Validade é ausência de premissas verdadeiras/conclusão falsa, sem certificar a verdade empírica das premissas."
+        },
+        {
+          "screenId": "7d6dc3b4-424c-4ac5-931e-89c55d66fcd5",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "A cadeia de classes não autoriza sua recíproca. Na aplicação, ausência de registro implica ausência de alerta e de falha por duas contraposições. Os distratores violam regras distintas."
+        },
+        {
+          "screenId": "03336344-c9d1-4563-9651-af064bff96ba",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "A definição de crítico é bicondicional. R tem responsável e não está vencido: é o contraexemplo que refuta a suficiência isolada do responsável. S não satisfaz a hipótese simplificada; T é um caso favorável que não prova a regra."
+        },
+        {
+          "screenId": "d0d8fcf4-c169-4ce3-b8f4-2355349c515b",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "No primeiro exemplo x+2x+x+6=42 dá 9/18/15. No segundo perfil, distingue estados antes/depois da transferência; x+4=2(44−x) dá 28/20, que viram 32/16. O total e a relação final são conferidos separadamente."
+        },
+        {
+          "screenId": "647a7220-e182-426f-ae24-3e139b41c7c4",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "A restrição liga capa e fecho: quatro capas aceitam quatro fechos e C3 aceita só F4, total 17. Os distratores correspondem a eliminar C3 inteira, subtrair só um par ou ignorar a restrição."
+        },
+        {
+          "screenId": "dff1afa7-286d-4682-b3ad-6b5d388bc4e5",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "Desde (2,1), os deslocamentos norte/oeste/sul/leste levam a (0,3). O percurso soma 4+3+2+1=10, enquanto (−2,2) representa deslocamento, não posição final."
+        },
+        {
+          "screenId": "155b0832-d068-44c8-8da3-20bed502210d",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "As regras são deduzidas dos eixos: giro anti-horário (−y,x) e reflexão no eixo x (x,−y). A composição indicada envia P/Q/R a (0,1)/(0,2)/(2,1); o determinante da ordem passa de +2 a −2, portanto fica horária."
+        },
+        {
+          "screenId": "07a9fe93-8fa7-46c4-af82-98eff8c1834f",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "Ordem de eventos não implica durações iguais. 22h40+2h35=1h15 do dia seguinte; dias nomeados inclusivamente e tempo decorrido têm contagens diferentes."
+        },
+        {
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Explicita hipóteses e usa dedução, verificação ou contraexemplo para sustentar a conclusão.",
+          "evidence": "A versão revisada inicial integra ordem, duração e intervalo: X 9h10–9h30, pausa até 9h40, Z até 9h55, Y até 10h20. No segundo perfil A–C–B é a única ordem com saldo 24 e dura 55 minutos, terminando às 00h30."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "1ac19506-578e-42e5-b144-ed841a2e1e3e",
+      "revision": 3,
+      "evidence": "Fonte original de sustentação: explicações, exemplos, tabelas e distinções dos retornos. Comparação de conteúdo e referências registrada por tela; não é questão oficial nem dado real."
+    },
+    {
+      "sourceId": "a9f7e7ab-b66e-4b5f-b423-271150b2751e",
+      "revision": 1,
+      "evidence": "Registro de conferência do edital FCC 01/2026, cargo Q Sistemas, p.40 e p.58–59; retificação 03/2026 altera cronograma, não ementa."
+    }
+  ],
+  "findings": [],
+  "globalConsistency": "Comparadas todas as telas, a ordem do índice, os vínculos com o edital, as representações e as opções/retornos. Os achados anteriores têm correção e releitura vinculadas; o aceite de interface/ambiente continua separado. Releitura integral da nova preparação comparada com edition-1: conteúdo, plano e entradas idênticos. O par de padrões foi conferido byte a byte com o pacote v3; templateRevision=2 corrige a identidade das quebras de linha. Não há achado aberto nesta preparação."
+}

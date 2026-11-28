@@ -31,7 +31,7 @@ test('fonte adquirida, deduplicação isolada, blocos e revisão histórica auto
 test('direitos distinguem leitura online, original restrito e material de uso privado',async()=>{
  const author=await ctx.account(),holder=await ctx.account();
  const sharedProfile=(await profileTask(author,'profile_create',{operationId:uuid(),fields:{name:'Perfil de direitos'}}) as any).result.profileId;
- const inv=await profileTask(author,'invite_create',{operationId:uuid(),profileId:sharedProfile}) as any;await profileTask(holder,'invite_accept',{operationId:uuid(),token:inv.result.token});
+ const inv=await profileTask(author,'invite_create',{operationId:uuid(),profileId:sharedProfile}) as any;await profileTask(holder,'invite_accept',{operationId:uuid(),token:inv.token});
  const projectId=(await projectTask(author,'project_create',{operationId:uuid(),title:'Direitos sintéticos',metadata:projectMetadata}) as any).result.projectId;
  await projectTask(author,'participation_add',{operationId:uuid(),projectId,profileId:sharedProfile});
  const sourceId=(await sourceTask(author,'source_import',{operationId:uuid(),format:'text',text:'Esta fonte sintética permite leitura online aos participantes, mas o original não tem autorização de distribuição offline.',metadata:{title:'Direitos',language:'pt',nature:'original',extent:'fragment',authors:[],rights:{status:'permission',statement:'Somente leitura online',evidence:'Fixture própria',offlineAllowed:false},provenance:'Teste local'}}) as any).result.sourceId;
@@ -45,7 +45,7 @@ test('primeira tomada, rascunho, envio idempotente e retomada independente por p
  const author=await ctx.account(),holder=await ctx.account(),pending=await ctx.account();
  const p1=(await profileTask(author,'profile_create',{operationId:uuid(),fields:{name:'Sintético A'}}) as any).result.profileId;
  const p2=(await profileTask(author,'profile_create',{operationId:uuid(),fields:{name:'Sintético B'}}) as any).result.profileId;
- for(const [profileId,actor] of [[p1,holder],[p2,pending]] as const){const inv=await profileTask(author,'invite_create',{operationId:uuid(),profileId}) as any;await profileTask(actor,'invite_accept',{operationId:uuid(),token:inv.result.token});}
+ for(const [profileId,actor] of [[p1,holder],[p2,pending]] as const){const inv=await profileTask(author,'invite_create',{operationId:uuid(),profileId}) as any;await profileTask(actor,'invite_accept',{operationId:uuid(),token:inv.token});}
  const projectId=(await projectTask(author,'project_create',{operationId:uuid(),title:'Diálogo sintético',metadata:projectMetadata}) as any).result.projectId;
  for(const profileId of [p1,p2])await projectTask(author,'participation_add',{operationId:uuid(),projectId,profileId});
  const formId=uuid(),definition={id:formId,revision:1,projectId,profileId:p1,questions:[{id:'familiar',type:'single_choice',prompt:'Conhece diálogo?',required:true,options:[{id:'yes',label:'Sim'},{id:'no',label:'Não'}]},{id:'example',type:'text',prompt:'Exemplo opcional',required:false,showWhen:{questionId:'familiar',operator:'equals',values:['yes']}}],purposeByQuestion:{familiar:'Ajustar apoio',example:'Referência conhecida'},planningReference:'Plano sintético do autor',maxQuestions:6};

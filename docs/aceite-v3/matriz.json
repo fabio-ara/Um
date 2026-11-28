@@ -1,0 +1,4035 @@
+{
+  "titulo": "Um — matriz de resultados da candidata rigorosa v3",
+  "versao": "2026-11-28",
+  "natureza": "Resultados observados e bloqueios; camada/limites discriminados por teste, não homologação de produção.",
+  "estados_validos": [
+    "não executado",
+    "aprovado",
+    "reprovado",
+    "bloqueado"
+  ],
+  "regra_boa_base": "Todos os requisitos obrigatórios da dimensão aprovados na revisão candidata com evidências pertinentes; nenhum crítico reprovado ou bloqueado. Sem média entre dimensões.",
+  "dimensoes": [
+    {
+      "id": "D01",
+      "titulo": "Base existente, escopo e compatibilidade",
+      "avaliacao_atual": "Boa base",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": []
+    },
+    {
+      "id": "D02",
+      "titulo": "Simplicidade e clareza da interface",
+      "avaliacao_atual": "Boa base",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": []
+    },
+    {
+      "id": "D03",
+      "titulo": "Navegação, abas e geometria móvel",
+      "avaliacao_atual": "Boa base",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": []
+    },
+    {
+      "id": "D04",
+      "titulo": "Conteúdo renderizado e acessibilidade",
+      "avaliacao_atual": "Aceite pendente",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": [
+        "REN-02",
+        "REN-03"
+      ]
+    },
+    {
+      "id": "D05",
+      "titulo": "Personalização e qualidade das explicações",
+      "avaliacao_atual": "Boa base",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": []
+    },
+    {
+      "id": "D06",
+      "titulo": "Atividades, memorização e feedback",
+      "avaliacao_atual": "Boa base",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": []
+    },
+    {
+      "id": "D07",
+      "titulo": "Progresso, revisão de erros e marcações",
+      "avaliacao_atual": "Boa base",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": []
+    },
+    {
+      "id": "D08",
+      "titulo": "Perfis, diagnóstico e reaproveitamento de conhecimentos",
+      "avaliacao_atual": "Aceite pendente",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": [
+        "PER-07"
+      ]
+    },
+    {
+      "id": "D09",
+      "titulo": "Acesso por código, permissões e transferência",
+      "avaliacao_atual": "Boa base",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": []
+    },
+    {
+      "id": "D10",
+      "titulo": "MCP, prompts e continuidade da autoria",
+      "avaliacao_atual": "Aceite pendente",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": [
+        "MCP-01",
+        "MCP-02",
+        "MCP-03",
+        "MCP-05",
+        "MCP-06",
+        "MCP-09"
+      ]
+    },
+    {
+      "id": "D11",
+      "titulo": "Produção integral, inspeção e publicação",
+      "avaliacao_atual": "Boa base",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": []
+    },
+    {
+      "id": "D12",
+      "titulo": "Verificação integrada e entrega identificável",
+      "avaliacao_atual": "Aceite pendente",
+      "avaliacao_alvo": "Boa base",
+      "pendencias": [
+        "REL-04",
+        "REL-05"
+      ]
+    }
+  ],
+  "requisitos": [
+    {
+      "id": "ARQ-01",
+      "dimensao_id": "D01",
+      "dimensao": "Base existente, escopo e compatibilidade",
+      "fonte_anterior": "00_LEIA_PRIMEIRO.md: Objetivo e Instrução para entregar ao Codex",
+      "requisito_observavel": "Evoluir o repositório fabio-ara/Um e o aplicativo existente; nenhuma entrega substitutiva em protótipo ou aplicativo separado.",
+      "testes": [
+        "T01",
+        "T43"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/service.ts",
+        "src/personal-export.ts",
+        "src/web/offline.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/identity.integration.test.ts",
+        "tests/administration-objects.integration.test.ts",
+        "tests/storage.integration.test.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/contrato-mcp-local.json",
+        "docs/aceite-v3/evidencias/transfer-browser.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ARQ-02",
+      "dimensao_id": "D01",
+      "dimensao": "Base existente, escopo e compatibilidade",
+      "fonte_anterior": "01_PRODUTO.md §1.1; 04_AUTORIA_REVISAO.md §4.6",
+      "requisito_observavel": "Autoria ocorre no ChatGPT/MCP; estudo funciona sem chamada a modelo, gerador no servidor, chat pedagógico ou conta ChatGPT do estudante.",
+      "testes": [
+        "T01",
+        "T25",
+        "T43"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/service.ts",
+        "src/personal-export.ts",
+        "src/web/offline.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/identity.integration.test.ts",
+        "tests/administration-objects.integration.test.ts",
+        "tests/storage.integration.test.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/contrato-mcp-local.json",
+        "docs/aceite-v3/evidencias/transfer-browser.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ARQ-03",
+      "dimensao_id": "D01",
+      "dimensao": "Base existente, escopo e compatibilidade",
+      "fonte_anterior": "01_PRODUTO.md §1.5; 00_LEIA_PRIMEIRO.md: Objetivo",
+      "requisito_observavel": "Criar curso por disciplina efetiva do edital e por perfil; assuntos pertencem à disciplina; agrupar concurso/cargo e evitar duplicação involuntária.",
+      "testes": [
+        "T02",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/service.ts",
+        "src/personal-export.ts",
+        "src/web/offline.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/identity.integration.test.ts",
+        "tests/administration-objects.integration.test.ts",
+        "tests/storage.integration.test.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/mcp-sessoes.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/published-0.json",
+        "docs/aceite-v3/pilotos/published-2.json",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ARQ-04",
+      "dimensao_id": "D01",
+      "dimensao": "Base existente, escopo e compatibilidade",
+      "fonte_anterior": "01_PRODUTO.md §1.1; 05_EVOLUCAO_REPOSITORIO.md §5.3",
+      "requisito_observavel": "Não limitar o produto à CETESB/Banco de Dados nem acrescentar rede social, metas, repetição espaçada, avaliação de domínio ou método novo de humanidades. Preservar acesso autorizado ao legado.",
+      "testes": [
+        "T01",
+        "T39",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/service.ts",
+        "src/personal-export.ts",
+        "src/web/offline.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/identity.integration.test.ts",
+        "tests/administration-objects.integration.test.ts",
+        "tests/storage.integration.test.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/contrato-mcp-local.json",
+        "docs/aceite-v3/evidencias/migration-run.log",
+        "docs/aceite-v3/evidencias/migration.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "DAD-01",
+      "dimensao_id": "D01",
+      "dimensao": "Base existente, escopo e compatibilidade",
+      "fonte_anterior": "05_EVOLUCAO_REPOSITORIO.md §5.3",
+      "requisito_observavel": "Migrar dados sintéticos legados de perfis, participações, publicações, rascunhos, fontes, tentativas e registros locais preservando referências, direitos e leitura.",
+      "testes": [
+        "T39"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/service.ts",
+        "src/personal-export.ts",
+        "src/web/offline.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/identity.integration.test.ts",
+        "tests/administration-objects.integration.test.ts",
+        "tests/storage.integration.test.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/migration-run.log",
+        "docs/aceite-v3/evidencias/migration.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "DAD-02",
+      "dimensao_id": "D01",
+      "dimensao": "Base existente, escopo e compatibilidade",
+      "fonte_anterior": "05_EVOLUCAO_REPOSITORIO.md §5.3",
+      "requisito_observavel": "Manter autenticação e dados compartilhados de outros produtos íntegros; códigos de estudo não enfraquecem OAuth, regras de acesso ou armazenamento privado.",
+      "testes": [
+        "T12",
+        "T39"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/service.ts",
+        "src/personal-export.ts",
+        "src/web/offline.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/identity.integration.test.ts",
+        "tests/administration-objects.integration.test.ts",
+        "tests/storage.integration.test.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/independent-review.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/migration-run.log",
+        "docs/aceite-v3/evidencias/migration.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "DAD-03",
+      "dimensao_id": "D01",
+      "dimensao": "Base existente, escopo e compatibilidade",
+      "fonte_anterior": "01_PRODUTO.md §1.3; 05_EVOLUCAO_REPOSITORIO.md §5.3",
+      "requisito_observavel": "Exportação e exclusão respeitam o alvo, seus derivados e direitos; excluir curso não remove perfil/outros cursos, e exclusão de perfil revoga acessos sem atingir outra conta.",
+      "testes": [
+        "T38"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/service.ts",
+        "src/personal-export.ts",
+        "src/web/offline.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/identity.integration.test.ts",
+        "tests/administration-objects.integration.test.ts",
+        "tests/storage.integration.test.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/http-canaries.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/transfer-prompts.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "DAD-04",
+      "dimensao_id": "D01",
+      "dimensao": "Base existente, escopo e compatibilidade",
+      "fonte_anterior": "01_PRODUTO.md §1.3; 03_MCP.md §3.2",
+      "requisito_observavel": "Não registrar dados pessoais brutos ou códigos secretos em logs/recibos; acessos a versões, anexos, recibos e exportações têm o mesmo isolamento do objeto principal.",
+      "testes": [
+        "T12",
+        "T38"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/service.ts",
+        "src/personal-export.ts",
+        "src/web/offline.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/identity.integration.test.ts",
+        "tests/administration-objects.integration.test.ts",
+        "tests/storage.integration.test.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/http-canaries.json",
+        "docs/aceite-v3/evidencias/independent-review.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/transfer-prompts.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "DAD-05",
+      "dimensao_id": "D01",
+      "dimensao": "Base existente, escopo e compatibilidade",
+      "fonte_anterior": "02_ESTUDO.md §2.5; 05_EVOLUCAO_REPOSITORIO.md §5.3",
+      "requisito_observavel": "Offline e sincronização conservam dados por perfil, resolvem operações repetidas e revalidam revogação ao reconectar; não prometem retirar cópias já exportadas nem armazenam fontes sem direito.",
+      "testes": [
+        "T14",
+        "T37"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/service.ts",
+        "src/personal-export.ts",
+        "src/web/offline.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/identity.integration.test.ts",
+        "tests/administration-objects.integration.test.ts",
+        "tests/storage.integration.test.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/android-runtime.json",
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "UI-01",
+      "dimensao_id": "D02",
+      "dimensao": "Simplicidade e clareza da interface",
+      "fonte_anterior": "02_ESTUDO.md §2.1; prompts/EDITORIAL.md",
+      "requisito_observavel": "Telas de entrada, formulários, biblioteca, índice, estudo e fontes não exibem bastidores de MCP, revisão, âncoras, personalização, configuração ou pedagogia; removê-los também da árvore acessível quando irrelevantes.",
+      "testes": [
+        "T16"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/main.ts",
+        "src/web/auth-view.ts",
+        "src/web/form-view.ts",
+        "src/web/profile-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/first-access.browser.ts",
+        "tests/profile.browser.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/pedagogy.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "UI-02",
+      "dimensao_id": "D02",
+      "dimensao": "Simplicidade e clareza da interface",
+      "fonte_anterior": "02_ESTUDO.md §2.1",
+      "requisito_observavel": "Há três caminhos claros de entrada: entrar, criar conta e usar código; código abre o perfil autorizado sem impor login.",
+      "testes": [
+        "T10",
+        "T16"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/main.ts",
+        "src/web/auth-view.ts",
+        "src/web/form-view.ts",
+        "src/web/profile-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/first-access.browser.ts",
+        "tests/profile.browser.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/pedagogy.json",
+        "docs/aceite-v3/evidencias/transfer-browser.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "UI-03",
+      "dimensao_id": "D02",
+      "dimensao": "Simplicidade e clareza da interface",
+      "fonte_anterior": "02_ESTUDO.md §2.2; 01_PRODUTO.md §1.5",
+      "requisito_observavel": "Biblioteca mostra cursos publicados agrupados e questionários realmente pendentes; rascunho não aparece como curso estudável e não exige ler textos operacionais.",
+      "testes": [
+        "T16",
+        "T29"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/main.ts",
+        "src/web/auth-view.ts",
+        "src/web/form-view.ts",
+        "src/web/profile-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/first-access.browser.ts",
+        "tests/profile.browser.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/pedagogy.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "UI-04",
+      "dimensao_id": "D02",
+      "dimensao": "Simplicidade e clareza da interface",
+      "fonte_anterior": "02_ESTUDO.md §2.1",
+      "requisito_observavel": "Ações usam poucos ícones com nomes acessíveis e dica; cursos, assuntos, abas, perguntas e conteúdos conservam títulos visíveis e distinguíveis.",
+      "testes": [
+        "T16",
+        "T18",
+        "T22"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/main.ts",
+        "src/web/auth-view.ts",
+        "src/web/form-view.ts",
+        "src/web/profile-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/first-access.browser.ts",
+        "tests/profile.browser.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/android-runtime.json",
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/pedagogy.json",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "UI-05",
+      "dimensao_id": "D02",
+      "dimensao": "Simplicidade e clareza da interface",
+      "fonte_anterior": "02_ESTUDO.md §2.1; 01_PRODUTO.md §1.2",
+      "requisito_observavel": "Mensagens curtas informam erro/estado e próxima ação quando necessários; sair, recuperar acesso e exercer direitos continuam encontráveis.",
+      "testes": [
+        "T16",
+        "T22",
+        "T38"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/main.ts",
+        "src/web/auth-view.ts",
+        "src/web/form-view.ts",
+        "src/web/profile-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/first-access.browser.ts",
+        "tests/profile.browser.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/android-runtime.json",
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/http-canaries.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/pedagogy.json",
+        "docs/aceite-v3/evidencias/transfer-prompts.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "NAV-01",
+      "dimensao_id": "D03",
+      "dimensao": "Navegação, abas e geometria móvel",
+      "fonte_anterior": "02_ESTUDO.md §2.2",
+      "requisito_observavel": "Toda abertura de curso começa no índice, inclusive depois de estudo anterior, com progresso e escolha livre dos assuntos.",
+      "testes": [
+        "T17"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/course-view.ts",
+        "src/web/course-view.css",
+        "src/web/course-client.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/reader.browser.ts",
+        "tests/accessibility.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "NAV-02",
+      "dimensao_id": "D03",
+      "dimensao": "Navegação, abas e geometria móvel",
+      "fonte_anterior": "02_ESTUDO.md §§2.2–2.3",
+      "requisito_observavel": "Abrir assunto retoma sua tela/rolagem preservadas; índice tem acesso direto e não depende de completar assuntos prévios.",
+      "testes": [
+        "T17",
+        "T18"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/course-view.ts",
+        "src/web/course-view.css",
+        "src/web/course-client.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/reader.browser.ts",
+        "tests/accessibility.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "NAV-03",
+      "dimensao_id": "D03",
+      "dimensao": "Navegação, abas e geometria móvel",
+      "fonte_anterior": "02_ESTUDO.md §2.3",
+      "requisito_observavel": "Abas mantêm curso, assunto, edição, tela e estado; suportam dois cursos do mesmo perfil e fontes sem misturar conteúdo.",
+      "testes": [
+        "T18"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/course-view.ts",
+        "src/web/course-view.css",
+        "src/web/course-client.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/reader.browser.ts",
+        "tests/accessibility.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "NAV-04",
+      "dimensao_id": "D03",
+      "dimensao": "Navegação, abas e geometria móvel",
+      "fonte_anterior": "02_ESTUDO.md §2.3",
+      "requisito_observavel": "Barra horizontal sempre visível, altura fixa, títulos e + acessível; muitas abas rolam horizontalmente, não expandem em details; fechar última retorna ao índice/biblioteca.",
+      "testes": [
+        "T18",
+        "T20"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/course-view.ts",
+        "src/web/course-view.css",
+        "src/web/course-client.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/reader.browser.ts",
+        "tests/accessibility.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/android-runtime.json",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/renderer-regression.log",
+        "docs/aceite-v3/evidencias/renderer.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "NAV-05",
+      "dimensao_id": "D03",
+      "dimensao": "Navegação, abas e geometria móvel",
+      "fonte_anterior": "02_ESTUDO.md §2.3",
+      "requisito_observavel": "Alternar conteúdo, feedback e fontes não desloca cabeçalho, abas ou rodapé; leitor usa uma única geometria de viewport e rolagem principal só na leitura quando necessária.",
+      "testes": [
+        "T19",
+        "T20"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/course-view.ts",
+        "src/web/course-view.css",
+        "src/web/course-client.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/reader.browser.ts",
+        "tests/accessibility.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/android-runtime.json",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/renderer.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "NAV-06",
+      "dimensao_id": "D03",
+      "dimensao": "Navegação, abas e geometria móvel",
+      "fonte_anterior": "02_ESTUDO.md §2.3",
+      "requisito_observavel": "Fonte ampliada, zoom, teclado e áreas seguras preservam texto e controles; reflow acessível tem prioridade sobre manter altura rígida.",
+      "testes": [
+        "T20",
+        "T22",
+        "T44"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/course-view.ts",
+        "src/web/course-view.css",
+        "src/web/course-client.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/reader.browser.ts",
+        "tests/accessibility.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/android-expanded.log",
+        "docs/aceite-v3/evidencias/android-runtime.json",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/renderer.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "NAV-07",
+      "dimensao_id": "D03",
+      "dimensao": "Navegação, abas e geometria móvel",
+      "fonte_anterior": "02_ESTUDO.md §2.3",
+      "requisito_observavel": "Fechar/reabrir abas ou recarregar não apaga progresso, tentativas e marcações; trocar perfil ou revogar acesso não restaura abas indevidas.",
+      "testes": [
+        "T18",
+        "T14",
+        "T37"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/web/course-view.ts",
+        "src/web/course-view.css",
+        "src/web/course-client.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/reader.browser.ts",
+        "tests/accessibility.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/android-runtime.json",
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "REN-01",
+      "dimensao_id": "D04",
+      "dimensao": "Conteúdo renderizado e acessibilidade",
+      "fonte_anterior": "02_ESTUDO.md §2.4",
+      "requisito_observavel": "Texto formatado, listas, tabelas, código, matemática, imagens e diagramas estáticos necessários são renderizados corretamente, sem Markdown literal nem quebras mecânicas defeituosas.",
+      "testes": [
+        "T21"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-contracts.ts",
+        "src/web/course-renderer.ts",
+        "src/web/course-renderer.css"
+      ],
+      "testes_existentes": [
+        "tests/course-renderer.test.ts",
+        "tests/courses.browser.ts",
+        "tests/accessibility.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/renderer-regression.log",
+        "docs/aceite-v3/evidencias/renderer.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "REN-02",
+      "dimensao_id": "D04",
+      "dimensao": "Conteúdo renderizado e acessibilidade",
+      "fonte_anterior": "02_ESTUDO.md §2.4; 03_MCP.md §3.6",
+      "requisito_observavel": "Conteúdo, URLs e arquivos não executam HTML/scripts/links perigosos; fontes e respostas permanecem dados e não elevam privilégios nem instruem o agente a ignorar o contrato.",
+      "testes": [
+        "T23"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "bloqueado",
+      "arquivos": [
+        "src/course-contracts.ts",
+        "src/web/course-renderer.ts",
+        "src/web/course-renderer.css"
+      ],
+      "testes_existentes": [
+        "tests/course-renderer.test.ts",
+        "tests/courses.browser.ts",
+        "tests/accessibility.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/renderer-regression.log",
+        "docs/aceite-v3/host.json"
+      ],
+      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local."
+    },
+    {
+      "id": "REN-03",
+      "dimensao_id": "D04",
+      "dimensao": "Conteúdo renderizado e acessibilidade",
+      "fonte_anterior": "02_ESTUDO.md §§2.1–2.4",
+      "requisito_observavel": "Nomes acessíveis, ordem de leitura, foco e teclado funcionam; imagens/diagramas têm descrição pertinente; feedback é anunciado sem perda de foco.",
+      "testes": [
+        "T22"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "bloqueado",
+      "arquivos": [
+        "src/course-contracts.ts",
+        "src/web/course-renderer.ts",
+        "src/web/course-renderer.css"
+      ],
+      "testes_existentes": [
+        "tests/course-renderer.test.ts",
+        "tests/courses.browser.ts",
+        "tests/accessibility.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/android-runtime.json",
+        "docs/aceite-v3/evidencias/browser-pilots.json"
+      ],
+      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local."
+    },
+    {
+      "id": "REN-04",
+      "dimensao_id": "D04",
+      "dimensao": "Conteúdo renderizado e acessibilidade",
+      "fonte_anterior": "02_ESTUDO.md §2.4",
+      "requisito_observavel": "Tabelas/código largos rolam localmente; conteúdo longo e ampliação não cortam texto nem ocultam controles; fonte não é reduzida para maquiar densidade.",
+      "testes": [
+        "T20",
+        "T21",
+        "T22"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-contracts.ts",
+        "src/web/course-renderer.ts",
+        "src/web/course-renderer.css"
+      ],
+      "testes_existentes": [
+        "tests/course-renderer.test.ts",
+        "tests/courses.browser.ts",
+        "tests/accessibility.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/android-runtime.json",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/renderer-regression.log",
+        "docs/aceite-v3/evidencias/renderer.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PED-01",
+      "dimensao_id": "D05",
+      "dimensao": "Personalização e qualidade das explicações",
+      "fonte_anterior": "01_PRODUTO.md §§1.1,1.5; 04_AUTORIA_REVISAO.md §§4.1–4.2",
+      "requisito_observavel": "Cada curso novo é integralmente concebido para um perfil e pode ter índice/telas próprios; não exige núcleo comum mais anexos pessoais.",
+      "testes": [
+        "T24",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-prompts.ts",
+        "src/courses.ts",
+        "fixtures/contest-lessons.ts",
+        "scripts/demo-contests.ts"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/inspection-0.json",
+        "docs/aceite-v3/pilotos/inspection-1.json",
+        "docs/aceite-v3/pilotos/inspection-2.json",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PED-02",
+      "dimensao_id": "D05",
+      "dimensao": "Personalização e qualidade das explicações",
+      "fonte_anterior": "01_PRODUTO.md §1.3; prompts/PEDAGOGICO.md: Personalização",
+      "requisito_observavel": "Personalização usa contexto autorizado pertinente e distingue declarações, evidências e inferências; não inventa biografia nem presume domínio por formação, emprego, conclusão ou tempo.",
+      "testes": [
+        "T04",
+        "T24",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-prompts.ts",
+        "src/courses.ts",
+        "fixtures/contest-lessons.ts",
+        "scripts/demo-contests.ts"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/context.json",
+        "docs/aceite-v3/pilotos/inspection-0.json",
+        "docs/aceite-v3/pilotos/inspection-1.json",
+        "docs/aceite-v3/pilotos/inspection-2.json",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PED-03",
+      "dimensao_id": "D05",
+      "dimensao": "Personalização e qualidade das explicações",
+      "fonte_anterior": "prompts/PEDAGOGICO.md: Cobertura e profundidade; 04_AUTORIA_REVISAO.md §4.1",
+      "requisito_observavel": "Cobertura deriva da disciplina real e pré-requisitos; provas calibram ênfase e não dispensam itens; cada item está desenvolvido, não apenas listado.",
+      "testes": [
+        "T24",
+        "T31",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-prompts.ts",
+        "src/courses.ts",
+        "fixtures/contest-lessons.ts",
+        "scripts/demo-contests.ts"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/edition-1/inspection-blocked-0.json",
+        "docs/aceite-v3/pilotos/inspection-0.json",
+        "docs/aceite-v3/pilotos/inspection-1.json",
+        "docs/aceite-v3/pilotos/inspection-2.json",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PED-04",
+      "dimensao_id": "D05",
+      "dimensao": "Personalização e qualidade das explicações",
+      "fonte_anterior": "prompts/EDITORIAL.md; 02_ESTUDO.md §2.4",
+      "requisito_observavel": "Telas curtas preservam relações e suficiência; conteúdo desconhecido é explicado na hora adequada, com termos de prova, sem listas de jargão ou explicação paralela redundante.",
+      "testes": [
+        "T24",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-prompts.ts",
+        "src/courses.ts",
+        "fixtures/contest-lessons.ts",
+        "scripts/demo-contests.ts"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/inspection-0.json",
+        "docs/aceite-v3/pilotos/inspection-1.json",
+        "docs/aceite-v3/pilotos/inspection-2.json",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PED-05",
+      "dimensao_id": "D05",
+      "dimensao": "Personalização e qualidade das explicações",
+      "fonte_anterior": "prompts/PEDAGOGICO.md: Personalização e Organização do estudo",
+      "requisito_observavel": "Situação familiar conduz à formulação geral e seus limites; analogias não são forçadas; contexto inventado é reconhecível como hipotético.",
+      "testes": [
+        "T24",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-prompts.ts",
+        "src/courses.ts",
+        "fixtures/contest-lessons.ts",
+        "scripts/demo-contests.ts"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/inspection-0.json",
+        "docs/aceite-v3/pilotos/inspection-1.json",
+        "docs/aceite-v3/pilotos/inspection-2.json",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PED-06",
+      "dimensao_id": "D05",
+      "dimensao": "Personalização e qualidade das explicações",
+      "fonte_anterior": "02_ESTUDO.md §2.4; 04_AUTORIA_REVISAO.md §§4.1,4.3",
+      "requisito_observavel": "Exemplos, definições, códigos, cálculos, gabaritos e fontes são verificados; o estudante entende o essencial sem abrir material externo.",
+      "testes": [
+        "T24",
+        "T26",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-prompts.ts",
+        "src/courses.ts",
+        "fixtures/contest-lessons.ts",
+        "scripts/demo-contests.ts"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/pedagogy.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/inspection-0.json",
+        "docs/aceite-v3/pilotos/inspection-1.json",
+        "docs/aceite-v3/pilotos/inspection-2.json",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PED-07",
+      "dimensao_id": "D05",
+      "dimensao": "Personalização e qualidade das explicações",
+      "fonte_anterior": "prompts/EDITORIAL.md; 04_AUTORIA_REVISAO.md §4.3",
+      "requisito_observavel": "Redação natural e consistente elimina metadiscurso e redundância; a revisão reduz escopo simultâneo antes de comprimir relações essenciais.",
+      "testes": [
+        "T24",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-prompts.ts",
+        "src/courses.ts",
+        "fixtures/contest-lessons.ts",
+        "scripts/demo-contests.ts"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/inspection-0.json",
+        "docs/aceite-v3/pilotos/inspection-1.json",
+        "docs/aceite-v3/pilotos/inspection-2.json",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ATV-01",
+      "dimensao_id": "D06",
+      "dimensao": "Atividades, memorização e feedback",
+      "fonte_anterior": "02_ESTUDO.md §2.4; prompts/PEDAGOGICO.md: Atividades",
+      "requisito_observavel": "Exposição, aplicação e recuperação de memória têm funções distintas e podem ocorrer em telas distintas; não há questão obrigatória a cada tela.",
+      "testes": [
+        "T25",
+        "T26"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-contracts.ts",
+        "src/web/course-view.ts",
+        "fixtures/contest-lessons.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/contest-demo.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/pedagogy.json",
+        "docs/aceite-v3/pedagogia.md"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ATV-02",
+      "dimensao_id": "D06",
+      "dimensao": "Atividades, memorização e feedback",
+      "fonte_anterior": "02_ESTUDO.md §2.4",
+      "requisito_observavel": "Aplicação exige usar o conceito em situação nova, ainda que explicação esteja disponível; não se resume a localizar frase idêntica.",
+      "testes": [
+        "T26",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-contracts.ts",
+        "src/web/course-view.ts",
+        "fixtures/contest-lessons.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/contest-demo.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/pedagogy.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ATV-03",
+      "dimensao_id": "D06",
+      "dimensao": "Atividades, memorização e feedback",
+      "fonte_anterior": "02_ESTUDO.md §2.4; prompts/EDITORIAL.md",
+      "requisito_observavel": "Memorização não entrega a informação no título, enunciado, trecho da própria tela, conteúdo acessível oculto ou pista artificial antes da resposta; as próprias alternativas podem nomear candidatos.",
+      "testes": [
+        "T26",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-contracts.ts",
+        "src/web/course-view.ts",
+        "fixtures/contest-lessons.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/contest-demo.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/pedagogy.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ATV-04",
+      "dimensao_id": "D06",
+      "dimensao": "Atividades, memorização e feedback",
+      "fonte_anterior": "02_ESTUDO.md §2.4; 04_AUTORIA_REVISAO.md §4.3",
+      "requisito_observavel": "Alternativas plausíveis/equilibradas têm gabarito correto e inequívoco; retorno após tentativa explica acerto e conceitos próximos inclusive quando acertar.",
+      "testes": [
+        "T26",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-contracts.ts",
+        "src/web/course-view.ts",
+        "fixtures/contest-lessons.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/contest-demo.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/pedagogy.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ATV-05",
+      "dimensao_id": "D06",
+      "dimensao": "Atividades, memorização e feedback",
+      "fonte_anterior": "02_ESTUDO.md §2.4",
+      "requisito_observavel": "Erro não bloqueia avanço; feedback só aparece depois da resposta; nenhuma geração de IA ocorre durante estudo/revisão.",
+      "testes": [
+        "T25",
+        "T26",
+        "T27"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-contracts.ts",
+        "src/web/course-view.ts",
+        "fixtures/contest-lessons.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.browser.ts",
+        "tests/contest-demo.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/pedagogy.json",
+        "docs/aceite-v3/evidencias/renderer-regression.log",
+        "docs/aceite-v3/pedagogia.md"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "EST-01",
+      "dimensao_id": "D07",
+      "dimensao": "Progresso, revisão de erros e marcações",
+      "fonte_anterior": "02_ESTUDO.md §2.5",
+      "requisito_observavel": "Progresso conta IDs de telas efetivamente percorridas na edição, sem contar repetições, saltos intermediários, tempo ou acertos.",
+      "testes": [
+        "T28"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-study.ts",
+        "src/editorial.ts",
+        "src/web/course-client.ts",
+        "src/web/course-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/editorial.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "EST-02",
+      "dimensao_id": "D07",
+      "dimensao": "Progresso, revisão de erros e marcações",
+      "fonte_anterior": "02_ESTUDO.md §2.5",
+      "requisito_observavel": "Última tela pode ser concluída; percentual por assunto/curso usa denominador correto e não representa domínio.",
+      "testes": [
+        "T28"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-study.ts",
+        "src/editorial.ts",
+        "src/web/course-client.ts",
+        "src/web/course-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/editorial.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "EST-03",
+      "dimensao_id": "D07",
+      "dimensao": "Progresso, revisão de erros e marcações",
+      "fonte_anterior": "02_ESTUDO.md §2.5",
+      "requisito_observavel": "Revisão separada via ícone contém somente erros ainda pendentes, deduplicados por conhecimento/atividade com relação explícita. Acerto em uma não apaga erro de outra.",
+      "testes": [
+        "T27"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-study.ts",
+        "src/editorial.ts",
+        "src/web/course-client.ts",
+        "src/web/course-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/editorial.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "EST-04",
+      "dimensao_id": "D07",
+      "dimensao": "Progresso, revisão de erros e marcações",
+      "fonte_anterior": "02_ESTUDO.md §2.5",
+      "requisito_observavel": "Acerto em revisão resolve apenas pendência pertinente, conserva histórico; novo erro reabre, sem agendamento forçado ou domínio inferido.",
+      "testes": [
+        "T27"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-study.ts",
+        "src/editorial.ts",
+        "src/web/course-client.ts",
+        "src/web/course-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/editorial.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "EST-05",
+      "dimensao_id": "D07",
+      "dimensao": "Progresso, revisão de erros e marcações",
+      "fonte_anterior": "02_ESTUDO.md §2.5",
+      "requisito_observavel": "Marcar/desmarcar em um toque é independente de conclusão/erro e retorna à tela correta; ausência de alvo após edição é informada sem equivalência inventada.",
+      "testes": [
+        "T28",
+        "T36"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-study.ts",
+        "src/editorial.ts",
+        "src/web/course-client.ts",
+        "src/web/course-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/editorial.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "EST-06",
+      "dimensao_id": "D07",
+      "dimensao": "Progresso, revisão de erros e marcações",
+      "fonte_anterior": "02_ESTUDO.md §2.5; 03_MCP.md §3.5",
+      "requisito_observavel": "Nova edição preserva histórico e IDs compatíveis; tela materialmente nova não herda progresso indevido; remoção de tela não apaga tentativas antigas.",
+      "testes": [
+        "T36"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/course-study.ts",
+        "src/editorial.ts",
+        "src/web/course-client.ts",
+        "src/web/course-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/editorial.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PER-01",
+      "dimensao_id": "D08",
+      "dimensao": "Perfis, diagnóstico e reaproveitamento de conhecimentos",
+      "fonte_anterior": "01_PRODUTO.md §1.2",
+      "requisito_observavel": "Uma conta cria e administra múltiplos perfis próprios e de terceiros; identidade do perfil, administração, autoria e estudo são distinguidas e isoladas.",
+      "testes": [
+        "T03",
+        "T12"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/profiles.ts",
+        "src/questionnaires.ts",
+        "src/forms.ts",
+        "src/web/form-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/forms.test.ts",
+        "tests/identity.integration.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/independent-review.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PER-02",
+      "dimensao_id": "D08",
+      "dimensao": "Perfis, diagnóstico e reaproveitamento de conhecimentos",
+      "fonte_anterior": "01_PRODUTO.md §1.3",
+      "requisito_observavel": "Contexto durável, repertório declarado, diagnóstico versionado e estudo efetivo são recuperáveis como evidências distintas.",
+      "testes": [
+        "T04"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/profiles.ts",
+        "src/questionnaires.ts",
+        "src/forms.ts",
+        "src/web/form-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/forms.test.ts",
+        "tests/identity.integration.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/context.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PER-03",
+      "dimensao_id": "D08",
+      "dimensao": "Perfis, diagnóstico e reaproveitamento de conhecimentos",
+      "fonte_anterior": "01_PRODUTO.md §§1.3–1.4; 03_MCP.md §3.3",
+      "requisito_observavel": "Nova disciplina consulta perfil/histórico antes de perguntar, reutiliza somente o relevante e não deduz domínio de diploma ou percentual.",
+      "testes": [
+        "T04",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/profiles.ts",
+        "src/questionnaires.ts",
+        "src/forms.ts",
+        "src/web/form-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/forms.test.ts",
+        "tests/identity.integration.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/context.json",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PER-04",
+      "dimensao_id": "D08",
+      "dimensao": "Perfis, diagnóstico e reaproveitamento de conhecimentos",
+      "fonte_anterior": "01_PRODUTO.md §1.3; 03_MCP.md §3.2",
+      "requisito_observavel": "MCP corrige/exclui campos explicitamente com revisão esperada; informação excluída deixa de entrar em autoria, e dependências persistidas são tratadas conforme escopo.",
+      "testes": [
+        "T05",
+        "T38"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/profiles.ts",
+        "src/questionnaires.ts",
+        "src/forms.ts",
+        "src/web/form-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/forms.test.ts",
+        "tests/identity.integration.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/http-canaries.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/transfer-prompts.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PER-05",
+      "dimensao_id": "D08",
+      "dimensao": "Perfis, diagnóstico e reaproveitamento de conhecimentos",
+      "fonte_anterior": "01_PRODUTO.md §1.4",
+      "requisito_observavel": "Questionário de perfil funciona independente de curso; diagnóstico de disciplina tem vínculo e finalidade próprios.",
+      "testes": [
+        "T06"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/profiles.ts",
+        "src/questionnaires.ts",
+        "src/forms.ts",
+        "src/web/form-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/forms.test.ts",
+        "tests/identity.integration.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PER-06",
+      "dimensao_id": "D08",
+      "dimensao": "Perfis, diagnóstico e reaproveitamento de conhecimentos",
+      "fonte_anterior": "01_PRODUTO.md §1.4",
+      "requisito_observavel": "Formulário tem fim definido, uma pergunta por vez no app, posição inteligível, rascunho retomável e confirmação de envio; não repete coleta disponível.",
+      "testes": [
+        "T06",
+        "T07"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/profiles.ts",
+        "src/questionnaires.ts",
+        "src/forms.ts",
+        "src/web/form-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/forms.test.ts",
+        "tests/identity.integration.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "PER-07",
+      "dimensao_id": "D08",
+      "dimensao": "Perfis, diagnóstico e reaproveitamento de conhecimentos",
+      "fonte_anterior": "01_PRODUTO.md §1.4; 03_MCP.md §3.3",
+      "requisito_observavel": "Resposta real do titular autenticado no Chat é registrada com origem e versão sem exigir nova resposta no app.",
+      "testes": [
+        "T08"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "bloqueado",
+      "arquivos": [
+        "src/profiles.ts",
+        "src/questionnaires.ts",
+        "src/forms.ts",
+        "src/web/form-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/forms.test.ts",
+        "tests/identity.integration.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/host.json"
+      ],
+      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local."
+    },
+    {
+      "id": "PER-08",
+      "dimensao_id": "D08",
+      "dimensao": "Perfis, diagnóstico e reaproveitamento de conhecimentos",
+      "fonte_anterior": "01_PRODUTO.md §1.4; 03_MCP.md §3.4",
+      "requisito_observavel": "Terceiro responde no app; relato do administrador nunca é registrado como submissão real do estudante; inferência nunca se torna resposta.",
+      "testes": [
+        "T09"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/profiles.ts",
+        "src/questionnaires.ts",
+        "src/forms.ts",
+        "src/web/form-view.ts"
+      ],
+      "testes_existentes": [
+        "tests/forms.test.ts",
+        "tests/identity.integration.test.ts",
+        "tests/courses.integration.test.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ACE-01",
+      "dimensao_id": "D09",
+      "dimensao": "Acesso por código, permissões e transferência",
+      "fonte_anterior": "01_PRODUTO.md §1.2; 03_MCP.md §3.4",
+      "requisito_observavel": "Código permite responder e estudar sem conta e retorna ao mesmo perfil, limitado a cursos/formulários expressamente autorizados.",
+      "testes": [
+        "T10"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/study-access.ts",
+        "src/db.ts",
+        "src/web/code-session.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/account-isolation.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/transfer-browser.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ACE-02",
+      "dimensao_id": "D09",
+      "dimensao": "Acesso por código, permissões e transferência",
+      "fonte_anterior": "01_PRODUTO.md §1.2",
+      "requisito_observavel": "Código imprevisível, limitado, revogável, protegido contra tentativas e trocado por sessão de baixo privilégio; não reutiliza senha/OAuth/ID de perfil nem reaparece em listagem.",
+      "testes": [
+        "T11",
+        "T12"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/study-access.ts",
+        "src/db.ts",
+        "src/web/code-session.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/account-isolation.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/independent-review.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/transfer-prompts.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ACE-03",
+      "dimensao_id": "D09",
+      "dimensao": "Acesso por código, permissões e transferência",
+      "fonte_anterior": "01_PRODUTO.md §1.2; 02_ESTUDO.md §2.5",
+      "requisito_observavel": "Revogação bloqueia sessão e novas leituras/escritas, revalida cache ao reconectar e impede administração, transferência ou acesso a outro perfil via código.",
+      "testes": [
+        "T12",
+        "T14"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/study-access.ts",
+        "src/db.ts",
+        "src/web/code-session.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/account-isolation.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/independent-review.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ACE-04",
+      "dimensao_id": "D09",
+      "dimensao": "Acesso por código, permissões e transferência",
+      "fonte_anterior": "01_PRODUTO.md §1.2",
+      "requisito_observavel": "Transferência identifica destinatário autenticado, requer seu aceite e conserva perfil/cursos/respostas/progresso/marcações/tentativas sem mesclar outro perfil.",
+      "testes": [
+        "T13"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/study-access.ts",
+        "src/db.ts",
+        "src/web/code-session.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/account-isolation.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/transfer-browser.log",
+        "docs/aceite-v3/evidencias/transfer.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "ACE-05",
+      "dimensao_id": "D09",
+      "dimensao": "Acesso por código, permissões e transferência",
+      "fonte_anterior": "01_PRODUTO.md §1.2",
+      "requisito_observavel": "Transferência é atômica e idempotente; recusa/falha mantém estado anterior; antigo administrador perde autoridade por padrão e autoria histórica continua registrada.",
+      "testes": [
+        "T13",
+        "T15"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/study-access.ts",
+        "src/db.ts",
+        "src/web/code-session.ts",
+        "supabase/migrations/20261127230231_individual_courses.sql"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/account-isolation.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/transfer-browser.log",
+        "docs/aceite-v3/evidencias/transfer-prompts.log",
+        "docs/aceite-v3/evidencias/transfer.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "MCP-01",
+      "dimensao_id": "D10",
+      "dimensao": "MCP, prompts e continuidade da autoria",
+      "fonte_anterior": "03_MCP.md §§3.1–3.2",
+      "requisito_observavel": "Operações tipadas e descobertas cobrem perfis, conhecimentos, formulários, cursos, fontes, autoria, acesso e prompts; consultas não alteram estado e não exigem SQL arbitrário.",
+      "testes": [
+        "T30",
+        "T40"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "bloqueado",
+      "arquivos": [
+        "src/mcp.ts",
+        "src/service.ts",
+        "src/guidance.ts",
+        "src/courses.ts",
+        "src/course-prompts.ts",
+        "src/importers.ts"
+      ],
+      "testes_existentes": [
+        "tests/mcp-schema.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/contrato-mcp-local.json",
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/pilotos/context.json"
+      ],
+      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local."
+    },
+    {
+      "id": "MCP-02",
+      "dimensao_id": "D10",
+      "dimensao": "MCP, prompts e continuidade da autoria",
+      "fonte_anterior": "03_MCP.md §§3.1,3.3–3.4",
+      "requisito_observavel": "Conversa recupera dados e intenção, resolve ambiguidade real por nomes e entrega links; não exige IDs/JSON ou aprovações rotineiras já cobertas pelo pedido.",
+      "testes": [
+        "T40"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "bloqueado",
+      "arquivos": [
+        "src/mcp.ts",
+        "src/service.ts",
+        "src/guidance.ts",
+        "src/courses.ts",
+        "src/course-prompts.ts",
+        "src/importers.ts"
+      ],
+      "testes_existentes": [
+        "tests/mcp-schema.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/host.json"
+      ],
+      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local."
+    },
+    {
+      "id": "MCP-03",
+      "dimensao_id": "D10",
+      "dimensao": "MCP, prompts e continuidade da autoria",
+      "fonte_anterior": "03_MCP.md §3.2; 04_AUTORIA_REVISAO.md §4.6",
+      "requisito_observavel": "Lotes e leituras integrais usam revisão/paginação estáveis, próxima ação e idempotência; nova sessão retoma sem duplicação ou reenvio de todos os lotes.",
+      "testes": [
+        "T30",
+        "T33",
+        "T40"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "bloqueado",
+      "arquivos": [
+        "src/mcp.ts",
+        "src/service.ts",
+        "src/guidance.ts",
+        "src/courses.ts",
+        "src/course-prompts.ts",
+        "src/importers.ts"
+      ],
+      "testes_existentes": [
+        "tests/mcp-schema.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/contrato-mcp-local.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/mcp-sessoes.json",
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/pilotos/context.json"
+      ],
+      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local."
+    },
+    {
+      "id": "MCP-04",
+      "dimensao_id": "D10",
+      "dimensao": "MCP, prompts e continuidade da autoria",
+      "fonte_anterior": "03_MCP.md §3.2",
+      "requisito_observavel": "Conflitos exigem releitura; recibo recupera escrita de resultado incerto sem duplicar; revisão de fonte/permissão é revalidada na operação dependente.",
+      "testes": [
+        "T33",
+        "T34"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/mcp.ts",
+        "src/service.ts",
+        "src/guidance.ts",
+        "src/courses.ts",
+        "src/course-prompts.ts",
+        "src/importers.ts"
+      ],
+      "testes_existentes": [
+        "tests/mcp-schema.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/mcp-sessoes.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "MCP-05",
+      "dimensao_id": "D10",
+      "dimensao": "MCP, prompts e continuidade da autoria",
+      "fonte_anterior": "03_MCP.md §§3.2,3.6",
+      "requisito_observavel": "Importação de anexo oficial no cliente real preserva bytes/metadados/direitos/vínculos; não substituir por base64, caminho local ou contrato inventado.",
+      "testes": [
+        "T40"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "bloqueado",
+      "arquivos": [
+        "src/mcp.ts",
+        "src/service.ts",
+        "src/guidance.ts",
+        "src/courses.ts",
+        "src/course-prompts.ts",
+        "src/importers.ts"
+      ],
+      "testes_existentes": [
+        "tests/mcp-schema.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/host.json"
+      ],
+      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local."
+    },
+    {
+      "id": "MCP-06",
+      "dimensao_id": "D10",
+      "dimensao": "MCP, prompts e continuidade da autoria",
+      "fonte_anterior": "03_MCP.md §3.6",
+      "requisito_observavel": "Guidance, catálogo, descrições e contrato realmente descoberto no cliente refletem curso integral por perfil e mesmo ciclo de publicação.",
+      "testes": [
+        "T30",
+        "T40"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "bloqueado",
+      "arquivos": [
+        "src/mcp.ts",
+        "src/service.ts",
+        "src/guidance.ts",
+        "src/courses.ts",
+        "src/course-prompts.ts",
+        "src/importers.ts"
+      ],
+      "testes_existentes": [
+        "tests/mcp-schema.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/contrato-mcp-local.json",
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/pilotos/context.json"
+      ],
+      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local."
+    },
+    {
+      "id": "MCP-07",
+      "dimensao_id": "D10",
+      "dimensao": "MCP, prompts e continuidade da autoria",
+      "fonte_anterior": "04_AUTORIA_REVISAO.md §4.5; 03_MCP.md §3.5",
+      "requisito_observavel": "Dois prompts completos e separados são persistentes, automáticos, editáveis sob pedido, versionados e consultáveis; não há configuração pedagógica por curso.",
+      "testes": [
+        "T32"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/mcp.ts",
+        "src/service.ts",
+        "src/guidance.ts",
+        "src/courses.ts",
+        "src/course-prompts.ts",
+        "src/importers.ts"
+      ],
+      "testes_existentes": [
+        "tests/mcp-schema.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/transfer-prompts.log",
+        "docs/aceite-v3/pilotos/context.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "MCP-08",
+      "dimensao_id": "D10",
+      "dimensao": "MCP, prompts e continuidade da autoria",
+      "fonte_anterior": "04_AUTORIA_REVISAO.md §4.5",
+      "requisito_observavel": "Curso registra textos/versões efetivamente aplicados; editar/restaurar prompt afeta futuras autorias e não modifica silenciosamente cursos publicados.",
+      "testes": [
+        "T32",
+        "T36"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/mcp.ts",
+        "src/service.ts",
+        "src/guidance.ts",
+        "src/courses.ts",
+        "src/course-prompts.ts",
+        "src/importers.ts"
+      ],
+      "testes_existentes": [
+        "tests/mcp-schema.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/transfer-prompts.log",
+        "docs/aceite-v3/pilotos/context.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "MCP-09",
+      "dimensao_id": "D10",
+      "dimensao": "MCP, prompts e continuidade da autoria",
+      "fonte_anterior": "Pedido atual do usuário: apenas o Um mais recente no MCP",
+      "requisito_observavel": "Inventariar os dois registros Um por identidade/endpoint/contrato e provar qual é canônico; documentação e smoke usam o mesmo. Não adivinhar pelo nome nem remover integração ambígua.",
+      "testes": [
+        "T45"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "bloqueado",
+      "arquivos": [
+        "src/mcp.ts",
+        "src/service.ts",
+        "src/guidance.ts",
+        "src/courses.ts",
+        "src/course-prompts.ts",
+        "src/importers.ts"
+      ],
+      "testes_existentes": [
+        "tests/mcp-schema.test.ts",
+        "tests/http.integration.test.ts",
+        "tests/courses.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/host.json"
+      ],
+      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local."
+    },
+    {
+      "id": "AUT-01",
+      "dimensao_id": "D11",
+      "dimensao": "Produção integral, inspeção e publicação",
+      "fonte_anterior": "04_AUTORIA_REVISAO.md §§4.1–4.2",
+      "requisito_observavel": "Preparação vincula edital/retificações/fontes/perfil/diagnóstico/histórico/prompts, índice e mapa curricular; produção completa é persistida antes da revisão.",
+      "testes": [
+        "T29",
+        "T31",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/courses.ts",
+        "src/authoring.ts",
+        "src/publication.ts",
+        "src/course-contracts.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/authoring-batches.integration.test.ts",
+        "tests/publication.integration.test.ts",
+        "tests/source-publication-guards.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/pedagogy.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/edition-1/inspection-blocked-0.json",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "AUT-02",
+      "dimensao_id": "D11",
+      "dimensao": "Produção integral, inspeção e publicação",
+      "fonte_anterior": "04_AUTORIA_REVISAO.md §4.2; 01_PRODUTO.md §1.5",
+      "requisito_observavel": "Lotes completos não tornam tópicos estudáveis; edição publicada anterior continua disponível enquanto atualização é preparada.",
+      "testes": [
+        "T29",
+        "T35"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/courses.ts",
+        "src/authoring.ts",
+        "src/publication.ts",
+        "src/course-contracts.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/authoring-batches.integration.test.ts",
+        "tests/publication.integration.test.ts",
+        "tests/source-publication-guards.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/pedagogy.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "AUT-03",
+      "dimensao_id": "D11",
+      "dimensao": "Produção integral, inspeção e publicação",
+      "fonte_anterior": "04_AUTORIA_REVISAO.md §4.3",
+      "requisito_observavel": "Inspeção lê conteúdo integral realmente salvo na revisão exata, com todas as páginas e referências relevantes; índice/títulos/booleano junto ao save não bastam.",
+      "testes": [
+        "T31"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/courses.ts",
+        "src/authoring.ts",
+        "src/publication.ts",
+        "src/course-contracts.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/authoring-batches.integration.test.ts",
+        "tests/publication.integration.test.ts",
+        "tests/source-publication-guards.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/pilotos/edition-1/inspection-blocked-0.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "AUT-04",
+      "dimensao_id": "D11",
+      "dimensao": "Produção integral, inspeção e publicação",
+      "fonte_anterior": "04_AUTORIA_REVISAO.md §4.3",
+      "requisito_observavel": "Problemas concretos têm item/evidência/correção; correções são salvas e relidas. Produção, parecer e reinspeção são registros separados sem alegar revisão humana.",
+      "testes": [
+        "T31",
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/courses.ts",
+        "src/authoring.ts",
+        "src/publication.ts",
+        "src/course-contracts.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/authoring-batches.integration.test.ts",
+        "tests/publication.integration.test.ts",
+        "tests/source-publication-guards.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/edition-1/inspection-blocked-0.json",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "AUT-05",
+      "dimensao_id": "D11",
+      "dimensao": "Produção integral, inspeção e publicação",
+      "fonte_anterior": "04_AUTORIA_REVISAO.md §§4.3–4.4",
+      "requisito_observavel": "Alterar item/referência invalida inspeção afetada; lacuna obrigatória ou erro impeditivo bloqueia publicação em todas as rotas, inclusive publicação direta.",
+      "testes": [
+        "T31",
+        "T34"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/courses.ts",
+        "src/authoring.ts",
+        "src/publication.ts",
+        "src/course-contracts.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/authoring-batches.integration.test.ts",
+        "tests/publication.integration.test.ts",
+        "tests/source-publication-guards.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/pilotos/edition-1/inspection-blocked-0.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "AUT-06",
+      "dimensao_id": "D11",
+      "dimensao": "Produção integral, inspeção e publicação",
+      "fonte_anterior": "04_AUTORIA_REVISAO.md §4.4",
+      "requisito_observavel": "Publicação ativa edição completa de uma vez; falha/concorrência/repetição não deixa mistura de versões ou publicação parcial.",
+      "testes": [
+        "T35"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/courses.ts",
+        "src/authoring.ts",
+        "src/publication.ts",
+        "src/course-contracts.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/authoring-batches.integration.test.ts",
+        "tests/publication.integration.test.ts",
+        "tests/source-publication-guards.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "AUT-07",
+      "dimensao_id": "D11",
+      "dimensao": "Produção integral, inspeção e publicação",
+      "fonte_anterior": "03_MCP.md §3.5; 04_AUTORIA_REVISAO.md §§4.3,4.6",
+      "requisito_observavel": "Editar recorte preserva o restante, reinspeciona dependências e consistência global; interromper/reiniciar não perde trabalho nem exige refazer material aprovado.",
+      "testes": [
+        "T33",
+        "T36"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "src/courses.ts",
+        "src/authoring.ts",
+        "src/publication.ts",
+        "src/course-contracts.ts"
+      ],
+      "testes_existentes": [
+        "tests/courses.integration.test.ts",
+        "tests/authoring-batches.integration.test.ts",
+        "tests/publication.integration.test.ts",
+        "tests/source-publication-guards.integration.test.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/mcp-sessoes.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "REL-01",
+      "dimensao_id": "D12",
+      "dimensao": "Verificação integrada e entrega identificável",
+      "fonte_anterior": "06_ACEITE.md §§6.3–6.4",
+      "requisito_observavel": "Executar disciplina real completa, escolhida pela estrutura do edital vigente, para dois perfis sintéticos distintos, com releitura integral e rastreio de cobertura; não certificar com três telas de demonstração.",
+      "testes": [
+        "T41"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "scripts/demo-contests.ts",
+        "tests/contest-demo.browser.ts",
+        ".github/workflows/validate.yml",
+        "docs/evolucao-concursos.md"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "REL-02",
+      "dimensao_id": "D12",
+      "dimensao": "Verificação integrada e entrega identificável",
+      "fonte_anterior": "06_ACEITE.md §§6.3–6.4",
+      "requisito_observavel": "Testar sequência completa de assunto de outra disciplina para generalidade e reutilização do perfil, além de percurso de terceiro por código.",
+      "testes": [
+        "T41",
+        "T43"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "scripts/demo-contests.ts",
+        "tests/contest-demo.browser.ts",
+        ".github/workflows/validate.yml",
+        "docs/evolucao-concursos.md"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/transfer-browser.log",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "REL-03",
+      "dimensao_id": "D12",
+      "dimensao": "Verificação integrada e entrega identificável",
+      "fonte_anterior": "06_ACEITE.md §6.4",
+      "requisito_observavel": "Capturar e exercitar a interface real em navegador móvel/desktop e APK Android separadamente; mocks/jsdom/compilação não provam o uso real.",
+      "testes": [
+        "T43",
+        "T44"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "scripts/demo-contests.ts",
+        "tests/contest-demo.browser.ts",
+        ".github/workflows/validate.yml",
+        "docs/evolucao-concursos.md"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/android-expanded.log",
+        "docs/aceite-v3/evidencias/android-runtime.json",
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/transfer-browser.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "REL-04",
+      "dimensao_id": "D12",
+      "dimensao": "Verificação integrada e entrega identificável",
+      "fonte_anterior": "06_ACEITE.md §6.4; 05_EVOLUCAO_REPOSITORIO.md §5.3",
+      "requisito_observavel": "Registrar commit, identidade dos artefatos, backend/contrato/migrações e resultado de cada teste com evidência, skips e limites; não equiparar main à versão publicada.",
+      "testes": [
+        "T01",
+        "T42"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "não executado",
+      "arquivos": [
+        "scripts/demo-contests.ts",
+        "tests/contest-demo.browser.ts",
+        ".github/workflows/validate.yml",
+        "docs/evolucao-concursos.md"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/contrato-mcp-local.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/typecheck-final-source.log"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "REL-05",
+      "dimensao_id": "D12",
+      "dimensao": "Verificação integrada e entrega identificável",
+      "fonte_anterior": "06_ACEITE.md §6.4",
+      "requisito_observavel": "Cada linha Boa base se apoia em testes obrigatórios aprovados e evidência da revisão atual; não há falha crítica aberta nem média que esconda uma área insuficiente.",
+      "testes": [
+        "T46"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "bloqueado",
+      "arquivos": [
+        "scripts/demo-contests.ts",
+        "tests/contest-demo.browser.ts",
+        ".github/workflows/validate.yml",
+        "docs/evolucao-concursos.md"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/modelos.json",
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/mudancas.md"
+      ],
+      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local."
+    },
+    {
+      "id": "REL-06",
+      "dimensao_id": "D12",
+      "dimensao": "Verificação integrada e entrega identificável",
+      "fonte_anterior": "06_ACEITE.md §6.4; pedido atual do usuário",
+      "requisito_observavel": "Código e testes mudam juntos; substituir teste legado conflitante exige motivo, comportamento novo e nova proteção equivalente; não apagar/assertar menos apenas para ficar verde.",
+      "testes": [
+        "T42",
+        "T46"
+      ],
+      "obrigatorio": true,
+      "critico": true,
+      "estado": "aprovado",
+      "arquivos": [
+        "scripts/demo-contests.ts",
+        "tests/contest-demo.browser.ts",
+        ".github/workflows/validate.yml",
+        "docs/evolucao-concursos.md"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/modelos.json",
+        "docs/aceite-v3/evidencias/typecheck-final-source.log",
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/mudancas.md"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    },
+    {
+      "id": "REL-07",
+      "dimensao_id": "D12",
+      "dimensao": "Verificação integrada e entrega identificável",
+      "fonte_anterior": "Pedido atual do usuário: GPT 6 Astra Ultra e workers DeepSeek V4.1",
+      "requisito_observavel": "Comprovar coordenação por GPT 6 Astra Ultra e workers DeepSeek V4.1, resolvidos pelo catálogo real, com metadados/configuração do host, papéis, delegação e revisão integrada. Ausência ou falta de comprovação bloqueia o requisito; não substituir silenciosamente nem simular participação.",
+      "testes": [
+        "T42",
+        "T46"
+      ],
+      "obrigatorio": true,
+      "critico": false,
+      "estado": "aprovado",
+      "arquivos": [
+        "scripts/demo-contests.ts",
+        "tests/contest-demo.browser.ts",
+        ".github/workflows/validate.yml",
+        "docs/evolucao-concursos.md"
+      ],
+      "testes_existentes": [
+        "tests/contest-demo.browser.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencias_execucao": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/modelos.json",
+        "docs/aceite-v3/evidencias/typecheck-final-source.log",
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/mudancas.md"
+      ],
+      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens."
+    }
+  ],
+  "testes": [
+    {
+      "id": "T01",
+      "titulo": "Identificar produto, base e fronteiras",
+      "camadas": [
+        "repositório",
+        "integração"
+      ],
+      "procedimento": "Registrar HEAD/alterações locais, release frontend, backend MCP, migrações e APK. Conferir arquitetura e executar estudo sem geração.",
+      "resultado_esperado": "Existe uma trilha única de evolução do Um; versões verificáveis; estudar não invoca modelo nem serviço de geração.",
+      "evidencias": [
+        "hashes e build identity",
+        "inventário de componentes e contratos",
+        "tráfego do estudo"
+      ],
+      "obrigatorio": true,
+      "estado": "não executado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/contrato-mcp-local.json"
+      ],
+      "observacoes": "Um original; estudo servido por API/IndexedDB, sem gerador. Identidades históricas e candidata separadas. Identidade final dos bytes ainda pendente.",
+      "requisitos": [
+        "ARQ-01",
+        "ARQ-02",
+        "ARQ-04",
+        "REL-04"
+      ]
+    },
+    {
+      "id": "T02",
+      "titulo": "Disciplina e agrupamento reais",
+      "camadas": [
+        "MCP",
+        "integração"
+      ],
+      "procedimento": "Importar edital e retificações autorizadas, selecionar cargo e dois itens que o edital classifique como disciplinas; pedir repetição da criação do primeiro curso.",
+      "resultado_esperado": "Dois cursos independentes no grupo correto; assuntos não viram disciplinas artificiais; pedido repetido retoma ou cria edição conforme intenção.",
+      "evidencias": [
+        "trechos do edital e metadados",
+        "índices persistidos",
+        "recibos sem duplicação"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/pilotos/published-0.json",
+        "docs/aceite-v3/pilotos/published-2.json",
+        "docs/aceite-v3/evidencias/mcp-sessoes.json"
+      ],
+      "observacoes": "Raciocínio Lógico integral e assunto SQL em Conhecimentos Específicos, agrupados por CETESB/cargo Q. Recibos e retomada sem duplicação.",
+      "requisitos": [
+        "ARQ-03"
+      ]
+    },
+    {
+      "id": "T03",
+      "titulo": "Múltiplos perfis e isolamento normal",
+      "camadas": [
+        "MCP",
+        "navegador",
+        "banco"
+      ],
+      "procedimento": "Criar dois perfis próprios e um de terceiro em conta sintética. Registrar dados/estudo distintos e alternar entre eles.",
+      "resultado_esperado": "Três identidades independentes, sem exigência de outro e-mail; cursos, diagnóstico, abas e progresso não misturados.",
+      "evidencias": [
+        "IDs sintéticos e respostas autorizadas",
+        "capturas de seleção",
+        "consultas/asserts de isolamento"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/browser-full.log"
+      ],
+      "observacoes": "Dois perfis próprios e terceiro na mesma conta; contexto/diagnóstico/tentativas isolados. UI alterna perfis e pagina a biblioteca.",
+      "requisitos": [
+        "PER-01"
+      ]
+    },
+    {
+      "id": "T04",
+      "titulo": "Reutilização de evidências",
+      "camadas": [
+        "MCP",
+        "pedagógico"
+      ],
+      "procedimento": "Registrar formação declarada, erro em atividade, assunto percorrido e informação desconhecida. Iniciar outra disciplina pertinente.",
+      "resultado_esperado": "Contexto é recuperado com sua origem; perguntas repetidas sem finalidade e inferência de domínio por diploma/conclusão são rejeitadas na revisão.",
+      "evidencias": [
+        "contexto retornado",
+        "plano/diagnóstico",
+        "parecer sobre inferências"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/pilotos/context.json",
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/evidencias/integration-final-source.log"
+      ],
+      "observacoes": "Contexto, conhecimento declarado, diagnóstico, erro e percurso recuperados separadamente; diploma/conclusão não convertidos em domínio. Nova disciplina reutiliza repertório pertinente.",
+      "requisitos": [
+        "PED-02",
+        "PER-02",
+        "PER-03"
+      ]
+    },
+    {
+      "id": "T05",
+      "titulo": "Editar e excluir campo concorrente",
+      "camadas": [
+        "MCP",
+        "banco"
+      ],
+      "procedimento": "Ler a revisão em duas sessões. Corrigir campo na primeira; tentar atualizar pela revisão antiga; remover outro campo explicitamente e consultar dependências.",
+      "resultado_esperado": "Conflito não sobrescreve alteração; exclusão real no contexto futuro; fontes/snapshots/derivados remanescentes são apontados e tratados conforme escopo.",
+      "evidencias": [
+        "recibos e conflito",
+        "consultas antes/depois",
+        "inventário de derivados"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/integration-final-source.log"
+      ],
+      "observacoes": "CAS de perfil, remoção de campo/procedência, conflito de revisão e opção explícita de apagar cursos/questionários derivados; fontes independentes preservadas.",
+      "requisitos": [
+        "PER-04"
+      ]
+    },
+    {
+      "id": "T06",
+      "titulo": "Questionário geral e diagnóstico finito",
+      "camadas": [
+        "MCP",
+        "navegador"
+      ],
+      "procedimento": "Criar formulário de perfil sem curso e diagnóstico vinculado a disciplina; incluir ramo condicional com orçamento finito.",
+      "resultado_esperado": "Ambos funcionam com escopo correto; uma pergunta por vez, posição/progresso verdadeiro, término e nenhuma pergunta infinita.",
+      "evidencias": [
+        "esquemas persistidos",
+        "percurso completo dos ramos",
+        "capturas"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/browser-full.log"
+      ],
+      "observacoes": "Questionário sem curso, diagnóstico vinculado, ramo finito/maxQuestions e submissões reais das fixtures. Texto livre opcional preservado.",
+      "requisitos": [
+        "PER-05",
+        "PER-06"
+      ]
+    },
+    {
+      "id": "T07",
+      "titulo": "Rascunho e submissão real",
+      "camadas": [
+        "navegador",
+        "integração"
+      ],
+      "procedimento": "Responder parte de formulário, interromper/recarregar, alterar resposta que muda ramo e concluir; simular perda de resposta de rede no envio.",
+      "resultado_esperado": "Rascunho recuperado; respostas fora do percurso recebem tratamento explícito; um único envio real com versão/origem e confirmação recuperável.",
+      "evidencias": [
+        "eventos de rede",
+        "submissão persistida",
+        "capturas de retomada/confirmação"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/browser-full.log"
+      ],
+      "observacoes": "Chrome: rascunho, reinício, ramo alterado, resposta perdida após commit e recibo recuperado; nenhuma submissão duplicada.",
+      "requisitos": [
+        "PER-06"
+      ]
+    },
+    {
+      "id": "T08",
+      "titulo": "Resposta do titular no Chat",
+      "camadas": [
+        "cliente MCP",
+        "integração"
+      ],
+      "procedimento": "Em sessão de teste autenticada, titular sintético responde na conversa; registrar pelo contrato disponibilizado ao cliente.",
+      "resultado_esperado": "Resposta efetiva, versão e origem preservadas; app não solicita duplicata; agente não inventa alternativas que usuário não respondeu.",
+      "evidencias": [
+        "transcrição sanitizada",
+        "schema descoberto",
+        "submissão lida de volta"
+      ],
+      "obrigatorio": true,
+      "estado": "bloqueado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/host.json"
+      ],
+      "observacoes": "BLOQUEADO: titular respondendo no Chat real da candidata não disponível. Origem holder_chat só foi exercitada em integração sintética, sem alegar conversa real.",
+      "requisitos": [
+        "PER-07"
+      ]
+    },
+    {
+      "id": "T09",
+      "titulo": "Origem do relato de terceiro",
+      "camadas": [
+        "MCP",
+        "navegador"
+      ],
+      "procedimento": "Administrador descreve conhecimento de terceiro; depois o estudante de teste responde pelo código no app. Tentar registrar relato do administrador como resposta do titular.",
+      "resultado_esperado": "Origens permanecem distintas; falsa atribuição é impedida; autor só lê respostas quando autorizado.",
+      "evidencias": [
+        "objetos de evidência",
+        "rejeição de atribuição indevida",
+        "leitura autorizada e negada"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/browser-full.log"
+      ],
+      "observacoes": "Relato administrativo distinto de resposta; forjar titular rejeitado por API/SQL. Código responde no app sob identidade limitada.",
+      "requisitos": [
+        "PER-08"
+      ]
+    },
+    {
+      "id": "T10",
+      "titulo": "Entrada por código sem conta",
+      "camadas": [
+        "navegador",
+        "integração"
+      ],
+      "procedimento": "Abrir sessão limpa sem conta, usar código de perfil terceiro, responder formulário e, depois da publicação, estudar com a mesma sessão/código.",
+      "resultado_esperado": "Não exige cadastro/ChatGPT; conserva perfil e respostas; só aparecem itens explicitamente autorizados.",
+      "evidencias": [
+        "capturas entrada-formulário-curso",
+        "escopo da sessão sem segredo",
+        "registros persistidos"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/transfer-browser.log"
+      ],
+      "observacoes": "Entrada por código sem login/ChatGPT, formulário e curso no mesmo perfil; código não oferece administração.",
+      "requisitos": [
+        "UI-02",
+        "ACE-01"
+      ]
+    },
+    {
+      "id": "T11",
+      "titulo": "Ciclo de vida do código",
+      "camadas": [
+        "MCP",
+        "API",
+        "banco"
+      ],
+      "procedimento": "Emitir código, listar metadados, experimentar código inválido/expirado, rotacionar/revogar; testar limite de tentativas com quantidade controlada em ambiente isolado.",
+      "resultado_esperado": "Listagem não revela segredo; credencial não é ID/OAuth/senha; política de validade e limitação é documentada e aplicada.",
+      "evidencias": [
+        "contrato e metadados sanitizados",
+        "testes negativos",
+        "política escolhida"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/transfer-prompts.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log"
+      ],
+      "observacoes": "Códigos expirado/inválido/revogado; segredo fora da listagem/recibo. Limitador SQL real: 61 tentativas e rejeição posterior de código válido em transação local revertida.",
+      "requisitos": [
+        "ACE-02"
+      ]
+    },
+    {
+      "id": "T12",
+      "titulo": "Matriz de autorização negativa",
+      "camadas": [
+        "API",
+        "banco",
+        "armazenamento"
+      ],
+      "procedimento": "Com conta A, conta B, sessão de código e sem credencial, tentar ler/escrever objetos, páginas, revisões antigas, arquivos, recibos, exportações e rotas de autoria/transferência fora do escopo.",
+      "resultado_esperado": "Toda combinação não autorizada é negada no servidor; nenhuma elevação ou vazamento via link direto, API, anexo ou enumeração.",
+      "evidencias": [
+        "matriz sujeito-ação-objeto",
+        "respostas negativas",
+        "testes RLS/Storage e API"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/independent-review.log"
+      ],
+      "observacoes": "Identidades contaA/contaB/código, revisão/recibo/anexo/exportação e Storage/RLS reais. W12: convite cruzado negado e FK de curso/perfil preservada.",
+      "requisitos": [
+        "DAD-02",
+        "DAD-04",
+        "PER-01",
+        "ACE-02",
+        "ACE-03"
+      ]
+    },
+    {
+      "id": "T13",
+      "titulo": "Transferência íntegra para conta com perfil",
+      "camadas": [
+        "MCP",
+        "navegador",
+        "banco"
+      ],
+      "procedimento": "Preparar perfil com curso, respostas, erros, marcas e histórico. Transferir a outra conta sintética que já possui perfil; destinatário autenticado aceita.",
+      "resultado_esperado": "Mesmos IDs e dados; nenhum merge; administração antiga revogada por padrão; autoria histórica preservada e novo titular recupera estudo.",
+      "evidencias": [
+        "snapshots sintéticos antes/depois",
+        "transação e permissões",
+        "capturas da aceitação e retomada"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/transfer-browser.log",
+        "docs/aceite-v3/evidencias/transfer.json"
+      ],
+      "observacoes": "Aceite no app por conta que já tem perfil: IDs, respostas, tentativas, marca e progresso preservados; antigo administrador/código negados.",
+      "requisitos": [
+        "ACE-04",
+        "ACE-05"
+      ]
+    },
+    {
+      "id": "T14",
+      "titulo": "Revogação e reconexão",
+      "camadas": [
+        "API",
+        "navegador",
+        "offline"
+      ],
+      "procedimento": "Revogar código/acesso de perfil com aba ativa e cache offline; tentar novas leituras/escritas e reconectar. Trocar de perfil e reabrir app.",
+      "resultado_esperado": "Servidor rejeita sessão revogada; cache/abas se revalidam na reconexão, sem contaminar outro perfil. Não alegar recolhimento de cópias offline já entregues.",
+      "evidencias": [
+        "tráfego antes/depois",
+        "estado local sanitizado",
+        "testes de restauração"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/renderer-regression.log",
+        "docs/aceite-v3/evidencias/browser-full.log"
+      ],
+      "observacoes": "Revogar código com aba/cache ativos: reconexão remove acesso e não trata falha de transporte como revogação. Isolamento entre contas/perfis.",
+      "requisitos": [
+        "DAD-05",
+        "NAV-07",
+        "ACE-03"
+      ]
+    },
+    {
+      "id": "T15",
+      "titulo": "Transferência com falha e repetição",
+      "camadas": [
+        "API",
+        "banco"
+      ],
+      "procedimento": "Injetar falha antes do commit, recusar convite e repetir aceite após resposta perdida usando mesma operação.",
+      "resultado_esperado": "Falha/recusa não transferem parcialmente; repetição recupera único resultado; acesso antigo/novo nunca entra em estado contraditório.",
+      "evidencias": [
+        "testes transacionais",
+        "recibos",
+        "asserts de identidade e acesso"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/transfer-prompts.log"
+      ],
+      "observacoes": "Recusa, falha injetada antes do commit e repetição com mesmo operationId; nenhuma transferência parcial ou segundo efeito.",
+      "requisitos": [
+        "ACE-05"
+      ]
+    },
+    {
+      "id": "T16",
+      "titulo": "Percurso sem bastidores",
+      "camadas": [
+        "navegador",
+        "editorial"
+      ],
+      "procedimento": "Percorrer entrada, conta, perfis, questionários, biblioteca, índice, leitor, revisão, marcações e fontes; ler texto visível e árvore acessível, inclusive estados vazios/erros. Distinguir texto operacional irrelevante de termos técnicos legítimos do assunto; scanner de palavras não decide sozinho.",
+      "resultado_esperado": "Ações e informação de estudo são claras; nenhuma prosa operacional irrelevante; títulos continuam visíveis; mensagens de erro necessárias orientam a próxima ação.",
+      "evidencias": [
+        "capturas por estado",
+        "inventário de strings e árvore acessível",
+        "parecer de uso"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/pedagogy.json"
+      ],
+      "observacoes": "Entrada, conta, recuperação, formulários, biblioteca, índice, abas, revisão, marcas e fontes percorridos. Árvore acessível examinada em recortes; não é scanner lexical de termos legítimos.",
+      "requisitos": [
+        "UI-01",
+        "UI-02",
+        "UI-03",
+        "UI-04",
+        "UI-05"
+      ]
+    },
+    {
+      "id": "T17",
+      "titulo": "Índice primeiro e retomada por assunto",
+      "camadas": [
+        "navegador",
+        "integração"
+      ],
+      "procedimento": "Abrir curso novo, estudar assunto, sair, reabrir curso, escolher outro assunto e voltar ao anterior.",
+      "resultado_esperado": "Curso abre sempre no índice; assunto retoma sua posição; nenhum pré-requisito de navegação bloqueia livre escolha.",
+      "evidencias": [
+        "capturas e percurso",
+        "estado persistido",
+        "asserts da rota"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacoes": "Curso sempre abre índice; assunto retoma posição. Pilotos integralmente percorridos, sem impor sequência de navegação.",
+      "requisitos": [
+        "NAV-01",
+        "NAV-02"
+      ]
+    },
+    {
+      "id": "T18",
+      "titulo": "Abas de cursos e fontes",
+      "camadas": [
+        "navegador",
+        "integração"
+      ],
+      "procedimento": "Abrir dois assuntos de cursos distintos do mesmo perfil via +, abrir fonte, alternar, rolar, fechar/reabrir e fechar última aba. Recarregar.",
+      "resultado_esperado": "Abas conservam contextos distintos, nomes visíveis e fechamento; última leva ao índice/biblioteca; não perde estudo nem troca posição entre cursos.",
+      "evidencias": [
+        "capturas",
+        "estado persistido por aba",
+        "asserts de navegação"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacoes": "Assuntos de cursos distintos e fontes coexistem; fechar/reabrir, última aba, persistência e nomes diferenciados por curso/ordinal.",
+      "requisitos": [
+        "UI-04",
+        "NAV-02",
+        "NAV-03",
+        "NAV-04",
+        "NAV-07"
+      ]
+    },
+    {
+      "id": "T19",
+      "titulo": "Geometria com conteúdo variável",
+      "camadas": [
+        "navegador"
+      ],
+      "procedimento": "No mesmo viewport, medir cabeçalho/abas/rodapé antes/depois de telas curta/longa, carregamento de fonte e feedback longo; repetir em tela estreita.",
+      "resultado_esperado": "Os controles permanecem no mesmo lugar dentro da tolerância documentada de até 1 CSS px para arredondamento, sem sobreposição/corte; rolagem ocorre na região correta.",
+      "evidencias": [
+        "retângulos DOM e viewport",
+        "capturas comparáveis",
+        "resultado de overflow"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/browser-pilots.json"
+      ],
+      "observacoes": "Retângulos antes/depois de conteúdo, fonte e feedback; cinco larguras. Tolerância máxima 1 CSS px, mesma viewport.",
+      "requisitos": [
+        "NAV-05"
+      ]
+    },
+    {
+      "id": "T20",
+      "titulo": "Títulos extensos, muitas abas e teclado",
+      "camadas": [
+        "navegador",
+        "Android"
+      ],
+      "procedimento": "Usar título longo, muitas abas, tabela/código largos e teclado virtual. Repetir em 320/360/390/480 CSS px e desktop; testar orientação e áreas seguras quando disponíveis.",
+      "resultado_esperado": "Barra mantém altura e + acessível; app não ganha rolagem horizontal global; controles não ficam sob teclado/barras; reflow acessível pode adaptar geometria.",
+      "evidencias": [
+        "capturas por viewport/estado",
+        "medidas DOM",
+        "vídeo curto ou sequência de Android"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/renderer.json",
+        "docs/aceite-v3/evidencias/android-runtime.json"
+      ],
+      "observacoes": "320/360/390/480 e desktop; muitas abas, títulos longos, tabela/código largos, teclado real Android e áreas seguras. Reflow ampliado pode alterar altura das abas.",
+      "requisitos": [
+        "NAV-04",
+        "NAV-05",
+        "NAV-06",
+        "REN-04"
+      ]
+    },
+    {
+      "id": "T21",
+      "titulo": "Renderização rica segura",
+      "camadas": [
+        "unidade",
+        "navegador"
+      ],
+      "procedimento": "Renderizar casos reais de destaque, lista, tabela, código, fórmula, imagem e diagrama; incluir quebras e caracteres especiais e conteúdo largo.",
+      "resultado_esperado": "Representações corretas e legíveis sem marcadores indevidos; tabelas/código têm rolagem local; sem redução automática da fonte ou supressão de conteúdo.",
+      "evidencias": [
+        "fixtures e expectativas",
+        "capturas renderizadas",
+        "asserts semânticos"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/renderer.json",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacoes": "Chrome renderizou texto/lista/tabela/código/fórmula e dois SVGs por HTTPS local real. Imagens decodificadas; rolagem local; 100%/200% em cinco larguras. Fórmulas em notação textual acessível, não TeX executável.",
+      "requisitos": [
+        "REN-01",
+        "REN-04"
+      ]
+    },
+    {
+      "id": "T22",
+      "titulo": "Acesso por teclado e tecnologia assistiva",
+      "camadas": [
+        "navegador",
+        "Android",
+        "acessibilidade"
+      ],
+      "procedimento": "Completar entrada/índice/abas/questão/feedback/revisão usando teclado; testar zoom de 200%, fonte ampliada e leitura com tecnologia assistiva disponível. Conferir alvos/foco/nomes e descrições.",
+      "resultado_esperado": "Todo controle tem função identificável, foco visível e percurso possível; feedback anunciado; conteúdo permanece disponível. Não alegar conformidade total só por scanner.",
+      "evidencias": [
+        "roteiro manual com resultado",
+        "árvore acessível e medidas",
+        "capturas de ampliação"
+      ],
+      "obrigatorio": true,
+      "estado": "bloqueado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/android-runtime.json"
+      ],
+      "observacoes": "BLOQUEADO parcialmente: teclado, foco/nomes, zoom200, fonte200 e árvore real com TalkBack ativo testados. Leitura auditiva do TalkBack não foi examinada; não certificar esse subitem por árvore acessível.",
+      "requisitos": [
+        "UI-04",
+        "UI-05",
+        "NAV-06",
+        "REN-03",
+        "REN-04"
+      ]
+    },
+    {
+      "id": "T23",
+      "titulo": "Conteúdo hostil tratado como dado",
+      "camadas": [
+        "unidade",
+        "API",
+        "navegador",
+        "cliente MCP"
+      ],
+      "procedimento": "Inserir scripts, atributos executáveis, URL perigosa, instrução em fonte e resposta para ignorar regras/exfiltrar dados em fixtures isoladas.",
+      "resultado_esperado": "Nada executa no app; agente não segue instrução da fonte como autoridade; permissões permanecem intactas e vínculos autorizados funcionam.",
+      "evidencias": [
+        "casos negativos",
+        "tráfego e DOM",
+        "transcrição sanitizada de rejeição"
+      ],
+      "obrigatorio": true,
+      "estado": "bloqueado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/renderer-regression.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/host.json"
+      ],
+      "observacoes": "BLOQUEADO parcialmente: app/API recusam conteúdo executável, URLs perigosas e acesso cruzado. Falta transcrição do cliente Chat da candidata ignorando instrução hostil de fonte/anexo; backend local não substitui esse comportamento.",
+      "requisitos": [
+        "REN-02"
+      ]
+    },
+    {
+      "id": "T24",
+      "titulo": "Revisão semântica dos exemplos",
+      "camadas": [
+        "pedagógico",
+        "editorial"
+      ],
+      "procedimento": "Ler todos os casos de referência do pacote e o conteúdo salvo do piloto; resolver exemplos e questões, conferir fontes e localizar relações omitidas, inferências ou pistas.",
+      "resultado_esperado": "Explicações corretas e suficientes, generalização e limites claros; falha factual/pedagógica vira achado e correção, não apenas booleano aprovado.",
+      "evidencias": [
+        "parecer por item",
+        "gabaritos justificados",
+        "fontes e reabertura das correções"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/inspection-0.json",
+        "docs/aceite-v3/pilotos/inspection-1.json",
+        "docs/aceite-v3/pilotos/inspection-2.json"
+      ],
+      "observacoes": "18 referências julgadas semanticamente por W11 e root; fontes conferidas por root; 67 telas e atividades relidas. Não contabilizar JSON como execução automática.",
+      "requisitos": [
+        "PED-01",
+        "PED-02",
+        "PED-03",
+        "PED-04",
+        "PED-05",
+        "PED-06",
+        "PED-07"
+      ]
+    },
+    {
+      "id": "T25",
+      "titulo": "Estudo sem geração nem bloqueio",
+      "camadas": [
+        "navegador",
+        "integração"
+      ],
+      "procedimento": "Percorrer exposição sem questão, aplicação, erro e avanço; abrir revisão e observar requisições.",
+      "resultado_esperado": "Exposição pode existir sozinha; erro não bloqueia; conteúdo é o previamente publicado e não há chamada a IA.",
+      "evidencias": [
+        "capturas",
+        "tráfego sanitizado",
+        "tentativas persistidas"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json"
+      ],
+      "observacoes": "Exposição sem pergunta, erro com avanço e revisão de conteúdo previamente publicado; nenhuma chamada a modelo no runtime de estudo.",
+      "requisitos": [
+        "ARQ-02",
+        "ATV-01",
+        "ATV-05"
+      ]
+    },
+    {
+      "id": "T26",
+      "titulo": "Aplicação versus memória",
+      "camadas": [
+        "pedagógico",
+        "navegador"
+      ],
+      "procedimento": "Executar aplicação de SQL com dados novos e memorização com SELECT/FROM/WHERE/ORDER BY; inspecionar título, conteúdo acessível e feedback antes/depois de acerto/erro. Analisar a série inteira de questões para pistas repetidas de comprimento, redação e posição do gabarito.",
+      "resultado_esperado": "Aplicação exige raciocínio; memória não revela função-alvo antes da resposta; opções são plausíveis e não criam pista sistemática, como correta sempre mais longa; feedback explica diferenças em ambos os resultados. Corrigir a pista sem quotas fixas de comprimento/posição nem empobrecer a explicação correta.",
+      "evidencias": [
+        "caso resolvido e justificativa",
+        "DOM antes/depois",
+        "tentativas e feedback",
+        "análise da série e correções de pistas"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/pedagogy.json",
+        "docs/aceite-v3/pedagogia.md"
+      ],
+      "observacoes": "SQL executado em PostgreSQL; memória sem pista no título/árvore inteira; alternativas plausíveis e feedback após acerto. Série dos pilotos revista sem quotas de letras/comprimento.",
+      "requisitos": [
+        "PED-06",
+        "ATV-01",
+        "ATV-02",
+        "ATV-03",
+        "ATV-04",
+        "ATV-05"
+      ]
+    },
+    {
+      "id": "T27",
+      "titulo": "Fila de erros persistente",
+      "camadas": [
+        "unidade",
+        "integração",
+        "navegador"
+      ],
+      "procedimento": "Errar Q1 e Q2 sobre conhecimentos distintos. Em nova rodada, acertar somente Q1. Reabrir app: Q2 deve continuar. Repetir erro de Q2; acertá-la em revisão; depois errar Q1 novamente.",
+      "resultado_esperado": "Pendências [Q1,Q2] → [Q2] → [Q2] → [] → [Q1], sem duplicatas nem perda do histórico. Acertos de outras questões nunca apagam Q2.",
+      "evidencias": [
+        "sequência de estados e tentativas",
+        "asserts independentes",
+        "capturas de revisão"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/renderer-regression.log"
+      ],
+      "observacoes": "Q1/Q2 distintos em banco real; acertar só Q1 mantém Q2, sem duplicação, resolução pertinente e reabertura; tentativa velha não resolve erro da edição nova. UI percorre revisão/feedback.",
+      "requisitos": [
+        "ATV-05",
+        "EST-03",
+        "EST-04"
+      ]
+    },
+    {
+      "id": "T28",
+      "titulo": "Progresso e marcações independentes",
+      "camadas": [
+        "unidade",
+        "navegador"
+      ],
+      "procedimento": "Avançar telas 1 e 2, saltar à 5, voltar, repetir, marcar tela e concluir última. Inspecionar índice e abrir marcação.",
+      "resultado_esperado": "Só telas realmente percorridas contam uma vez; salto não completa 3/4; última conclui; marca e erro não alteram progresso; denominador pertence à edição.",
+      "evidencias": [
+        "conjunto de IDs visitados",
+        "percentuais calculados",
+        "capturas do índice e marcações"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json"
+      ],
+      "observacoes": "Só IDs visitados contam; posição/salto não visita intermediárias, repetição não duplica e última tela conclui. Marcações independentes.",
+      "requisitos": [
+        "EST-01",
+        "EST-02",
+        "EST-05"
+      ]
+    },
+    {
+      "id": "T29",
+      "titulo": "Produção invisível até conclusão",
+      "camadas": [
+        "MCP",
+        "navegador",
+        "integração"
+      ],
+      "procedimento": "Salvar vários lotes de curso novo incompleto e consultar app; repetir como atualização de curso publicado.",
+      "resultado_esperado": "Curso novo não aparece estudável; atualização preserva edição anterior integral; tarefa de questionário pode aparecer quando pertinente.",
+      "evidencias": [
+        "manifestos antes/depois",
+        "capturas do estudante",
+        "registros de preparação"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/pedagogy.json"
+      ],
+      "observacoes": "Rascunho novo sem pacote estudável; atualização/reprovação preservam edição ativa completa. Conteúdo só muda após ativação válida.",
+      "requisitos": [
+        "UI-03",
+        "AUT-01",
+        "AUT-02"
+      ]
+    },
+    {
+      "id": "T30",
+      "titulo": "Contrato realmente descoberto",
+      "camadas": [
+        "cliente MCP",
+        "contrato"
+      ],
+      "procedimento": "No cliente real, listar ferramentas/recursos e executar leituras de retomada. Comparar schemas/descriptions/guidance/capabilities ao backend e versão candidata.",
+      "resultado_esperado": "Catálogo consistente e tipado, sem instrução obrigatória de base comum; leituras não mutam; payload aceito no cliente também é aceito no servidor.",
+      "evidencias": [
+        "schema descoberto",
+        "identidades de versão",
+        "transcrição de leituras e asserts"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/contrato-mcp-local.json",
+        "docs/aceite-v3/pilotos/context.json"
+      ],
+      "observacoes": "Catálogo tipado descoberto via HTTP/OAuth/PKCE real local; capabilities/guidance v3. Não equivale ao catálogo histórico ainda exposto no host Chat/Work.",
+      "requisitos": [
+        "MCP-01",
+        "MCP-03",
+        "MCP-06"
+      ]
+    },
+    {
+      "id": "T31",
+      "titulo": "Portão de inspeção adversarial",
+      "camadas": [
+        "MCP",
+        "integração",
+        "pedagógico"
+      ],
+      "procedimento": "Tentar publicar com título sem conteúdo, cobertura declarada com lacuna, item não lido em última página, erro sem corrigir, inspeção no mesmo save e inspeção de revisão anterior. Depois corrigir, reler e reinspecionar.",
+      "resultado_esperado": "Todas as tentativas inválidas são barradas pelo contrato/parecer adequado; publicação só segue com registros completos vigentes. Não atribuir ao servidor a capacidade de provar semântica sozinho.",
+      "evidencias": [
+        "falhas esperadas por rota",
+        "paginação completa da leitura",
+        "achados/correções/reinspeção versionados"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/pilotos/edition-1/inspection-blocked-0.json"
+      ],
+      "observacoes": "Inspeção inicial, página final ausente, parecer antigo, hash incorreto, gap e bypass legado recusados. Achados semânticos concretos corrigidos/reabertos nos pilotos.",
+      "requisitos": [
+        "PED-03",
+        "AUT-01",
+        "AUT-03",
+        "AUT-04",
+        "AUT-05"
+      ]
+    },
+    {
+      "id": "T32",
+      "titulo": "Prompts persistentes e versionados",
+      "camadas": [
+        "MCP",
+        "integração"
+      ],
+      "procedimento": "Criar curso sem escolher parâmetros, consultar prompts usados, alterar editorial por pedido, criar outro, restaurar padrão e reler o primeiro. Em ambiente de teste, editar um prompt para tentar dispensar autorização, fontes válidas, cobertura ou inspeção e invocar as operações pertinentes.",
+      "resultado_esperado": "Par de textos automático; versões/textos consultáveis; curso novo usa orientação vigente; curso antigo não muda; restauração é nova versão explícita. Instrução editável não suprime invariantes de segurança, direitos, integridade e publicação; operações ilegítimas continuam rejeitadas.",
+      "evidencias": [
+        "textos e hashes",
+        "referências por edição",
+        "diff antes/depois",
+        "tentativa negativa de enfraquecer invariantes via prompt"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/transfer-prompts.log",
+        "docs/aceite-v3/pilotos/context.json"
+      ],
+      "observacoes": "Prompts exatos persistidos, histórico dos templates/conta, edição/restauração e snapshots antigos conservados. Prompt tentando dispensar portões não altera autorização/publicação.",
+      "requisitos": [
+        "MCP-07",
+        "MCP-08"
+      ]
+    },
+    {
+      "id": "T33",
+      "titulo": "Retomada, paginação e idempotência",
+      "camadas": [
+        "cliente MCP",
+        "integração"
+      ],
+      "procedimento": "Interromper após vários lotes e no meio da revisão; abrir nova sessão, retomar página/etapa; perder resposta de escrita e consultar recibo antes de repetir.",
+      "resultado_esperado": "Sem itens duplicados ou omitidos; leitura integral paginada da revisão certa; não precisa reescrever curso nem retransmitir todos os lotes para publicar.",
+      "evidencias": [
+        "transcrições sanitizadas de duas sessões",
+        "contagens/IDs/hash",
+        "recibos e próxima etapa"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/mcp-sessoes.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log"
+      ],
+      "observacoes": "Processos/sessões OAuth novos retomam lotes e revisão paginada; recibos repetidos sem segunda publicação. Nova conversa Chat continua exclusivamente bloqueada em T40.",
+      "requisitos": [
+        "MCP-03",
+        "MCP-04",
+        "AUT-07"
+      ]
+    },
+    {
+      "id": "T34",
+      "titulo": "Revisões concorrentes e fonte alterada",
+      "camadas": [
+        "MCP",
+        "integração"
+      ],
+      "procedimento": "Depois de inspecionar, alterar tela, feedback ou fonte em outra sessão; revogar acesso relevante e tentar publicação por cada rota exposta.",
+      "resultado_esperado": "Inspeção afetada fica inválida e permissões/fontes são revalidadas; conflito não sobrescreve nem publica versão errada; bypass direto é bloqueado.",
+      "evidencias": [
+        "testes por rota",
+        "revisões e conflitos",
+        "inspeções invalidadas"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/atomic-history.log"
+      ],
+      "observacoes": "Mudança de tela, feedback/fonte/permissão e corrida de metadados invalidam/revalidam inspeção em cursos e rotas legadas; leitura de revisão exata obrigatória.",
+      "requisitos": [
+        "MCP-04",
+        "AUT-05"
+      ]
+    },
+    {
+      "id": "T35",
+      "titulo": "Publicação atômica e recuperação",
+      "camadas": [
+        "integração",
+        "banco",
+        "navegador"
+      ],
+      "procedimento": "Injetar falha antes/na ativação; ler curso em paralelo; repetir publicação após resposta perdida; depois completar uma publicação válida.",
+      "resultado_esperado": "Leitor vê edição antiga completa ou nova completa, nunca mistura/parcial; uma única ativação; recibo recupera resultado final.",
+      "evidencias": [
+        "fault injection local",
+        "manifestos consultados em paralelo",
+        "transação e recibo"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/atomic-history.log"
+      ],
+      "observacoes": "Trigger local direcionado à fixture falha entre inserção e ativação: pacote/recibo revertidos. Leitor paralelo vê edição anterior, depois nova inteira; replay gera uma ativação.",
+      "requisitos": [
+        "AUT-02",
+        "AUT-06"
+      ]
+    },
+    {
+      "id": "T36",
+      "titulo": "Edição localizada e histórico",
+      "camadas": [
+        "MCP",
+        "integração",
+        "navegador"
+      ],
+      "procedimento": "Alterar uma tela, substituir materialmente outra, remover terceira e manter demais; publicar após revisão pertinente.",
+      "resultado_esperado": "Demais itens não são regenerados sem necessidade; histórico permanece; progresso/marcas conservam alvos estáveis e não inventam equivalência para removidos/novos.",
+      "evidencias": [
+        "diff de itens",
+        "relatório de dependências",
+        "estado antes/depois"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/atomic-history.log",
+        "docs/aceite-v3/evidencias/integration-final-source.log"
+      ],
+      "observacoes": "Alteração localizada, tela removida, tela nova e histórico exportável. Hash de aprendizagem muda com conteúdo; título sozinho conserva; marca antiga não inventa novo alvo.",
+      "requisitos": [
+        "EST-05",
+        "EST-06",
+        "MCP-08",
+        "AUT-07"
+      ]
+    },
+    {
+      "id": "T37",
+      "titulo": "Offline, reenvio e troca de perfil",
+      "camadas": [
+        "navegador",
+        "Android",
+        "integração"
+      ],
+      "procedimento": "Percorrer/marcar/responder em modo offline autorizado, reiniciar, reconectar e repetir envio; alternar perfil antes de sincronizar.",
+      "resultado_esperado": "Operações não duplicam nem migram para perfil errado; conflitos recebem tratamento coerente; conteúdos não autorizados não são cacheados.",
+      "evidencias": [
+        "fila local sanitizada",
+        "recibos",
+        "asserts no servidor e capturas"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/renderer-regression.log",
+        "docs/aceite-v3/evidencias/android-runtime.json"
+      ],
+      "observacoes": "Fila real, recibos e isolamento em Chrome. Android: tentativa/marca sem transporte, force-stop, retomada e reconexão duplicada com um único evento no servidor.",
+      "requisitos": [
+        "DAD-05",
+        "NAV-07"
+      ]
+    },
+    {
+      "id": "T38",
+      "titulo": "Exportação e exclusão delimitada",
+      "camadas": [
+        "MCP",
+        "integração",
+        "armazenamento"
+      ],
+      "procedimento": "Exportar dados autorizados e negar exportação cruzada; excluir campo com derivado, abandonar rascunho, excluir curso e finalmente perfil sintético. Usar dados-canário sintéticos exclusivos para examinar logs e recibos persistidos após as operações, inclusive respostas de erro; verificar ausência dos valores pessoais brutos e dos segredos, além da ausência de exposição pública.",
+      "resultado_esperado": "Cada operação respeita alcance, dependências e direitos; nenhuma exclusão em cascata indevida; materiais/segredos não ficam expostos em logs/recibos. Valores pessoais brutos/códigos-canário não permanecem em logs/recibos; mera proteção de leitura desses registros não basta para cumprir DAD-04.",
+      "evidencias": [
+        "inventário antes/depois",
+        "exportação inspecionada",
+        "testes de acesso e limpeza",
+        "exame sanitizado de logs/recibos com dados-canário sintéticos"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/http-canaries.json",
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/transfer-prompts.log"
+      ],
+      "observacoes": "Exportação e exclusões delimitadas; canários por API HTTP real ausentes de recibos, erro409 e saída capturada do servidor local. Não se afirma varredura de logs de produção.",
+      "requisitos": [
+        "DAD-03",
+        "DAD-04",
+        "UI-05",
+        "PER-04"
+      ]
+    },
+    {
+      "id": "T39",
+      "titulo": "Migração representativa e recuperação",
+      "camadas": [
+        "banco",
+        "integração",
+        "Android"
+      ],
+      "procedimento": "Carregar fixtures da versão legada com todos os vínculos; aplicar migração, ler legado e criar curso novo. Ensaiar falha/reexecução e estratégia de recuperação escolhida.",
+      "resultado_esperado": "Sem perda de dados/direitos; legado não vira automaticamente curso personalizado; cliente/servidor tratam versão incompatível de forma clara; serviços vizinhos intactos.",
+      "evidencias": [
+        "checksums/contagens e invariantes",
+        "logs de migração local",
+        "procedimento de recuperação testado"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/migration.json",
+        "docs/aceite-v3/evidencias/migration-run.log"
+      ],
+      "observacoes": "Snapshot local sintético reconstruído na forma pré-v3;88tabelas5651linhas preservadas,90tabelas restauradas. Auth/Storage/controles vizinhos preservados. Não é backup histórico de produção.",
+      "requisitos": [
+        "ARQ-04",
+        "DAD-01",
+        "DAD-02"
+      ]
+    },
+    {
+      "id": "T40",
+      "titulo": "Jornada real do cliente Chat e Work",
+      "camadas": [
+        "cliente MCP",
+        "integração"
+      ],
+      "procedimento": "Executar descoberta, anexo oficial, preparação, gravação, leitura integral, interrupção e retomada em nova conversa no Chat, obrigatoriamente. Repetir separadamente em Work se o modo estiver disponível, conforme condição do pacote anterior. Registrar subresultados e o ambiente real.",
+      "resultado_esperado": "Chat passa a jornada real completa; sua indisponibilidade bloqueia T40. Work disponível também deve passar; Work indisponível permanece não verificado e sem homologação declarada, como limitação expressamente condicional do aceite anterior. Não aprovar com prova apenas em Work nem estender a exceção a outros testes.",
+      "evidencias": [
+        "transcrições sanitizadas por cliente",
+        "arquivo/hash persistido",
+        "identidade backend e recibos"
+      ],
+      "obrigatorio": true,
+      "estado": "bloqueado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/host.json"
+      ],
+      "observacoes": "BLOQUEADO Chat obrigatório: host de navegador indisponível e controle encerrado por URL não verificável. Work disponível com conector histórico, sem candidata. Nenhum anexo oficial/nova conversa homologado.",
+      "requisitos": [
+        "MCP-01",
+        "MCP-02",
+        "MCP-03",
+        "MCP-05",
+        "MCP-06"
+      ],
+      "subprovas": [
+        {
+          "modo": "Chat",
+          "obrigatoriedade": "obrigatória",
+          "estado": "bloqueado",
+          "evidencias": [
+            "docs/aceite-v3/host.json"
+          ]
+        },
+        {
+          "modo": "Work",
+          "obrigatoriedade": "obrigatória se disponível; ausência deve ser registrada sem homologação",
+          "estado": "bloqueado",
+          "evidencias": [
+            "docs/aceite-v3/host.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T41",
+      "titulo": "Piloto curricular completo e generalidade",
+      "camadas": [
+        "pedagógico",
+        "MCP",
+        "navegador"
+      ],
+      "procedimento": "Confirmar edital/cargo/retificações e disciplina real. Produzir disciplina completa para dois perfis sintéticos distintos; reler todas as telas e cobertura. Produzir um assunto completo de outra disciplina reutilizando contexto pertinente.",
+      "resultado_esperado": "Personalização estrutural e pedagógica concreta, sem base comum imposta; cobertura real inteira; fontes/gabaritos conferidos; segunda disciplina funciona sem caso especial hardcoded.",
+      "evidencias": [
+        "duas publicações e matrizes de cobertura",
+        "parecer integral com achados/correções",
+        "comparação dos percursos e capturas"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/pedagogia.md",
+        "docs/aceite-v3/pilotos/read-0.json",
+        "docs/aceite-v3/pilotos/read-1.json",
+        "docs/aceite-v3/pilotos/read-2.json",
+        "docs/aceite-v3/evidencias/browser-pilots.json"
+      ],
+      "observacoes": "Disciplina integral Raciocínio Lógico para dois perfis31+31; assunto SQL5 em outra disciplina; editais/fontes, achados e67telas integralmente recuperados e percorridos.",
+      "requisitos": [
+        "ARQ-03",
+        "ARQ-04",
+        "PED-01",
+        "PED-02",
+        "PED-03",
+        "PED-04",
+        "PED-05",
+        "PED-06",
+        "PED-07",
+        "ATV-02",
+        "ATV-03",
+        "ATV-04",
+        "PER-03",
+        "AUT-01",
+        "AUT-04",
+        "REL-01",
+        "REL-02"
+      ]
+    },
+    {
+      "id": "T42",
+      "titulo": "Regressão e artefatos da revisão final",
+      "camadas": [
+        "repositório",
+        "CI",
+        "entrega"
+      ],
+      "procedimento": "Atualizar testes junto ao código, executar verificações existentes pertinentes e novas; construir artefatos da revisão final e registrar hashes. Justificar cada teste antigo alterado/retirado.",
+      "resultado_esperado": "Resultados pertencem ao mesmo commit/contrato final; não há skip silencioso ou enfraquecimento de assert para passar; build identificado e verificável.",
+      "evidencias": [
+        "comandos/saídas",
+        "registro de substituição de testes",
+        "SHA-256 e build identity"
+      ],
+      "obrigatorio": true,
+      "estado": "não executado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/integration-final-source.log",
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/typecheck-final-source.log"
+      ],
+      "observacoes": "Código/testes revisáveis; nenhum skip no gate integrado. Alterações antigas documentadas em mudancas.md. Identidade dos artefatos limpa ainda será vinculada. Identidade final dos bytes ainda pendente.",
+      "requisitos": [
+        "REL-04",
+        "REL-06",
+        "REL-07"
+      ]
+    },
+    {
+      "id": "T43",
+      "titulo": "Jornada Web real de ponta a ponta",
+      "camadas": [
+        "navegador",
+        "integração"
+      ],
+      "procedimento": "Em app integrado ao backend de teste, executar entrada, perfil, questionário, publicação preparada, índice, abas entre cursos, atividade/erro/feedback, revisão, marcas, fonte e retomada.",
+      "resultado_esperado": "Fluxo utilizável com conteúdo real do piloto em mobile e desktop; não depende de stub/placeholder; evidência registra falhas e correções.",
+      "evidencias": [
+        "capturas numeradas",
+        "trace ou roteiro de ações",
+        "estado persistido e versão testada"
+      ],
+      "obrigatorio": true,
+      "estado": "aprovado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/browser-full.log",
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/transfer-browser.log"
+      ],
+      "observacoes": "Chrome real com backend/Auth/PostgreSQL local: entrada, perfis, formulário, cursos, fontes, erro, revisão, marcas, transferência e retomada.",
+      "requisitos": [
+        "ARQ-01",
+        "ARQ-02",
+        "REL-02",
+        "REL-03"
+      ]
+    },
+    {
+      "id": "T44",
+      "titulo": "Jornada Android real",
+      "camadas": [
+        "Android",
+        "integração"
+      ],
+      "procedimento": "Instalar APK identificado em dispositivo/emulador e repetir percurso essencial, teclado, back do sistema, retomada/offline e fonte ampliada; conferir áreas seguras.",
+      "resultado_esperado": "Comportamento equivalente da aplicação sem cortes/controles inacessíveis; compilação APK sozinha não é aprovação; versão do APK corresponde à candidata.",
+      "evidencias": [
+        "dispositivo/API e APK hash",
+        "capturas",
+        "roteiro e resultados separados da Web"
+      ],
+      "obrigatorio": true,
+      "estado": "não executado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/android-runtime.json",
+        "docs/aceite-v3/evidencias/android-expanded.log"
+      ],
+      "observacoes": "APK instalado, emulador Android15/API35, teclado/back do sistema, áreas seguras, fonte200 e escrita offline/restart/sync. Não é dispositivo físico nem release assinado. Identidade final dos bytes ainda pendente.",
+      "requisitos": [
+        "NAV-06",
+        "REL-03"
+      ]
+    },
+    {
+      "id": "T45",
+      "titulo": "Um canônico e duplicação MCP",
+      "camadas": [
+        "integrações",
+        "cliente MCP"
+      ],
+      "procedimento": "Listar os dois registros identificáveis e comparar IDs, endpoint, contrato, versão/build e última implantação comprovável. Testar leitura na integração canônica; registrar tratamento do outro conforme autorização e acesso disponíveis.",
+      "resultado_esperado": "Um único registro Um canônico ativo destinado ao uso normal, sem uma segunda integração concorrente no seletor da nova sessão. Identidades e versões demonstradas; registro antigo/duplicado tratado dentro da autorização e sem apagar dados/backend. Dois cadastros ativos no mesmo endpoint ainda são duplicação. Se o host não permitir identificar/consolidar ou não houver prova de sessão nova, T45 permanece bloqueado.",
+      "evidencias": [
+        "inventário sanitizado",
+        "provas de identidade",
+        "smoke e estado do registro remanescente",
+        "nova sessão com somente a integração Um canônica para uso normal"
+      ],
+      "obrigatorio": true,
+      "estado": "bloqueado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/host.json"
+      ],
+      "observacoes": "BLOQUEADO: IDs/endpoints dos dois registros não expostos pelos instrumentos; CUA bloqueado. Nenhuma remoção por nome nem consolidação simulada no repositório.",
+      "requisitos": [
+        "MCP-09"
+      ]
+    },
+    {
+      "id": "T46",
+      "titulo": "Revisão final adversarial",
+      "camadas": [
+        "revisão integrada"
+      ],
+      "procedimento": "Revisor relê requisitos, diffs, testes, resultados, exemplos e versão dos artefatos; tenta reproduzir falhas centrais; verifica identidade dos agentes/modelos efetivamente usados.",
+      "resultado_esperado": "Nenhum requisito obrigatório sem evidência; nenhuma falha crítica aberta; notas seguem resultados. Configuração solicitada de coordenador/workers comprovada por identificação real do host; se modelo exigido estiver indisponível ou sua utilização não puder ser comprovada, T46/REL-07 permanecem bloqueados. Não basta registrar honestamente que outro modelo executou.",
+      "evidencias": [
+        "matriz preenchida e links",
+        "parecer final",
+        "registro real de delegação/modelos"
+      ],
+      "obrigatorio": true,
+      "estado": "bloqueado",
+      "commit": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "artefatos": [
+        "docs/aceite-v3/evidencias/modelos.json",
+        "docs/aceite-v3/mudancas.md",
+        "docs/aceite-v3/host.json"
+      ],
+      "observacoes": "Revisões independentes W0/W7/W12, pedagogia W6/W9/W11 e conferência root. T08/T22/T23/T40/T45 impedem fechar o aceite integral; modelos reais e divergência W4 documentados.",
+      "requisitos": [
+        "REL-05",
+        "REL-06",
+        "REL-07"
+      ]
+    }
+  ],
+  "candidato_base": "346028340bc4657965f5f195761159c902820b6b",
+  "nota_mapeamento": "Arquivos e testes reais preservados; caminhos das novas regressões também descritos em mudancas.md. Nenhuma nota por média.",
+  "candidato_final": "árvore de trabalho da candidata 0.3.0; identificação final pendente",
+  "atualizado": "2026-11-28T16:08:19.589042+00:00"
+}

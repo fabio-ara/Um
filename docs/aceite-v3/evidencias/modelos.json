@@ -1,0 +1,216 @@
+{
+  "coordenador": {
+    "model": "gpt-6-astra",
+    "effort": "ultra",
+    "origem": "config.toml e turn_context da sessão, conferidos antes da delegação"
+  },
+  "workers": [
+    {
+      "arquivo": "W0-adversarial.json",
+      "agent": "01a2227a-1feb-7df2-b3fa-786ee0660c4b",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-28T14:06:00.416Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 1,
+      "tarefa": "W0-adversarial"
+    },
+    {
+      "arquivo": "W1-questionarios.json",
+      "agent": "01a2227f-5149-7593-9021-37934717e464",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-28T14:11:40.655Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 1,
+      "tarefa": "W1-questionarios"
+    },
+    {
+      "arquivo": "W10-model.json",
+      "agent": "01a222bc-d1f7-7a10-b4df-c2740bcf8344",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "collaboration_mode": {
+            "mode": "default",
+            "settings": {
+              "model": "deepseek/deepseek-flash",
+              "reasoning_effort": "high",
+              "developer_instructions": null
+            }
+          }
+        }
+      ],
+      "executou_testes": false,
+      "retorno": "Proposta textual. Root rejeitou typos un vs um, remoção indevida de profile_edit, firstSave inexistente, nomes author/time incorretos, promessa de feedback entre edições. Demais deltas aplicados após conferir schemas.",
+      "tarefa": "W10-model"
+    },
+    {
+      "arquivo": "W11-model.json",
+      "agent": "01a222c2-358d-7b22-b49c-41f65b607a78",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "collaboration_mode": {
+            "mode": "default",
+            "settings": {
+              "model": "deepseek/deepseek-flash",
+              "reasoning_effort": "high",
+              "developer_instructions": null
+            }
+          }
+        }
+      ],
+      "executou_testes": false,
+      "retorno": "Revisão textual independente dos18casos; semexecução/fonteexterna. Root deveconfrontarfontes/adaptartestes técnicos.",
+      "tarefa": "W11-model"
+    },
+    {
+      "arquivo": "W12-adversarial-final.json",
+      "agent": "01a222e2-ad18-7a61-b066-9e08f57e441d",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-28T16:00:12.519Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": "Root verificou RLS invite_owner, mapeamento23505→409 e FKcomposta. Não são vulnerabilidades reproduzidas. Acrescentou SCOPE explícito na API e executou regressões das3hipóteses.",
+      "tarefa": "W12 adversarial final delimitado"
+    },
+    {
+      "arquivo": "W2-interface.json",
+      "agent": "01a2227f-be2d-7f52-9ac5-5fd57e40546e",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-28T14:12:08.811Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 1,
+      "tarefa": "W2-interface"
+    },
+    {
+      "arquivo": "W3-autoria.json",
+      "agent": "01a22282-807b-7023-8f6b-5487e6d4f7e4",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-28T14:15:09.303Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 1,
+      "tarefa": "W3-autoria"
+    },
+    {
+      "arquivo": "W4-pedagogia.json",
+      "agent": "01a22283-5ab0-76c0-89c4-6d7e1e3cd33b",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-28T14:16:05.716Z"
+        },
+        {
+          "model": "gpt-6-astra",
+          "effort": "ultra",
+          "timestamp": "2026-11-28T14:22:05.110Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 2,
+      "tarefa": "W4-pedagogia"
+    },
+    {
+      "arquivo": "W5-adversarial-falhou.json",
+      "agent": "01a22291-26d5-74d1-9ef3-7ce4e38e5800",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-28T14:31:09.534Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 0,
+      "tarefa": "W5-adversarial-falhou"
+    },
+    {
+      "arquivo": "W6-pedagogia-revisao.json",
+      "agent": "01a22295-64cc-7652-878a-42d834d7cdad",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-28T14:35:47.864Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 1,
+      "tarefa": "W6-pedagogia-revisao"
+    },
+    {
+      "arquivo": "W7-adversarial.json",
+      "agent": "01a22297-e45d-75b2-8316-c3e487fc55d9",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-28T14:38:31.353Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 1,
+      "tarefa": "W7-adversarial"
+    },
+    {
+      "arquivo": "W8-pedagogia.json",
+      "agent": "01a222a2-a0ae-7a50-852f-80082ce48e79",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-28T14:50:14.789Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 1,
+      "tarefa": "W8-pedagogia"
+    },
+    {
+      "arquivo": "W9-revisao-pedagogia.json",
+      "agent": "01a222aa-fcc1-71a0-b40c-e45b5d6a110e",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-28T14:59:22.606Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": null,
+      "tarefa": "W9-revisao-pedagogia"
+    }
+  ],
+  "indisponivel": {
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "motivo": "403 assinatura OpenCode Go",
+    "executou": false
+  },
+  "incidente": "Retomada W4 foi reconfigurada pelo host para gpt-6-astra ultra; não atribuída a DeepSeek. W6 revisou independentemente as oito lições. W5 excedeu limite de saída e não produziu resultado. Root aplicou, confrontou e testou as propostas; não houve workers concorrentes editando arquivos."
+}

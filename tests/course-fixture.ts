@@ -1,5 +1,7 @@
 import {randomUUID as uuid} from 'node:crypto';
 import {execute} from '../src/service.ts';
+import {courseScreenSchema} from '../src/course-contracts.ts';
+import {contentHash} from '../src/db.ts';
 import {sourceView} from '../src/sources.ts';
 import type {Identity} from '../src/contracts.ts';
 export async function courseFixture(owner:Identity,self=true){
@@ -14,7 +16,8 @@ export async function courseFixture(owner:Identity,self=true){
  const plan={topics:[{id:topicId,title:'Consultas SQL',screenIds:[screenId,recallId]}],requirements:[{id:uuid(),description:'Seleção, origem, filtragem e ordenação de dados.',screenIds:[screenId,recallId]}],prerequisites:[]};
  const draftId=(await call('course_draft_create',{operationId:uuid(),courseId,expectedPublishedRevision:0,nextStep:'Produzir consultas.'})).result.draftId;
  await call('course_draft_save',{operationId:uuid(),draftId,expectedRevision:1,plan,screens,nextStep:'Conferir o conteúdo.'});
- const report={dimensions:Object.fromEntries(['curricular','conceptual','pedagogical','editorial','activities','representation','sources_privacy'].map(k=>[k,'Parecer sintético do teste de contrato, sem alegação de revisão pedagógica real.'])),findings:[],globalConsistency:'Fixture de duas telas; enunciado sem gabarito e alternativas com retorno.'};
- async function publish(revision=2,draft=draftId){await call('course_production_complete',{operationId:uuid(),draftId:draft,expectedRevision:revision});await call('course_review_read',{operationId:uuid(),draftId:draft,expectedRevision:revision});await call('course_inspect',{operationId:uuid(),draftId:draft,expectedRevision:revision,report});return call('course_publish',{operationId:uuid(),draftId:draft,expectedRevision:revision});}
- return {call,profileId,sourceId,courseId,topicId,screenId,recallId,activityId,knowledgeId,draftId,screens,plan,report,publish};
+ const report={dimensions:Object.fromEntries(['curricular','conceptual','pedagogical','editorial','activities','representation','sources_privacy'].map(k=>[k,'Parecer sintético do teste de contrato, sem alegação de revisão pedagógica real.'])),screens:screens.map(s=>({screenId:s.id,hash:contentHash(courseScreenSchema.parse(s)),assessment:'Verificação sintética de transporte e identidade da tela '+s.title,evidence:s.blocks[0]?.type==='text'?s.blocks[0].text:activity.prompt})),requirements:plan.requirements.map(r=>({requirementId:r.id,screens:r.screenIds.map(screenId=>({screenId,relationship:'Vínculo estrutural sintético, sem certificação curricular.',evidence:'Fixture de consultas SQL.'}))})),sources:[{sourceId,revision:1,evidence:'Texto sintético da fonte com SELECT, FROM, WHERE e ORDER BY.'}],findings:[] as any[],globalConsistency:'Fixture de duas telas; enunciado sem gabarito e alternativas com retorno.'};
+ async function reportFor(revision=2,draft=draftId){const loaded=await call('course_items',{draftId:draft,expectedRevision:revision});return {...report,screens:loaded.items.map((r:any)=>({screenId:r.id,hash:r.hash,assessment:'Parecer técnico sintético para '+r.body.title,evidence:r.body.blocks[0]?.text??r.body.activity?.prompt??r.body.title}))};}
+ async function publish(revision=2,draft=draftId,findings:any[]=[]){await call('course_production_complete',{operationId:uuid(),draftId:draft,expectedRevision:revision});await call('course_review_read',{operationId:uuid(),draftId:draft,expectedRevision:revision});await call('course_inspect',{operationId:uuid(),draftId:draft,expectedRevision:revision,report:{...await reportFor(revision,draft),findings}});return call('course_publish',{operationId:uuid(),draftId:draft,expectedRevision:revision});}
+ return {call,profileId,sourceId,courseId,topicId,screenId,recallId,activityId,knowledgeId,draftId,screens,plan,report,reportFor,publish};
 }

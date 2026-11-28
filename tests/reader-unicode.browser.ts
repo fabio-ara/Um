@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {mkdir} from 'node:fs/promises';
 import {localContext} from './local-context.ts';
-import {execute} from '../src/service.ts';
+import {execute} from './reviewed-legacy-fixture.ts';
 import {sourceView} from '../src/sources.ts';
 import {selectAndCapture} from './browser-selection.ts';
 

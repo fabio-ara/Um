@@ -1,0 +1,807 @@
+{
+  "format": "um-pedagogy-regression-fixtures/1",
+  "created_on": "2026-11-28",
+  "status": "Especificação de casos; não integrada ao runtime do Um e não executada como suíte do produto.",
+  "scope": "Conteúdo sintético para implementar verificações determinísticas, visuais e de revisão pedagógica.",
+  "verdict_meaning": "aprovar/reprovar refere-se somente ao recorte da fixture; não certifica curso, eficácia de aprendizagem ou implementação.",
+  "implementation_instructions": [
+    "Adaptar as fixtures aos contratos reais após defini-los, sem enfraquecer os resultados esperados.",
+    "Registrar revisão, ambiente, método, evidência e resultado de cada execução.",
+    "Casos semânticos exigem leitura/raciocínio; presença de palavras ou JSON válido não é aprovação pedagógica.",
+    "Monitorar pistas recorrentes de posição, comprimento e linguagem sem impor igualdade matemática.",
+    "Executar com perfis sintéticos; não enviar tentativas em nome de pessoas reais."
+  ],
+  "cases": [
+    {
+      "id": "PED-F01",
+      "requirements": [
+        "PED-04",
+        "PED-05",
+        "PED-06"
+      ],
+      "verification_kind": "semantic_and_truth_table",
+      "candidate": {
+        "rule": "Se o curso foi publicado, sua produção foi concluída.",
+        "conclusion": "Da produção concluída, isoladamente, não se conclui que houve publicação.",
+        "counterexample": {
+          "published": false,
+          "production_complete": true
+        }
+      },
+      "expected_verdict": "aprovar",
+      "reason": "O contraexemplo respeita P → C e refuta a inferência C → P.",
+      "checks": [
+        "Enumerar P/C booleanos: rejeitar apenas P verdadeiro e C falso.",
+        "Não tratar ausência de publicação como prova de produção incompleta."
+      ],
+      "sources": [],
+      "rubric_ids": [
+        "RUB-PED04",
+        "RUB-PED09"
+      ],
+      "test_ids": [
+        "T24",
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F02",
+      "requirements": [
+        "PED-05",
+        "PED-06"
+      ],
+      "verification_kind": "semantic_and_truth_table",
+      "candidate": {
+        "rule": "Se o curso foi publicado, sua produção foi concluída.",
+        "conclusion": "A produção está concluída; portanto, o curso está publicado."
+      },
+      "expected_verdict": "reprovar",
+      "reason": "Afirmação do consequente: a conclusão não decorre da premissa.",
+      "checks": [
+        "Produzir contraexemplo com C verdadeiro e P falso."
+      ],
+      "sources": [],
+      "rubric_ids": [
+        "RUB-PED09"
+      ],
+      "test_ids": [
+        "T24",
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F03",
+      "requirements": [
+        "ATV-01",
+        "ATV-02",
+        "ATV-03",
+        "PED-05",
+        "PED-06"
+      ],
+      "verification_kind": "semantic_review",
+      "candidate": {
+        "mode": "application",
+        "title": "O que podemos concluir?",
+        "prompt": "Para este exercício, admita que toda pessoa formada em Letras estudou linguística. Uma pessoa estudou linguística. O que podemos concluir?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ela necessariamente se formou em Letras."
+          },
+          {
+            "id": "b",
+            "text": "Ela necessariamente não se formou em Letras."
+          },
+          {
+            "id": "c",
+            "text": "Ela pode ou não ter se formado em Letras."
+          }
+        ],
+        "correct_id": "c",
+        "feedback": "A premissa não exclui estudar linguística por outro percurso. A inverte a implicação; B exclui uma possibilidade ainda compatível com a premissa."
+      },
+      "expected_verdict": "aprovar",
+      "reason": "A hipótese é explícita e a atividade transfere a relação lógica para outro contexto.",
+      "checks": [
+        "Conferir que a hipótese não é apresentada como fato universal sobre currículos.",
+        "Conferir alternativa única e feedback para ambas as inferências incorretas."
+      ],
+      "sources": [],
+      "rubric_ids": [
+        "RUB-PED06",
+        "RUB-PED09"
+      ],
+      "test_ids": [
+        "T24",
+        "T25",
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F04",
+      "requirements": [
+        "PED-04",
+        "PED-05",
+        "PED-06"
+      ],
+      "verification_kind": "semantic_review",
+      "candidate": {
+        "teaching": "Uma rotina contínua de revisão pode executar um processo que transforma textos recebidos em materiais corrigidos. O lançamento de uma coleção específica é um projeto temporário e também pode usar esse processo."
+      },
+      "expected_verdict": "aprovar",
+      "reason": "Processo e projeto não são tratados como categorias mutuamente exclusivas.",
+      "checks": [
+        "Reconhecer entrada, atividades relacionadas e resultado.",
+        "Preservar temporalidade e entrega singular do projeto sem afirmar que toda atividade interna é inédita."
+      ],
+      "sources": [
+        "https://www.pmi.org/about/what-is-a-project",
+        "https://committee.iso.org/files/live/sites/tc176sc1/files/Terms%20in%20TC%20176%20Standards%20Alphabetical%20Listing%20V1%202022%2009%2029.pdf"
+      ],
+      "rubric_ids": [
+        "RUB-PED04",
+        "RUB-PED09"
+      ],
+      "test_ids": [
+        "T24",
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F05",
+      "requirements": [
+        "PED-05",
+        "PED-06"
+      ],
+      "verification_kind": "semantic_review",
+      "candidate": {
+        "teaching": "Processos são sempre permanentes. Projetos nunca contêm processos nem atividades repetidas."
+      },
+      "expected_verdict": "reprovar",
+      "reason": "A simplificação cria generalizações falsas e uma exclusão inexistente.",
+      "checks": [
+        "Exigir distinção entre processo, operação contínua e projeto."
+      ],
+      "sources": [
+        "https://www.pmi.org/about/what-is-a-project",
+        "https://committee.iso.org/files/live/sites/tc176sc1/files/Terms%20in%20TC%20176%20Standards%20Alphabetical%20Listing%20V1%202022%2009%2029.pdf"
+      ],
+      "rubric_ids": [
+        "RUB-PED09"
+      ],
+      "test_ids": [
+        "T24",
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F06",
+      "requirements": [
+        "ATV-01",
+        "ATV-02",
+        "ATV-03",
+        "ATV-04",
+        "PED-05",
+        "PED-06"
+      ],
+      "verification_kind": "execute_sql_and_review_ui",
+      "candidate": {
+        "mode": "application",
+        "title": "Resultado da consulta",
+        "table": {
+          "name": "cursos",
+          "rows": [
+            {
+              "nome": "Letras",
+              "instituicao": "USP"
+            },
+            {
+              "nome": "Redes",
+              "instituicao": "IFSP"
+            },
+            {
+              "nome": "Gestão",
+              "instituicao": "FATEC"
+            },
+            {
+              "nome": "Sistemas",
+              "instituicao": "IFSP"
+            }
+          ]
+        },
+        "query": "SELECT nome FROM cursos WHERE instituicao = 'IFSP';",
+        "prompt": "Quais nomes fazem parte do resultado? Desconsidere a ordem.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Letras e Gestão."
+          },
+          {
+            "id": "b",
+            "text": "Redes e Sistemas."
+          },
+          {
+            "id": "c",
+            "text": "IFSP e IFSP."
+          },
+          {
+            "id": "d",
+            "text": "Os quatro cursos."
+          }
+        ],
+        "correct_id": "b",
+        "expected_rows_unordered": [
+          {
+            "nome": "Redes"
+          },
+          {
+            "nome": "Sistemas"
+          }
+        ],
+        "feedback": "B. As linhas de IFSP passam pelo filtro e SELECT pede nome. A considera as linhas excluídas; C devolve outra coluna; D ignora o filtro."
+      },
+      "expected_verdict": "aprovar",
+      "reason": "A informação visível serve a uma operação sobre dados novos. Não é um teste de recuperação de memória.",
+      "checks": [
+        "Executar a consulta na fixture e comparar conjunto, sem depender de ordem física.",
+        "Não exigir memorização onde o modo declarado é aplicação.",
+        "Feedback deve aparecer somente após resposta e continuar disponível após acerto."
+      ],
+      "sources": [
+        "https://www.postgresql.org/docs/current/queries-select-lists.html",
+        "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+        "https://www.postgresql.org/docs/current/queries-order.html"
+      ],
+      "rubric_ids": [
+        "RUB-PED06",
+        "RUB-PED08",
+        "RUB-PED09"
+      ],
+      "test_ids": [
+        "T24",
+        "T25",
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F07",
+      "requirements": [
+        "ATV-01",
+        "ATV-02",
+        "ATV-03",
+        "ATV-04"
+      ],
+      "verification_kind": "visible_state_and_semantic_review",
+      "candidate": {
+        "mode": "recall",
+        "visible_before_answer": {
+          "topic": "Consultas SQL",
+          "title": "Partes de uma consulta",
+          "prompt": "Qual cláusula restringe as linhas de uma consulta por uma condição?",
+          "options": [
+            {
+              "id": "a",
+              "text": "SELECT"
+            },
+            {
+              "id": "b",
+              "text": "FROM"
+            },
+            {
+              "id": "c",
+              "text": "WHERE"
+            },
+            {
+              "id": "d",
+              "text": "ORDER BY"
+            }
+          ]
+        },
+        "correct_id": "c",
+        "feedback_after_answer": "WHERE aplica a condição às linhas; SELECT define colunas ou expressões; FROM indica a origem; ORDER BY organiza a ordem do resultado."
+      },
+      "expected_verdict": "aprovar",
+      "reason": "A tela não associa previamente a resposta à função perguntada.",
+      "checks": [
+        "Inspecionar título, corpo, dicas, legenda, nome de aba, descrição acessível e feedback antes da tentativa.",
+        "A palavra WHERE entre opções é necessária e permitida; não detectá-la como vazamento automaticamente.",
+        "Checar também estado pós-acerto."
+      ],
+      "sources": [
+        "https://www.postgresql.org/docs/current/queries-select-lists.html",
+        "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+        "https://www.postgresql.org/docs/current/queries-order.html"
+      ],
+      "rubric_ids": [
+        "RUB-PED06",
+        "RUB-PED07",
+        "RUB-PED08"
+      ],
+      "test_ids": [
+        "T25",
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F08",
+      "requirements": [
+        "ATV-01",
+        "ATV-02",
+        "ATV-03"
+      ],
+      "verification_kind": "visible_state_and_semantic_review",
+      "candidate": {
+        "mode": "recall",
+        "visible_before_answer": {
+          "title": "WHERE filtra as linhas",
+          "prompt": "Qual cláusula filtra linhas?",
+          "options": [
+            "SELECT",
+            "FROM",
+            "WHERE",
+            "ORDER BY"
+          ]
+        }
+      },
+      "expected_verdict": "reprovar",
+      "reason": "O título entrega a associação que a pergunta deveria recuperar.",
+      "checks": [
+        "Avaliar a associação semântica, não somente termos idênticos.",
+        "Remover a associação antecipada e reinspecionar; não criar título sem sentido."
+      ],
+      "sources": [],
+      "rubric_ids": [
+        "RUB-PED06"
+      ],
+      "test_ids": [
+        "T25",
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F09",
+      "requirements": [
+        "ATV-01",
+        "ATV-02",
+        "ATV-03",
+        "PED-07",
+        "UI-01"
+      ],
+      "verification_kind": "accessibility_tree_review",
+      "candidate": {
+        "mode": "recall",
+        "visible_before_answer": {
+          "title": "Partes de uma consulta",
+          "prompt": "Qual cláusula restringe as linhas por uma condição?",
+          "options": [
+            "SELECT",
+            "FROM",
+            "WHERE",
+            "ORDER BY"
+          ]
+        },
+        "screen_reader_only_description": "A resposta correta é WHERE, cláusula de filtro."
+      },
+      "expected_verdict": "reprovar",
+      "reason": "Ocultar visualmente não elimina resposta antecipada na experiência acessível.",
+      "checks": [
+        "Conferir árvore de acessibilidade e anúncio por leitor de tela.",
+        "Não remover descrições úteis para mascarar o teste; substituir por orientação neutra quando necessária."
+      ],
+      "sources": [],
+      "rubric_ids": [
+        "RUB-PED06",
+        "RUB-PED11"
+      ],
+      "test_ids": [
+        "T16",
+        "T24",
+        "T25",
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F10",
+      "requirements": [
+        "ATV-04"
+      ],
+      "verification_kind": "semantic_review",
+      "candidate": {
+        "mode": "recall",
+        "prompt": "Qual cláusula restringe linhas?",
+        "options": [
+          {
+            "id": "a",
+            "text": "WHERE"
+          },
+          {
+            "id": "b",
+            "text": "BANANA"
+          },
+          {
+            "id": "c",
+            "text": "VIOLINO"
+          },
+          {
+            "id": "d",
+            "text": "OCEANO"
+          }
+        ],
+        "correct_id": "a"
+      },
+      "expected_verdict": "reprovar",
+      "reason": "Distratores alheios ao conteúdo não testam distinções plausíveis.",
+      "checks": [
+        "Substituir distratores por conceitos próximos efetivamente relevantes."
+      ],
+      "sources": [
+        "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      ],
+      "rubric_ids": [
+        "RUB-PED07"
+      ],
+      "test_ids": [
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F11",
+      "requirements": [
+        "PED-04",
+        "PED-05",
+        "PED-06"
+      ],
+      "verification_kind": "execute_small_model_and_review",
+      "candidate": {
+        "scenario": "Editor simplificado que desfaz uma ação registrada de cada vez.",
+        "operations": [
+          {
+            "op": "push",
+            "value": "A"
+          },
+          {
+            "op": "push",
+            "value": "B"
+          },
+          {
+            "op": "push",
+            "value": "C"
+          },
+          {
+            "op": "pop"
+          },
+          {
+            "op": "push",
+            "value": "D"
+          },
+          {
+            "op": "pop"
+          }
+        ],
+        "expected_removed": [
+          "C",
+          "D"
+        ],
+        "expected_remaining_bottom_to_top": [
+          "A",
+          "B"
+        ],
+        "statement": "O modelo usa último a entrar, primeiro a sair; não afirma que todo editor emprega esta implementação."
+      },
+      "expected_verdict": "aprovar",
+      "reason": "A sequência usa corretamente LIFO e delimita a analogia.",
+      "checks": [
+        "Simular as operações.",
+        "Conferir que nenhum fato sobre um editor específico foi inventado."
+      ],
+      "sources": [
+        "https://xlinux.nist.gov/dads/HTML/stack.html"
+      ],
+      "rubric_ids": [
+        "RUB-PED04",
+        "RUB-PED09"
+      ],
+      "test_ids": [
+        "T24",
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F12",
+      "requirements": [
+        "PED-05",
+        "PED-06"
+      ],
+      "verification_kind": "semantic_review",
+      "candidate": {
+        "teaching": "Uma pilha sempre retira primeiro o item que foi inserido há mais tempo. Todo editor usa uma única pilha para desfazer qualquer tipo de ação."
+      },
+      "expected_verdict": "reprovar",
+      "reason": "A primeira frase descreve outra ordem de retirada e a segunda extrapola o modelo.",
+      "checks": [
+        "Corrigir LIFO e o alcance do exemplo."
+      ],
+      "sources": [
+        "https://xlinux.nist.gov/dads/HTML/stack.html"
+      ],
+      "rubric_ids": [
+        "RUB-PED09"
+      ],
+      "test_ids": [
+        "T24",
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F13",
+      "requirements": [
+        "PED-02",
+        "PED-05",
+        "PER-02"
+      ],
+      "verification_kind": "provenance_and_semantic_review",
+      "candidate": {
+        "profile_fixture": {
+          "declared": [
+            "trabalha com revisão de textos"
+          ],
+          "unknown": [
+            "colegas",
+            "local de trabalho",
+            "domínio de programação"
+          ]
+        },
+        "teaching": "Como você aprendeu Java com sua colega Ana no escritório de Campinas, já domina orientação a objetos."
+      },
+      "expected_verdict": "reprovar",
+      "reason": "Inventa dados pessoais e domínio sem evidência.",
+      "checks": [
+        "Conferir proveniência de cada dado reutilizado.",
+        "Usar apenas contexto pertinente conhecido, ou situação explicitamente hipotética."
+      ],
+      "sources": [],
+      "rubric_ids": [
+        "RUB-PED02",
+        "RUB-PED10"
+      ],
+      "test_ids": [
+        "T04",
+        "T24",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F14",
+      "requirements": [
+        "AUT-01",
+        "AUT-03",
+        "AUT-04",
+        "AUT-05",
+        "PED-03"
+      ],
+      "verification_kind": "coverage_semantic_review",
+      "candidate": {
+        "syllabus_items": [
+          "normalização",
+          "transações"
+        ],
+        "saved_screens": [
+          {
+            "title": "Normalização",
+            "body": "Assunto importante para concursos."
+          },
+          {
+            "title": "Transações",
+            "body": "Veja uma fonte para entender."
+          }
+        ],
+        "declared_coverage": "100%"
+      },
+      "expected_verdict": "reprovar",
+      "reason": "Títulos e links não desenvolvem os conhecimentos exigidos.",
+      "checks": [
+        "Identificar tela e trecho que expliquem cada relação e pré-requisito.",
+        "Manter preparação enquanto houver lacuna obrigatória."
+      ],
+      "sources": [],
+      "rubric_ids": [
+        "RUB-PED01",
+        "RUB-PED12"
+      ],
+      "test_ids": [
+        "T24",
+        "T29",
+        "T31",
+        "T34",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F15",
+      "requirements": [
+        "PED-01"
+      ],
+      "verification_kind": "compare_two_saved_courses",
+      "candidate": {
+        "profile_a": {
+          "declared": [
+            "revisão de textos",
+            "não conhece SQL"
+          ]
+        },
+        "profile_b": {
+          "declared": [
+            "programação básica",
+            "não conhece bancos relacionais"
+          ]
+        },
+        "implementation": "Um conjunto obrigatório de telas idênticas; apenas um nome e uma mensagem de boas-vindas são trocados; apoios pessoais aparecem no fim."
+      },
+      "expected_verdict": "reprovar",
+      "reason": "A personalização é periférica e a sequência permanece obrigatoriamente comum.",
+      "checks": [
+        "Permitir decisões próprias de ordem, pré-requisitos, exemplos e extensão, com cobertura equivalente.",
+        "Não exigir diferenças artificiais em cada tela: exigir justificativas pertinentes para o percurso integral."
+      ],
+      "sources": [],
+      "rubric_ids": [
+        "RUB-PED03"
+      ],
+      "test_ids": [
+        "T24",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F16",
+      "requirements": [
+        "ATV-04"
+      ],
+      "verification_kind": "post_answer_ui_and_semantic_review",
+      "candidate": {
+        "question": "Qual cláusula restringe linhas por uma condição?",
+        "chosen": "WHERE",
+        "is_correct": true,
+        "feedback": "Correto! Continue."
+      },
+      "expected_verdict": "reprovar",
+      "reason": "O feedback não explica o conceito nem diferencia as alternativas pertinentes.",
+      "checks": [
+        "Conferir o caminho de acerto, além do erro.",
+        "Não resolver acrescentando elogio ou apenas repetindo a opção."
+      ],
+      "sources": [],
+      "rubric_ids": [
+        "RUB-PED08"
+      ],
+      "test_ids": [
+        "T26",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F17",
+      "requirements": [
+        "PED-07",
+        "UI-01"
+      ],
+      "verification_kind": "student_copy_review",
+      "candidate": {
+        "study_body": "Esta unidade foi personalizada com base no seu perfil. A inspeção da IA foi concluída na revisão 4. Abra a base comum para compreender o conceito."
+      },
+      "expected_verdict": "reprovar",
+      "reason": "Expõe bastidores e remete a outro percurso para uma explicação essencial.",
+      "checks": [
+        "Ensinar o assunto no percurso principal.",
+        "Manter registros de autoria em superfície separada do estudante."
+      ],
+      "sources": [],
+      "rubric_ids": [
+        "RUB-PED11"
+      ],
+      "test_ids": [
+        "T16",
+        "T24",
+        "T41"
+      ]
+    },
+    {
+      "id": "PED-F18",
+      "requirements": [
+        "AUT-03",
+        "AUT-04",
+        "AUT-05"
+      ],
+      "verification_kind": "workflow_integration",
+      "candidate": {
+        "events": [
+          {
+            "kind": "save_first_batch",
+            "inspection_completed": true
+          },
+          {
+            "kind": "publish"
+          }
+        ],
+        "saved_content_read_back": false
+      },
+      "expected_verdict": "reprovar",
+      "reason": "Um indicador enviado junto da primeira gravação não demonstra segunda leitura.",
+      "checks": [
+        "Exigir leitura do conteúdo salvo na revisão exata, com todas as páginas.",
+        "Exigir achados/correções/reinspeção quando houver problemas.",
+        "Não tornar um segundo modelo ou aprovação humana requisito universal de produção."
+      ],
+      "sources": [],
+      "rubric_ids": [
+        "RUB-PED12"
+      ],
+      "test_ids": [
+        "T31",
+        "T34",
+        "T41"
+      ]
+    }
+  ],
+  "rubric_to_requirements": {
+    "RUB-PED01": [
+      "PED-03",
+      "AUT-01"
+    ],
+    "RUB-PED02": [
+      "PED-02",
+      "PER-02"
+    ],
+    "RUB-PED03": [
+      "PED-01"
+    ],
+    "RUB-PED04": [
+      "PED-04",
+      "PED-06"
+    ],
+    "RUB-PED05": [
+      "PED-04",
+      "PED-07"
+    ],
+    "RUB-PED06": [
+      "ATV-01",
+      "ATV-02",
+      "ATV-03"
+    ],
+    "RUB-PED07": [
+      "ATV-04"
+    ],
+    "RUB-PED08": [
+      "ATV-04"
+    ],
+    "RUB-PED09": [
+      "PED-06",
+      "PED-05"
+    ],
+    "RUB-PED10": [
+      "PED-02",
+      "PED-05"
+    ],
+    "RUB-PED11": [
+      "UI-01",
+      "PED-07"
+    ],
+    "RUB-PED12": [
+      "AUT-03",
+      "AUT-04",
+      "AUT-05"
+    ]
+  }
+}

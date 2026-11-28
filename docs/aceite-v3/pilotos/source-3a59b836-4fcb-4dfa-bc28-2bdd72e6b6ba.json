@@ -1,0 +1,264 @@
+{
+  "id": "3a59b836-4fcb-4dfa-bc28-2bdd72e6b6ba",
+  "revision": 3,
+  "metadata": {
+    "title": "Notas originais · raciocínio lógico · programação",
+    "extent": "full",
+    "nature": "original",
+    "origin": {
+      "kind": "provided"
+    },
+    "rights": {
+      "status": "permission",
+      "evidence": "Autoria do assistente nesta execução; exemplos próprios, não questões oficiais.",
+      "statement": "Material original sintético para demonstração local do Um.",
+      "offlineAllowed": true
+    },
+    "workId": null,
+    "authors": [],
+    "language": "pt",
+    "editionId": null,
+    "extraction": {
+      "gaps": [],
+      "method": "provided-revision-v1",
+      "status": "ready",
+      "version": 1,
+      "warnings": [],
+      "structure": {
+        "paragraph": 31
+      },
+      "removed_elements": 0,
+      "textual_elements": 31,
+      "original_required": false,
+      "useful_characters": 32029
+    },
+    "provenance": "https://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements ; https://openstax.org/books/contemporary-mathematics/pages/2-7-logical-arguments",
+    "canonicalHash": "797a142c24bf39218bce27e2db72e1dd818bd496b7032186d68d63503564ac09"
+  },
+  "offlineAllowed": true,
+  "changeReason": "Releitura integral: corrigir referências por prefixo, consolidar passagens completas e aprimorar aplicações/representações.",
+  "sha256": "8022d3c0997416e7a7969d116af6c4067b93653d9495274ace80a6f58cdac27e",
+  "originalSha256": "ffb17691d624677bffafb62e5e8ccb5d734f6270fa2c28e360a4c26250385d6c",
+  "blocks": [
+    {
+      "id": "d6859824-8e61-4bbf-b982-81a03facb723",
+      "kind": "paragraph",
+      "text": "statements\nO que pode ser verdadeiro ou falso\n“O relatório foi publicado” é uma afirmação à qual atribuímos verdadeiro ou falso. Na lógica clássica, isso é uma proposição. Uma pergunta, uma ordem ou “x é maior que 3” sem definição de x não determina uma proposição fechada.\n\nPodemos escrever p para a primeira afirmação. A letra substitui o enunciado inteiro; não indica uma pessoa ou um número. O valor lógico de p depende dos fatos considerados. A validade de uma inferência depende da forma como as proposições se relacionam.",
+      "locator": "statements",
+      "meta": {}
+    },
+    {
+      "id": "6947ec24-097e-49df-b07f-900fdd764272",
+      "kind": "paragraph",
+      "text": "and-or\nDuas exigências ou pelo menos uma\n“Há inscrição e pagamento” exige as duas condições. Escrevemos p ∧ q: a conjunção só é verdadeira quando p e q são verdadeiras.\n\n“Há documento digital ou impresso”, no sentido inclusivo, admite ambos: p ∨ q só é falsa quando os dois são falsos. Se o enunciado exigir exatamente um, temos uma disjunção exclusiva. O contexto deve decidir; não troque silenciosamente “ou” inclusivo por exclusivo.\n{\"headers\":[\"p\",\"q\",\"p ∧ q\",\"p ∨ q\"],\"rows\":[[\"V\",\"V\",\"V\",\"V\"],[\"V\",\"F\",\"F\",\"V\"],[\"F\",\"V\",\"F\",\"V\"],[\"F\",\"F\",\"F\",\"F\"]]}",
+      "locator": "and-or",
+      "meta": {}
+    },
+    {
+      "id": "12e719b3-abb6-4c50-b3d0-11f1b24f4463",
+      "kind": "paragraph",
+      "text": "negation\nNegar a afirmação inteira\nNegar p produz ¬p: verdadeiro vira falso, e falso vira verdadeiro. Para negar “Ana e Bia chegaram”, basta que ao menos uma não tenha chegado: “Ana não chegou ou Bia não chegou”. Não é necessário que ambas faltem.\n\nPara negar “Ana ou Bia chegou”, no sentido inclusivo, nenhuma pode ter chegado: “Ana não chegou e Bia não chegou”. São as leis de De Morgan: ¬(p ∧ q) equivale a ¬p ∨ ¬q; ¬(p ∨ q) equivale a ¬p ∧ ¬q.",
+      "locator": "negation",
+      "meta": {}
+    },
+    {
+      "id": "4c147721-5fb1-4b94-b575-3682c9d63a8a",
+      "kind": "paragraph",
+      "text": "conditional\nRelacionar estados sem confundir com execução\nConsidere um estado: uma descrição dos valores observados no mesmo instante. A regra “Se uma tarefa está em execução, ela tem autorização” relaciona duas proposições desse estado. Escrevemos p para “a tarefa está em execução” e q para “a tarefa tem autorização”. A regra p → q é violada somente quando a tarefa executa sem autorização: p verdadeira e q falsa.\n\nSe a tarefa não está em execução, essa regra isolada admite tanto autorização presente quanto ausente. Se ela tem autorização, também não podemos concluir que executa. A autorização pode existir antes de a tarefa começar.\n\nUm comando if escolhe uma instrução a executar conforme uma condição. A implicação material descreve combinações de valores permitidas por uma regra; não especifica uma sequência de instruções nem uma causa. Ao combinar regras, procure um mesmo estado que respeite todas: satisfazer uma delas não compensa violar outra.\n{\"headers\":[\"Em execução (p)\",\"Autorizada (q)\",\"p → q\"],\"rows\":[[\"V\",\"V\",\"V\"],[\"V\",\"F\",\"F\"],[\"F\",\"V\",\"V\"],[\"F\",\"F\",\"V\"]]}\nPergunta: Duas regras devem valer no mesmo estado: se um arquivo está pronto, tem selo; se tem selo, está disponível. O arquivo está pronto e indisponível. Algum valor para “tem selo” preserva as duas regras?\na: Sim, se o selo estiver ausente. — Sem selo, a primeira regra é violada: o arquivo está pronto, mas não tem selo.\nb: Não, nenhum dos dois valores serve. — Com selo, a segunda regra é violada pela indisponibilidade. Sem selo, a primeira é violada porque o arquivo está pronto. Nenhum dos dois valores para o selo satisfaz ambas as regras.\nc: Sim, se o selo estiver presente. — Com selo, a primeira regra é respeitada, mas a segunda é violada: o arquivo com selo deveria estar disponível.\nGabarito: b",
+      "locator": "conditional",
+      "meta": {}
+    },
+    {
+      "id": "a4ace77e-5c80-4fcd-bc2d-219207bd872b",
+      "kind": "paragraph",
+      "text": "necessary\nO que basta e o que é exigido\nEm p → q, p é suficiente para q: quando p ocorre, q deve ocorrer. q é necessária para p: sem q, p não pode ocorrer sob a regra. Isso não significa que q baste para p.\n\n“Você entra somente se tem autorização” significa entrada → autorização. A expressão “somente se” introduz a condição necessária. Já “se tem autorização, você entra” expressa autorização → entrada. “Se e somente se” reúne as duas direções: p ↔ q, verdadeira quando p e q têm o mesmo valor.",
+      "locator": "necessary",
+      "meta": {}
+    },
+    {
+      "id": "b051816e-24f2-4796-b0a8-3d1bf7727d53",
+      "kind": "paragraph",
+      "text": "contrapositive\nInverter e negar preserva a regra\nSe todo material produzido é publicado, um material não publicado não pode ter sido produzido, dentro da hipótese. A regra p → q equivale a ¬q → ¬p, chamada contrapositiva.\n\nA recíproca q → p não é equivalente: publicação pode ocorrer por outra via. Tampouco vale a inversa ¬p → ¬q. Uma forma útil da condicional é ¬p ∨ q; para negar a condicional, mantenha p e negue q: p ∧ ¬q.\np → q ≡ ¬q → ¬p ≡ ¬p ∨ q",
+      "locator": "contrapositive",
+      "meta": {}
+    },
+    {
+      "id": "550d6f34-286c-4754-87f3-02a5eea91368",
+      "kind": "paragraph",
+      "text": "conditional-recall\nReconhecer a situação incompatível\nAtividade de recuperação, sem explicação prévia.\nPergunta: Qual combinação torna falsa a condicional p → q?\na: p falsa e q verdadeira. — Antecedente falso não viola a implicação material.\nb: p falsa e q falsa. — A regra não exige q quando p não ocorre.\nc: p verdadeira e q falsa. — É precisamente o caso proibido pela condicional.\nd: p verdadeira e q verdadeira. — O consequente foi cumprido quando exigido.\nGabarito: c",
+      "locator": "conditional-recall",
+      "meta": {}
+    },
+    {
+      "id": "b6b6b242-5f06-4de2-98d0-ebef1aa95884",
+      "kind": "paragraph",
+      "text": "validity\nConcluir sem dar um salto\nDe “se há falha, o teste reprova” e “há falha”, concluímos que o teste reprova: p → q; p; logo q. É o modus ponens. De “se há falha, o teste reprova” e “o teste não reprovou”, concluímos “não há falha”: p → q; ¬q; logo ¬p. É o modus tollens.\n\nNão podemos concluir “há falha” apenas porque houve reprovação: outra condição pode reprovar o teste. Isso seria afirmar o consequente. Uma inferência válida não admite premissas verdadeiras com conclusão falsa; as premissas ainda podem não descrever a realidade.",
+      "locator": "validity",
+      "meta": {}
+    },
+    {
+      "id": "f2bad60d-4cff-44e0-9ea5-412c26126601",
+      "kind": "paragraph",
+      "text": "chain\nEncadear regras e testar conclusões\nSe A implica B e B implica C, então A implica C. A ligação precisa usar o mesmo B com o mesmo sentido. “Toda analista é servidora” e “Toda servidora tem matrícula” permitem concluir que toda analista tem matrícula; não que toda pessoa com matrícula é analista.\n\nPara conferir um argumento, procure uma situação em que todas as premissas sejam verdadeiras e a conclusão falsa. Se encontrar, o argumento é inválido. Uma tabela-verdade enumera 2ⁿ combinações para n proposições independentes; examinam-se apenas as linhas em que todas as premissas são verdadeiras.\nPergunta: Se um serviço falha, emite alerta. Se emite alerta, gera registro. Não houve registro. O que decorre das regras?\na: O serviço falhou sem emitir alerta. — Isso violaria a primeira regra.\nb: Não houve falha nem alerta. — Sem registro, não houve alerta; sem alerta, não houve falha.\nc: Houve alerta, mas ele não foi registrado. — Isso violaria a segunda regra.\nGabarito: b",
+      "locator": "chain",
+      "meta": {}
+    },
+    {
+      "id": "ba3960cc-c88b-47e3-849b-af3bfa1ff0f1",
+      "kind": "paragraph",
+      "text": "sets\nPertencer e estar contido\nUma coleção de pessoas distintas pode ser representada como um conjunto; uma pessoa pode pertencer a ele. Repetir um nome ou mudar a ordem da lista usada para representá-lo não altera o conjunto. A relação “todo A é B” coloca o conjunto A dentro de B. Ela não afirma igualdade: B pode conter elementos fora de A.\n\nA interseção reúne quem pertence a A e B; a união reúne quem pertence a pelo menos um. Se nenhum A é B, a interseção é vazia. Se algum A é B, há pelo menos um elemento na interseção. Desenhar regiões ajuda a enxergar quais conclusões são necessárias e quais apenas possíveis.",
+      "locator": "sets",
+      "meta": {}
+    },
+    {
+      "id": "d58833bc-dfe5-4079-8e5e-24177c9607c8",
+      "kind": "paragraph",
+      "text": "quantifiers\nUma regra para todos não cria um caso\nConsidere uma coleção de registros e a regra “Todo registro aprovado tem assinatura”. Ela exige que, para cada registro, aprovação implique assinatura. Um registro não aprovado pode ter assinatura ou não: a regra não decide esses casos. Na representação por conjuntos, os registros aprovados ficam dentro do conjunto dos assinados.\n\nPara negar a regra, precisamos de pelo menos um registro aprovado sem assinatura. Um registro não aprovado e sem assinatura não serve como contraexemplo, porque não reúne a condição de aprovação. Também não é preciso que todos os aprovados estejam sem assinatura: uma exceção basta.\n\n“Existe um registro aprovado” acrescenta uma informação que a regra universal não fornece. Se não houver registros aprovados, não haverá exceção à regra, mas isso não cria um registro aprovado. “Algum” significa pelo menos um, podendo ser todos; “nenhum” significa que não existe sequer um. Ao concluir algo, separe a regra sobre uma classe da informação de que essa classe tem elementos.\nPergunta: Todo teste marcado como crítico possui registro de resultado. Há pelo menos um teste sem registro de resultado. Qual conclusão é necessária?\na: Nenhum teste é crítico. — O teste sem registro não pode ser crítico, mas outros testes podem ser críticos e possuir registro.\nb: Algum teste crítico tem registro. — A regra não garante que exista um teste crítico. É possível que nenhum teste tenha essa marcação.\nc: Algum teste não é crítico. — Existe um teste sem registro. Se ele fosse crítico, violaria a regra. Portanto, esse teste fornece um caso de teste não crítico.\nGabarito: c",
+      "locator": "quantifiers",
+      "meta": {}
+    },
+    {
+      "id": "0bd74c1c-e996-41d3-939e-74bc19e7af0a",
+      "kind": "paragraph",
+      "text": "constraints\nReduzir a busca pelas restrições\nQuatro tarefas A, B, C e D ocupam as posições 1, 2, 3 e 4 de uma fila, uma tarefa por posição. A deve ocorrer antes de B, e B antes de D. Além disso, C não pode ocupar a posição 4. Trata-se de uma fila sequencial; não há execução simultânea neste problema.\n\nAs duas primeiras pistas fixam a ordem relativa A–B–D. Podemos inserir C antes de A, entre A e B, entre B e D ou depois de D. A última inserção é proibida, porque colocaria C na posição 4. Restam exatamente C–A–B–D, A–C–B–D e A–B–C–D. Assim, D ocupa a posição 4 em toda fila permitida, mas a posição de C ainda varia.\n\nEssa representação reduz a busca: preservamos a cadeia já obrigatória e examinamos apenas onde a tarefa restante cabe. Quando uma nova pista é acrescentada, ela elimina filas da lista; não autoriza recuperar uma fila que já contrariava as pistas anteriores.\nPergunta: Mantendo todas essas pistas, acrescenta-se que C e D não podem ocupar posições consecutivas. Qual tarefa passa a ocupar necessariamente a posição 3?\na: A tarefa A. — As filas restantes são C–A–B–D e A–C–B–D. Nelas, A ocupa respectivamente as posições 2 e 1.\nb: A tarefa C. — Como D está na posição 4, a nova pista impede C de ocupar a posição 3. C fica na posição 1 ou 2.\nc: A tarefa B. — A nova pista elimina A–B–C–D. Nas duas filas restantes, C–A–B–D e A–C–B–D, B ocupa a posição 3.\nGabarito: c",
+      "locator": "constraints",
+      "meta": {}
+    },
+    {
+      "id": "fe89b68a-8388-4ba2-af74-4b9731dbc1db",
+      "kind": "paragraph",
+      "text": "grid\nCruzar pistas sem inventar relações\nAna, Bia e Caio usam, cada qual, uma linguagem diferente: Java, Python e PHP. Ana não usa Java nem PHP; Bia não usa Java. Marque as impossibilidades e depois as associações necessárias. Ana usa Python; essa opção deixa de existir para os demais. Bia usa PHP; sobra Java para Caio.\n\nA exclusão funciona porque o enunciado estabeleceu uma associação de um para um. Sem a regra de linguagens distintas, duas pessoas poderiam usar Python. Uma conclusão depende também dessas condições globais.\n{\"headers\":[\"Pessoa\",\"Java\",\"Python\",\"PHP\"],\"rows\":[[\"Ana\",\"Não\",\"Sim\",\"Não\"],[\"Bia\",\"Não\",\"Não\",\"Sim\"],[\"Caio\",\"Sim\",\"Não\",\"Não\"]]}",
+      "locator": "grid",
+      "meta": {}
+    },
+    {
+      "id": "e3bb74c0-ae33-4006-956b-26459cbfbe8b",
+      "kind": "paragraph",
+      "text": "possible\nDistinguir um exemplo de uma garantia\nEm um conjunto com pelo menos um estado permitido, uma afirmação é necessária quando vale em todos os estados; é possível quando vale em pelo menos um; é impossível quando não vale em nenhum. Uma afirmação necessária também é possível. Dizemos “possível, mas não necessária” quando há tanto um estado em que ela vale quanto outro em que não vale.\n\nConsidere três opções X, Y e Z, cada uma ativa (1) ou inativa (0). Valem as regras X → Y e Y → Z. Se X está ativa, as três precisam estar ativas. Se X está inativa e Y ativa, Z precisa estar ativa. Se X e Y estão inativas, Z pode assumir qualquer valor. Isso produz os quatro estados da tabela. Cada linha descreve valores simultâneos, não uma etapa de execução.\n\nUma observação nova restringe quais linhas continuam compatíveis com o problema. A conclusão deve considerar todas essas linhas restantes. Um estado que contradiga a observação não pode servir de contraexemplo; um estado válido que torne a conclusão falsa pode.\n{\"headers\":[\"X\",\"Y\",\"Z\"],\"rows\":[[\"0\",\"0\",\"0\"],[\"0\",\"0\",\"1\"],[\"0\",\"1\",\"1\"],[\"1\",\"1\",\"1\"]]}\nPergunta: Observa-se agora Z = 1. Na ordem (X, Y, Z), qual par de estados prova que Y = 1 é possível, mas não necessário, entre os estados compatíveis com essa observação?\na: (0, 0, 1) e (0, 1, 1). — Ambos respeitam as regras e a observação Z = 1. No primeiro, Y = 0; no segundo, Y = 1. Há um caso favorável e um contraexemplo à necessidade.\nb: (0, 0, 0) e (0, 1, 1). — O primeiro estado respeita as regras gerais, mas contradiz a nova observação Z = 1. Ele não pode ser usado nesta comparação.\nc: (0, 1, 1) e (1, 1, 1). — Os dois estados são compatíveis, mas ambos têm Y = 1. Eles mostram possibilidade, sem fornecer um contraexemplo à necessidade.\nGabarito: a",
+      "locator": "possible",
+      "meta": {}
+    },
+    {
+      "id": "b1efec47-9ae3-4773-8fdd-68da043d7f7c",
+      "kind": "paragraph",
+      "text": "classification\nEscolher o critério de uma classificação\nOs elementos 4, 9, 16 e 25 são quadrados de inteiros consecutivos. Já 2, 3, 5 e 7 são números primos. Uma classificação útil precisa dizer qual propriedade reúne os elementos; sem um critério, várias respostas podem parecer possíveis.\n\nEm séries de palavras ou figuras, compare primeiro a mesma dimensão: categoria, posição, forma, quantidade ou transformação. Um elemento pode destoar em mais de um aspecto. Use as condições e alternativas da questão para selecionar a regra, sem tratá-la como a única regra matematicamente possível.",
+      "locator": "classification",
+      "meta": {}
+    },
+    {
+      "id": "4286a3c5-bc62-4f21-86e7-9b6f8d24819a",
+      "kind": "paragraph",
+      "text": "classify-apply\nTestar o critério com um contraexemplo\nClassificar exige um critério que diga quais traços são necessários, suficientes ou ambos e que permita decidir casos de fronteira. Um exemplo que satisfaz o critério apoia a categoria, mas não prova que o critério baste. Para testar uma definição, procure um contraexemplo: um caso que satisfaça a descrição e ainda pertença a outro grupo. Se ele existir, a regra proposta é insuficiente ou foi lida de forma mais ampla do que o enunciado permitia.\n\nRelações verbais precisam ser tratadas como regras, não como semelhança de palavras. “Todo X que tenha Y é Z” não autoriza “todo Z tem Y”; a recíproca não foi afirmada. Ao avaliar uma classificação, separe condições de inclusão das de exclusão e verifique cada item nos dois sentidos. Uma diferença irrelevante não derruba o critério; uma diferença que muda a categoria pretendida derruba.\n\nDiante de casos concretos, marque primeiro os que cumprem todas as exigências e depois examine um caso limítrofe. A justificativa deve citar o traço decisivo e o efeito da regra. Assim, classificar deixa de ser associar aparências e passa a ser testar uma definição com evidência.\nPergunta: Num arquivo fictício, um registro é crítico se e somente se tem responsável designado e prazo vencido. R tem responsável e prazo vigente; S não tem responsável e está vencido; T tem responsável e está vencido. Qual registro refuta a simplificação “ter responsável basta para ser crítico”?\na: O registro S. — S não é crítico, mas também não tem responsável. Portanto, não apresenta responsável sem criticidade, que seria o contraexemplo pedido.\nb: O registro T. — T tem responsável e é crítico: confirma esse caso, sem refutar a suficiência proposta. Um caso favorável não prova uma regra universal.\nc: O registro R. — R tem responsável, mas o prazo vigente o deixa fora da categoria crítica. Ele satisfaz a condição simplificada sem satisfazer a conclusão, refutando a suficiência.\nGabarito: c",
+      "locator": "classify-apply",
+      "meta": {}
+    },
+    {
+      "id": "70092aa8-f21a-496e-82ef-47e1ea6fa86a",
+      "kind": "paragraph",
+      "text": "counting-sets\nEvitar contar duas vezes\nEm um grupo de 30 pessoas, 18 estudam lógica, 15 estudam programação e 7 estudam as duas. Somar 18 e 15 conta essas 7 pessoas duas vezes. A união tem 18 + 15 − 7 = 26 pessoas; as outras 4 não estudam nenhuma dessas duas matérias.\n\n“Só lógica” tem 18 − 7 = 11 pessoas; “só programação”, 15 − 7 = 8. Confira o total pelas regiões separadas: 11 + 8 + 7 + 4 = 30.\n|A ∪ B| = |A| + |B| − |A ∩ B|",
+      "locator": "counting-sets",
+      "meta": {}
+    },
+    {
+      "id": "60bff810-efc6-4c51-ad7b-5613eabb8e74",
+      "kind": "paragraph",
+      "text": "equation\nRepresentar quantidades antes e depois\nDuas filas P e Q contêm juntas 30 itens. Q tem 6 itens a mais que P. Se x representa a quantidade inicial de P, a quantidade inicial de Q é x + 6. Portanto, x + (x + 6) = 30. Subtraindo 6 dos dois lados e dividindo ambos por 2, obtemos x = 12. As quantidades iniciais são 12 e 18.\n\nAgora transferimos 3 itens de Q para P, sem criar nem remover itens. P passa a ter 12 + 3 = 15, e Q passa a ter 18 − 3 = 15. O total permanece 30. A igualdade final das filas não significa que elas já eram iguais antes da transferência.\n\nEm geral, transferir t itens de Q para P soma t à primeira quantidade e subtrai t da segunda. O valor de t precisa ser um inteiro não negativo e não pode superar a quantidade disponível em Q. Antes de escrever uma equação, identifique se cada relação descreve o estado inicial ou o final. Depois, confira tanto o total quanto a relação pedida no estado correto.\nPergunta: Duas filas P e Q têm 48 itens ao todo. Depois de transferir 4 itens de Q para P, P fica com o dobro de Q. Quantos itens havia inicialmente em cada fila?\na: P tinha 32; Q tinha 16. — 32 e 16 seriam as quantidades finais da solução correta. Se fossem iniciais, a transferência produziria 36 e 12: P teria o triplo de Q.\nb: P tinha 28; Q tinha 20. — Se P começa com x, Q começa com 48 − x. A condição final é x + 4 = 2(44 − x), que dá x = 28. Depois da transferência ficam 32 e 16, preservando o total e a relação de dobro.\nc: P tinha 20; Q tinha 28. — Depois da transferência, as duas filas teriam 24 itens. O total estaria correto, mas P não teria o dobro de Q.\nGabarito: b",
+      "locator": "equation",
+      "meta": {}
+    },
+    {
+      "id": "e618539c-08a5-4e6f-9bc5-4f34f5a87e39",
+      "kind": "paragraph",
+      "text": "ratio\nComparar taxas com a mesma base\nUma equipe revisa 24 itens em 3 horas, a uma taxa constante de 8 itens por hora. Mantidas as condições, 40 itens exigem 5 horas. A proporcionalidade depende dessas condições; não se conclui que dobrar pessoas sempre dobra produtividade.\n\nEm uma relação direta, dobrar uma grandeza dobra a outra; em uma inversa, o produto permanece constante. Para uma tarefa divisível de 24 horas-pessoa, 3 pessoas equivalentes levariam 8 horas. Verifique se a hipótese é aplicável e mantenha as unidades: itens/hora é diferente de horas/item.",
+      "locator": "ratio",
+      "meta": {}
+    },
+    {
+      "id": "67fe7a53-a89e-4c0e-8def-8e1596a58b91",
+      "kind": "paragraph",
+      "text": "percentage\nA porcentagem depende do total\nVinte por cento de 150 itens são 30 itens: 0,20 × 150. Se o total cresce 20%, multiplicamos por 1,20. Uma queda posterior de 20% atua sobre o novo total: 150 × 1,20 × 0,80 = 144. Aumentos e quedas de mesma porcentagem não se anulam.\n\nPassar de 20% para 25% representa aumento de 5 pontos percentuais e aumento relativo de 25%, pois 5/20 = 0,25. Identifique sempre qual é a base da comparação.\nPergunta: Um valor de 200 aumenta 10% e depois diminui 10%. Qual é o valor final?\na: 200 — As bases das duas porcentagens são diferentes.\nb: 198 — 200 × 1,10 × 0,90 = 198.\nc: 180 — A redução de 10% é aplicada após o aumento.\nGabarito: b",
+      "locator": "percentage",
+      "meta": {}
+    },
+    {
+      "id": "d9b33aa2-62a9-4e1c-b38d-17aa22cafac2",
+      "kind": "paragraph",
+      "text": "counting\nContar escolhas em etapas\nPara escolher um turno entre 3 e uma sala entre 4, há 3 × 4 = 12 pares, se todas as combinações forem permitidas. Esse é o princípio multiplicativo. Se uma restrição retirar combinações, conte-as separadamente ou divida em casos.\n\nPara escolher presidente e secretário entre 5 pessoas distintas, há 5 × 4 = 20 resultados: trocar os cargos muda o resultado. Para escolher apenas uma dupla, cada par foi contado duas vezes; há 20/2 = 10 duplas. Antes de usar uma fórmula, decida se a ordem importa e se pode haver repetição.",
+      "locator": "counting",
+      "meta": {}
+    },
+    {
+      "id": "446666f0-f87a-4458-92e2-70d324567fb0",
+      "kind": "paragraph",
+      "text": "math-check\nContar primeiro sem restrição\nO princípio multiplicativo combina escolhas em etapas: se a primeira tem a opções e, para cada uma delas, a segunda tem b opções, há a × b pares. A conta pressupõe que todas as combinações estejam disponíveis. Quando o enunciado proíbe algumas, o produto ainda descreve o espaço irrestrito, mas não a resposta: é preciso retirar as combinações proibidas ou separar o cálculo em casos permitidos.\n\nFaça três verificações. Primeiro, identifique quantas etapas compõem cada resultado e se trocar a ordem das escolhas cria outro resultado. Depois, localize restrições que ligam opções de etapas diferentes, como “a opção X não pode acompanhar Y”. Por fim, confira se alguma combinação foi excluída mais de uma vez. Em vez de tentar várias correções sem controle, pequenos casos podem ser listados para confirmar a contagem.\n\nUma restrição pode transformar o problema em escolhas condicionais: conte uma etapa e ramifique conforme a escolha anterior. Se houver duas listas de proibições, use inclusão-exclusão ao somar exclusões que se sobrepõem. A resposta deve representar exatamente os arranjos permitidos; multiplicar o total ingênuo por um fator arbitrário não corrige uma restrição específica.\nPergunta: Um kit combina uma entre cinco capas com um entre quatro fechos. Todas as combinações são permitidas, exceto para a capa C3, que exige F4 e rejeita os demais fechos. Quantos pares válidos existem?\na: 16 pares — Isso retira C3 inteira, mas C3 ainda admite F4.\nb: 17 pares — As outras quatro capas aceitam quatro fechos; C3 forma o par C3–F4.\nc: 19 pares — 19 retira somente um par proibido; C3 rejeita F1, F2 e F3. Retirar esses três pares de 20 deixa 17.\nd: 20 pares — O produto irrestrito ignora a exigência da capa C3.\nGabarito: b",
+      "locator": "math-check",
+      "meta": {}
+    },
+    {
+      "id": "60bd6389-d6b3-4134-a767-b1f71f661f42",
+      "kind": "paragraph",
+      "text": "sequences\nRelacionar a atualização à posição do termo\nUm acumulador registra primeiro o valor 5 e, a cada atualização, soma 3. Os valores são 5, 8, 11, 14 e assim por diante. Chamamos o valor na posição n de aₙ. A regra de atualização é aₙ₊₁ = aₙ + 3: para obter o próximo valor, usamos o atual.\n\nO primeiro valor vem antes de qualquer atualização. Para chegar ao segundo, fazemos uma atualização; para chegar ao terceiro, fazemos duas. Por isso, aₙ = 5 + 3(n − 1). A quantidade de atualizações entre duas posições é a diferença entre seus índices, não a quantidade de termos que contamos incluindo as duas pontas.\n\nOutra regra produz outro crescimento. Começando em 4 e dobrando a cada atualização, obtemos 4, 8, 16, 32. Agora a razão entre termos consecutivos é constante, e bₙ = 4 × 2^(n − 1). Somar uma quantidade fixa e multiplicar por um fator fixo não são operações intercambiáveis.\n\nUma lista finita, sozinha, admite várias regras. Use uma regra explicitamente dada ou justificada pelas condições do problema antes de prever ou reconstruir valores.\nPergunta: Um acumulador soma sempre a mesma quantidade a cada atualização. O segundo valor registrado é 11 e o quinto é 23. Qual era o primeiro valor?\na: 7. — Entre as posições 2 e 5 há três atualizações. O aumento total é 23 − 11 = 12, portanto cada atualização soma 4. O primeiro valor era 11 − 4 = 7.\nb: 8. — Esse resultado surge ao dividir o aumento por quatro, contando os termos das posições 2 a 5. Entre esses quatro termos existem apenas três atualizações.\nc: 11. — O enunciado informa 11 como segundo valor. Como o incremento é 4, o primeiro precisa ser 4 unidades menor.\nGabarito: a",
+      "locator": "sequences",
+      "meta": {}
+    },
+    {
+      "id": "9592d85f-505e-448d-94fa-a879e90fd288",
+      "kind": "paragraph",
+      "text": "alternation\nDistinguir posições intercaladas de operações alternadas\nNa sequência 1, 10, 3, 20, 5, 30, podemos separar as posições ímpares, que contêm 1, 3, 5, das posições pares, que contêm 10, 20, 30. Mantendo essas regras, cada subsequência tem sua própria atualização: somar 2 ou somar 10. Os próximos termos são 7 e 40.\n\nOutra situação ocorre quando um único valor recebe operações alternadas. Começando em 2, somar 3 e depois multiplicar por 2 produz 2 → 5 → 10. Inverter a ordem produz 2 → 4 → 7. A segunda operação atua sobre o resultado da primeira; por isso, as duas ordens não são equivalentes. Em símbolos, 2(x + 3) é diferente de 2x + 3.\n\nAntes de separar uma sequência em posições pares e ímpares, verifique o que a regra descreve: duas subsequências ou atualizações sucessivas do mesmo valor. Para recuperar o valor inicial de uma série de atualizações, desfaça primeiro a última operação e prossiga de trás para a frente, usando as operações inversas.\nPergunta: Um número passa por quatro atualizações, nesta ordem: somar 2, multiplicar por 3, somar 2 e multiplicar por 3. O resultado é 60. Qual era o número inicial?\na: 6. — Ao voltar de 60, dividir por 3, subtrair 2 e dividir por 3 leva a 6. Ainda falta desfazer a primeira soma de 2.\nb: 4. — Desfazendo as operações na ordem inversa: 60 ÷ 3 = 20; 20 − 2 = 18; 18 ÷ 3 = 6; 6 − 2 = 4. No sentido original, 4 → 6 → 18 → 20 → 60.\nc: 18. — Esse é o valor depois das duas primeiras atualizações. Ele aparece ao desfazer somente as duas últimas, não todas as quatro.\nGabarito: b",
+      "locator": "alternation",
+      "meta": {}
+    },
+    {
+      "id": "1a2b27d5-e6f0-49fc-abd9-f635dcb84b2d",
+      "kind": "paragraph",
+      "text": "space\nEscolher um referencial espacial\nEm um mapa com norte para cima, leste fica à direita e oeste à esquerda. Mas “à direita de uma pessoa” depende de para onde ela olha. Quem está voltado ao sul tem oeste à sua direita.\n\nUma forma de conferir deslocamentos é fixar eixos: leste aumenta x, norte aumenta y. Partindo de (0, 0), caminhar 3 unidades a leste e 2 ao norte termina em (3, 2). A distância percorrida é 5 unidades; a distância em linha reta é √13. Posição, percurso e distância direta são grandezas distintas.",
+      "locator": "space",
+      "meta": {}
+    },
+    {
+      "id": "8c196123-a81d-4cdd-8453-69772074f63a",
+      "kind": "paragraph",
+      "text": "space-apply\nSeparar posição de percurso\nEm qualquer descrição espacial, fixe origem, eixos e unidade antes de interpretar comandos. “Dois passos à direita” depende de quem observa e de sua frente; converter para um referencial fixo exige atualizar as direções após cada giro. Uma posição é um ponto relativo a essa origem. Um deslocamento é a mudança entre posição inicial e final, enquanto percurso é a soma dos trechos efetivamente percorridos.\n\nEssa distinção importa quando há desvios. Duas rotas podem terminar no mesmo ponto e ter comprimentos diferentes; uma volta que retorna à partida pode ter percurso positivo e deslocamento nulo. Registre cada trecho com sinal conforme os eixos, some separadamente x e y e só então compare com outro ponto. Para a posição de B em relação a A, subtraia as coordenadas de A das de B na ordem correta. Para a distância em linha reta entre A e B, use as diferenças finais; para o percurso, use os módulos dos trechos.\n\nUm esboço de pontos e setas reduz erros de sinal. Se a questão pedir posição, não responda com trajeto; se pedir trajeto, não devolva apenas o ponto alcançado.\nPergunta: Um carrinho parte do ponto (2, 1) em uma grade com +x para leste e +y para norte. Ele percorre, nesta ordem, 4 unidades ao norte, 3 a oeste, 2 ao sul e 1 a leste. Qual resultado está correto?\na: Posição (0, 3), percurso 8. — A posição está certa, mas 4+3+2+1=10; 8 não soma todos os trechos.\nb: Posição (3, 3), percurso 10. — O x final é 2−3+1=0; (3,3) resulta de ignorar as 3 unidades para oeste.\nc: Posição (0, 3), percurso 10. — Os deslocamentos somam (−2, +2) ao ponto de partida, e os trechos totalizam 10.\nd: Posição (−2, 2), percurso 4. — (−2,2) é o deslocamento desde o início, não a posição no eixo fixo.\nGabarito: c",
+      "locator": "space-apply",
+      "meta": {}
+    },
+    {
+      "id": "fca7cf50-3bd7-45a3-b76d-e54e25312542",
+      "kind": "paragraph",
+      "text": "rotation\nDistinguir rotação de reflexão\nUma rotação gira a figura em torno de um ponto sem inverter sua orientação interna. Uma reflexão produz uma imagem espelhada e troca essa orientação. Uma seta virada para cima, girada 90° no sentido horário, aponta para a direita.\n\nPara comparar figuras, acompanhe uma marca assimétrica, como um ponto à esquerda de uma seta. Conferir apenas o contorno pode ocultar a diferença. Em dobraduras e planificações, imagine cada dobra ou face adjacente sem permitir atravessamentos; faça uma etapa por vez.",
+      "locator": "rotation",
+      "meta": {}
+    },
+    {
+      "id": "9886a225-e67e-4d70-adca-504222a16ea8",
+      "kind": "paragraph",
+      "text": "rotation-apply\nCompor giro e espelhamento por coordenadas\nFixe x positivo para a direita e y positivo para cima. Ao girar um ponto um quarto de volta no sentido anti-horário, um deslocamento para a direita passa a apontar para cima; um deslocamento para cima passa a apontar para a esquerda. Assim, (a,0) vai para (0,a), e (0,b) vai para (−b,0). Combinando as duas componentes, o giro em torno da origem transforma (x,y) em (−y,x). Na reflexão no eixo x, a distância horizontal permanece e a vertical muda de lado: (x,y) vai para (x,−y). Aplique as regras na ordem escrita e a cada ponto; trocar a ordem pode mudar o resultado.\n\nRotações preservam a orientação de uma marca assimétrica; reflexões a invertem. Numa marca com três pontos nomeados, observe se a sequência P→Q→R percorre o contorno no sentido anti-horário ou horário. Se esse sentido muda, há espelhamento, ainda que o contorno pareça apenas girado. Um único ponto não mostra a marca. Com uma reflexão e uma rotação na sequência, a transformação composta também inverte a orientação.\n\nAntes de calcular, confirme o sentido do giro e se o eixo de reflexão passa pela origem. Depois, confira um ponto fora dos eixos e outro sobre um eixo. Isso evita aplicar duas vezes a mesma etapa. Coordenadas finais e ordem dos pontos permitem distinguir giro puro de imagem espelhada sem depender de desenho externo.\nPergunta: Uma marca tem P=(1,0), Q=(2,0) e R=(1,2). Primeiro, reflexão no eixo x: (x,y)→(x,−y). Depois, rotação de 90° anti-horária em torno da origem: (x,y)→(−y,x). Qual resultado e diagnóstico são corretos?\na: P′(0,1), Q′(0,2), R′(2,1); ordem final anti-horária. — As coordenadas finais estão certas, mas a reflexão inverte o sentido da ordem.\nb: P′(0,−1), Q′(0,−2), R′(−2,−1); ordem final horária. — O giro anti-horário usa (−y,x); esses pontos vêm de aplicar o sentido oposto.\nc: P′(0,1), Q′(0,2), R′(2,−1); ordem final anti-horária. — R′ não resulta da reflexão indicada seguida do giro; a ordem obtida também difere.\nd: P′(0,1), Q′(0,2), R′(2,1); ordem final horária. — As duas regras na ordem dada produzem esses pontos, e a ordem inicial anti-horária passa a horária.\nGabarito: d",
+      "locator": "rotation-apply",
+      "meta": {}
+    },
+    {
+      "id": "20d12a11-8fa2-4602-b90e-30a7e22f1be2",
+      "kind": "paragraph",
+      "text": "time\nOrdenar eventos e medir intervalos\n“A reunião termina antes da entrega” cria uma relação de ordem, não um horário exato. Se a revisão vem depois da reunião e antes da entrega, a ordem é reunião → revisão → entrega. Não deduza intervalos iguais.\n\nUma atividade começa às 22h40 e dura 2h35: 1h20 leva à meia-noite; faltam 1h15, terminando às 1h15 do dia seguinte. Em contagem inclusiva, segunda a quarta são três dias nomeados; entre o início de segunda e o início de quarta decorrem dois dias.",
+      "locator": "time",
+      "meta": {}
+    },
+    {
+      "id": "602cab48-b136-4097-be80-d1bad7d46be3",
+      "kind": "paragraph",
+      "text": "calendar\nUsar ciclos sem recontar tudo\nOs dias da semana se repetem a cada 7 dias. Após 17 dias, avançamos duas semanas completas e mais 3 dias. Se hoje é terça, 17 dias depois será sexta. O resto da divisão por 7 indica o deslocamento dentro do ciclo.\n\nDefina a convenção: “daqui a 1 dia” é amanhã; contar hoje como o primeiro dia muda o cálculo. Em calendários, respeite o número de dias dos meses e a regra de anos bissextos quando isso fizer parte da questão.\nPergunta: Um rodízio repete A, B, C, D. A primeira posição é A. Qual letra ocupa a posição 18?\na: A — A ocupa posições de resto 1 na divisão por 4.\nb: B — 18 = 4 × 4 + 2; a segunda posição do ciclo é B.\nc: C — C corresponde ao resto 3.\nd: D — D ocupa posições múltiplas de 4.\nGabarito: b",
+      "locator": "calendar",
+      "meta": {}
+    },
+    {
+      "id": "27353de2-f402-4e91-a4ee-d5dcad486862",
+      "kind": "paragraph",
+      "text": "integrated\nConferir ordem, valores e horários juntos\nUma proposta de execução precisa respeitar simultaneamente as restrições de ordem, as mudanças de quantidade e os intervalos de tempo. Uma ordem permitida ainda pode produzir um valor final incompatível com a observação. Um valor correto, por sua vez, não torna válido um horário calculado com uma etapa esquecida.\n\nConsidere um saldo inicial de 10 unidades. A tarefa P acrescenta 4 unidades e dura 2 minutos; a tarefa E retira 5 e dura 3 minutos. P deve terminar antes de E começar. Começando às 9h, sem pausas, P termina às 9h02 com saldo 14; E termina às 9h05 com saldo 9. Registrar os resultados intermediários permite conferir de onde vieram tanto o saldo quanto o horário final.\n\nPara resolver um caso com várias ordens possíveis, liste primeiro as ordens que respeitam as pistas. Calcule depois as consequências de cada uma, mantendo a mesma situação inicial. Compare os resultados com todas as observações. Uma solução compatível demonstra possibilidade; só há determinação da ordem quando as demais possibilidades foram excluídas pelas condições.\nPergunta: Uma simulação começa às 23h35 com saldo de 10 unidades. Cada tarefa ocorre uma vez, sem pausas nem sobreposições. A acrescenta 6 unidades e dura 20 minutos; B dobra o saldo e dura 15 minutos; C retira 4 unidades e dura 20 minutos. A ocorre antes de B, e C não pode ser a primeira. O saldo final observado é 24. Qual ordem e horário de término satisfazem todas as condições? Os horários após meia-noite referem-se ao dia seguinte.\na: A–B–C; término às 00h30. — A duração está correta, mas os saldos seriam 10 → 16 → 32 → 28. Essa ordem contradiz o saldo final observado.\nb: A–C–B; término às 00h10. — A ordem produz o saldo 24, mas as três tarefas somam 55 minutos. O horário indicado corresponde a somente 35 minutos e deixa de contabilizar 20 minutos.\nc: A–C–B; término às 00h30. — As pistas permitem apenas A–B–C e A–C–B. A segunda produz 10 → 16 → 12 → 24. A duração total é 55 minutos: 25 até meia-noite e mais 30, terminando às 00h30 do dia seguinte.\nGabarito: c",
+      "locator": "integrated",
+      "meta": {}
+    }
+  ],
+  "total": 31,
+  "offset": 0,
+  "complete": true
+}

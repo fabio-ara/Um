@@ -6,7 +6,7 @@ import {transaction,operation,priorOperation,type Transaction} from './db.ts';
 import {ensure,AppError} from './errors.ts';
 import {extract,type ImportInput} from './importers.ts';
 import {blockSchema} from './ingestion/contracts.ts';
-import {requireReadable} from './ingestion/quality.ts';
+import {requireReadable,assessExtraction,canonicalHash} from './ingestion/quality.ts';
 import {getFile,putFile,hostFileSchema,hostFile,hashBytes} from './files.ts';
 const page={offset:z.number().int().nonnegative().default(0),limit:z.number().int().min(1).max(100).default(30)};
 const metadata=z.strictObject({title:z.string().min(1).max(500),language:z.string().min(2).max(40),nature:z.enum(['original','translation','commentary','bibliography']),extent:z.enum(['full','fragment','reference']),workId:id.nullable().default(null),editionId:id.nullable().default(null),authors:z.array(z.strictObject({name:z.string().min(1).max(300),role:z.enum(['author','translator','editor','commentator'])})).max(40).default([]),rights:z.strictObject({status:z.enum(['public-domain','licensed','permission','private-use']),statement:z.string().min(1).max(2000),evidence:z.string().min(1).max(2000),offlineAllowed:z.boolean()}),provenance:z.string().min(1).max(2000)});
@@ -102,7 +102,9 @@ export async function sourceTask(identity:Identity,task:keyof typeof sourceSchem
   ensure(new Set(blocks.map((b:SourceBlock)=>b.id)).size===blocks.length,'VALIDATION','Identidades de bloco repetidas.');
   return transaction(identity,db=>operation(db,identity,args.operationId,task,args,async()=>{
    const own=(await db.query('select id from um.sources where id=$1 and owner_id=$2 for update',[args.sourceId,identity.id])).rows[0];ensure(own,'FORBIDDEN','Só o proprietário corrige esta fonte.',403);
-   const meta={...current.metadata,...args.metadata};
+   const quality=args.blocks?assessExtraction(blocks,[],'provided-revision-v1'):current.metadata.extraction;
+   if(quality)requireReadable(quality);
+   const meta={...current.metadata,...args.metadata,...(args.blocks?{extraction:quality,canonicalHash:canonicalHash(blocks)}:{})};
    const body=args.blocks?await putFile(identity,Buffer.from(JSON.stringify({blocks})),'application/json'):{path:current.body_file,sha256:current.sha256};
    const q=await db.query('update um.sources set revision=revision+1,body_file=$2,metadata=$4 where id=$1 and revision=$3 returning revision',[args.sourceId,body.path,args.expectedRevision,JSON.stringify(meta)]);ensure(q.rowCount,'CONFLICT','Fonte mudou.',409);
    if('bytes' in body)await fileRow(db,identity,body,{sourceId:args.sourceId},meta.rights.offlineAllowed);

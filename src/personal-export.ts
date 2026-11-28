@@ -35,7 +35,7 @@ export const personalExportReadTasks=new Set(Object.keys(personalExportSchemas))
 async function ownProfile(db:Transaction,identity:Identity,profileId:string){
  const row=(await db.query('select * from um.profiles where id=$1',[profileId])).rows[0];ensure(row,'NOT_FOUND','Perfil indisponível.',404);
  ensure(row.holder_id===identity.id||row.holder_id===null&&row.creator_id===identity.id,'FORBIDDEN','A exportação pertence ao titular.',403);
- return {id:row.id,creatorId:row.creator_id,holderId:row.holder_id,creatorAccess:row.creator_access,visibility:row.visibility,fields:row.fields,revision:row.revision};
+ return {id:row.id,creatorId:row.creator_id,holderId:row.holder_id,creatorAccess:row.creator_access,visibility:row.visibility,fields:row.fields,fieldEvidence:row.field_evidence,revision:row.revision};
 }
 export async function personalExportTask(identity:Identity,task:keyof typeof personalExportSchemas,input:unknown):Promise<unknown>{
  const a=personalExportSchemas[task].parse(input) as any;

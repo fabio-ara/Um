@@ -26,11 +26,11 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
    const cached=await store.record(key('course_get',{courseId:args.courseId})) as any,pkg=cached?.package as CoursePackage|undefined;
    if(pkg&&pkg.revision===args.publicationRevision){
     const screen=pkg.screens.find(s=>s.id===args.event.screenId)!;const stateKey=key('course_study_get',{courseId:args.courseId}),previous=await store.record(stateKey) as any;
-    const data={visited:{},bookmarks:{},positions:{},review:{},...previous?.data};const event=args.event;
+    const data={visited:{},bookmarks:{},positions:{},review:{},responses:{},...previous?.data};const event=args.event;
     if(event.kind==='visited')data.visited[`${screen.id}:${pkg.screenHashes[screen.id]}`]=true;
     if(event.kind==='position')data.positions[screen.topicId]={screenId:screen.id,revision:pkg.revision};
     if(event.kind==='bookmark')data.bookmarks[screen.id]=event.selected?{revision:pkg.revision,title:screen.title,topicId:screen.topicId}:null;
-    if(event.kind==='attempt'){const q=event.review?(screen.reviewActivity??screen.activity):screen.activity;feedback={correct:q!.correctOptionId===event.optionId,options:q!.options,correctOptionId:q!.correctOptionId};if(!feedback.correct)data.review[q!.knowledgeId]={screenId:screen.id,revision:pkg.revision,activityId:q!.id};else if(event.review)delete data.review[q!.knowledgeId];}
+    if(event.kind==='attempt'){const q=event.review?(screen.reviewActivity??screen.activity):screen.activity;feedback={correct:q!.correctOptionId===event.optionId,options:q!.options,correctOptionId:q!.correctOptionId};data.responses[`${screen.id}:${pkg.screenHashes[screen.id]}:${q!.id}`]={optionId:event.optionId,correct:feedback.correct};const pending=data.review[q!.knowledgeId];if(!pending||pending.revision<=pkg.revision){if(!feedback.correct)data.review[q!.knowledgeId]={screenId:screen.id,revision:pkg.revision,activityId:q!.id};else delete data.review[q!.knowledgeId];}}
     records[stateKey]={...previous,data};
    }
   }else{

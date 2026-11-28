@@ -1,0 +1,392 @@
+{
+  "at": "2026-11-28T15:32:25.462257+00:00",
+  "result": "pass",
+  "environment": {
+    "container": "um-db-1",
+    "rehearsal": "um_v3_rehearsal_e4ebdf999a9d",
+    "restored": "um_v3_restore_e4ebdf999a9d"
+  },
+  "baseline": "Reconstructed pre-v3 shape from actual local synthetic snapshot; not a historical production backup",
+  "migrations": [
+    {
+      "name": "20261128141510_rigorous_authoring_evidence.sql",
+      "sha256": "2be58e586d20e5979ffc062c6898e47771b35dcca2f8908f3623e64e1c63cd61"
+    },
+    {
+      "name": "20261128143718_rigorous_identity_and_response_guards.sql",
+      "sha256": "585412fd412fc8121396bd1c7c12a54e84fc7e055487116b59b4c52ef0a959eb"
+    },
+    {
+      "name": "20261128152933_canonical_prompt_identity.sql",
+      "sha256": "9ddda8bf7fe95734c755f03754a0c83a6392d45d1efd544f0ecb0c9ff06c5419"
+    }
+  ],
+  "normalizedRowsPreserved": {
+    "auth.audit_log_entries": {
+      "rows": 2021,
+      "sha256": "77f8b23df1c7aced1b285dd1104d5a920c5f3ef81a0d22863914616a44603026"
+    },
+    "auth.custom_oauth_providers": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.flow_state": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.identities": {
+      "rows": 16,
+      "sha256": "c5f8604a3e50c0ad835277d4cfa481f3f45b6314cfc713c3ec75011da724f225"
+    },
+    "auth.instances": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.mfa_amr_claims": {
+      "rows": 160,
+      "sha256": "f5cd5036feafb8bf8b40357584bd87b01cfe17c63cf93d9fa0df492d7dfab886"
+    },
+    "auth.mfa_challenges": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.mfa_factors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.mfa_recovery_code_sets": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.mfa_recovery_codes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.oauth_authorizations": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.oauth_client_states": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.oauth_clients": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.oauth_consents": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.one_time_tokens": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.refresh_tokens": {
+      "rows": 179,
+      "sha256": "a2bd06a3c3ecb924295b3e0816c50c9eb4bbab55e77546a382085f7998f9930b"
+    },
+    "auth.saml_providers": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.saml_relay_states": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.schema_migrations": {
+      "rows": 75,
+      "sha256": "949b7c4e361cacfde26ebb21d636dec5eab793f1774af5fdb9055c5bf3ab8d92"
+    },
+    "auth.scim_tokens": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.scim_users": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.sessions": {
+      "rows": 160,
+      "sha256": "52e9b784946a63d197387fc9cdd80f93499c1fac86a45fe09915d620711786ed"
+    },
+    "auth.sso_domains": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.sso_providers": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.users": {
+      "rows": 16,
+      "sha256": "1d21631dcca7d08db4c4a59080ddc28d56dda041d15a598e3c40262207b1c3c2"
+    },
+    "auth.webauthn_challenges": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.webauthn_credentials": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.buckets": {
+      "rows": 1,
+      "sha256": "67070ac90ecf9819bddc27d6d1a73fec6dfacd6dd8d874d944b4dbd48372be99"
+    },
+    "storage.buckets_analytics": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.buckets_vectors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.iceberg_namespaces": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.iceberg_tables": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.migrations": {
+      "rows": 68,
+      "sha256": "f321a469a0dc8f13983c5f12f7d864fc8b2724157710023034918beae9a88162"
+    },
+    "storage.objects": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.s3_multipart_uploads": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.s3_multipart_uploads_parts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.vector_indexes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.account_parameters": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.authoring_drafts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.authoring_items": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.bundle_sources": {
+      "rows": 21,
+      "sha256": "cbc22d5581f219f460d4eaef4568ad267f7be7fbcb4a3e6d10cfac460192113e"
+    },
+    "um.bundles": {
+      "rows": 9,
+      "sha256": "65915b750170731e80104b78ff20f132c69453f999f2c82b7d3bbdb33d501dcb"
+    },
+    "um.catalog": {
+      "rows": 29,
+      "sha256": "4f4fd932a5411935327b3e091848fc526b95c15b6acbbd91fee5bd8c70c07fcb"
+    },
+    "um.client_grants": {
+      "rows": 1,
+      "sha256": "87e94456d7ffb3243061f414b9a6f430d218a8fb03d079783965ecc8cca7a339"
+    },
+    "um.comments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.course_attempts": {
+      "rows": 62,
+      "sha256": "43b5da106759bc19a15f11655d618bd0fb7f1938b28a22f93a7e59eee467e340"
+    },
+    "um.course_drafts": {
+      "rows": 6,
+      "sha256": "82968712237ffe5283c14c60925b539c54e32c0da4fd981a50091969893a5d3d"
+    },
+    "um.course_inspections": {
+      "rows": 11,
+      "sha256": "475dfbe802b16123dadf0bb878b85806420fd98eeb2a4914e64d950011040a44"
+    },
+    "um.course_items": {
+      "rows": 124,
+      "sha256": "c6c1ae1b1cd360a5a2af49a3d2e6207eb78fbc2740d2b98ceb12317f83e94f71"
+    },
+    "um.course_progress": {
+      "rows": 5,
+      "sha256": "59cd77782b0f916cdeb94d9be0fcd392508f28bd9b04362dd06b0cfef6419f62"
+    },
+    "um.course_prompts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.course_publications": {
+      "rows": 6,
+      "sha256": "7c179284524b3668b666b8a8931ccff0acbefdcef0f2548194d2f19d4f01af28"
+    },
+    "um.course_reads": {
+      "rows": 278,
+      "sha256": "cc0deba43a77e14667232bb5620835c728844eee9d075ec2002dc8771111d3cb"
+    },
+    "um.course_sources": {
+      "rows": 14,
+      "sha256": "bdfac2fcb75b82b1c4ee56d4a6dbf31d68721a279d09e428f816728bd85b5c72"
+    },
+    "um.courses": {
+      "rows": 7,
+      "sha256": "85e424641f0e0668830fda39b81beb4281d4144ada08df1e545c321146c6561d"
+    },
+    "um.file_deletions": {
+      "rows": 2,
+      "sha256": "c0808b5842b32d2d81592cc95d777d0c0808dc197620a887c008bd9be0378617"
+    },
+    "um.files": {
+      "rows": 106,
+      "sha256": "4e25fbf331b030e1b17554d53c3138e04001256a061160e4c0d02a01301dd438"
+    },
+    "um.form_revisions": {
+      "rows": 4,
+      "sha256": "2b64ff3297b97515bd66d2781c8f4c872f6a38bfe1238d96486964cd385a5a8f"
+    },
+    "um.forms": {
+      "rows": 4,
+      "sha256": "ef199d61bc5b1080d9addd9d566a61820d6ce70b72e7a6474d380f00b11520d1"
+    },
+    "um.invites": {
+      "rows": 11,
+      "sha256": "f67c8d92d0642acc83ab17bba3c0f3e135f08baadf8e5f91763fd4abd693dd62"
+    },
+    "um.oauth_clients": {
+      "rows": 1,
+      "sha256": "a18dbe57e31a968458f1efd9542266ddaff6ce682608a97ed53fe236087c58ef"
+    },
+    "um.oauth_grants": {
+      "rows": 8,
+      "sha256": "8a62da959cb78f526e5146ae100de0f4122e6a431158005cb1740e9bcaae33ca"
+    },
+    "um.oauth_requests": {
+      "rows": 8,
+      "sha256": "03494533395afc7c1daf0edbc15f3fcf8ca2ee42106cd693e42a1f98b911997a"
+    },
+    "um.oauth_tokens": {
+      "rows": 24,
+      "sha256": "0fbb651b28b3e57b95d860271daaae77f5b0892b91efd20248c2cbf37cbc7cb1"
+    },
+    "um.observations": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.operations": {
+      "rows": 1417,
+      "sha256": "e95e51a7bd3f15d1bdea2355e6cf40da804766c84af779397caa4f22d47b0a95"
+    },
+    "um.participations": {
+      "rows": 7,
+      "sha256": "52a76c4d6a97ff40fc58f5b1fb10833774bbd96312d4dacb12860e88934f9c1f"
+    },
+    "um.personalization_reasons": {
+      "rows": 18,
+      "sha256": "2ce62168f386c45c9b05b5d491641ab36a75414babb3b547d7f748e73ae85bc0"
+    },
+    "um.profile_transfers": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.profiles": {
+      "rows": 11,
+      "sha256": "43f9d4bb33bb7c4d61e7a75cebb2f550fb9c420d7450dbaefc3ce7e5f8b8e778"
+    },
+    "um.project_sources": {
+      "rows": 5,
+      "sha256": "1ab3f44f857f2f97eb588595095177063794bec395c3ce585b9b7a4496ee1995"
+    },
+    "um.projects": {
+      "rows": 5,
+      "sha256": "ee8f0d051d9c687128df24e379a51e4cc4f8fdfddcba74996ac60acd650aff0d"
+    },
+    "um.questionnaire_answers": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.questionnaire_drafts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.questionnaire_versions": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.questionnaires": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.reader_records": {
+      "rows": 86,
+      "sha256": "97907eb0c7df389238852779767f97243dfec9b1f1e0ffd44f30def28056bb02"
+    },
+    "um.source_block_index": {
+      "rows": 547,
+      "sha256": "bfe7c9f2363f9f007f83fa451dc39b0d428e203017327003d8cfe889ffa1dc75"
+    },
+    "um.source_pages": {
+      "rows": 20,
+      "sha256": "6e8d93ac9859f0660f748bca654373745e41aa158a2a8513df699d8e37e44b23"
+    },
+    "um.source_revisions": {
+      "rows": 20,
+      "sha256": "28b1b37aa142d4086efa55c8ec482c74c92eb691094b3b2d3d12dc9f320121df"
+    },
+    "um.sources": {
+      "rows": 13,
+      "sha256": "d08aac32decfce6ab03474add4669e4b6499069fd21e1fc2630235dbe0aabe2a"
+    },
+    "um.study_codes": {
+      "rows": 2,
+      "sha256": "7fd78d0b67449bbe97e1de322fb5c36309cd0a104f6bd30f601ab3fdc12d36ff"
+    },
+    "um.study_exchange_limits": {
+      "rows": 1,
+      "sha256": "d2e1bfc0e4872f0ce6607129666cf40934737994352fb499670f98fccaecc9d0"
+    },
+    "um.study_operations": {
+      "rows": 53,
+      "sha256": "2f3903996460bd4cacee22c316a0e1bd159e147403cadd782606bf23dd8d41f6"
+    },
+    "um.study_sessions": {
+      "rows": 4,
+      "sha256": "1158f5cfb8789d73d198b19c84da6783d7da98e829ac81e29bba731bfc9ca894"
+    },
+    "um.submissions": {
+      "rows": 4,
+      "sha256": "8c3663c9311dd79daaff84ae29c7ad15c7d6aa060c9c27a4dbd4ab41b5bafed5"
+    },
+    "um.unit_parameters": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unrelated_fixture.notes": {
+      "rows": 1,
+      "sha256": "cec5e8fbd12d977b1c8a5f1a0f2b1e8d02989fbc32bd3b453aba2525648134a7"
+    }
+  },
+  "allRestoredRowsEqual": true,
+  "otherSchemaMetadataSHA256": "73eff2d149cad1dcda950966a48edfd4ba9ef600c17278e838c023ad9c16df1a",
+  "checks": [
+    "legacy provenance explicitly unknown",
+    "old read receipts revision zero",
+    "invitation secrets removed from receipts",
+    "both persisted prompt hashes match body"
+  ],
+  "artifactHashes": {
+    "candidate-local.dump": "42c84b24dcba2171295013330db967e1d748804efc557e2f28b614a87c5166ed",
+    "migrated.dump": "495e47d77f15917978550c2ab2cc0b913746f9debcfedddb01359629d1f96075",
+    "reconstructed-pre-v3.dump": "1dd6048491a6f8c297441f8c1020167b9c876f7fa5690875a8a69c44e97b12f1"
+  },
+  "remoteMutated": false
+}

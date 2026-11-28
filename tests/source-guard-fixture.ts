@@ -1,5 +1,5 @@
 import {randomUUID as uuid} from 'node:crypto';
-import {execute} from '../src/service.ts';
+import {execute} from './reviewed-legacy-fixture.ts';
 import {sourceView} from '../src/sources.ts';
 import type {Identity} from '../src/contracts.ts';
 export async function sourceGuardFixture(actor:Identity,publish=true){

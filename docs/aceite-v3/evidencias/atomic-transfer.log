@@ -1,0 +1,31 @@
+✔ falha na ativação reverte edição e recibo; leitor paralelo vê somente publicação completa (1611.8076ms)
+✖ remoção e substituição localizadas mantêm histórico sem transferir progresso a conteúdo novo (1024.4143ms)
+✔ parecer exige cada tela, vínculo e fonte; recibo antigo não prova leitura da nova revisão (1268.866ms)
+✔ Q1/Q2 distintos, nova rodada e edições preservam pendências pertinentes e progresso real (2372.498ms)
+✔ relato do administrador não pode forjar titular por API ou SQL; campos removidos perdem procedência (543.7001ms)
+✔ edição concorrente dos metadados não publica um retrato anterior à aquisição do bloqueio (800.4095ms)
+✔ transferência: recusa, falha antes do commit e repetição não separam identidade e permissões (1343.3788ms)
+✔ códigos expiram e revogam; canários pessoais e segredos não entram em recibos persistidos (887.7157ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11497.277
+
+✖ failing tests:
+
+test at tests\rigor-v3.integration.test.ts:1:3371
+✖ remoção e substituição localizadas mantêm histórico sem transferir progresso a conteúdo novo (1024.4143ms)
+  Error: Parâmetros incompatíveis com o contrato.
+      at execute (C:\Users\008031\Documents\Um\src\service.ts:102:1012)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (C:\Users\008031\Documents\Um\tests\rigor-v3.integration.test.ts:36:2)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'VALIDATION',
+    status: 400,
+    details: [ { path: [], message: 'Unrecognized key: "removeScreenIds"' } ]
+  }

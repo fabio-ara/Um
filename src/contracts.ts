@@ -5,7 +5,7 @@ export const revision = z.number().int().positive();
 export const label = z.string().trim().min(1).max(500);
 export type Identity = { id: string; sessionId: string; clientId?: string; permission: 'read' | 'write'; accessToken?: string; study?:{hash:string;profileId?:string} };
 export type Provenance = { kind: 'source' | 'translation' | 'interpretation' | 'controversy' | 'example' | 'reflection'; references: string[]; limitations: string[] };
-export type Profile = { id: string; creatorId: string; holderId: string | null; creatorAccess: boolean; visibility: 'private' | 'public'; fields: Record<string, string>; revision: number };
+export type Profile = { id: string; creatorId: string; holderId: string | null; creatorAccess: boolean; visibility: 'private' | 'public'; fields: Record<string, string>; fieldEvidence?: Record<string,{kind:'context'|'declared_knowledge';origin:'holder_declaration'|'administrator_report'|'inference'|'legacy_unknown';authorId:string|null;recordedAt:string|null;reference?:string}>; revision: number };
 export type SourceBlock = { id: string; kind: 'heading' | 'paragraph' | 'quote' | 'verse' | 'list' | 'table' | 'figure' | 'code' | 'equation' | 'note' | 'unknown' | 'navigation'; text: string; locator?: string; meta: Record<string, unknown> };
 export const anchorSchema = z.strictObject({
   sourceId: id, sourceRevision: revision, elementId: label,

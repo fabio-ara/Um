@@ -1,0 +1,14 @@
+{
+  "at": "2026-11-28T16:03:20.675Z",
+  "transport": "HTTP real API local",
+  "requestCount": 5,
+  "errorStatus": 409,
+  "rawValuesInError": false,
+  "rawValuesInReceipts": false,
+  "receiptsChecked": 9,
+  "logScan": "pass",
+  "rawValuesInLog": false,
+  "logSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "logBytes": 1,
+  "limit": "Saída do processo API local desde sua inicialização até as cinco chamadas; não é varredura de logs de produção."
+}

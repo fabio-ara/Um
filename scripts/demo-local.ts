@@ -3,7 +3,7 @@ import {readFile,writeFile,mkdir,access} from 'node:fs/promises';
 import {randomUUID as uuid,randomBytes,createHash} from 'node:crypto';
 import {DOMParser} from 'linkedom';
 import {authenticate} from '../src/auth.ts';
-import {execute} from '../src/service.ts';
+import {execute} from '../fixtures/reviewed-legacy.ts';
 import {sourceView} from '../src/sources.ts';
 import {pool} from '../src/db.ts';
 import {ensure} from '../src/errors.ts';
@@ -47,7 +47,7 @@ await call(author.identity,'bundle_publish',{operationId:uuid(),expectedRevision
 const records:any[]=[];
 for(const [index,student]of students.entries()){
  const profileId=(await call(author.identity,'profile_create',{operationId:uuid(),fields:{name:`Demonstração · perfil sintético ${index?'B':'A'}`,synthetic:'true',purpose:'Testar apoios preparados sem alegação de eficácia educacional'}})).result.profileId;
- const invitation=await call(author.identity,'invite_create',{operationId:uuid(),profileId});await call(student.identity,'invite_accept',{operationId:uuid(),token:invitation.result.token});await call(author.identity,'participation_add',{operationId:uuid(),projectId,profileId});
+ const invitation=await call(author.identity,'invite_create',{operationId:uuid(),profileId});await call(student.identity,'invite_accept',{operationId:uuid(),token:invitation.token});await call(author.identity,'participation_add',{operationId:uuid(),projectId,profileId});
  const formId=uuid();await call(author.identity,'form_save',{operationId:uuid(),expectedRevision:0,definition:{id:formId,revision:1,projectId,profileId,maxQuestions:6,planningReference:'Planejamento demonstrativo: adaptar a representação e a familiaridade com leitura filosófica.',purposeByQuestion:{familiarity:'Regular explicitação de termos',support:'Escolher representação preparada',comparison:'Precisar comparação conhecida',example:'Precisar situação conhecida'},questions:[{id:'familiarity',type:'single_choice',prompt:'Qual é sua familiaridade com leitura filosófica?',required:true,options:[{id:'new',label:'Estou começando'},{id:'some',label:'Já leio alguns textos'}]},{id:'support',type:'single_choice',prompt:'Que apoio ajudaria a examinar uma afirmação?',required:true,options:[{id:'case',label:'Um caso concreto'},{id:'comparison',label:'Comparar duas explicações'}]},{id:'example',type:'text',prompt:'Descreva uma situação cotidiana, se quiser.',required:false,showWhen:{questionId:'support',operator:'equals',values:['case']}},{id:'comparison',type:'text',prompt:'Que comparação você já conhece, se quiser?',required:false,showWhen:{questionId:'support',operator:'equals',values:['comparison']}}]}});
  await call(author.identity,'form_publish',{operationId:uuid(),formId,expectedRevision:1});
  const answers=index?{familiarity:'some',support:'comparison',comparison:'Hipótese e medição em um experimento'}:{familiarity:'new',support:'case',example:'Um anúncio que convence sem mostrar como comparou produtos'};
