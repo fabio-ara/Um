@@ -121,3 +121,44 @@ dispositivo físico não foram certificados.
 O runtime não depende dos modelos da execução. O relatório distingue a candidata,
 as publicações no banco de teste, os artefatos construídos e os canais ainda sem
 homologação. Produção e outros produtos não foram alterados.
+
+
+## Verificação dos bytes finais
+
+C1 `995edd5db14f3be8fa52c2288e2c9c0f2341789c` é o commit do código e dos builds
+0.3.0. O commit posterior acrescenta somente evidências, documentação e duas
+provas de aceitação em `tests/built-account.browser.ts`, além de
+`scripts/prove-edge-local.ts`; não muda a aplicação. A identificação e os hashes
+estão em `candidata.json`. O ZIP Edge inclui o `deno.lock` após resolução real das
+dependências durante o teste HTTP de Deno.
+
+O gate integrado final passou 99/99, sem skips. A suíte Chrome em desenvolvimento
+passou 39/39. No build final, 11 jornadas passaram e duas provas antigas falharam
+porque importam módulos `/src` exclusivos de Vite dev. Esse resultado foi mantido
+em `evidencias/browser-built-candidate.log`, sem alegar verde. As provas antigas
+continuam intactas. Duas provas equivalentes adicionais passaram no build com
+links reais do Auth, UI e IndexedDB direto, sem imports de fontes. Uma preserva
+registro local ao recuperar conta; a outra conserva uma operação pendente após
+reload e confere o único efeito no backend.
+
+Para repetir esse recorte, servir o `dist` com
+`node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4419 --strictPort`
+e executar
+`node --env-file=.env node_modules/@playwright/test/cli.js test tests/built-account.browser.ts`.
+O servidor de desenvolvimento e o preview não devem ocupar a mesma porta.
+Os testes antigos de importação de fontes continuam destinados ao servidor dev.
+
+O staging Edge foi exercitado com `UM_EDGE_PORT=4424` e `API_ORIGIN=http://127.0.0.1:4424`;
+iniciar Deno com `.env`, permissões `--allow-env --allow-net --allow-read --allow-sys`,
+config `.local/edge/um-api/deno.json` e entrypoint `.local/edge/um-api/index.ts`.
+Depois, executar `npx tsx scripts/prove-edge-local.ts`. A origem explícita é
+necessária ao controle de host; a primeira tentativa com origem4417 foi recusada
+com 403, corretamente, sem enfraquecer o controle. A prova nova usa apenas os
+endereços locais fixos e remove somente o perfil sintético que ela própria criou.
+
+O Android final foi instalado novamente do APK C1 limpo. A captura visual foi
+examinada, assim como teclado, fonte200 e retomada offline; TalkBack estava ativo,
+mas o áudio não foi examinado. No JSON, `bookmarkPreserved` armazena o estado da
+marca após a ação (inclusive `false` para desmarcada); a preservação desse estado
+é assertada antes de emitir o resultado. Essa nomenclatura do registro não deve
+ser interpretada como falha ou como prova auditiva.

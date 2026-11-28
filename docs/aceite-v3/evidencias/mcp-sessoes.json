@@ -467,7 +467,7 @@
     "stage": "refresh-prompts"
   },
   {
-    "at": "2026-11-28T15:55:28.759Z",
+    "at": "2026-11-28T16:19:59.211Z",
     "kind": "local-http-mcp-oauth-not-chatgpt-host",
     "endpoint": "http://127.0.0.1:4417/mcp",
     "protocolVersion": "2025-11-25",

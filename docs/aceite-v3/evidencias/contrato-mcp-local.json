@@ -1,5 +1,5 @@
 {
-  "clientId": "b5e85f9c-e712-4066-afd0-33e7f33e367c",
+  "clientId": "6c7585fd-bb75-4089-8420-e1764f61325c",
   "endpoint": "http://127.0.0.1:4417/mcp",
   "transport": "HTTP com OAuth/PKCE; cliente local, não Chat/Work",
   "protocolVersion": "2025-11-25",

@@ -1,0 +1,216 @@
+{
+  "at": "2026-11-28T16:15:24.591Z",
+  "runtime": "Deno local executando staging de supabase/functions/um-api, sem gateway hospedado",
+  "port": 4424,
+  "health": {
+    "status": "ok",
+    "name": "Um",
+    "version": "0.3.0"
+  },
+  "capabilityEvolution": "UM-20261128-rigor-v3",
+  "pilotCourseScreens": 31,
+  "unauthorized": 401,
+  "profileCreateReadEdit": true,
+  "replaySingleEffect": true,
+  "staleRevision": 409,
+  "identity": {
+    "product": "Um",
+    "function": "um-api",
+    "head": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+    "dirty": false,
+    "files": [
+      {
+        "name": "deno.json",
+        "sha256": "a9029359adebde07accc72d949bee138d48f9ef2a688ad853ab4474b567cedbf"
+      },
+      {
+        "name": "index.ts",
+        "sha256": "c44bb8d04afd1eb2a9f3d12b746e01c1fc72a954d96f985116dc266553f8baf4"
+      },
+      {
+        "name": "src/anchors.ts",
+        "sha256": "3cf36d8d335f4553192291f32dc9e2c1085bbf093e1d5775cf51af99e491b202"
+      },
+      {
+        "name": "src/app-links.ts",
+        "sha256": "4c70ccd36fbfc016996181b0c7a46d8a37b68f8cca1f1a4db3cda13ac22f9e58"
+      },
+      {
+        "name": "src/auth-proxy.ts",
+        "sha256": "d4edaed997fc62f866b8df75e310038913bd4ea5efa2d913cd372824b4eb87dd"
+      },
+      {
+        "name": "src/auth.ts",
+        "sha256": "0f683af12ffc7ea09a3cf156672b6d2660c134e1edbfa6bb64be761829d33f6c"
+      },
+      {
+        "name": "src/authoring-review.ts",
+        "sha256": "a1bc5fd97b14ecc8807abb085504eaf051415f3fc30f5721ceb508d7066e3361"
+      },
+      {
+        "name": "src/authoring.ts",
+        "sha256": "8cd00278db5994a53a4f176f7dc127021b2cf19699381037b25b51e6882931e7"
+      },
+      {
+        "name": "src/catalog.ts",
+        "sha256": "75a4d0ac7b0f12cbb645218b90981b2af7eae9ef3052afcbe525daa2f029c975"
+      },
+      {
+        "name": "src/config.ts",
+        "sha256": "9887694400d8ebb255e878b06a819d9a59331ebc479c9be8310980b9b6a9c70e"
+      },
+      {
+        "name": "src/content-schemas.ts",
+        "sha256": "e7c21d7c97cb2da5545b956844bb9ece843fdf1c948316d458d138b0b0b6f8c1"
+      },
+      {
+        "name": "src/contracts.ts",
+        "sha256": "a484805ccd8447aa869a2c58998a475f1858ac8d547d21ea5345c41e9ca1e777"
+      },
+      {
+        "name": "src/course-contracts.ts",
+        "sha256": "b2397731a0b924476125b727b81d5251fd130f8374dbeb47f16dd323fbd7dfb0"
+      },
+      {
+        "name": "src/course-inspection.ts",
+        "sha256": "4484bae4d98ac839361991bda76417e927f1cb9b9c4a10aad5b911407a8c469c"
+      },
+      {
+        "name": "src/course-prompts.ts",
+        "sha256": "cbb3459fba67a218bb304bb11e7e379a2ecb08d1253ae76c15dfea4714125b96"
+      },
+      {
+        "name": "src/course-study.ts",
+        "sha256": "edc275f29d82f2a142e2cad9157c043530b821f64c876ebf15fae4f12eecc47b"
+      },
+      {
+        "name": "src/courses.ts",
+        "sha256": "27f8dfb856d41895b47727f14f30391eaa6935beca9218a7788cb8d1f54a9752"
+      },
+      {
+        "name": "src/db.ts",
+        "sha256": "a53bf355c184265ad05d7b44559440b5b0a33101647cdd5a8586720f2aa9262e"
+      },
+      {
+        "name": "src/edge-request.ts",
+        "sha256": "bcff03fc6dedf9cb1142d86f17775d9c226ec4383bcb53a71b207fc0ba00160f"
+      },
+      {
+        "name": "src/editorial.ts",
+        "sha256": "28e782cc2c638e7ea3648e6b3f3f989f877ca373c54ad13a950b30d62310b360"
+      },
+      {
+        "name": "src/errors.ts",
+        "sha256": "d0e8f58036132fef007e1e001d03d105e0eb009f85ce8f901d4f7381babd7247"
+      },
+      {
+        "name": "src/files.ts",
+        "sha256": "9fdf820fae2e6931496dbde25045222a5c7d2f4bfb99473d289d200755130990"
+      },
+      {
+        "name": "src/forms.ts",
+        "sha256": "4ddf03e8eeb7d5c9e732da25d9d5d950987bb185f375d86f50f5f4511b6b197f"
+      },
+      {
+        "name": "src/guidance.ts",
+        "sha256": "2e5e5e972005293fa53e8d0d462d24af13276541ba63166747a293afe6c49ff6"
+      },
+      {
+        "name": "src/http.ts",
+        "sha256": "966ad399e35182bec0e6328570fa0dea3e6e1444496957a079fb36dec7ca8f78"
+      },
+      {
+        "name": "src/importers.ts",
+        "sha256": "e8dc083803df01587a7dab80161f3b378d3892de6a7e481fdeac9ff07aeba31d"
+      },
+      {
+        "name": "src/ingestion/contracts.ts",
+        "sha256": "a47b5401b15f0b680d7736bf8504df68218eb0441fcd0fba03d42463bbe3e323"
+      },
+      {
+        "name": "src/ingestion/html.ts",
+        "sha256": "99c4d031e3e0da1f29346e79bb55779c74766208cefdc9c5eba68b0e695e45a5"
+      },
+      {
+        "name": "src/ingestion/ocr.ts",
+        "sha256": "0c539dacd1279f4f427cca4daf6025355608192497d3feca77644e42d4cabec4"
+      },
+      {
+        "name": "src/ingestion/office.ts",
+        "sha256": "cd545f96bc91d26feb6ad468b5a73afbcde656bcf3911de8059ce73653aa5c01"
+      },
+      {
+        "name": "src/ingestion/pdf.ts",
+        "sha256": "3bd52f7816ee62f75132bfe7ed9bf085e793cb7d6366a76b08bc4fa2da2f5558"
+      },
+      {
+        "name": "src/ingestion/quality.ts",
+        "sha256": "f74e9f40bed065e7dc60bc78b8b18519b3239808c1d40217af18a565aeb1d91b"
+      },
+      {
+        "name": "src/library.ts",
+        "sha256": "c3ccee626d0c3ce5e27580dc9d038113eec1cd7a5b188a8447ecb5335e936dfa"
+      },
+      {
+        "name": "src/mcp.ts",
+        "sha256": "fed8bcdbac3d3f4c774f40eca70faf2903a8848ad103c945e273baafd0c7f8e0"
+      },
+      {
+        "name": "src/oauth.ts",
+        "sha256": "c21c1ad42caf19697bb5ef34ea7324ba4387e137439a5955e445bb7a704bb70f"
+      },
+      {
+        "name": "src/parameters.ts",
+        "sha256": "8211020ab059db77c9ba6a3e82e66db25076f25ff2db2e47fd3651aa4e09ddae"
+      },
+      {
+        "name": "src/personal-export.ts",
+        "sha256": "e4f418faf16bdef3b5597657e5367959f1d3f1bb5158fe8e4faa1a3ee0a00c71"
+      },
+      {
+        "name": "src/profiles.ts",
+        "sha256": "7eeb957a68ebe5379212f6c79c68434ce524a31bf61ed7cbfe20e463676b96f7"
+      },
+      {
+        "name": "src/projects.ts",
+        "sha256": "69b8ff009dd09db9b844e92c4113c8f164ac35c34828092932afea82b64f9cd4"
+      },
+      {
+        "name": "src/public-key.ts",
+        "sha256": "facfde9c768593500f1b23eeb1774f8f7eed0d75e9fcea70069d88e1fdb67eb8"
+      },
+      {
+        "name": "src/publication.ts",
+        "sha256": "3b1482c01831c62c92e1e976f8da8a52431b04f8dac79e639261170e4e0c9be8"
+      },
+      {
+        "name": "src/questionnaires.ts",
+        "sha256": "f27d21254714e69920c430dd2f33c161ae7a04be022f523d5033cd4f3d3e8422"
+      },
+      {
+        "name": "src/reader.ts",
+        "sha256": "e737f3a4172c1bb22a3a2a8b39daa9eeb825c06649b7b393615d5d09c540866c"
+      },
+      {
+        "name": "src/retention.ts",
+        "sha256": "ca38b18b89bde7051ed6524e87ace69c898ec73f0728568d78f5de677d7d372b"
+      },
+      {
+        "name": "src/service.ts",
+        "sha256": "eac798b6035b9b008851dbc8f01a3ade2d3091d4e6bb1680a5ecd36d7ecad994"
+      },
+      {
+        "name": "src/sources.ts",
+        "sha256": "4a4097740b159a3339fbd2e3466df1becc87d01c61a7f5a9325a510411925a11"
+      },
+      {
+        "name": "src/study-access.ts",
+        "sha256": "8f52c294773de6b3d493bbd6b2fcce40c41ce13f8420ca560314569113535a23"
+      },
+      {
+        "name": "src/study-time.ts",
+        "sha256": "d744081d291c0528b0442352958e168e7c980c50886d2ca33d1544fa6d92c2c4"
+      }
+    ]
+  }
+}

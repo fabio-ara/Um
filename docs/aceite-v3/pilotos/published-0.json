@@ -1560,7 +1560,7 @@
   "study": {
     "profileId": "7bfed717-88dd-4cea-951d-bb1b3e135a43",
     "courseId": "72481d0f-cf89-42d5-a17b-3382689f0dec",
-    "revision": 348,
+    "revision": 451,
     "data": {
       "review": {},
       "visited": {
@@ -1601,7 +1601,7 @@
       },
       "positions": {
         "390dbca0-7eb8-4d93-a5ec-33b6cda9b699": {
-          "revision": 1,
+          "revision": 2,
           "screenId": "dfe0cd8b-2305-4a3e-bd65-5c28db2a46e6"
         },
         "40425b45-1cf2-4702-93d7-20e3a53a7a1b": {

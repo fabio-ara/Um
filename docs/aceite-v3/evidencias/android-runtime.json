@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-28T15:56:05.431Z",
+  "at": "2026-11-28T16:18:38.348Z",
   "result": "pass",
   "normal": {
     "size": "16px",
@@ -26,8 +26,8 @@
   "identity": {
     "product": "Um",
     "package": "com.fabioara.um.debug",
-    "head": "346028340bc4657965f5f195761159c902820b6b",
-    "dirty": true,
+    "head": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+    "dirty": false,
     "kind": "debug",
     "apiOrigin": "http://127.0.0.1:4417"
   },
@@ -39,9 +39,9 @@
   ],
   "offlineRestart": "pass",
   "offlineWriteRestartSync": {
-    "attemptsBefore": 11,
-    "attemptsAfter": 12,
+    "attemptsBefore": 17,
+    "attemptsAfter": 18,
     "duplicate": false,
-    "bookmarkPreserved": true
+    "bookmarkPreserved": false
   }
 }

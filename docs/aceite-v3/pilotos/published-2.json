@@ -404,7 +404,7 @@
   "study": {
     "profileId": "7bfed717-88dd-4cea-951d-bb1b3e135a43",
     "courseId": "fa83bd78-17d8-4698-ac41-64bd89dabc27",
-    "revision": 76,
+    "revision": 127,
     "data": {
       "review": {},
       "visited": {
@@ -414,11 +414,13 @@
         "94304a51-d1ee-45b1-a2b4-13ab87ac23e7:2d3e2207a7ff47a3f23b5cb7e67dcb946c64ce942eaa4652f1f47ab236a98032": true,
         "a02036dd-120f-4180-95a7-6a983681de85:e2eb5bfb807a88c3edc2c6e5806388f72478a737f52137b3fd45d38731447a72": true
       },
-      "bookmarks": {},
+      "bookmarks": {
+        "94304a51-d1ee-45b1-a2b4-13ab87ac23e7": null
+      },
       "positions": {
         "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9": {
           "revision": 2,
-          "screenId": "8dc262d7-9b19-46c4-8b62-302e4e209705"
+          "screenId": "94304a51-d1ee-45b1-a2b4-13ab87ac23e7"
         }
       },
       "responses": {
