@@ -12,6 +12,10 @@ import {ensure,AppError} from './errors.ts';
 import {accountClients} from './oauth.ts';
 import {authoringSchemas,authoringTask,authoringReadTasks} from './authoring.ts';
 import {parameterSchemas,parameterTask,parameterReadTasks} from './parameters.ts';
+import {courseSchemas,courseTask,courseReadTasks} from './courses.ts';
+import {accessSchemas,accessTask,accessReadTasks} from './study-access.ts';
+import {questionnaireSchemas,questionnaireTask,questionnaireReadTasks} from './questionnaires.ts';
+import {courseStudySchemas,courseStudyTask,courseStudyReadTasks} from './course-study.ts';
 
 const systemSchemas={
  capabilities:z.strictObject({}),
@@ -19,11 +23,25 @@ const systemSchemas={
  account_grants:z.strictObject({}),
  account_grant_set:z.strictObject({operationId:id,clientId:id,permission:z.enum(['read','write','revoke'])}),
 };
-export const schemas={...systemSchemas,...profileSchemas,...sourceSchemas,...projectSchemas,...publicationSchemas,...readerSchemas,...catalogSchemas,...retentionSchemas,...authoringSchemas,...parameterSchemas};
+export const schemas={...systemSchemas,...profileSchemas,...sourceSchemas,...projectSchemas,...publicationSchemas,...readerSchemas,...catalogSchemas,...retentionSchemas,...authoringSchemas,...parameterSchemas,...courseSchemas,...accessSchemas,...questionnaireSchemas,...courseStudySchemas};
 export type TaskName=keyof typeof schemas;
-export const appOnlyTasks=new Set<TaskName>(['form_draft','form_submit','account_grant_set']);
-export const readTasks=new Set(['capabilities','operation_get','account_grants',...profileReadTasks,...sourceReadTasks,...projectReadTasks,...publicationReadTasks,...readerReadTasks,...catalogReadTasks,...retentionReadTasks,...authoringReadTasks,...parameterReadTasks]);
+export const appOnlyTasks=new Set<TaskName>(['form_draft','form_submit','account_grant_set','transfer_accept','study_session_get']);
+export const readTasks=new Set(['capabilities','operation_get','account_grants',...profileReadTasks,...sourceReadTasks,...projectReadTasks,...publicationReadTasks,...readerReadTasks,...catalogReadTasks,...retentionReadTasks,...authoringReadTasks,...parameterReadTasks,...courseReadTasks,...accessReadTasks,...questionnaireReadTasks,...courseStudyReadTasks]);
+const studyTasks=new Set(['study_session_get','course_list','course_get','course_source_get','course_study_get','course_study_event','course_attempts','questionnaire_list','questionnaire_get','questionnaire_draft','questionnaire_submit','operation_get']);
 const detailed:Partial<Record<TaskName,string>>={
+ course_create:'Cria curso individual de uma disciplina real do edital, para um perfil autorizado, sem base comum. Consulte course_list para retomar antes de criar.',
+ course_draft_create:'Abre revisão integral; copia conteúdo publicado e prompts anteriores quando houver. A versão anterior continua disponível.',
+ course_draft_save:'Salva plano e até 20 telas completas com revisão esperada e próxima etapa. Toda alteração retorna à produção e invalida inspeção.',
+ course_production_complete:'Confere estrutura e entradas, conclui primeira rodada e habilita releitura. Não certifica correção pedagógica.',
+ course_review_read:'Entrega conteúdo salvo integral, paginado, e registra sua entrega para a segunda rodada. Leia todos os itens e siga nextOffset antes de inspecionar.',
+ course_inspect:'Registra parecer IA com evidências por dimensão, achados concretos e consistência global após releitura. Pendência impeditiva bloqueia publicação.',
+ course_publish:'Publica integralmente uma revisão lida e inspecionada, valida fontes e conserva a anterior até commit. Retorna recibo e link do curso.',
+ profile_context:'Recupera declarações, diagnósticos, histórico e tentativas do perfil, em páginas. Conclusão de telas não demonstra domínio.',
+ profile_edit:'Corrige/remove campos com revisão esperada. derivedData explicita manutenção ou exclusão de cursos/questionários; fontes e legado exigem tratamento próprio.',
+ questionnaire_submit:'Registra respostas reais com origem: holder_chat para titular na conversa; administrator_report para relato de terceiro. Nunca invente respostas.',
+ study_code_create:'Emite código de estudo sem conta, somente para cursos/questionários indicados. Segredo é retornado uma vez, fora do recibo.',
+ transfer_request:'Solicita transferência de perfil existente à conta com e-mail confirmado. O destinatário aceita no aplicativo; antigo administrador perde autoridade.',
+ course_prompt_save:'Edita ou restaura orientação fixa da conta mediante pedido explícito. Preserva histórico e não altera cursos já publicados.',
  capabilities:'Lista tarefas tipadas e a fronteira entre autoria no ChatGPT e estudo no aplicativo. Leia antes de iniciar.',
  parameter_get:'Consulta escolhas fixadas por conta/projeto/unidade, intenção, requisitos herdados e substituições explícitas. Ausência de escolha permite decisão automática do autor.',
  parameter_save:'Grava intenção e parâmetros no alcance autorizado com revisão esperada. Requisitos independentes se acumulam. Uma proposta não autoriza esta escrita; não regenera conteúdo publicado.',
@@ -48,10 +66,15 @@ const detailed:Partial<Record<TaskName,string>>={
 export const descriptions=Object.fromEntries(Object.keys(schemas).map(name=>[name,detailed[name as TaskName]||`${name.replaceAll('_',' ')}. ${readTasks.has(name)?'Consulta somente objetos autorizados; resultados paginados quando aplicável.':'Tarefa tipada sobre objetos autorizados. Use operationId estável; confira revisões antes de editar e consulte operation_get se a resposta se perder.'}`])) as Record<TaskName,string>;
 export async function execute(name:TaskName,input:unknown,identity:Identity,channel:'app'|'mcp'='app'):Promise<unknown>{
  ensure(Object.hasOwn(schemas,name),'NOT_FOUND','Tarefa inexistente.',404);
+ ensure(!identity.study||channel==='app'&&studyTasks.has(name),'FORBIDDEN','O código permite apenas estudar os itens autorizados.',403);
  ensure(!(channel==='mcp'||identity.clientId)||!appOnlyTasks.has(name),'FORBIDDEN','Esta ação é feita pela pessoa na própria conta no aplicativo.',403);
  // Resolve current grants even when the task later performs only reads.
  await transaction(identity,async()=>ensure(readTasks.has(name)||identity.permission==='write','FORBIDDEN','Cliente autorizado somente para leitura.',403));
  try{
+  if(Object.hasOwn(courseSchemas,name))return await courseTask(identity,name as keyof typeof courseSchemas,input);
+  if(Object.hasOwn(accessSchemas,name))return await accessTask(identity,name as keyof typeof accessSchemas,input);
+  if(Object.hasOwn(questionnaireSchemas,name))return await questionnaireTask(identity,name as keyof typeof questionnaireSchemas,input);
+  if(Object.hasOwn(courseStudySchemas,name))return await courseStudyTask(identity,name as keyof typeof courseStudySchemas,input);
   if(Object.hasOwn(profileSchemas,name))return await profileTask(identity,name as keyof typeof profileSchemas,input);
   if(Object.hasOwn(sourceSchemas,name))return await sourceTask(identity,name as keyof typeof sourceSchemas,input);
   if(Object.hasOwn(projectSchemas,name))return await projectTask(identity,name as keyof typeof projectSchemas,input);
@@ -62,17 +85,17 @@ export async function execute(name:TaskName,input:unknown,identity:Identity,chan
   if(Object.hasOwn(authoringSchemas,name))return await authoringTask(identity,name as keyof typeof authoringSchemas,input);
   if(Object.hasOwn(parameterSchemas,name))return await parameterTask(identity,name as keyof typeof parameterSchemas,input);
   const a=systemSchemas[name as keyof typeof systemSchemas].parse(input) as any;
-  if(name==='capabilities')return {program:'UM-20261101-v1',authoring:'ChatGPT Web/MCP',study:'Pages/Android',tasks:Object.keys(schemas).filter(n=>!(channel==='mcp'||identity.clientId)||!appOnlyTasks.has(n as TaskName)).map(n=>({name:n,readOnly:readTasks.has(n),description:descriptions[n as TaskName]})),contracts:{offsets:'unicode-code-points-[start,end)',files:'openai/fileParams',receipts:'stable-operationId',personalization:'prepared-from-authorized-submission'},hostFileProof:'not-certified'};
+  if(name==='capabilities')return {program:'UM-20261101-v1',evolution:'UM-20261127-course-v2',authoring:'ChatGPT Chat/Work MCP',study:'Pages/Android',tasks:Object.keys(schemas).filter(n=>!(channel==='mcp'||identity.clientId)||!appOnlyTasks.has(n as TaskName)).map(n=>({name:n,readOnly:readTasks.has(n),description:descriptions[n as TaskName]})),contracts:{course:'um-course/2',legacy:'um-package/1',offsets:'unicode-code-points-[start,end)',files:'openai/fileParams',receipts:'stable-operationId',personalization:'whole-course-per-profile',review:'production-read-inspect-correct-publish'},hostFileProof:'new-catalog-awaiting-host-proof'};
   if(name==='account_grants')return accountClients(identity);
   return await transaction(identity,async db=>{
    if(name==='operation_get'){
-    const row=(await db.query('select task,result,committed_at from um.operations where account_id=$1 and id=$2',[identity.id,a.operationId])).rows[0];if(!row)return null;
+    const row=(await db.query(identity.study?'select task,result,committed_at from um.study_operations where identity_id=$1 and id=$2':'select task,result,committed_at from um.operations where account_id=$1 and id=$2',[identity.id,a.operationId])).rows[0];if(!row)return null;
     let result=row.result;
-    if(result.profileId&&!(row.task==='profile_control'&&result.action==='delete')){const allowed=(await db.query('select um.profile_access($1) as allowed',[result.profileId])).rows[0].allowed;if(!allowed)result={accessEnded:true};}
+    if(result.profileId&&!(row.task==='profile_control'&&result.action==='delete')){const allowed=identity.study?identity.study.profileId===result.profileId:(await db.query('select um.profile_access($1) as allowed',[result.profileId])).rows[0].allowed;if(!allowed)result={accessEnded:true};}
     return {operationId:a.operationId,status:'confirmed',result,committedAt:row.committed_at.toISOString()};
    }
    ensure(!identity.clientId,'FORBIDDEN','Gerencie autorizações pela própria conta no aplicativo.',403);
    return operation(db,identity,a.operationId,name,a,async()=>{if(a.permission==='revoke')await db.query('delete from um.client_grants where account_id=$1 and client_id=$2',[identity.id,a.clientId]);else await db.query('insert into um.client_grants values($1,$2,$3) on conflict(account_id,client_id) do update set permission=excluded.permission',[identity.id,a.clientId,a.permission]);return {clientId:a.clientId,permission:a.permission};});
   });
- }catch(error){if((error as any)?.code==='23503'&&(error as any)?.constraint==='client_grants_client_id_fkey')throw new AppError('NOT_FOUND','Cliente de autorização indisponível.',404);if(error instanceof z.ZodError)throw new AppError('VALIDATION','Parâmetros incompatíveis com o contrato.',400,error.issues.map(i=>({path:i.path,message:i.message})));throw error;}
+ }catch(error){if((error as any)?.code==='23505')throw new AppError('CONFLICT','Este registro já existe. Consulte o curso, preparação ou transferência antes de criar outro.',409);if((error as any)?.code==='P0001'&&/TRANSFER|DESTINATION/.test((error as Error).message))throw new AppError('CONFLICT','Transferência indisponível ou desatualizada. Confira a conta destinatária e a revisão do perfil.',409);if((error as any)?.code==='23503'&&(error as any)?.constraint==='client_grants_client_id_fkey')throw new AppError('NOT_FOUND','Cliente de autorização indisponível.',404);if(error instanceof z.ZodError)throw new AppError('VALIDATION','Parâmetros incompatíveis com o contrato.',400,error.issues.map(i=>({path:i.path,message:i.message})));throw error;}
 }

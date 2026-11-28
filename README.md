@@ -1,17 +1,24 @@
 # Um
 
-Leitura e estudo em Humanidades. Autoria pelo ChatGPT/MCP; preparação e estudo no
-aplicativo web/Android. Programa `UM-20261101-v1`.
+Preparação e estudo de disciplinas de concursos públicos, com cursos integrais
+por perfil. Autoria pelo assistente/MCP; estudo no mesmo aplicativo web/Android.
+A evolução local **0.2.0** preserva os estudos anteriores de Humanidades.
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK e releases](https://github.com/fabio-ara/Um/releases)
 
-Entre com e-mail e senha. Para estudar por conta própria, use **Criar meu perfil**;
-não é necessário receber convite. Se outra pessoa prepara o estudo, ela compartilha
-o convite com você. Veja o [guia de primeiros passos](docs/primeiros-passos.md).
+Esta revisão ainda não foi distribuída nos links acima. Para experimentar a
+evolução, use o ambiente local abaixo e consulte o
+[relatório de implementação](docs/evolucao-concursos.md).
 
-A autoria usa o conector MCP no ChatGPT, com este endereço:
+Entre com conta e selecione um perfil, ou use **Usar código de acesso** para
+estudar somente os cursos e questionários compartilhados. O estudante por código
+não precisa criar conta ou contratar IA. A conta pode manter vários perfis.
+
+A instalação publicada anterior usa o conector MCP neste endereço:
 `https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api/mcp`.
-Autorize a conexão na conta correta; depois siga a [jornada de autoria](docs/autoria-mcp.md).
+O catálogo novo está no servidor local `/mcp`; sua implantação e homologação no
+cliente ChatGPT ainda são etapas distintas. Veja o [contrato novo](docs/cursos-mcp.md)
+e a [jornada anterior](docs/autoria-mcp.md).
 O aplicativo não exige assinatura de IA para ler o material preparado.
 
 Para desenvolvimento local, com Node 24.14+ e Docker:

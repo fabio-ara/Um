@@ -2,7 +2,7 @@ import {effectiveAnswers,visibleQuestions,validateSubmission} from '../forms.ts'
 import type {FormDefinition,Answers} from '../contracts.ts';
 import {escapeHtml as esc,iconButton,announce,type StudyApi} from './dom.ts';
 
-export async function mountForm(root:HTMLElement,formId:string,api:StudyApi,onExit:()=>void){
+export async function mountForm(root:HTMLElement,formId:string,api:StudyApi,onExit:()=>void,personalCourse=false){
  const loaded=await api('form_get',{formId}),form=loaded.definition as FormDefinition;
  if(!loaded.published)throw Error('Esta preparação ainda não foi disponibilizada.');
  let pending=loaded.pendingSubmission as Record<string,any>|null;
@@ -10,8 +10,8 @@ export async function mountForm(root:HTMLElement,formId:string,api:StudyApi,onEx
  let answers:Answers=pending?.answers||loaded.draft?.answers||previous,draftRevision=loaded.draft?.revision||0,chain=Promise.resolve(),timer:ReturnType<typeof setTimeout>|undefined,disposed=false,dirty=false,submitting=false,confirmed=false,navigating=false;
  const controller=new AbortController(),{signal}=controller;
  const unanswered=visibleQuestions(form,answers).findIndex(q=>q.required&&!(Array.isArray(answers[q.id])?(answers[q.id] as string[]).length:String(answers[q.id]||'').trim().length));
- let step=pending?visibleQuestions(form,answers).length-1:unanswered<0?0:unanswered;
- root.innerHTML=`<div class="section-title"><h1>Preparação do estudo</h1>${iconButton('arrow-left','Voltar aos estudos','back')}</div><p class="muted">Suas respostas ajudam a preparar os apoios deste estudo. Perguntas de texto são opcionais.</p>${loaded.submission?'<p>Você já enviou respostas. Pode revê-las e enviar uma correção; os apoios anteriores conservam a referência ao envio usado.</p>':''}<form id="preparation"><p id="form-progress" class="muted" aria-live="polite"></p><div id="questions" tabindex="-1"></div><p class="statusline" role="status"></p><div class="submit-row">${iconButton('arrow-left','Pergunta anterior','previous')}${iconButton('save','Salvar rascunho','save')}${iconButton('arrow-right','Próxima pergunta','next')}${iconButton('ready-state','Enviar respostas','submit')}${iconButton('edit','Corrigir respostas enviadas','edit-answers')}</div></form>`;
+ let step=pending?visibleQuestions(form,answers).length-1:!loaded.draft&&!loaded.submission?0:unanswered<0?0:unanswered;
+ root.innerHTML=`<div class="section-title"><h1>Preparação do estudo</h1>${iconButton('arrow-left','Voltar aos estudos','back')}</div><p class="muted">${personalCourse?'Conte o que já conhece. Perguntas de texto são opcionais.':'Suas respostas ajudam a preparar os apoios deste estudo. Perguntas de texto são opcionais.'}</p>${loaded.submission?'<p>Você já enviou respostas. Pode revê-las e enviar uma correção; os apoios anteriores conservam a referência ao envio usado.</p>':''}<form id="preparation"><p id="form-progress" class="muted" aria-live="polite"></p><div id="questions" tabindex="-1"></div><p class="statusline" role="status"></p><div class="submit-row">${iconButton('arrow-left','Pergunta anterior','previous')}${iconButton('save','Salvar rascunho','save')}${iconButton('arrow-right','Próxima pergunta','next')}${iconButton('ready-state','Enviar respostas','submit')}${iconButton('edit','Corrigir respostas enviadas','edit-answers')}</div></form>`;
  const questions=root.querySelector<HTMLElement>('#questions')!,status=root.querySelector<HTMLElement>('.statusline')!;
  const button=(action:string)=>root.querySelector<HTMLButtonElement>(`[data-action=${action}]`)!;
  function draw(focus=false){
@@ -50,7 +50,7 @@ export async function mountForm(root:HTMLElement,formId:string,api:StudyApi,onEx
    try{
     const normalized=validateSubmission(form,answers);submitting=true;draw();await save();await chain;pending||={operationId:crypto.randomUUID(),formId,formRevision:form.revision,answers:normalized};status.textContent='Enviando…';
     const r=await api('form_submit',pending);submitting=false;confirmed=r.status==='confirmed';if(confirmed){draftRevision=0;pending=null;}
-    status.textContent=confirmed?'Respostas enviadas. Volte à conversa com o Um no ChatGPT e peça para continuar o estudo. O envio não inicia a preparação automaticamente.':'Respostas salvas neste dispositivo. Envio pendente de conexão.';draw();announce(status.textContent);
+    status.textContent=confirmed&&personalCourse?'Respostas enviadas. Você pode voltar aos seus cursos.':confirmed?'Respostas enviadas. Volte à conversa com o Um no ChatGPT e peça para continuar o estudo. O envio não inicia a preparação automaticamente.':'Respostas salvas neste dispositivo. Envio pendente de conexão.';draw();announce(status.textContent);
    }catch(error){submitting=false;if([400,403,404,409,422].includes((error as any)?.status))pending=null;draw();status.textContent=(error as Error).message;status.classList.add('error');announce(status.textContent);}
   }
  },{signal});if(pending)status.textContent='Há um envio pendente neste dispositivo. Conecte-se e confira o envio antes de corrigir as respostas.';draw();

@@ -94,7 +94,7 @@ export async function sourceTask(identity:Identity,task:keyof typeof sourceSchem
  if(task==='source_delete'){
   try{return await transaction(identity,db=>operation(db,identity,args.operationId,task,args,async()=>{
    const row=(await db.query('delete from um.sources where id=$1 and owner_id=$2 and revision=$3 returning id',[args.sourceId,identity.id,args.expectedRevision])).rows[0];ensure(row,'CONFLICT','Fonte indisponível ou alterada. Releia antes de excluir.',409);return {sourceId:row.id,deleted:true};
-  }));}catch(error){if((error as any)?.code==='23503')throw new AppError('SOURCE_IN_USE','Fonte ainda vinculada a projeto; nenhuma publicação foi removida.',409);throw error;}
+  }));}catch(error){if((error as any)?.code==='23503')throw new AppError('SOURCE_IN_USE','Fonte ainda vinculada a curso ou projeto; nenhuma publicação foi removida.',409);throw error;}
  }
  if(task==='source_revise'){
   const current=await sourceRow(identity,args.sourceId);

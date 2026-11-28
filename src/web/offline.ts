@@ -55,6 +55,7 @@ export interface OfflineStore {
   record(id: string): Promise<unknown | null>;
   clear(): Promise<void>;
   discardPreparedReads(): Promise<void>;
+  discardCourseReads(): Promise<void>;
   evictPackage(projectId:string,personal:boolean): Promise<void>;
   close(): void;
 }
@@ -681,6 +682,15 @@ class OfflineStoreImpl implements OfflineStore {
     this.assertOpen();
     await withLock(this.prefix,()=>this.transaction(['records'],'readwrite',tx=>{
       for(const task of ['bundle_get','source_get','source_locate','content_get','choice_sequence'])tx.objectStore('records').delete(rangeForPrefix(this.recordKey(`read:${task}:`)));
+    }));
+  };
+
+  /** Revalidate a changed course scope without losing queued study work. */
+  discardCourseReads = async (): Promise<void> => {
+    this.assertOpen();
+    await withLock(this.prefix,()=>this.transaction(['records'],'readwrite',tx=>{
+      tx.objectStore('records').delete(rangeForPrefix(this.recordKey('course-cache:')));
+      tx.objectStore('records').delete(this.recordKey('course-tabs'));
     }));
   };
 

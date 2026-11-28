@@ -1,5 +1,14 @@
 # Estado e verificação da entrega
 
+A evolução **0.2.0** está implementada no repositório e validada localmente, sem
+deploy, push ou alteração de configuração hospedada. A base foi
+`f88c77efd42514cd45be800190c25a0052fba698` (0.1.2). O
+[relatório corrente](docs/evolucao-concursos.md) registra os novos contratos,
+as migrações, a demonstração CETESB, as provas e as pendências. As evidências
+hospedadas abaixo pertencem às versões anteriores e não homologam o catálogo novo.
+
+## Histórico até 0.1.2
+
 O Um tem uma implementação do programa UM-20261101-v1, contrato 1.0. A revisão efetivamente distribuída deve ser conferida nos canais abaixo; um commit ou build isolado não equivale à aprovação de todos os aceites.
 
 - [Aplicativo web](https://fabio-ara.github.io/Um/)

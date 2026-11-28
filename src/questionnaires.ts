@@ -1,0 +1,74 @@
+import {z} from 'zod';
+import {id,revision,type Identity,type FormDefinition} from './contracts.ts';
+import {operation,transaction} from './db.ts';
+import {ensure} from './errors.ts';
+import {validateForm,validateSubmission,effectiveAnswers} from './forms.ts';
+const text=z.string().trim().min(1).max(4000);
+const question=z.strictObject({id:text,type:z.enum(['text','single_choice','multiple_choice']),prompt:text,required:z.boolean(),options:z.array(z.strictObject({id:text,label:text})).max(30).optional()});
+const answers=z.record(z.string().max(200),z.union([z.string().max(20000),z.array(z.string().max(2000)).max(100)]));
+const page={offset:z.number().int().nonnegative().default(0),limit:z.number().int().min(1).max(100).default(30)};
+export const questionnaireSchemas={
+ questionnaire_list:z.strictObject({profileId:id,...page}),
+ questionnaire_get:z.strictObject({questionnaireId:id}),
+ questionnaire_save:z.strictObject({operationId:id,questionnaireId:id,profileId:id,courseId:id.nullable(),expectedRevision:z.number().int().nonnegative(),questions:z.array(question).min(1).max(32),purposeByQuestion:z.record(z.string(),text),planningReference:text}),
+ questionnaire_publish:z.strictObject({operationId:id,questionnaireId:id,expectedRevision:revision}),
+ questionnaire_draft:z.strictObject({operationId:id,questionnaireId:id,formRevision:revision,expectedRevision:z.number().int().nonnegative(),answers}),
+ questionnaire_submit:z.strictObject({operationId:id,questionnaireId:id,formRevision:revision,answers,origin:z.enum(['holder_chat','administrator_report','account_app','study_session'])}),
+ questionnaire_answers:z.strictObject({profileId:id,questionnaireId:id.optional(),...page}),
+ profile_context:z.strictObject({profileId:id,...page}),
+ profile_edit:z.strictObject({operationId:id,profileId:id,expectedRevision:revision,fields:z.record(z.string().min(1).max(80),z.string().max(4000)).default({}),removeFields:z.array(z.string().min(1).max(80)).max(40).default([]),derivedData:z.enum(['retain','delete_courses_and_answers']).default('retain')}),
+};
+export const questionnaireReadTasks=new Set(['questionnaire_list','questionnaire_get','questionnaire_answers','profile_context']);
+export async function questionnaireTask(identity:Identity,task:keyof typeof questionnaireSchemas,input:unknown){
+ const a=questionnaireSchemas[task].parse(input) as any;
+ return transaction(identity,async db=>{
+  if(task==='questionnaire_list')return {items:(await db.query('select id,profile_id,course_id,revision,published from um.questionnaires where profile_id=$1 order by id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,...a};
+  if(task==='profile_context'||task==='questionnaire_answers'){
+   ensure((await db.query('select um.profile_admin($1) as allowed',[a.profileId])).rows[0].allowed,'FORBIDDEN','Contexto indisponível.',403);
+   const submissions=(await db.query('select * from um.questionnaire_answers where profile_id=$1 and ($2::uuid is null or questionnaire_id=$2) order by created_at,id limit $3 offset $4',[a.profileId,a.questionnaireId??null,a.limit,a.offset])).rows;
+   if(task==='questionnaire_answers')return {items:submissions,offset:a.offset,limit:a.limit};
+   return {profile:(await db.query('select id,fields,revision from um.profiles where id=$1',[a.profileId])).rows[0],submissions,courses:(await db.query('select c.id,c.title,c.metadata,c.active_revision,p.data as progress from um.courses c left join um.course_progress p on p.course_id=c.id where c.profile_id=$1 order by c.id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,attempts:(await db.query('select course_id,screen_id,knowledge_id,correct,review,created_at from um.course_attempts where profile_id=$1 order by created_at,id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,offset:a.offset,limit:a.limit,interpretation:'Campos são declarações; respostas são evidências; telas percorridas não demonstram domínio.',derivedData:'Cursos e respostas podem repetir informações pessoais. profile_edit permite remover explicitamente cursos e respostas derivados; fontes independentes exigem tratamento próprio.'};
+  }
+  const form=a.questionnaireId?(await db.query('select * from um.questionnaires where id=$1',[a.questionnaireId])).rows[0]:null;
+  if(task!=='questionnaire_save'&&a.questionnaireId)ensure(form,'NOT_FOUND','Questionário indisponível.',404);
+  if(task==='questionnaire_get'){
+   const draft=(await db.query('select revision,form_revision,answers from um.questionnaire_drafts where questionnaire_id=$1',[form.id])).rows[0];
+   const submission=(await db.query("select id,form_revision,answers from um.questionnaire_answers where questionnaire_id=$1 and origin<>'administrator_report' order by created_at desc,id desc limit 1",[form.id])).rows[0];
+   return {definition:form.definition,published:form.published,draft:draft&&draft.form_revision===form.revision?draft:null,submission:submission?{...submission,formRevision:submission.form_revision}:null};
+  }
+  return operation(db,identity,a.operationId,task,a,async()=>{
+   if(task==='profile_edit'){
+    ensure((await db.query('select um.profile_admin($1) as allowed',[a.profileId])).rows[0].allowed,'FORBIDDEN','Perfil indisponível.',403);
+    const p=(await db.query('select * from um.profiles where id=$1 for update',[a.profileId])).rows[0];ensure(p.revision===a.expectedRevision,'CONFLICT','Perfil mudou.',409);
+    const fields={...p.fields,...a.fields};for(const key of a.removeFields)delete fields[key];ensure(Object.keys(fields).length<=40,'LIMIT','Perfil excede 40 campos.');
+    await db.query('update um.profiles set fields=$2,revision=revision+1 where id=$1',[a.profileId,JSON.stringify(fields)]);
+    if(a.derivedData==='delete_courses_and_answers'){await db.query('delete from um.courses where profile_id=$1',[a.profileId]);await db.query('delete from um.questionnaires where profile_id=$1',[a.profileId]);}
+    return {profileId:a.profileId,revision:p.revision+1,derivedData:a.derivedData,remainingCopies:a.derivedData==='retain'?'Verifique cursos, respostas e fontes antes de afirmar eliminação integral.':'Fontes independentes e exportações externas não foram apagadas.'};
+   }
+   if(task==='questionnaire_save'){
+    ensure((await db.query('select um.profile_admin($1) as allowed',[a.profileId])).rows[0].allowed,'FORBIDDEN','Perfil indisponível.',403);
+    const definition:FormDefinition={id:a.questionnaireId,profileId:a.profileId,projectId:a.courseId??a.profileId,revision:a.expectedRevision+1,questions:a.questions,purposeByQuestion:a.purposeByQuestion,planningReference:a.planningReference,maxQuestions:a.questions.length};validateForm(definition);
+    if(!form){ensure(a.expectedRevision===0,'CONFLICT','Questionário indisponível.',409);await db.query('insert into um.questionnaires(id,profile_id,course_id,revision,definition) values($1,$2,$3,$4,$5)',[definition.id,a.profileId,a.courseId,definition.revision,JSON.stringify(definition)]);}
+    else {ensure(form.profile_id===a.profileId&&form.course_id===a.courseId,'SCOPE','Não altere o alcance do questionário.');const r=await db.query('update um.questionnaires set revision=revision+1,definition=$2,published=false where id=$1 and revision=$3 returning id',[form.id,JSON.stringify(definition),a.expectedRevision]);ensure(r.rowCount,'CONFLICT','Questionário mudou.',409);}
+    await db.query('insert into um.questionnaire_versions values($1,$2,$3)',[definition.id,definition.revision,JSON.stringify(definition)]);await db.query('delete from um.questionnaire_drafts where questionnaire_id=$1',[definition.id]);return {questionnaireId:definition.id,profileId:a.profileId,revision:definition.revision};
+   }
+   if(task==='questionnaire_publish'){
+    ensure((await db.query('select um.profile_admin($1) as allowed',[form.profile_id])).rows[0].allowed,'FORBIDDEN','Perfil indisponível.',403);
+    const r=await db.query('update um.questionnaires set published=true where id=$1 and revision=$2 returning id',[form.id,a.expectedRevision]);ensure(r.rowCount,'CONFLICT','Questionário mudou.',409);return {questionnaireId:form.id,profileId:form.profile_id,revision:form.revision};
+   }
+   ensure(form.published&&form.revision===a.formRevision,'CONFLICT','Questionário mudou. Reabra para conferir.',409);
+   if(task==='questionnaire_draft'){
+    const normalized=effectiveAnswers(form.definition,a.answers);
+    const r=a.expectedRevision===0
+     ?await db.query('insert into um.questionnaire_drafts(questionnaire_id,profile_id,form_revision,answers) values($1,$2,$3,$4) on conflict(questionnaire_id) do nothing returning revision',[form.id,form.profile_id,form.revision,JSON.stringify(normalized)])
+     :await db.query('update um.questionnaire_drafts set answers=$4,revision=revision+1 where questionnaire_id=$1 and profile_id=$2 and form_revision=$3 and revision=$5 returning revision',[form.id,form.profile_id,form.revision,JSON.stringify(normalized),a.expectedRevision]);
+    ensure(r.rowCount,'CONFLICT','Rascunho mudou.',409);return {questionnaireId:form.id,profileId:form.profile_id,draftRevision:r.rows[0].revision};
+   }
+   const holder=(await db.query('select um.profile_holder($1) as allowed',[form.profile_id])).rows[0].allowed;
+   ensure(identity.study?a.origin==='study_session':a.origin==='administrator_report'||holder&&(a.origin==='holder_chat'||a.origin==='account_app'),'RESPONDENT','Identifique corretamente a origem das respostas.',403);
+   const normalized=validateSubmission(form.definition,a.answers);
+   const r=(await db.query('insert into um.questionnaire_answers(questionnaire_id,profile_id,form_revision,origin,respondent_id,answers) values($1,$2,$3,$4,$5,$6) returning id',[form.id,form.profile_id,form.revision,a.origin,identity.id,JSON.stringify(normalized)])).rows[0];
+   await db.query('delete from um.questionnaire_drafts where questionnaire_id=$1',[form.id]);return {questionnaireId:form.id,profileId:form.profile_id,submissionId:r.id};
+  });
+ });
+}

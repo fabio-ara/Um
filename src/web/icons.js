@@ -2,6 +2,9 @@ export function renderUiIcon(iconName, className = "ui-icon") {
   const classes = `${className}`.trim();
 
   const toolPaths = {
+    plus: '<path d="M8 2v12M2 8h12"/>',
+    close: '<path d="M3 3l10 10M13 3L3 13"/>',
+    bookmark: '<path d="M4 2h8v12l-4-3-4 3z"/>',
     audio: '<path d="M2 6h3l4-3v10l-4-3H2zM11 5a5 5 0 0 1 0 6M13 3a8 8 0 0 1 0 10"/>',
     calculator: '<rect x="3" y="1.5" width="10" height="13" rx="1.5"/><path d="M5 4h6M5 7h1M10 7h1M5 10h1M10 10h1M5 12h1M10 12h1"/>',
     'book-open': '<path d="M8 4C6 2 3 2 1 3v10c2-1 5-1 7 1 2-2 5-2 7-1V3c-2-1-5-1-7 1v10"/>',

@@ -12,7 +12,7 @@ async function login(page:Page,credentials:{email:string;password:string}){
 test('primeiro acesso cria perfil próprio uma vez mesmo após resposta perdida',async({page})=>{
  const ctx=await localContext({closePool:false}),account=await ctx.accountSession();
  try{
-  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Entrar para estudar',exact:true}).click();await login(page,account.credentials);
+  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Entrar na conta',exact:true}).click();await login(page,account.credentials);
   await expect(page.getByText('Vai estudar por conta própria?',{exact:false})).toBeVisible();
   let lost=false;await page.route('**/api/profile_create',async route=>{if(lost){await route.continue();return;}lost=true;const response=await route.fetch();expect(response.ok()).toBeTruthy();await route.abort('failed');});
   await page.getByRole('button',{name:'Criar meu perfil',exact:true}).click();await expect(page.getByRole('alert')).toBeVisible();

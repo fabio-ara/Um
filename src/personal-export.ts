@@ -3,8 +3,15 @@ import {id,type Identity} from './contracts.ts';
 import {transaction,contentHash,type Transaction} from './db.ts';
 import {ensure} from './errors.ts';
 import {getFile} from './files.ts';
+import {coursePackage} from './courses.ts';
 
 const sections={
+ courses:'select * from um.courses where profile_id=$1',
+ coursePublications:"select p.course_id::text||':'||p.revision::text as id,p.* from um.course_publications p join um.courses c on c.id=p.course_id where c.profile_id=$1",
+ courseProgress:'select course_id as id,* from um.course_progress where profile_id=$1',
+ courseAttempts:'select * from um.course_attempts where profile_id=$1',
+ questionnaires:'select * from um.questionnaires where profile_id=$1',
+ questionnaireAnswers:'select * from um.questionnaire_answers where profile_id=$1',
  participations:'select * from um.participations where profile_id=$1',
  forms:'select * from um.forms where profile_id=$1',
  formHistory:"select r.form_id::text||':'||r.revision::text as id,r.* from um.form_revisions r join um.forms f on f.id=r.form_id where f.profile_id=$1",
@@ -42,6 +49,10 @@ export async function personalExportTask(identity:Identity,task:keyof typeof per
   if(task==='profile_export_page'){
    const sql=sections[a.section as keyof typeof sections];
    const items=(await db.query(`select * from (${sql}) e order by e.id limit $2 offset $3`,[a.profileId,a.limit,a.offset])).rows;
+   if(a.section==='coursePublications')for(const item of items){
+    try{const pkg=await coursePackage(db,item.course_id,item.revision);item.package=pkg.offlineAllowed?pkg:null;if(!item.package)item.contentRestriction='Fonte permite consulta, mas não exportação.';}
+    catch(error){if((error as any).status!==403)throw error;item.package=null;item.contentRestriction='Fonte não está mais autorizada.';}
+   }
    return {profileId:a.profileId,section:a.section,items,offset:a.offset,limit:a.limit};
   }
   const inventory=[];

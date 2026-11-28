@@ -18,9 +18,10 @@ export async function transaction<T>(identity: Identity, fn: (db: Transaction) =
   try {
     await db.query('begin');
     await db.query('set local role authenticated');
-    await db.query("select set_config('request.jwt.claims',$1,true),set_config('request.jwt.claim.sub',$2,true),set_config('statement_timeout','12000',true)", [JSON.stringify({sub: identity.id, session_id: identity.sessionId, client_id: identity.clientId}),identity.id]);
-    const valid = await db.query('select um.session_valid() as valid');
+    await db.query("select set_config('request.jwt.claims',$1,true),set_config('request.jwt.claim.sub',$2,true),set_config('statement_timeout','12000',true)", [JSON.stringify(identity.study?{study_session_id:identity.sessionId,study_hash:identity.study.hash}:{sub: identity.id, session_id: identity.sessionId, client_id: identity.clientId}),identity.study?'':identity.id]);
+    const valid = await db.query(identity.study?'select um.study_profile() as valid':'select um.session_valid() as valid');
     ensure(valid.rows[0]?.valid, 'UNAUTHENTICATED', 'Sessão revogada.', 401);
+    if(identity.study)identity.study.profileId=valid.rows[0].valid;
     if (identity.clientId) {
       const grant = await db.query('select permission from um.client_grants where account_id=$1 and client_id=$2', [identity.id, identity.clientId]);
       ensure(grant.rowCount, 'FORBIDDEN', 'Cliente sem autorização vigente para o Um.', 403);
@@ -42,7 +43,7 @@ export const contentHash = (value: unknown) => createHash('sha256').update(JSON.
 /** Replay before external preparation; callers must still authorize the referenced scope. */
 export async function priorOperation<T>(db: Transaction, identity: Identity, operationId: string, task: string, args: unknown): Promise<Receipt<T>|null> {
   ensure(identity.permission === 'write', 'FORBIDDEN', 'Cliente autorizado somente para leitura.', 403);
-  const prior = await db.query('select intent, result, committed_at from um.operations where account_id=$1 and id=$2', [identity.id, operationId]);
+  const prior = await db.query(identity.study?'select intent,result,committed_at from um.study_operations where identity_id=$1 and id=$2':'select intent, result, committed_at from um.operations where account_id=$1 and id=$2', [identity.id, operationId]);
   if (!prior.rowCount) return null;
   ensure(prior.rows[0].intent === contentHash({task,args}), 'CONFLICT', 'Identificador já usado para outra intenção.', 409);
   return {operationId, status:'confirmed', result:prior.rows[0].result, committedAt:prior.rows[0].committed_at.toISOString()};
@@ -55,6 +56,6 @@ export async function operation<T>(db: Transaction, identity: Identity, operatio
   const prior = await priorOperation<T>(db,identity,operationId,task,args);
   if (prior) return prior;
   const result = await fn();
-  const saved = await db.query('insert into um.operations(account_id,id,task,intent,result) values($1,$2,$3,$4,$5) returning committed_at', [identity.id,operationId,task,intent,JSON.stringify(result)]);
+  const saved = identity.study?await db.query('insert into um.study_operations(identity_id,id,task,intent,result,profile_id) values($1,$2,$3,$4,$5,$6) returning committed_at',[identity.id,operationId,task,intent,JSON.stringify(result),identity.study.profileId]):await db.query('insert into um.operations(account_id,id,task,intent,result) values($1,$2,$3,$4,$5) returning committed_at', [identity.id,operationId,task,intent,JSON.stringify(result)]);
   return {operationId,status:'confirmed',result,committedAt:saved.rows[0].committed_at.toISOString()};
 }

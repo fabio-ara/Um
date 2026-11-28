@@ -1,3 +1,5 @@
+> Para a evolução local 0.2.0 de concursos, consulte [cursos por perfil](cursos-mcp.md). Este guia descreve também os fluxos legados disponíveis na instalação anterior.
+
 # Primeiros passos no Um
 
 O Um conecta o ChatGPT à preparação do estudo e o aplicativo ao estudo em si. A autoria e as decisões pedagógicas acontecem na conversa com o ChatGPT; o aplicativo apresenta o formulário, a leitura, as fontes, as escolhas, as notas e a colaboração.
