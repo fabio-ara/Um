@@ -37,6 +37,7 @@ def rowsets(database, normalize=False):
         expr='to_jsonb(t)'
         if normalize and schema=='um':
             if table=='profiles': expr+="-'field_evidence'"
+            if table=='study_exchange_limits': expr+="-'code_id'"
             if table=='authoring_drafts': expr+="-'review_state'-'review_report'"
             if table=='course_reads': expr+="-'revision'"
             if table=='operations': expr="case when task='invite_create' then jsonb_set(to_jsonb(t),'{result}',result-'token'-'inviteUrl') else to_jsonb(t) end"
@@ -69,7 +70,17 @@ alter table um.course_reads add primary key(draft_id,item_id,hash,reader_id);
 alter table um.authoring_drafts drop column review_state,drop column review_report;
 alter table um.profiles drop column field_evidence;
 drop table um.course_prompt_templates;
-delete from um.schema_migrations where name like '20261128%';
+-- Reconstruct the pre-availability transient counter in this disposable copy.
+-- Its old key was the minute alone; sum retains all counted attempts.
+create temporary table exchange_counts as select bucket,sum(attempts)::integer attempts from um.study_exchange_limits group by bucket;
+delete from um.study_exchange_limits;
+alter table um.study_exchange_limits drop constraint study_exchange_limits_pkey;
+alter table um.study_exchange_limits drop column code_id;
+alter table um.study_exchange_limits add primary key(bucket);
+insert into um.study_exchange_limits select bucket,attempts from exchange_counts;
+drop function if exists um.consume_study_exchange_attempt(text);
+drop table if exists um.study_exchange_source_limits;
+delete from um.schema_migrations where name>='20261128';
 create schema unrelated_fixture;
 create table unrelated_fixture.notes(id integer primary key,body text not null);
 insert into unrelated_fixture.notes values(1,'Synthetic other-product sentinel');
@@ -83,10 +94,13 @@ commit;""")
 baseline=run(['pg_dump','-U','postgres','-d',rehearsal,'-Fc']);(proof/'reconstructed-pre-v3.dump').write_bytes(baseline)
 before=rowsets(rehearsal,True);metadata_before=foreign_metadata(rehearsal)
 applied=[]
-for path in sorted((root/'supabase/migrations').glob('20261128*.sql')):
+for path in sorted(p for p in (root/'supabase/migrations').glob('*.sql') if p.name>='20261128'):
     body=path.read_bytes();sql(rehearsal,'begin;\n'+body.decode('utf8')+'\ncommit;')
     applied.append({'name':path.name,'sha256':hashlib.sha256(body).hexdigest()})
-assert rowsets(rehearsal,True)==before,'Domain rows changed outside intentional migration fields'
+normalized_after=rowsets(rehearsal,True)
+assert all(normalized_after[k]==v for k,v in before.items()),'Domain rows changed outside intentional migration fields'
+assert set(normalized_after)-set(before)=={'um.study_exchange_source_limits'},'Unexpected new domain table'
+assert normalized_after['um.study_exchange_source_limits']['rows']==0
 assert foreign_metadata(rehearsal)==metadata_before,'Other-product metadata changed'
 assert sql(rehearsal,"select count(*) from um.operations where task='invite_create' and (result ? 'token' or result ? 'inviteUrl')")=='0'
 assert sql(rehearsal,"select count(*) from um.course_reads where revision<>0")=='0'
