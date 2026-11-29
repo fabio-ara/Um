@@ -131,42 +131,22 @@ export function repeatChoices(questions: Choice[], lastAttempts: Attempt[], erro
   const relevant = lastAttempts.filter(attempt => attempt.profileId === profileId && questionIds.has(attempt.questionId));
   if (relevant.length === 0) return [];
 
-  const sequenceTimes = new Map<string, number>();
-  for (const attempt of relevant) {
-    const time = Date.parse(attempt.createdAt);
-    const normalized = Number.isFinite(time) ? time : -Infinity;
-    const previous = sequenceTimes.get(attempt.sequenceId);
-    if (previous === undefined || normalized > previous) sequenceTimes.set(attempt.sequenceId, normalized);
-  }
-
-  let latestSequenceId: string | null = null;
-  let latestTime = -Infinity;
-  for (const [sequenceId, time] of sequenceTimes) {
-    if (latestSequenceId === null || time > latestTime || (time === latestTime && sequenceId > latestSequenceId)) {
-      latestSequenceId = sequenceId;
-      latestTime = time;
-    }
-  }
-  if (latestSequenceId === null) return [];
-
   const result: Choice[] = [];
   for (const question of ordered) {
-    const inLatest = relevant.filter(attempt => attempt.sequenceId === latestSequenceId && attempt.questionId === question.id);
-    if (inLatest.length === 0) continue;
-    const last = latestAttempt(inLatest);
+    // Each question keeps its own unresolved error across review rounds.
+    const last = latestAttempt(relevant.filter(attempt => attempt.questionId === question.id));
     if (last === undefined) continue;
 
-    if (last.questionRevision !== question.revision) {
-      // Revisão nova é oferecida como nova; o snapshot antigo não é reclassificado.
-      result.push(question);
-    } else if (last.correct === false) {
+    if (last.correct === false) {
+      // A corrected question may resolve the pending error; a new revision alone
+      // never turns a previous correct response into an error.
       result.push(question);
     }
   }
   return result;
 }
 
-export function validateBundle(bundle: ContentBundle): void {
+export function validateBundle(bundle: ContentBundle,requireInspection=true): void {
   ensure(bundle && typeof bundle === 'object', 'BUNDLE_INVALID', 'Bundle inválido.');
   assertNonEmpty(bundle.projectId, 'BUNDLE_PROJECT', 'Projeto ausente.');
   assertInteger(bundle.revision, 'BUNDLE_REVISION', 'Revisão do bundle deve ser inteira e positiva.', 1);
@@ -191,8 +171,10 @@ export function validateBundle(bundle: ContentBundle): void {
   ensure(bundle.inspection.kind === 'ai', 'BUNDLE_INSPECTION', "inspection.kind deve ser 'ai'.");
   ensure(Array.isArray(bundle.inspection.references), 'BUNDLE_INSPECTION', 'Referências de inspeção inválidas.');
   ensure(Array.isArray(bundle.inspection.findings), 'BUNDLE_INSPECTION', 'Achados de inspeção inválidos.');
-  ensure(bundle.inspection.findings.length === 0, 'BUNDLE_FINDINGS', 'Achados impeditivos recusam o bundle.');
-  ensure(bundle.inspection.completed === true, 'BUNDLE_INSPECTION', 'Inspeção deve estar concluída para publicar.');
+  if(requireInspection){
+    ensure(bundle.inspection.findings.length === 0, 'BUNDLE_FINDINGS', 'Achados impeditivos recusam o bundle.');
+    ensure(bundle.inspection.completed === true&&bundle.inspection.references.length>0, 'BUNDLE_INSPECTION', 'Inspeção deve estar concluída para publicar.');
+  }
 
   if (!personal) {
     ensure(bundle.units.length > 0, 'BUNDLE_COMMON', 'Bundle comum precisa de units.');
@@ -233,7 +215,7 @@ export function validateBundle(bundle: ContentBundle): void {
       ensure(typeof item.gap === 'string', 'BUNDLE_COVERAGE', 'Lacuna inválida.');
     }
     const declaredGap = typeof item.gap === 'string' && item.gap.trim().length > 0;
-    ensure(item.unitIds.length > 0 || declaredGap, 'BUNDLE_COVERAGE', 'Lacuna não declarada não pode passar como coberta.');
+    ensure(item.unitIds.length > 0 && !declaredGap, 'BUNDLE_COVERAGE', 'Lacuna obrigatória impede concluir ou publicar a produção.');
   }
 
   const resourceIds = new Set<string>();

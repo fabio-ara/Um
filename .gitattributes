@@ -3,3 +3,8 @@
 *.jar binary
 # Licensed source receipts retain their acquired bytes and hashes.
 fixtures/sources/* -text -whitespace
+# Applied SQL and execution evidence have byte-level SHA-256 receipts.
+# Checkout/commit must not normalize embedded prompt text or captured logs.
+supabase/migrations/*.sql -text -whitespace
+docs/aceite-v3/evidencias/** -text -whitespace
+docs/aceite-v3/pilotos/** -text -whitespace

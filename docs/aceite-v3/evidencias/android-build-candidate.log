@@ -1,0 +1,97 @@
+
+C:\Users\008031\Documents\Um>if "Windows_NT" == "Windows_NT" setlocal
+
+C:\Users\008031\Documents\Um>set DIRNAME=C:\Users\008031\Documents\Um\android\ 
+
+C:\Users\008031\Documents\Um>if "C:\Users\008031\Documents\Um\android\" == "" set DIRNAME=. 
+
+C:\Users\008031\Documents\Um>set APP_BASE_NAME=gradlew 
+
+C:\Users\008031\Documents\Um>set APP_HOME=C:\Users\008031\Documents\Um\android\ 
+
+C:\Users\008031\Documents\Um>for %i in ("C:\Users\008031\Documents\Um\android\") do set APP_HOME=%~fi 
+
+C:\Users\008031\Documents\Um>set APP_HOME=C:\Users\008031\Documents\Um\android\ 
+
+C:\Users\008031\Documents\Um>set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m" 
+
+C:\Users\008031\Documents\Um>if defined JAVA_HOME goto findJavaFromJavaHome 
+
+C:\Users\008031\Documents\Um>set JAVA_HOME=C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot 
+
+C:\Users\008031\Documents\Um>set JAVA_EXE=C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot/bin/java.exe 
+
+C:\Users\008031\Documents\Um>if exist "C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot/bin/java.exe" goto execute 
+
+C:\Users\008031\Documents\Um>"C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot/bin/java.exe" "-Xmx64m" "-Xms64m"   "-Dorg.gradle.appname=gradlew" -jar "C:\Users\008031\Documents\Um\android\\gradle\wrapper\gradle-wrapper.jar" -p android --no-daemon :app:assembleDebug 
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :app:stageWeb
+vite v8.3.5 building client environment for production...
+transforming...
+? 173 modules transformed.
+rendering chunks...
+computing gzip size...
+android/app/build/generated/web-assets/www/index.html                            0.79 kB ? gzip:   0.44 kB
+android/app/build/generated/web-assets/www/assets/preload-helper-CWf_ClIQ.css    5.35 kB ? gzip:   1.70 kB
+android/app/build/generated/web-assets/www/assets/reader-view-C7wciCbQ.css       8.64 kB ? gzip:   2.16 kB
+android/app/build/generated/web-assets/www/assets/main-A7d88nVa.css             24.05 kB ? gzip:   4.91 kB
+android/app/build/generated/web-assets/www/assets/index-DRs8B7qH.js              1.52 kB ? gzip:   0.88 kB
+android/app/build/generated/web-assets/www/assets/preload-helper-BBRyS7xf.js     1.53 kB ? gzip:   0.80 kB
+android/app/build/generated/web-assets/www/assets/dom-BZh76fPZ.js               20.74 kB ? gzip:   3.69 kB
+android/app/build/generated/web-assets/www/assets/reader-view-DycrsnVh.js       68.70 kB ? gzip:  19.15 kB
+android/app/build/generated/web-assets/www/assets/main-Bn7S-kV9.js             435.67 kB ? gzip: 121.81 kB
+
+? built in 250ms
+
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:compressDebugAssets
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:dexBuilderDebug UP-TO-DATE
+> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mergeProjectDexDebug UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleDebug
+
+BUILD SUCCESSFUL in 23s
+34 actionable tasks: 4 executed, 30 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html
+
+C:\Users\008031\Documents\Um>if 0 EQU 0 goto mainEnd 
+
+C:\Users\008031\Documents\Um>if "Windows_NT" == "Windows_NT" endlocal

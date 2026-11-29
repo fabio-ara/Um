@@ -28,7 +28,7 @@ test('Storage real separa leitura de remoção, preserva comum e limpa órfãos 
   await ctx.admin.query("create policy um_test_broad_bypass on storage.objects for all to authenticated using(bucket_id='um-private') with check(bucket_id='um-private')");
   const author=await ctx.account(),holder=await ctx.account(),stranger=await ctx.account();
   const profileId=(await call(author,'profile_create',{operationId:uuid(),fields:{name:'Storage sintético'}})).result.profileId;
-  const invitation=await call(author,'invite_create',{operationId:uuid(),profileId});await call(holder,'invite_accept',{operationId:uuid(),token:invitation.result.token});
+  const invitation=await call(author,'invite_create',{operationId:uuid(),profileId});await call(holder,'invite_accept',{operationId:uuid(),token:invitation.token});
   const projectId=(await call(author,'project_create',{operationId:uuid(),title:'Storage real',metadata:{object:{kind:'theme',workIds:[],subject:'Fixture'},scope:'Fixture própria',language:'pt',audience:'Sintético',configuration:{editorial:{},instructional:{}}}})).result.projectId;
   await call(author,'participation_add',{operationId:uuid(),projectId,profileId});
   assert.ok((await client(author).upload(`${stranger.id}/${uuid()}`,Buffer.from('negado'))).error);

@@ -2,7 +2,7 @@ import {test,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
-import {execute} from '../src/service.ts';
+import {execute} from './reviewed-legacy-fixture.ts';
 import {sourceView} from '../src/sources.ts';
 import {getFile} from '../src/files.ts';
 import {transaction} from '../src/db.ts';
@@ -22,7 +22,7 @@ test('padrão estável, duas tomadas pessoais, publicação atômica, snapshot e
  const baseBefore=await invoke(author,'bundle_get',{projectId,profileId:null});const profiles:string[]=[],questionIds:string[]=[],formIds:string[]=[],submissionIds:string[]=[],personalOperations:any[]=[];
  for(const [index,student]of [a,b].entries()){
   const profileId=(await invoke(author,'profile_create',{operationId:uuid(),fields:{name:`Sintético ${index}`}})).result.profileId;profiles.push(profileId);
-  const invite=await invoke(author,'invite_create',{operationId:uuid(),profileId});await invoke(student,'invite_accept',{operationId:uuid(),token:invite.result.token});await invoke(author,'participation_add',{operationId:uuid(),projectId,profileId});
+  const invite=await invoke(author,'invite_create',{operationId:uuid(),profileId});await invoke(student,'invite_accept',{operationId:uuid(),token:invite.token});await invoke(author,'participation_add',{operationId:uuid(),projectId,profileId});
   const formId=uuid();await invoke(author,'form_save',{operationId:uuid(),expectedRevision:0,definition:{id:formId,revision:1,projectId,profileId,questions:[{id:'support',type:'single_choice',prompt:'Qual apoio?',required:true,options:[{id:'case',label:'Caso concreto'},{id:'comparison',label:'Comparação'}]}],purposeByQuestion:{support:'Escolher representação'},planningReference:'Plano da fixture',maxQuestions:6}});await invoke(author,'form_publish',{operationId:uuid(),formId,expectedRevision:1});
   const submissionId=(await invoke(student,'form_submit',{operationId:uuid(),formId,formRevision:1,answers:{support:index?'comparison':'case'}})).result.submissionId;
   formIds.push(formId);submissionIds.push(submissionId);
@@ -54,7 +54,7 @@ test('padrão estável, duas tomadas pessoais, publicação atômica, snapshot e
  const revised=await sourceView(author,sourceId);assert.deepEqual(revised.blocks,revisedBlocks);assert.equal(revised.sha256,createHash('sha256').update(JSON.stringify({blocks:revised.blocks})).digest('hex'));assert.equal(revised.originalSha256,source.originalSha256);assert.equal((await sourceView(author,sourceId,1)).sha256,source.sha256);assert.notEqual(revised.sha256,source.sha256);
  const attempts=(await invoke(a,'reader_records',{projectId,profileId:profiles[0],kind:'attempt'})).items;assert.equal(attempts[0].data.snapshot.prompt,'Qual opção confere uma razão?');
  await invoke(a,'profile_control',{operationId:uuid(),profileId:profiles[0],action:'revoke_creator'});assert.equal((await invoke(author,'reasons_get',{projectId,profileId:profiles[0]})).items.length,0);
- await assert.rejects(invoke(author,'bundle_publish',personalOperations[0]),/autorização/);
+ await assert.rejects(invoke(author,'bundle_publish',personalOperations[0]),(e:any)=>e.code==='NOT_FOUND');
  await invoke(a,'profile_control',{operationId:uuid(),profileId:profiles[0],action:'delete'});
  const remaining=(await invoke(b,'comment_list',{projectId})).items;
  const tombstone=remaining.find((c:any)=>c.id===shared.result.commentId);

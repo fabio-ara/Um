@@ -1,5 +1,18 @@
 # Estado e verificação da entrega
 
+A candidata **0.3.0** está implementada no repositório e verificada localmente,
+sem implantação em produção. Web/APK: `0af817548036e6a981888a7b5e8f52208c85706d`;
+backend: `d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7`;
+base local preservada: `346028340bc4657965f5f195761159c902820b6b` (0.2.0).
+O [relatório corrente](docs/aceite-v3/RELATORIO_FINAL_MODELO.md) registra os
+contratos, migrações, 67 telas dos pilotos, 99 testes de integração/domínio e
+provas separadas de navegador, Android/TalkBack e clientes reais Chat e Work.
+São 43/46 aceites e 76/79 requisitos aprovados; T08/T45/T46 ainda impedem a
+homologação integral. O [relatório 0.2.0](docs/evolucao-concursos.md)
+e as evidências hospedadas abaixo são históricos; não homologam a candidata v3.
+
+## Histórico até 0.1.2
+
 O Um tem uma implementação do programa UM-20261101-v1, contrato 1.0. A revisão efetivamente distribuída deve ser conferida nos canais abaixo; um commit ou build isolado não equivale à aprovação de todos os aceites.
 
 - [Aplicativo web](https://fabio-ara.github.io/Um/)

@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+(node:23840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\built-account.browser.ts:19:1 › build: recuperação por dois links reais preserva registro local e permite nova senha (3.9s)
+  ok 2 tests\built-account.browser.ts:33:1 › build: envio pendente conserva uma operação no IndexedDB após recarregar e recupera o recibo (3.6s)
+  ok 3 tests\course-renderer-v3.browser.ts:11:1 › texto, tabela, código, fórmula e imagens reais mantêm leitura segura a 320px e fonte ampliada (3.3s)
+  ok 4 tests\courses.browser.ts:6:1 › curso por código: índice, abas entre cursos, feedback, revisão, marcas, fontes e offline (8.1s)
+
+  4 passed (23.4s)

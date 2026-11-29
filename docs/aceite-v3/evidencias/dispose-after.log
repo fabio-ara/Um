@@ -1,0 +1,16 @@
+
+Running 9 tests using 1 worker
+
+(node:28720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\built-account.browser.ts:19:1 › build: recuperação por dois links reais preserva registro local e permite nova senha (4.5s)
+  ok 2 tests\built-account.browser.ts:33:1 › build: envio pendente conserva uma operação no IndexedDB após recarregar e recupera o recibo (4.3s)
+  ok 3 tests\courses.browser.ts:6:1 › curso por código: índice, abas entre cursos, feedback, revisão, marcas, fontes e offline (8.7s)
+  ok 4 tests\first-access.browser.ts:12:1 › primeiro acesso cria perfil próprio uma vez mesmo após resposta perdida (2.2s)
+  ok 5 tests\first-access.browser.ts:28:1 › link de preparação preserva destino no login e permite corrigir envio próprio (4.6s)
+  ok 6 tests\first-access.browser.ts:45:1 › home pagina perfis e estudos e mantém leitura durante nova preparação (10.2s)
+  ok 7 tests\first-access.browser.ts:59:1 › recuperação consome link real do Auth e nova senha funciona (1.8s)
+  ok 8 tests\first-access.browser.ts:77:1 › Conta mantém controles e logout quando a consulta de perfis falha (1.3s)
+  ok 9 tests\first-access.browser.ts:87:1 › envio pendente conserva intenção e recibo após reabrir o formulário (3.8s)
+
+  9 passed (45.7s)

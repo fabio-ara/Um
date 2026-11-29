@@ -1,0 +1,15 @@
+✔ prompts persistidos têm o texto exato e hash dos bytes; snapshot inconsistente impede produção (945.6501ms)
+✔ curso integral: releitura, parecer, correção, publicação, histórico e atualização atômica (3532.6733ms)
+✔ código sem conta: escopo, respostas reais, recibos, revogação e transferência (1905.0561ms)
+✔ prompts versionados, campos removíveis e isolamento entre perfis (1978.748ms)
+✔ correção, fontes alteradas, abandono e exclusão mantêm o alcance e rejeitam inspeção antiga (1944.0405ms)
+✔ transferência: recusa, falha antes do commit e repetição não separam identidade e permissões (1660.2368ms)
+✔ códigos expiram e revogam; canários pessoais e segredos não entram em recibos persistidos (1001.4245ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14775.2004

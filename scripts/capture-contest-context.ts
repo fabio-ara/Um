@@ -1,0 +1,12 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {connectLocalMcp} from './local-mcp-client.ts';
+const state=JSON.parse(await readFile('.local/contest-v3.json','utf8'));
+assert.equal(state.kind,'local-synthetic-contest-demonstration');
+const response=await fetch('http://127.0.0.1:4418/token?grant_type=password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(state.credentials)});assert.ok(response.ok);
+const client=await connectLocalMcp(await response.json() as any),contexts=[];
+for(const profileId of state.profiles)contexts.push(await client.call('profile_context',{profileId,limit:100}));
+const prompts=await client.call('course_prompt_get',{}),capabilities=await client.call('capabilities',{});
+await writeFile('.local/proofs/contest-v3/context.json',JSON.stringify({contexts,prompts,capabilities},null,2));
+await writeFile('.local/proofs/contest-v3/protocol-context.json',JSON.stringify(client.proof,null,2));
+console.log('Contextos dos dois perfis sintéticos, prompts e capabilities lidos pelo MCP HTTP local.');

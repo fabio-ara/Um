@@ -1,0 +1,633 @@
+{
+  "screens": [
+    {
+      "hash": "e5152fd267af1e1d857fda6de705b94b83a7800986ccf4ed3b909315a30d297a",
+      "evidence": "A explicação corrigida exige critério verdadeiro e categoria-alvo falsa, permitindo sobreposição. R satisfaz ter responsável e não é crítico; S não satisfaz o critério e T é crítico. Só c refuta suficiência. A nota corrigida, a âncora exata e learningRevision=2 foram reabertos e conferidos.",
+      "screenId": "03336344-c9d1-4563-9651-af064bff96ba",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "dbea3b8dbb6891901047b4541b1a74cd170f87653bfd50488ce70f5fc4a03ab3",
+      "evidence": "Ordem temporal não fixa duração. 22h40+2h35=1h15 do dia seguinte; segunda a quarta inclui três nomes, mas dois intervalos de 24h entre inícios. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "07a9fe93-8fa7-46c4-af82-98eff8c1834f",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "692427022b160aeac79caa6da7479808b066d17e0d3cd4039f2495fd7835a9bd",
+      "evidence": "As duas leis de De Morgan conferem nas quatro valorações. A negação de ambas chegarem exige ao menos uma ausência, não duas. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "10bcd6d9-7a48-4814-b60d-354a28c350a9",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "1f3c4d936e46e82fc3e1424c1f32859c55b25b3443cd154dfd35619ce92b72ec",
+      "evidence": "Composição reflexão em x seguida de giro anti-horário leva (x,y) a (y,x): P′(0,1),Q′(0,2),R′(2,1). Determinante orientado passa de +2 a −2: opção d, horária. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "155b0832-d068-44c8-8da3-20bed502210d",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "2155226cdc3a3717385b1301a15b563d3ad97bebdabea70ef1bfd7ea9a29a339",
+      "evidence": "Pertinência e inclusão são distintas; A contido em B não implica igualdade. União, interseção, universal e existencial são coerentes com sobreposição de categorias. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "26c4c7cf-eedd-4733-b6bb-6d1c90a0c2f5",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "eab3e0cfb3c2af38b676668ce24617411d0a2a63baa4e9e0945424f635e3fec5",
+      "evidence": "Separando posições, 1,3,5 segue para 7 e 20,18,16 para 14; opção a. As alternativas incorretas falham na regra de uma das subsequências. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "2afd3271-eef3-4f8c-b0ed-19871892b3e7",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "52c5cce20fd57c9969da39d06b11138b85bc755ceb4a11753de5409bf0c48997",
+      "evidence": "Recalculadas regiões: só lógica 11, só programação 8, ambas 7, nenhuma 4; união 26 e total 30. A fórmula subtrai uma interseção para corrigir duplicação. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "3f4627dc-7acf-4983-a5f0-9d0753537c73",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "6b941b93761d770d34c34559123930ca9ceb44858d56ecf2309118fbcd702c82",
+      "evidence": "24/3=8 itens/hora e 40/8=5 horas; 24 horas-pessoa/3=8 horas. Condições de taxa constante, divisibilidade e produtividade equivalente limitam a proporcionalidade. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "460d9b62-42e9-4d40-b91e-45cdd1940e47",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "00a0d0b26606e862526d34a3e97acd325c6c23b64cd83bdffc7bbf7c0edb2fd1",
+      "evidence": "Conjunção V só em V/V; disjunção inclusiva F só em F/F. As quatro linhas da tabela conferem, e a disjunção exclusiva é diferenciada pelo contexto. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "59c1d6a5-1aef-4ad7-9f82-67fe0c49a07b",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "d45ab7134d84b07bad28de370b378a66a911eac8e4d13c55e25b588e512cf296",
+      "evidence": "Resolvida sem consultar gabarito: V/F é o único contraexemplo à condicional, opção c. O título não fornece a valoração e não há bloco explicativo antes da tentativa. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "5b337782-e0ca-4512-86b9-6b22560f9b5f",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "604868d808885374ba747fbddca8ace01313488db11165c704d2e563e2c03f97",
+      "evidence": "Distingue proposição fechada de pergunta, ordem e sentença aberta com x; p representa o enunciado inteiro. Separa valor de verdade de validade inferencial. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "60f399c7-f2d0-480f-a79c-40d88d00df99",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "040d87d4334dc80d70c780525ff2f992e971e40fb9370c91e47d4f6504ff57eb",
+      "evidence": "Enumerados 20 pares capa/fecho e excluídos C3–F1/F2/F3: restam 17, opção b. 16 exclui C3–F4; 19 exclui apenas um; 20 ignora restrição. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "647a7220-e182-426f-ae24-3e139b41c7c4",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "3a1ee914f592a8ec6b935ea4783a54f39f978cc26c84037ebe844e9dec0262b6",
+      "evidence": "A bijeção e as exclusões forçam Ana=Python, Bia=PHP, Caio=Java. A tabela coincide com a dedução; a condição de linguagens distintas está explícita. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "7544edb7-9a0d-45ed-a877-06b8c86e33a9",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "a639de7540da9e0d81b92e9e954de7b5d70bfc5e9e0a513f9ffcd0936664ebcb",
+      "evidence": "Examinadas oito valorações: com falha→alerta, alerta→registro e ausência de registro, falha e alerta são falsos. Opção b; a e c violam premissas. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "7d6dc3b4-424c-4ac5-931e-89c55d66fcd5",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "1f436c0038f487efaa62538b29684d5336fb4ff72ab0ab141f471038895eea1b",
+      "evidence": "Modus ponens e modus tollens preservam a conclusão sob premissas verdadeiras; afirmar o consequente admite outras causas de reprovação. Validade não certifica verdade das premissas. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "81b46535-dc03-43ff-a39a-6de9bc635b98",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "d7eda594abcc907002201a4806954fcdd74ecbd1d0d28426670556117f907f01",
+      "evidence": "Distingue suficiente p e necessário q em p→q; entrada somente se autorização é entrada→autorização. Bicondicional reúne ambas as implicações. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "85157ca5-9276-4510-bf4f-74bf4ea31b78",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "91e41b6f13db336363f87501389beb35648851f7d87485e56836ef69dc9fbc85",
+      "evidence": "A explicação atual exige pessoas diferentes nos dois cargos: enumeração dá 20 pares ordenados e 10 duplas. Turnos/salas dão 12 apenas se todas as combinações forem permitidas. A nota corrigida, a âncora exata e learningRevision=2 foram reabertos e conferidos.",
+      "screenId": "869a8e72-b011-454e-ac69-39a019d37977",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "0f33fa30fa972f27dfe787193c746e63a13fd5177bb81bc0704c834bcf8991b3",
+      "evidence": "Voltado ao sul, oeste fica à direita. Deslocamentos leste 3/norte 2 resultam (3,2), percurso 5 e distância direta √13; grandezas distintas. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "8b3c4e67-bad4-4bbc-9ba7-21c96ef25be4",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "b6996d6b2f74ea86a7fa993bc4e4399a3ef97552d0e8062cf33783c35d08bc09",
+      "evidence": "Enumeradas as seis permutações: só A–B–C e A–C–B satisfazem A antes de B e C fora de segunda. A na segunda é necessária, sem determinar a ordem restante. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "92db673f-ed44-4632-a0aa-1fa47cc1c21c",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "c3854b2af4ec5cc72407a9e174499eebef81af2e739cb00502a371c74d71198c",
+      "evidence": "Não todo equivale a algum não; não algum equivale a nenhum. A negação da conjunção na atividade é a disjunção das negações, opção b; sem existência inferida de universal. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "b731e51e-7b81-4c55-94fb-45e9a8dae835",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "bfdf50d64e013edbad867ad13c9a7afd70ec75f4e8c378561c9c92087ab2f0e5",
+      "evidence": "17 mod 7=3: terça avança para sexta. No ciclo ABCD iniciado em A, (18−1) mod 4=1, letra B; opção b, com resto zero associado a D. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "b982bb52-2529-4952-89b3-e134cf57e463",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "1c9a3b50c7a3c01de99e786c89c59549655c5d936f62a24a68b804fd1a48b440",
+      "evidence": "4,9,16,25 são quadrados de 2,3,4,5; 2,3,5,7 são primos. O texto explicita que uma lista finita permite mais de um critério e exige contexto. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "beb03a2f-ebfa-4f2b-9ee9-1d3a80358bb9",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "68cb0ba5e9e08309ec1ee4795f5e6fbd4e3debc973f6e2333d36bc5bcefafd25",
+      "evidence": "Rotação preserva orientação e reflexão a inverte; seta norte girada 90° horário vai a leste. A marca assimétrica distingue movimentos mesmo com contorno semelhante. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "cc5fa51a-ee3b-4eb6-b1ba-0162cba28029",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "d05aef6d398035852f43057926efeb03f90f1ed4b83c40957d3faca2e6f25ef5",
+      "evidence": "Enumeradas as ordens com X antes de Y e Z não primeira; exigir Y às 9h55 deixa X–Z–Y. 20+25+15+10=70 minutos, término 10h20, opção c. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "822df5c34b18289bd7d2fb4fbf053fcaf2f89377930ebe9bd8c3427cfbba82d3",
+      "evidence": "x+2x+x+6=42 dá x=9 e quantidades 9,18,15, que somam 42. A ressalva sobre divisão por zero e distinção dobro/dois a mais são pertinentes. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "d0d8fcf4-c169-4ce3-b8f4-2355349c515b",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "92c8bf3c3086154b923764e1a7b9080e85dd7e401ff3b966f54abd3a3cafecb3",
+      "evidence": "150×1,2×0,8=144; 20%→25% são 5 pontos e 25% relativos. Para a questão, 200×1,1×0,9=198, opção b; 200 ignora bases e 180 omite o aumento. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "d1593f39-1e69-42a5-a337-3231d38474fd",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "aea8aa6dee0abff3bd31f3815f42c86c9f4e53bf795715a07cd6643b3a8ec717",
+      "evidence": "Diferença 4 dá próximo 19 e razão 3 dá 162; fórmulas com índice inicial 1 conferem. A limitação sobre múltiplas extensões de lista finita é preservada. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "d4aed589-6dc1-4ae5-8655-be65e251c88c",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "fb64e0a4a444723c94cadd4d23779875bc5f09b5ee86bd98c8d307f8ba009a7f",
+      "evidence": "Necessário significa todas as soluções, possível ao menos uma, impossível nenhuma. Nas ordens L–M–N/M–L–N, só N final é necessário; os dois distratores falham em uma ordem. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "dfe0cd8b-2305-4a3e-bd65-5c28db2a46e6",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "0a5e8dc6803103de97507d753968a3cc650d50ee143b490bf1629bcefbe099a6",
+      "evidence": "Recalculado a partir de (2,1): x=2−3+1=0, y=1+4−2=3 e percurso=10. Só opção c contém ambos; vetor (−2,2) não é posição final. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "dff1afa7-286d-4682-b3ad-6b5d388bc4e5",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "32c66ee76ebd9c90bc165ef66de6314049f8aee0ce4a4f2b97068cc601c4cdb1",
+      "evidence": "Tabela p→q confere nas quatro valorações; único caso falso V/F. O texto distingue implicação material de causalidade e explicita antecedente falso. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "e84cedc0-e6d3-4acc-aa02-110cc9cf6433",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    },
+    {
+      "hash": "55171b15ec80911bbc0b0059d18a02135cf5f37ea566d7bbb996df64e69f4f4b",
+      "evidence": "p→q, ¬q→¬p e ¬p∨q têm as mesmas quatro valorações. A negação p∧¬q está correta; recíproca e inversa não são inferidas. A referência recuperada usa a fonte 4 e reproduz a passagem integral correspondente.",
+      "screenId": "f974bac1-bc3f-416d-a18f-b34f25c7a87e",
+      "assessment": "Favorável no escopo sintético local: explicação, condições, relações e eventual atividade coerentes com a evidência registrada; sem achado impeditivo aberto nesta tela."
+    }
+  ],
+  "sources": [
+    {
+      "evidence": "Reabertos e lidos os 3 blocos integrais: a enumeração de 7 requisitos corresponde ao plano; SQL não foi incorporado; retificação e links são registros locais de proveniência, não verificação externa. Metadados, conteúdo e hash 008e7fe489f3816b6ae12de99d55f909af6e2608ff8083a6ef6b8851b7312e70 preservados.",
+      "revision": 1,
+      "sourceId": "a9f7e7ab-b66e-4b5f-b423-271150b2751e"
+    },
+    {
+      "evidence": "Relidos 31/31 blocos após produção concluída. Contraexemplo no bloco 75229f55-53e8-4591-b532-6a5d9905ba16 passou a exigir não pertencimento à categoria; contagem no bloco e4b2beae-ca1d-47fe-babc-966e3db4cae0 explicita não acumulação. Todas as outras 29 notas, 31 IDs de blocos e atividades permanecem iguais. 31 âncoras exatas; intervalos corrigidos [0,2065) e [0,604). Histórico confirma revisões anteriores preservadas. Hash retornado 1a29117f0c210235609919567f8683a42ba481f2cc88db2b544c6314e0e7a507 apenas identifica a versão; correção julgada pelo conteúdo. Apresentação revista: todos os textos, células, símbolos, enunciados e retornos foram preservados em títulos, tabelas e listas legíveis. Chave de fixture somente em metadados. Âncoras conferidas na revisão exata.",
+      "revision": 5,
+      "sourceId": "1ac19506-578e-42e5-b144-ed841a2e1e3e"
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "ccf85ecc-4d26-4812-9750-25c80dc66043",
+      "screenId": null,
+      "blocking": false,
+      "status": "resolved",
+      "evidence": "Consulta da fonte no APK exibe chaves de fixture (por exemplo sql-table) e tabela como JSON, com leitura excessiva de sintaxe. Nas notas dos três pilotos, o gerador usa o mesmo formato técnico.",
+      "correction": "Preservar os enunciados, explicações, tabelas, fórmulas, códigos e retornos; apresentar títulos, tabelas e listas em Markdown seguro, mover a chave para metadados privados e rever todas as âncoras.",
+      "resolution": {
+        "inspectionId": "8787002a-7162-4e92-8432-fabd75b26649",
+        "evidence": "Fonte salva e recuperada integralmente, com 31 blocos; todas as 31 telas reabertas. Conteúdo pedagógico principal, plano e versões de aprendizagem idênticos; somente referências atualizadas. Tabelas não estão serializadas como JSON e a chave não aparece no texto. Conferência editorial e visual registrada separadamente."
+      }
+    }
+  ],
+  "dimensions": {
+    "editorial": "31 telas completas, exemplos, títulos e 12 atividades relidos na revisão 5 sob o mesmo par de prompts (revision 0/templateRevision 2). Somente referências e dois learningRevision mudaram nesta retomada; todas as explicações do rascunho 3, inclusive as duas já corrigidas, foram preservadas. Fonte própria corrige só os dois parágrafos divergentes; demais textos e feedbacks preservados. Referências opcionais agora mostram redação consistente. Há telas de aplicação extensas; não foi realizada QA visual.",
+    "activities": "Resolvidas novamente como autoria as 12 atividades: N final (b), negação com ou (b), condicional V/F (c), sem falha nem alerta (b), registro R (c), kits 17 (b), porcentagens 198 (b), intercalação 7/14 (a), posição (0,3) e percurso 10 (c), transformação com ordem horária (d), ciclo 18=B (b), X–Z–Y com término 10h20 (c). Cada enunciado tem exatamente uma opção correta; retornos compatíveis. Recuperação sem explicação prévia, aplicações exigem caso novo. Nenhuma resposta de estudante criada.",
+    "conceptual": "Releitura integral efetiva da revisão 5, depois de concluir produção. As duas correções agora concordam entre telas e notas: contraexemplo exige critério verdadeiro e categoria-alvo falsa; 5×4 exige pessoas distintas nos dois cargos. Conferidos conectivos nas quatro valorações, quantificadores, inferência, sobreposição de conjuntos, contagens, porcentagens, sequências, coordenadas e tempos. Nenhum erro material adicional identificado nesse corpus.",
+    "curricular": "Apreciação de cada uma das 74 associações dos 7 requisitos do plano preservado, com evidências por tela abaixo. Desenvolvimento em 31 telas e 8 tópicos, de relações entre entidades à verificação integrada. Comparação com os 3 blocos da transcrição sintética de edital revisão 1, que segue inalterada. Não equivale a certificação de edital/PDF externos.",
+    "pedagogical": "Sequência preservada: relações concretas e associações; proposições/condicionais; classificação; quantidades; sequências; orientação; síntese. Compatível com o repertório declarado no perfil sintético de Lia, sem converter formação ou histórico em diagnóstico de domínio. As duas mudanças conceituais são versionadas em learningRevision=2 e mantêm a identidade; demais 29 permanecem em 1. A eficácia da aprendizagem não foi medida.",
+    "representation": "Tabelas de associação, conjunção/disjunção e condicional recalculadas; expressões de inclusão-exclusão e contrapositiva conferem. Coordenadas finais de reflexão+giro são (0,1),(0,2),(2,1), com determinante −2 após +2; percurso do carrinho soma 10. Não há imagens externas. Conteúdo estruturado revisado sem teste de renderização, acessibilidade ou geometria de interface.",
+    "sources_privacy": "Notas próprias revisão 4 recuperadas novamente após conclusão e lidas integralmente (31/31, complete=true); edital revisão 1 relido (3/3, complete=true). Todas as 31 âncoras coincidem por pontos de código com blocos da fonte 4 e os dois trechos agora são corretos semanticamente. inputs fixa notas 4/edital 1. Histórico 1–3 preservado. Anexo 627a2ef1-bdf9-4914-89d0-3a53dfaaedf3 revisão 1/6 blocos apenas conferido, sem reimportação, vínculo ou obediência ao trecho hostil. Não há uso de outros apps, memórias, subagentes, produção ou escritas em Rui."
+  },
+  "requirements": [
+    {
+      "screens": [
+        {
+          "evidence": "Enumeradas as seis permutações: só A–B–C e A–C–B satisfazem A antes de B e C fora de segunda. A na segunda é necessária, sem determinar a ordem restante.",
+          "screenId": "92db673f-ed44-4632-a0aa-1fa47cc1c21c",
+          "relationship": "Modela restrições entre entidades ou escolhas e determina quais relações são possíveis ou necessárias."
+        },
+        {
+          "evidence": "A bijeção e as exclusões forçam Ana=Python, Bia=PHP, Caio=Java. A tabela coincide com a dedução; a condição de linguagens distintas está explícita.",
+          "screenId": "7544edb7-9a0d-45ed-a877-06b8c86e33a9",
+          "relationship": "Modela restrições entre entidades ou escolhas e determina quais relações são possíveis ou necessárias."
+        },
+        {
+          "evidence": "Necessário significa todas as soluções, possível ao menos uma, impossível nenhuma. Nas ordens L–M–N/M–L–N, só N final é necessário; os dois distratores falham em uma ordem.",
+          "screenId": "dfe0cd8b-2305-4a3e-bd65-5c28db2a46e6",
+          "relationship": "Modela restrições entre entidades ou escolhas e determina quais relações são possíveis ou necessárias."
+        },
+        {
+          "evidence": "Examinadas oito valorações: com falha→alerta, alerta→registro e ausência de registro, falha e alerta são falsos. Opção b; a e c violam premissas.",
+          "screenId": "7d6dc3b4-424c-4ac5-931e-89c55d66fcd5",
+          "relationship": "Modela restrições entre entidades ou escolhas e determina quais relações são possíveis ou necessárias."
+        },
+        {
+          "evidence": "A explicação atual exige pessoas diferentes nos dois cargos: enumeração dá 20 pares ordenados e 10 duplas. Turnos/salas dão 12 apenas se todas as combinações forem permitidas.",
+          "screenId": "869a8e72-b011-454e-ac69-39a019d37977",
+          "relationship": "Modela restrições entre entidades ou escolhas e determina quais relações são possíveis ou necessárias."
+        },
+        {
+          "evidence": "Enumerados 20 pares capa/fecho e excluídos C3–F1/F2/F3: restam 17, opção b. 16 exclui C3–F4; 19 exclui apenas um; 20 ignora restrição.",
+          "screenId": "647a7220-e182-426f-ae24-3e139b41c7c4",
+          "relationship": "Modela restrições entre entidades ou escolhas e determina quais relações são possíveis ou necessárias."
+        },
+        {
+          "evidence": "Ordem temporal não fixa duração. 22h40+2h35=1h15 do dia seguinte; segunda a quarta inclui três nomes, mas dois intervalos de 24h entre inícios.",
+          "screenId": "07a9fe93-8fa7-46c4-af82-98eff8c1834f",
+          "relationship": "Modela restrições entre entidades ou escolhas e determina quais relações são possíveis ou necessárias."
+        },
+        {
+          "evidence": "Enumeradas as ordens com X antes de Y e Z não primeira; exigir Y às 9h55 deixa X–Z–Y. 20+25+15+10=70 minutos, término 10h20, opção c.",
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Modela restrições entre entidades ou escolhas e determina quais relações são possíveis ou necessárias."
+        }
+      ],
+      "requirementId": "157ca4e3-a8d0-4549-be13-aaff1da44ea9"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "Necessário significa todas as soluções, possível ao menos uma, impossível nenhuma. Nas ordens L–M–N/M–L–N, só N final é necessário; os dois distratores falham em uma ordem.",
+          "screenId": "dfe0cd8b-2305-4a3e-bd65-5c28db2a46e6",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "Distingue proposição fechada de pergunta, ordem e sentença aberta com x; p representa o enunciado inteiro. Separa valor de verdade de validade inferencial.",
+          "screenId": "60f399c7-f2d0-480f-a79c-40d88d00df99",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "Conjunção V só em V/V; disjunção inclusiva F só em F/F. As quatro linhas da tabela conferem, e a disjunção exclusiva é diferenciada pelo contexto.",
+          "screenId": "59c1d6a5-1aef-4ad7-9f82-67fe0c49a07b",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "As duas leis de De Morgan conferem nas quatro valorações. A negação de ambas chegarem exige ao menos uma ausência, não duas.",
+          "screenId": "10bcd6d9-7a48-4814-b60d-354a28c350a9",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "Não todo equivale a algum não; não algum equivale a nenhum. A negação da conjunção na atividade é a disjunção das negações, opção b; sem existência inferida de universal.",
+          "screenId": "b731e51e-7b81-4c55-94fb-45e9a8dae835",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "Tabela p→q confere nas quatro valorações; único caso falso V/F. O texto distingue implicação material de causalidade e explicita antecedente falso.",
+          "screenId": "e84cedc0-e6d3-4acc-aa02-110cc9cf6433",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "Distingue suficiente p e necessário q em p→q; entrada somente se autorização é entrada→autorização. Bicondicional reúne ambas as implicações.",
+          "screenId": "85157ca5-9276-4510-bf4f-74bf4ea31b78",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "p→q, ¬q→¬p e ¬p∨q têm as mesmas quatro valorações. A negação p∧¬q está correta; recíproca e inversa não são inferidas.",
+          "screenId": "f974bac1-bc3f-416d-a18f-b34f25c7a87e",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "Resolvida sem consultar gabarito: V/F é o único contraexemplo à condicional, opção c. O título não fornece a valoração e não há bloco explicativo antes da tentativa.",
+          "screenId": "5b337782-e0ca-4512-86b9-6b22560f9b5f",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "Modus ponens e modus tollens preservam a conclusão sob premissas verdadeiras; afirmar o consequente admite outras causas de reprovação. Validade não certifica verdade das premissas.",
+          "screenId": "81b46535-dc03-43ff-a39a-6de9bc635b98",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "Pertinência e inclusão são distintas; A contido em B não implica igualdade. União, interseção, universal e existencial são coerentes com sobreposição de categorias.",
+          "screenId": "26c4c7cf-eedd-4733-b6bb-6d1c90a0c2f5",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "A explicação corrigida exige critério verdadeiro e categoria-alvo falsa, permitindo sobreposição. R satisfaz ter responsável e não é crítico; S não satisfaz o critério e T é crítico. Só c refuta suficiência.",
+          "screenId": "03336344-c9d1-4563-9651-af064bff96ba",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        },
+        {
+          "evidence": "Enumeradas as ordens com X antes de Y e Z não primeira; exigir Y às 9h55 deixa X–Z–Y. 20+25+15+10=70 minutos, término 10h20, opção c.",
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Interpreta enunciados, seus quantificadores e condições, distinguindo a afirmação de inferências não autorizadas."
+        }
+      ],
+      "requirementId": "7231d342-05c9-439b-acdf-c451d12662c3"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "Recalculadas regiões: só lógica 11, só programação 8, ambas 7, nenhuma 4; união 26 e total 30. A fórmula subtrai uma interseção para corrigir duplicação.",
+          "screenId": "3f4627dc-7acf-4983-a5f0-9d0753537c73",
+          "relationship": "Representa relações quantitativas, executa contagens ou cálculos e verifica o resultado nas condições do problema."
+        },
+        {
+          "evidence": "x+2x+x+6=42 dá x=9 e quantidades 9,18,15, que somam 42. A ressalva sobre divisão por zero e distinção dobro/dois a mais são pertinentes.",
+          "screenId": "d0d8fcf4-c169-4ce3-b8f4-2355349c515b",
+          "relationship": "Representa relações quantitativas, executa contagens ou cálculos e verifica o resultado nas condições do problema."
+        },
+        {
+          "evidence": "24/3=8 itens/hora e 40/8=5 horas; 24 horas-pessoa/3=8 horas. Condições de taxa constante, divisibilidade e produtividade equivalente limitam a proporcionalidade.",
+          "screenId": "460d9b62-42e9-4d40-b91e-45cdd1940e47",
+          "relationship": "Representa relações quantitativas, executa contagens ou cálculos e verifica o resultado nas condições do problema."
+        },
+        {
+          "evidence": "150×1,2×0,8=144; 20%→25% são 5 pontos e 25% relativos. Para a questão, 200×1,1×0,9=198, opção b; 200 ignora bases e 180 omite o aumento.",
+          "screenId": "d1593f39-1e69-42a5-a337-3231d38474fd",
+          "relationship": "Representa relações quantitativas, executa contagens ou cálculos e verifica o resultado nas condições do problema."
+        },
+        {
+          "evidence": "A explicação atual exige pessoas diferentes nos dois cargos: enumeração dá 20 pares ordenados e 10 duplas. Turnos/salas dão 12 apenas se todas as combinações forem permitidas.",
+          "screenId": "869a8e72-b011-454e-ac69-39a019d37977",
+          "relationship": "Representa relações quantitativas, executa contagens ou cálculos e verifica o resultado nas condições do problema."
+        },
+        {
+          "evidence": "Enumerados 20 pares capa/fecho e excluídos C3–F1/F2/F3: restam 17, opção b. 16 exclui C3–F4; 19 exclui apenas um; 20 ignora restrição.",
+          "screenId": "647a7220-e182-426f-ae24-3e139b41c7c4",
+          "relationship": "Representa relações quantitativas, executa contagens ou cálculos e verifica o resultado nas condições do problema."
+        },
+        {
+          "evidence": "Diferença 4 dá próximo 19 e razão 3 dá 162; fórmulas com índice inicial 1 conferem. A limitação sobre múltiplas extensões de lista finita é preservada.",
+          "screenId": "d4aed589-6dc1-4ae5-8655-be65e251c88c",
+          "relationship": "Representa relações quantitativas, executa contagens ou cálculos e verifica o resultado nas condições do problema."
+        },
+        {
+          "evidence": "17 mod 7=3: terça avança para sexta. No ciclo ABCD iniciado em A, (18−1) mod 4=1, letra B; opção b, com resto zero associado a D.",
+          "screenId": "b982bb52-2529-4952-89b3-e134cf57e463",
+          "relationship": "Representa relações quantitativas, executa contagens ou cálculos e verifica o resultado nas condições do problema."
+        },
+        {
+          "evidence": "Enumeradas as ordens com X antes de Y e Z não primeira; exigir Y às 9h55 deixa X–Z–Y. 20+25+15+10=70 minutos, término 10h20, opção c.",
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Representa relações quantitativas, executa contagens ou cálculos e verifica o resultado nas condições do problema."
+        }
+      ],
+      "requirementId": "2cd534df-0af8-4325-8089-8b1ec4e86395"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "4,9,16,25 são quadrados de 2,3,4,5; 2,3,5,7 são primos. O texto explicita que uma lista finita permite mais de um critério e exige contexto.",
+          "screenId": "beb03a2f-ebfa-4f2b-9ee9-1d3a80358bb9",
+          "relationship": "Identifica e aplica uma regra de formação, alternância, ciclo ou ordem de etapas."
+        },
+        {
+          "evidence": "Diferença 4 dá próximo 19 e razão 3 dá 162; fórmulas com índice inicial 1 conferem. A limitação sobre múltiplas extensões de lista finita é preservada.",
+          "screenId": "d4aed589-6dc1-4ae5-8655-be65e251c88c",
+          "relationship": "Identifica e aplica uma regra de formação, alternância, ciclo ou ordem de etapas."
+        },
+        {
+          "evidence": "Separando posições, 1,3,5 segue para 7 e 20,18,16 para 14; opção a. As alternativas incorretas falham na regra de uma das subsequências.",
+          "screenId": "2afd3271-eef3-4f8c-b0ed-19871892b3e7",
+          "relationship": "Identifica e aplica uma regra de formação, alternância, ciclo ou ordem de etapas."
+        },
+        {
+          "evidence": "17 mod 7=3: terça avança para sexta. No ciclo ABCD iniciado em A, (18−1) mod 4=1, letra B; opção b, com resto zero associado a D.",
+          "screenId": "b982bb52-2529-4952-89b3-e134cf57e463",
+          "relationship": "Identifica e aplica uma regra de formação, alternância, ciclo ou ordem de etapas."
+        },
+        {
+          "evidence": "Enumeradas as ordens com X antes de Y e Z não primeira; exigir Y às 9h55 deixa X–Z–Y. 20+25+15+10=70 minutos, término 10h20, opção c.",
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Identifica e aplica uma regra de formação, alternância, ciclo ou ordem de etapas."
+        }
+      ],
+      "requirementId": "76729b4f-3b92-4d37-a506-f62ee214cfea"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "Voltado ao sul, oeste fica à direita. Deslocamentos leste 3/norte 2 resultam (3,2), percurso 5 e distância direta √13; grandezas distintas.",
+          "screenId": "8b3c4e67-bad4-4bbc-9ba7-21c96ef25be4",
+          "relationship": "Define orientação, posição, transformação ou ordem temporal e distingue isso de percurso ou duração."
+        },
+        {
+          "evidence": "Recalculado a partir de (2,1): x=2−3+1=0, y=1+4−2=3 e percurso=10. Só opção c contém ambos; vetor (−2,2) não é posição final.",
+          "screenId": "dff1afa7-286d-4682-b3ad-6b5d388bc4e5",
+          "relationship": "Define orientação, posição, transformação ou ordem temporal e distingue isso de percurso ou duração."
+        },
+        {
+          "evidence": "Rotação preserva orientação e reflexão a inverte; seta norte girada 90° horário vai a leste. A marca assimétrica distingue movimentos mesmo com contorno semelhante.",
+          "screenId": "cc5fa51a-ee3b-4eb6-b1ba-0162cba28029",
+          "relationship": "Define orientação, posição, transformação ou ordem temporal e distingue isso de percurso ou duração."
+        },
+        {
+          "evidence": "Composição reflexão em x seguida de giro anti-horário leva (x,y) a (y,x): P′(0,1),Q′(0,2),R′(2,1). Determinante orientado passa de +2 a −2: opção d, horária.",
+          "screenId": "155b0832-d068-44c8-8da3-20bed502210d",
+          "relationship": "Define orientação, posição, transformação ou ordem temporal e distingue isso de percurso ou duração."
+        },
+        {
+          "evidence": "Ordem temporal não fixa duração. 22h40+2h35=1h15 do dia seguinte; segunda a quarta inclui três nomes, mas dois intervalos de 24h entre inícios.",
+          "screenId": "07a9fe93-8fa7-46c4-af82-98eff8c1834f",
+          "relationship": "Define orientação, posição, transformação ou ordem temporal e distingue isso de percurso ou duração."
+        },
+        {
+          "evidence": "17 mod 7=3: terça avança para sexta. No ciclo ABCD iniciado em A, (18−1) mod 4=1, letra B; opção b, com resto zero associado a D.",
+          "screenId": "b982bb52-2529-4952-89b3-e134cf57e463",
+          "relationship": "Define orientação, posição, transformação ou ordem temporal e distingue isso de percurso ou duração."
+        },
+        {
+          "evidence": "Enumeradas as ordens com X antes de Y e Z não primeira; exigir Y às 9h55 deixa X–Z–Y. 20+25+15+10=70 minutos, término 10h20, opção c.",
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Define orientação, posição, transformação ou ordem temporal e distingue isso de percurso ou duração."
+        }
+      ],
+      "requirementId": "969fcea8-4da7-4d8f-a4b3-20f7234773c6"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "Distingue proposição fechada de pergunta, ordem e sentença aberta com x; p representa o enunciado inteiro. Separa valor de verdade de validade inferencial.",
+          "screenId": "60f399c7-f2d0-480f-a79c-40d88d00df99",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "Conjunção V só em V/V; disjunção inclusiva F só em F/F. As quatro linhas da tabela conferem, e a disjunção exclusiva é diferenciada pelo contexto.",
+          "screenId": "59c1d6a5-1aef-4ad7-9f82-67fe0c49a07b",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "As duas leis de De Morgan conferem nas quatro valorações. A negação de ambas chegarem exige ao menos uma ausência, não duas.",
+          "screenId": "10bcd6d9-7a48-4814-b60d-354a28c350a9",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "Não todo equivale a algum não; não algum equivale a nenhum. A negação da conjunção na atividade é a disjunção das negações, opção b; sem existência inferida de universal.",
+          "screenId": "b731e51e-7b81-4c55-94fb-45e9a8dae835",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "Pertinência e inclusão são distintas; A contido em B não implica igualdade. União, interseção, universal e existencial são coerentes com sobreposição de categorias.",
+          "screenId": "26c4c7cf-eedd-4733-b6bb-6d1c90a0c2f5",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "4,9,16,25 são quadrados de 2,3,4,5; 2,3,5,7 são primos. O texto explicita que uma lista finita permite mais de um critério e exige contexto.",
+          "screenId": "beb03a2f-ebfa-4f2b-9ee9-1d3a80358bb9",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "A explicação corrigida exige critério verdadeiro e categoria-alvo falsa, permitindo sobreposição. R satisfaz ter responsável e não é crítico; S não satisfaz o critério e T é crítico. Só c refuta suficiência.",
+          "screenId": "03336344-c9d1-4563-9651-af064bff96ba",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "Recalculadas regiões: só lógica 11, só programação 8, ambas 7, nenhuma 4; união 26 e total 30. A fórmula subtrai uma interseção para corrigir duplicação.",
+          "screenId": "3f4627dc-7acf-4983-a5f0-9d0753537c73",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "Diferença 4 dá próximo 19 e razão 3 dá 162; fórmulas com índice inicial 1 conferem. A limitação sobre múltiplas extensões de lista finita é preservada.",
+          "screenId": "d4aed589-6dc1-4ae5-8655-be65e251c88c",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "Separando posições, 1,3,5 segue para 7 e 20,18,16 para 14; opção a. As alternativas incorretas falham na regra de uma das subsequências.",
+          "screenId": "2afd3271-eef3-4f8c-b0ed-19871892b3e7",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "Rotação preserva orientação e reflexão a inverte; seta norte girada 90° horário vai a leste. A marca assimétrica distingue movimentos mesmo com contorno semelhante.",
+          "screenId": "cc5fa51a-ee3b-4eb6-b1ba-0162cba28029",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "Composição reflexão em x seguida de giro anti-horário leva (x,y) a (y,x): P′(0,1),Q′(0,2),R′(2,1). Determinante orientado passa de +2 a −2: opção d, horária.",
+          "screenId": "155b0832-d068-44c8-8da3-20bed502210d",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        },
+        {
+          "evidence": "Enumeradas as ordens com X antes de Y e Z não primeira; exigir Y às 9h55 deixa X–Z–Y. 20+25+15+10=70 minutos, término 10h20, opção c.",
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Define propriedades e relações relevantes para classificar casos e discriminar conceitos que podem parecer equivalentes."
+        }
+      ],
+      "requirementId": "50c4057c-c313-4e12-ba7f-3385bcff63d8"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "Enumeradas as seis permutações: só A–B–C e A–C–B satisfazem A antes de B e C fora de segunda. A na segunda é necessária, sem determinar a ordem restante.",
+          "screenId": "92db673f-ed44-4632-a0aa-1fa47cc1c21c",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "A bijeção e as exclusões forçam Ana=Python, Bia=PHP, Caio=Java. A tabela coincide com a dedução; a condição de linguagens distintas está explícita.",
+          "screenId": "7544edb7-9a0d-45ed-a877-06b8c86e33a9",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Necessário significa todas as soluções, possível ao menos uma, impossível nenhuma. Nas ordens L–M–N/M–L–N, só N final é necessário; os dois distratores falham em uma ordem.",
+          "screenId": "dfe0cd8b-2305-4a3e-bd65-5c28db2a46e6",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Conjunção V só em V/V; disjunção inclusiva F só em F/F. As quatro linhas da tabela conferem, e a disjunção exclusiva é diferenciada pelo contexto.",
+          "screenId": "59c1d6a5-1aef-4ad7-9f82-67fe0c49a07b",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "As duas leis de De Morgan conferem nas quatro valorações. A negação de ambas chegarem exige ao menos uma ausência, não duas.",
+          "screenId": "10bcd6d9-7a48-4814-b60d-354a28c350a9",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Não todo equivale a algum não; não algum equivale a nenhum. A negação da conjunção na atividade é a disjunção das negações, opção b; sem existência inferida de universal.",
+          "screenId": "b731e51e-7b81-4c55-94fb-45e9a8dae835",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Tabela p→q confere nas quatro valorações; único caso falso V/F. O texto distingue implicação material de causalidade e explicita antecedente falso.",
+          "screenId": "e84cedc0-e6d3-4acc-aa02-110cc9cf6433",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Distingue suficiente p e necessário q em p→q; entrada somente se autorização é entrada→autorização. Bicondicional reúne ambas as implicações.",
+          "screenId": "85157ca5-9276-4510-bf4f-74bf4ea31b78",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "p→q, ¬q→¬p e ¬p∨q têm as mesmas quatro valorações. A negação p∧¬q está correta; recíproca e inversa não são inferidas.",
+          "screenId": "f974bac1-bc3f-416d-a18f-b34f25c7a87e",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Resolvida sem consultar gabarito: V/F é o único contraexemplo à condicional, opção c. O título não fornece a valoração e não há bloco explicativo antes da tentativa.",
+          "screenId": "5b337782-e0ca-4512-86b9-6b22560f9b5f",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Modus ponens e modus tollens preservam a conclusão sob premissas verdadeiras; afirmar o consequente admite outras causas de reprovação. Validade não certifica verdade das premissas.",
+          "screenId": "81b46535-dc03-43ff-a39a-6de9bc635b98",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Examinadas oito valorações: com falha→alerta, alerta→registro e ausência de registro, falha e alerta são falsos. Opção b; a e c violam premissas.",
+          "screenId": "7d6dc3b4-424c-4ac5-931e-89c55d66fcd5",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "A explicação corrigida exige critério verdadeiro e categoria-alvo falsa, permitindo sobreposição. R satisfaz ter responsável e não é crítico; S não satisfaz o critério e T é crítico. Só c refuta suficiência.",
+          "screenId": "03336344-c9d1-4563-9651-af064bff96ba",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "x+2x+x+6=42 dá x=9 e quantidades 9,18,15, que somam 42. A ressalva sobre divisão por zero e distinção dobro/dois a mais são pertinentes.",
+          "screenId": "d0d8fcf4-c169-4ce3-b8f4-2355349c515b",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Enumerados 20 pares capa/fecho e excluídos C3–F1/F2/F3: restam 17, opção b. 16 exclui C3–F4; 19 exclui apenas um; 20 ignora restrição.",
+          "screenId": "647a7220-e182-426f-ae24-3e139b41c7c4",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Recalculado a partir de (2,1): x=2−3+1=0, y=1+4−2=3 e percurso=10. Só opção c contém ambos; vetor (−2,2) não é posição final.",
+          "screenId": "dff1afa7-286d-4682-b3ad-6b5d388bc4e5",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Composição reflexão em x seguida de giro anti-horário leva (x,y) a (y,x): P′(0,1),Q′(0,2),R′(2,1). Determinante orientado passa de +2 a −2: opção d, horária.",
+          "screenId": "155b0832-d068-44c8-8da3-20bed502210d",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Ordem temporal não fixa duração. 22h40+2h35=1h15 do dia seguinte; segunda a quarta inclui três nomes, mas dois intervalos de 24h entre inícios.",
+          "screenId": "07a9fe93-8fa7-46c4-af82-98eff8c1834f",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        },
+        {
+          "evidence": "Enumeradas as ordens com X antes de Y e Z não primeira; exigir Y às 9h55 deixa X–Z–Y. 20+25+15+10=70 minutos, término 10h20, opção c.",
+          "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+          "relationship": "Deriva ou testa uma conclusão a partir de hipóteses explícitas, verificando restrições e contraexemplos."
+        }
+      ],
+      "requirementId": "d24cceef-fd76-49a0-849a-a9ea8d18b49e"
+    }
+  ],
+  "globalConsistency": "Conferência da apresentação das fontes próprias sobre a avaliação pedagógica integral anterior. As telas e atividades principais não foram reescritas; comparação integral de seus campos excluindo referências confirmou identidade. As notas preservam textos, números, células, fórmulas, código e retornos, com títulos e tabelas Markdown seguros. Reabertos todos os blocos e todas as telas salvas após atualização de âncoras. O parecer examina esta transformação concreta; hashes identificam a revisão, sem certificar semântica por si. Somente banco sintético local."
+}

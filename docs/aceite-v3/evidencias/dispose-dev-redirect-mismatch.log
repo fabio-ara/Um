@@ -1,0 +1,36 @@
+
+Running 9 tests using 1 worker
+
+(node:12108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\built-account.browser.ts:19:1 › build: recuperação por dois links reais preserva registro local e permite nova senha (4.3s)
+  ok 2 tests\built-account.browser.ts:33:1 › build: envio pendente conserva uma operação no IndexedDB após recarregar e recupera o recibo (5.6s)
+  ok 3 tests\courses.browser.ts:6:1 › curso por código: índice, abas entre cursos, feedback, revisão, marcas, fontes e offline (8.9s)
+  ok 4 tests\first-access.browser.ts:12:1 › primeiro acesso cria perfil próprio uma vez mesmo após resposta perdida (2.7s)
+  ok 5 tests\first-access.browser.ts:28:1 › link de preparação preserva destino no login e permite corrigir envio próprio (4.8s)
+  ok 6 tests\first-access.browser.ts:45:1 › home pagina perfis e estudos e mantém leitura durante nova preparação (10.4s)
+  x  7 tests\first-access.browser.ts:59:1 › recuperação consome link real do Auth e nova senha funciona (1.5s)
+(node:22116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 8 tests\first-access.browser.ts:77:1 › Conta mantém controles e logout quando a consulta de perfis falha (1.7s)
+  ok 9 tests\first-access.browser.ts:87:1 › envio pendente conserva intenção e recibo após reabrir o formulário (3.9s)
+
+
+  1) tests\first-access.browser.ts:59:1 › recuperação consome link real do Auth e nova senha funciona 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:4419/src/web/offline.ts
+
+      67 |   await page.goto(link.action_link);await expect(page.getByRole('heading',{name:'Escolher nova senha',exact:true})).toBeVisible();const password=uuid()+'-Aa1';
+      68 |   await page.getByLabel('Nova senha',{exact:true}).fill(password);await page.getByLabel('Confirmar nova senha',{exact:true}).fill(password);await page.getByRole('button',{name:'Salvar nova senha',exact:true}).click();await expect(page.getByRole('heading',{name:'Escolher nova senha',exact:true})).toHaveCount(0);
+    > 69 |   await page.evaluate(async accountId=>{const path='/src/web/offline.ts',offline=await import(path),store=await offline.openOffline(accountId,'account');await store.putRecord('recovery-preservation',{note:'Nota local ainda não sincronizada'});store.close();},account.identity.id);
+         |              ^
+      70 |   const second=await fetch('http://127.0.0.1:4418/admin/generate_link',{method:'POST',headers:{authorization:'Bearer '+admin,'content-type':'application/json'},body:JSON.stringify({type:'recovery',email:account.credentials.email})});expect(second.status).toBe(200);const recovery=await second.json() as any;
+      71 |   const verified=await page.evaluate(async token=>{const path='/src/web/api.ts',{auth}=await import(path);return (await auth.verifyOtp({token_hash:token,type:'recovery'})).error?.message||null;},recovery.hashed_token);expect(verified).toBeNull();await expect(page.getByRole('heading',{name:'Escolher nova senha',exact:true})).toBeVisible();
+      72 |   const kept=await page.evaluate(async accountId=>{const path='/src/web/offline.ts',offline=await import(path),store=await offline.openOffline(accountId,'account');const note=await store.record('recovery-preservation');store.close();return note;},account.identity.id);expect(kept).toEqual({note:'Nota local ainda não sincronizada'});
+        at C:\Users\008031\Documents\Um\tests\first-access.browser.ts:69:14
+
+    Error Context: test-results\first-access.browser.ts-re-9413c--Auth-e-nova-senha-funciona\error-context.md
+
+  1 failed
+    tests\first-access.browser.ts:59:1 › recuperação consome link real do Auth e nova senha funciona 
+  8 passed (50.7s)

@@ -1,0 +1,143 @@
+{
+  "apk": "46207cf93144f6c05e1ef54349427eb88d635a03",
+  "package": "com.fabioara.um.debug",
+  "device": "emulator-5554 Android15 API35",
+  "TalkBack": "15.0.0.639625893",
+  "TTS": "Google Speech Services; pt_BR spans, voz embedded en-US",
+  "method": "ADB input keyevent/keycombination reais; CDP somente leitura de estado; captura por exec-out screencap. Fala correlacionada por texto, horário e utteranceId, Speak=0 e callback=true. Não se inferiu fala a partir do DOM.",
+  "cases": [
+    {
+      "at": "2026-11-29T02:19:39.329Z",
+      "input": {
+        "mode": "key",
+        "key": "66"
+      },
+      "focus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "c-answer",
+        "name": "Responder atividade",
+        "value": ""
+      },
+      "visibleText": "Conhecimentos Específicos · consultas SQL\n1 · Organizar relações\nRaciocínio Lógico\nNotas originais · raciocínio lógico · agenda e cotidiano\nRaciocínio Lógico\n1 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n2 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n2 · Organizar relações\nRaciocínio Lógico\n3 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n4 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n5 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n6 · Consultas SQL\nConhecimentos Específicos · consultas SQL\nAplicar uma condição a cada linha\n\nPara obter nomes de cursos de uma instituição, combinamos projeção e seleção de linhas: SELECT nome FROM cursos WHERE instituicao = 'Horizonte'. WHERE avalia a condição por linha; ficam apenas aquelas em que o resultado é verdadeiro. SELECT conserva somente a coluna nome. O texto entre aspas simples é um valor, e instituicao é o nome da coluna.\n\nNa tabela abaixo, examine primeiro a instituição de cada linha, decida quais passam e só então projete a coluna solicitada. A sequência escrita das cláusulas não é uma instrução para percorrer manualmente a tabela.\n\nid\tnome\tinstituicao\n1\tLogica\tAurora\n2\tDados\tHorizonte\n3\tAlgebra\tAurora\n4\tRedes\tNULL\nQual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem?\nAurora e Aurora\nLogica e Algebra\nDados e Redes\nConfira as alternativas\n\nAurora e Aurora — Esses valores pertencem à coluna instituicao. O filtro usa essa coluna, mas SELECT pede nome.\n\nLogica e Algebra ✓ — As linhas 1 e 3 atendem ao filtro; projetar nome devolve Logica e Algebra. A ordem não foi especificada.\n\nDados e Redes — Dados pertence a Horizonte e Redes tem instituição ausente. Nenhuma dessas linhas satisfaz a igualdade com Aurora.\n\nFonte 1 · Aplicar uma condição a cada linha\n2 / 5",
+      "nativeSpeech": [
+        "11-29 02:02:29.057  1109  1109 V talkback: SpeechControllerImpl: Speaking fragment text=\"Resposta registrada. Confira o retorno.\", utteranceId=talkback_67, spans=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_ANNOUNCEMENT displayId:0 time:1333018",
+        "11-29 02:02:29.059  1109  1109 D talkback: FailoverTextToSpeech: Speak call for talkback_67 returned 0",
+        "11-29 02:02:32.182  1109  2953 D talkback: FailoverTextToSpeech: Received callback for \"talkback_67\", returned true"
+      ]
+    },
+    {
+      "at": "2026-11-29T02:30:09.123Z",
+      "input": {
+        "mode": "key",
+        "key": "66"
+      },
+      "focus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "c-answer",
+        "name": "Responder atividade",
+        "value": ""
+      },
+      "visibleText": "Conhecimentos Específicos · consultas SQL\n1 · Organizar relações\nRaciocínio Lógico\nNotas originais · raciocínio lógico · agenda e cotidiano\nRaciocínio Lógico\n1 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n2 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n2 · Organizar relações\nRaciocínio Lógico\n3 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n4 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n5 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n6 · Consultas SQL\nConhecimentos Específicos · consultas SQL\nRevisão · Consultas SQL\nConhecimentos Específicos · consultas SQL\nAplicar uma condição a cada linha\nQual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem?\nAurora e Aurora\nLogica e Algebra\nDados e Redes\nResposta correta\n\nAurora e Aurora — Esses valores pertencem à coluna instituicao. O filtro usa essa coluna, mas SELECT pede nome.\n\nLogica e Algebra ✓ — As linhas 1 e 3 atendem ao filtro; projetar nome devolve Logica e Algebra. A ordem não foi especificada.\n\nDados e Redes — Dados pertence a Horizonte e Redes tem instituição ausente. Nenhuma dessas linhas satisfaz a igualdade com Aurora.\n\nFonte 1 · Aplicar uma condição a cada linha\nRevisão",
+      "nativeSpeech": [
+        "11-29 02:29:55.870  1109  1109 V talkback: SpeechControllerImpl: Speaking fragment text=\"Resposta correta. Retorno disponível.\", utteranceId=talkback_120, spans=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_ANNOUNCEMENT displayId:0 time:2980103",
+        "11-29 02:29:55.872  1109  1109 D talkback: FailoverTextToSpeech: Speak call for talkback_120 returned 0",
+        "11-29 02:29:58.690  1109  2898 D talkback: FailoverTextToSpeech: Received callback for \"talkback_120\", returned true"
+      ]
+    },
+    {
+      "at": "2026-11-29T02:30:54.507Z",
+      "input": {
+        "mode": "key",
+        "key": "66"
+      },
+      "focus": {
+        "tag": "DIV",
+        "id": "",
+        "name": "Revisar erros\n\nNenhum erro pendente de revisão."
+      },
+      "visibleText": "Conhecimentos Específicos · consultas SQL\n1 · Organizar relações\nRaciocínio Lógico\nNotas originais · raciocínio lógico · agenda e cotidiano\nRaciocínio Lógico\n1 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n2 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n2 · Organizar relações\nRaciocínio Lógico\n3 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n4 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n5 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n6 · Consultas SQL\nConhecimentos Específicos · consultas SQL\nRevisão · Consultas SQL\nConhecimentos Específicos · consultas SQL\nRevisar erros\n\nNenhum erro pendente de revisão.",
+      "nativeSpeech": [
+        "11-29 02:30:40.274  1109  1109 V talkback: SpeechControllerImpl: Speaking fragment text=\"Revisar erros Nenhum erro pendente de revisão.\", utteranceId=talkback_125, spans={LocaleSpan 'Revisar erros Nenhum erro pendente de revisão.' locale=[pt_BR]}, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:3029962",
+        "11-29 02:30:40.275  1109  1109 D talkback: FailoverTextToSpeech: Speak call for talkback_125 returned 0",
+        "11-29 02:30:44.078  1109  1401 D talkback: FailoverTextToSpeech: Received callback for \"talkback_125\", returned true"
+      ]
+    }
+  ],
+  "closeTabs": [
+    {
+      "at": "2026-11-29T02:32:20.765Z",
+      "focus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "c-tab",
+        "name": "6 · Consultas SQL · Conhecimentos Específicos · consultas SQL",
+        "value": ""
+      },
+      "speech": [
+        "11-29 02:32:05.629  1109  1109 V talkback: SpeechControllerImpl: Speaking fragment text=\"selected, \", utteranceId=talkback_151, spans=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:3115278\r",
+        "11-29 02:32:05.655  1109  1109 D talkback: FailoverTextToSpeech: Speak call for talkback_151 returned 0\r",
+        "11-29 02:32:05.662  1109  1400 D talkback: FailoverTextToSpeech: Received callback for \"talkback_150\", returned false\r",
+        "11-29 02:32:06.572  1109  1401 D talkback: FailoverTextToSpeech: Received callback for \"talkback_151\", returned true\r",
+        "11-29 02:32:06.575  1109  1109 V talkback: SpeechControllerImpl: Speaking fragment text=\"6 · Consultas SQL · Conhecimentos Específicos · consultas SQL\", utteranceId=talkback_151, spans={LocaleSpan '6 · Consultas SQL · Conhecimentos Específicos · consultas SQL' locale=[pt_BR]}, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:3115278\r",
+        "11-29 02:32:06.608  1109  1109 D talkback: FailoverTextToSpeech: Speak call for talkback_151 returned 0\r",
+        "11-29 02:32:12.992  1109  2898 D talkback: FailoverTextToSpeech: Received callback for \"talkback_151\", returned true\r",
+        "11-29 02:32:12.994  1109  1109 V talkback: SpeechControllerImpl: Speaking fragment text=\"tab, 6 · Consultas SQL · Conhecimentos Específicos · consultas SQL\", utteranceId=talkback_151, spans=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:3115278\r",
+        "11-29 02:32:13.036  1109  1109 D talkback: FailoverTextToSpeech: Speak call for talkback_151 returned 0\r",
+        "11-29 02:32:19.401  1109  2737 D talkback: FailoverTextToSpeech: Received callback for \"talkback_151\", returned true\r",
+        "11-29 02:32:19.406  1109  1109 V talkback: SpeechControllerImpl: Speaking fragment text=\"2 / 5\", utteranceId=talkback_152, spans=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_ANNOUNCEMENT displayId:0 time:3115279\r",
+        "11-29 02:32:19.407  1109  1109 D talkback: FailoverTextToSpeech: Speak call for talkback_152 returned 0\r"
+      ]
+    },
+    {
+      "at": "2026-11-29T02:39:21.995Z",
+      "focus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "c-tab",
+        "name": "Notas originais · consultas SQL · Conhecimentos Específicos · consultas SQL",
+        "value": ""
+      },
+      "speech": []
+    },
+    {
+      "at": "2026-11-29T02:40:20.506Z",
+      "focus": {
+        "tag": "BUTTON",
+        "id": "",
+        "action": "c-tab",
+        "name": "5 · Consultas SQL · Conhecimentos Específicos · consultas SQL",
+        "value": ""
+      },
+      "speech": [
+        "11-29 02:40:06.949  1109  1109 V talkback: SpeechControllerImpl: Speaking fragment text=\"selected, \", utteranceId=talkback_167, spans=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:3596561\r",
+        "11-29 02:40:06.991  1109  1109 D talkback: FailoverTextToSpeech: Speak call for talkback_167 returned 0\r",
+        "11-29 02:40:06.998  1109  1732 D talkback: FailoverTextToSpeech: Received callback for \"talkback_166\", returned false\r",
+        "11-29 02:40:07.903  1109  3719 D talkback: FailoverTextToSpeech: Received callback for \"talkback_167\", returned true\r",
+        "11-29 02:40:07.905  1109  1109 V talkback: SpeechControllerImpl: Speaking fragment text=\"5 · Consultas SQL · Conhecimentos Específicos · consultas SQL\", utteranceId=talkback_167, spans={LocaleSpan '5 · Consultas SQL · Conhecimentos Específicos · consultas SQL' locale=[pt_BR]}, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:3596561\r",
+        "11-29 02:40:07.930  1109  1109 D talkback: FailoverTextToSpeech: Speak call for talkback_167 returned 0\r",
+        "11-29 02:40:14.424  1109  1127 D talkback: FailoverTextToSpeech: Received callback for \"talkback_167\", returned true\r",
+        "11-29 02:40:14.440  1109  1109 V talkback: SpeechControllerImpl: Speaking fragment text=\"tab, 5 · Consultas SQL · Conhecimentos Específicos · consultas SQL\", utteranceId=talkback_167, spans=null, event=type:EVENT_TYPE_ACCESSIBILITY subtype:TYPE_VIEW_ACCESSIBILITY_FOCUSED displayId:0 time:3596561\r",
+        "11-29 02:40:14.590  1109  1109 D talkback: FailoverTextToSpeech: Speak call for talkback_167 returned 0\r"
+      ]
+    }
+  ],
+  "reviewQuestionBeforeAttempt": "Conhecimentos Específicos · consultas SQL\n1 · Organizar relações\nRaciocínio Lógico\nNotas originais · raciocínio lógico · agenda e cotidiano\nRaciocínio Lógico\n1 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n2 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n2 · Organizar relações\nRaciocínio Lógico\n3 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n4 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n5 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n6 · Consultas SQL\nConhecimentos Específicos · consultas SQL\nRevisão · Consultas SQL\nConhecimentos Específicos · consultas SQL\nAplicar uma condição a cada linha\nQual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem?\nAurora e Aurora\nLogica e Algebra\nDados e Redes\nFonte 1 · Aplicar uma condição a cada linha\nRevisão",
+  "font200": "Captura visual e teclado reais. Não se afirma fala simultânea durante font_scale2.",
+  "restored": {
+    "accessibilityServices": null,
+    "accessibilityEnabled": 0,
+    "fontScale": 1.0,
+    "preferences": "Arquivo original restaurado; dono/permissões mantidos",
+    "adb": "unroot; reverse4417 restabelecido após reinício do daemon",
+    "avd": "config original restaurada"
+  },
+  "sourcePresentation": {
+    "at": "2026-11-29T03:01:23.483Z",
+    "text": "Conhecimentos Específicos · consultas SQL\n1 · Organizar relações\nRaciocínio Lógico\nNotas originais · raciocínio lógico · agenda e cotidiano\nRaciocínio Lógico\n1 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n2 · Organizar relações\nRaciocínio Lógico\n2 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n3 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n4 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n5 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n6 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n7 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n1 · Notas originais · consultas SQL\nConhecimentos Específicos · consultas SQL\n8 · Consultas SQL\nConhecimentos Específicos · consultas SQL\n2 · Notas originais · consultas SQL\nConhecimentos Específicos · consultas SQL\nNotas originais · consultas SQL\nA tabela e a pergunta\n\nImagine um catálogo de cursos. Cada linha descreve um curso; as colunas id, nome e instituicao registram atributos. A coluna id distingue linhas mesmo quando dois cursos têm o mesmo nome. SELECT nome, instituicao FROM cursos devolve essas duas colunas para cada linha. SELECT define o que aparece; FROM, de onde vêm os dados. Essa escolha de colunas é chamada projeção. A consulta não altera a tabela de origem.\n\nO resultado é tabular e pode estar vazio. Sem ORDER BY, a ordem das linhas não é garantida. Os exemplos usam a forma comum dessas cláusulas; tipos e extensões variam entre sistemas gerenciadores.\n\nid\tnome\tinstituicao\n1\tLogica\tAurora\n2\tDados\tHorizonte\n3\tAlgebra\tAurora\n4\tRedes\tNULL (ausência de valor)\nSELECT nome, instituicao\nFROM cursos;\nAplicar uma condição a cada linha\n\nPara obter nomes de cursos de uma instituição, combinamos projeção e seleção de linhas: SELECT nome FROM cursos WHERE instituicao = 'Horizonte'. WHERE avalia a condição por linha; ficam apenas aquelas em que o resultado é verdadeiro. SELECT conserva somente a coluna nome. O texto entre aspas simples é um valor, e instituicao é o nome da coluna.\n\nNa tabela abaixo, examine primeiro a instituição de cada linha, decida quais passam e só então projete a coluna solicitada. A sequência escrita das cláusulas não é uma instrução para percorrer manualmente a tabela.\n\nid\tnome\tinstituicao\n1\tLogica\tAurora\n2\tDados\tHorizonte\n3\tAlgebra\tAurora\n4\tRedes\tNULL\nAtividade\n\nQual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem?\n\na) Aurora e Aurora\nb) Logica e Algebra\nc) Dados e Redes\nResolução\na) Esses valores pertencem à coluna instituicao. O filtro usa essa coluna, mas SELECT pede nome.\nb) As linhas 1 e 3 atendem ao filtro; projetar nome devolve Logica e Algebra. A ordem não foi especificada.\nc) Dados pertence a Horizonte e Redes tem instituição ausente. Nenhuma dessas linhas satisfaz a igualdade com Aurora.\n\nResposta: b.\n\nDistinguir ausência de valor de diferença\n\nNULL representa ausência de valor; não é uma instituição chamada NULL nem uma string vazia. As comparações usuais com NULL produzem desconhecido. Como WHERE só mantém verdadeiro, instituicao <> 'Aurora' não inclui automaticamente as linhas de instituição ausente. Para testá-las, use instituicao IS NULL.\n\nAND exige duas condições verdadeiras; OR aceita pelo menos uma verdadeira. Para incluir instituições diferentes de Aurora ou ausentes, a condição é instituicao <> 'Aurora' OR instituicao IS NULL. Os parênteses tornam explícito o agrupamento quando misturamos AND e OR.\n\nAtividade\n\nUma linha tem instituicao NULL. Compare A: instituicao <> 'Aurora' e B: instituicao <> 'Aurora' OR instituicao IS NULL. Em quais filtros essa linha permanece?\n\na) Somente em A\nb) Em A e em B\nc) Somente em B\nResolução\na) A comparação com NULL é desconhecida; sozinha, não passa por WHERE.\nb) B é verdadeiro porque IS NULL é verdadeiro. Isso não transforma A, isoladamente, em verdadeiro.\nc) Em A, o resultado é desconhecido. Em B, desconhecido OR verdadeiro é verdadeiro, portanto a linha permanece.\n\nResposta: c.\n\nDefinir a ordem que será utilizada\n\nUma consulta pode devolver as linhas certas em ordens diferentes. Se a apresentação exige ordem, declare ORDER BY. Por exemplo: SELECT nome FROM cursos WHERE instituicao IS NOT NULL ORDER BY id DESC. O filtro elimina a instituição ausente; a projeção mostra nomes; a ordenação usa id decrescente, mesmo que id não apareça no resultado.\n\nASC indica ordem crescente e é o padrão; DESC indica decrescente. Empates em uma coluna exigem outra chave quando a ordem total importa, como ORDER BY instituicao ASC, id ASC. ORDER BY não elimina duplicatas: ordenação e eliminação de repetições são operações diferentes.\n\nid\tnome\tinstituicao\n1\tLogica\tAurora\n2\tDados\tHorizonte\n3\tAlgebra\tAurora\n4\tRedes\tNULL\nAtividade\n\nNa tabela, qual lista resulta de SELECT nome FROM cursos WHERE instituicao = 'Aurora' ORDER BY id DESC?\n\na) Algebra, Logica\nb) Logica, Algebra\nc) Redes, Algebra\nResolução\na) O filtro conserva ids 1 e 3. Em ordem decrescente de id, 3 vem antes de 1; SELECT mostra os nomes.\nb) São os nomes corretos, mas esta é a ordem crescente dos ids, contrária a DESC.\nc) O id 4 seria o primeiro em uma ordenação geral, mas sua instituição ausente não atende ao filtro.\n\nResposta: a.\n\nRetomar uma ideia\nAtividade\n\nQual cláusula filtra linhas segundo uma condição?\n\na) SELECT\nb) FROM\nc) WHERE\nd) ORDER BY\nResolução\na) Escolhe expressões e colunas do resultado.\nb) Define as tabelas ou relações de origem.\nc) Mantém as linhas cuja condição é verdadeira.\nd) Ordena as linhas do resultado.\n\nResposta: c.\n\n1–5 / 5",
+    "capture": "visual/source-connected-final-C3.png",
+    "note": "Cópia offline antiga permaneceu legível sem encaminhamento de rede. Após reconexão, notas da edição3 de SQL foram carregadas e inspecionadas."
+  },
+  "limits": "Sem audição humana, gravação acústica ou avaliação de pronúncia; sem certificação de aparelho físico. Falas canceladas não contam como concluídas. Evidência nativa corresponde ao APK C3; conteúdo final de fonte foi conferido visualmente após reconexão."
+}

@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-28T16:16:36.425Z",
+  "caseIds": [
+    "PED-F06",
+    "PED-F07",
+    "PED-F08",
+    "PED-F09",
+    "PED-F16"
+  ],
+  "beforeTree": "- link \"Ir ao conteúdo\":\n  - /url: \"#main\"\n- main:\n  - button \"Biblioteca\"\n  - button \"Índice do curso\"\n  - button \"Revisar erros\"\n  - button \"Marcações\"\n  - tablist \"Assuntos e fontes\":\n    - tab \"Consultas SQL · Banco de Dados\" [selected]: Consultas SQL Banco de Dados\n    - button \"Fechar Consultas SQL · Banco de Dados\"\n  - button \"Abrir outro assunto ou curso\"\n  - heading \"Partes de uma consulta\" [level=1]\n  - group \"Qual cláusula restringe as linhas de uma consulta por uma condição?\":\n    - text: Qual cláusula restringe as linhas de uma consulta por uma condição?\n    - radio \"SELECT\"\n    - text: SELECT\n    - radio \"FROM\"\n    - text: FROM\n    - radio \"WHERE\"\n    - text: WHERE\n    - radio \"ORDER BY\"\n    - text: ORDER BY\n  - button \"Responder atividade\"\n  - navigation \"Fontes\":\n    - button \"Fonte 1\"\n  - button \"Tela anterior\"\n  - text: 2 / 2\n  - button \"Marcar tela\"\n  - button \"Concluir assunto\"\n  - status\n- status",
+  "controlledMutantTree": "- button \"Biblioteca\"\n- button \"Índice do curso\"\n- button \"Revisar erros\"\n- button \"Marcações\"\n- tablist \"Assuntos e fontes\":\n  - tab \"Consultas SQL · Banco de Dados\" [selected]: Consultas SQL Banco de Dados\n  - button \"Fechar Consultas SQL · Banco de Dados\"\n- button \"Abrir outro assunto ou curso\"\n- paragraph: A resposta correta é WHERE, cláusula de filtro.\n- heading \"Partes de uma consulta\" [level=1]\n- group \"Qual cláusula restringe as linhas de uma consulta por uma condição?\":\n  - text: Qual cláusula restringe as linhas de uma consulta por uma condição?\n  - radio \"SELECT\"\n  - text: SELECT\n  - radio \"FROM\"\n  - text: FROM\n  - radio \"WHERE\"\n  - text: WHERE\n  - radio \"ORDER BY\"\n  - text: ORDER BY\n- button \"Responder atividade\"\n- navigation \"Fontes\":\n  - button \"Fonte 1\"\n- button \"Tela anterior\"\n- text: 2 / 2\n- button \"Marcar tela\"\n- button \"Concluir assunto\"\n- status",
+  "defectiveTitlePublication": "rejected",
+  "previousEditionRemainedActive": true,
+  "limits": "A detecção semântica do título é o parecer escrito pelo coordenador; não é um classificador automático de pedagogia. Árvore acessível real; áudio não gravado."
+}

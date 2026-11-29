@@ -1,0 +1,172 @@
+{
+  "at": "2026-11-28T16:15:58.157Z",
+  "geometry": [
+    {
+      "font": "100%",
+      "width": 320,
+      "dims": [
+        {
+          "scroll": 736,
+          "client": 279,
+          "overflow": "auto"
+        },
+        {
+          "scroll": 895,
+          "client": 279,
+          "overflow": "auto"
+        }
+      ]
+    },
+    {
+      "font": "100%",
+      "width": 360,
+      "dims": [
+        {
+          "scroll": 736,
+          "client": 319,
+          "overflow": "auto"
+        },
+        {
+          "scroll": 895,
+          "client": 319,
+          "overflow": "auto"
+        }
+      ]
+    },
+    {
+      "font": "100%",
+      "width": 390,
+      "dims": [
+        {
+          "scroll": 736,
+          "client": 337,
+          "overflow": "auto"
+        },
+        {
+          "scroll": 895,
+          "client": 337,
+          "overflow": "auto"
+        }
+      ]
+    },
+    {
+      "font": "100%",
+      "width": 480,
+      "dims": [
+        {
+          "scroll": 736,
+          "client": 427,
+          "overflow": "auto"
+        },
+        {
+          "scroll": 895,
+          "client": 427,
+          "overflow": "auto"
+        }
+      ]
+    },
+    {
+      "font": "100%",
+      "width": 1280,
+      "dims": [
+        {
+          "scroll": 758,
+          "client": 758,
+          "overflow": "auto"
+        },
+        {
+          "scroll": 895,
+          "client": 758,
+          "overflow": "auto"
+        }
+      ]
+    },
+    {
+      "font": "200%",
+      "width": 320,
+      "dims": [
+        {
+          "scroll": 1448,
+          "client": 279,
+          "overflow": "auto"
+        },
+        {
+          "scroll": 1766,
+          "client": 279,
+          "overflow": "auto"
+        }
+      ]
+    },
+    {
+      "font": "200%",
+      "width": 360,
+      "dims": [
+        {
+          "scroll": 1448,
+          "client": 319,
+          "overflow": "auto"
+        },
+        {
+          "scroll": 1766,
+          "client": 319,
+          "overflow": "auto"
+        }
+      ]
+    },
+    {
+      "font": "200%",
+      "width": 390,
+      "dims": [
+        {
+          "scroll": 1448,
+          "client": 337,
+          "overflow": "auto"
+        },
+        {
+          "scroll": 1766,
+          "client": 337,
+          "overflow": "auto"
+        }
+      ]
+    },
+    {
+      "font": "200%",
+      "width": 480,
+      "dims": [
+        {
+          "scroll": 1448,
+          "client": 427,
+          "overflow": "auto"
+        },
+        {
+          "scroll": 1766,
+          "client": 427,
+          "overflow": "auto"
+        }
+      ]
+    },
+    {
+      "font": "200%",
+      "width": 1280,
+      "dims": [
+        {
+          "scroll": 1448,
+          "client": 758,
+          "overflow": "auto"
+        },
+        {
+          "scroll": 1766,
+          "client": 758,
+          "overflow": "auto"
+        }
+      ]
+    }
+  ],
+  "imageRequests": [
+    "/diagram.svg",
+    "/image.svg"
+  ],
+  "imagesDecoded": true,
+  "hostileTextExecuted": false,
+  "scope": "Bytes reais servidos por HTTPS local com certificado efêmero; sem mock de transporte. Fórmula em notação textual acessível, não LaTeX."
+}

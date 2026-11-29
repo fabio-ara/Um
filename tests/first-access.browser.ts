@@ -12,13 +12,13 @@ async function login(page:Page,credentials:{email:string;password:string}){
 test('primeiro acesso cria perfil próprio uma vez mesmo após resposta perdida',async({page})=>{
  const ctx=await localContext({closePool:false}),account=await ctx.accountSession();
  try{
-  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Entrar para estudar',exact:true}).click();await login(page,account.credentials);
-  await expect(page.getByText('Vai estudar por conta própria?',{exact:false})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Entrar na conta',exact:true}).click();await login(page,account.credentials);
+  await expect(page.getByText('Crie um perfil para reunir seus estudos.',{exact:true})).toBeVisible();
   let lost=false;await page.route('**/api/profile_create',async route=>{if(lost){await route.continue();return;}lost=true;const response=await route.fetch();expect(response.ok()).toBeTruthy();await route.abort('failed');});
   await page.getByRole('button',{name:'Criar meu perfil',exact:true}).click();await expect(page.getByRole('alert')).toBeVisible();
-  await page.getByRole('button',{name:'Criar meu perfil',exact:true}).click();await expect(page.getByText('Seu perfil está pronto.',{exact:false})).toBeVisible();
+  await page.getByRole('button',{name:'Criar meu perfil',exact:true}).click();await expect(page.getByText('Nenhum estudo disponível neste perfil ainda.',{exact:true})).toBeVisible();
   const profiles=await execute('profile_list',{},account.identity) as any;expect(profiles.items).toHaveLength(1);expect(profiles.items[0].holderId).toBe(account.identity.id);
-  await page.reload();await expect(page.getByText('Seu perfil está pronto.',{exact:false})).toBeVisible();await expect(page.getByRole('button',{name:'Criar meu perfil',exact:true})).toHaveCount(0);
+  await page.reload();await expect(page.getByText('Nenhum estudo disponível neste perfil ainda.',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Criar meu perfil',exact:true})).toHaveCount(0);
   await mkdir('.local/proofs',{recursive:true});await page.screenshot({path:'.local/proofs/first-access-profile-390.png',fullPage:true});
   for(const width of [320,480,1280]){await page.setViewportSize({width,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`.local/proofs/first-access-profile-${width}.png`,fullPage:true});}
   await page.setViewportSize({width:320,height:844});await page.emulateMedia({colorScheme:'dark'});await page.screenshot({path:'.local/proofs/first-access-profile-320-dark.png',fullPage:true});
@@ -32,7 +32,7 @@ test('link de preparação preserva destino no login e permite corrigir envio pr
   const url=details.participations[0].formUrl;expect(new URL(url).hash).toBe('#form='+f.formId);
   await page.goto(url);await expect(page.getByText('O formulário será aberto após o login.',{exact:false})).toBeVisible();await login(page,account.credentials);
   await expect(page.getByRole('heading',{name:'Preparação do estudo',exact:true})).toBeVisible();await expect(page.getByLabel('Exemplos concretos',{exact:true})).toBeChecked();
-  await page.getByLabel('Comparações',{exact:true}).check();await page.getByRole('button',{name:'Enviar respostas',exact:true}).click();await expect(page.locator('.statusline')).toContainText('Volte à conversa');
+  await page.getByLabel('Comparações',{exact:true}).check();await page.getByRole('button',{name:'Enviar respostas',exact:true}).click();await expect(page.locator('.statusline')).toContainText('Você pode voltar aos seus estudos.');
   const submissions=(await f.call('submission_list',{projectId:f.projectId,profileId:f.profileId})).items;expect(submissions).toHaveLength(2);expect(submissions[0].answers.support).toBe('Comparações');expect(submissions[1].answers.support).toBe('Exemplos concretos');
   await page.getByRole('button',{name:'Corrigir respostas enviadas',exact:true}).click();await page.getByLabel('Exemplos concretos',{exact:true}).check();
   let release!:()=>void;const gate=new Promise<void>(resolve=>release=resolve);await page.route('**/api/form_submit',async route=>{await gate;await route.continue();});

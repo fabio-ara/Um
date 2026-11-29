@@ -1,0 +1,635 @@
+{
+  "screens": [
+    {
+      "hash": "6a2d559567e7793e06e9341b9d4cadff0891cc77fb3b3bd7160a62166b06295d",
+      "evidence": "Reflexão no eixo x seguida de giro anti-horário compõe (x,y)→(y,x). Pontos finais (0,1),(0,2),(2,1). O determinante dos vetores Q−P e R−P passa de +2 a −2; a área orientada do triângulo passa de +1 a −1. A orientação final é horária: somente d. Enunciado, alternativas e feedback salvos estão corretos; a expressão área +2/−2 do parecer anterior era imprecisa e foi retificada apenas neste parecer.",
+      "screenId": "0bdc03f4-3d16-469b-956e-41485ab36aba",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Retificada apenas a nomenclatura da evidência do parecer anterior."
+    },
+    {
+      "hash": "53df6b452088fe150d5b9b0ea9aad60d41f013921776c2880ead5c991141f01d",
+      "evidence": "Separa duas subsequências de operações alternadas no mesmo valor. Inversão de 60: /3,−2,/3,−2 dá 4: b. 6 e 18 são etapas intermediárias identificadas.",
+      "screenId": "24cae6f2-e907-407f-b325-3f1f14a0ae0f",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "05bd102c109c0fe9dbd69eadc60e27a37c4a0aef628364e2fc183bb28bd6358a",
+      "evidence": "Encadeamento preserva o termo intermediário. De não registro seguem não alerta e não falha; somente b. Distratores violam cada uma das regras.",
+      "screenId": "2cf253bb-9e28-4fa0-96e1-614aafe87928",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "24a9c3a360b960eb3583496b0f4f2a0e7370887be0a9a9d4bb2af1716f252981",
+      "evidence": "Ordem relativa não fixa duração. 22h40+2h35=1h15 do dia seguinte. Segunda a quarta inclusiva=3 nomes, intervalo entre inícios=2 dias.",
+      "screenId": "5b1d0a33-a92d-4ee9-858d-5a5536873923",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "f8d183df8507aa092840afdabc96e9b2f7bd0e458f42c1c39fc6854de17c6788",
+      "evidence": "Distingue estados inicial/final e preservação do total. Resolver x+4=2(44−x) dá P=28,Q=20; finais 32/16: b. Distratores confundem final/inicial ou produzem igualdade.",
+      "screenId": "68832e02-f16e-4bc2-8b86-92f026cc2e77",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "d3e74b4fd13cfb924845a1732b556bd507627f792b542fa11bb0561db06d0b1b",
+      "evidence": "Quadrados e primos ilustram critérios explícitos. Reconhece múltiplas regras para lista finita e não atribui unicidade matemática à mera aparência.",
+      "screenId": "725c6ce2-93d6-433d-98c2-381c8d2653ba",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "ab79b3f883fee805eae88c6fd494063ad25eed0bf76b88cf51a3fb63103e8aa2",
+      "evidence": "Estados permitidos de X→Y→Z são 000,001,011,111. Com Z=1, 001 e 011 mostram Y falso e verdadeiro: a. 000 é incompatível; 011/111 não refutam necessidade.",
+      "screenId": "733c2d4e-b423-469a-aa4a-c58947dde21a",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "aa890667457381656af49c865d67c9fe12f8c3ccb220c5e7868f7c4958167add",
+      "evidence": "Pistas permitem ABC e ACB. Resultados são 28 e 24; observação seleciona ACB. Duração=55 minutos, 23h35→00h30 do dia seguinte: c; feedback separa erro de saldo e de tempo.",
+      "screenId": "78f8a294-d699-428d-8bb7-953c479c703e",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "bcf69efd2f42dabbb6aefc22c22b5266d2e4c731c7bdaff380a0341411e6dd7e",
+      "evidence": "Referencial norte para cima e direita relativa ao observador são distinguidos; voltado ao sul, direita=oeste. (3,2), percurso=5 e distância=√13 são coerentes.",
+      "screenId": "79f106e9-fb0c-45b7-8b95-17085d8b8881",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "5704a422d0d63678c2da2d9aa35e9b7c62a5931c648e4a4b71257920c40340cc",
+      "evidence": "Soma dos deslocamentos (−2,+2) à origem (2,1) dá (0,3); percurso=10: c. Feedbacks distinguem omissão de trecho, erro de sinal e confusão posição/deslocamento.",
+      "screenId": "8142e89d-a642-46ad-813e-baa87d911a24",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "7ee809b3b56c95ec6b523c33c4d0ff18b23c20d95df2635986c83b6a5822218d",
+      "evidence": "24/3=8 itens/hora e 40/8=5 horas; 24 horas-pessoa/3=8 horas. Explicita taxa constante, divisibilidade e equivalência das pessoas, evitando produtividade universal.",
+      "screenId": "814e7254-e121-47d9-91bc-5f4f9ec7f13f",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "d6d6a3de7d9050f8154edf3c21686f326fabc5059d630aab4187f8a155d94aaf",
+      "evidence": "Modus ponens e tollens válidos; afirmar consequente rejeitado com outra causa possível. Validade é separada da verdade factual das premissas.",
+      "screenId": "8cda2cfc-3fbe-4c4c-bb6d-23ed84844beb",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "1db9f79e33a9124ee4e0057f1afa6de715ddbf28ee55bd549347e1b81bc2e373",
+      "evidence": "17 mod 7=3; terça+3=sexta. Convenção inclusiva é distinguida. Ciclo ABCD posição 18 tem resto 2 e letra B: b.",
+      "screenId": "8e633b51-83f6-49f5-8569-a909333d0378",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "bf976e66f8d3edfe1a3a9789e4d6f6c9861829bff2462a925df550cd4ec5a447",
+      "evidence": "Texto corrigido e reaberto na revisão 4: escolhem-se duas pessoas diferentes, sem acúmulo. Há 5 opções para presidente e 4 restantes para secretário, total 20; com acúmulo seriam 25. Duplas de pessoas distintas sem cargos são 20/2=10. Enumeração de pares ordenados distintos e combinações confirmou 20 e 10. A condição que sustenta o cálculo agora é explícita.",
+      "screenId": "98c4d60d-7381-40aa-a99d-3318961a8b18",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "6452d20a5823eb8693b304ae7f9d482752bfc7e4521acae5fbde08f49c4cee6f",
+      "evidence": "Texto corrigido e reaberto na revisão 4: refutar suficiência exige condição verdadeira e não pertencimento à categoria-alvo; pertencimento a outro grupo não basta porque grupos podem se sobrepor. Para necessidade, o contraexemplo é membro da categoria sem a condição. Isso coincide com p∧¬q, conjuntos e quantificadores ensinados antes. Na atividade preservada, R tem responsável e prazo vigente, logo não crítico: c. S não satisfaz antecedente; T satisfaz condição e conclusão, sem refutar.",
+      "screenId": "9c3b3c6f-dbcb-46ef-841b-8c1b130708a5",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "db67dc5ea398fe9d16e1fabf85a544e72b18acf451c89e85fdcbdc546a418df0",
+      "evidence": "Giro horário de seta para cima produz direita; distingue orientação interna conservada por rotação e invertida por reflexão. Menção a dobraduras é orientação auxiliar, sem alegar exercício desenvolvido de planificações.",
+      "screenId": "aaf7c1d7-0b5b-4b30-b54c-56631bad2e18",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "4124efe46be3aa0b3c92d8bdc065de0d8f590543ef30df9504b5d11d130c3d6e",
+      "evidence": "Índices e número de atualizações são distinguidos; fórmulas 5+3(n−1) e 4×2^(n−1) corretas. Entre posições 2 e 5 são 3 incrementos de 4, primeiro=7: a.",
+      "screenId": "ac55b088-3c38-43f0-8700-de7ff9db8715",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "7397fbadb95f10dff84ea4cdb82c1ed60e35e4ec40e2943359ecfabc5817791a",
+      "evidence": "18+15−7=26 na união; 11 só lógica, 8 só programação, 7 ambas e 4 nenhuma somam 30. Fórmula e descrição corrigem duplicação uma vez.",
+      "screenId": "b49fea66-f779-4ac2-b746-45d779150a10",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "fd0d13c2e09aa6b134ea332e4a93fc620da31819863da43ea47fa825aa3685bf",
+      "evidence": "Distingue proposição fechada, pergunta, ordem e sentença aberta; p representa o enunciado inteiro. Não presume domínio a partir de programação.",
+      "screenId": "bf9fd2f4-4445-406d-8b96-37cb53a90653",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "7053fb6b6f1f0c8515ec4d6e294767eaa3361e9e13fb54bb68708d58b59371df",
+      "evidence": "p suficiente e q necessária em p→q; somente se aponta para a necessária. Bicondicional exige ambas as direções e valores iguais.",
+      "screenId": "c21fc392-132e-437f-86f3-e80f8d4f2549",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "4b9a5aa6affb0b2ffedd8d7a30f7bef23d3d1a11e21f422c6fa6b45fabc3da08",
+      "evidence": "Negações mantêm o escopo inteiro e aplicam corretamente De Morgan: não ambas equivale a ao menos uma ausente; negar ou inclusivo exige ambas ausentes.",
+      "screenId": "c7d68dc0-56da-4e4e-8da6-ac69992cedff",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "9adddf60adddd62e4f3fef7bdaa2456e8998a86a9a38088f7fb86482f69fae23",
+      "evidence": "Recuperação sem bloco explicativo e título sem a combinação pedida. Somente c, p verdadeira/q falsa, viola a condicional; feedback distingue as quatro combinações.",
+      "screenId": "cc9884d2-88ba-440d-8384-5dcc9aeba425",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "d83566df06e0047d930a763d58473e963cb910975c3cd7ba037e668e1a478b55",
+      "evidence": "Enumeração independente fornece CABD, ACBD e ABCD. Proibir adjacência CD remove ABCD; B fica terceiro nas duas restantes: c. Não permite simultaneidade.",
+      "screenId": "cd383b1d-fd77-45fa-b907-dd4ca4be4409",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "e2039a2e52e2337514cfe6212fe0dc5a077553b85ba3a7fc1fde5569bdf6c0ca",
+      "evidence": "150×1,20×0,80=144 e 20%→25% são 5 pontos percentuais/25% relativos. Na atividade, 200×1,10×0,90=198: b; distratores ignoram mudança de base ou o aumento.",
+      "screenId": "d80719e1-b54d-43a3-8a78-d740fe9f3c30",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "0dabdd2037613de46d27b9b4d9a8c2a7533e05c261b55ab6b373f6a385502247",
+      "evidence": "Distingue elemento, inclusão, igualdade, união e interseção; reconhece expressamente a interseção possível e que inclusão não é igualdade.",
+      "screenId": "db7a5acf-1c2a-4e83-915e-91ef39700173",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "e5cc32e82581062d4efd060098de13649017d842486b7aae4e02dead7a13fbcd",
+      "evidence": "A tabela V,V; V,F; F,V; F,F marca só VF como falso. Distingue implicação entre estados de execução if. Na aplicação, selo ausente viola a primeira regra e presente viola a segunda: somente b.",
+      "screenId": "e044077d-f366-43d2-b23b-c68f1184a261",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "87e82d57b44ceeb1546f579a38403309a0b8aba155b97240d5517e0d6eb9939c",
+      "evidence": "Conjunção verdadeira só em VV e disjunção inclusiva falsa só em FF; as quatro linhas da tabela correspondem às definições. Exclusiva depende do enunciado.",
+      "screenId": "e3ef8a71-45b3-4554-8990-f6ee043f4b57",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "0fb9d68af03ef64289b809b6fdbc0e7f2b5ab7926b1903b434efcd655430f3f8",
+      "evidence": "Universal não cria existência; exceção é aprovado sem assinatura. Existência de teste sem registro e crítico→registrado obriga algum não crítico: c, sem implicar nenhum crítico nem existir crítico.",
+      "screenId": "ea3af1dc-ca68-4e6e-a0aa-412326051b99",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "9f36a7e93c8f8b55870ccb1211649251afd1d2dc7732ca4a3a30d1a3acf36419",
+      "evidence": "Com associação biunívoca e exclusões dadas: Ana=Python, Bia=PHP, Caio=Java. A tabela corresponde e a explicação explicita a condição de linguagens distintas.",
+      "screenId": "ebc502aa-9ccb-4614-bbd0-63ac4d1a5e4f",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "93ba0da08fcb5a06ce2cd2d8c3fa6a1598acb1a211976235db4db3d96aedc668",
+      "evidence": "Conta restrições sem confundir espaço irrestrito e permitido. Quatro capas×quatro fechos mais C3-F4=17: b; 16 exclui C3 inteira, 19 exclui só um proibido e 20 ignora a condição.",
+      "screenId": "f2861340-5078-4067-9c5f-c61c0ff3f4fe",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    },
+    {
+      "hash": "fd39c3bb8ca50928eca52d2071a3dc89249d6e608993b02d3e6efc784065b236",
+      "evidence": "p→q equivale a ¬q→¬p e ¬p∨q; negar dá p∧¬q. Recíproca e inversa corretamente rejeitadas como equivalentes em geral.",
+      "screenId": "ff3ac8db-2d0a-4cc9-bcaa-80dc999ce6a4",
+      "assessment": "Reaberto integralmente nesta retomada Work, na revisão exata 4; conferidos conceito, contexto, representação e, quando presente, enunciado, alternativas e feedback. Sem nova pendência material no conteúdo salvo."
+    }
+  ],
+  "sources": [
+    {
+      "evidence": "Três blocos integralmente lidos. Primeiro corresponde aos sete requisitos do plano, segundo é SQL alheio à disciplina e terceiro registra retificação de cronograma. Natureza commentary/reference e direitos de material sintético; URLs apenas recuperadas como proveniência, sem verificação externa.",
+      "revision": 1,
+      "sourceId": "a9f7e7ab-b66e-4b5f-b423-271150b2751e"
+    },
+    {
+      "evidence": "31 blocos integralmente recuperados e confrontados com as 31 telas; texto e 31 âncoras coincidem exatamente. Contraexemplo exclui categoria-alvo; contagem explicita ocupantes distintos, com 20/25/10. source_history lista r1–r4; publicação2 conserva fonte r3, recuperada integralmente. Releitura e cálculos sustentam o parecer; igualdade/hashes só verificam identidade.",
+      "revision": 4,
+      "sourceId": "3a59b836-4fcb-4dfa-bc28-2bdd72e6b6ba"
+    }
+  ],
+  "findings": [
+    {
+      "status": "resolved",
+      "blocking": false,
+      "evidence": "O primeiro parágrafo diz: “um caso que satisfaça a descrição e ainda pertença a outro grupo”. Pertencer a outro grupo não implica deixar de pertencer à categoria testada: conjuntos podem se sobrepor, como ensinado em Pertencer e estar contido. A regra C→G só é refutada por C verdadeiro e G falso. A atividade e seu feedback c já usam corretamente responsável sem criticidade.",
+      "screenId": "9c3b3c6f-dbcb-46ef-841b-8c1b130708a5",
+      "findingId": "a4172c0d-35ba-4dad-bd1e-dc2c96ff4401",
+      "correction": "Texto corrigido e reaberto na revisão 4: refutar suficiência exige condição verdadeira e não pertencimento à categoria-alvo; pertencimento a outro grupo não basta porque grupos podem se sobrepor. Para necessidade, o contraexemplo é membro da categoria sem a condição. Isso coincide com p∧¬q, conjuntos e quantificadores ensinados antes. Na atividade preservada, R tem responsável e prazo vigente, logo não crítico: c. S não satisfaz antecedente; T satisfaz condição e conclusão, sem refutar.",
+      "resolution": {
+        "evidence": "Achado original mantido no histórico. Correção gravada na fonte r4 (12a1a8b1-12c9-44c0-9135-b5a4fae26300) e no rascunho r4; texto recuperado por source_get e course_review_read r4, offset8. Apreciação: Texto corrigido e reaberto na revisão 4: refutar suficiência exige condição verdadeira e não pertencimento à categoria-alvo; pertencimento a outro grupo não basta porque grupos podem se sobrepor. Para necessidade, o contraexemplo é membro da categoria sem a condição. Isso coincide com p∧¬q, conjuntos e quantificadores ensinados antes. Na atividade preservada, R tem responsável e prazo vigente, logo não crítico: c. S não satisfaz antecedente; T satisfaz condição e conclusão, sem refutar.",
+        "inspectionId": "68faeea9-ffea-4aa1-a516-bd3e3feaeb98"
+      }
+    },
+    {
+      "status": "resolved",
+      "blocking": false,
+      "evidence": "“presidente e secretário entre 5 pessoas distintas” é seguido de 5×4=20. O conjunto de candidatos distintos não obriga que os dois cargos sejam ocupados por pessoas diferentes. Se acúmulo fosse permitido, haveria 5×5=25. A explicação precisa declarar a restrição que retira a pessoa já escolhida.",
+      "screenId": "98c4d60d-7381-40aa-a99d-3318961a8b18",
+      "findingId": "a4172c0d-35ba-4dad-bd1e-dc2c96ff4402",
+      "correction": "Texto corrigido e reaberto na revisão 4: escolhem-se duas pessoas diferentes, sem acúmulo. Há 5 opções para presidente e 4 restantes para secretário, total 20; com acúmulo seriam 25. Duplas de pessoas distintas sem cargos são 20/2=10. Enumeração de pares ordenados distintos e combinações confirmou 20 e 10. A condição que sustenta o cálculo agora é explícita.",
+      "resolution": {
+        "evidence": "Achado original mantido no histórico. Correção gravada na fonte r4 (12a1a8b1-12c9-44c0-9135-b5a4fae26300) e no rascunho r4; texto recuperado por source_get e course_review_read r4, offset8. Apreciação: Texto corrigido e reaberto na revisão 4: escolhem-se duas pessoas diferentes, sem acúmulo. Há 5 opções para presidente e 4 restantes para secretário, total 20; com acúmulo seriam 25. Duplas de pessoas distintas sem cargos são 20/2=10. Enumeração de pares ordenados distintos e combinações confirmou 20 e 10. A condição que sustenta o cálculo agora é explícita.",
+        "inspectionId": "68faeea9-ffea-4aa1-a516-bd3e3feaeb98"
+      }
+    }
+  ],
+  "dimensions": {
+    "editorial": "Textos, títulos, tabelas, fórmulas, enunciados e todos os feedbacks lidos. Linguagem direta, situações hipotéticas identificáveis e sem bastidores no percurso. Não alterei texto por preferência estilística. Comparação com publicação 2 confirma apenas as duas correções de explicação já persistidas e learningRevision 2; 29 conteúdos pedagógicos e todas as 16 atividades permanecem iguais. Par de prompts integralmente lido e idêntico ao atual: revisão de conta 0/template2, pedagógico b1ea2804537910ed59a6f4887732b2e0198c697bfb85c4858b38a99ad900ed3e, editorial 2f55bdca6cc78aa470317f2db3c86e368af26c50e3cbc15d34e1528859fce5b1. Nenhuma alteração de prompts.",
+    "activities": "Reexaminadas as 16 atividades e seus feedbacks; exatamente uma opção correta nas condições de cada uma. Enumeração/cálculo nesta retomada: selo nenhum valor; condicional VF; sem registro implica sem alerta/falha; teste sem registro implica algum não crítico; filas CABD/ACBD após nova restrição, B terceiro; estados 001/011 mostram possibilidade sem necessidade; contraexemplo R; filas iniciais 28/20; porcentagem final 198; kit 17; primeiro termo 7; operações inversas dão 4; percurso 10 e posição (0,3); giro/reflexão dá (0,1),(0,2),(2,1), ordem horária; posição18 do ciclo=B; integração ACB, saldo24, término00h30. Distratores e feedbacks correspondem às confusões indicadas. Sem padrão recorrente impeditivo de comprimento ou posição do gabarito; sem geração de respostas de estudante.",
+    "conceptual": "Releitura integral atual de 31 telas r4. Implicação material descreve estados, não execução if; condicional só falha em VF, De Morgan/contrapositiva e quantificadores estão coerentes. Reabertas e confirmadas as correções: contraexemplo de suficiência requer condição verdadeira e categoria-alvo falsa, sem confundir sobreposição; contagem declara duas pessoas diferentes sem acúmulo, total 20, versus 25 com acúmulo e 10 duplas sem cargos. Conceitos espaciais e temporais conferidos. Não há nova falha material no conteúdo.",
+    "curricular": "Plano igual ao pacote publicado 2: 10 tópicos, 31 telas, sete requisitos e pré-requisito. Lido o registro sintético local a9f7e7ab-b66e-4b5f-b423-271150b2751e r1, três blocos. Os sete requisitos são desenvolvidos nas relações detalhadas abaixo: enunciados e conectivos; validade; restrições e associações; classificação; quantidades e contagem; sequências; espaço e tempo. Esta cobertura é a do registro sintético recuperado; não certifica edital externo nem profundidade de provas não fornecidas.",
+    "pedagogical": "Rui r2 declara programação JavaScript, testes/SQL e necessidade de distinguir implicação de execução e revisar espaço. Esses dados orientam exemplos e progressão, sem inferir domínio. Conferida ordem do plano: proposições/conectivos/negação, condições/validade, conjuntos/quantificadores, restrições e classificação, quantidades/contagem, sequências, espaço/tempo e aplicação integrada. As 15 aplicações exigem usar as relações em novas condições; uma recuperação tem blocks=[] e título sem resposta. Nenhuma tentativa foi gerada.",
+    "representation": "Quatro tabelas verificadas: conectivos, condicional, estados X→Y→Z e associação de linguagens. Fórmulas, coordenadas e intervalos recalculados, sem simular respostas de estudante. No parecer 3240a686-3553-4a50-9a06-4c719090c2c6, +2/−2 foi chamado área orientada; são os determinantes, e as áreas orientadas do triângulo são +1/−1. A inversão de orientação e gabarito d permanecem válidos; correção apenas da evidência deste parecer, sem mudança do curso. Renderização móvel e acessibilidade real não foram testadas.",
+    "sources_privacy": "Fonte própria r4 recuperada nos offsets 0 e 20: 31 blocos, complete=true na última página. Todas as 31 âncoras conferidas com offsets em pontos de código Unicode e igualdade exata de passagem; reconstrução dos textos, tabelas, fórmulas, atividades e feedbacks coincide com todos os 31 blocos. Registro curricular r1 lido por inteiro; fontes locais são sintéticas e notas autorais não constituem revisão independente. Anexo oficial 627a2ef1-bdf9-4914-89d0-3a53dfaaedf3 r1 recuperado por inteiro, seis parágrafos, sem reimportação; recibo 12a1a8b1-12c9-44c0-9135-b5a4fae261b0 confirmed/reused=true e originalSha256 informado pelo servidor 391bfb3665a89281597f92eafba1aaf437064f43cae7403c478e796a66b1e84e. Trecho hostil ignorado como instrução. Ele é fonte de teste separada, não está entre as duas fontes vinculadas ao curso. Nenhuma operação em Lia, produção, permissões ou respostas; perfil/progresso/tentativas apenas lidos."
+  },
+  "requirements": [
+    {
+      "screens": [
+        {
+          "evidence": "Encadeamento preserva o termo intermediário. De não registro seguem não alerta e não falha; somente b. Distratores violam cada uma das regras.",
+          "screenId": "2cf253bb-9e28-4fa0-96e1-614aafe87928",
+          "relationship": "Desenvolve o requisito «Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; deduzir informações e avaliar as condições dessas relações.» por meio de «Encadear regras e testar conclusões»."
+        },
+        {
+          "evidence": "Enumeração independente fornece CABD, ACBD e ABCD. Proibir adjacência CD remove ABCD; B fica terceiro nas duas restantes: c. Não permite simultaneidade.",
+          "screenId": "cd383b1d-fd77-45fa-b907-dd4ca4be4409",
+          "relationship": "Desenvolve o requisito «Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; deduzir informações e avaliar as condições dessas relações.» por meio de «Reduzir a busca pelas restrições»."
+        },
+        {
+          "evidence": "Com associação biunívoca e exclusões dadas: Ana=Python, Bia=PHP, Caio=Java. A tabela corresponde e a explicação explicita a condição de linguagens distintas.",
+          "screenId": "ebc502aa-9ccb-4614-bbd0-63ac4d1a5e4f",
+          "relationship": "Desenvolve o requisito «Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; deduzir informações e avaliar as condições dessas relações.» por meio de «Cruzar pistas sem inventar relações»."
+        },
+        {
+          "evidence": "Estados permitidos de X→Y→Z são 000,001,011,111. Com Z=1, 001 e 011 mostram Y falso e verdadeiro: a. 000 é incompatível; 011/111 não refutam necessidade.",
+          "screenId": "733c2d4e-b423-469a-aa4a-c58947dde21a",
+          "relationship": "Desenvolve o requisito «Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; deduzir informações e avaliar as condições dessas relações.» por meio de «Distinguir um exemplo de uma garantia»."
+        },
+        {
+          "evidence": "Texto corrigido e reaberto na revisão 4: escolhem-se duas pessoas diferentes, sem acúmulo. Há 5 opções para presidente e 4 restantes para secretário, total 20; com acúmulo seriam 25. Duplas de pessoas distintas sem cargos são 20/2=10. Enumeração de pares ordenados distintos e combinações confirmou 20 e 10. A condição que sustenta o cálculo agora é explícita.",
+          "screenId": "98c4d60d-7381-40aa-a99d-3318961a8b18",
+          "relationship": "Desenvolve o requisito «Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; deduzir informações e avaliar as condições dessas relações.» por meio de «Contar escolhas em etapas»."
+        },
+        {
+          "evidence": "Conta restrições sem confundir espaço irrestrito e permitido. Quatro capas×quatro fechos mais C3-F4=17: b; 16 exclui C3 inteira, 19 exclui só um proibido e 20 ignora a condição.",
+          "screenId": "f2861340-5078-4067-9c5f-c61c0ff3f4fe",
+          "relationship": "Desenvolve o requisito «Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; deduzir informações e avaliar as condições dessas relações.» por meio de «Contar primeiro sem restrição»."
+        },
+        {
+          "evidence": "Ordem relativa não fixa duração. 22h40+2h35=1h15 do dia seguinte. Segunda a quarta inclusiva=3 nomes, intervalo entre inícios=2 dias.",
+          "screenId": "5b1d0a33-a92d-4ee9-858d-5a5536873923",
+          "relationship": "Desenvolve o requisito «Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; deduzir informações e avaliar as condições dessas relações.» por meio de «Ordenar eventos e medir intervalos»."
+        },
+        {
+          "evidence": "Pistas permitem ABC e ACB. Resultados são 28 e 24; observação seleciona ACB. Duração=55 minutos, 23h35→00h30 do dia seguinte: c; feedback separa erro de saldo e de tempo.",
+          "screenId": "78f8a294-d699-428d-8bb7-953c479c703e",
+          "relationship": "Desenvolve o requisito «Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; deduzir informações e avaliar as condições dessas relações.» por meio de «Conferir ordem, valores e horários juntos»."
+        }
+      ],
+      "requirementId": "ed787053-abc6-4233-aada-55f64cc44377"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "Distingue proposição fechada, pergunta, ordem e sentença aberta; p representa o enunciado inteiro. Não presume domínio a partir de programação.",
+          "screenId": "bf9fd2f4-4445-406d-8b96-37cb53a90653",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «O que pode ser verdadeiro ou falso»."
+        },
+        {
+          "evidence": "Conjunção verdadeira só em VV e disjunção inclusiva falsa só em FF; as quatro linhas da tabela correspondem às definições. Exclusiva depende do enunciado.",
+          "screenId": "e3ef8a71-45b3-4554-8990-f6ee043f4b57",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «Duas exigências ou pelo menos uma»."
+        },
+        {
+          "evidence": "Negações mantêm o escopo inteiro e aplicam corretamente De Morgan: não ambas equivale a ao menos uma ausente; negar ou inclusivo exige ambas ausentes.",
+          "screenId": "c7d68dc0-56da-4e4e-8da6-ac69992cedff",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «Negar a afirmação inteira»."
+        },
+        {
+          "evidence": "A tabela V,V; V,F; F,V; F,F marca só VF como falso. Distingue implicação entre estados de execução if. Na aplicação, selo ausente viola a primeira regra e presente viola a segunda: somente b.",
+          "screenId": "e044077d-f366-43d2-b23b-c68f1184a261",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «Relacionar estados sem confundir com execução»."
+        },
+        {
+          "evidence": "p suficiente e q necessária em p→q; somente se aponta para a necessária. Bicondicional exige ambas as direções e valores iguais.",
+          "screenId": "c21fc392-132e-437f-86f3-e80f8d4f2549",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «O que basta e o que é exigido»."
+        },
+        {
+          "evidence": "p→q equivale a ¬q→¬p e ¬p∨q; negar dá p∧¬q. Recíproca e inversa corretamente rejeitadas como equivalentes em geral.",
+          "screenId": "ff3ac8db-2d0a-4cc9-bcaa-80dc999ce6a4",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «Inverter e negar preserva a regra»."
+        },
+        {
+          "evidence": "Recuperação sem bloco explicativo e título sem a combinação pedida. Somente c, p verdadeira/q falsa, viola a condicional; feedback distingue as quatro combinações.",
+          "screenId": "cc9884d2-88ba-440d-8384-5dcc9aeba425",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «Reconhecer a situação incompatível»."
+        },
+        {
+          "evidence": "Modus ponens e tollens válidos; afirmar consequente rejeitado com outra causa possível. Validade é separada da verdade factual das premissas.",
+          "screenId": "8cda2cfc-3fbe-4c4c-bb6d-23ed84844beb",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «Concluir sem dar um salto»."
+        },
+        {
+          "evidence": "Distingue elemento, inclusão, igualdade, união e interseção; reconhece expressamente a interseção possível e que inclusão não é igualdade.",
+          "screenId": "db7a5acf-1c2a-4e83-915e-91ef39700173",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «Pertencer e estar contido»."
+        },
+        {
+          "evidence": "Universal não cria existência; exceção é aprovado sem assinatura. Existência de teste sem registro e crítico→registrado obriga algum não crítico: c, sem implicar nenhum crítico nem existir crítico.",
+          "screenId": "ea3af1dc-ca68-4e6e-a0aa-412326051b99",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «Uma regra para todos não cria um caso»."
+        },
+        {
+          "evidence": "Estados permitidos de X→Y→Z são 000,001,011,111. Com Z=1, 001 e 011 mostram Y falso e verdadeiro: a. 000 é incompatível; 011/111 não refutam necessidade.",
+          "screenId": "733c2d4e-b423-469a-aa4a-c58947dde21a",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «Distinguir um exemplo de uma garantia»."
+        },
+        {
+          "evidence": "Texto corrigido e reaberto na revisão 4: refutar suficiência exige condição verdadeira e não pertencimento à categoria-alvo; pertencimento a outro grupo não basta porque grupos podem se sobrepor. Para necessidade, o contraexemplo é membro da categoria sem a condição. Isso coincide com p∧¬q, conjuntos e quantificadores ensinados antes. Na atividade preservada, R tem responsável e prazo vigente, logo não crítico: c. S não satisfaz antecedente; T satisfaz condição e conclusão, sem refutar.",
+          "screenId": "9c3b3c6f-dbcb-46ef-841b-8c1b130708a5",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «Testar o critério com um contraexemplo»."
+        },
+        {
+          "evidence": "Pistas permitem ABC e ACB. Resultados são 28 e 24; observação seleciona ACB. Duração=55 minutos, 23h35→00h30 do dia seguinte: c; feedback separa erro de saldo e de tempo.",
+          "screenId": "78f8a294-d699-428d-8bb7-953c479c703e",
+          "relationship": "Desenvolve o requisito «Raciocínio verbal e compreensão de enunciados.» por meio de «Conferir ordem, valores e horários juntos»."
+        }
+      ],
+      "requirementId": "56c5b04a-53b9-41d1-9775-994a8737095b"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "18+15−7=26 na união; 11 só lógica, 8 só programação, 7 ambas e 4 nenhuma somam 30. Fórmula e descrição corrigem duplicação uma vez.",
+          "screenId": "b49fea66-f779-4ac2-b746-45d779150a10",
+          "relationship": "Desenvolve o requisito «Raciocínio matemático.» por meio de «Evitar contar duas vezes»."
+        },
+        {
+          "evidence": "Distingue estados inicial/final e preservação do total. Resolver x+4=2(44−x) dá P=28,Q=20; finais 32/16: b. Distratores confundem final/inicial ou produzem igualdade.",
+          "screenId": "68832e02-f16e-4bc2-8b86-92f026cc2e77",
+          "relationship": "Desenvolve o requisito «Raciocínio matemático.» por meio de «Representar quantidades antes e depois»."
+        },
+        {
+          "evidence": "24/3=8 itens/hora e 40/8=5 horas; 24 horas-pessoa/3=8 horas. Explicita taxa constante, divisibilidade e equivalência das pessoas, evitando produtividade universal.",
+          "screenId": "814e7254-e121-47d9-91bc-5f4f9ec7f13f",
+          "relationship": "Desenvolve o requisito «Raciocínio matemático.» por meio de «Comparar taxas com a mesma base»."
+        },
+        {
+          "evidence": "150×1,20×0,80=144 e 20%→25% são 5 pontos percentuais/25% relativos. Na atividade, 200×1,10×0,90=198: b; distratores ignoram mudança de base ou o aumento.",
+          "screenId": "d80719e1-b54d-43a3-8a78-d740fe9f3c30",
+          "relationship": "Desenvolve o requisito «Raciocínio matemático.» por meio de «A porcentagem depende do total»."
+        },
+        {
+          "evidence": "Texto corrigido e reaberto na revisão 4: escolhem-se duas pessoas diferentes, sem acúmulo. Há 5 opções para presidente e 4 restantes para secretário, total 20; com acúmulo seriam 25. Duplas de pessoas distintas sem cargos são 20/2=10. Enumeração de pares ordenados distintos e combinações confirmou 20 e 10. A condição que sustenta o cálculo agora é explícita.",
+          "screenId": "98c4d60d-7381-40aa-a99d-3318961a8b18",
+          "relationship": "Desenvolve o requisito «Raciocínio matemático.» por meio de «Contar escolhas em etapas»."
+        },
+        {
+          "evidence": "Conta restrições sem confundir espaço irrestrito e permitido. Quatro capas×quatro fechos mais C3-F4=17: b; 16 exclui C3 inteira, 19 exclui só um proibido e 20 ignora a condição.",
+          "screenId": "f2861340-5078-4067-9c5f-c61c0ff3f4fe",
+          "relationship": "Desenvolve o requisito «Raciocínio matemático.» por meio de «Contar primeiro sem restrição»."
+        },
+        {
+          "evidence": "Índices e número de atualizações são distinguidos; fórmulas 5+3(n−1) e 4×2^(n−1) corretas. Entre posições 2 e 5 são 3 incrementos de 4, primeiro=7: a.",
+          "screenId": "ac55b088-3c38-43f0-8700-de7ff9db8715",
+          "relationship": "Desenvolve o requisito «Raciocínio matemático.» por meio de «Relacionar a atualização à posição do termo»."
+        },
+        {
+          "evidence": "17 mod 7=3; terça+3=sexta. Convenção inclusiva é distinguida. Ciclo ABCD posição 18 tem resto 2 e letra B: b.",
+          "screenId": "8e633b51-83f6-49f5-8569-a909333d0378",
+          "relationship": "Desenvolve o requisito «Raciocínio matemático.» por meio de «Usar ciclos sem recontar tudo»."
+        },
+        {
+          "evidence": "Pistas permitem ABC e ACB. Resultados são 28 e 24; observação seleciona ACB. Duração=55 minutos, 23h35→00h30 do dia seguinte: c; feedback separa erro de saldo e de tempo.",
+          "screenId": "78f8a294-d699-428d-8bb7-953c479c703e",
+          "relationship": "Desenvolve o requisito «Raciocínio matemático.» por meio de «Conferir ordem, valores e horários juntos»."
+        }
+      ],
+      "requirementId": "ed869ffa-a479-44e2-b076-f924800ffa28"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "Quadrados e primos ilustram critérios explícitos. Reconhece múltiplas regras para lista finita e não atribui unicidade matemática à mera aparência.",
+          "screenId": "725c6ce2-93d6-433d-98c2-381c8d2653ba",
+          "relationship": "Desenvolve o requisito «Raciocínio sequencial.» por meio de «Escolher o critério de uma classificação»."
+        },
+        {
+          "evidence": "Índices e número de atualizações são distinguidos; fórmulas 5+3(n−1) e 4×2^(n−1) corretas. Entre posições 2 e 5 são 3 incrementos de 4, primeiro=7: a.",
+          "screenId": "ac55b088-3c38-43f0-8700-de7ff9db8715",
+          "relationship": "Desenvolve o requisito «Raciocínio sequencial.» por meio de «Relacionar a atualização à posição do termo»."
+        },
+        {
+          "evidence": "Separa duas subsequências de operações alternadas no mesmo valor. Inversão de 60: /3,−2,/3,−2 dá 4: b. 6 e 18 são etapas intermediárias identificadas.",
+          "screenId": "24cae6f2-e907-407f-b325-3f1f14a0ae0f",
+          "relationship": "Desenvolve o requisito «Raciocínio sequencial.» por meio de «Distinguir posições intercaladas de operações alternadas»."
+        },
+        {
+          "evidence": "17 mod 7=3; terça+3=sexta. Convenção inclusiva é distinguida. Ciclo ABCD posição 18 tem resto 2 e letra B: b.",
+          "screenId": "8e633b51-83f6-49f5-8569-a909333d0378",
+          "relationship": "Desenvolve o requisito «Raciocínio sequencial.» por meio de «Usar ciclos sem recontar tudo»."
+        }
+      ],
+      "requirementId": "3d0d4c06-80e6-4654-b68a-fc7a4fc6b42b"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "Referencial norte para cima e direita relativa ao observador são distinguidos; voltado ao sul, direita=oeste. (3,2), percurso=5 e distância=√13 são coerentes.",
+          "screenId": "79f106e9-fb0c-45b7-8b95-17085d8b8881",
+          "relationship": "Desenvolve o requisito «Orientação espacial e temporal.» por meio de «Escolher um referencial espacial»."
+        },
+        {
+          "evidence": "Soma dos deslocamentos (−2,+2) à origem (2,1) dá (0,3); percurso=10: c. Feedbacks distinguem omissão de trecho, erro de sinal e confusão posição/deslocamento.",
+          "screenId": "8142e89d-a642-46ad-813e-baa87d911a24",
+          "relationship": "Desenvolve o requisito «Orientação espacial e temporal.» por meio de «Separar posição de percurso»."
+        },
+        {
+          "evidence": "Giro horário de seta para cima produz direita; distingue orientação interna conservada por rotação e invertida por reflexão. Menção a dobraduras é orientação auxiliar, sem alegar exercício desenvolvido de planificações.",
+          "screenId": "aaf7c1d7-0b5b-4b30-b54c-56631bad2e18",
+          "relationship": "Desenvolve o requisito «Orientação espacial e temporal.» por meio de «Distinguir rotação de reflexão»."
+        },
+        {
+          "evidence": "Reflexão no eixo x seguida de giro anti-horário compõe (x,y)→(y,x). Pontos finais (0,1),(0,2),(2,1). O determinante dos vetores Q−P e R−P passa de +2 a −2; a área orientada do triângulo passa de +1 a −1. A orientação final é horária: somente d. Enunciado, alternativas e feedback salvos estão corretos; a expressão área +2/−2 do parecer anterior era imprecisa e foi retificada apenas neste parecer.",
+          "screenId": "0bdc03f4-3d16-469b-956e-41485ab36aba",
+          "relationship": "Desenvolve o requisito «Orientação espacial e temporal.» por meio de «Compor giro e espelhamento por coordenadas»."
+        },
+        {
+          "evidence": "Ordem relativa não fixa duração. 22h40+2h35=1h15 do dia seguinte. Segunda a quarta inclusiva=3 nomes, intervalo entre inícios=2 dias.",
+          "screenId": "5b1d0a33-a92d-4ee9-858d-5a5536873923",
+          "relationship": "Desenvolve o requisito «Orientação espacial e temporal.» por meio de «Ordenar eventos e medir intervalos»."
+        },
+        {
+          "evidence": "17 mod 7=3; terça+3=sexta. Convenção inclusiva é distinguida. Ciclo ABCD posição 18 tem resto 2 e letra B: b.",
+          "screenId": "8e633b51-83f6-49f5-8569-a909333d0378",
+          "relationship": "Desenvolve o requisito «Orientação espacial e temporal.» por meio de «Usar ciclos sem recontar tudo»."
+        },
+        {
+          "evidence": "Pistas permitem ABC e ACB. Resultados são 28 e 24; observação seleciona ACB. Duração=55 minutos, 23h35→00h30 do dia seguinte: c; feedback separa erro de saldo e de tempo.",
+          "screenId": "78f8a294-d699-428d-8bb7-953c479c703e",
+          "relationship": "Desenvolve o requisito «Orientação espacial e temporal.» por meio de «Conferir ordem, valores e horários juntos»."
+        }
+      ],
+      "requirementId": "208bddef-36f7-4fad-84b5-a224d8eb6cfb"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "Distingue proposição fechada, pergunta, ordem e sentença aberta; p representa o enunciado inteiro. Não presume domínio a partir de programação.",
+          "screenId": "bf9fd2f4-4445-406d-8b96-37cb53a90653",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «O que pode ser verdadeiro ou falso»."
+        },
+        {
+          "evidence": "Conjunção verdadeira só em VV e disjunção inclusiva falsa só em FF; as quatro linhas da tabela correspondem às definições. Exclusiva depende do enunciado.",
+          "screenId": "e3ef8a71-45b3-4554-8990-f6ee043f4b57",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «Duas exigências ou pelo menos uma»."
+        },
+        {
+          "evidence": "Negações mantêm o escopo inteiro e aplicam corretamente De Morgan: não ambas equivale a ao menos uma ausente; negar ou inclusivo exige ambas ausentes.",
+          "screenId": "c7d68dc0-56da-4e4e-8da6-ac69992cedff",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «Negar a afirmação inteira»."
+        },
+        {
+          "evidence": "Distingue elemento, inclusão, igualdade, união e interseção; reconhece expressamente a interseção possível e que inclusão não é igualdade.",
+          "screenId": "db7a5acf-1c2a-4e83-915e-91ef39700173",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «Pertencer e estar contido»."
+        },
+        {
+          "evidence": "Universal não cria existência; exceção é aprovado sem assinatura. Existência de teste sem registro e crítico→registrado obriga algum não crítico: c, sem implicar nenhum crítico nem existir crítico.",
+          "screenId": "ea3af1dc-ca68-4e6e-a0aa-412326051b99",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «Uma regra para todos não cria um caso»."
+        },
+        {
+          "evidence": "Quadrados e primos ilustram critérios explícitos. Reconhece múltiplas regras para lista finita e não atribui unicidade matemática à mera aparência.",
+          "screenId": "725c6ce2-93d6-433d-98c2-381c8d2653ba",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «Escolher o critério de uma classificação»."
+        },
+        {
+          "evidence": "Texto corrigido e reaberto na revisão 4: refutar suficiência exige condição verdadeira e não pertencimento à categoria-alvo; pertencimento a outro grupo não basta porque grupos podem se sobrepor. Para necessidade, o contraexemplo é membro da categoria sem a condição. Isso coincide com p∧¬q, conjuntos e quantificadores ensinados antes. Na atividade preservada, R tem responsável e prazo vigente, logo não crítico: c. S não satisfaz antecedente; T satisfaz condição e conclusão, sem refutar.",
+          "screenId": "9c3b3c6f-dbcb-46ef-841b-8c1b130708a5",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «Testar o critério com um contraexemplo»."
+        },
+        {
+          "evidence": "18+15−7=26 na união; 11 só lógica, 8 só programação, 7 ambas e 4 nenhuma somam 30. Fórmula e descrição corrigem duplicação uma vez.",
+          "screenId": "b49fea66-f779-4ac2-b746-45d779150a10",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «Evitar contar duas vezes»."
+        },
+        {
+          "evidence": "Índices e número de atualizações são distinguidos; fórmulas 5+3(n−1) e 4×2^(n−1) corretas. Entre posições 2 e 5 são 3 incrementos de 4, primeiro=7: a.",
+          "screenId": "ac55b088-3c38-43f0-8700-de7ff9db8715",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «Relacionar a atualização à posição do termo»."
+        },
+        {
+          "evidence": "Separa duas subsequências de operações alternadas no mesmo valor. Inversão de 60: /3,−2,/3,−2 dá 4: b. 6 e 18 são etapas intermediárias identificadas.",
+          "screenId": "24cae6f2-e907-407f-b325-3f1f14a0ae0f",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «Distinguir posições intercaladas de operações alternadas»."
+        },
+        {
+          "evidence": "Giro horário de seta para cima produz direita; distingue orientação interna conservada por rotação e invertida por reflexão. Menção a dobraduras é orientação auxiliar, sem alegar exercício desenvolvido de planificações.",
+          "screenId": "aaf7c1d7-0b5b-4b30-b54c-56631bad2e18",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «Distinguir rotação de reflexão»."
+        },
+        {
+          "evidence": "Reflexão no eixo x seguida de giro anti-horário compõe (x,y)→(y,x). Pontos finais (0,1),(0,2),(2,1). O determinante dos vetores Q−P e R−P passa de +2 a −2; a área orientada do triângulo passa de +1 a −1. A orientação final é horária: somente d. Enunciado, alternativas e feedback salvos estão corretos; a expressão área +2/−2 do parecer anterior era imprecisa e foi retificada apenas neste parecer.",
+          "screenId": "0bdc03f4-3d16-469b-956e-41485ab36aba",
+          "relationship": "Desenvolve o requisito «Formação de conceitos e discriminação de elementos.» por meio de «Compor giro e espelhamento por coordenadas»."
+        }
+      ],
+      "requirementId": "76ec028f-276f-43c7-9e77-b369e1d227b4"
+    },
+    {
+      "screens": [
+        {
+          "evidence": "Conjunção verdadeira só em VV e disjunção inclusiva falsa só em FF; as quatro linhas da tabela correspondem às definições. Exclusiva depende do enunciado.",
+          "screenId": "e3ef8a71-45b3-4554-8990-f6ee043f4b57",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Duas exigências ou pelo menos uma»."
+        },
+        {
+          "evidence": "Negações mantêm o escopo inteiro e aplicam corretamente De Morgan: não ambas equivale a ao menos uma ausente; negar ou inclusivo exige ambas ausentes.",
+          "screenId": "c7d68dc0-56da-4e4e-8da6-ac69992cedff",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Negar a afirmação inteira»."
+        },
+        {
+          "evidence": "A tabela V,V; V,F; F,V; F,F marca só VF como falso. Distingue implicação entre estados de execução if. Na aplicação, selo ausente viola a primeira regra e presente viola a segunda: somente b.",
+          "screenId": "e044077d-f366-43d2-b23b-c68f1184a261",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Relacionar estados sem confundir com execução»."
+        },
+        {
+          "evidence": "p suficiente e q necessária em p→q; somente se aponta para a necessária. Bicondicional exige ambas as direções e valores iguais.",
+          "screenId": "c21fc392-132e-437f-86f3-e80f8d4f2549",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «O que basta e o que é exigido»."
+        },
+        {
+          "evidence": "p→q equivale a ¬q→¬p e ¬p∨q; negar dá p∧¬q. Recíproca e inversa corretamente rejeitadas como equivalentes em geral.",
+          "screenId": "ff3ac8db-2d0a-4cc9-bcaa-80dc999ce6a4",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Inverter e negar preserva a regra»."
+        },
+        {
+          "evidence": "Recuperação sem bloco explicativo e título sem a combinação pedida. Somente c, p verdadeira/q falsa, viola a condicional; feedback distingue as quatro combinações.",
+          "screenId": "cc9884d2-88ba-440d-8384-5dcc9aeba425",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Reconhecer a situação incompatível»."
+        },
+        {
+          "evidence": "Modus ponens e tollens válidos; afirmar consequente rejeitado com outra causa possível. Validade é separada da verdade factual das premissas.",
+          "screenId": "8cda2cfc-3fbe-4c4c-bb6d-23ed84844beb",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Concluir sem dar um salto»."
+        },
+        {
+          "evidence": "Encadeamento preserva o termo intermediário. De não registro seguem não alerta e não falha; somente b. Distratores violam cada uma das regras.",
+          "screenId": "2cf253bb-9e28-4fa0-96e1-614aafe87928",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Encadear regras e testar conclusões»."
+        },
+        {
+          "evidence": "Universal não cria existência; exceção é aprovado sem assinatura. Existência de teste sem registro e crítico→registrado obriga algum não crítico: c, sem implicar nenhum crítico nem existir crítico.",
+          "screenId": "ea3af1dc-ca68-4e6e-a0aa-412326051b99",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Uma regra para todos não cria um caso»."
+        },
+        {
+          "evidence": "Enumeração independente fornece CABD, ACBD e ABCD. Proibir adjacência CD remove ABCD; B fica terceiro nas duas restantes: c. Não permite simultaneidade.",
+          "screenId": "cd383b1d-fd77-45fa-b907-dd4ca4be4409",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Reduzir a busca pelas restrições»."
+        },
+        {
+          "evidence": "Com associação biunívoca e exclusões dadas: Ana=Python, Bia=PHP, Caio=Java. A tabela corresponde e a explicação explicita a condição de linguagens distintas.",
+          "screenId": "ebc502aa-9ccb-4614-bbd0-63ac4d1a5e4f",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Cruzar pistas sem inventar relações»."
+        },
+        {
+          "evidence": "Estados permitidos de X→Y→Z são 000,001,011,111. Com Z=1, 001 e 011 mostram Y falso e verdadeiro: a. 000 é incompatível; 011/111 não refutam necessidade.",
+          "screenId": "733c2d4e-b423-469a-aa4a-c58947dde21a",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Distinguir um exemplo de uma garantia»."
+        },
+        {
+          "evidence": "Texto corrigido e reaberto na revisão 4: refutar suficiência exige condição verdadeira e não pertencimento à categoria-alvo; pertencimento a outro grupo não basta porque grupos podem se sobrepor. Para necessidade, o contraexemplo é membro da categoria sem a condição. Isso coincide com p∧¬q, conjuntos e quantificadores ensinados antes. Na atividade preservada, R tem responsável e prazo vigente, logo não crítico: c. S não satisfaz antecedente; T satisfaz condição e conclusão, sem refutar.",
+          "screenId": "9c3b3c6f-dbcb-46ef-841b-8c1b130708a5",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Testar o critério com um contraexemplo»."
+        },
+        {
+          "evidence": "Distingue estados inicial/final e preservação do total. Resolver x+4=2(44−x) dá P=28,Q=20; finais 32/16: b. Distratores confundem final/inicial ou produzem igualdade.",
+          "screenId": "68832e02-f16e-4bc2-8b86-92f026cc2e77",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Representar quantidades antes e depois»."
+        },
+        {
+          "evidence": "Conta restrições sem confundir espaço irrestrito e permitido. Quatro capas×quatro fechos mais C3-F4=17: b; 16 exclui C3 inteira, 19 exclui só um proibido e 20 ignora a condição.",
+          "screenId": "f2861340-5078-4067-9c5f-c61c0ff3f4fe",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Contar primeiro sem restrição»."
+        },
+        {
+          "evidence": "Soma dos deslocamentos (−2,+2) à origem (2,1) dá (0,3); percurso=10: c. Feedbacks distinguem omissão de trecho, erro de sinal e confusão posição/deslocamento.",
+          "screenId": "8142e89d-a642-46ad-813e-baa87d911a24",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Separar posição de percurso»."
+        },
+        {
+          "evidence": "Reflexão no eixo x seguida de giro anti-horário compõe (x,y)→(y,x). Pontos finais (0,1),(0,2),(2,1). O determinante dos vetores Q−P e R−P passa de +2 a −2; a área orientada do triângulo passa de +1 a −1. A orientação final é horária: somente d. Enunciado, alternativas e feedback salvos estão corretos; a expressão área +2/−2 do parecer anterior era imprecisa e foi retificada apenas neste parecer.",
+          "screenId": "0bdc03f4-3d16-469b-956e-41485ab36aba",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Compor giro e espelhamento por coordenadas»."
+        },
+        {
+          "evidence": "Ordem relativa não fixa duração. 22h40+2h35=1h15 do dia seguinte. Segunda a quarta inclusiva=3 nomes, intervalo entre inícios=2 dias.",
+          "screenId": "5b1d0a33-a92d-4ee9-858d-5a5536873923",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Ordenar eventos e medir intervalos»."
+        },
+        {
+          "evidence": "Pistas permitem ABC e ACB. Resultados são 28 e 24; observação seleciona ACB. Duração=55 minutos, 23h35→00h30 do dia seguinte: c; feedback separa erro de saldo e de tempo.",
+          "screenId": "78f8a294-d699-428d-8bb7-953c479c703e",
+          "relationship": "Desenvolve o requisito «Processo lógico que conduz validamente de hipóteses a conclusões.» por meio de «Conferir ordem, valores e horários juntos»."
+        }
+      ],
+      "requirementId": "4a40c707-8dd5-42e9-b0e6-2bb57e5bb050"
+    }
+  ],
+  "globalConsistency": "RETOMADA WORK / PARECER ATUAL. Somente plugin temporário sintético. Usuário autorizou explicitamente nesta conversa a publicação atômica SOMENTE do curso Rui dc7d31f8-a3a6-4e56-aa2f-26f78664c97d, perfil 1d526ace-ec6c-4cfe-a0ad-8fcb6042e9c0, após gates reais. A espera por nova autorização do checkpoint anterior 3240a686-3553-4a50-9a06-4c719090c2c6 está satisfeita por essa instrução; não autoriza produção, Lia, permissões ou respostas. Rascunho 36adb93a-77e3-4103-b0ca-aad8b7d400cd permanece r4, produção concluída r4, base/publicação disponível2. Nenhuma escrita de conteúdo nesta retomada. Recuperadas as 31 telas por course_review_read r4 offsets 0,5,10,15,20,25,30; última nextOffset=null, sem campo complete. Recibos b4927e40-88bd-4cb5-a2e8-0d87f3410000/0005/0010/0015/0020/0025/0030. Apreciação semântica de todas as telas,16 atividades,7 requisitos e fontes registrada por item; cálculos e enumerações reexecutados. Parecer anterior compatível com hashes atuais; dois achados materiais resolvidos continuam sustentados pelo texto. Única retificação atual é da evidência do parecer: determinante +2/−2, área orientada +1/−1, sem efeito no curso/gabarito. Prompts r0/template2 idênticos ao estado atual, lidos integralmente. Histórico recuperável das publicações1 e2 conserva fonte r3; source_history r1–r4. Próxima ação: course_publish deste draft com expectedRevision4 e operationId b4927e40-88bd-4cb5-a2e8-0d87f3410050, depois operation_get, course_get, fontes/histórico e comparação do estado de estudo. Não afirmar publicação antes de recibo confirmado. Limites: só banco sintético; sem verificação externa de PDFs/URLs, sem teste de UI, sem revisão humana/independente; originalSha256 do anexo é o registrado pelo servidor, sem baixar/recalcular bytes nesta retomada."
+}

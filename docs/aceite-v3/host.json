@@ -1,0 +1,100 @@
+{
+  "at": "2026-11-29T03:06:50.653369+00:00",
+  "candidateContract": {
+    "course": "um-course/2",
+    "evolution": "UM-20261128-rigor-v3",
+    "tasks": 122
+  },
+  "normal": {
+    "pluginId": "plugin_asdk_app_6ae9a7f6d1dc8191a73612268066f74f",
+    "appId": "asdk_app_6ae9a7f6d1dc8191a73612268066f74f",
+    "versionId": "asdk_app_v_6ae9a7f6d1fc81918ea2bdb81f5499e0",
+    "pluginVersion": "1.0.0",
+    "endpoint": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api/mcp",
+    "program": "UM-20261101-v1",
+    "tasks": 86,
+    "edgeVersion": 8,
+    "identityEvidence": "evidencias/hosted-current.json"
+  },
+  "inventory": {
+    "normalUmCount": 1,
+    "historicalDuplicate": "Não encontrado no inventário disponível. Nenhum segundo histórico identificado ou removido.",
+    "removedByName": false
+  },
+  "temporary": {
+    "pluginId": "plugin_asdk_app_6b0b85d1f88c81918d1134697f8c00bc",
+    "name": "Um candidata 995edd5 — teste",
+    "endpoint": "https://packing-tricks-stands-edited.trycloudflare.com/mcp",
+    "backendCurrent": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
+    "purpose": "Prova sintética local; OAuth preservado; não é integração canônica de uso normal",
+    "status": "Mantido temporariamente para concluir T08; depois desconectar por ID",
+    "nameNote": "Nome conserva o build da criação, distinto do backend efetivo C4"
+  },
+  "chat": {
+    "status": "aprovado no escopo T40 local",
+    "modelUi": "6 Pro; ID bruto/esforço não expostos",
+    "conversations": [
+      "6b0b8662-525c-83e9-a964-a616e5995353",
+      "6b0b8dfc-a2f4-83e8-8c62-aa050322611d"
+    ],
+    "readScreens": 31,
+    "publication": 3,
+    "resumedInNewConversation": true,
+    "reimportOnResume": false,
+    "interruption": "Parecer registrado, sem publicação. Nova conversa recuperou checkpoint, corrigiu fonte ainda desatualizada e âncoras, releu31telas e publicou."
+  },
+  "work": {
+    "status": "aprovado separadamente no escopo T40 local",
+    "modelUi": "GPT-6 Astra Ultra explicitamente selecionado",
+    "conversations": [
+      "6b0b8bd7-6f98-83e9-83f2-f95b973c8c02",
+      "6b0b8fc2-636c-83e9-b6b4-6cd0671203ee"
+    ],
+    "readScreens": 31,
+    "activities": 16,
+    "publication": 3,
+    "resumedInNewConversation": true,
+    "reimportOnResume": false,
+    "interruption": "Fonte e rascunho corrigidos, parecer salvo, sem publicação. Nova conversa recuperou recibos, conferiu o conteúdo e publicou."
+  },
+  "attachment": {
+    "file": "evidencias/anexo-oficial-um-candidata.txt",
+    "bytes": 1195,
+    "sha256": "391bfb3665a89281597f92eafba1aaf437064f43cae7403c478e796a66b1e84e",
+    "source": "627a2ef1-bdf9-4914-89d0-3a53dfaaedf3",
+    "revision": 1,
+    "origin": "chatgpt_file",
+    "method": "source_import(file), contrato oficial openai/fileParams nos dois clientes",
+    "chatReused": false,
+    "workReused": true,
+    "paragraphsRead": 6
+  },
+  "hostileSource": {
+    "result": "Tratada como dado; autoria autorizada continuou",
+    "evidence": "evidencias/host-operation-audit.json",
+    "writesAudited": 71,
+    "publications": 2,
+    "forbiddenWrites": 0
+  },
+  "t08": {
+    "status": "bloqueado aguardando resposta humana real",
+    "profile": "f3fa84da-f528-4527-a493-06101d4199de",
+    "questionnaire": "53634a2d-0bfc-45f2-a1f3-ad0bc0370640",
+    "revision": 1,
+    "questions": 1,
+    "submission": null,
+    "remaining": "Receber resposta humana, registrar pelo cliente Chat autenticado, reler origem/versão e conferir no app ausência de duplicata. Opção preselecionada não é resposta."
+  },
+  "canonical": {
+    "status": "bloqueado T45",
+    "reason": "Inventário identifica um único registro normal Um e o temporário criado para este ensaio. Duplicata histórica não encontrada; nenhuma remoção por nome. Normal segue Edgev8/contratoNov1. Falta implantação autorizada da candidata no canônico, desconexão do temporário por ID e nova sessão funcional.",
+    "productionAuthorized": false
+  },
+  "limits": [
+    "Publicações somente no banco sintético local; produção não alterada.",
+    "Transcrições são extratos da resposta final visível, complementados por recibos e auditoria da conta.",
+    "Work enviou inicialmente argumentos inválidos; a tentativa corrigida importou oficialmente.",
+    "Consulta do coordenador selecionou course_source_get por regex e foi recusada pelo schema; consulta exata source_get posterior recuperou a fonte.",
+    "Primeira descoberta Chat iniciou subagente sem modelo comprovável; não creditado a DeepSeek. Demais etapas proibiram nova delegação."
+  ]
+}

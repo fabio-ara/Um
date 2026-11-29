@@ -2,7 +2,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {randomUUID as uuid,createHash} from 'node:crypto';
 import {authenticate} from '../src/auth.ts';
-import {execute} from '../src/service.ts';
+import {execute} from '../fixtures/reviewed-legacy.ts';
 import {sourceView} from '../src/sources.ts';
 import {pool,contentHash} from '../src/db.ts';
 import {ensure} from '../src/errors.ts';

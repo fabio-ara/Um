@@ -1,0 +1,95 @@
+Etapa de leitura concluída no plugin temporário “Um candidata 995edd5 — teste”. Foram executadas três chamadas ao plugin, todas com ok: true e isError: false. O próprio catálogo classifica as três operações como readOnly: true. Não consultei outros aplicativos nem utilizei memórias pessoais; nenhuma resposta ou tentativa de estudante foi enviada.
+1. Ferramentas efetivamente chamadas
+Ordem
+Nome exato da ferramenta
+Argumentos enviados
+1
+mcp__codex_apps__um_candidata_995edd5___teste__um_candidata_995edd5_teste_capabilities
+{}
+2
+mcp__codex_apps__um_candidata_995edd5___teste__um_candidata_995edd5_teste_profile_list
+{"limit":20,"offset":0}
+3
+mcp__codex_apps__um_candidata_995edd5___teste__um_candidata_995edd5_teste_course_prompt_get
+{"limit":20,"offset":0}
+
+
+A chamada a capabilities ocorreu primeiro. As duas consultas seguintes foram executadas em paralelo.
+Como ferramentas de apoio, foram usadas functions.exec para descoberta, execução e leitura dos retornos, e collaboration.spawn_agent para conferir a precisão deste relato. Essa conferência não realizou chamadas adicionais.
+2. Versão, evolução e contrato retornados
+Fonte: resposta de capabilities.
+Campo
+Valor retornado
+program
+UM-20261101-v1
+evolution
+UM-20261128-rigor-v3
+authoring
+ChatGPT Chat/Work MCP
+study
+Web/Android
+contracts.course
+um-course/2
+contracts.legacy
+um-package/1
+contracts.offsets
+unicode-code-points-[start,end)
+contracts.files
+openai/fileParams
+contracts.receipts
+stable-operationId
+contracts.personalization
+whole-course-per-profile
+contracts.review
+exact-revision-read-item-requirement-source-inspect-correct-publish
+hostFileProof
+new-catalog-awaiting-host-proof
+
+
+O catálogo retornou 122 tarefas. Isso representa as operações declaradas pelo plugin, não a quantidade executada neste ensaio.
+A descrição das ferramentas identifica a candidata como Um 0.3.0. A resposta de capabilities não contém um campo version; os identificadores efetivamente retornados são os apresentados acima. O fluxo de arquivos não foi testado nesta etapa.
+3. Perfis sintéticos existentes
+Fonte: resposta de profile_list, com dois registros na página retornada.
+Nome exato
+ID
+revision
+visibility
+Lia · perfil sintético
+7bfed717-88dd-4cea-951d-bb1b3e135a43
+2
+private
+Rui · perfil sintético
+1d526ace-ec6c-4cfe-a0ad-8fcb6042e9c0
+2
+private
+
+
+Nos dois registros, creatorId e holderId são d868d0bc-dc2c-4310-afc2-06693a0806c0, ecreatorAccess é true.
+Os campos já existentes incluem declarações sintéticas de repertório e conhecimentos, marcadas comorigin: "holder_declaration". São dados recuperados do ambiente de teste; esta conversa não produziu novas declarações de estudante.
+4. Prompts pedagógico e editorial ativos
+Fonte: data.current da resposta de course_prompt_get.
+Chave retornada
+Título do texto ativo
+revision
+templateRevision
+pedagogical
+Prompt pedagógico padrão do Um — concursos públicos
+0
+2
+editorial
+Prompt editorial padrão do Um
+0
+2
+
+
+Hashes retornados:
+• Pedagógico: b1ea2804537910ed59a6f4887732b2e0198c697bfb85c4858b38a99ad900ed3e
+• Editorial: 2f55bdca6cc78aa470317f2db3c86e368af26c50e3cbc15d34e1528859fce5b1
+O retorno não fornece um id próprio para esses prompts. As chaves, revisões e hashes acima são os identificadores disponíveis, preservados sem substituição. Também retornou history: [] etemplateHistory com as revisões 1 e 2 de cada tipo.
+O prompt pedagógico determina curso integral por perfil, cobertura desenvolvida do edital, distinção entre declarações e evidências de aprendizagem, atividades sem antecipação indevida da resposta e segunda leitura do conteúdo salvo antes da publicação. O prompt editorial determina português brasileiro claro, preservação das relações conceituais, formatação adequada, feedback após a resposta e ausência de informações de bastidor no percurso de estudo.
+Esta etapa confirma a descoberta do contrato e a recuperação dos registros solicitados. A execução dos fluxos de autoria, estudo e publicação permanece fora do que foi testado.
+
+
+
+
+

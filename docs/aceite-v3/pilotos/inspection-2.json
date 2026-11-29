@@ -1,0 +1,102 @@
+{
+  "screens": [
+    {
+      "hash": "4806103407d30170bddce8c11ce730e53f467f7106ff81aca552e493d624d18f",
+      "evidence": "Qual cláusula filtra linhas segundo uma condição? | opções: a: SELECT; b: FROM; c: WHERE; d: ORDER BY | gabarito salvo: c",
+      "screenId": "2555d8a6-5498-4ff6-8e11-40cd02023f6c",
+      "assessment": "Tela sem explicação anterior; título neutro. SELECT/FROM/WHERE/ORDER BY são opções plausíveis, sem marca de correção na interface antes da tentativa; retorno distingue todas as funções."
+    },
+    {
+      "hash": "bd71cc76805e6f3dbb1e25b1c52be9b7bf75249dfa5097bc53f00d5605cc6856",
+      "evidence": "Imagine um catálogo de cursos. Cada linha descreve um curso; as colunas id, nome e instituicao registram atributos. A coluna id distingue linhas mesmo quando dois cursos têm o mesmo nome. SELECT nome, instituicao FROM cursos devolve essas duas colunas para cada linha. SELECT define o que aparece; FROM, de onde vêm os dados. Essa escolha de colunas é chamada projeção. A consulta não altera a tabela de origem.\n\nO resultado é tabular e pode estar vazio. Sem ORDER BY, a ordem das linhas não é garantida. Os exemplos usam a forma comum dessas cláusulas; tipos e extensões variam entre sistemas gerenciadores.\n{\"rows\":[[\"1\",\"Logica\",\"Aurora\"],[\"2\",\"Dados\",\"Horizonte\"],[\"3\",\"Algebra\",\"Aurora\"],[\"4\",\"Redes\",\"NULL (ausência de valor)\"]],\"type\":\"table\",\"headers\":[\"id\",\"nome\",\"instituicao\"]}\n{\"code\":\"SELECT nome, instituicao\\nFROM cursos;\",\"type\":\"code\",\"language\":\"SQL\"}",
+      "screenId": "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+      "assessment": "Linhas, colunas, identificador, projeção e origem são relacionados à pergunta. SELECT não altera a fonte e o resultado não tem ordem garantida sem ORDER BY; os limites entre sistemas são explicitados."
+    },
+    {
+      "hash": "9084744439e18285af9277b41c7e774870d4ff6162b5a686daeb7e209325d3c3",
+      "evidence": "Na tabela, qual lista resulta de SELECT nome FROM cursos WHERE instituicao = 'Aurora' ORDER BY id DESC? | opções: a: Algebra, Logica; b: Logica, Algebra; c: Redes, Algebra | gabarito salvo: a",
+      "screenId": "8dc262d7-9b19-46c4-8b62-302e4e209705",
+      "assessment": "O filtro conserva ids 1/3, DESC coloca 3 antes de 1 e o resultado é Algebra/Logica. A ordenação não elimina duplicatas; desempate por outra chave é explicado."
+    },
+    {
+      "hash": "e3c8d60f019fffa2e9d9261ef47a64fb8699dba63bb77517844a42c9a577505c",
+      "evidence": "Qual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem? | opções: a: Aurora e Aurora; b: Logica e Algebra; c: Dados e Redes | gabarito salvo: b",
+      "screenId": "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+      "assessment": "A atividade combina seleção de linhas e projeção: ids 1 e 3 têm Aurora e SELECT nome devolve Logica/Algebra. Aurora/Aurora confunde coluna do filtro com a do resultado; Dados/Redes não passam."
+    },
+    {
+      "hash": "d187863a4dd6fb8f71bb489c5f3a583b2bd567c052dc68f65637886fa9ce8a28",
+      "evidence": "Uma linha tem instituicao NULL. Compare A: instituicao <> 'Aurora' e B: instituicao <> 'Aurora' OR instituicao IS NULL. Em quais filtros essa linha permanece? | opções: a: Somente em A; b: Em A e em B; c: Somente em B | gabarito salvo: c",
+      "screenId": "a02036dd-120f-4180-95a7-6a983681de85",
+      "assessment": "NULL é ausência, não string. Comparação ordinária produz desconhecido; desconhecido OR verdadeiro é verdadeiro. Assim só B conserva a linha ausente; os retornos não equiparam desconhecido a falso em toda a lógica."
+    }
+  ],
+  "sources": [
+    {
+      "evidence": "Fonte original de sustentação: explicações, exemplos, tabelas e distinções dos retornos. Comparação de conteúdo e referências registrada por tela; não é questão oficial nem dado real. Apresentação revista: todos os textos, células, símbolos, enunciados e retornos foram preservados em títulos, tabelas e listas legíveis. Chave de fixture somente em metadados. Âncoras conferidas na revisão exata.",
+      "revision": 4,
+      "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a"
+    },
+    {
+      "evidence": "Registro de conferência do edital FCC 01/2026, cargo Q Sistemas, p.40 e p.58–59; retificação 03/2026 altera cronograma, não ementa.",
+      "revision": 1,
+      "sourceId": "a9f7e7ab-b66e-4b5f-b423-271150b2751e"
+    }
+  ],
+  "findings": [
+    {
+      "findingId": "a731e732-70b4-4071-a704-fdb09db3f948",
+      "screenId": null,
+      "blocking": false,
+      "status": "resolved",
+      "evidence": "Consulta da fonte no APK exibe chaves de fixture (por exemplo sql-table) e tabela como JSON, com leitura excessiva de sintaxe. Nas notas dos três pilotos, o gerador usa o mesmo formato técnico.",
+      "correction": "Preservar os enunciados, explicações, tabelas, fórmulas, códigos e retornos; apresentar títulos, tabelas e listas em Markdown seguro, mover a chave para metadados privados e rever todas as âncoras.",
+      "resolution": {
+        "inspectionId": "6e9a7994-f605-4171-a7e5-e2ba19405524",
+        "evidence": "Fonte salva e recuperada integralmente, com 5 blocos; todas as 5 telas reabertas. Conteúdo pedagógico principal, plano e versões de aprendizagem idênticos; somente referências atualizadas. Tabelas não estão serializadas como JSON e a chave não aparece no texto. Conferência editorial e visual registrada separadamente."
+      }
+    }
+  ],
+  "dimensions": {
+    "editorial": "Índice deve preservar a ordem pedagógica salva. Explicações, exemplos, perguntas e retornos são internos ao percurso; não há chat auxiliar necessário.",
+    "activities": "Gabaritos e distratores foram calculados e comparados por tela. Aplicação combina condições novas; recuperação tem tela sem antecipação de informação. O acerto também recebe distinções completas.",
+    "conceptual": "As inferências, operações e limites estão examinados por tela. Achados prevalecem sobre os juízos da versão corrigida quando esta inspeção registra defeitos.",
+    "curricular": "Os sete trechos da disciplina literal são relacionados abaixo às telas que efetivamente os desenvolvem. No outro curso, o escopo é apenas o assunto de consultas SQL dentro de Conhecimentos Específicos.",
+    "pedagogical": "Perfil inicial parte de agendas/relações concretas; perfil com programação declarada recebe análise de estados, busca por restrições e reconstrução de processos. O diploma não constitui diagnóstico. As versões têm percurso e atividades próprios.",
+    "representation": "Tabelas, código e notação expressam as relações examinadas. A prova visual e de acessibilidade é separada desta inspeção de conteúdo.",
+    "sources_privacy": "Perfis, cenários e questões são sintéticos e próprios. Notas originais são identificadas como tal; o registro FCC identifica edital, cargo e retificação. A fonte de cada passagem deve corresponder à revisão corrente."
+  },
+  "requirements": [
+    {
+      "screens": [
+        {
+          "evidence": "Linhas, colunas, identificador, projeção e origem são relacionados à pergunta. SELECT não altera a fonte e o resultado não tem ordem garantida sem ORDER BY; os limites entre sistemas são explicitados.",
+          "screenId": "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+          "relationship": "Consulta básica: relaciona origem, projeção, filtro e resultado, incluindo ausência de valor e ordenação."
+        },
+        {
+          "evidence": "A atividade combina seleção de linhas e projeção: ids 1 e 3 têm Aurora e SELECT nome devolve Logica/Algebra. Aurora/Aurora confunde coluna do filtro com a do resultado; Dados/Redes não passam.",
+          "screenId": "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+          "relationship": "Consulta básica: relaciona origem, projeção, filtro e resultado, incluindo ausência de valor e ordenação."
+        },
+        {
+          "evidence": "NULL é ausência, não string. Comparação ordinária produz desconhecido; desconhecido OR verdadeiro é verdadeiro. Assim só B conserva a linha ausente; os retornos não equiparam desconhecido a falso em toda a lógica.",
+          "screenId": "a02036dd-120f-4180-95a7-6a983681de85",
+          "relationship": "Consulta básica: relaciona origem, projeção, filtro e resultado, incluindo ausência de valor e ordenação."
+        },
+        {
+          "evidence": "O filtro conserva ids 1/3, DESC coloca 3 antes de 1 e o resultado é Algebra/Logica. A ordenação não elimina duplicatas; desempate por outra chave é explicado.",
+          "screenId": "8dc262d7-9b19-46c4-8b62-302e4e209705",
+          "relationship": "Consulta básica: relaciona origem, projeção, filtro e resultado, incluindo ausência de valor e ordenação."
+        },
+        {
+          "evidence": "Tela sem explicação anterior; título neutro. SELECT/FROM/WHERE/ORDER BY são opções plausíveis, sem marca de correção na interface antes da tentativa; retorno distingue todas as funções.",
+          "screenId": "2555d8a6-5498-4ff6-8e11-40cd02023f6c",
+          "relationship": "Consulta básica: relaciona origem, projeção, filtro e resultado, incluindo ausência de valor e ordenação."
+        }
+      ],
+      "requirementId": "5009173c-277a-400c-a660-ec9437cb7e71"
+    }
+  ],
+  "globalConsistency": "Conferência da apresentação das fontes próprias sobre a avaliação pedagógica integral anterior. As telas e atividades principais não foram reescritas; comparação integral de seus campos excluindo referências confirmou identidade. As notas preservam textos, números, células, fórmulas, código e retornos, com títulos e tabelas Markdown seguros. Reabertos todos os blocos e todas as telas salvas após atualização de âncoras. O parecer examina esta transformação concreta; hashes identificam a revisão, sem certificar semântica por si. Somente banco sintético local."
+}

@@ -1,0 +1,14 @@
+✔ falha na ativação reverte edição e recibo; leitor paralelo vê somente publicação completa (1863.898ms)
+✔ remoção e substituição localizadas mantêm histórico sem transferir progresso a conteúdo novo (1858.2004ms)
+✔ parecer exige cada tela, vínculo e fonte; recibo antigo não prova leitura da nova revisão (1424.1743ms)
+✔ Q1/Q2 distintos, nova rodada e edições preservam pendências pertinentes e progresso real (2698.3427ms)
+✔ relato do administrador não pode forjar titular por API ou SQL; campos removidos perdem procedência (550.722ms)
+✔ edição concorrente dos metadados não publica um retrato anterior à aquisição do bloqueio (882.7126ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13248.5328

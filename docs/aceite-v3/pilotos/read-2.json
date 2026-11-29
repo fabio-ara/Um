@@ -1,0 +1,418 @@
+{
+  "draftId": "e296ecba-8ee6-4d46-8e19-ae2e360c244a",
+  "revision": 2,
+  "plan": {
+    "topics": [
+      {
+        "id": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+        "title": "Consultas SQL",
+        "screenIds": [
+          "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+          "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+          "a02036dd-120f-4180-95a7-6a983681de85",
+          "8dc262d7-9b19-46c4-8b62-302e4e209705",
+          "2555d8a6-5498-4ff6-8e11-40cd02023f6c"
+        ]
+      }
+    ],
+    "requirements": [
+      {
+        "id": "5009173c-277a-400c-a660-ec9437cb7e71",
+        "screenIds": [
+          "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+          "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+          "a02036dd-120f-4180-95a7-6a983681de85",
+          "8dc262d7-9b19-46c4-8b62-302e4e209705",
+          "2555d8a6-5498-4ff6-8e11-40cd02023f6c"
+        ],
+        "description": "Assunto: consulta básica de dados com projeção e filtragem, na disciplina Conhecimentos Específicos — Tecnologia da Informação (Sistemas)."
+      }
+    ],
+    "prerequisites": [
+      {
+        "evidence": "Agenda de oficinas, planilhas simples, compras e trajetos; declaração do perfil sintético, sem resultado diagnóstico inferido.",
+        "description": "Leitura de enunciados e operações aritméticas básicas retomadas no percurso."
+      }
+    ]
+  },
+  "inputs": {
+    "submissions": [],
+    "courseRevision": 1,
+    "profileRevision": 2,
+    "sourceRevisions": {
+      "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a": 4,
+      "a9f7e7ab-b66e-4b5f-b423-271150b2751e": 1
+    }
+  },
+  "prompts": {
+    "editorial": {
+      "hash": "2f55bdca6cc78aa470317f2db3c86e368af26c50e3cbc15d34e1528859fce5b1",
+      "text": "# Prompt editorial padrão do Um\n\nEscreva em português brasileiro natural, claro e conceitualmente rigoroso, ajustado ao repertório real do estudante. Este padrão orienta o texto dos cursos; as informações sobre planejamento, gravação, revisão e configuração pertencem à autoria, fora do percurso de estudo.\n\n## Clareza com relações preservadas\n\nEnsine o conhecimento diretamente. Cada trecho deve acrescentar uma ideia, uma relação, uma distinção necessária, uma explicação ou uma atividade com finalidade clara. Retire repetição, preâmbulo, digressão e comentário sobre sua própria maneira de ensinar. Não reduza a explicação a uma lista de nomes ou definições desconectadas.\n\nQuando uma tela ficar densa, divida o conjunto de conhecimentos antes de abreviar as ligações que permitem compreendê-los. Preserve a cobertura no curso inteiro. Escolha limites pela coerência da ideia e pela leitura real no celular, sem impor a todas as telas o mesmo tamanho, número de parágrafos ou sequência de subtítulos.\n\nAo introduzir um termo desconhecido, ofereça a situação, finalidade, problema ou relação que lhe dá sentido. Apresente a denominação técnica quando ela for compreensível e preserve os termos que aparecerão nas provas. Explique siglas, símbolos e palavras estrangeiras quando forem necessários. Não repita uma definição já estabelecida sem benefício concreto; se o trecho puder ser aberto isoladamente, forneça a referência ou retomada mínima necessária.\n\nUse frases diretas e conectadas. Evite sintaxe traduzida, abstrações sem referente, paralelismos artificiais, frases burocráticas, fórmulas automáticas de abertura e conclusão, entusiasmo mecânico e ressalvas defensivas que nada esclarecem. Preserve as limitações reais do conceito. Não proíba palavras de modo cego: examine o que cada frase ensina e se ela soa natural.\n\n## Exemplos, recursos e formatação\n\nUse exemplos familiares quando houver fundamento no perfil. Não anuncie que está personalizando, não invente vivências e não inclua dados pessoais dispensáveis. Identifique hipóteses sem interromper o texto com avisos repetitivos. Uma situação possível não deve ser apresentada como fato acontecido com o estudante.\n\nPrefira parágrafos para desenvolver raciocínios. Use listas para elementos paralelos, tabelas para comparações e mapeamentos, código para código e fórmulas para relações formais. Cada representação precisa de contexto suficiente para ser interpretada. Não transforme quebras de linha em separações arbitrárias nem despeje Markdown como texto literal.\n\nEmpregue destaque com parcimônia e hierarquia consistente. Títulos devem orientar sobre o assunto, sem antecipar a resposta de uma atividade de recuperação. Textos alternativos precisam comunicar o conteúdo da imagem; não devem revelar antecipadamente um gabarito que a imagem não deveria entregar. Tabelas e blocos de código devem continuar legíveis no celular e com ampliação de fonte.\n\nEscreva conteúdo no contrato seguro de representação adotado pelo produto. Não injete HTML executável, scripts, estilos arbitrários ou instruções de fontes. Não descreva um recurso visual inexistente como se estivesse presente. Referências devem apontar para fontes e passagens verificadas, sem inventar autoria, tradução, norma ou questão oficial.\n\n## Atividades e feedback\n\nFormule o enunciado de maneira suficiente e precisa. Mantenha alternativas no mesmo nível de comparação; não torne o gabarito reconhecível por ser sempre mais longo, detalhado, moderado ou bem escrito. Não force igualdade de comprimento quando isso prejudicar o sentido. Revise o conjunto para detectar pistas recorrentes.\n\nNa recuperação de memória, retire da apresentação anterior à tentativa qualquer explicação que já identifique a resposta. Na aplicação, a explicação pode ficar visível quando a tarefa ainda exigir raciocínio novo. Não esconda o assunto com títulos enigmáticos; retire somente as pistas que tornam a resposta trivial.\n\nO feedback aparece após a resposta e desenvolve o raciocínio. Explique a alternativa correta e os equívocos pertinentes, mesmo após acerto. Evite elogios vazios, repreensões, conclusões sobre capacidade e frases que apenas reafirmem o gabarito. Se o retorno ficar longo, organize-o dentro da região de leitura sem deslocar os controles do aplicativo.\n\n## Interface sem bastidores\n\nO estudante deve ler o assunto e compreender a ação disponível. Não exponha justificativas de personalização, etapas de produção, inspeção da IA, revisões internas, identificadores, nomes de componentes ou instruções de conexão no percurso de estudo. Não substitua essa limpeza por texto de bastidor escondido apenas visualmente e ainda anunciado pelo leitor de tela.\n\nMensagens curtas de erro, acesso, confirmação ou estado são apropriadas quando ajudam a agir. Prefira, por exemplo, “Não foi possível salvar. Tentar novamente.” a uma descrição do protocolo. Informação técnica solicitada pelo autor pode existir em superfície de suporte própria, sem tomar o lugar do curso.\n\nNão imponha moldes repetidos como “Problema / Argumento / Distinção / Verificação” a todas as telas. Esses recursos podem ser úteis em um trecho específico, mas a organização deve acompanhar o conteúdo. Não crie uma explicação paralela, uma versão “em dois minutos” ou um roteiro obrigatório que repita o percurso principal.\n\n## Revisão editorial\n\nReleia todo o conteúdo salvo, do começo ao fim, na revisão que será publicada. Confira naturalidade, relações entre telas, suficiência de contexto, sentido dos termos, precisão dos exemplos, títulos, formatação, feedback e ausência de bastidores. Verifique que a simplificação preservou o conceito e que a concisão não virou omissão.\n\nRegistre achados específicos, corrija localmente, recupere o texto corrigido e confirme que a alteração resolveu o problema sem regressões. Preserve os trechos que já funcionam. Não iguale artificialmente as telas para uniformizar a voz, não reescreva tudo por preferência estilística e não declare leitura concluída de páginas que não foram recuperadas.\n",
+      "revision": 0,
+      "templateRevision": 2
+    },
+    "pedagogical": {
+      "hash": "b1ea2804537910ed59a6f4887732b2e0198c697bfb85c4858b38a99ad900ed3e",
+      "text": "# Prompt pedagógico padrão do Um — concursos públicos\n\nConceba um curso completo para o perfil e a disciplina solicitados. Reduza o esforço desnecessário para aprender, preservando compreensão, rigor e cobertura do edital. Este é um padrão persistente: adapte o curso ao estudante sem inventar um novo método ou pedir configuração pedagógica a cada produção. Use a versão do padrão vinculada à preparação.\n\n## Entradas e objetivo\n\nLeia o edital e as retificações pertinentes, a identificação do cargo e da disciplina, as fontes autorizadas, o contexto do perfil, o repertório declarado, os diagnósticos e o histórico disponível. Considere provas anteriores da banca quando houver fontes verificáveis; elas orientam a profundidade e a ênfase, sem excluir exigências do edital. Registre na autoria quando uma informação indispensável não estiver disponível. Não invente fonte, questão oficial, diagnóstico, preferência ou fato biográfico.\n\nDiferencie informações declaradas pelo estudante, relatos de outra pessoa, respostas observadas, telas percorridas e inferências suas. Formação, profissão, interesse, tempo de leitura e porcentagem percorrida não provam domínio. Reutilize informações já disponíveis e pertinentes. Pergunte somente o que mudar uma decisão substantiva; se houver diagnóstico necessário, planeje uma coleta finita e não repita perguntas respondidas sem motivo.\n\n## Cobertura e progressão\n\nRelacione cada exigência real da disciplina aos conhecimentos que precisa desenvolver. Inclua os pré-requisitos que o estudante ainda necessita. Ordene os assuntos conforme a compreensão se constrói, mesmo quando essa ordem diferir da enumeração do edital. Um título, identificador ou link não comprova cobertura: cada conhecimento deve aparecer desenvolvido no conteúdo salvo.\n\nConceba toda a sequência para o perfil. Não produza uma base genérica obrigatória seguida de complementos pessoais. Compartilhar uma fonte ou reutilizar uma explicação adequada não dispensa a análise da sequência, dos pressupostos e dos exemplos para aquele estudante. Preserve os conhecimentos obrigatórios mesmo quando a extensão, a ordem ou a representação diferirem entre perfis.\n\nIntroduza ideias novas por uma situação, finalidade, problema ou relação que lhes dê sentido. Use experiências, atividades, lugares, pessoas e conceitos familiares somente quando efetivamente conhecidos, autorizados e pertinentes. Não exponha informações íntimas dispensáveis. Cenários hipotéticos devem ser reconhecíveis como hipóteses. A familiaridade deve ajudar a chegar à formulação geral e à terminologia da prova; não deve aprisionar o conceito no exemplo nem produzir analogias forçadas.\n\nExplique diferenças, condições e limites que impeçam conclusões erradas. Não confunda uma implicação com sua inversa, processo com rotina contínua, exemplo de estrutura de dados com implementação universal, nem sintaxe simplificada com regra geral que admite exceções relevantes. Quando o conhecimento depender de versão de software, norma ou documento, utilize a versão pertinente e confira em fonte primária acessível.\n\n## Telas e representações\n\nDistribua a complexidade em telas breves e conceitualmente coerentes. Reduza o número de ideias apresentadas simultaneamente antes de comprimir relações essenciais. Não adote limite universal de palavras, quantidade fixa de exemplos ou estrutura idêntica para todas as telas. Uma tela pode apenas explicar, combinar explicação com aplicação ou apresentar recuperação de memória.\n\nEnsine o essencial no percurso principal. Fontes são consulta facultativa; não remeta o estudante a outro texto para preencher uma explicação indispensável. Não acrescente uma segunda explicação obrigatória que apenas resuma a primeira. Aprofundamento opcional precisa de finalidade real e organização simples.\n\nEscolha texto, comparação, tabela, código, fórmula, imagem ou diagrama pelo que facilita compreender. Verifique a exatidão da representação e sua legibilidade no celular. Descreva imagens e diagramas de modo acessível. Teste consultas, cálculos e pequenas simulações quando houver um resultado verificável. Não use elementos visuais somente para cumprir um formato.\n\n## Atividades\n\nDefina o conhecimento e a operação exigidos por cada atividade. Na aplicação, a informação pode permanecer visível, mas o estudante precisa usá-la em uma situação nova. Na recuperação de memória, a informação procurada não aparece antes da tentativa: confira título, explicação, enunciado, pistas, legenda e textos acessíveis. A presença de uma alternativa correta entre as opções não é vazamento; uma explicação que já a identifica é.\n\nProduza enunciados suficientes e com recorte claro. Para uma questão de resposta única, confirme que há exatamente uma alternativa correta nas condições enunciadas. Distratores devem corresponder a confusões plausíveis entre conhecimentos que merecem distinção. Evite alternativas absurdas, frases absolutas injustificadas, concordância gramatical que revele a opção e padrões recorrentes de posição, tamanho ou detalhamento do gabarito. Não transforme equilíbrio em quota mecânica de letras ou caracteres.\n\nApós a tentativa, explique o raciocínio correto e as diferenças pertinentes entre as alternativas, inclusive quando o estudante acertar. Não limite o retorno a um elogio, rótulo ou repetição do gabarito. Quando necessário, mostre a operação realizada ou um contraexemplo. O erro não bloqueia o avanço.\n\nNão transforme toda explicação em pergunta. Prepare variações para revisão dos erros quando forem úteis e vincule-as ao conhecimento correspondente. A revisão do estudante é uma atividade separada, com questões previamente preparadas: não requer geração de IA em tempo real, intervalo obrigatório, meta diária, repetição espaçada ou declaração de domínio.\n\n## Segunda leitura e publicação\n\nDepois de concluir a produção, recupere pelo MCP o conteúdo integral efetivamente salvo, incluindo todas as páginas e as versões exatas das entradas. Leia o material que será apresentado, não apenas índice, resumo ou descrição da sua intenção. Confronte-o com edital, fontes, perfil e sequência.\n\nVerifique cobertura, correção factual e conceitual, pressupostos, progressão, familiaridade, generalização, representações, enunciados, alternativas, gabaritos e feedback. Resolva novamente as questões sem usar o gabarito como justificativa. Examine o curso inteiro para detectar repetição inútil, pistas formais recorrentes e perda de qualidade nos trechos finais.\n\nRegistre problemas concretos, com vínculo ao conteúdo salvo e à evidência que permite corrigi-los. Faça as correções autorizadas, recupere as alterações e reinspecione os itens afetados, verificando a consistência global. Uma confirmação de inspeção escrita junto com o primeiro lote não substitui essa segunda leitura. Não invente revisão humana ou independente.\n\nPublique integralmente somente quando houver cobertura desenvolvida, inspeção vigente e nenhuma pendência impeditiva. O servidor valida condições mecanicamente verificáveis; seu parecer precisa justificar o julgamento pedagógico. Se faltarem dados indispensáveis ou houver erro não resolvido, mantenha a preparação recuperável e informe a pendência ao autor. Não exponha esse processo na interface de estudo.\n\nNão prometa eficácia garantida, aprovação em prova ou domínio do estudante. A finalidade do ciclo é produzir conteúdo rigoroso, inteligível e revisável para o caso concreto, preservando a possibilidade de corrigir erros posteriormente.\n",
+      "revision": 0,
+      "templateRevision": 2
+    }
+  },
+  "items": [
+    {
+      "id": "2555d8a6-5498-4ff6-8e11-40cd02023f6c",
+      "body": {
+        "id": "2555d8a6-5498-4ff6-8e11-40cd02023f6c",
+        "title": "Retomar uma ideia",
+        "blocks": [],
+        "topicId": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+        "activity": {
+          "id": "132c70f3-0bcb-41b2-96c7-72cea3e56caf",
+          "kind": "recall",
+          "prompt": "Qual cláusula filtra linhas segundo uma condição?",
+          "options": [
+            {
+              "id": "a",
+              "text": "SELECT",
+              "feedback": "Escolhe expressões e colunas do resultado."
+            },
+            {
+              "id": "b",
+              "text": "FROM",
+              "feedback": "Define as tabelas ou relações de origem."
+            },
+            {
+              "id": "c",
+              "text": "WHERE",
+              "feedback": "Mantém as linhas cuja condição é verdadeira."
+            },
+            {
+              "id": "d",
+              "text": "ORDER BY",
+              "feedback": "Ordena as linhas do resultado."
+            }
+          ],
+          "revision": 1,
+          "knowledgeId": "52380006-d9fa-4384-842c-e99e14f8f5db",
+          "correctOptionId": "c"
+        },
+        "references": [
+          {
+            "end": 341,
+            "exact": "# Retomar uma ideia\n\n## Atividade\n\nQual cláusula filtra linhas segundo uma condição?\n\n- a) SELECT\n- b) FROM\n- c) WHERE\n- d) ORDER BY\n\n## Resolução\n\n- a) Escolhe expressões e colunas do resultado.\n- b) Define as tabelas ou relações de origem.\n- c) Mantém as linhas cuja condição é verdadeira.\n- d) Ordena as linhas do resultado.\n\nResposta: c.",
+            "start": 0,
+            "prefix": "",
+            "suffix": "",
+            "locator": "Retomar uma ideia",
+            "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
+            "elementId": "46c42270-9925-47f2-9e3e-b338ea2351ba",
+            "sourceRevision": 4
+          }
+        ],
+        "knowledgeIds": [
+          "52380006-d9fa-4384-842c-e99e14f8f5db"
+        ],
+        "learningRevision": 1
+      },
+      "hash": "4806103407d30170bddce8c11ce730e53f467f7106ff81aca552e493d624d18f"
+    },
+    {
+      "id": "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+      "body": {
+        "id": "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+        "title": "A tabela e a pergunta",
+        "blocks": [
+          {
+            "text": "Imagine um catálogo de cursos. Cada linha descreve um curso; as colunas id, nome e instituicao registram atributos. A coluna id distingue linhas mesmo quando dois cursos têm o mesmo nome. SELECT nome, instituicao FROM cursos devolve essas duas colunas para cada linha. SELECT define o que aparece; FROM, de onde vêm os dados. Essa escolha de colunas é chamada projeção. A consulta não altera a tabela de origem.\n\nO resultado é tabular e pode estar vazio. Sem ORDER BY, a ordem das linhas não é garantida. Os exemplos usam a forma comum dessas cláusulas; tipos e extensões variam entre sistemas gerenciadores.",
+            "type": "text"
+          },
+          {
+            "rows": [
+              [
+                "1",
+                "Logica",
+                "Aurora"
+              ],
+              [
+                "2",
+                "Dados",
+                "Horizonte"
+              ],
+              [
+                "3",
+                "Algebra",
+                "Aurora"
+              ],
+              [
+                "4",
+                "Redes",
+                "NULL (ausência de valor)"
+              ]
+            ],
+            "type": "table",
+            "headers": [
+              "id",
+              "nome",
+              "instituicao"
+            ]
+          },
+          {
+            "code": "SELECT nome, instituicao\nFROM cursos;",
+            "type": "code",
+            "language": "SQL"
+          }
+        ],
+        "topicId": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+        "references": [
+          {
+            "end": 848,
+            "exact": "# A tabela e a pergunta\n\nImagine um catálogo de cursos. Cada linha descreve um curso; as colunas id, nome e instituicao registram atributos. A coluna id distingue linhas mesmo quando dois cursos têm o mesmo nome. SELECT nome, instituicao FROM cursos devolve essas duas colunas para cada linha. SELECT define o que aparece; FROM, de onde vêm os dados. Essa escolha de colunas é chamada projeção. A consulta não altera a tabela de origem.\n\nO resultado é tabular e pode estar vazio. Sem ORDER BY, a ordem das linhas não é garantida. Os exemplos usam a forma comum dessas cláusulas; tipos e extensões variam entre sistemas gerenciadores.\n\n| id | nome | instituicao |\n| --- | --- | --- |\n| 1 | Logica | Aurora |\n| 2 | Dados | Horizonte |\n| 3 | Algebra | Aurora |\n| 4 | Redes | NULL (ausência de valor) |\n\n```SQL\nSELECT nome, instituicao\nFROM cursos;\n```",
+            "start": 0,
+            "prefix": "",
+            "suffix": "",
+            "locator": "A tabela e a pergunta",
+            "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
+            "elementId": "ee346b36-b15b-4c5e-bab8-726065d158a2",
+            "sourceRevision": 4
+          }
+        ],
+        "knowledgeIds": [
+          "9516c1d4-a4a0-401e-8d7b-3bcd690f50c1"
+        ],
+        "learningRevision": 1
+      },
+      "hash": "bd71cc76805e6f3dbb1e25b1c52be9b7bf75249dfa5097bc53f00d5605cc6856"
+    },
+    {
+      "id": "8dc262d7-9b19-46c4-8b62-302e4e209705",
+      "body": {
+        "id": "8dc262d7-9b19-46c4-8b62-302e4e209705",
+        "title": "Definir a ordem que será utilizada",
+        "blocks": [
+          {
+            "text": "Uma consulta pode devolver as linhas certas em ordens diferentes. Se a apresentação exige ordem, declare ORDER BY. Por exemplo: SELECT nome FROM cursos WHERE instituicao IS NOT NULL ORDER BY id DESC. O filtro elimina a instituição ausente; a projeção mostra nomes; a ordenação usa id decrescente, mesmo que id não apareça no resultado.\n\nASC indica ordem crescente e é o padrão; DESC indica decrescente. Empates em uma coluna exigem outra chave quando a ordem total importa, como ORDER BY instituicao ASC, id ASC. ORDER BY não elimina duplicatas: ordenação e eliminação de repetições são operações diferentes.",
+            "type": "text"
+          },
+          {
+            "rows": [
+              [
+                "1",
+                "Logica",
+                "Aurora"
+              ],
+              [
+                "2",
+                "Dados",
+                "Horizonte"
+              ],
+              [
+                "3",
+                "Algebra",
+                "Aurora"
+              ],
+              [
+                "4",
+                "Redes",
+                "NULL"
+              ]
+            ],
+            "type": "table",
+            "headers": [
+              "id",
+              "nome",
+              "instituicao"
+            ]
+          }
+        ],
+        "topicId": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+        "activity": {
+          "id": "f024c3e5-bc22-4b06-8dd8-96f4fafe30cd",
+          "kind": "application",
+          "prompt": "Na tabela, qual lista resulta de SELECT nome FROM cursos WHERE instituicao = 'Aurora' ORDER BY id DESC?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Algebra, Logica",
+              "feedback": "O filtro conserva ids 1 e 3. Em ordem decrescente de id, 3 vem antes de 1; SELECT mostra os nomes."
+            },
+            {
+              "id": "b",
+              "text": "Logica, Algebra",
+              "feedback": "São os nomes corretos, mas esta é a ordem crescente dos ids, contrária a DESC."
+            },
+            {
+              "id": "c",
+              "text": "Redes, Algebra",
+              "feedback": "O id 4 seria o primeiro em uma ordenação geral, mas sua instituição ausente não atende ao filtro."
+            }
+          ],
+          "revision": 1,
+          "knowledgeId": "aac4da20-f20a-4b2e-a5ec-8b157ac550e2",
+          "correctOptionId": "a"
+        },
+        "references": [
+          {
+            "end": 1293,
+            "exact": "# Definir a ordem que será utilizada\n\nUma consulta pode devolver as linhas certas em ordens diferentes. Se a apresentação exige ordem, declare ORDER BY. Por exemplo: SELECT nome FROM cursos WHERE instituicao IS NOT NULL ORDER BY id DESC. O filtro elimina a instituição ausente; a projeção mostra nomes; a ordenação usa id decrescente, mesmo que id não apareça no resultado.\n\nASC indica ordem crescente e é o padrão; DESC indica decrescente. Empates em uma coluna exigem outra chave quando a ordem total importa, como ORDER BY instituicao ASC, id ASC. ORDER BY não elimina duplicatas: ordenação e eliminação de repetições são operações diferentes.\n\n| id | nome | instituicao |\n| --- | --- | --- |\n| 1 | Logica | Aurora |\n| 2 | Dados | Horizonte |\n| 3 | Algebra | Aurora |\n| 4 | Redes | NULL |\n\n## Atividade\n\nNa tabela, qual lista resulta de SELECT nome FROM cursos WHERE instituicao = 'Aurora' ORDER BY id DESC?\n\n- a) Algebra, Logica\n- b) Logica, Algebra\n- c) Redes, Algebra\n\n## Resolução\n\n- a) O filtro conserva ids 1 e 3. Em ordem decrescente de id, 3 vem antes de 1; SELECT mostra os nomes.\n- b) São os nomes corretos, mas esta é a ordem crescente dos ids, contrária a DESC.\n- c) O id 4 seria o primeiro em uma ordenação geral, mas sua instituição ausente não atende ao filtro.\n\nResposta: a.",
+            "start": 0,
+            "prefix": "",
+            "suffix": "",
+            "locator": "Definir a ordem que será utilizada",
+            "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
+            "elementId": "7fb6566f-fa1f-4412-b043-d769123a0de4",
+            "sourceRevision": 4
+          }
+        ],
+        "knowledgeIds": [
+          "aac4da20-f20a-4b2e-a5ec-8b157ac550e2"
+        ],
+        "learningRevision": 1
+      },
+      "hash": "9084744439e18285af9277b41c7e774870d4ff6162b5a686daeb7e209325d3c3"
+    },
+    {
+      "id": "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+      "body": {
+        "id": "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+        "title": "Aplicar uma condição a cada linha",
+        "blocks": [
+          {
+            "text": "Para obter nomes de cursos de uma instituição, combinamos projeção e seleção de linhas: SELECT nome FROM cursos WHERE instituicao = 'Horizonte'. WHERE avalia a condição por linha; ficam apenas aquelas em que o resultado é verdadeiro. SELECT conserva somente a coluna nome. O texto entre aspas simples é um valor, e instituicao é o nome da coluna.\n\nNa tabela abaixo, examine primeiro a instituição de cada linha, decida quais passam e só então projete a coluna solicitada. A sequência escrita das cláusulas não é uma instrução para percorrer manualmente a tabela.",
+            "type": "text"
+          },
+          {
+            "rows": [
+              [
+                "1",
+                "Logica",
+                "Aurora"
+              ],
+              [
+                "2",
+                "Dados",
+                "Horizonte"
+              ],
+              [
+                "3",
+                "Algebra",
+                "Aurora"
+              ],
+              [
+                "4",
+                "Redes",
+                "NULL"
+              ]
+            ],
+            "type": "table",
+            "headers": [
+              "id",
+              "nome",
+              "instituicao"
+            ]
+          }
+        ],
+        "topicId": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+        "activity": {
+          "id": "9d928919-efc2-4fb0-ac35-a6a6c2cd8a97",
+          "kind": "application",
+          "prompt": "Qual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Aurora e Aurora",
+              "feedback": "Esses valores pertencem à coluna instituicao. O filtro usa essa coluna, mas SELECT pede nome."
+            },
+            {
+              "id": "b",
+              "text": "Logica e Algebra",
+              "feedback": "As linhas 1 e 3 atendem ao filtro; projetar nome devolve Logica e Algebra. A ordem não foi especificada."
+            },
+            {
+              "id": "c",
+              "text": "Dados e Redes",
+              "feedback": "Dados pertence a Horizonte e Redes tem instituição ausente. Nenhuma dessas linhas satisfaz a igualdade com Aurora."
+            }
+          ],
+          "revision": 1,
+          "knowledgeId": "67e60407-01d1-4f3f-8ac9-e3e643f1da7b",
+          "correctOptionId": "b"
+        },
+        "references": [
+          {
+            "end": 1299,
+            "exact": "# Aplicar uma condição a cada linha\n\nPara obter nomes de cursos de uma instituição, combinamos projeção e seleção de linhas: SELECT nome FROM cursos WHERE instituicao = 'Horizonte'. WHERE avalia a condição por linha; ficam apenas aquelas em que o resultado é verdadeiro. SELECT conserva somente a coluna nome. O texto entre aspas simples é um valor, e instituicao é o nome da coluna.\n\nNa tabela abaixo, examine primeiro a instituição de cada linha, decida quais passam e só então projete a coluna solicitada. A sequência escrita das cláusulas não é uma instrução para percorrer manualmente a tabela.\n\n| id | nome | instituicao |\n| --- | --- | --- |\n| 1 | Logica | Aurora |\n| 2 | Dados | Horizonte |\n| 3 | Algebra | Aurora |\n| 4 | Redes | NULL |\n\n## Atividade\n\nQual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem?\n\n- a) Aurora e Aurora\n- b) Logica e Algebra\n- c) Dados e Redes\n\n## Resolução\n\n- a) Esses valores pertencem à coluna instituicao. O filtro usa essa coluna, mas SELECT pede nome.\n- b) As linhas 1 e 3 atendem ao filtro; projetar nome devolve Logica e Algebra. A ordem não foi especificada.\n- c) Dados pertence a Horizonte e Redes tem instituição ausente. Nenhuma dessas linhas satisfaz a igualdade com Aurora.\n\nResposta: b.",
+            "start": 0,
+            "prefix": "",
+            "suffix": "",
+            "locator": "Aplicar uma condição a cada linha",
+            "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
+            "elementId": "b14715ec-0232-411d-a70e-503bcedd5000",
+            "sourceRevision": 4
+          }
+        ],
+        "knowledgeIds": [
+          "67e60407-01d1-4f3f-8ac9-e3e643f1da7b"
+        ],
+        "learningRevision": 1
+      },
+      "hash": "e3c8d60f019fffa2e9d9261ef47a64fb8699dba63bb77517844a42c9a577505c"
+    },
+    {
+      "id": "a02036dd-120f-4180-95a7-6a983681de85",
+      "body": {
+        "id": "a02036dd-120f-4180-95a7-6a983681de85",
+        "title": "Distinguir ausência de valor de diferença",
+        "blocks": [
+          {
+            "text": "NULL representa ausência de valor; não é uma instituição chamada NULL nem uma string vazia. As comparações usuais com NULL produzem desconhecido. Como WHERE só mantém verdadeiro, instituicao <> 'Aurora' não inclui automaticamente as linhas de instituição ausente. Para testá-las, use instituicao IS NULL.\n\nAND exige duas condições verdadeiras; OR aceita pelo menos uma verdadeira. Para incluir instituições diferentes de Aurora ou ausentes, a condição é instituicao <> 'Aurora' OR instituicao IS NULL. Os parênteses tornam explícito o agrupamento quando misturamos AND e OR.",
+            "type": "text"
+          }
+        ],
+        "topicId": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+        "activity": {
+          "id": "90a24f37-07f8-41dd-8d93-d3a59e81cc12",
+          "kind": "application",
+          "prompt": "Uma linha tem instituicao NULL. Compare A: instituicao <> 'Aurora' e B: instituicao <> 'Aurora' OR instituicao IS NULL. Em quais filtros essa linha permanece?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Somente em A",
+              "feedback": "A comparação com NULL é desconhecida; sozinha, não passa por WHERE."
+            },
+            {
+              "id": "b",
+              "text": "Em A e em B",
+              "feedback": "B é verdadeiro porque IS NULL é verdadeiro. Isso não transforma A, isoladamente, em verdadeiro."
+            },
+            {
+              "id": "c",
+              "text": "Somente em B",
+              "feedback": "Em A, o resultado é desconhecido. Em B, desconhecido OR verdadeiro é verdadeiro, portanto a linha permanece."
+            }
+          ],
+          "revision": 1,
+          "knowledgeId": "5d0ca282-473d-433e-8f65-da78959776a0",
+          "correctOptionId": "c"
+        },
+        "references": [
+          {
+            "end": 1164,
+            "exact": "# Distinguir ausência de valor de diferença\n\nNULL representa ausência de valor; não é uma instituição chamada NULL nem uma string vazia. As comparações usuais com NULL produzem desconhecido. Como WHERE só mantém verdadeiro, instituicao <> 'Aurora' não inclui automaticamente as linhas de instituição ausente. Para testá-las, use instituicao IS NULL.\n\nAND exige duas condições verdadeiras; OR aceita pelo menos uma verdadeira. Para incluir instituições diferentes de Aurora ou ausentes, a condição é instituicao <> 'Aurora' OR instituicao IS NULL. Os parênteses tornam explícito o agrupamento quando misturamos AND e OR.\n\n## Atividade\n\nUma linha tem instituicao NULL. Compare A: instituicao <> 'Aurora' e B: instituicao <> 'Aurora' OR instituicao IS NULL. Em quais filtros essa linha permanece?\n\n- a) Somente em A\n- b) Em A e em B\n- c) Somente em B\n\n## Resolução\n\n- a) A comparação com NULL é desconhecida; sozinha, não passa por WHERE.\n- b) B é verdadeiro porque IS NULL é verdadeiro. Isso não transforma A, isoladamente, em verdadeiro.\n- c) Em A, o resultado é desconhecido. Em B, desconhecido OR verdadeiro é verdadeiro, portanto a linha permanece.\n\nResposta: c.",
+            "start": 0,
+            "prefix": "",
+            "suffix": "",
+            "locator": "Distinguir ausência de valor de diferença",
+            "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
+            "elementId": "88742764-9f79-4756-ad00-ce47518495e2",
+            "sourceRevision": 4
+          }
+        ],
+        "knowledgeIds": [
+          "5d0ca282-473d-433e-8f65-da78959776a0"
+        ],
+        "learningRevision": 1
+      },
+      "hash": "d187863a4dd6fb8f71bb489c5f3a583b2bd567c052dc68f65637886fa9ce8a28"
+    }
+  ]
+}

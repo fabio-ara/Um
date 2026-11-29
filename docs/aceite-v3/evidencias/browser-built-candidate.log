@@ -1,0 +1,60 @@
+
+Running 13 tests using 1 worker
+
+(node:26496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\contest-demo.browser.ts:9:1 › pilotos v3: leitura das 67 telas, dois perfis, retomada, fontes e geometria real (4.0m)
+(node:29128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 tests\course-questionnaire.browser.ts:5:1 › questionário por código: duas gravações, interrupção, retomada e submissão (2.6s)
+  ok  3 tests\course-renderer-v3.browser.ts:11:1 › texto, tabela, código, fórmula e imagens reais mantêm leitura segura a 320px e fonte ampliada (3.1s)
+  ok  4 tests\courses.browser.ts:6:1 › curso por código: índice, abas entre cursos, feedback, revisão, marcas, fontes e offline (7.1s)
+  ok  5 tests\first-access.browser.ts:12:1 › primeiro acesso cria perfil próprio uma vez mesmo após resposta perdida (2.1s)
+  ok  6 tests\first-access.browser.ts:28:1 › link de preparação preserva destino no login e permite corrigir envio próprio (4.2s)
+  ok  7 tests\first-access.browser.ts:45:1 › home pagina perfis e estudos e mantém leitura durante nova preparação (8.4s)
+  x   8 tests\first-access.browser.ts:59:1 › recuperação consome link real do Auth e nova senha funciona (995ms)
+(node:27004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 tests\first-access.browser.ts:77:1 › Conta mantém controles e logout quando a consulta de perfis falha (1.8s)
+  x  10 tests\first-access.browser.ts:87:1 › envio pendente conserva intenção e recibo após reabrir o formulário (3.6s)
+(node:2480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 11 tests\pedagogy-v3.browser.ts:7:1 › PED-F06–09/F16: aplicação e recuperação reais; mutante acessível é detectado (5.2s)
+  ok 12 tests\profile.browser.ts:5:1 › titular edita campos, exporta, revoga criador e exclui perfil pela Conta (2.7s)
+  ok 13 tests\transfer-v3.browser.ts:8:1 › destinatário aceita o mesmo perfil pelo app e retoma curso, erro, marca e resposta sem merge (3.2s)
+
+
+  1) tests\first-access.browser.ts:59:1 › recuperação consome link real do Auth e nova senha funciona 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:4419/src/web/offline.ts
+
+      67 |   await page.goto(link.action_link);await expect(page.getByRole('heading',{name:'Escolher nova senha',exact:true})).toBeVisible();const password=uuid()+'-Aa1';
+      68 |   await page.getByLabel('Nova senha',{exact:true}).fill(password);await page.getByLabel('Confirmar nova senha',{exact:true}).fill(password);await page.getByRole('button',{name:'Salvar nova senha',exact:true}).click();await expect(page.getByRole('heading',{name:'Escolher nova senha',exact:true})).toHaveCount(0);
+    > 69 |   await page.evaluate(async accountId=>{const path='/src/web/offline.ts',offline=await import(path),store=await offline.openOffline(accountId,'account');await store.putRecord('recovery-preservation',{note:'Nota local ainda não sincronizada'});store.close();},account.identity.id);
+         |              ^
+      70 |   const second=await fetch('http://127.0.0.1:4418/admin/generate_link',{method:'POST',headers:{authorization:'Bearer '+admin,'content-type':'application/json'},body:JSON.stringify({type:'recovery',email:account.credentials.email})});expect(second.status).toBe(200);const recovery=await second.json() as any;
+      71 |   const verified=await page.evaluate(async token=>{const path='/src/web/api.ts',{auth}=await import(path);return (await auth.verifyOtp({token_hash:token,type:'recovery'})).error?.message||null;},recovery.hashed_token);expect(verified).toBeNull();await expect(page.getByRole('heading',{name:'Escolher nova senha',exact:true})).toBeVisible();
+      72 |   const kept=await page.evaluate(async accountId=>{const path='/src/web/offline.ts',offline=await import(path),store=await offline.openOffline(accountId,'account');const note=await store.record('recovery-preservation');store.close();return note;},account.identity.id);expect(kept).toEqual({note:'Nota local ainda não sincronizada'});
+        at C:\Users\008031\Documents\Um\tests\first-access.browser.ts:69:14
+
+    Error Context: test-results\first-access.browser.ts-re-9413c--Auth-e-nova-senha-funciona\error-context.md
+
+  2) tests\first-access.browser.ts:87:1 › envio pendente conserva intenção e recibo após reabrir o formulário 
+
+    Error: page.evaluate: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:4419/src/web/offline.ts
+
+      91 |   await page.route('**/api/form_submit',route=>route.abort('failed'));await page.getByRole('button',{name:'Enviar respostas',exact:true}).click();await expect(page.locator('.statusline')).toContainText('Envio pendente');await expect(page.getByLabel('Comparações',{exact:true})).toBeDisabled();
+      92 |   await page.getByRole('button',{name:'Conferir envio pendente',exact:true}).click();await expect(page.locator('.statusline')).toContainText('Envio pendente');await page.reload();await expect(page.getByRole('button',{name:'Conferir envio pendente',exact:true})).toBeVisible();await expect(page.getByLabel('Comparações',{exact:true})).toBeDisabled();
+    > 93 |   const queued=await page.evaluate(async ({accountId,profileId})=>{const path='/src/web/offline.ts',{openOffline}=await import(path),store=await openOffline(accountId,profileId);const operations=await store.operations();store.close();return operations.filter((op:any)=>op.task==='form_submit').length;},{accountId:account.identity.id,profileId:f.profileId});expect(queued).toBe(1);expect((await f.call('submission_list',{projectId:f.projectId,profileId:f.profileId})).items).toHaveLength(1);
+         |                           ^
+      94 |   await page.unroute('**/api/form_submit');await page.getByRole('button',{name:'Conferir envio pendente',exact:true}).click();await expect(page.locator('.statusline')).toContainText('Respostas enviadas');const sent=(await f.call('submission_list',{projectId:f.projectId,profileId:f.profileId})).items;expect(sent).toHaveLength(2);expect(sent[0].answers.support).toBe('Comparações');
+      95 |  }finally{await ctx.close();}
+      96 | });
+        at C:\Users\008031\Documents\Um\tests\first-access.browser.ts:93:27
+
+    Error Context: test-results\first-access.browser.ts-en-c6cd3-o-após-reabrir-o-formulário\error-context.md
+
+  2 failed
+    tests\first-access.browser.ts:59:1 › recuperação consome link real do Auth e nova senha funciona 
+    tests\first-access.browser.ts:87:1 › envio pendente conserva intenção e recibo após reabrir o formulário 
+  11 passed (4.9m)

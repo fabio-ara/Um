@@ -1,0 +1,9 @@
+
+Running 2 tests using 1 worker
+
+(node:27104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\course-renderer-v3.browser.ts:11:1 › texto, tabela, código, fórmula e imagens reais mantêm leitura segura a 320px e fonte ampliada (4.9s)
+  ok 2 tests\courses.browser.ts:6:1 › curso por código: índice, abas entre cursos, feedback, revisão, marcas, fontes e offline (9.5s)
+
+  2 passed (19.6s)

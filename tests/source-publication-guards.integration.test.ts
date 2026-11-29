@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
 import {sourceGuardFixture} from './source-guard-fixture.ts';
-import {execute} from '../src/service.ts';
+import {execute,prepareLegacyFixture} from './reviewed-legacy-fixture.ts';
 import {sourceView} from '../src/sources.ts';
 import {getFile} from '../src/files.ts';
 import {transaction} from '../src/db.ts';
@@ -11,7 +11,7 @@ const ctx=await localContext();after(ctx.close);
 test('direitos atuais limitam arquivos e manifesto histórico; fonte de complemento oculto continua protegida',async()=>{
  const author=await ctx.account(),holder=await ctx.account(),f=await sourceGuardFixture(author),call=f.call;
  const profileId=(await call('profile_create',{operationId:uuid(),fields:{name:'Titular sintético'}})).result.profileId;
- const token=(await call('invite_create',{operationId:uuid(),profileId})).result.token;await execute('invite_accept',{operationId:uuid(),token},holder);await call('participation_add',{operationId:uuid(),projectId:f.projectId,profileId});
+ const token=(await call('invite_create',{operationId:uuid(),profileId})).token;await execute('invite_accept',{operationId:uuid(),token},holder);await call('participation_add',{operationId:uuid(),projectId:f.projectId,profileId});
  const before=await call('bundle_get',{projectId:f.projectId,profileId:null}),original=before.sourceIndex[0].original;assert.ok(original);await getFile(holder,original);
  await call('source_revise',{operationId:uuid(),sourceId:f.sourceId,expectedRevision:1,metadata:{...f.metadata,rights:{...f.metadata.rights,offlineAllowed:false}},reason:'Permissão offline retirada na fixture'});
  const after=await call('bundle_get',{projectId:f.projectId,profileId:null,revision:1});assert.ok(after.files.every((x:any)=>!x.offlineAllowed));assert.equal(after.sourceIndex[0].original,null);
@@ -38,22 +38,24 @@ test('direitos atuais limitam arquivos e manifesto histórico; fonte de compleme
 });
 test('detach concorrente com publicação não deixa manifesto fora do alcance',async()=>{
  const author=await ctx.account(),f=await sourceGuardFixture(author,false);
+ const publication={operationId:uuid(),expectedRevision:0,bundle:f.bundle};const proof=await prepareLegacyFixture(publication,author);
  await ctx.admin.query('begin');await ctx.admin.query('select id from um.projects where id=$1 for update',[f.projectId]);
  const settled=(p:Promise<any>)=>p.then(value=>({value,error:null}),error=>({value:null,error}));
- const publish=settled(f.call('bundle_publish',{operationId:uuid(),expectedRevision:0,bundle:f.bundle}));
+ const publish=settled(f.call('bundle_publish',{...publication,...proof}));
  const detach=settled(f.call('source_detach',{operationId:uuid(),projectId:f.projectId,sourceId:f.sourceId}));
  try{
   let waiting=0;for(let n=0;n<50;n++){await ctx.admin.query('select pg_stat_clear_snapshot()');waiting=Number((await ctx.admin.query("select count(*) from pg_stat_activity where application_name='um' and wait_event_type='Lock' and query like '%um.projects%'")).rows[0].count);if(waiting>=2)break;await new Promise(r=>setTimeout(r,20));}assert.ok(waiting>=2,'Ambas as transações devem alcançar o bloqueio real do projeto.');
  }finally{await ctx.admin.query('commit');}
  const [p,d]=await Promise.all([publish,detach]);assert.ok(p.error||d.error);assert.notEqual(p.error?.code,'40P01');assert.notEqual(d.error?.code,'40P01');
  if(!p.error){assert.equal(d.error.code,'SOURCE_IN_USE');assert.ok((await f.call('project_get',{projectId:f.projectId})).project.sourceIds.includes(f.sourceId));}
- else{assert.equal(p.error.code,'CONFLICT');await assert.rejects(f.call('bundle_get',{projectId:f.projectId,profileId:null}),/indisponível/);}
+ else{assert.equal(p.error.code,'STALE_INPUTS');await assert.rejects(f.call('bundle_get',{projectId:f.projectId,profileId:null}),/indisponível/);}
 });
 test('revisão de fonte e publicação usam a mesma ordem de bloqueios',async()=>{
  const author=await ctx.account(),f=await sourceGuardFixture(author,false);
+ const publication={operationId:uuid(),expectedRevision:0,bundle:f.bundle};const proof=await prepareLegacyFixture(publication,author);
  await ctx.admin.query('begin');await ctx.admin.query('select id from um.sources where id=$1 for update',[f.sourceId]);
  const settled=(p:Promise<any>)=>p.then(value=>({value,error:null}),error=>({value:null,error}));
- const publish=settled(f.call('bundle_publish',{operationId:uuid(),expectedRevision:0,bundle:f.bundle}));
+ const publish=settled(f.call('bundle_publish',{...publication,...proof}));
  const revise=settled(f.call('source_revise',{operationId:uuid(),sourceId:f.sourceId,expectedRevision:1,metadata:{...f.metadata,title:'Título revisado durante publicação'},reason:'Concorrência controlada da fixture'}));
  try{
   let waiting=0;for(let n=0;n<50;n++){await ctx.admin.query('select pg_stat_clear_snapshot()');waiting=Number((await ctx.admin.query("select count(*) from pg_stat_activity where application_name='um' and wait_event_type='Lock' and (query like '%um.sources%' or query like '%um.lock_source%')")).rows[0].count);if(waiting>=2)break;await new Promise(r=>setTimeout(r,20));}assert.ok(waiting>=2,'Ambas as transações devem disputar a fonte antes do projeto.');

@@ -1,0 +1,97 @@
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>if "Windows_NT" == "Windows_NT" setlocal
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>set DIRNAME=C:\Users\008031\Documents\Um\.local\lifecycle-candidate\android\ 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>if "C:\Users\008031\Documents\Um\.local\lifecycle-candidate\android\" == "" set DIRNAME=. 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>set APP_BASE_NAME=gradlew 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>set APP_HOME=C:\Users\008031\Documents\Um\.local\lifecycle-candidate\android\ 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>for %i in ("C:\Users\008031\Documents\Um\.local\lifecycle-candidate\android\") do set APP_HOME=%~fi 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>set APP_HOME=C:\Users\008031\Documents\Um\.local\lifecycle-candidate\android\ 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m" 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>if defined JAVA_HOME goto findJavaFromJavaHome 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>set JAVA_HOME=C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>set JAVA_EXE=C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/java.exe 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>if exist "C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/java.exe" goto execute 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>"C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/java.exe" "-Xmx64m" "-Xms64m"   "-Dorg.gradle.appname=gradlew" -jar "C:\Users\008031\Documents\Um\.local\lifecycle-candidate\android\\gradle\wrapper\gradle-wrapper.jar" -p android --no-daemon :app:assembleDebug 
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :app:stageWeb
+vite v8.3.5 building client environment for production...
+transforming...
+? 173 modules transformed.
+rendering chunks...
+computing gzip size...
+android/app/build/generated/web-assets/www/index.html                            0.79 kB ? gzip:   0.45 kB
+android/app/build/generated/web-assets/www/assets/preload-helper-CWf_ClIQ.css    5.35 kB ? gzip:   1.70 kB
+android/app/build/generated/web-assets/www/assets/reader-view-C7wciCbQ.css       8.64 kB ? gzip:   2.16 kB
+android/app/build/generated/web-assets/www/assets/main-A7d88nVa.css             24.05 kB ? gzip:   4.91 kB
+android/app/build/generated/web-assets/www/assets/index-4nwh6lU0.js              1.52 kB ? gzip:   0.88 kB
+android/app/build/generated/web-assets/www/assets/preload-helper-BBRyS7xf.js     1.53 kB ? gzip:   0.80 kB
+android/app/build/generated/web-assets/www/assets/dom-BZh76fPZ.js               20.74 kB ? gzip:   3.69 kB
+android/app/build/generated/web-assets/www/assets/reader-view-DycrsnVh.js       68.70 kB ? gzip:  19.15 kB
+android/app/build/generated/web-assets/www/assets/main-Bbf50AwC.js             435.85 kB ? gzip: 121.87 kB
+
+? built in 272ms
+
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugAssets
+> Task :app:parseDebugLocalResources
+> Task :app:desugarDebugFileDependencies
+> Task :app:compressDebugAssets
+> Task :app:generateDebugRFile
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:mergeDebugResources
+> Task :app:processDebugManifest
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:mergeLibDexDebug
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugJavaResource
+> Task :app:processDebugResources
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeExtDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+BUILD SUCCESSFUL in 33s
+34 actionable tasks: 34 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>if 0 EQU 0 goto mainEnd 
+
+C:\Users\008031\Documents\Um\.local\lifecycle-candidate>if "Windows_NT" == "Windows_NT" endlocal

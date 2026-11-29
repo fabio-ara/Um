@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-28T16:16:42.295Z",
+  "profileId": "a695748a-0b3c-4131-9e41-98aa65637a17",
+  "otherProfileId": "16a73d1f-e8b7-4df0-92d7-d514316cc1a9",
+  "transferId": "82021e3b-e246-495f-ae82-4c99ebb7faed",
+  "studyPreserved": true,
+  "attemptIds": [
+    "78830714-132e-4b9c-bc57-eb8f6296fac8"
+  ],
+  "priorAdminDenied": true,
+  "oldCodeDenied": true,
+  "originPreserved": "study_session"
+}

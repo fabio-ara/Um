@@ -1,0 +1,451 @@
+{
+  "package": {
+    "plan": {
+      "topics": [
+        {
+          "id": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+          "title": "Consultas SQL",
+          "screenIds": [
+            "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+            "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+            "a02036dd-120f-4180-95a7-6a983681de85",
+            "8dc262d7-9b19-46c4-8b62-302e4e209705",
+            "2555d8a6-5498-4ff6-8e11-40cd02023f6c"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "5009173c-277a-400c-a660-ec9437cb7e71",
+          "screenIds": [
+            "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+            "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+            "a02036dd-120f-4180-95a7-6a983681de85",
+            "8dc262d7-9b19-46c4-8b62-302e4e209705",
+            "2555d8a6-5498-4ff6-8e11-40cd02023f6c"
+          ],
+          "description": "Assunto: consulta básica de dados com projeção e filtragem, na disciplina Conhecimentos Específicos — Tecnologia da Informação (Sistemas)."
+        }
+      ],
+      "prerequisites": [
+        {
+          "evidence": "Agenda de oficinas, planilhas simples, compras e trajetos; declaração do perfil sintético, sem resultado diagnóstico inferido.",
+          "description": "Leitura de enunciados e operações aritméticas básicas retomadas no percurso."
+        }
+      ]
+    },
+    "title": "Conhecimentos Específicos · consultas SQL",
+    "format": "um-course/2",
+    "screens": [
+      {
+        "id": "2555d8a6-5498-4ff6-8e11-40cd02023f6c",
+        "title": "Retomar uma ideia",
+        "blocks": [],
+        "topicId": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+        "activity": {
+          "id": "132c70f3-0bcb-41b2-96c7-72cea3e56caf",
+          "kind": "recall",
+          "prompt": "Qual cláusula filtra linhas segundo uma condição?",
+          "options": [
+            {
+              "id": "a",
+              "text": "SELECT",
+              "feedback": "Escolhe expressões e colunas do resultado."
+            },
+            {
+              "id": "b",
+              "text": "FROM",
+              "feedback": "Define as tabelas ou relações de origem."
+            },
+            {
+              "id": "c",
+              "text": "WHERE",
+              "feedback": "Mantém as linhas cuja condição é verdadeira."
+            },
+            {
+              "id": "d",
+              "text": "ORDER BY",
+              "feedback": "Ordena as linhas do resultado."
+            }
+          ],
+          "revision": 1,
+          "knowledgeId": "52380006-d9fa-4384-842c-e99e14f8f5db",
+          "correctOptionId": "c"
+        },
+        "references": [
+          {
+            "end": 341,
+            "exact": "# Retomar uma ideia\n\n## Atividade\n\nQual cláusula filtra linhas segundo uma condição?\n\n- a) SELECT\n- b) FROM\n- c) WHERE\n- d) ORDER BY\n\n## Resolução\n\n- a) Escolhe expressões e colunas do resultado.\n- b) Define as tabelas ou relações de origem.\n- c) Mantém as linhas cuja condição é verdadeira.\n- d) Ordena as linhas do resultado.\n\nResposta: c.",
+            "start": 0,
+            "prefix": "",
+            "suffix": "",
+            "locator": "Retomar uma ideia",
+            "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
+            "elementId": "46c42270-9925-47f2-9e3e-b338ea2351ba",
+            "sourceRevision": 4
+          }
+        ],
+        "knowledgeIds": [
+          "52380006-d9fa-4384-842c-e99e14f8f5db"
+        ],
+        "learningRevision": 1
+      },
+      {
+        "id": "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+        "title": "A tabela e a pergunta",
+        "blocks": [
+          {
+            "text": "Imagine um catálogo de cursos. Cada linha descreve um curso; as colunas id, nome e instituicao registram atributos. A coluna id distingue linhas mesmo quando dois cursos têm o mesmo nome. SELECT nome, instituicao FROM cursos devolve essas duas colunas para cada linha. SELECT define o que aparece; FROM, de onde vêm os dados. Essa escolha de colunas é chamada projeção. A consulta não altera a tabela de origem.\n\nO resultado é tabular e pode estar vazio. Sem ORDER BY, a ordem das linhas não é garantida. Os exemplos usam a forma comum dessas cláusulas; tipos e extensões variam entre sistemas gerenciadores.",
+            "type": "text"
+          },
+          {
+            "rows": [
+              [
+                "1",
+                "Logica",
+                "Aurora"
+              ],
+              [
+                "2",
+                "Dados",
+                "Horizonte"
+              ],
+              [
+                "3",
+                "Algebra",
+                "Aurora"
+              ],
+              [
+                "4",
+                "Redes",
+                "NULL (ausência de valor)"
+              ]
+            ],
+            "type": "table",
+            "headers": [
+              "id",
+              "nome",
+              "instituicao"
+            ]
+          },
+          {
+            "code": "SELECT nome, instituicao\nFROM cursos;",
+            "type": "code",
+            "language": "SQL"
+          }
+        ],
+        "topicId": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+        "references": [
+          {
+            "end": 848,
+            "exact": "# A tabela e a pergunta\n\nImagine um catálogo de cursos. Cada linha descreve um curso; as colunas id, nome e instituicao registram atributos. A coluna id distingue linhas mesmo quando dois cursos têm o mesmo nome. SELECT nome, instituicao FROM cursos devolve essas duas colunas para cada linha. SELECT define o que aparece; FROM, de onde vêm os dados. Essa escolha de colunas é chamada projeção. A consulta não altera a tabela de origem.\n\nO resultado é tabular e pode estar vazio. Sem ORDER BY, a ordem das linhas não é garantida. Os exemplos usam a forma comum dessas cláusulas; tipos e extensões variam entre sistemas gerenciadores.\n\n| id | nome | instituicao |\n| --- | --- | --- |\n| 1 | Logica | Aurora |\n| 2 | Dados | Horizonte |\n| 3 | Algebra | Aurora |\n| 4 | Redes | NULL (ausência de valor) |\n\n```SQL\nSELECT nome, instituicao\nFROM cursos;\n```",
+            "start": 0,
+            "prefix": "",
+            "suffix": "",
+            "locator": "A tabela e a pergunta",
+            "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
+            "elementId": "ee346b36-b15b-4c5e-bab8-726065d158a2",
+            "sourceRevision": 4
+          }
+        ],
+        "knowledgeIds": [
+          "9516c1d4-a4a0-401e-8d7b-3bcd690f50c1"
+        ],
+        "learningRevision": 1
+      },
+      {
+        "id": "8dc262d7-9b19-46c4-8b62-302e4e209705",
+        "title": "Definir a ordem que será utilizada",
+        "blocks": [
+          {
+            "text": "Uma consulta pode devolver as linhas certas em ordens diferentes. Se a apresentação exige ordem, declare ORDER BY. Por exemplo: SELECT nome FROM cursos WHERE instituicao IS NOT NULL ORDER BY id DESC. O filtro elimina a instituição ausente; a projeção mostra nomes; a ordenação usa id decrescente, mesmo que id não apareça no resultado.\n\nASC indica ordem crescente e é o padrão; DESC indica decrescente. Empates em uma coluna exigem outra chave quando a ordem total importa, como ORDER BY instituicao ASC, id ASC. ORDER BY não elimina duplicatas: ordenação e eliminação de repetições são operações diferentes.",
+            "type": "text"
+          },
+          {
+            "rows": [
+              [
+                "1",
+                "Logica",
+                "Aurora"
+              ],
+              [
+                "2",
+                "Dados",
+                "Horizonte"
+              ],
+              [
+                "3",
+                "Algebra",
+                "Aurora"
+              ],
+              [
+                "4",
+                "Redes",
+                "NULL"
+              ]
+            ],
+            "type": "table",
+            "headers": [
+              "id",
+              "nome",
+              "instituicao"
+            ]
+          }
+        ],
+        "topicId": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+        "activity": {
+          "id": "f024c3e5-bc22-4b06-8dd8-96f4fafe30cd",
+          "kind": "application",
+          "prompt": "Na tabela, qual lista resulta de SELECT nome FROM cursos WHERE instituicao = 'Aurora' ORDER BY id DESC?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Algebra, Logica",
+              "feedback": "O filtro conserva ids 1 e 3. Em ordem decrescente de id, 3 vem antes de 1; SELECT mostra os nomes."
+            },
+            {
+              "id": "b",
+              "text": "Logica, Algebra",
+              "feedback": "São os nomes corretos, mas esta é a ordem crescente dos ids, contrária a DESC."
+            },
+            {
+              "id": "c",
+              "text": "Redes, Algebra",
+              "feedback": "O id 4 seria o primeiro em uma ordenação geral, mas sua instituição ausente não atende ao filtro."
+            }
+          ],
+          "revision": 1,
+          "knowledgeId": "aac4da20-f20a-4b2e-a5ec-8b157ac550e2",
+          "correctOptionId": "a"
+        },
+        "references": [
+          {
+            "end": 1293,
+            "exact": "# Definir a ordem que será utilizada\n\nUma consulta pode devolver as linhas certas em ordens diferentes. Se a apresentação exige ordem, declare ORDER BY. Por exemplo: SELECT nome FROM cursos WHERE instituicao IS NOT NULL ORDER BY id DESC. O filtro elimina a instituição ausente; a projeção mostra nomes; a ordenação usa id decrescente, mesmo que id não apareça no resultado.\n\nASC indica ordem crescente e é o padrão; DESC indica decrescente. Empates em uma coluna exigem outra chave quando a ordem total importa, como ORDER BY instituicao ASC, id ASC. ORDER BY não elimina duplicatas: ordenação e eliminação de repetições são operações diferentes.\n\n| id | nome | instituicao |\n| --- | --- | --- |\n| 1 | Logica | Aurora |\n| 2 | Dados | Horizonte |\n| 3 | Algebra | Aurora |\n| 4 | Redes | NULL |\n\n## Atividade\n\nNa tabela, qual lista resulta de SELECT nome FROM cursos WHERE instituicao = 'Aurora' ORDER BY id DESC?\n\n- a) Algebra, Logica\n- b) Logica, Algebra\n- c) Redes, Algebra\n\n## Resolução\n\n- a) O filtro conserva ids 1 e 3. Em ordem decrescente de id, 3 vem antes de 1; SELECT mostra os nomes.\n- b) São os nomes corretos, mas esta é a ordem crescente dos ids, contrária a DESC.\n- c) O id 4 seria o primeiro em uma ordenação geral, mas sua instituição ausente não atende ao filtro.\n\nResposta: a.",
+            "start": 0,
+            "prefix": "",
+            "suffix": "",
+            "locator": "Definir a ordem que será utilizada",
+            "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
+            "elementId": "7fb6566f-fa1f-4412-b043-d769123a0de4",
+            "sourceRevision": 4
+          }
+        ],
+        "knowledgeIds": [
+          "aac4da20-f20a-4b2e-a5ec-8b157ac550e2"
+        ],
+        "learningRevision": 1
+      },
+      {
+        "id": "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+        "title": "Aplicar uma condição a cada linha",
+        "blocks": [
+          {
+            "text": "Para obter nomes de cursos de uma instituição, combinamos projeção e seleção de linhas: SELECT nome FROM cursos WHERE instituicao = 'Horizonte'. WHERE avalia a condição por linha; ficam apenas aquelas em que o resultado é verdadeiro. SELECT conserva somente a coluna nome. O texto entre aspas simples é um valor, e instituicao é o nome da coluna.\n\nNa tabela abaixo, examine primeiro a instituição de cada linha, decida quais passam e só então projete a coluna solicitada. A sequência escrita das cláusulas não é uma instrução para percorrer manualmente a tabela.",
+            "type": "text"
+          },
+          {
+            "rows": [
+              [
+                "1",
+                "Logica",
+                "Aurora"
+              ],
+              [
+                "2",
+                "Dados",
+                "Horizonte"
+              ],
+              [
+                "3",
+                "Algebra",
+                "Aurora"
+              ],
+              [
+                "4",
+                "Redes",
+                "NULL"
+              ]
+            ],
+            "type": "table",
+            "headers": [
+              "id",
+              "nome",
+              "instituicao"
+            ]
+          }
+        ],
+        "topicId": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+        "activity": {
+          "id": "9d928919-efc2-4fb0-ac35-a6a6c2cd8a97",
+          "kind": "application",
+          "prompt": "Qual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Aurora e Aurora",
+              "feedback": "Esses valores pertencem à coluna instituicao. O filtro usa essa coluna, mas SELECT pede nome."
+            },
+            {
+              "id": "b",
+              "text": "Logica e Algebra",
+              "feedback": "As linhas 1 e 3 atendem ao filtro; projetar nome devolve Logica e Algebra. A ordem não foi especificada."
+            },
+            {
+              "id": "c",
+              "text": "Dados e Redes",
+              "feedback": "Dados pertence a Horizonte e Redes tem instituição ausente. Nenhuma dessas linhas satisfaz a igualdade com Aurora."
+            }
+          ],
+          "revision": 1,
+          "knowledgeId": "67e60407-01d1-4f3f-8ac9-e3e643f1da7b",
+          "correctOptionId": "b"
+        },
+        "references": [
+          {
+            "end": 1299,
+            "exact": "# Aplicar uma condição a cada linha\n\nPara obter nomes de cursos de uma instituição, combinamos projeção e seleção de linhas: SELECT nome FROM cursos WHERE instituicao = 'Horizonte'. WHERE avalia a condição por linha; ficam apenas aquelas em que o resultado é verdadeiro. SELECT conserva somente a coluna nome. O texto entre aspas simples é um valor, e instituicao é o nome da coluna.\n\nNa tabela abaixo, examine primeiro a instituição de cada linha, decida quais passam e só então projete a coluna solicitada. A sequência escrita das cláusulas não é uma instrução para percorrer manualmente a tabela.\n\n| id | nome | instituicao |\n| --- | --- | --- |\n| 1 | Logica | Aurora |\n| 2 | Dados | Horizonte |\n| 3 | Algebra | Aurora |\n| 4 | Redes | NULL |\n\n## Atividade\n\nQual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem?\n\n- a) Aurora e Aurora\n- b) Logica e Algebra\n- c) Dados e Redes\n\n## Resolução\n\n- a) Esses valores pertencem à coluna instituicao. O filtro usa essa coluna, mas SELECT pede nome.\n- b) As linhas 1 e 3 atendem ao filtro; projetar nome devolve Logica e Algebra. A ordem não foi especificada.\n- c) Dados pertence a Horizonte e Redes tem instituição ausente. Nenhuma dessas linhas satisfaz a igualdade com Aurora.\n\nResposta: b.",
+            "start": 0,
+            "prefix": "",
+            "suffix": "",
+            "locator": "Aplicar uma condição a cada linha",
+            "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
+            "elementId": "b14715ec-0232-411d-a70e-503bcedd5000",
+            "sourceRevision": 4
+          }
+        ],
+        "knowledgeIds": [
+          "67e60407-01d1-4f3f-8ac9-e3e643f1da7b"
+        ],
+        "learningRevision": 1
+      },
+      {
+        "id": "a02036dd-120f-4180-95a7-6a983681de85",
+        "title": "Distinguir ausência de valor de diferença",
+        "blocks": [
+          {
+            "text": "NULL representa ausência de valor; não é uma instituição chamada NULL nem uma string vazia. As comparações usuais com NULL produzem desconhecido. Como WHERE só mantém verdadeiro, instituicao <> 'Aurora' não inclui automaticamente as linhas de instituição ausente. Para testá-las, use instituicao IS NULL.\n\nAND exige duas condições verdadeiras; OR aceita pelo menos uma verdadeira. Para incluir instituições diferentes de Aurora ou ausentes, a condição é instituicao <> 'Aurora' OR instituicao IS NULL. Os parênteses tornam explícito o agrupamento quando misturamos AND e OR.",
+            "type": "text"
+          }
+        ],
+        "topicId": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+        "activity": {
+          "id": "90a24f37-07f8-41dd-8d93-d3a59e81cc12",
+          "kind": "application",
+          "prompt": "Uma linha tem instituicao NULL. Compare A: instituicao <> 'Aurora' e B: instituicao <> 'Aurora' OR instituicao IS NULL. Em quais filtros essa linha permanece?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Somente em A",
+              "feedback": "A comparação com NULL é desconhecida; sozinha, não passa por WHERE."
+            },
+            {
+              "id": "b",
+              "text": "Em A e em B",
+              "feedback": "B é verdadeiro porque IS NULL é verdadeiro. Isso não transforma A, isoladamente, em verdadeiro."
+            },
+            {
+              "id": "c",
+              "text": "Somente em B",
+              "feedback": "Em A, o resultado é desconhecido. Em B, desconhecido OR verdadeiro é verdadeiro, portanto a linha permanece."
+            }
+          ],
+          "revision": 1,
+          "knowledgeId": "5d0ca282-473d-433e-8f65-da78959776a0",
+          "correctOptionId": "c"
+        },
+        "references": [
+          {
+            "end": 1164,
+            "exact": "# Distinguir ausência de valor de diferença\n\nNULL representa ausência de valor; não é uma instituição chamada NULL nem uma string vazia. As comparações usuais com NULL produzem desconhecido. Como WHERE só mantém verdadeiro, instituicao <> 'Aurora' não inclui automaticamente as linhas de instituição ausente. Para testá-las, use instituicao IS NULL.\n\nAND exige duas condições verdadeiras; OR aceita pelo menos uma verdadeira. Para incluir instituições diferentes de Aurora ou ausentes, a condição é instituicao <> 'Aurora' OR instituicao IS NULL. Os parênteses tornam explícito o agrupamento quando misturamos AND e OR.\n\n## Atividade\n\nUma linha tem instituicao NULL. Compare A: instituicao <> 'Aurora' e B: instituicao <> 'Aurora' OR instituicao IS NULL. Em quais filtros essa linha permanece?\n\n- a) Somente em A\n- b) Em A e em B\n- c) Somente em B\n\n## Resolução\n\n- a) A comparação com NULL é desconhecida; sozinha, não passa por WHERE.\n- b) B é verdadeiro porque IS NULL é verdadeiro. Isso não transforma A, isoladamente, em verdadeiro.\n- c) Em A, o resultado é desconhecido. Em B, desconhecido OR verdadeiro é verdadeiro, portanto a linha permanece.\n\nResposta: c.",
+            "start": 0,
+            "prefix": "",
+            "suffix": "",
+            "locator": "Distinguir ausência de valor de diferença",
+            "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
+            "elementId": "88742764-9f79-4756-ad00-ce47518495e2",
+            "sourceRevision": 4
+          }
+        ],
+        "knowledgeIds": [
+          "5d0ca282-473d-433e-8f65-da78959776a0"
+        ],
+        "learningRevision": 1
+      }
+    ],
+    "courseId": "fa83bd78-17d8-4698-ac41-64bd89dabc27",
+    "metadata": {
+      "role": "Analista de Tecnologia da Informação — Sistemas",
+      "board": "FCC",
+      "notice": "Edital 01/2026",
+      "contest": "CETESB 2026",
+      "sourceIds": [
+        "a9f7e7ab-b66e-4b5f-b423-271150b2751e",
+        "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a"
+      ],
+      "discipline": "Conhecimentos Específicos — Tecnologia da Informação (Sistemas)",
+      "noticeVersion": "01/2026 + retificação 03/2026, conferidas em 28/11/2026"
+    },
+    "revision": 3,
+    "profileId": "7bfed717-88dd-4cea-951d-bb1b3e135a43",
+    "screenHashes": {
+      "2555d8a6-5498-4ff6-8e11-40cd02023f6c": "c0710bcca385b8a63fe5c04e3f6dbb53f3a6c384e211923a97f17732d9beadcf",
+      "43e876ed-85fe-41c4-9f63-c865fd05bfb0": "9d73d1ef4df464f7a73d3f4861beb8f56b4d72e87a3d93f203ec07f76748f7f4",
+      "8dc262d7-9b19-46c4-8b62-302e4e209705": "810d90e6dd6c94db27da8d0f57629787f8320b01f9d03a09ee0e1d49878aea02",
+      "94304a51-d1ee-45b1-a2b4-13ab87ac23e7": "2d3e2207a7ff47a3f23b5cb7e67dcb946c64ce942eaa4652f1f47ab236a98032",
+      "a02036dd-120f-4180-95a7-6a983681de85": "e2eb5bfb807a88c3edc2c6e5806388f72478a737f52137b3fd45d38731447a72"
+    },
+    "offlineAllowed": true,
+    "sourceRevisions": {
+      "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a": 4,
+      "a9f7e7ab-b66e-4b5f-b423-271150b2751e": 1
+    }
+  },
+  "study": {
+    "profileId": "7bfed717-88dd-4cea-951d-bb1b3e135a43",
+    "courseId": "fa83bd78-17d8-4698-ac41-64bd89dabc27",
+    "revision": 208,
+    "data": {
+      "review": {},
+      "visited": {
+        "2555d8a6-5498-4ff6-8e11-40cd02023f6c:c0710bcca385b8a63fe5c04e3f6dbb53f3a6c384e211923a97f17732d9beadcf": true,
+        "43e876ed-85fe-41c4-9f63-c865fd05bfb0:9d73d1ef4df464f7a73d3f4861beb8f56b4d72e87a3d93f203ec07f76748f7f4": true,
+        "8dc262d7-9b19-46c4-8b62-302e4e209705:810d90e6dd6c94db27da8d0f57629787f8320b01f9d03a09ee0e1d49878aea02": true,
+        "94304a51-d1ee-45b1-a2b4-13ab87ac23e7:2d3e2207a7ff47a3f23b5cb7e67dcb946c64ce942eaa4652f1f47ab236a98032": true,
+        "a02036dd-120f-4180-95a7-6a983681de85:e2eb5bfb807a88c3edc2c6e5806388f72478a737f52137b3fd45d38731447a72": true
+      },
+      "bookmarks": {
+        "94304a51-d1ee-45b1-a2b4-13ab87ac23e7": {
+          "title": "Aplicar uma condição a cada linha",
+          "topicId": "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9",
+          "revision": 3
+        }
+      },
+      "positions": {
+        "06e6fba4-d13d-4d07-aff4-e7cff6ea7cc9": {
+          "revision": 3,
+          "screenId": "8dc262d7-9b19-46c4-8b62-302e4e209705"
+        }
+      },
+      "responses": {
+        "2555d8a6-5498-4ff6-8e11-40cd02023f6c:c0710bcca385b8a63fe5c04e3f6dbb53f3a6c384e211923a97f17732d9beadcf:132c70f3-0bcb-41b2-96c7-72cea3e56caf": {
+          "correct": true,
+          "optionId": "c"
+        },
+        "8dc262d7-9b19-46c4-8b62-302e4e209705:810d90e6dd6c94db27da8d0f57629787f8320b01f9d03a09ee0e1d49878aea02:f024c3e5-bc22-4b06-8dd8-96f4fafe30cd": {
+          "correct": true,
+          "optionId": "a"
+        },
+        "94304a51-d1ee-45b1-a2b4-13ab87ac23e7:2d3e2207a7ff47a3f23b5cb7e67dcb946c64ce942eaa4652f1f47ab236a98032:9d928919-efc2-4fb0-ac35-a6a6c2cd8a97": {
+          "correct": true,
+          "optionId": "b"
+        },
+        "a02036dd-120f-4180-95a7-6a983681de85:e2eb5bfb807a88c3edc2c6e5806388f72478a737f52137b3fd45d38731447a72:90a24f37-07f8-41dd-8d93-d3a59e81cc12": {
+          "correct": true,
+          "optionId": "c"
+        }
+      }
+    }
+  },
+  "checkedAgainstDraftRevision": 2
+}

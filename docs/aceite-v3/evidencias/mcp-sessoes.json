@@ -1,0 +1,507 @@
+[
+  {
+    "at": "2026-11-28T14:47:34.586Z",
+    "kind": "local-http-mcp-oauth-not-chatgpt-host",
+    "endpoint": "http://127.0.0.1:4417/mcp",
+    "protocolVersion": "2025-11-25",
+    "serverInfo": {
+      "name": "Um",
+      "version": "0.3.0"
+    },
+    "catalogSha256": "5eb6b5a856428b10d82851a8555295595ab2034755f610658a9b7ea187dd40f2",
+    "calls": [
+      {
+        "name": "profile_create",
+        "ok": true
+      },
+      {
+        "name": "profile_create",
+        "ok": true
+      },
+      {
+        "name": "source_import",
+        "ok": true
+      },
+      {
+        "name": "source_import",
+        "ok": true
+      },
+      {
+        "name": "source_get",
+        "ok": true
+      },
+      {
+        "name": "course_create",
+        "ok": true
+      },
+      {
+        "name": "course_draft_create",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_get",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_get",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_get",
+        "ok": true
+      },
+      {
+        "name": "course_production_complete",
+        "ok": true
+      },
+      {
+        "name": "source_import",
+        "ok": true
+      },
+      {
+        "name": "source_get",
+        "ok": true
+      },
+      {
+        "name": "course_create",
+        "ok": true
+      },
+      {
+        "name": "course_draft_create",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_get",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_get",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_get",
+        "ok": true
+      },
+      {
+        "name": "course_production_complete",
+        "ok": true
+      },
+      {
+        "name": "source_import",
+        "ok": true
+      },
+      {
+        "name": "source_get",
+        "ok": true
+      },
+      {
+        "name": "course_create",
+        "ok": true
+      },
+      {
+        "name": "course_draft_create",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_get",
+        "ok": true
+      },
+      {
+        "name": "course_production_complete",
+        "ok": true
+      }
+    ],
+    "stage": "prepare"
+  },
+  {
+    "at": "2026-11-28T15:32:04.883Z",
+    "kind": "local-http-mcp-oauth-not-chatgpt-host",
+    "endpoint": "http://127.0.0.1:4417/mcp",
+    "protocolVersion": "2025-11-25",
+    "serverInfo": {
+      "name": "Um",
+      "version": "0.3.0"
+    },
+    "catalogSha256": "5eb6b5a856428b10d82851a8555295595ab2034755f610658a9b7ea187dd40f2",
+    "calls": [
+      {
+        "name": "course_draft_get",
+        "ok": true
+      },
+      {
+        "name": "course_review_read",
+        "ok": true
+      },
+      {
+        "name": "course_review_read",
+        "ok": true
+      },
+      {
+        "name": "course_review_read",
+        "ok": true
+      },
+      {
+        "name": "course_review_read",
+        "ok": true
+      },
+      {
+        "name": "source_get",
+        "ok": true
+      },
+      {
+        "name": "source_get",
+        "ok": true
+      },
+      {
+        "name": "course_draft_get",
+        "ok": true
+      },
+      {
+        "name": "course_review_read",
+        "ok": true
+      },
+      {
+        "name": "course_review_read",
+        "ok": true
+      },
+      {
+        "name": "course_review_read",
+        "ok": true
+      },
+      {
+        "name": "course_review_read",
+        "ok": true
+      },
+      {
+        "name": "source_get",
+        "ok": true
+      },
+      {
+        "name": "source_get",
+        "ok": true
+      },
+      {
+        "name": "course_draft_get",
+        "ok": true
+      },
+      {
+        "name": "course_review_read",
+        "ok": true
+      },
+      {
+        "name": "source_get",
+        "ok": true
+      },
+      {
+        "name": "source_get",
+        "ok": true
+      }
+    ],
+    "stage": "read"
+  },
+  {
+    "at": "2026-11-28T14:58:11.864Z",
+    "kind": "local-http-mcp-oauth-not-chatgpt-host",
+    "endpoint": "http://127.0.0.1:4417/mcp",
+    "protocolVersion": "2025-11-25",
+    "serverInfo": {
+      "name": "Um",
+      "version": "0.3.0"
+    },
+    "catalogSha256": "5eb6b5a856428b10d82851a8555295595ab2034755f610658a9b7ea187dd40f2",
+    "calls": [
+      {
+        "name": "course_inspect",
+        "ok": true
+      },
+      {
+        "name": "course_publish",
+        "ok": false,
+        "code": "REVIEW_REQUIRED"
+      },
+      {
+        "name": "course_inspect",
+        "ok": true
+      },
+      {
+        "name": "course_publish",
+        "ok": false,
+        "code": "REVIEW_REQUIRED"
+      },
+      {
+        "name": "course_inspect",
+        "ok": true
+      },
+      {
+        "name": "course_publish",
+        "ok": false,
+        "code": "REVIEW_REQUIRED"
+      }
+    ],
+    "stage": "inspect-blocked"
+  },
+  {
+    "at": "2026-11-28T15:02:52.027Z",
+    "kind": "local-http-mcp-oauth-not-chatgpt-host",
+    "endpoint": "http://127.0.0.1:4417/mcp",
+    "protocolVersion": "2025-11-25",
+    "serverInfo": {
+      "name": "Um",
+      "version": "0.3.0"
+    },
+    "catalogSha256": "5eb6b5a856428b10d82851a8555295595ab2034755f610658a9b7ea187dd40f2",
+    "calls": [
+      {
+        "name": "source_get",
+        "ok": true
+      },
+      {
+        "name": "source_revise",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_production_complete",
+        "ok": true
+      },
+      {
+        "name": "source_get",
+        "ok": true
+      },
+      {
+        "name": "source_revise",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_production_complete",
+        "ok": true
+      },
+      {
+        "name": "source_get",
+        "ok": true
+      },
+      {
+        "name": "source_revise",
+        "ok": true
+      },
+      {
+        "name": "course_draft_save",
+        "ok": true
+      },
+      {
+        "name": "course_production_complete",
+        "ok": true
+      }
+    ],
+    "stage": "correct"
+  },
+  {
+    "at": "2026-11-28T15:32:41.587Z",
+    "kind": "local-http-mcp-oauth-not-chatgpt-host",
+    "endpoint": "http://127.0.0.1:4417/mcp",
+    "protocolVersion": "2025-11-25",
+    "serverInfo": {
+      "name": "Um",
+      "version": "0.3.0"
+    },
+    "catalogSha256": "5eb6b5a856428b10d82851a8555295595ab2034755f610658a9b7ea187dd40f2",
+    "calls": [
+      {
+        "name": "course_inspect",
+        "ok": true
+      },
+      {
+        "name": "course_publish",
+        "ok": true
+      },
+      {
+        "name": "course_publish",
+        "ok": true
+      },
+      {
+        "name": "course_inspect",
+        "ok": true
+      },
+      {
+        "name": "course_publish",
+        "ok": true
+      },
+      {
+        "name": "course_publish",
+        "ok": true
+      },
+      {
+        "name": "course_inspect",
+        "ok": true
+      },
+      {
+        "name": "course_publish",
+        "ok": true
+      },
+      {
+        "name": "course_publish",
+        "ok": true
+      }
+    ],
+    "stage": "publish"
+  },
+  {
+    "at": "2026-11-28T15:31:58.910Z",
+    "kind": "local-http-mcp-oauth-not-chatgpt-host",
+    "endpoint": "http://127.0.0.1:4417/mcp",
+    "protocolVersion": "2025-11-25",
+    "serverInfo": {
+      "name": "Um",
+      "version": "0.3.0"
+    },
+    "catalogSha256": "5eb6b5a856428b10d82851a8555295595ab2034755f610658a9b7ea187dd40f2",
+    "calls": [
+      {
+        "name": "course_get",
+        "ok": true
+      },
+      {
+        "name": "course_draft_create",
+        "ok": true
+      },
+      {
+        "name": "course_production_complete",
+        "ok": true
+      },
+      {
+        "name": "course_get",
+        "ok": true
+      },
+      {
+        "name": "course_get",
+        "ok": true
+      },
+      {
+        "name": "course_draft_create",
+        "ok": true
+      },
+      {
+        "name": "course_production_complete",
+        "ok": true
+      },
+      {
+        "name": "course_get",
+        "ok": true
+      },
+      {
+        "name": "course_get",
+        "ok": true
+      },
+      {
+        "name": "course_draft_create",
+        "ok": true
+      },
+      {
+        "name": "course_production_complete",
+        "ok": true
+      },
+      {
+        "name": "course_get",
+        "ok": true
+      }
+    ],
+    "stage": "refresh-prompts"
+  },
+  {
+    "at": "2026-11-28T16:19:59.211Z",
+    "kind": "local-http-mcp-oauth-not-chatgpt-host",
+    "endpoint": "http://127.0.0.1:4417/mcp",
+    "protocolVersion": "2025-11-25",
+    "serverInfo": {
+      "name": "Um",
+      "version": "0.3.0"
+    },
+    "catalogSha256": "5eb6b5a856428b10d82851a8555295595ab2034755f610658a9b7ea187dd40f2",
+    "calls": [
+      {
+        "name": "course_get",
+        "ok": true
+      },
+      {
+        "name": "course_study_get",
+        "ok": true
+      },
+      {
+        "name": "course_get",
+        "ok": true
+      },
+      {
+        "name": "course_study_get",
+        "ok": true
+      },
+      {
+        "name": "course_get",
+        "ok": true
+      },
+      {
+        "name": "course_study_get",
+        "ok": true
+      }
+    ],
+    "stage": "verify"
+  }
+]

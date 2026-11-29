@@ -1,0 +1,20 @@
+
+> um@0.3.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 173 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                            0.80 kB │ gzip:   0.45 kB
+dist/assets/preload-helper-CWf_ClIQ.css    5.35 kB │ gzip:   1.70 kB
+dist/assets/reader-view-C7wciCbQ.css       8.64 kB │ gzip:   2.16 kB
+dist/assets/main-A7d88nVa.css             24.05 kB │ gzip:   4.91 kB
+dist/assets/preload-helper-BMgAjqhe.js     1.52 kB │ gzip:   0.80 kB
+dist/assets/index-47N910rX.js              1.53 kB │ gzip:   0.87 kB
+dist/assets/dom-BZh76fPZ.js               20.74 kB │ gzip:   3.69 kB
+dist/assets/reader-view-DycrsnVh.js       68.70 kB │ gzip:  19.15 kB
+dist/assets/main-CZvz2adQ.js             435.67 kB │ gzip: 121.81 kB
+
+✓ built in 445ms

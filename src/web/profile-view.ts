@@ -491,7 +491,7 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
     clearCardError(profile.id);
 
     try {
-      const response = await mutate('profile_update', {operationId: id, profileId: profile.id, fields: changed});
+      const response = await mutate('profile_update', {operationId: id, profileId: profile.id, expectedRevision: profile.revision, fields: changed});
       if (controller.signal.aborted) return;
       if (!receiptConfirmed(response, id)) throw new Error('O serviço não confirmou as alterações. Tente novamente.');
       const result = receiptResult(response);

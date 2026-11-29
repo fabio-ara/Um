@@ -1,0 +1,11 @@
+✔ revisão independente: RLS de convite, criação concorrente e curso fora do perfil são conferidos no banco real (1156.8631ms)
+✔ questionário independente: ramos finitos, CAS, descarte de resposta oculta e origem real (529.9017ms)
+✔ resposta concorrente não usa revisão superada; edição e rascunho disputam o mesmo perfil (668.0993ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5525.1084

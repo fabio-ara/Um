@@ -1,0 +1,149 @@
+✔ MCP administrável: convites, catálogos paginados, metadados históricos e exclusão protegida (7912.1169ms)
+✔ codePoints usa pontos de código, preserva RTL e não normaliza (6.5644ms)
+✔ utf16ToCodePoint e codePointToUtf16 são inversas e rejeitam meio de surrogate (1.8218ms)
+✔ validateAnchor valida identidade, revisão, bloco, intervalo, exact e contexto (2.1984ms)
+✔ validateAnchor usa offsets em pontos de código e não mistura traduções (1.1327ms)
+✔ selectionMatches exige mesma fonte/revisão/bloco e preserva ambiguidades (12.0935ms)
+✔ reanchor valida a mesma revisão e não aceita sucesso cego (2.4806ms)
+✔ reanchor encontra correspondência única contextual na nova revisão (2.2609ms)
+✔ reanchor usa contexto único, mas preserva a âncora em ambiguidade ou ausência (3.3335ms)
+✔ reanchor não normaliza diacríticos (4.5732ms)
+✔ validateLinks verifica todos os destinos, várias fontes e tipos declarados (3.3075ms)
+✔ local auth proxy validates the normalized destination and preserves token queries (4.7036ms)
+✔ lotes persistidos: retomada, conflito, inspeção, publicação atômica e revogação (12442.1012ms)
+✔ rebase preserva itens, invalida inspeção e publicação direta não contorna a preparação (8939.6239ms)
+✔ fonte adquirida, deduplicação isolada, blocos e revisão histórica autorizados (2751.9737ms)
+✔ direitos distinguem leitura online, original restrito e material de uso privado (2696.6384ms)
+✔ primeira tomada, rascunho, envio idempotente e retomada independente por participante (3878.9618ms)
+✔ catálogo efetivo isolado e fusão transacional redirecionam obras sem mudar texto-fonte (3895.9313ms)
+✔ formatação segura, representações e conteúdo malicioso (3.9875ms)
+✔ prompts persistidos têm o texto exato e hash dos bytes; snapshot inconsistente impede produção (2796.4246ms)
+✔ curso integral: releitura, parecer, correção, publicação, histórico e atualização atômica (12104.0769ms)
+✔ código sem conta: escopo, respostas reais, recibos, revogação e transferência (8787.1107ms)
+✔ prompts versionados, campos removíveis e isolamento entre perfis (6164.9625ms)
+✔ correção, fontes alteradas, abandono e exclusão mantêm o alcance e rejeitam inspeção antiga (10137.9878ms)
+﹣ demonstração publicada conserva fontes/âncoras, dois perfis distintos e tema com duas obras (1.9151ms) # SKIP
+✔ hosted gateway prefix preserves OAuth query, authorization and POST body (59.9047ms)
+✔ edge adapter does not accept sibling, encoded separator or prefix-confusion paths (1.5127ms)
+✔ validateChoice aceita escolha coerente e não inventa revisão humana (10.1468ms)
+✔ validateChoice recusa alternativas, enunciados, feedback, perfil e fontes inválidos (6.8162ms)
+✔ makeAttempt avalia deterministicamente e preserva snapshot profundo (3.5885ms)
+✔ makeAttempt devolve feedback imediato da alternativa escolhida e recusa perfil/opção (2.2083ms)
+✔ repeatChoices mantém ordem de position e não mistura perfis (5.5583ms)
+✔ repeatChoices usa a última tentativa de cada questão e conserva erros de outras rodadas (2.8816ms)
+✔ questão corrigida não reclassifica snapshot antigo e nova revisão pode ser oferecida (9.0426ms)
+✔ Q1/Q2: resolver apenas Q1 mantém Q2, sem duplicar erros e sem apagar tentativas (3.9868ms)
+✔ repeatChoices ignora tentativas de outro perfil e devolve tudo quando errorsOnly é falso (0.8667ms)
+✔ validateBundle aceita bundle comum e pessoal válidos sem mutar (14.7272ms)
+✔ validateBundle recusa padrão com choice de perfil, Resource pessoal, sem units ou coverage (2.2341ms)
+✔ validateBundle exige profileId, baseRevision e units vazias no pessoal (2.0895ms)
+✔ validateBundle confere destinos de coverage e alvos das choices (6.3302ms)
+✔ validateBundle exige fonte, alvo, finalidade, conteúdo e tipo textual existente (5.3925ms)
+✔ validateBundle só publica com inspeção ai concluída e sem achados (1.5638ms)
+✔ effectiveCatalog preserva override quando o comum atualiza e separa kinds (1.8864ms)
+✔ effectiveCatalog omite disabled, recusa mudança de kind e clona a saída (1.4005ms)
+✔ orçamento é por percurso: ramos mutuamente exclusivos não somam (7.1092ms)
+✔ mudança anterior recalcula visibilidade e ramo oculto não aciona descendente (7.1853ms)
+✔ pergunta obrigatória oculta não é exigida e resposta inválida oculta é ignorada (2.5193ms)
+✔ texto livre é opcional, só usa presença e permanece dado inerte (1.1717ms)
+✔ múltipla seleção usa pertencimento, não igualdade de array (3.6138ms)
+✔ showWhen recusa referências futuras e autorreferências (4.6017ms)
+✔ ids de pergunta e de opção são únicos no escopo correto (1.2928ms)
+✔ equals, in e present têm forma e valores verificáveis (3.3124ms)
+✔ orçamento excessivo é detectado e o padrão de produto é seis (13.3853ms)
+✔ limites de maxQuestions, total de perguntas e familiarityReferences (2.0531ms)
+✔ submissão exige só obrigatórias visíveis, aceita recusa e rejeita resposta ativa inválida (0.743ms)
+✔ HTTP parses a valid authenticated JSON body and preserves source bytes (1274.4232ms)
+✔ convite real, campos parciais e revogação imediata com RLS (3130.4874ms)
+✔ resposta perdida após commit recupera recibo e rejeita intenção diferente (1003.5993ms)
+✔ sessão revogada é negada apesar de JWT previamente válido (521.445ms)
+▶ filterLibrary
+  ✔ combina OR na dimensão, AND entre dimensões e busca sem acento (33.7775ms)
+  ✔ filtra idioma, datas inclusivas sem inventar ausentes e pagina até 100 (4.2684ms)
+✔ filterLibrary (40.4393ms)
+▶ documentedLocations
+  ✔ retorna apenas locais geográficos válidos com evidência e papéis distintos (1.1474ms)
+✔ documentedLocations (1.4821ms)
+▶ graphPage
+  ✔ inclui arestas incidentes, retorna extremos da página e legenda real (1.5874ms)
+✔ graphPage (1.938ms)
+▶ renameLabel
+  ✔ conserva rótulo anterior como alias sem mudar id ou outros idiomas (1.4231ms)
+✔ renameLabel (2.2705ms)
+▶ mergeEntities
+  ✔ funde, redireciona referências em todas as entidades e não muta a entrada (3.3606ms)
+  ✔ recusa alvo dentro das origens e espécies diferentes (0.7357ms)
+✔ mergeEntities (4.8ms)
+▶ splitEntity
+  ✔ distribui referências somente com destinos explícitos e guarda a origem (1.8037ms)
+  ✔ recusa dependência ou substituto sem escolha, id existente ou espécie diferente (1.3359ms)
+✔ splitEntity (3.6647ms)
+✔ o catálogo MCP não exporta padrões dependentes de flags Unicode ausentes no JSON Schema (506.9578ms)
+✔ parâmetros conservam nomes Unicode, JSON arbitrário e rejeitam nomes reservados ou inválidos (32.0883ms)
+✔ OAuth isolado liga consentimento, PKCE, recurso, limites de leitura e revogação sem reativar tokens antigos (2579.8273ms)
+✔ renovação rota credenciais, reduz escopo e detecta reutilização; negação não emite código (2165.6886ms)
+✔ parâmetros por alcance preservam intenção, requisitos, isolamento e revisão aplicada (21347.4391ms)
+✔ PED-F01/F02: tabela verdade e contraexemplo da afirmação do consequente (4.0666ms)
+✔ PED-F06: executar consulta da fixture no PostgreSQL e conferir projeção/filtro sem ordem implícita (205.5197ms)
+✔ PED-F11/F12: operações concretas LIFO e contraexemplo à retirada do mais antigo (1.4049ms)
+✔ configuração pública rejeita segredos e JWT de serviço (3.141ms)
+✔ padrão estável, duas tomadas pessoais, publicação atômica, snapshot e colaboração (16505.2347ms)
+✔ revisão independente: RLS de convite, criação concorrente e curso fora do perfil são conferidos no banco real (4276.1916ms)
+✔ questionário independente: ramos finitos, CAS, descarte de resposta oculta e origem real (2310.0106ms)
+✔ resposta concorrente não usa revisão superada; edição e rascunho disputam o mesmo perfil (1324.5405ms)
+✔ exclusão pessoal nega acesso imediatamente e retoma remoção física sem apagar arquivo comum (6078.8636ms)
+✔ dois perfis próprios e um terceiro: contexto separa declaração, diagnóstico e percurso; exclusão tem alcance explícito (8103.0955ms)
+✔ falha na ativação reverte edição e recibo; leitor paralelo vê somente publicação completa (8846.4606ms)
+✔ remoção e substituição localizadas mantêm histórico sem transferir progresso a conteúdo novo (3047.9077ms)
+✔ parecer exige cada tela, vínculo e fonte; recibo antigo não prova leitura da nova revisão (1982.953ms)
+✔ Q1/Q2 distintos, nova rodada e edições preservam pendências pertinentes e progresso real (3481.3059ms)
+✔ relato do administrador não pode forjar titular por API ou SQL; campos removidos perdem procedência (641.5454ms)
+✔ edição concorrente dos metadados não publica um retrato anterior à aquisição do bloqueio (1195.5479ms)
+✖ índices preservam revisão e ACL, localizam bloco e leem página sem arquivo integral (14074.7118ms)
+✔ direitos atuais limitam arquivos e manifesto histórico; fonte de complemento oculto continua protegida (7374.7709ms)
+✔ detach concorrente com publicação não deixa manifesto fora do alcance (2023.6317ms)
+✔ revisão de fonte e publicação usam a mesma ordem de bloqueios (1863.123ms)
+✔ recibo de importação precede transferência, aceita URL temporária renovada e rejeita intenção diferente (808.5509ms)
+﹣ Storage real separa leitura de remoção, preserva comum e limpa órfãos com confirmação física (1.4134ms) # SKIP
+✔ clock excludes hidden, unfocused, suspended and anomalous intervals (5.2163ms)
+✔ remaining estimate uses observed principal reading, excludes practice, and needs evidence (0.8653ms)
+✔ transferência: recusa, falha antes do commit e repetição não separam identidade e permissões (3229.7899ms)
+✔ códigos expiram e revogam; canários pessoais e segredos não entram em recibos persistidos (1612.7165ms)
+ℹ tests 99
+ℹ suites 6
+ℹ pass 96
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 62885.5677
+
+✖ failing tests:
+
+test at tests\source-pages.integration.test.ts:1:370
+✖ índices preservam revisão e ACL, localizam bloco e leem página sem arquivo integral (14074.7118ms)
+  error: canceling statement due to statement timeout
+      at C:\Users\008031\Documents\Um\node_modules\pg\lib\client.js:545:17
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async transaction (C:\Users\008031\Documents\Um\.local\final-candidate\src\db.ts:31:20)
+      at async TestContext.<anonymous> (C:\Users\008031\Documents\Um\.local\final-candidate\tests\source-pages.integration.test.ts:17:16)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    length: 236,
+    severity: 'ERROR',
+    code: '57014',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: 'SQL function "profile_admin" during startup\nSQL function "course_access" statement 1\nSQL function "source_access" statement 1',
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'postgres.c',
+    line: '3406',
+    routine: 'ProcessInterrupts'
+  }

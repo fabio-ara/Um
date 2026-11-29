@@ -1,0 +1,698 @@
+{
+  "at": "2026-11-29T03:24:27.307Z",
+  "kind": "Chrome real, pilotos sintéticos locais",
+  "screens": [
+    {
+      "course": 0,
+      "screenId": "92db673f-ed44-4632-a0aa-1fa47cc1c21c",
+      "hash": "b6996d6b2f74ea86a7fa993bc4e4399a3ef97552d0e8062cf33783c35d08bc09",
+      "title": "Uma condição elimina possibilidades",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "7544edb7-9a0d-45ed-a877-06b8c86e33a9",
+      "hash": "3a1ee914f592a8ec6b935ea4783a54f39f978cc26c84037ebe844e9dec0262b6",
+      "title": "Cruzar pistas sem inventar relações",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "dfe0cd8b-2305-4a3e-bd65-5c28db2a46e6",
+      "hash": "fb64e0a4a444723c94cadd4d23779875bc5f09b5ee86bd98c8d307f8ba009a7f",
+      "title": "Possível, necessário e impossível",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 0,
+      "screenId": "60f399c7-f2d0-480f-a79c-40d88d00df99",
+      "hash": "604868d808885374ba747fbddca8ace01313488db11165c704d2e563e2c03f97",
+      "title": "O que pode ser verdadeiro ou falso",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "59c1d6a5-1aef-4ad7-9f82-67fe0c49a07b",
+      "hash": "00a0d0b26606e862526d34a3e97acd325c6c23b64cd83bdffc7bbf7c0edb2fd1",
+      "title": "Duas exigências ou pelo menos uma",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "10bcd6d9-7a48-4814-b60d-354a28c350a9",
+      "hash": "692427022b160aeac79caa6da7479808b066d17e0d3cd4039f2495fd7835a9bd",
+      "title": "Negar a afirmação inteira",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "b731e51e-7b81-4c55-94fb-45e9a8dae835",
+      "hash": "c3854b2af4ec5cc72407a9e174499eebef81af2e739cb00502a371c74d71198c",
+      "title": "Todos, algum e nenhum",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 0,
+      "screenId": "e84cedc0-e6d3-4acc-aa02-110cc9cf6433",
+      "hash": "32c66ee76ebd9c90bc165ef66de6314049f8aee0ce4a4f2b97068cc601c4cdb1",
+      "title": "O compromisso de uma regra condicional",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "85157ca5-9276-4510-bf4f-74bf4ea31b78",
+      "hash": "d7eda594abcc907002201a4806954fcdd74ecbd1d0d28426670556117f907f01",
+      "title": "O que basta e o que é exigido",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "f974bac1-bc3f-416d-a18f-b34f25c7a87e",
+      "hash": "55171b15ec80911bbc0b0059d18a02135cf5f37ea566d7bbb996df64e69f4f4b",
+      "title": "Inverter e negar preserva a regra",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "5b337782-e0ca-4512-86b9-6b22560f9b5f",
+      "hash": "d45ab7134d84b07bad28de370b378a66a911eac8e4d13c55e25b588e512cf296",
+      "title": "Reconhecer a situação incompatível",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 0,
+      "screenId": "81b46535-dc03-43ff-a39a-6de9bc635b98",
+      "hash": "1f436c0038f487efaa62538b29684d5336fb4ff72ab0ab141f471038895eea1b",
+      "title": "Concluir sem dar um salto",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "7d6dc3b4-424c-4ac5-931e-89c55d66fcd5",
+      "hash": "a639de7540da9e0d81b92e9e954de7b5d70bfc5e9e0a513f9ffcd0936664ebcb",
+      "title": "Encadear regras e testar conclusões",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 0,
+      "screenId": "26c4c7cf-eedd-4733-b6bb-6d1c90a0c2f5",
+      "hash": "2155226cdc3a3717385b1301a15b563d3ad97bebdabea70ef1bfd7ea9a29a339",
+      "title": "Pertencer e estar contido",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "beb03a2f-ebfa-4f2b-9ee9-1d3a80358bb9",
+      "hash": "1c9a3b50c7a3c01de99e786c89c59549655c5d936f62a24a68b804fd1a48b440",
+      "title": "Escolher o critério de uma classificação",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "03336344-c9d1-4563-9651-af064bff96ba",
+      "hash": "e5152fd267af1e1d857fda6de705b94b83a7800986ccf4ed3b909315a30d297a",
+      "title": "Testar o critério com um contraexemplo",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 0,
+      "screenId": "3f4627dc-7acf-4983-a5f0-9d0753537c73",
+      "hash": "52c5cce20fd57c9969da39d06b11138b85bc755ceb4a11753de5409bf0c48997",
+      "title": "Evitar contar duas vezes",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "d0d8fcf4-c169-4ce3-b8f4-2355349c515b",
+      "hash": "822df5c34b18289bd7d2fb4fbf053fcaf2f89377930ebe9bd8c3427cfbba82d3",
+      "title": "Transformar relações em equações",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "460d9b62-42e9-4d40-b91e-45cdd1940e47",
+      "hash": "6b941b93761d770d34c34559123930ca9ceb44858d56ecf2309118fbcd702c82",
+      "title": "Comparar taxas com a mesma base",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "d1593f39-1e69-42a5-a337-3231d38474fd",
+      "hash": "92c8bf3c3086154b923764e1a7b9080e85dd7e401ff3b966f54abd3a3cafecb3",
+      "title": "A porcentagem depende do total",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 0,
+      "screenId": "869a8e72-b011-454e-ac69-39a019d37977",
+      "hash": "91e41b6f13db336363f87501389beb35648851f7d87485e56836ef69dc9fbc85",
+      "title": "Contar escolhas em etapas",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "647a7220-e182-426f-ae24-3e139b41c7c4",
+      "hash": "040d87d4334dc80d70c780525ff2f992e971e40fb9370c91e47d4f6504ff57eb",
+      "title": "Contar primeiro sem restrição",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 0,
+      "screenId": "d4aed589-6dc1-4ae5-8655-be65e251c88c",
+      "hash": "aea8aa6dee0abff3bd31f3815f42c86c9f4e53bf795715a07cd6643b3a8ec717",
+      "title": "Comparar termos e diferenças",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "2afd3271-eef3-4f8c-b0ed-19871892b3e7",
+      "hash": "eab3e0cfb3c2af38b676668ce24617411d0a2a63baa4e9e0945424f635e3fec5",
+      "title": "Separar padrões intercalados",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 0,
+      "screenId": "8b3c4e67-bad4-4bbc-9ba7-21c96ef25be4",
+      "hash": "0f33fa30fa972f27dfe787193c746e63a13fd5177bb81bc0704c834bcf8991b3",
+      "title": "Escolher um referencial espacial",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "dff1afa7-286d-4682-b3ad-6b5d388bc4e5",
+      "hash": "0a5e8dc6803103de97507d753968a3cc650d50ee143b490bf1629bcefbe099a6",
+      "title": "Separar posição de percurso",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 0,
+      "screenId": "cc5fa51a-ee3b-4eb6-b1ba-0162cba28029",
+      "hash": "68cb0ba5e9e08309ec1ee4795f5e6fbd4e3debc973f6e2333d36bc5bcefafd25",
+      "title": "Distinguir rotação de reflexão",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "155b0832-d068-44c8-8da3-20bed502210d",
+      "hash": "1f3c4d936e46e82fc3e1424c1f32859c55b25b3443cd154dfd35619ce92b72ec",
+      "title": "Compor giro e espelhamento por coordenadas",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 0,
+      "screenId": "07a9fe93-8fa7-46c4-af82-98eff8c1834f",
+      "hash": "dbea3b8dbb6891901047b4541b1a74cd170f87653bfd50488ce70f5fc4a03ab3",
+      "title": "Ordenar eventos e medir intervalos",
+      "feedback": "no activity"
+    },
+    {
+      "course": 0,
+      "screenId": "b982bb52-2529-4952-89b3-e134cf57e463",
+      "hash": "bfdf50d64e013edbad867ad13c9a7afd70ec75f4e8c378561c9c92087ab2f0e5",
+      "title": "Usar ciclos sem recontar tudo",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 0,
+      "screenId": "cf942242-8c2b-4d63-bec0-846c6bae1bdd",
+      "hash": "d05aef6d398035852f43057926efeb03f90f1ed4b83c40957d3faca2e6f25ef5",
+      "title": "Conferir todas as condições",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 2,
+      "screenId": "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+      "hash": "bd71cc76805e6f3dbb1e25b1c52be9b7bf75249dfa5097bc53f00d5605cc6856",
+      "title": "A tabela e a pergunta",
+      "feedback": "no activity"
+    },
+    {
+      "course": 2,
+      "screenId": "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+      "hash": "e3c8d60f019fffa2e9d9261ef47a64fb8699dba63bb77517844a42c9a577505c",
+      "title": "Aplicar uma condição a cada linha",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 2,
+      "screenId": "a02036dd-120f-4180-95a7-6a983681de85",
+      "hash": "d187863a4dd6fb8f71bb489c5f3a583b2bd567c052dc68f65637886fa9ce8a28",
+      "title": "Distinguir ausência de valor de diferença",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 2,
+      "screenId": "8dc262d7-9b19-46c4-8b62-302e4e209705",
+      "hash": "9084744439e18285af9277b41c7e774870d4ff6162b5a686daeb7e209325d3c3",
+      "title": "Definir a ordem que será utilizada",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 2,
+      "screenId": "2555d8a6-5498-4ff6-8e11-40cd02023f6c",
+      "hash": "4806103407d30170bddce8c11ce730e53f467f7106ff81aca552e493d624d18f",
+      "title": "Retomar uma ideia",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "bf9fd2f4-4445-406d-8b96-37cb53a90653",
+      "hash": "bf86a25f390081d965df53639bb9de3baa4fcb2559e35fa9754284be67081497",
+      "title": "O que pode ser verdadeiro ou falso",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "e3ef8a71-45b3-4554-8990-f6ee043f4b57",
+      "hash": "d1a0cf102ea6f3759421fcab7c5f3beb9493f986020b6abf8c2d9b7cc64fed3c",
+      "title": "Duas exigências ou pelo menos uma",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "c7d68dc0-56da-4e4e-8da6-ac69992cedff",
+      "hash": "3253f78b19421e44d834888e94c3ae45c6a8d485a00ae165dd9b08a3d5b05852",
+      "title": "Negar a afirmação inteira",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "e044077d-f366-43d2-b23b-c68f1184a261",
+      "hash": "fe8b4acaefdef02706003ae78fb79828105cf4199acc9cfdfc29afb018a8260f",
+      "title": "Relacionar estados sem confundir com execução",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "c21fc392-132e-437f-86f3-e80f8d4f2549",
+      "hash": "9675d1062fcb53ee856341b4a38748dd0830e8ceb79bb993cafbbdae956f9e4c",
+      "title": "O que basta e o que é exigido",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "ff3ac8db-2d0a-4cc9-bcaa-80dc999ce6a4",
+      "hash": "5eb364ae24be8764476c7adfd304bc191e6d8e755542058e66e8964ce49392e1",
+      "title": "Inverter e negar preserva a regra",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "cc9884d2-88ba-440d-8384-5dcc9aeba425",
+      "hash": "9d679cb48cb1de910f2f0d937b2f78c1350eb253da967cc843d9ffa918f856ab",
+      "title": "Reconhecer a situação incompatível",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "8cda2cfc-3fbe-4c4c-bb6d-23ed84844beb",
+      "hash": "6908b80b91ac1d5faa1819ec7b1e7fb3537171e15b0bdb3d17c104afd3eb4ed2",
+      "title": "Concluir sem dar um salto",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "2cf253bb-9e28-4fa0-96e1-614aafe87928",
+      "hash": "c2f99945ece7328d6fa006f1b3471e39a2a001adbfec4c603b2322e3ae303949",
+      "title": "Encadear regras e testar conclusões",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "db7a5acf-1c2a-4e83-915e-91ef39700173",
+      "hash": "667d9f8db7ab23f758d26efddc4b8a9cc5ea80e72ab3a7c30407096398a06417",
+      "title": "Pertencer e estar contido",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "ea3af1dc-ca68-4e6e-a0aa-412326051b99",
+      "hash": "9b4c301879271bed0e089a112dc4ac00ea338106ceaed05e4d2783432d529a2f",
+      "title": "Uma regra para todos não cria um caso",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "cd383b1d-fd77-45fa-b907-dd4ca4be4409",
+      "hash": "a9dc1f8dd9c4b533b88b810b86e2b3ecd96fee1a433963d2318d02ecfc200171",
+      "title": "Reduzir a busca pelas restrições",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "ebc502aa-9ccb-4614-bbd0-63ac4d1a5e4f",
+      "hash": "3040afb33063a902a6ee79708a5d390376b1a7c712f3315905381f06c4a40b0e",
+      "title": "Cruzar pistas sem inventar relações",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "733c2d4e-b423-469a-aa4a-c58947dde21a",
+      "hash": "ebfd69bef0d28ca761f582570da8adee11c4709cb7d0d13d39c6e7ebad313429",
+      "title": "Distinguir um exemplo de uma garantia",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "725c6ce2-93d6-433d-98c2-381c8d2653ba",
+      "hash": "cf41524bc54cb6026c9ae4b186528a860adee89d1e7ba24a21eb1445408ea5a1",
+      "title": "Escolher o critério de uma classificação",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "9c3b3c6f-dbcb-46ef-841b-8c1b130708a5",
+      "hash": "70035be3f1974caa7029b29ff0f48fd53b003ec8a49d869e852fea12e9e90568",
+      "title": "Testar o critério com um contraexemplo",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "b49fea66-f779-4ac2-b746-45d779150a10",
+      "hash": "7e720d3a44644afa4094f5cf1a153a22837c18bbb963a11e611e5ebb48023c17",
+      "title": "Evitar contar duas vezes",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "68832e02-f16e-4bc2-8b86-92f026cc2e77",
+      "hash": "35db377d38ef440c093343b62b6ee0b2e49f188bc3fc93b1d66d52cc5d3e19e4",
+      "title": "Representar quantidades antes e depois",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "814e7254-e121-47d9-91bc-5f4f9ec7f13f",
+      "hash": "6b91bdf924011039304df18bdd29b56ba845cca96edd09006e03964fb0177db6",
+      "title": "Comparar taxas com a mesma base",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "d80719e1-b54d-43a3-8a78-d740fe9f3c30",
+      "hash": "d3170ce1e379758ca1ddd4e446f5473a46169f656d87f340629ec0a7c8bdcfdc",
+      "title": "A porcentagem depende do total",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "98c4d60d-7381-40aa-a99d-3318961a8b18",
+      "hash": "2fb1fb16c9b2f064a7f0afc2086e4839dcd50374682971e302944f11bcf6e64a",
+      "title": "Contar escolhas em etapas",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "f2861340-5078-4067-9c5f-c61c0ff3f4fe",
+      "hash": "45675bcaa9c73fa03aa78e7c3f1f1a18d347273ef8f2645be9772e5316725847",
+      "title": "Contar primeiro sem restrição",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "ac55b088-3c38-43f0-8700-de7ff9db8715",
+      "hash": "082782dfa735119d10a4ec0e6bcf27e6b74e3a8b435313cc1a3bd6da3b72e18c",
+      "title": "Relacionar a atualização à posição do termo",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "24cae6f2-e907-407f-b325-3f1f14a0ae0f",
+      "hash": "52ab08197c63d8a4bcbed729fbaaf091a97e3b3f8fb5dbb18bab9609d88928a5",
+      "title": "Distinguir posições intercaladas de operações alternadas",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "79f106e9-fb0c-45b7-8b95-17085d8b8881",
+      "hash": "839c6ce4f33bf27ed64b2160b8dbed8ef76c47169ce5b68f3376058467822ba1",
+      "title": "Escolher um referencial espacial",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "8142e89d-a642-46ad-813e-baa87d911a24",
+      "hash": "ad4cbda1ec72d1b419443b297fde8269d1fcd46559d38039df469c0df037946d",
+      "title": "Separar posição de percurso",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "aaf7c1d7-0b5b-4b30-b54c-56631bad2e18",
+      "hash": "8241aedd839d7f72a97afc2cce6ada88755eba45a547c0e7efaed04aca73e950",
+      "title": "Distinguir rotação de reflexão",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "0bdc03f4-3d16-469b-956e-41485ab36aba",
+      "hash": "0d24cd142a2e3983760c3b96d9a625e473c57e0013a81316a16d18bd35654f90",
+      "title": "Compor giro e espelhamento por coordenadas",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "5b1d0a33-a92d-4ee9-858d-5a5536873923",
+      "hash": "115af38ec6b948e6dde1c8e588254285027557989effb6cc794da14ed7771f4f",
+      "title": "Ordenar eventos e medir intervalos",
+      "feedback": "no activity"
+    },
+    {
+      "course": 1,
+      "screenId": "8e633b51-83f6-49f5-8569-a909333d0378",
+      "hash": "551f77d34e5d07a5a321724ae2802171012181e8792e3f4ae5148632a6898b7e",
+      "title": "Usar ciclos sem recontar tudo",
+      "feedback": "all alternatives"
+    },
+    {
+      "course": 1,
+      "screenId": "78f8a294-d699-428d-8bb7-953c479c703e",
+      "hash": "537509422235abd4172d879e85b23bcd4563fc59cbe21fd299165dc536738bae",
+      "title": "Conferir ordem, valores e horários juntos",
+      "feedback": "all alternatives"
+    }
+  ],
+  "geometry": [
+    {
+      "width": 320,
+      "base": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 320,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 320,
+          "height": 64
+        }
+      },
+      "after": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 320,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 320,
+          "height": 64
+        }
+      }
+    },
+    {
+      "width": 360,
+      "base": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 360,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 360,
+          "height": 64
+        }
+      },
+      "after": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 360,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 360,
+          "height": 64
+        }
+      }
+    },
+    {
+      "width": 390,
+      "base": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 390,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 390,
+          "height": 64
+        }
+      },
+      "after": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 390,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 390,
+          "height": 64
+        }
+      }
+    },
+    {
+      "width": 480,
+      "base": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 480,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 480,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 480,
+          "height": 64
+        }
+      },
+      "after": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 480,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 480,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 480,
+          "height": 64
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "base": {
+        "course-header": {
+          "x": 90,
+          "y": 0,
+          "width": 1100,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 90,
+          "y": 60,
+          "width": 1100,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 90,
+          "y": 780,
+          "width": 1100,
+          "height": 64
+        }
+      },
+      "after": {
+        "course-header": {
+          "x": 90,
+          "y": 0,
+          "width": 1100,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 90,
+          "y": 60,
+          "width": 1100,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 90,
+          "y": 780,
+          "width": 1100,
+          "height": 64
+        }
+      }
+    }
+  ],
+  "recall": [],
+  "sourcePresentation": {
+    "tables": 3,
+    "sqlCode": true,
+    "technicalSerializationAbsent": true
+  }
+}

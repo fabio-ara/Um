@@ -1,0 +1,9 @@
+
+Running 2 tests using 1 worker
+
+(node:25448) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\built-account.browser.ts:19:1 › build: recuperação por dois links reais preserva registro local e permite nova senha (4.5s)
+  ok 2 tests\built-account.browser.ts:33:1 › build: envio pendente conserva uma operação no IndexedDB após recarregar e recupera o recibo (3.5s)
+
+  2 passed (14.3s)

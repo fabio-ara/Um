@@ -214,7 +214,7 @@ test('repeatChoices mantém ordem de position e não mistura perfis', () => {
   );
 });
 
-test('repeatChoices usa a última tentativa da sequência mais recente, não taxa histórica', () => {
+test('repeatChoices usa a última tentativa de cada questão e conserva erros de outras rodadas', () => {
   const q1 = makeChoice({ id: 'q1', position: 1 });
   const q2 = makeChoice({ id: 'q2', position: 2 });
   const q3 = makeChoice({ id: 'q3', position: 3 });
@@ -231,7 +231,7 @@ test('repeatChoices usa a última tentativa da sequência mais recente, não tax
     attemptFor(q3, { id: 'a8', sequenceId: 'new', optionId: 'b', correct: false, createdAt: '2026-02-01T00:00:03.000Z' }),
   ];
 
-  assert.deepEqual(repeatChoices([q1, q2, q3, q4], attempts, true).map(question => question.id), ['q3']);
+  assert.deepEqual(repeatChoices([q1, q2, q3, q4], attempts, true).map(question => question.id), ['q3','q4']);
 });
 
 test('questão corrigida não reclassifica snapshot antigo e nova revisão pode ser oferecida', () => {
@@ -251,6 +251,19 @@ test('questão corrigida não reclassifica snapshot antigo e nova revisão pode 
   assert.equal(oldAttempt.questionRevision, 1);
   assert.equal(oldAttempt.snapshot.revision, 1);
   assert.equal(oldAttempt.correct, false);
+  assert.deepEqual(repeatChoices([current], [{...oldAttempt,correct:true}], true), []);
+});
+
+test('Q1/Q2: resolver apenas Q1 mantém Q2, sem duplicar erros e sem apagar tentativas',()=>{
+ const q1=makeChoice({id:'q1',position:1}),q2=makeChoice({id:'q2',position:2});
+ const attempts:Attempt[]=[];
+ const pending=()=>repeatChoices([q1,q2],attempts,true).map(q=>q.id);
+ const add=(q:Choice,correct:boolean,sequenceId:string)=>attempts.push(attemptFor(q,{id:'a'+attempts.length,correct,sequenceId,createdAt:new Date(1700000000000+attempts.length*1000).toISOString()}));
+ add(q1,false,'A');add(q2,false,'A');assert.deepEqual(pending(),['q1','q2']);
+ add(q1,true,'B');assert.deepEqual(pending(),['q2']);
+ add(q2,false,'C');assert.deepEqual(pending(),['q2']);
+ add(q2,true,'D');assert.deepEqual(pending(),[]);
+ add(q1,false,'E');assert.deepEqual(pending(),['q1']);assert.equal(attempts.length,6);
 });
 
 test('repeatChoices ignora tentativas de outro perfil e devolve tudo quando errorsOnly é falso', () => {
@@ -324,9 +337,13 @@ test('validateBundle confere destinos de coverage e alvos das choices', () => {
     () => validateBundle(makeCommonBundle({ coverage: [makeCoverage({ unitIds: [] })] })),
     hasCode('BUNDLE_COVERAGE'),
   );
-  assert.doesNotThrow(
+  // v3 supersedes the old rule that a declared gap could count as coverage.
+  // Both completion and publication must reject the missing development.
+  assert.throws(
     () => validateBundle(makeCommonBundle({ coverage: [makeCoverage({ unitIds: [], gap: 'Falta fonte' })] })),
+    hasCode('BUNDLE_COVERAGE'),
   );
+  assert.throws(() => validateBundle(makeCommonBundle({coverage:[makeCoverage({gap:'Lacuna declarada com IDs presentes'})]}),false),hasCode('BUNDLE_COVERAGE'));
   assert.throws(
     () => validateBundle(makePersonalBundle({ choices: [makeChoice({ unitId: 'missing' })] })),
     hasCode('BUNDLE_CHOICE_UNIT'),

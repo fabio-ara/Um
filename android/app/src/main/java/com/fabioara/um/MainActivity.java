@@ -104,15 +104,16 @@ public class MainActivity extends ComponentActivity {
     }
 
     /**
-     * Applies system bar and cutout insets as container padding and consumes
-     * those types so CSS safe areas are not doubled. IME insets are left
-     * untouched and flow through to the WebView.
+     * Applies system bars, cutouts and the keyboard to the native container.
+     * Edge-to-edge WebView does not resize itself from adjustResize alone.
+     * Consume only the applied types so CSS does not double the safe area.
      */
     private void configureWindowInsets() {
         View container = findViewById(R.id.main_container);
         ViewCompat.setOnApplyWindowInsetsListener(container, (view, windowInsets) -> {
             int types = WindowInsetsCompat.Type.systemBars()
-                | WindowInsetsCompat.Type.displayCutout();
+                | WindowInsetsCompat.Type.displayCutout()
+                | WindowInsetsCompat.Type.ime();
             Insets safeArea = windowInsets.getInsets(types);
             view.setPadding(safeArea.left, safeArea.top, safeArea.right, safeArea.bottom);
             return new WindowInsetsCompat.Builder(windowInsets)

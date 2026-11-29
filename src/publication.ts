@@ -2,7 +2,7 @@ import {Buffer} from 'node:buffer';
 import {z} from 'zod';
 import {id,revision,type Identity,type Manifest,type Anchor,type ContentBundle,type SourceBlock} from './contracts.ts';
 import {bundleSchema,reasonSchema} from './content-schemas.ts';
-import {transaction,operation,priorOperation} from './db.ts';
+import {transaction,operation,priorOperation,contentHash} from './db.ts';
 import {ensure} from './errors.ts';
 import {validateBundle} from './editorial.ts';
 import {validateAnchor,validateLinks} from './anchors.ts';
@@ -11,11 +11,12 @@ import {getFile,putFile} from './files.ts';
 import {projectRow} from './projects.ts';
 import {draftRow,draftContents} from './authoring.ts';
 import {lockAccountParameters,publicationParameters} from './parameters.ts';
+import {requireLegacyReview} from './authoring-review.ts';
 
 export type ContentIndex={id:string;kind:'unit'|'resource'|'choice'|'coverage';title:string;file:string;unitId?:string;position?:number};
 export type PublishedManifest=Manifest & {baseRevision:number;index:ContentIndex[];sourceIndex:{id:string;revision:number;title:string;metadata?:Record<string,any>;path:string;original:string|null}[];inspection:ContentBundle['inspection'];parameters?:Awaited<ReturnType<typeof publicationParameters>>};
 export const publicationSchemas={
- bundle_publish:z.strictObject({operationId:id,expectedRevision:z.number().int().nonnegative(),bundle:bundleSchema,reasons:z.array(reasonSchema).max(4000).default([])}),
+ bundle_publish:z.strictObject({operationId:id,expectedRevision:z.number().int().nonnegative(),bundle:bundleSchema,reasons:z.array(reasonSchema).max(4000).default([]),draftId:id.optional(),expectedDraftRevision:revision.optional()}),
  authoring_publish:z.strictObject({operationId:id,draftId:id,expectedRevision:revision}),
  bundle_get:z.strictObject({projectId:id,profileId:id.nullable(),revision:revision.optional()}),
  content_get:z.strictObject({projectId:id,profileId:id.nullable(),revision,contentId:id}),
@@ -40,15 +41,26 @@ export async function publicationTask(identity:Identity,task:keyof typeof public
  const intent=a;
  let prepared:any=null;
  let preparedFiles:{kind:string;id:string;path:string}[]=[];
- if(task==='authoring_publish'){
+ if(task==='bundle_publish'&&!a.draftId){
+  const replay=await transaction(identity,async db=>{
+   const p=await projectRow(db,a.bundle.projectId);ensure(p.ownerId===identity.id,'FORBIDDEN','Somente o autor publica este projeto.',403);
+   if(a.bundle.profileId)ensure((await db.query('select um.profile_access($1) as allowed',[a.bundle.profileId])).rows[0].allowed,'FORBIDDEN','Perfil sem autorização vigente.',403);
+   return priorOperation(db,identity,a.operationId,task,intent);
+  });
+  if(replay)return replay;
+  ensure(false,'REVIEW_REQUIRED','Publicação direta exige uma preparação salva, relida e inspecionada. Use authoring_create.',409);
+ }
+ if(task==='authoring_publish'||task==='bundle_publish'){
   const loaded=await transaction(identity,async db=>{
    const draft=await draftRow(db,a.draftId);
    const project=await projectRow(db,draft.project_id);ensure(project.ownerId===identity.id,'FORBIDDEN','Somente o autor publica esta preparação.',403);
    const replay=await priorOperation(db,identity,a.operationId,task,intent);if(replay)return {replay};
-   ensure(draft.revision===a.expectedRevision&&draft.status==='draft','CONFLICT','A preparação mudou. Releia antes de publicar.',409);
+   ensure(draft.revision===(task==='authoring_publish'?a.expectedRevision:a.expectedDraftRevision)&&draft.status==='draft','CONFLICT','A preparação mudou. Releia antes de publicar.',409);
+   await requireLegacyReview(db,draft,identity);
    return {draft,...await draftContents(db,draft,identity)};
   });
   if(loaded.replay)return loaded.replay;
+  if(task==='bundle_publish')ensure(contentHash(a.bundle)===contentHash(loaded.bundle)&&contentHash(a.reasons)===contentHash(loaded.reasons)&&a.expectedRevision===loaded.draft.expected_revision,'REVIEW_REQUIRED','O pacote direto difere da preparação inspecionada.',409);
   prepared=loaded.draft;a={operationId:intent.operationId,expectedRevision:prepared.expected_revision,bundle:loaded.bundle,reasons:loaded.reasons};
   preparedFiles=loaded.files!;
  }
@@ -85,7 +97,7 @@ export async function publicationTask(identity:Identity,task:keyof typeof public
   for(const [sourceId,s]of [...sources].sort(([a],[b])=>a.localeCompare(b))){const live=(await db.query('select um.lock_source($1) as revision',[sourceId])).rows[0];ensure(live?.revision===s.revision,'STALE_SOURCE','Uma fonte mudou durante a preparação.',409);}
   await lockAccountParameters(db,identity.id);
   await db.query('select id from um.projects where id=$1 for update',[b.projectId]);
-  if(prepared){const currentDraft=await draftRow(db,prepared.id,true);ensure(currentDraft.revision===prepared.revision&&currentDraft.status==='draft','CONFLICT','A preparação mudou durante a publicação.',409);}
+  if(prepared){const currentDraft=await draftRow(db,prepared.id,true);ensure(currentDraft.revision===prepared.revision&&currentDraft.status==='draft','CONFLICT','A preparação mudou durante a publicação.',409);await requireLegacyReview(db,currentDraft,identity);}
   const project=await projectRow(db,b.projectId);
   ensure(project.revision===p.revision&&JSON.stringify(project.sourceIds)===JSON.stringify(p.sourceIds),'CONFLICT','O projeto ou suas fontes mudaram durante a preparação.',409);
   const current=(await db.query("select coalesce(max(revision),0) as revision from um.bundles where project_id=$1 and profile_id is not distinct from $2::uuid and status='published'",[b.projectId,b.profileId])).rows[0].revision;

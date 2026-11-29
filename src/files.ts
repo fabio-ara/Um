@@ -6,7 +6,7 @@ import {createClient} from '@supabase/supabase-js';
 import {z} from 'zod';
 import {config} from './config.ts';
 import {ensure} from './errors.ts';
-import {transaction} from './db.ts';
+import {transaction,type Transaction} from './db.ts';
 import {getPublic} from './importers.ts';
 import type {Identity} from './contracts.ts';
 export const hashBytes=(bytes:Uint8Array)=>createHash('sha256').update(bytes).digest('hex');
@@ -34,8 +34,9 @@ export async function putFile(identity:Identity,bytes:Uint8Array,mediaType:strin
  return {path,sha256,bytes:bytes.byteLength,mediaType};
 }
 /** The caller does not choose a filesystem path: an authorized metadata row does. */
-export async function getFile(identity:Identity,path:string):Promise<Buffer>{
- const row=await transaction(identity,async db=>(await db.query('select path,sha256,bytes from um.files where path=$1',[path])).rows[0]);
+export async function getFile(identity:Identity,path:string,authorizedTransaction?:Transaction):Promise<Buffer>{
+ const read=async(db:Transaction)=>(await db.query('select path,sha256,bytes from um.files where path=$1',[path])).rows[0];
+ const row=await (authorizedTransaction?read(authorizedTransaction):transaction(identity,read));
  ensure(row,'NOT_FOUND','Arquivo indisponível.',404);let bytes:Buffer;
  if(config.local)bytes=await readFile(localPath(row.path));
  else{const {data,error}=await storage(identity).download(row.path);ensure(!error&&data,'STORAGE','Arquivo indisponível.',503);bytes=Buffer.from(await data.arrayBuffer());}

@@ -1,0 +1,16 @@
+{
+  "edital": {
+    "url": "https://www.concursosfcc.com.br/concursos/cetes126/edital_01_2026_10_27__abertura_de_inscricao_ensino_superior_final.pdf",
+    "status": 200,
+    "bytes": 1093728,
+    "sha256": "737e8d6719b50b23d6e0476c16ecf3cc7a8793256ab9972b4197da16eead0aee",
+    "same_as_previous": true
+  },
+  "retificacao": {
+    "url": "https://www.concursosfcc.com.br/concursos/cetes126/edital_03_retificacao_ensino_superior_23_11_26.pdf",
+    "status": 200,
+    "bytes": 243610,
+    "sha256": "eac6478dcb483f886fe22da632e67b22cc75ffe43b18cada37bc1abc51cc31fc",
+    "same_as_previous": true
+  }
+}

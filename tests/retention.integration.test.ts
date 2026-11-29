@@ -13,7 +13,7 @@ test('exclusão pessoal nega acesso imediatamente e retoma remoção física sem
  const author=await ctx.account(),holder=await ctx.account(),stranger=await ctx.account();
  const call=(actor:any,name:any,args:any)=>execute(name,args,actor) as Promise<any>;
  const profileId=(await call(author,'profile_create',{operationId:uuid(),fields:{name:'Retenção sintética'}})).result.profileId;
- const invitation=await call(author,'invite_create',{operationId:uuid(),profileId});await call(holder,'invite_accept',{operationId:uuid(),token:invitation.result.token});
+ const invitation=await call(author,'invite_create',{operationId:uuid(),profileId});await call(holder,'invite_accept',{operationId:uuid(),token:invitation.token});
  const projectId=(await call(author,'project_create',{operationId:uuid(),title:'Retenção',metadata:{object:{kind:'theme',workIds:[],subject:'Fixture'},scope:'Fixture própria',language:'pt',audience:'Sintético',configuration:{editorial:{},instructional:{}}}})).result.projectId;
  await call(author,'participation_add',{operationId:uuid(),projectId,profileId});
  const personal=await putFile(author,Buffer.from('Derivado pessoal sintético'),'text/plain'),common=await putFile(author,Buffer.from('Material comum preservado'),'text/plain');
