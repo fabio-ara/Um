@@ -8,6 +8,7 @@ import {sourceView} from './sources.ts';
 import {validateAnchor} from './anchors.ts';
 import {config} from './config.ts';
 import {courseInspectionSchema,validateCourseInspection,inspectionFindings} from './course-inspection.ts';
+import {profilePreparationGuide,courseReviewGuide} from './course-authoring-guide.ts';
 const title=z.string().trim().min(1).max(500),text=z.string().trim().min(1).max(12000);
 const page={offset:z.number().int().nonnegative().default(0),limit:z.number().int().min(1).max(50).default(20)};
 const draftInput={operationId:id,draftId:id,expectedRevision:revision};
@@ -99,7 +100,7 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
   for(const sourceId of preflight.course.metadata.sourceIds)preparedSources.set(sourceId,await sourceView(identity,sourceId));
  }
  return transaction(identity,async db=>{
-  if(task==='course_prompt_get')return {current:await currentPrompts(db,identity.id),history:(await db.query('select kind,revision,body from um.course_prompts where account_id=$1 and ($2::text is null or kind=$2) order by kind,revision desc limit $3 offset $4',[identity.id,a.kind??null,a.limit,a.offset])).rows,templateHistory:(await db.query('select kind,revision,body,sha256 from um.course_prompt_templates where ($1::text is null or kind=$1) order by kind,revision desc limit $2 offset $3',[a.kind??null,a.limit,a.offset])).rows,offset:a.offset,limit:a.limit};
+  if(task==='course_prompt_get')return {preparationGuide:profilePreparationGuide,reviewGuide:courseReviewGuide,current:await currentPrompts(db,identity.id),history:(await db.query('select kind,revision,body from um.course_prompts where account_id=$1 and ($2::text is null or kind=$2) order by kind,revision desc limit $3 offset $4',[identity.id,a.kind??null,a.limit,a.offset])).rows,templateHistory:(await db.query('select kind,revision,body,sha256 from um.course_prompt_templates where ($1::text is null or kind=$1) order by kind,revision desc limit $2 offset $3',[a.kind??null,a.limit,a.offset])).rows,offset:a.offset,limit:a.limit};
   if(task==='course_list')return {items:(await db.query('select c.*,p.data as progress from um.courses c left join um.course_progress p on p.course_id=c.id where c.profile_id=$1 and c.title ilike $2 order by c.title,c.id limit $3 offset $4',[a.profileId,`%${a.query}%`,a.limit,a.offset])).rows.filter(c=>!identity.study||c.active_revision),offset:a.offset,limit:a.limit};
   if(task==='course_get'){
    const c=await courseRow(db,a.courseId),pkg=c.active_revision?await coursePackage(db,c.id):null;
@@ -111,7 +112,7 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
   if(task==='course_delete'){const prior=await priorOperation<any>(db,identity,a.operationId,task,a);if(prior){ensure((await db.query('select um.profile_admin($1) as allowed',[prior.result.profileId])).rows[0].allowed,'FORBIDDEN','Perfil sem autorização vigente.',403);return prior;}}
   const d=a.draftId?await draftRow(db,a.draftId):null;
   const c=a.courseId||d?await courseRow(db,a.courseId??d.course_id,true):null;
-  if(task==='course_draft_get')return {draft:d,count:(await db.query('select count(*)::int as total from um.course_items where draft_id=$1',[d.id])).rows[0].total,inspections:(await db.query('select id,revision,report,created_at from um.course_inspections where draft_id=$1 order by created_at desc,id desc limit 10',[d.id])).rows.map(x=>({...x,report:{...x.report,findings:inspectionFindings(x)}}))};
+  if(task==='course_draft_get')return {reviewGuide:courseReviewGuide,draft:d,count:(await db.query('select count(*)::int as total from um.course_items where draft_id=$1',[d.id])).rows[0].total,inspections:(await db.query('select id,revision,report,created_at from um.course_inspections where draft_id=$1 order by created_at desc,id desc limit 10',[d.id])).rows.map(x=>({...x,report:{...x.report,findings:inspectionFindings(x)}}))};
   if(task==='course_items'){ensure(d.revision===a.expectedRevision,'CONFLICT','Preparação mudou.',409);const rows=(await items(db,d.id)).slice(a.offset,a.offset+a.limit);return {revision:d.revision,items:rows,offset:a.offset,limit:a.limit,total:(await items(db,d.id)).length};}
   let readItems:any[]|undefined;
   const receipt=await operation(db,identity,a.operationId,task,a,async()=>{
@@ -184,6 +185,6 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
    return {draftId:d.id,courseId:c.id,profileId:c.profile_id,revision:current+1,published:true,courseUrl:courseUrl.href};
   });
   if(task==='course_review_read'&&!readItems){ensure(d.revision===a.expectedRevision,'CONFLICT','Preparação mudou. Releia a página atual.',409);readItems=(await items(db,d.id)).slice(a.offset,a.offset+a.limit);}
-  return readItems?{...receipt,items:readItems}:receipt;
+  return readItems?{...receipt,items:readItems,reviewGuide:courseReviewGuide}:receipt;
  });
 }
