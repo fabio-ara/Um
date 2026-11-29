@@ -1,8 +1,9 @@
+import {openStudies} from './navigation-helpers.ts';
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 const demo=JSON.parse(await readFile('.local/demo.json','utf8'));
 test('fila real conserva nota em conflito, isola estudos e sincroniza sem duplicação',async({page,context})=>{
- await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(demo.students[0].credentials.email);await page.getByLabel('Senha',{exact:true}).fill(demo.students[0].credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('heading',{name:'Meus estudos',exact:true})).toBeVisible();
+ await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(demo.students[0].credentials.email);await page.getByLabel('Senha',{exact:true}).fill(demo.students[0].credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();await openStudies(page);
  await page.evaluate(async demo=>{
   const studyUrl='/src/web/study-api.ts',apiUrl='/src/web/api.ts';const {studyClient}=await import(studyUrl),{remote}=await import(apiUrl);
   const student=demo.students[0],otherId=crypto.randomUUID(),c=await studyClient(student.accountId,student.profileId,demo.projectId),other=await studyClient(student.accountId,student.profileId,otherId);

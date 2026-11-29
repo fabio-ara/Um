@@ -1,3 +1,4 @@
+import {openStudies} from './navigation-helpers.ts';
 import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
@@ -7,7 +8,7 @@ test('reconexão retira pacote sem permissão offline e conserva a nota criada s
  try{
   const profileId=(await f.call('profile_create',{operationId:uuid(),fields:{name:'Titular da fixture de direitos'},self:true})).result.profileId;
   await f.call('participation_add',{operationId:uuid(),projectId:f.projectId,profileId});
-  await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await page.locator(`[data-action=reader][data-project="${f.projectId}"]`).click();
+  await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();await openStudies(page);await page.locator(`[data-action=reader][data-project="${f.projectId}"]`).click();
   await expect(page.getByRole('region',{name:'Leitor de estudo',exact:true})).toBeVisible();await expect(page.locator('.reader-body')).toBeVisible();
   await page.getByRole('button',{name:'Conexão e sincronização',exact:true}).click();await page.getByRole('button',{name:'Preparar este estudo para uso offline',exact:true}).click();
   await page.evaluate(async({accountId,profileId,projectId})=>{const url='/src/web/study-api.ts';const {studyClient}=await import(url);(window as any).__rightsClient=await studyClient(accountId,profileId,projectId);},{accountId:account.identity.id,profileId,projectId:f.projectId});

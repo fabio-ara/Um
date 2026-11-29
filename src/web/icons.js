@@ -2,6 +2,12 @@ export function renderUiIcon(iconName, className = "ui-icon") {
   const classes = `${className}`.trim();
 
   const toolPaths = {
+    'clipboard-list': '<rect x="3" y="2.5" width="10" height="12" rx="1.5"/><rect x="6" y="1" width="4" height="3" rx="1"/><path d="M6 7h4M6 10h4M6 13h3"/>',
+    landmark: '<path d="m1 6 7-4 7 4H1zm1 8h12M4 8v4M8 8v4M12 8v4"/>',
+    palette: '<path d="M8 1a7 7 0 1 0 0 14h1c2 0 2-2 1-3s1-2 3-2C17 10 14 1 8 1z"/><circle cx="4" cy="7" r=".6"/><circle cx="7" cy="4" r=".6"/><circle cx="11" cy="5" r=".6"/>',
+    atom: '<ellipse cx="8" cy="8" rx="7" ry="3"/><ellipse cx="8" cy="8" rx="7" ry="3" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="3" transform="rotate(120 8 8)"/><circle cx="8" cy="8" r=".6"/>',
+    sigma: '<path d="M13 2H3l6 6-6 6h10"/>',
+    list: '<path d="M5 3h9M5 8h9M5 13h9M2 3h.1M2 8h.1M2 13h.1"/>',
     plus: '<path d="M8 2v12M2 8h12"/>',
     close: '<path d="M3 3l10 10M13 3L3 13"/>',
     bookmark: '<path d="M4 2h8v12l-4-3-4 3z"/>',

@@ -1,3 +1,4 @@
+import {openStudies} from './navigation-helpers.ts';
 import {test,expect,type Page} from '@playwright/test';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 test.use({launchOptions:{args:['--disable-gpu']}});
@@ -16,7 +17,7 @@ test('pilotos v3: leitura das 67 telas, dois perfis, retomada, fontes e geometri
  const proof:any={at:new Date().toISOString(),kind:'Chrome real, pilotos sintéticos locais',screens:[],geometry:[],recall:[]};
  await page.setViewportSize({width:390,height:844});await page.goto('/');await expect(page.getByRole('heading',{name:'Entrar no Um'})).toBeVisible();await page.screenshot({path:dir+'/entry.png'});
  await page.getByRole('button',{name:'Entrar na conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(demo.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(demo.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
- await page.getByRole('button',{name:'Meus estudos',exact:true}).click();await expect(page.locator('#profile')).toBeVisible();
+ await openStudies(page);await expect(page.locator('#profile')).toBeVisible();
  for(const i of [0,2,1]){
   const c=demo.courses[i],read=reads[i],byId=new Map<string,any>(read.items.map((x:any)=>[x.id,x.body]));
   await page.locator('#profile').selectOption(c.profileId);await page.locator(`[data-action="open-course"][data-course="${c.courseId}"]`).click();await expect(page.locator('.course-index')).toBeVisible();await page.screenshot({path:`${dir}/index-${i}.png`});

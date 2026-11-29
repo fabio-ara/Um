@@ -1,3 +1,4 @@
+import {openStudies} from './navigation-helpers.ts';
 import {test,expect,type Page} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {SignJWT,importJWK} from 'jose';
@@ -23,7 +24,7 @@ test('build: recuperação por dois links reais preserva registro local e permit
   const jwk=JSON.parse(process.env.LOCAL_JWT_KEYS!)[0],key=await importJWK({...jwk,key_ops:['sign']},jwk.alg),admin=await new SignJWT({role:'service_role'}).setProtectedHeader({alg:jwk.alg,kid:jwk.kid}).setIssuer('http://127.0.0.1:4417/auth/v1').setAudience('authenticated').setIssuedAt().setExpirationTime('5m').sign(key);
   const link=async()=>{const r=await fetch('http://127.0.0.1:4418/admin/generate_link?'+new URLSearchParams({redirect_to:'http://127.0.0.1:4419/?recovery=1'}),{method:'POST',headers:{authorization:'Bearer '+admin,'content-type':'application/json'},body:JSON.stringify({type:'recovery',email:account.credentials.email})});expect(r.status).toBe(200);return (await r.json() as any).action_link;};
   await page.goto(await link());await expect(page.getByRole('heading',{name:'Escolher nova senha',exact:true})).toBeVisible();const password=uuid()+'-Aa1';await page.getByLabel('Nova senha',{exact:true}).fill(password);await page.getByLabel('Confirmar nova senha',{exact:true}).fill(password);await page.getByRole('button',{name:'Salvar nova senha',exact:true}).click();await expect(page.getByRole('heading',{name:'Escolher nova senha',exact:true})).toHaveCount(0);
-  await page.getByRole('button',{name:'Meus estudos',exact:true}).click();await expect(page.locator('.study-card')).not.toHaveCount(0);await record(page,account.identity.id,true);
+  await openStudies(page);await expect(page.locator('.study-card')).not.toHaveCount(0);await record(page,account.identity.id,true);
   await page.goto(await link());await expect(page.getByRole('heading',{name:'Escolher nova senha',exact:true})).toBeVisible();expect((await record(page,account.identity.id)).value).toEqual({note:'Nota local ainda não sincronizada'});
   const login=await fetch('http://127.0.0.1:4418/token?grant_type=password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:account.credentials.email,password})});expect(login.status).toBe(200);
   await mkdir('.local/proofs/v3/built-account',{recursive:true});await page.screenshot({path:'.local/proofs/v3/built-account/recovery.png'});await writeFile('.local/proofs/v3/built-account/recovery.json',JSON.stringify({at:new Date().toISOString(),realAuthLinks:2,localRecordPreserved:true,newPasswordLogin:200,sourceModuleImports:0}));

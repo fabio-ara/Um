@@ -1,3 +1,4 @@
+import {openStudies} from './navigation-helpers.ts';
 import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
@@ -7,7 +8,7 @@ test('resposta HTTP antiga não desfaz escrita confirmada e paginação conserva
  const ctx=await localContext({closePool:false}),account=await ctx.accountSession();let release=()=>{};
  try{
   const f=await personalStudyFixture(account.identity),scope={projectId:f.projectId,profileId:f.profileId};
-  await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('heading',{name:'Meus estudos',exact:true})).toBeVisible();
+  await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();await openStudies(page);
   await page.evaluate(async args=>{const url='/src/web/study-api.ts';const {studyClient}=await import(url);(window as any).__lateClient=await studyClient(args.accountId,args.profileId,args.projectId);},{accountId:account.identity.id,...scope});
   const invoke=(task:string,args:any)=>page.evaluate(async({task,args})=>(window as any).__lateClient.api(task,args),{task,args});
   const records={...scope,kind:'note',limit:100};

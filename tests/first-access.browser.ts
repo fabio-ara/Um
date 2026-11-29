@@ -1,3 +1,4 @@
+import {openStudies} from './navigation-helpers.ts';
 import {test,expect,type Page} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {SignJWT,importJWK} from 'jose';
@@ -13,12 +14,12 @@ test('primeiro acesso cria perfil próprio uma vez mesmo após resposta perdida'
  const ctx=await localContext({closePool:false}),account=await ctx.accountSession();
  try{
   await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Entrar na conta',exact:true}).click();await login(page,account.credentials);
-  await expect(page.getByText('Crie um perfil para reunir seus estudos.',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Concursos',exact:true}).click();await expect(page.getByText('Crie um perfil para reunir seus estudos.',{exact:true})).toBeVisible();
   let lost=false;await page.route('**/api/profile_create',async route=>{if(lost){await route.continue();return;}lost=true;const response=await route.fetch();expect(response.ok()).toBeTruthy();await route.abort('failed');});
   await page.getByRole('button',{name:'Criar meu perfil',exact:true}).click();await expect(page.getByRole('alert')).toBeVisible();
-  await page.getByRole('button',{name:'Criar meu perfil',exact:true}).click();await expect(page.getByText('Nenhum estudo disponível neste perfil ainda.',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Criar meu perfil',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();await page.getByRole('button',{name:'Concursos',exact:true}).click();await expect(page.getByText('Nenhum concurso.',{exact:true})).toBeVisible();
   const profiles=await execute('profile_list',{},account.identity) as any;expect(profiles.items).toHaveLength(1);expect(profiles.items[0].holderId).toBe(account.identity.id);
-  await page.reload();await expect(page.getByText('Nenhum estudo disponível neste perfil ainda.',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Criar meu perfil',exact:true})).toHaveCount(0);
+  await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await page.getByRole('button',{name:'Concursos',exact:true}).click();await expect(page.getByText('Nenhum concurso.',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Criar meu perfil',exact:true})).toHaveCount(0);
   await mkdir('.local/proofs',{recursive:true});await page.screenshot({path:'.local/proofs/first-access-profile-390.png',fullPage:true});
   for(const width of [320,480,1280]){await page.setViewportSize({width,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`.local/proofs/first-access-profile-${width}.png`,fullPage:true});}
   await page.setViewportSize({width:320,height:844});await page.emulateMedia({colorScheme:'dark'});await page.screenshot({path:'.local/proofs/first-access-profile-320-dark.png',fullPage:true});
@@ -50,7 +51,7 @@ test('home pagina perfis e estudos e mantém leitura durante nova preparação',
   const form=(await call('form_get',{formId:f.formId})).definition;await call('form_save',{operationId:uuid(),expectedRevision:1,definition:{...form,revision:2}});await call('form_publish',{operationId:uuid(),formId:f.formId,expectedRevision:2});
   const metadata={object:{kind:'theme',workIds:[],subject:'Paginação'},scope:'Fixture',language:'pt',audience:'Teste',configuration:{editorial:{},instructional:{}}};
   for(let n=0;n<50;n++){await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Perfil de paginação '+n}});await call('project_create',{operationId:uuid(),title:'AAA Paginação '+String(n).padStart(2,'0'),metadata});}
-  await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await login(page,account.credentials);await expect(page.locator('#profile option')).toHaveCount(51);await page.locator('#profile').selectOption(f.profileId);
+  await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await login(page,account.credentials);await expect(page.locator('#profile option')).toHaveCount(51);await openStudies(page);await page.locator('#profile').selectOption(f.profileId);
   await expect(page.locator(`[data-action=form][data-project="${f.projectId}"]`)).toBeVisible();await expect(page.locator(`[data-action=reader][data-project="${f.projectId}"]`)).toBeVisible();
   await page.locator(`[data-action=reader][data-project="${f.projectId}"]`).click();await expect(page.getByText('Um exemplo sintético para conferir direitos e persistência.',{exact:false})).toBeVisible();
  }finally{await ctx.close();}
@@ -77,7 +78,7 @@ test('recuperação consome link real do Auth e nova senha funciona',async({page
 test('Conta mantém controles e logout quando a consulta de perfis falha',async({page})=>{
  const ctx=await localContext({closePool:false}),account=await ctx.accountSession();
  try{
-  await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await login(page,account.credentials);await expect(page.getByRole('button',{name:'Criar meu perfil',exact:true})).toBeVisible();
+  await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await login(page,account.credentials);await expect(page.locator('.study-areas')).toBeVisible();
   await page.route('**/api/profile_list',route=>route.abort('failed'));await page.getByRole('button',{name:'Conta',exact:true}).click();
   await expect(page.getByRole('button',{name:'Aceitar convite nesta conta',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Autorizações',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Sair e limpar dados locais da conta',exact:true}).click();await expect(page.getByRole('button',{name:'Entrar',exact:true})).toBeVisible();

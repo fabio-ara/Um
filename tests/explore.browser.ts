@@ -1,10 +1,11 @@
+import {openStudies} from './navigation-helpers.ts';
 import {test,expect} from '@playwright/test';
 import {readFile,mkdir} from 'node:fs/promises';
 const demo=JSON.parse(await readFile('.local/demo.json','utf8'));
 test('acervo real local: mapa documentado, incerteza, rede e arte acessíveis em três larguras',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.emulateMedia({colorScheme:'dark'});await page.goto('/');
  await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(demo.students[0].credentials.email);await page.getByLabel('Senha',{exact:true}).fill(demo.students[0].credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
- await expect(page.getByRole('heading',{name:'Meus estudos',exact:true})).toBeVisible();await page.getByRole('button',{name:'Explorar acervo',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByRole('button',{name:'Acervo',exact:true}).click();
  await page.getByRole('button',{name:'Mapa',exact:true}).click();await expect(page.locator('.explore-land').first()).toBeVisible();await expect(page.locator('.explore-marker')).toHaveCount(2);
  await page.getByLabel('Buscar no acervo',{exact:true}).fill('Nāgārjuna');await expect(page.locator('.explore-marker')).toHaveCount(0);await expect(page.locator('[data-status]')).toContainText('1 resultado');
  await page.getByRole('button',{name:'Lista',exact:true}).click();await page.getByRole('button',{name:/Abrir ficha.*Nāgārjuna/}).click();await expect(page.locator('.explore-record')).toContainText('aproximada');

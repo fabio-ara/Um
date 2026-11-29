@@ -1,3 +1,4 @@
+import {openStudies} from './navigation-helpers.ts';
 import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {mkdir} from 'node:fs/promises';
@@ -13,7 +14,7 @@ test('atualização pela UI é atômica e conserva respostas, tentativas, notas 
   for(const n of notes)await f.call('note_save',{operationId:uuid(),...scope,recordId:n.id,expectedRevision:0,anchor:n.anchor,text:n.text});
   await f.call('attempt_submit',{operationId:uuid(),...scope,bundleRevision:1,questionId:f.questionId,questionRevision:1,optionId:'b',sequenceId:uuid(),createdAt:new Date().toISOString()});
   const attempts=(await f.call('reader_records',{...scope,kind:'attempt'})).items,submission=await f.call('submission_get',{submissionId:f.submission.submissionId});
-  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await page.locator(`[data-action=reader][data-project="${f.projectId}"]`).click();await expect(page.locator('.reader-body')).toBeVisible();
+  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();await openStudies(page);await page.locator(`[data-action=reader][data-project="${f.projectId}"]`).click();await expect(page.locator('.reader-body')).toBeVisible();
   await page.getByRole('button',{name:'Abrir fontes',exact:true}).click();await page.getByRole('button',{name:'Abrir fonte',exact:true}).first().click();await expect(page.locator('.source-hit')).toHaveText('Conferir');
   await page.getByRole('button',{name:'Conferir e atualizar este estudo',exact:true}).click();
   await expect.poll(async()=>{const state=(await f.call('reader_records',{...scope,kind:'state'})).items[0];return state?.revision||0;}).toBeGreaterThan(1);

@@ -1,3 +1,4 @@
+import {openStudies} from './navigation-helpers.ts';
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 import {randomUUID as uuid} from 'node:crypto';
@@ -9,7 +10,7 @@ test('titular edita campos, exporta, revoga criador e exclui perfil pela Conta',
  const name='Controle sintético '+uuid(),created=await call(owner,'profile_create',{operationId:uuid(),fields:{name,description:'Campo preservado'}}),profileId=created.body.data.result.profileId;
  const invite=await call(owner,'invite_create',{operationId:uuid(),profileId});await call(student,'invite_accept',{operationId:uuid(),token:invite.body.data.token});
  try{
-  await page.setViewportSize({width:320,height:844});await page.emulateMedia({colorScheme:'dark'});await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(demo.students[0].credentials.email);await page.getByLabel('Senha',{exact:true}).fill(demo.students[0].credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('heading',{name:'Meus estudos',exact:true})).toBeVisible();await page.getByRole('button',{name:'Conta',exact:true}).click();
+  await page.setViewportSize({width:320,height:844});await page.emulateMedia({colorScheme:'dark'});await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(demo.students[0].credentials.email);await page.getByLabel('Senha',{exact:true}).fill(demo.students[0].credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Conta',exact:true}).click();
   let card=page.locator('.profile-card').filter({hasText:name});await card.getByRole('button',{name:'Editar este perfil',exact:true}).click();await card.getByLabel('Nome',{exact:true}).fill(name+' editado');await card.getByRole('button',{name:'Salvar alterações',exact:true}).click();
   await expect(card.getByRole('heading',{name:name+' editado',exact:true})).toBeVisible();const saved=await call(student,'profile_get',{profileId});expect(saved.body.data.fields).toEqual({name:name+' editado',description:'Campo preservado'});
   await card.getByRole('button',{name:'Exportar dados deste perfil',exact:true}).click();const exported=JSON.parse(await card.getByRole('textbox',{name:'Conteúdo JSON da exportação deste perfil',exact:true}).inputValue());expect(exported.profile.id).toBe(profileId);expect(exported.profile.fields.description).toBe('Campo preservado');

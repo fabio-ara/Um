@@ -1,9 +1,10 @@
+import {openStudies} from './navigation-helpers.ts';
 import {test,expect,type Page} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
 import {execute} from '../src/service.ts';
 async function login(page:Page,credentials:{email:string;password:string}){
- await page.getByLabel('E-mail',{exact:true}).fill(credentials.email);await page.getByLabel('Senha',{exact:true}).fill(credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('heading',{name:'Meus estudos',exact:true})).toBeVisible();
+ await page.getByLabel('E-mail',{exact:true}).fill(credentials.email);await page.getByLabel('Senha',{exact:true}).fill(credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();await openStudies(page);
 }
 test('troca de conta rejeita resposta real atrasada e impede acesso ao cache anterior offline',async({page,context})=>{
  const ctx=await localContext({closePool:false}),a=await ctx.accountSession(),b=await ctx.accountSession();

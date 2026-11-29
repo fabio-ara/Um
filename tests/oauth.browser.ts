@@ -1,3 +1,4 @@
+import {openStudies} from './navigation-helpers.ts';
 import {test,expect} from '@playwright/test';
 import {randomBytes,createHash} from 'node:crypto';
 import {readFile,mkdir} from 'node:fs/promises';
@@ -7,7 +8,7 @@ test('consentimento real mantém sessão do aplicativo, conecta MCP e revoga pel
  const ctx=await localContext({closePool:false}),account=await ctx.accountSession();let clientId='';
  try{
   const demo=JSON.parse(await readFile('.local/demo.json','utf8'));
-  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(demo.students[0].credentials.email);await page.getByLabel('Senha',{exact:true}).fill(demo.students[0].credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('heading',{name:'Meus estudos',exact:true})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(demo.students[0].credentials.email);await page.getByLabel('Senha',{exact:true}).fill(demo.students[0].credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();await openStudies(page);
   const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('um-auth-v1')!).user.id);
   const registration=await fetch(origin+'/oauth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({client_name:'Prova de conexão Um',redirect_uris:['https://client.example.test/callback'],token_endpoint_auth_method:'none'})});expect(registration.status).toBe(201);clientId=(await registration.json() as any).client_id;
   const verifier=randomBytes(32).toString('base64url'),params={client_id:clientId,redirect_uri:'https://client.example.test/callback',response_type:'code',code_challenge:createHash('sha256').update(verifier).digest('base64url'),code_challenge_method:'S256',state:'synthetic-browser-state',resource,scope:'um.read um.write'};
