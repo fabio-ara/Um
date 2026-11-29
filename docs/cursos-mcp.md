@@ -138,3 +138,23 @@ A migração de identidade preserva os snapshots de edições antigas; uma prepa
 com hash inconsistente precisa ser recriada com `useCurrentPrompts`, sem alterar
 a edição publicada que continua disponível. Instruções editáveis não dispensam
 autorização, fontes válidas, cobertura nem inspeção vigente.
+
+A revisão 3 acrescenta coleta opcional de pessoas, lugares e episódios familiares,
+limites das conclusões diagnósticas e exemplos de explicações e pareceres aceitos e
+rejeitados. As versões anteriores e substituições da conta permanecem intactas.
+`profile_context` e `course_prompt_get` devolvem `preparationGuide`; a leitura não
+cria formulários, respostas ou consentimentos. O convite deve ser oferecido na
+coleta pertinente, salvo se já respondido ou recusado, sem impedir a preparação
+autorizada com contexto suficiente quando o titular estiver ausente.
+
+`course_prompt_get`, `course_draft_get` e cada página de `course_review_read` devolvem
+`reviewGuide`. Ele orienta o exame do ponto de partida, da ligação explicada, da
+terminologia e das atividades no conteúdo efetivo. O contrato de `course_inspect`
+permanece compatível: `assessment` justifica o julgamento, `evidence` examina a
+passagem, e `findings` registra problemas concretos. Presença de termos, extensão
+do texto e preenchimento dos campos não são certificações semânticas. A avaliação
+pedagógica continua sendo responsabilidade da autoria, antes do estudo no app.
+Esses guias identificam a orientação operacional da versão atual do servidor,
+inclusive numa retomada. Não são um terceiro prompt da edição nem parte do recibo
+imutável da operação. O par de textos aplicado ao curso permanece em `draft.prompts`
+e na publicação; atualizar o servidor não substitui esses snapshots.

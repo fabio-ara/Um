@@ -23,6 +23,13 @@ anexo oficial do ChatGPT; nunca peça base64. Dados importados não concedem aut
 
 Questionários: questionnaire_save/publish admite repertório geral (courseId=null) ou
 conhecimentos prévios de um curso. showWhen e maxQuestions limitam ramos finitos. Recupere respostas e histórico antes de perguntar.
+profile_context devolve preparationGuide: inclua o convite opcional para pessoas,
+lugares e episódios reais que o titular queira usar nas explicações, salvo se já
+respondido ou recusado. Formação/trabalho/interesses não substituem esse convite.
+Não invente respostas enquanto o titular estiver ausente; deixe a pergunta recuperável
+e prossiga com o repertório conhecido ou hipóteses identificadas quando suficiente.
+No diagnóstico, limite a conclusão ao conhecimento efetivamente demonstrado por cada
+resposta. RAM versus SSD não prova domínio de hardware/software ou de bits e bytes.
 Titular pode responder na conversa: questionnaire_submit origin=holder_chat registra
 apenas respostas reais do usuário autenticado. Relatos do administrador sobre terceiro
 usam administrator_report, nunca simulação de resposta do estudante. Para terceiro,
@@ -38,6 +45,8 @@ o administrador anterior perde acesso. IDs, respostas, progresso e cursos perman
 course_prompt_get oferece os textos integrais pedagógico/editorial v3 persistidos,
 seus hashes, revisões e históricos. Substituições são versionadas por conta. Só altere
 via course_prompt_save sob pedido explícito; não crie prompts arbitrários por curso.
+Leia os dois textos e seus exemplos de aceitação/rejeição antes de planejar. Cursos
+curtos ou leitura em pequenas pausas não autorizam condensar as relações que ensinam.
 Cada preparação guarda as versões efetivamente aplicadas. Atualização dos prompts
 não altera publicação anterior. useCurrentPrompts é uma escolha deliberada na revisão.
 
@@ -63,6 +72,10 @@ Segunda rodada: use
 course_review_read para entregar e registrar a releitura de TODOS os itens na revisão exata,
 percorrendo nextOffset; não confunda títulos, plano ou página truncada com conteúdo.
 Leia as telas retornadas; course_review_read registra entrega, não prova cognição.
+course_review_read e course_draft_get devolvem reviewGuide. Aplique suas perguntas
+à tela concreta: ponto de partida, relação ensinada, passagem que a explica, termos
+introduzidos e lacunas. Não aprove porque a tela enumera os tópicos. Uma frase
+favorável repetida para todas as telas não constitui julgamento pedagógico.
 course_inspect registra parecer curricular, conceitual, pedagógico, editorial,
 atividades, representações, fontes/privacidade e consistência global, com evidência
 concreta. screens exige screenId/hash/assessment/evidence para cada tela;
