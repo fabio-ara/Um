@@ -1,0 +1,33 @@
+
+Running 1 test using 1 worker
+
+(node:25832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\courses.browser.ts:6:1 › curso por código: índice, abas entre cursos, feedback, revisão, marcas, fontes e offline (8.1s)
+
+
+  1) tests\courses.browser.ts:6:1 › curso por código: índice, abas entre cursos, feedback, revisão, marcas, fontes e offline 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "offline store is closed",
+    + ]
+
+      41 |   const codeMeta=(await f.call('study_code_list',{profileId:f.profileId})).items[0];await f.call('study_code_update',{operationId:uuid(),profileId:f.profileId,codeId:codeMeta.id,expectedRevision:1,courseIds:[],questionnaireIds:[],revoked:true});
+      42 |   await context.setOffline(true);await context.setOffline(false);await expect(page.getByRole('button',{name:'Usar código de acesso'})).toBeVisible();expect(await page.evaluate(()=>localStorage.getItem('um-study-session-v2'))).toBeNull();
+    > 43 |   await page.waitForTimeout(100);expect(pageErrors).toEqual([]);
+         |                                                     ^
+      44 |  }finally{await context.setOffline(false);await ctx.close();}
+      45 | });
+      46 |
+        at C:\Users\008031\Documents\Um\tests\courses.browser.ts:43:53
+
+    Error Context: test-results\courses.browser.ts-curso-p-4483d-são-marcas-fontes-e-offline\error-context.md
+
+  1 failed
+    tests\courses.browser.ts:6:1 › curso por código: índice, abas entre cursos, feedback, revisão, marcas, fontes e offline 

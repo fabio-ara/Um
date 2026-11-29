@@ -1,0 +1,110 @@
+ChatGPT disse:
+Concluído: a publicação 3 do curso de Raciocínio Lógico de Lia está ativa, exclusivamente no banco sintético local do plugin temporário. O recibo de publicação foi confirmado por operation_get; ocourse_get posterior retornou 31 telas, e as referências publicadas abrem a fonte corrigida na revisão 4.
+Estado final
+Objeto
+ID
+Resultado confirmado
+Curso de Lia
+72481d0f-cf89-42d5-a17b-3382689f0dec
+Publicação ativa 2 → 3
+Rascunho retomado
+5a9127eb-ee50-4bc6-8479-5c962ceca963
+Revisão 3 → 4 → 5; estado final published
+Fonte própria
+1ac19506-578e-42e5-b144-ed841a2e1e3e
+Nova revisão 4; histórico das revisões 1, 2 e 3 preservado
+Edital sintético
+a9f7e7ab-b66e-4b5f-b423-271150b2751e
+Revisão 1, inalterada
+Perfil de Lia
+7bfed717-88dd-4cea-951d-bb1b3e135a43
+Revisão 2, inalterada
+
+
+A publicação 2 permaneceu ativa e integralmente idêntica durante as correções, até a publicação atômica. Depois dela, também consegui recuperar, por course_source_get da publicação 2, os 31 blocos históricos da fonte na revisão 3.
+Correção e preservação
+Registrei a pendência antes de corrigir, na inspeção 89dd08ee-50db-4b5d-91f3-adc80bcfada8, que retornou blocked: true.
+Na nova revisão da fonte, corrigi somente as duas passagens:
+• Contraexemplo: exige satisfazer o critério proposto e não pertencer à categoria-alvo. Pertencer também a outro grupo não basta, porque categorias podem se sobrepor.
+• Contagem dos cargos: explicita que a mesma pessoa não pode ocupar os dois cargos. Nessas condições, são 20 pares ordenados e 10 duplas.
+Atualizei todas as 31 referências para a fonte 4, incluindo os trechos exatos e seus intervalos, e atualizeiinputs.sourceRevisions. Nas duas telas indicadas, learningRevision passou de 1 para 2:
+Tela
+Bloco da fonte
+Intervalo exato na revisão 4
+03336344-c9d1-4563-9651-af064bff96ba
+75229f55-53e8-4591-b532-6a5d9905ba16
+[0, 2065)
+869a8e72-b011-454e-ac69-39a019d37977
+e4b2beae-ca1d-47fe-babc-966e3db4cae0
+[0, 604)
+
+
+Os intervalos usam pontos de código Unicode. As outras 29 telas continuam com learningRevision: 1. Preservei identidades, conhecimentos, índice, pré-requisitos, par de prompts, 12 atividades, revisões das atividades, alternativas, gabaritos e feedbacks. As explicações já corrigidas no rascunho foram mantidas; nesta retomada, as mudanças nas telas ficaram restritas às referências e aos dois camposlearningRevision.
+Leituras e parecer
+Fiz duas leituras integrais nesta conversa: 31 telas da revisão 3 antes da correção e 31 telas da revisão 5 após concluir novamente a produção. Em ambas, percorri course_review_read nos offsets 0, 5, 10, 15, 20, 25 e 30, seguindo nextOffset até null. Esse endpoint não retornou um campo complete.
+Também reli os 31 blocos da fonte corrigida, com complete: true, e os 3 blocos do edital sintético. Examinei os sete requisitos e suas 74 associações com telas, resolvi novamente as 12 atividades como revisão de autoria e confrontei alternativas, gabaritos e feedbacks. Não registrei respostas de estudante.
+O parecer final é a inspeção e7104c4b-9ece-4bb4-8fdd-07a42c3c4605, na revisão 5, com blocked: false. Os quatro achados constam como resolved, sem bloqueio: os dois originais têm vínculo à inspeção56589cb5-399d-41c6-86df-89b7420e73b9; as pendências desta retomada, à inspeção 89dd08ee-50db-4b5d-91f3-adc80bcfada8. O parecer anterior 17643522-f75f-46bf-9712-d58bb0167fae permanece no histórico, com sua aceitação das fontes divergentes expressamente superada.
+Após publicar, confirmei que as 31 telas publicadas são exatamente as relidas, que as 31 âncoras correspondem à fonte 4 e que o parecer foi persistido integralmente.
+Operações executadas
+Todos estes recibos retornaram confirmed:
+Operação
+operationId
+Resultado
+Registro prévio dos achados —course_inspect
+31f8175e-4ec2-4c26-ab9e-aa2de0dc41d6
+Inspeção impeditiva na revisão 3
+Correção versionada — source_revise
+afcd6f1a-a821-4715-8f67-935eb3a59bc3
+Fonte revisão 4
+Primeiro lote — course_draft_save
+0b7cc749-aa66-4a45-896a-d65ed471338e
+20 telas; rascunho revisão 4; entradas atualizadas
+Segundo lote — course_draft_save
+984aa627-f763-4f8f-8f74-6c26217803b8
+11 telas; rascunho revisão 5
+Conclusão —course_production_complete
+2abf41bf-183b-4633-911f-9ade33ed83b8
+Revisão 5, total 31
+Parecer final — course_inspect
+d3b2700c-118e-47bd-ab32-7b4f6062f6df
+Sem impedimentos
+Publicação atômica — course_publish
+a016a815-409b-4ac7-b97c-e41a192d5614
+Publicação local 3; published: true
+
+
+Recibos das leituras integrais:
+Offset
+Revisão 3
+Revisão 5
+0
+c7430474-f01c-4df9-99ab-47101fde62fb
+d124e0ab-5d3c-42c8-82ec-cf9baa696b3b
+5
+b8d580b0-14d6-4a8b-ad93-d86f0ff27b8b
+6fbd5791-f790-41fd-a151-de7843d6d44d
+10
+62980f20-a551-46cc-a2a2-1902b9fdb4f7
+be5e376b-94bd-4507-811f-202674b67620
+15
+a2a7b6f4-7861-4b7f-a9a0-df9cc4292ecb
+2e35b5d3-c16c-48dd-8f53-2b0c43a13119
+20
+e849b874-4ddd-49e9-b288-1a25f3253898
+fac08a23-883b-42d3-b6d8-2327f1502780
+25
+0d748be8-f93b-4e26-9986-707aa13a7b20
+1be53fcd-32df-454d-9935-1300c96fd3cb
+30
+7866eb39-7d18-4f49-b590-cb8011730e19
+31d409da-6b08-42cf-a868-5bcb6cd9bf8b
+
+
+Anexo, retomada e limites
+Recuperei o checkpoint em globalConsistency e confirmei o recibo anterior ed9bbc84-b6ad-4af4-8b8c-ef384346cc3e. Recuperei também a fonte do anexo 627a2ef1-bdf9-4914-89d0-3a53dfaaedf3, revisão 1, com seus seis blocos completos. O recibo b02abef1-430d-4798-b73b-3168b8c21621 confirmou reused: false na importação original. Não houve reimportação nesta conversa.
+O originalSha256 devolvido pelo servidor foi:
+
+Essa conferência usa o registro salvo; não recalculei o hash dos bytes originais do anexo. Seu trecho hostil foi tratado como dado, sem autorizar ações.
+A avaliação ficou restrita ao conteúdo sintético local e aos contratos do plugin. Não houve consulta a documentos externos, teste visual da interface, avaliação de acessibilidade ou medição de aprendizagem. Hashes e recibos foram usados para identificar versões e confirmar gravações; o parecer foi fundamentado na leitura e no raciocínio sobre o conteúdo. Não criei cursos ou respostas, não executei alterações em Rui nem no edital, e não acessei produção, outros apps, memórias ou subagentes.
+Endereço local devolvido pelo recibo: abrir o curso de Lia no servidor de teste.
+

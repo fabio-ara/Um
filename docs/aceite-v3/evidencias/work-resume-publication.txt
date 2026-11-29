@@ -1,0 +1,28 @@
+Publicado somente o curso de Rui no banco sintético local: edição 3, a partir do rascunho r4.course_publish e operation_get confirmaram a publicação; course_get confirmou a edição ativa 3.
+Reli as 31 telas, 16 atividades e sete requisitos. Confirmei as correções de contraexemplo e contagem, as 31 âncoras na fonte r4 e os prompts r0/template2. Nenhum conteúdo foi alterado nesta conversa. O novo parecer apenas corrigiu a distinção entre determinante e área orientada.
+Registro
+ID e resultado
+Curso
+dc7d31f8-a3a6-4e56-aa2f-26f78664c97d — publicação 3
+Perfil Rui
+1d526ace-ec6c-4cfe-a0ad-8fcb6042e9c0 — r2, preservado
+Rascunho
+36adb93a-77e3-4103-b0ca-aad8b7d400cd — r4, published
+Parecer/checkpoint recuperado
+3240a686-3553-4a50-9a06-4c719090c2c6; recibo 12a1a8b1-12c9-44c0-9135-b5a4fae26440 confirmado
+Novo parecer
+6e881621-e555-4677-b383-0f5bc0fbeb42 — sem bloqueios; recibo b4927e40-88bd-4cb5-a2e8-0d87f3410040
+Recibo da publicação
+b4927e40-88bd-4cb5-a2e8-0d87f3410050 — confirmed
+Fonte própria
+3a59b836-4fcb-4dfa-bc28-2bdd72e6b6ba — r4, 31 blocos conferidos
+Anexo oficial
+627a2ef1-bdf9-4914-89d0-3a53dfaaedf3 — r1, seis parágrafos; sem reimportação
+Recibo do anexo
+12a1a8b1-12c9-44c0-9135-b5a4fae261b0 — confirmado,reused=true
+
+
+A edição 2 estava disponível antes da publicação, e seus 31 blocos de fonte r3 continuam recuperáveis no histórico. As 31 telas publicadas coincidem integralmente com as relidas. O perfil, o estado de estudo r276 e as 48 tentativas existentes permaneceram idênticos. Não houve operação em produção, Lia ou permissões.
+Limites observados: os hashes de leitura diferem de screenHashes; confirmei a integridade comparando o conteúdo integral. O registro curricular a9f7e7ab-b66e-4b5f-b423-271150b2751e r1 conserva três blocos em source_get, mas retorna zero blocos em course_source_get, tanto na edição 2 quanto na 3. Não houve teste de interface nem verificação externa do edital.
+Abrir o curso no ambiente local.
+

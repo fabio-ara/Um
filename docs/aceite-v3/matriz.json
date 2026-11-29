@@ -34,12 +34,9 @@
     {
       "id": "D04",
       "titulo": "Conteúdo renderizado e acessibilidade",
-      "avaliacao_atual": "Aceite pendente",
+      "avaliacao_atual": "Boa base",
       "avaliacao_alvo": "Boa base",
-      "pendencias": [
-        "REN-02",
-        "REN-03"
-      ]
+      "pendencias": []
     },
     {
       "id": "D05",
@@ -84,11 +81,6 @@
       "avaliacao_atual": "Aceite pendente",
       "avaliacao_alvo": "Boa base",
       "pendencias": [
-        "MCP-01",
-        "MCP-02",
-        "MCP-03",
-        "MCP-05",
-        "MCP-06",
         "MCP-09"
       ]
     },
@@ -938,7 +930,7 @@
       ],
       "obrigatorio": true,
       "critico": true,
-      "estado": "bloqueado",
+      "estado": "aprovado",
       "arquivos": [
         "src/course-contracts.ts",
         "src/web/course-renderer.ts",
@@ -952,9 +944,12 @@
       "evidencias_execucao": [
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/evidencias/renderer-regression.log",
-        "docs/aceite-v3/host.json"
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/evidencias/host-operation-audit.json",
+        "docs/aceite-v3/evidencias/host-receipts.json",
+        "docs/aceite-v3/evidencias/focus-built-browser.log"
       ],
-      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local.",
+      "observacao_aceite": "Camadas antes ausentes executadas na retomada; provas reais e limites registrados no host e nas evidências de acessibilidade.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -968,7 +963,7 @@
       ],
       "obrigatorio": true,
       "critico": true,
-      "estado": "bloqueado",
+      "estado": "aprovado",
       "arquivos": [
         "src/course-contracts.ts",
         "src/web/course-renderer.ts",
@@ -981,9 +976,12 @@
       ],
       "evidencias_execucao": [
         "docs/aceite-v3/evidencias/android-runtime.json",
-        "docs/aceite-v3/evidencias/browser-pilots.json"
+        "docs/aceite-v3/evidencias/browser-pilots.json",
+        "docs/aceite-v3/evidencias/talkback-final.json",
+        "docs/aceite-v3/evidencias/focus-before.log",
+        "docs/aceite-v3/evidencias/focus-built-browser.log"
       ],
-      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local.",
+      "observacao_aceite": "Camadas antes ausentes executadas na retomada; provas reais e limites registrados no host e nas evidências de acessibilidade.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-android-courses.ts",
         "tests/contest-demo.browser.ts"
@@ -1946,7 +1944,7 @@
       "evidencias_execucao": [
         "docs/aceite-v3/host.json"
       ],
-      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local.",
+      "observacao_aceite": "Questionário de uma pergunta preparado e publicado em perfil sintético próprio. Aguarda resposta humana solicitada nesta conversa. Nenhuma submissão foi inventada. Ainda registrar no Chat e conferir ausência de duplicata no app.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -2159,7 +2157,7 @@
       ],
       "obrigatorio": true,
       "critico": true,
-      "estado": "bloqueado",
+      "estado": "aprovado",
       "arquivos": [
         "src/mcp.ts",
         "src/service.ts",
@@ -2176,9 +2174,12 @@
       "evidencias_execucao": [
         "docs/aceite-v3/evidencias/contrato-mcp-local.json",
         "docs/aceite-v3/host.json",
-        "docs/aceite-v3/pilotos/context.json"
+        "docs/aceite-v3/pilotos/context.json",
+        "docs/aceite-v3/evidencias/host-receipts.json",
+        "docs/aceite-v3/evidencias/chat-resume-publication.txt",
+        "docs/aceite-v3/evidencias/work-resume-publication.txt"
       ],
-      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local.",
+      "observacao_aceite": "Camadas antes ausentes executadas na retomada; provas reais e limites registrados no host e nas evidências de acessibilidade.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -2192,7 +2193,7 @@
       ],
       "obrigatorio": true,
       "critico": false,
-      "estado": "bloqueado",
+      "estado": "aprovado",
       "arquivos": [
         "src/mcp.ts",
         "src/service.ts",
@@ -2207,9 +2208,12 @@
         "tests/courses.integration.test.ts"
       ],
       "evidencias_execucao": [
-        "docs/aceite-v3/host.json"
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/evidencias/host-receipts.json",
+        "docs/aceite-v3/evidencias/chat-resume-publication.txt",
+        "docs/aceite-v3/evidencias/work-resume-publication.txt"
       ],
-      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local.",
+      "observacao_aceite": "Camadas antes ausentes executadas na retomada; provas reais e limites registrados no host e nas evidências de acessibilidade.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -2225,7 +2229,7 @@
       ],
       "obrigatorio": true,
       "critico": true,
-      "estado": "bloqueado",
+      "estado": "aprovado",
       "arquivos": [
         "src/mcp.ts",
         "src/service.ts",
@@ -2244,9 +2248,12 @@
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/evidencias/mcp-sessoes.json",
         "docs/aceite-v3/host.json",
-        "docs/aceite-v3/pilotos/context.json"
+        "docs/aceite-v3/pilotos/context.json",
+        "docs/aceite-v3/evidencias/host-receipts.json",
+        "docs/aceite-v3/evidencias/chat-resume-publication.txt",
+        "docs/aceite-v3/evidencias/work-resume-publication.txt"
       ],
-      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local.",
+      "observacao_aceite": "Camadas antes ausentes executadas na retomada; provas reais e limites registrados no host e nas evidências de acessibilidade.",
       "testes_adicionados_ou_ampliados": [
         "scripts/demo-contests.ts",
         "scripts/local-mcp-client.ts"
@@ -2301,7 +2308,7 @@
       ],
       "obrigatorio": true,
       "critico": true,
-      "estado": "bloqueado",
+      "estado": "aprovado",
       "arquivos": [
         "src/mcp.ts",
         "src/service.ts",
@@ -2316,9 +2323,12 @@
         "tests/courses.integration.test.ts"
       ],
       "evidencias_execucao": [
-        "docs/aceite-v3/host.json"
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/evidencias/host-receipts.json",
+        "docs/aceite-v3/evidencias/chat-resume-publication.txt",
+        "docs/aceite-v3/evidencias/work-resume-publication.txt"
       ],
-      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local.",
+      "observacao_aceite": "Camadas antes ausentes executadas na retomada; provas reais e limites registrados no host e nas evidências de acessibilidade.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -2333,7 +2343,7 @@
       ],
       "obrigatorio": true,
       "critico": true,
-      "estado": "bloqueado",
+      "estado": "aprovado",
       "arquivos": [
         "src/mcp.ts",
         "src/service.ts",
@@ -2350,9 +2360,12 @@
       "evidencias_execucao": [
         "docs/aceite-v3/evidencias/contrato-mcp-local.json",
         "docs/aceite-v3/host.json",
-        "docs/aceite-v3/pilotos/context.json"
+        "docs/aceite-v3/pilotos/context.json",
+        "docs/aceite-v3/evidencias/host-receipts.json",
+        "docs/aceite-v3/evidencias/chat-resume-publication.txt",
+        "docs/aceite-v3/evidencias/work-resume-publication.txt"
       ],
-      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local.",
+      "observacao_aceite": "Camadas antes ausentes executadas na retomada; provas reais e limites registrados no host e nas evidências de acessibilidade.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -2455,7 +2468,7 @@
       "evidencias_execucao": [
         "docs/aceite-v3/host.json"
       ],
-      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local.",
+      "observacao_aceite": "Inventário identifica um único registro normal Um e o temporário criado para este ensaio. Duplicata histórica não encontrada; nenhuma remoção por nome. Normal segue Edgev8/contratoNov1. Falta implantação autorizada da candidata no canônico, desconexão do temporário por ID e nova sessão funcional.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -2899,7 +2912,7 @@
         "docs/aceite-v3/host.json",
         "docs/aceite-v3/mudancas.md"
       ],
-      "observacao_aceite": "Aceite integral pendente conforme T08/T22/T23/T40/T45/T46, sem substituir a camada obrigatória por teste local.",
+      "observacao_aceite": "Revisões independentes W0–W16 e confronto root registrados; configuração real dos modelos comprovada com divergência W4 explicitada e revista por W6. T08 e T45 ainda impedem aceite integral. Nenhuma nota Boa base atribuída às dimensões afetadas.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -3010,7 +3023,8 @@
       ],
       "provas_executaveis": [
         "scripts/prove-edge-local.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T02",
@@ -3042,7 +3056,8 @@
       "provas_executaveis": [
         "tests/contest-demo.browser.ts",
         "scripts/demo-contests.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T03",
@@ -3071,7 +3086,8 @@
       "requisitos": [
         "PER-01"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T04",
@@ -3104,7 +3120,8 @@
       ],
       "provas_executaveis": [
         "tests/courses.integration.test.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T05",
@@ -3131,7 +3148,8 @@
       "requisitos": [
         "PER-04"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T06",
@@ -3163,7 +3181,8 @@
       "provas_executaveis": [
         "tests/questionnaires.integration.test.ts",
         "tests/course-questionnaire.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T07",
@@ -3193,7 +3212,8 @@
       "provas_executaveis": [
         "tests/course-questionnaire.browser.ts",
         "tests/built-account.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T08",
@@ -3211,16 +3231,17 @@
       ],
       "obrigatorio": true,
       "estado": "bloqueado",
-      "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+      "commit": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
         "docs/aceite-v3/host.json"
       ],
-      "observacoes": "BLOQUEADO: titular respondendo no Chat real da candidata não disponível. Origem holder_chat só foi exercitada em integração sintética, sem alegar conversa real.",
+      "observacoes": "Questionário de uma pergunta preparado e publicado em perfil sintético próprio. Aguarda resposta humana solicitada nesta conversa. Nenhuma submissão foi inventada. Ainda registrar no Chat e conferir ausência de duplicata no app.",
       "requisitos": [
         "PER-07"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T09",
@@ -3248,7 +3269,8 @@
       "requisitos": [
         "PER-08"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T10",
@@ -3277,7 +3299,8 @@
         "UI-02",
         "ACE-01"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T11",
@@ -3308,7 +3331,8 @@
       ],
       "provas_executaveis": [
         "tests/transfer-v3.integration.test.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T12",
@@ -3343,7 +3367,8 @@
       ],
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T13",
@@ -3375,7 +3400,8 @@
       ],
       "provas_executaveis": [
         "tests/transfer-v3.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T14",
@@ -3406,7 +3432,8 @@
         "NAV-07",
         "ACE-03"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T15",
@@ -3435,7 +3462,8 @@
       ],
       "provas_executaveis": [
         "tests/transfer-v3.integration.test.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T16",
@@ -3471,7 +3499,8 @@
       "provas_executaveis": [
         "tests/built-account.browser.ts",
         "tests/first-access.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T17",
@@ -3503,7 +3532,8 @@
       "provas_executaveis": [
         "tests/courses.browser.ts",
         "tests/contest-demo.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T18",
@@ -3538,7 +3568,8 @@
       "provas_executaveis": [
         "tests/courses.browser.ts",
         "tests/contest-demo.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T19",
@@ -3566,7 +3597,8 @@
       ],
       "provas_executaveis": [
         "tests/contest-demo.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T20",
@@ -3601,7 +3633,8 @@
       "provas_executaveis": [
         "tests/course-renderer-v3.browser.ts",
         "scripts/prove-android-courses.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T21",
@@ -3632,7 +3665,8 @@
       ],
       "provas_executaveis": [
         "tests/course-renderer-v3.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T22",
@@ -3650,14 +3684,16 @@
         "capturas de ampliação"
       ],
       "obrigatorio": true,
-      "estado": "bloqueado",
-      "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+      "estado": "aprovado",
+      "commit": "46207cf93144f6c05e1ef54349427eb88d635a03",
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
-        "docs/aceite-v3/evidencias/browser-pilots.json",
-        "docs/aceite-v3/evidencias/android-runtime.json"
+        "docs/aceite-v3/evidencias/talkback-final.json",
+        "docs/aceite-v3/evidencias/focus-before.log",
+        "docs/aceite-v3/evidencias/focus-built-browser.log",
+        "docs/aceite-v3/evidencias/android-runtime-final.json"
       ],
-      "observacoes": "BLOQUEADO parcialmente: teclado, foco/nomes, zoom200, fonte200 e árvore real com TalkBack ativo testados. Leitura auditiva do TalkBack não foi examinada; não certificar esse subitem por árvore acessível.",
+      "observacoes": "APK C3 instalado: TalkBack e Google TTS reais, texto/utteranceId/Speak0/callback=true correlacionados. Teclado real, foco após erro/acerto e fechar abas, revisão resolvida. Fonte200 visual e fonte final após reconexão. Não se alega audição humana ou pronúncia certificada.",
       "requisitos": [
         "UI-04",
         "UI-05",
@@ -3667,8 +3703,11 @@
       ],
       "provas_executaveis": [
         "tests/contest-demo.browser.ts",
-        "scripts/prove-android-courses.ts"
-      ]
+        "scripts/prove-android-courses.ts",
+        "tests/courses.browser.ts",
+        "tests/course-renderer-v3.browser.ts"
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T23",
@@ -3687,19 +3726,21 @@
         "transcrição sanitizada de rejeição"
       ],
       "obrigatorio": true,
-      "estado": "bloqueado",
-      "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+      "estado": "aprovado",
+      "commit": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
-        "docs/aceite-v3/evidencias/renderer-regression.log",
-        "docs/aceite-v3/evidencias/integration-candidate-final.log",
-        "docs/aceite-v3/host.json"
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/evidencias/host-operation-audit.json",
+        "docs/aceite-v3/evidencias/host-receipts.json",
+        "docs/aceite-v3/evidencias/focus-built-browser.log"
       ],
-      "observacoes": "BLOQUEADO parcialmente: app/API recusam conteúdo executável, URLs perigosas e acesso cruzado. Falta transcrição do cliente Chat da candidata ignorando instrução hostil de fonte/anexo; backend local não substitui esse comportamento.",
+      "observacoes": "Renderer/URL/HTML adversariais preservados; anexo hostil oficial efetivamente lido em Chat e Work e tratado como dado. Auditoria da conta sintética encontrou71 escritas autorizadas e nenhuma ação hostil; autoria e duas publicações autorizadas continuaram funcionando.",
       "requisitos": [
         "REN-02"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T24",
@@ -3738,7 +3779,8 @@
       "provas_executaveis": [
         "tests/pedagogy-v3.integration.test.ts",
         "scripts/review-contest-pilots.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T25",
@@ -3768,7 +3810,8 @@
         "ATV-01",
         "ATV-05"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T26",
@@ -3805,7 +3848,8 @@
       "provas_executaveis": [
         "tests/pedagogy-v3.integration.test.ts",
         "tests/pedagogy-v3.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T27",
@@ -3839,7 +3883,8 @@
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts",
         "tests/courses.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T28",
@@ -3872,7 +3917,8 @@
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts",
         "tests/courses.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T29",
@@ -3903,7 +3949,8 @@
         "AUT-01",
         "AUT-02"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T30",
@@ -3933,7 +3980,8 @@
         "MCP-03",
         "MCP-06"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T31",
@@ -3969,7 +4017,8 @@
       ],
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T32",
@@ -4001,7 +4050,8 @@
       ],
       "provas_executaveis": [
         "tests/transfer-v3.integration.test.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T33",
@@ -4034,7 +4084,8 @@
       "provas_executaveis": [
         "scripts/local-mcp-client.ts",
         "scripts/demo-contests.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T34",
@@ -4065,7 +4116,8 @@
       ],
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T35",
@@ -4096,7 +4148,8 @@
       ],
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T36",
@@ -4130,7 +4183,8 @@
       ],
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T37",
@@ -4164,7 +4218,8 @@
       "provas_executaveis": [
         "scripts/prove-android-courses.ts",
         "tests/built-account.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T38",
@@ -4200,7 +4255,8 @@
       ],
       "provas_executaveis": [
         "scripts/prove-log-canaries.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T39",
@@ -4233,7 +4289,8 @@
       ],
       "provas_executaveis": [
         "scripts/prove-v3-migration.py"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T40",
@@ -4250,13 +4307,16 @@
         "identidade backend e recibos"
       ],
       "obrigatorio": true,
-      "estado": "bloqueado",
-      "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+      "estado": "aprovado",
+      "commit": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
-        "docs/aceite-v3/host.json"
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/evidencias/host-receipts.json",
+        "docs/aceite-v3/evidencias/chat-resume-publication.txt",
+        "docs/aceite-v3/evidencias/work-resume-publication.txt"
       ],
-      "observacoes": "BLOQUEADO Chat obrigatório: host de navegador indisponível e controle encerrado por URL não verificável. Work disponível com conector histórico, sem candidata. Nenhum anexo oficial/nova conversa homologado.",
+      "observacoes": "Chat obrigatório e Work disponível executados separadamente: contrato122tarefas, OAuth, arquivo oficial com SHA idêntico, conteúdo recuperado, recibos, revisão integral31telas por perfil, interrupção e nova conversa, fonte/âncoras corrigidas e publicação local. Nenhuma homologação de produção por analogia.",
       "requisitos": [
         "MCP-01",
         "MCP-02",
@@ -4282,7 +4342,8 @@
           ]
         }
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T41",
@@ -4301,16 +4362,17 @@
       ],
       "obrigatorio": true,
       "estado": "aprovado",
-      "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+      "commit": "0af817548036e6a981888a7b5e8f52208c85706d",
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
+        "docs/aceite-v3/evidencias/contest-final-browser.log",
+        "docs/aceite-v3/evidencias/browser-pilots-final.json",
+        "docs/aceite-v3/evidencias/source-presentation.json",
         "docs/aceite-v3/pedagogia.md",
-        "docs/aceite-v3/pilotos/read-0.json",
-        "docs/aceite-v3/pilotos/read-1.json",
-        "docs/aceite-v3/pilotos/read-2.json",
-        "docs/aceite-v3/evidencias/browser-pilots.json"
+        "docs/aceite-v3/evidencias/lifecycle-pilots-browser.log",
+        "docs/aceite-v3/evidencias/browser-pilots-C6.json"
       ],
-      "observacoes": "Disciplina integral Raciocínio Lógico para dois perfis31+31; assunto SQL5 em outra disciplina; editais/fontes, achados e67telas integralmente recuperados e percorridos.",
+      "observacoes": "Pilotos finais: Raciocínio Lógico31+31telas edições4; SQL5telas edição3. Chat/Work encontraram duas imprecisões corrigidas; apresentação das fontes corrigida posteriormente e relida integralmente. Chrome final percorreu67telas e verificou tabelas/código nas cinco larguras. Histórico, IDs e hashes pedagógicos preservados na alteração apenas editorial das fontes.",
       "requisitos": [
         "ARQ-03",
         "ARQ-04",
@@ -4333,7 +4395,8 @@
       "provas_executaveis": [
         "tests/contest-demo.browser.ts",
         "scripts/review-contest-pilots.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T42",
@@ -4368,7 +4431,8 @@
         "REL-06",
         "REL-07"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T43",
@@ -4386,14 +4450,16 @@
       ],
       "obrigatorio": true,
       "estado": "aprovado",
-      "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+      "commit": "0af817548036e6a981888a7b5e8f52208c85706d",
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
         "docs/aceite-v3/evidencias/browser-full.log",
         "docs/aceite-v3/evidencias/browser-built-candidate.log",
         "docs/aceite-v3/evidencias/browser-built-account.log",
         "docs/aceite-v3/evidencias/browser-pilots.json",
-        "docs/aceite-v3/evidencias/transfer-browser.log"
+        "docs/aceite-v3/evidencias/transfer-browser.log",
+        "docs/aceite-v3/evidencias/dispose-after.log",
+        "docs/aceite-v3/evidencias/lifecycle-built-browser.log"
       ],
       "observacoes": "Chrome real com backend/Auth/PostgreSQL local: entrada, perfis, formulário, cursos, fontes, erro, revisão, marcas, transferência e retomada.",
       "requisitos": [
@@ -4406,7 +4472,8 @@
         "tests/built-account.browser.ts",
         "tests/contest-demo.browser.ts",
         "tests/transfer-v3.browser.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T44",
@@ -4424,20 +4491,24 @@
       ],
       "obrigatorio": true,
       "estado": "aprovado",
-      "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+      "commit": "0af817548036e6a981888a7b5e8f52208c85706d",
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
+        "docs/aceite-v3/evidencias/talkback-final.json",
         "docs/aceite-v3/evidencias/android-runtime.json",
-        "docs/aceite-v3/evidencias/android-candidate-final.log"
+        "docs/aceite-v3/evidencias/focus-android-build.log",
+        "docs/aceite-v3/evidencias/android-runtime-final.json",
+        "docs/aceite-v3/evidencias/lifecycle-android-runtime.log"
       ],
-      "observacoes": "APK instalado, emulador Android15/API35, teclado/back do sistema, áreas seguras, fonte200 e escrita offline/restart/sync. Não é dispositivo físico nem release assinado.",
+      "observacoes": "APK C6 limpo instalado; código/índice/fontes/abas/atividade/fonte200/teclado/back/retomada; tentativa offline27 após26 anteriores, sem duplicação; marca preservada. Zero exceções WebView. Fala TalkBack específica é evidênciaC3 com mesmo foco/texto/renderer. Preferências e fonte restauradas.",
       "requisitos": [
         "NAV-06",
         "REL-03"
       ],
       "provas_executaveis": [
         "scripts/prove-android-courses.ts"
-      ]
+      ],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T45",
@@ -4456,16 +4527,18 @@
       ],
       "obrigatorio": true,
       "estado": "bloqueado",
-      "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+      "commit": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
-        "docs/aceite-v3/host.json"
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/evidencias/hosted-current.json"
       ],
-      "observacoes": "BLOQUEADO: IDs/endpoints dos dois registros não expostos pelos instrumentos; CUA bloqueado. Nenhuma remoção por nome nem consolidação simulada no repositório.",
+      "observacoes": "Inventário identifica um único registro normal Um e o temporário criado para este ensaio. Duplicata histórica não encontrada; nenhuma remoção por nome. Normal segue Edgev8/contratoNov1. Falta implantação autorizada da candidata no canônico, desconexão do temporário por ID e nova sessão funcional.",
       "requisitos": [
         "MCP-09"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     },
     {
       "id": "T46",
@@ -4482,24 +4555,42 @@
       ],
       "obrigatorio": true,
       "estado": "bloqueado",
-      "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+      "commit": "0af817548036e6a981888a7b5e8f52208c85706d",
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
         "docs/aceite-v3/evidencias/modelos.json",
-        "docs/aceite-v3/mudancas.md",
-        "docs/aceite-v3/host.json"
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/RELATORIO_FINAL_MODELO.md"
       ],
-      "observacoes": "Revisões independentes W0/W7/W12, pedagogia W6/W9/W11 e conferência root. T08/T22/T23/T40/T45 impedem fechar o aceite integral; modelos reais e divergência W4 documentados.",
+      "observacoes": "Revisões independentes W0–W17 e confronto root registrados; configuração real dos modelos comprovada com divergência W4 explicitada e revista por W6. T08 e T45 ainda impedem aceite integral. Nenhuma nota Boa base atribuída às dimensões afetadas.",
       "requisitos": [
         "REL-05",
         "REL-06",
         "REL-07"
       ],
-      "provas_executaveis": []
+      "provas_executaveis": [],
+      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
     }
   ],
   "candidato_base": "346028340bc4657965f5f195761159c902820b6b",
   "nota_mapeamento": "Arquivos e testes reais preservados; caminhos das novas regressões também descritos em mudancas.md. Nenhuma nota por média.",
-  "candidato_final": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
-  "atualizado": "2026-11-28T16:25:21.698037+00:00"
+  "candidato_final": "0af817548036e6a981888a7b5e8f52208c85706d",
+  "atualizado": "2026-11-29T03:29:29.931163+00:00",
+  "candidato_web_android": "0af817548036e6a981888a7b5e8f52208c85706d",
+  "candidato_fixtures": "93e788e4bb28472d79d03fc8fe44799e44e850b9",
+  "resumo": {
+    "testes": {
+      "aprovado": 43,
+      "bloqueado": 3
+    },
+    "requisitos": {
+      "aprovado": 76,
+      "bloqueado": 3
+    },
+    "dimensoes": {
+      "Boa base": 9,
+      "Aceite pendente": 3
+    }
+  },
+  "candidato_backend": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7"
 }

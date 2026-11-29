@@ -17,7 +17,8 @@ e a [retificação 03](https://www.concursosfcc.com.br/concursos/cetes126/edital
 foram obtidos por HTTP direto e lidos. A retificação consultada altera datas do
 Anexo VII, sem substituir a ementa utilizada. URLs, tamanhos e SHA-256 estão em
 `evidencias/fcc-documents.json`; não se confundem com importação oficial de anexo
-no Chat. Essa última prova continua bloqueada.
+no Chat. A importação oficial foi posteriormente comprovada em Chat e Work com
+outro anexo, inteiramente sintético; os detalhes estão em `host.json`.
 
 ## Dois percursos completos e um assunto de outra disciplina
 
@@ -65,6 +66,30 @@ Os registros recusados e suas resoluções estão em `pilotos/edition-1/`. Após
 correções, todas as telas foram recuperadas novamente e examinadas. A edição 2
 preservou o mesmo conteúdo revisto e vinculou os prompts cujos bytes correspondem
 exatamente aos textos do pacote. Os snapshots antigos permaneceram históricos.
+
+Na retomada real em Chat/Work, a revisão encontrou duas falhas adicionais.
+Pertencer a outro grupo não refuta por si só um critério de classificação: os
+grupos podem se sobrepor. O contraexemplo precisa satisfazer a condição e ficar
+fora da categoria-alvo. A conta 5×4 para presidente/secretário precisava explicitar
+que duas pessoas diferentes ocupam os cargos, sem acúmulo. As duas correções
+atingiram telas e fontes dos dois perfis; learningRevision foi incrementada nas
+telas afetadas. W15 fez revisão textual independente das correções.
+
+O coordenador encontrou âncoras de Lia ainda ligadas à explicação antiga após a
+primeira correção do Chat. A nova conversa corrigiu a fonte, reabriu todas as 31
+telas e publicou somente depois. Chat e Work produziram separadamente a edição 3
+de cada curso. Os recibos, interrupções e retomadas estão em `host.json`.
+
+A prova Android revelou notas com chaves internas e tabelas em JSON. Uma nova
+revisão preservou o conteúdo em títulos, tabelas, listas e código Markdown,
+atualizou as âncoras e reabriu integralmente todos os 67 blocos/telas. O parecer
+anterior foi reaproveitado explicitamente para os campos pedagógicos que não
+mudaram; a transformação editorial foi examinada separadamente, não certificada
+apenas pelo hash. As edições finais são 4 para Lia/Rui e 3 para SQL. A nova prova
+Chrome percorreu as 67 telas e confirmou100% dos três percursos, fontes nas cinco
+larguras e código/tabelas renderizados. A fonte SQL também foi reaberta no APK
+conectado. A alteração apenas das âncoras conservou os hashes de aprendizagem,
+as tentativas e o progresso. `evidencias/source-presentation.json` reúne os recibos.
 
 Os relatórios por tela expressam julgamento semântico do coordenador. O servidor
 confere identidade, páginas, relações declaradas, revisões e pendências; ele não

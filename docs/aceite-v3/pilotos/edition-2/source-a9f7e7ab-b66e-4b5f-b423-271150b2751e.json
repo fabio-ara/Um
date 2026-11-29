@@ -1,0 +1,68 @@
+{
+  "id": "a9f7e7ab-b66e-4b5f-b423-271150b2751e",
+  "revision": 1,
+  "metadata": {
+    "title": "CETESB 01/2026 · registro de conferência do edital",
+    "extent": "reference",
+    "nature": "commentary",
+    "origin": {
+      "kind": "provided"
+    },
+    "rights": {
+      "status": "permission",
+      "evidence": "Autoria do assistente nesta execução; exemplos próprios, não questões oficiais.",
+      "statement": "Material original sintético para demonstração local do Um.",
+      "offlineAllowed": true
+    },
+    "workId": null,
+    "authors": [],
+    "language": "pt",
+    "editionId": null,
+    "extraction": {
+      "gaps": [],
+      "method": "text-v1",
+      "status": "ready",
+      "version": 1,
+      "warnings": [],
+      "structure": {
+        "paragraph": 3
+      },
+      "removed_elements": 0,
+      "textual_elements": 3,
+      "original_required": false,
+      "useful_characters": 943
+    },
+    "provenance": "https://www.concursosfcc.com.br/concursos/cetes126/edital_01_2026_10_27__abertura_de_inscricao_ensino_superior_final.pdf; https://www.concursosfcc.com.br/concursos/cetes126/edital_03_retificacao_ensino_superior_23_11_26.pdf",
+    "canonicalHash": "a00db38121c8863435306dff9d20f0fb1eac4133ea5ed523025eb4ebb8ac9d7b"
+  },
+  "offlineAllowed": true,
+  "changeReason": null,
+  "sha256": "008e7fe489f3816b6ae12de99d55f909af6e2608ff8083a6ef6b8851b7312e70",
+  "originalSha256": "fb3616bd826498d2cf9179caeda4573160447cd55d4a5b1984ba023311e9906c",
+  "blocks": [
+    {
+      "kind": "paragraph",
+      "text": "CETESB 01/2026 — Anexo III, p.40. Transcrição de tópicos para conferência: Estrutura lógica de relações arbitrárias entre pessoas, lugares, objetos ou eventos fictícios; deduzir informações e avaliar as condições dessas relações. Raciocínio verbal e compreensão de enunciados. Raciocínio matemático. Raciocínio sequencial. Orientação espacial e temporal. Formação de conceitos e discriminação de elementos. Processo lógico que conduz validamente de hipóteses a conclusões.",
+      "meta": {},
+      "locator": "parágrafo 1",
+      "id": "483160d3-8951-437e-a072-a2ca6a1f6ef1"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Sistemas, p.58–59: Bancos de Dados; SQL ANSI/ISO. A sequência SQL da demonstração cobre somente consulta básica, não todo esse conteúdo.",
+      "meta": {},
+      "locator": "parágrafo 2",
+      "id": "f02ab31e-fbc9-4c99-859a-c29a4902f2a3"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Edital: https://www.concursosfcc.com.br/concursos/cetes126/edital_01_2026_10_27__abertura_de_inscricao_ensino_superior_final.pdf Retificação 03/2026: https://www.concursosfcc.com.br/concursos/cetes126/edital_03_retificacao_ensino_superior_23_11_26.pdf. Conferida em 28/11/2026: altera o cronograma de isenção (Anexo VII), não a ementa.",
+      "meta": {},
+      "locator": "parágrafo 3",
+      "id": "cb22417a-52bd-4acf-b8db-6385c7e7ab41"
+    }
+  ],
+  "total": 3,
+  "offset": 0,
+  "complete": true
+}

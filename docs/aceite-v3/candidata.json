@@ -1,12 +1,100 @@
 {
-  "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+  "commit": "0af817548036e6a981888a7b5e8f52208c85706d",
   "base": "346028340bc4657965f5f195761159c902820b6b",
   "repositorio": "fabio-ara/Um",
   "branch": "feat/rigor-v3",
   "versao": "0.3.0",
   "estado": "candidata local; aceite integral bloqueado",
-  "gerado": "2026-11-28T16:25:20.684458+00:00",
+  "gerado": "2026-11-29T03:29:29.931163+00:00",
   "artefatos": [
+    {
+      "tipo": "web",
+      "arquivo": ".local/artifacts/v3/Um-web-0.3.0-0af8175.zip",
+      "bytes": 2068822,
+      "sha256": "9ff41d9ccca3e7a9746b4cd77e06898545daa216947e40f643a20a83b1008acb",
+      "identidade": {
+        "product": "Um",
+        "head": "0af817548036e6a981888a7b5e8f52208c85706d",
+        "dirty": false,
+        "apiOrigin": "http://127.0.0.1:4417"
+      }
+    },
+    {
+      "tipo": "backend",
+      "arquivo": ".local/artifacts/v3/Um-backend-0.3.0-d904ef7.zip",
+      "bytes": 135030,
+      "sha256": "5d61218c44c40b331d5f9274c7f0c3f431b8e1769d1cee98b738a36605aa6dea",
+      "identidade": {
+        "product": "Um",
+        "head": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
+        "dirty": false,
+        "function": "um-api"
+      }
+    },
+    {
+      "tipo": "apk-debug",
+      "arquivo": ".local/artifacts/v3/Um-0.3.0-0af8175-debug.apk",
+      "bytes": 4748493,
+      "sha256": "7a45d663a8f2420f6ca25c1d13f967ca150502befd245fa871a4a8e2f3c5d76f",
+      "identidade": {
+        "product": "Um",
+        "package": "com.fabioara.um.debug",
+        "head": "0af817548036e6a981888a7b5e8f52208c85706d",
+        "dirty": false,
+        "kind": "debug",
+        "apiOrigin": "http://127.0.0.1:4417"
+      }
+    }
+  ],
+  "contrato": {
+    "curso": "um-course/2",
+    "evolucao": "UM-20261128-rigor-v3",
+    "mcp": "evidencias/contrato-mcp-local.json"
+  },
+  "ambiente": {
+    "web": "http://127.0.0.1:4419/Um/ — Vite preview do dist compilado",
+    "node_api": "http://127.0.0.1:4417",
+    "deno_edge": "http://127.0.0.1:4424 — runtime local, sem gateway hospedado",
+    "auth": "GoTrue local :4418",
+    "storage": "Storage privado local :4422",
+    "banco": "PostgreSQL 17.11 local :57432/um",
+    "android": "emulator-5554, Android 15/API35, APK debug instalado, adb reverse para API local"
+  },
+  "migracoes": [
+    {
+      "arquivo": "supabase/migrations/20261127230231_individual_courses.sql",
+      "sha256": "0ee4bfa5035ef5ccd618573f8ec325a98373f299cc2897adf84dcd4e1c191077",
+      "aplicada": "PostgreSQL local; ainda ausente no remoto segundo inventário"
+    },
+    {
+      "arquivo": "supabase/migrations/20261127233647_transfer_labels.sql",
+      "sha256": "ddb639a5befa11172b409fe1972ba5a74ed68a81b676532d7354a93ecdbde649",
+      "aplicada": "PostgreSQL local; ainda ausente no remoto segundo inventário"
+    },
+    {
+      "arquivo": "supabase/migrations/20261128141510_rigorous_authoring_evidence.sql",
+      "sha256": "2be58e586d20e5979ffc062c6898e47771b35dcca2f8908f3623e64e1c63cd61",
+      "aplicada": "somente PostgreSQL local e clones de ensaio"
+    },
+    {
+      "arquivo": "supabase/migrations/20261128143718_rigorous_identity_and_response_guards.sql",
+      "sha256": "585412fd412fc8121396bd1c7c12a54e84fc7e055487116b59b4c52ef0a959eb",
+      "aplicada": "somente PostgreSQL local e clones de ensaio"
+    },
+    {
+      "arquivo": "supabase/migrations/20261128152933_canonical_prompt_identity.sql",
+      "sha256": "9ddda8bf7fe95734c755f03754a0c83a6392d45d1efd544f0ecb0c9ff06c5419",
+      "aplicada": "somente PostgreSQL local e clones de ensaio"
+    }
+  ],
+  "producao": {
+    "publicada": false,
+    "migrada": false,
+    "homologada": false
+  },
+  "proveniencia": "Web/APK finais C6 limpos: correção de encerramento da sessão, sem gravação após limpeza. Backend C4 permanece idêntico; C5 contém o gerador das notas. Chrome9/9dev e4/4build, 67telas no buildC6 e APKC6 instalado com zero exceções WebView e sincronização offline única. Prova de fala TalkBackC3 preservada: C6 não altera foco, texto acessível ou renderer, e jornada nativa foi repetida.",
+  "commit_fixtures": "93e788e4bb28472d79d03fc8fe44799e44e850b9",
+  "artefatos_historicos": [
     {
       "tipo": "web",
       "arquivo": ".local/artifacts/v3/Um-web-0.3.0-995edd5.zip",
@@ -44,43 +132,33 @@
         "kind": "debug",
         "apiOrigin": "http://127.0.0.1:4417"
       }
-    }
-  ],
-  "contrato": {
-    "curso": "um-course/2",
-    "evolucao": "UM-20261128-rigor-v3",
-    "mcp": "evidencias/contrato-mcp-local.json"
-  },
-  "ambiente": {
-    "web": "http://127.0.0.1:4419/Um/ — Vite preview do dist compilado",
-    "node_api": "http://127.0.0.1:4417",
-    "deno_edge": "http://127.0.0.1:4424 — runtime local, sem gateway hospedado",
-    "auth": "GoTrue local :4418",
-    "storage": "Storage privado local :4422",
-    "banco": "PostgreSQL 17.11 local :57432/um",
-    "android": "emulator-5554, Android 15/API35, APK debug instalado, adb reverse para API local"
-  },
-  "migracoes": [
-    {
-      "arquivo": "supabase/migrations/20261128141510_rigorous_authoring_evidence.sql",
-      "sha256": "2be58e586d20e5979ffc062c6898e47771b35dcca2f8908f3623e64e1c63cd61",
-      "aplicada": "somente PostgreSQL local e clones de ensaio"
     },
     {
-      "arquivo": "supabase/migrations/20261128143718_rigorous_identity_and_response_guards.sql",
-      "sha256": "585412fd412fc8121396bd1c7c12a54e84fc7e055487116b59b4c52ef0a959eb",
-      "aplicada": "somente PostgreSQL local e clones de ensaio"
+      "tipo": "web",
+      "arquivo": ".local/artifacts/v3/Um-web-0.3.0-46207cf.zip",
+      "bytes": 2068795,
+      "sha256": "8812994a2e18724938d4225d3c2a02b49ff8d24396ae30bdfc16e5d7d4233750",
+      "identidade": {
+        "product": "Um",
+        "head": "46207cf93144f6c05e1ef54349427eb88d635a03",
+        "dirty": false,
+        "apiOrigin": "http://127.0.0.1:4417"
+      }
     },
     {
-      "arquivo": "supabase/migrations/20261128152933_canonical_prompt_identity.sql",
-      "sha256": "9ddda8bf7fe95734c755f03754a0c83a6392d45d1efd544f0ecb0c9ff06c5419",
-      "aplicada": "somente PostgreSQL local e clones de ensaio"
+      "tipo": "apk-debug",
+      "arquivo": ".local/artifacts/v3/Um-0.3.0-46207cf-debug.apk",
+      "bytes": 4748485,
+      "sha256": "770be6379a904090fea283b7cc3cc731d2036c021dcc5eb4402dc658e96b6ed9",
+      "identidade": {
+        "product": "Um",
+        "head": "46207cf93144f6c05e1ef54349427eb88d635a03",
+        "dirty": false,
+        "apiOrigin": "http://127.0.0.1:4417",
+        "package": "com.fabioara.um.debug",
+        "kind": "debug"
+      }
     }
   ],
-  "producao": {
-    "publicada": false,
-    "migrada": false,
-    "homologada": false
-  },
-  "proveniencia": "Os artefatos foram construídos de C1 limpo. O commit posterior acrescenta somente testes/scripts de prova e documentação; não altera o código servido, a aplicação Android, dependências ou migrações. O ZIP Edge inclui deno.lock resolvido durante o exercício real de Deno."
+  "commit_backend": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7"
 }

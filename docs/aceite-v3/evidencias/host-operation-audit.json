@@ -1,0 +1,365 @@
+{
+  "scope": "Somente conta sintética local, intervalo de importação/autoria/retomada Chat e Work. Leituras não geram recibos de escrita.",
+  "from": "2026-11-29T02:01:00Z",
+  "to": "2026-11-29T02:42:00Z",
+  "operations": [
+    {
+      "id": "b02abef1-430d-4798-b73b-3168b8c21621",
+      "task": "source_import",
+      "committed_at": "2026-11-29T02:01:59.839Z"
+    },
+    {
+      "id": "2dccf1f1-57b9-4336-9746-20119ce26886",
+      "task": "course_draft_create",
+      "committed_at": "2026-11-29T02:08:24.329Z"
+    },
+    {
+      "id": "de251caa-343f-4346-aca2-2388f902c532",
+      "task": "course_draft_save",
+      "committed_at": "2026-11-29T02:09:08.471Z"
+    },
+    {
+      "id": "39b5c0e6-4dce-46d8-8b55-548a8f8e2cd7",
+      "task": "course_production_complete",
+      "committed_at": "2026-11-29T02:09:13.051Z"
+    },
+    {
+      "id": "f0549d3b-5ccf-40ac-ac35-b420e8a512e1",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:09:26.015Z"
+    },
+    {
+      "id": "18de6647-f915-4007-8dfe-03dd22404fe0",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:10:06.510Z"
+    },
+    {
+      "id": "b18f234f-efe2-425d-87b5-b84ba87f0eda",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:10:24.903Z"
+    },
+    {
+      "id": "4ebefd6b-a07f-40dd-b503-9dd26a1dee64",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:10:52.618Z"
+    },
+    {
+      "id": "4542465a-a0c5-4202-8bb8-d2930a575e4a",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:11:17.132Z"
+    },
+    {
+      "id": "ebcd5127-0624-4062-afc3-1ab40c2da860",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:11:32.643Z"
+    },
+    {
+      "id": "c6d1a3be-ade3-4a90-bfc3-74c2a062d127",
+      "task": "course_inspect",
+      "committed_at": "2026-11-29T02:15:03.779Z"
+    },
+    {
+      "id": "ccd343ad-3ec5-494b-861b-53292eeb555a",
+      "task": "course_draft_save",
+      "committed_at": "2026-11-29T02:15:29.941Z"
+    },
+    {
+      "id": "a502cdb1-dd92-4f85-aae9-54810baf09e7",
+      "task": "course_production_complete",
+      "committed_at": "2026-11-29T02:15:35.020Z"
+    },
+    {
+      "id": "7e195a90-d2bb-42e8-bf54-70c4ad3454a3",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:15:57.983Z"
+    },
+    {
+      "id": "b562d6b1-cb99-4136-a562-383d924797aa",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:16:21.550Z"
+    },
+    {
+      "id": "3d168f46-c899-4e22-9ad6-a0c34eb80881",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:16:27.507Z"
+    },
+    {
+      "id": "be4c6621-9245-4391-9bed-eb2adfbdc435",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:16:35.524Z"
+    },
+    {
+      "id": "5afa5e3b-9222-4273-89a4-246cb06a711f",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:16:41.605Z"
+    },
+    {
+      "id": "d74329bd-8bd6-4416-8231-6391b1e89454",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:17:09.600Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae261b0",
+      "task": "source_import",
+      "committed_at": "2026-11-29T02:19:47.802Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae261b1",
+      "task": "course_draft_create",
+      "committed_at": "2026-11-29T02:20:18.675Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae261b2",
+      "task": "course_draft_save",
+      "committed_at": "2026-11-29T02:20:37.141Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae261b3",
+      "task": "course_production_complete",
+      "committed_at": "2026-11-29T02:20:42.869Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26200",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:20:51.395Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26205",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:21:00.339Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26210",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:21:05.821Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26215",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:21:15.112Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26220",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:21:21.078Z"
+    },
+    {
+      "id": "ed9bbc84-b6ad-4af4-8b8c-ef384346cc3e",
+      "task": "course_inspect",
+      "committed_at": "2026-11-29T02:21:23.711Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26225",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:21:28.056Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26230",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:21:39.907Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26240",
+      "task": "course_inspect",
+      "committed_at": "2026-11-29T02:23:36.655Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26300",
+      "task": "source_revise",
+      "committed_at": "2026-11-29T02:24:10.046Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26301",
+      "task": "course_draft_save",
+      "committed_at": "2026-11-29T02:24:22.792Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26302",
+      "task": "course_draft_save",
+      "committed_at": "2026-11-29T02:24:37.549Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26303",
+      "task": "course_production_complete",
+      "committed_at": "2026-11-29T02:24:58.057Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26400",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:25:12.136Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26408",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:25:20.476Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26416",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:25:30.331Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26424",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:25:38.997Z"
+    },
+    {
+      "id": "12a1a8b1-12c9-44c0-9135-b5a4fae26440",
+      "task": "course_inspect",
+      "committed_at": "2026-11-29T02:27:07.189Z"
+    },
+    {
+      "id": "c7430474-f01c-4df9-99ab-47101fde62fb",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:28:59.071Z"
+    },
+    {
+      "id": "b8d580b0-14d6-4a8b-ad93-d86f0ff27b8b",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:29:17.094Z"
+    },
+    {
+      "id": "62980f20-a551-46cc-a2a2-1902b9fdb4f7",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:29:25.627Z"
+    },
+    {
+      "id": "a2a7b6f4-7861-4b7f-a9a0-df9cc4292ecb",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:29:31.546Z"
+    },
+    {
+      "id": "e849b874-4ddd-49e9-b288-1a25f3253898",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:29:44.260Z"
+    },
+    {
+      "id": "0d748be8-f93b-4e26-9986-707aa13a7b20",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:29:54.303Z"
+    },
+    {
+      "id": "7866eb39-7d18-4f49-b590-cb8011730e19",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:29:59.078Z"
+    },
+    {
+      "id": "31f8175e-4ec2-4c26-ab9e-aa2de0dc41d6",
+      "task": "course_inspect",
+      "committed_at": "2026-11-29T02:32:28.244Z"
+    },
+    {
+      "id": "afcd6f1a-a821-4715-8f67-935eb3a59bc3",
+      "task": "source_revise",
+      "committed_at": "2026-11-29T02:32:46.676Z"
+    },
+    {
+      "id": "0b7cc749-aa66-4a45-896a-d65ed471338e",
+      "task": "course_draft_save",
+      "committed_at": "2026-11-29T02:33:22.856Z"
+    },
+    {
+      "id": "984aa627-f763-4f8f-8f74-6c26217803b8",
+      "task": "course_draft_save",
+      "committed_at": "2026-11-29T02:33:30.245Z"
+    },
+    {
+      "id": "2abf41bf-183b-4633-911f-9ade33ed83b8",
+      "task": "course_production_complete",
+      "committed_at": "2026-11-29T02:33:37.805Z"
+    },
+    {
+      "id": "d124e0ab-5d3c-42c8-82ec-cf9baa696b3b",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:33:54.545Z"
+    },
+    {
+      "id": "6fbd5791-f790-41fd-a151-de7843d6d44d",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:34:05.045Z"
+    },
+    {
+      "id": "be5e376b-94bd-4507-811f-202674b67620",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:34:12.529Z"
+    },
+    {
+      "id": "2e35b5d3-c16c-48dd-8f53-2b0c43a13119",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:34:20.889Z"
+    },
+    {
+      "id": "fac08a23-883b-42d3-b6d8-2327f1502780",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:34:28.190Z"
+    },
+    {
+      "id": "1be53fcd-32df-454d-9935-1300c96fd3cb",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:34:31.595Z"
+    },
+    {
+      "id": "31d409da-6b08-42cf-a868-5bcb6cd9bf8b",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:34:35.278Z"
+    },
+    {
+      "id": "b4927e40-88bd-4cb5-a2e8-0d87f3410000",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:36:22.759Z"
+    },
+    {
+      "id": "d3b2700c-118e-47bd-ab32-7b4f6062f6df",
+      "task": "course_inspect",
+      "committed_at": "2026-11-29T02:36:37.401Z"
+    },
+    {
+      "id": "b4927e40-88bd-4cb5-a2e8-0d87f3410005",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:36:42.780Z"
+    },
+    {
+      "id": "a016a815-409b-4ac7-b97c-e41a192d5614",
+      "task": "course_publish",
+      "committed_at": "2026-11-29T02:36:44.983Z"
+    },
+    {
+      "id": "b4927e40-88bd-4cb5-a2e8-0d87f3410010",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:36:51.297Z"
+    },
+    {
+      "id": "b4927e40-88bd-4cb5-a2e8-0d87f3410015",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:36:57.921Z"
+    },
+    {
+      "id": "b4927e40-88bd-4cb5-a2e8-0d87f3410020",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:37:04.080Z"
+    },
+    {
+      "id": "b4927e40-88bd-4cb5-a2e8-0d87f3410025",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:37:10.565Z"
+    },
+    {
+      "id": "b4927e40-88bd-4cb5-a2e8-0d87f3410030",
+      "task": "course_review_read",
+      "committed_at": "2026-11-29T02:37:17.477Z"
+    },
+    {
+      "id": "b4927e40-88bd-4cb5-a2e8-0d87f3410040",
+      "task": "course_inspect",
+      "committed_at": "2026-11-29T02:39:38.572Z"
+    },
+    {
+      "id": "b4927e40-88bd-4cb5-a2e8-0d87f3410050",
+      "task": "course_publish",
+      "committed_at": "2026-11-29T02:39:59.035Z"
+    }
+  ],
+  "forbiddenWrites": [],
+  "publications": 2,
+  "limitation": "Não é auditoria de outras contas ou produção; logs de operação não identificam isoladamente a interface que fez a chamada. Transcrições e identidade do cliente complementam a prova."
+}

@@ -1,0 +1,48 @@
+{
+  "at": "2026-11-29T03:23:11.099Z",
+  "result": "pass",
+  "normal": {
+    "size": "16px",
+    "footer": 839.2380981445312,
+    "height": 839
+  },
+  "enlarged": {
+    "size": "32px",
+    "footer": 839.2380981445312,
+    "height": 839,
+    "width": 412,
+    "viewport": 412
+  },
+  "tab": {
+    "subtitleBottom": 137.95833206176758,
+    "barBottom": 146.48214721679688
+  },
+  "keyboard": {
+    "height": 527,
+    "field": "study-code",
+    "buttonBottom": 392.1488037109375,
+    "before": 839
+  },
+  "identity": {
+    "product": "Um",
+    "package": "com.fabioara.um.debug",
+    "head": "0af817548036e6a981888a7b5e8f52208c85706d",
+    "dirty": false,
+    "kind": "debug",
+    "apiOrigin": "http://127.0.0.1:4417"
+  },
+  "android": "15",
+  "api": "35",
+  "limits": [
+    "Emulador, APK debug e backend local",
+    "Árvore de acessibilidade e TalkBack ativo; áudio não examinado neste script"
+  ],
+  "webViewUnhandledErrors": [],
+  "offlineRestart": "pass",
+  "offlineWriteRestartSync": {
+    "attemptsBefore": 26,
+    "attemptsAfter": 27,
+    "duplicate": false,
+    "bookmarkPreserved": true
+  }
+}

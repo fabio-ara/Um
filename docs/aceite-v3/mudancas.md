@@ -125,40 +125,86 @@ homologação. Produção e outros produtos não foram alterados.
 
 ## Verificação dos bytes finais
 
-C1 `995edd5db14f3be8fa52c2288e2c9c0f2341789c` é o commit do código e dos builds
-0.3.0. O commit posterior acrescenta somente evidências, documentação e duas
-provas de aceitação em `tests/built-account.browser.ts`, além de
-`scripts/prove-edge-local.ts`; não muda a aplicação. A identificação e os hashes
-estão em `candidata.json`. O ZIP Edge inclui o `deno.lock` após resolução real das
-dependências durante o teste HTTP de Deno.
+Web/APK C3 `46207cf` foram compilados de árvore limpa e instalados/carregados.
+Backend C4 `d904ef7` foi verificado em Node e Deno reais. C5 `93e788e` muda apenas
+o gerador de fontes dos pilotos e a prova de navegador. Identidades completas,
+bytes e SHA-256 estão em `candidata.json`; o manifesto preserva os logs e as
+capturas de cada execução, inclusive as falhas anteriores.
 
-O gate integrado final passou 99/99, sem skips. A suíte Chrome em desenvolvimento
-passou 39/39. No build final, 11 jornadas passaram e duas provas antigas falharam
-porque importam módulos `/src` exclusivos de Vite dev. Esse resultado foi mantido
-em `evidencias/browser-built-candidate.log`, sem alegar verde. As provas antigas
-continuam intactas. Duas provas equivalentes adicionais passaram no build com
-links reais do Auth, UI e IndexedDB direto, sem imports de fontes. Uma preserva
-registro local ao recuperar conta; a outra conserva uma operação pendente após
-reload e confere o único efeito no backend.
+C3 corrige foco após responder/fechar abas; a regressão falha em C1 e passa em
+C3. C4 mantém a próxima ação de autoria coerente com o parecer salvo. Os testes
+existentes foram ampliados, sem remoção de assertivas. A etapa de fontes mudou
+somente notas/âncoras dos pilotos sintéticos: 67 blocos e 67 telas recuperados,
+comparação de planos/campos pedagógicos e hashes preservados, parecer e novas
+publicações locais. O gerador usa metadados para chaves internas e Markdown
+legível para consulta; inclui fórmulas com descrição e código SQL.
 
-Para repetir esse recorte, servir o `dist` com
-`node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4419 --strictPort`
-e executar
-`node --env-file=.env node_modules/@playwright/test/cli.js test tests/built-account.browser.ts`.
-O servidor de desenvolvimento e o preview não devem ocupar a mesma porta.
-Os testes antigos de importação de fontes continuam destinados ao servidor dev.
+O gate final C4 passou 99/99, sem skips. Comandos efetivamente usados:
 
-O staging Edge foi exercitado com `UM_EDGE_PORT=4424` e `API_ORIGIN=http://127.0.0.1:4424`;
-iniciar Deno com `.env`, permissões `--allow-env --allow-net --allow-read --allow-sys`,
-config `.local/edge/um-api/deno.json` e entrypoint `.local/edge/um-api/index.ts`.
-Depois, executar `npx tsx scripts/prove-edge-local.ts`. A origem explícita é
-necessária ao controle de host; a primeira tentativa com origem4417 foi recusada
-com 403, corretamente, sem enfraquecer o controle. A prova nova usa apenas os
-endereços locais fixos e remove somente o perfil sintético que ela própria criou.
+```powershell
+$env:UM_DEMO_PROOF='1'
+$env:UM_STORAGE_PROOF='1'
+node --import tsx --env-file-if-exists=.env --test --test-concurrency=2 tests/*.test.ts
+$env:UM_CONTEST_PROOF='1'
+$env:UM_PROOF_APP_ORIGIN='http://127.0.0.1:4419'
+npx playwright test tests/contest-demo.browser.ts
+node --import tsx --env-file-if-exists=.env scripts/demo-contests.ts verify
+```
 
-O Android final foi instalado novamente do APK C1 limpo. A captura visual foi
-examinada, assim como teclado, fonte200 e retomada offline; TalkBack estava ativo,
-mas o áudio não foi examinado. No JSON, `bookmarkPreserved` armazena o estado da
-marca após a ação (inclusive `false` para desmarcada); a preservação desse estado
-é assertada antes de emitir o resultado. Essa nomenclatura do registro não deve
-ser interpretada como falha ou como prova auditiva.
+O preview4419 servia o dist C3 e a API4417 executava C4. O teste de pilotos
+passou após ler67 telas, responder atividades, verificar fontes e medir geometria.
+`tests/courses.browser.ts` e `tests/course-renderer-v3.browser.ts` também passaram
+sobre o build C3. Os antigos39 testes dev e a prova compilada C1 (11 sucessos e
+2 falhas de harness `/src`) continuam identificados. Duas provas equivalentes
+compiladas de conta/offline passaram; os testes antigos não foram apagados.
+
+A primeira execução ampla C4 teve timeout SQL em source-pages e dois skips por
+flags de fixture ausentes na worktree nova. O teste isolado passou; a execução
+com flags explícitos e concorrência2 passou inteira. O limite transacional do
+produto e as provas internas de concorrência não mudaram. Não se certifica carga
+irrestrita a partir desse resultado. O log falho permanece no manifesto.
+
+O runtime Edge usa `UM_EDGE_PORT=4424`, `API_ORIGIN=http://127.0.0.1:4424`, Deno
+com `.env`, `--allow-env --allow-net --allow-read --allow-sys`, config
+`.local/edge/um-api/deno.json` e entrypoint `.local/edge/um-api/index.ts`.
+`scripts/prove-edge-local.ts` passou saúde, catálogo, leitura 31 telas,401,
+escrita/leitura,CAS e recibo. Remove somente o perfil sintético que cria.
+
+O APK C3 foi testado com ADB keyevent/keycombination reais. Tab percorre controles,
+setas selecionam rádio e Space marca a opção antes de Enter no botão. CDP foi
+usado somente para ler foco/estado. Capturas usam exec-out screencap, nunca UI
+de download. A prova TalkBack correlaciona texto, horário e utteranceId com
+Speak=0 e callback=true; não contabiliza falas canceladas nem infere fala do DOM.
+Foi exercitado erro, revisão, acerto, resolução, fechamento ativo/inativo e fonte.
+Font_scale2 foi verificado visualmente; não se alega fala simultânea nesse trecho.
+Preferências/serviços/fonte/AVD foram restaurados, adb voltou a unroot. O restart
+do daemon removeu o reverse: o app conservou a cópia offline e carregou a fonte
+final após restabelecer `adb reverse tcp:4417 tcp:4417`.
+
+Chat e Work foram ensaiados separadamente pelo host real, com upload do anexo
+sintético oficial, OAuth, contrato descoberto, recibos, autoria31 telas cada e
+novas conversas. Os detalhes estão em `host.json`; o cliente HTTP local não foi
+usado como substituto dessas provas. O temporário continua identificado até
+concluir T08. A produção permanece inalterada, com passos e gates em
+`implantacao-pendente.md`.
+
+## Encerramento da sessão — candidata final C6
+
+`0af8175` corrige gravação de abas depois da limpeza/fechamento do armazenamento.
+O teste real de revogação de código reproduziu `offline store is closed` em C3.
+O montador agora encerra uma única vez; logout/revogação/troca de conta passam
+discard, sem iniciar save enquanto removem a partição. Navegação normal e
+recuperação na mesma conta mantêm a gravação. Nenhum catch foi adicionado para
+ocultar a falha. W17 revisou o diff independentemente.
+
+Passaram nove testes dev na origem4419 correta, quatro testes no build C6 e as
+67 telas dos pilotos no mesmo build. A primeira prova dev apontou um harness com
+redirect fixo4419 enquanto o servidor dev estava em 4420; seu log foi preservado.
+O APK C6 foi instalado e percorreu código/índice/abas/fontes/atividade, teclado,
+back, fonte200 e reinício offline. A tentativa nova26→27 sincronizou uma única
+vez, com marca preservada. O script agora exige ausência de Runtime.exceptionThrown
+na WebView; o resultado foi uma lista vazia. A fala TalkBack detalhada continua
+sendo a prova C3, sem mudança dos respectivos textos/foco/renderer em C6.
+
+Artefatos C3 antigos são históricos; `candidata.json` aponta web/APK C6 e backend
+C4. Os estados de produção e T08/T45/T46 continuam pendentes.

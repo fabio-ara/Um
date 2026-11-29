@@ -1,0 +1,89 @@
+{
+  "dimensions": {
+    "curricular": "Os sete trechos da disciplina literal são relacionados abaixo às telas que efetivamente os desenvolvem. No outro curso, o escopo é apenas o assunto de consultas SQL dentro de Conhecimentos Específicos.",
+    "conceptual": "As inferências, operações e limites estão examinados por tela. Achados prevalecem sobre os juízos da versão corrigida quando esta inspeção registra defeitos.",
+    "pedagogical": "Perfil inicial parte de agendas/relações concretas; perfil com programação declarada recebe análise de estados, busca por restrições e reconstrução de processos. O diploma não constitui diagnóstico. As versões têm percurso e atividades próprios.",
+    "editorial": "Índice deve preservar a ordem pedagógica salva. Explicações, exemplos, perguntas e retornos são internos ao percurso; não há chat auxiliar necessário.",
+    "activities": "Gabaritos e distratores foram calculados e comparados por tela. Aplicação combina condições novas; recuperação tem tela sem antecipação de informação. O acerto também recebe distinções completas.",
+    "representation": "Tabelas, código e notação expressam as relações examinadas. A prova visual e de acessibilidade é separada desta inspeção de conteúdo.",
+    "sources_privacy": "Perfis, cenários e questões são sintéticos e próprios. Notas originais são identificadas como tal; o registro FCC identifica edital, cargo e retificação. A fonte de cada passagem deve corresponder à revisão corrente."
+  },
+  "screens": [
+    {
+      "screenId": "2555d8a6-5498-4ff6-8e11-40cd02023f6c",
+      "hash": "040dcc680a81be72a3d1244bc4926a840c2f71e920d2fba1f820a2eff7fc2da9",
+      "assessment": "Tela sem explicação anterior; título neutro. SELECT/FROM/WHERE/ORDER BY são opções plausíveis, sem marca de correção na interface antes da tentativa; retorno distingue todas as funções.",
+      "evidence": "Qual cláusula filtra linhas segundo uma condição? | opções: a: SELECT; b: FROM; c: WHERE; d: ORDER BY | gabarito salvo: c"
+    },
+    {
+      "screenId": "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+      "hash": "351f91f2963e39d0386b29aa2ad6ab0a028f06a5e96660fc621108adb39d1aec",
+      "assessment": "Linhas, colunas, identificador, projeção e origem são relacionados à pergunta. SELECT não altera a fonte e o resultado não tem ordem garantida sem ORDER BY; os limites entre sistemas são explicitados.",
+      "evidence": "Imagine um catálogo de cursos. Cada linha descreve um curso; as colunas id, nome e instituicao registram atributos. A coluna id distingue linhas mesmo quando dois cursos têm o mesmo nome. SELECT nome, instituicao FROM cursos devolve essas duas colunas para cada linha. SELECT define o que aparece; FROM, de onde vêm os dados. Essa escolha de colunas é chamada projeção. A consulta não altera a tabela de origem.\n\nO resultado é tabular e pode estar vazio. Sem ORDER BY, a ordem das linhas não é garantida. Os exemplos usam a forma comum dessas cláusulas; tipos e extensões variam entre sistemas gerenciadores.\n{\"rows\":[[\"1\",\"Logica\",\"Aurora\"],[\"2\",\"Dados\",\"Horizonte\"],[\"3\",\"Algebra\",\"Aurora\"],[\"4\",\"Redes\",\"NULL (ausência de valor)\"]],\"type\":\"table\",\"headers\":[\"id\",\"nome\",\"instituicao\"]}\n{\"code\":\"SELECT nome, instituicao\\nFROM cursos;\",\"type\":\"code\",\"language\":\"SQL\"}"
+    },
+    {
+      "screenId": "8dc262d7-9b19-46c4-8b62-302e4e209705",
+      "hash": "0f5119e3c03f29a58f0b1e1fabd692ef05d88793b57659d92df9613a69e91216",
+      "assessment": "O filtro conserva ids 1/3, DESC coloca 3 antes de 1 e o resultado é Algebra/Logica. A ordenação não elimina duplicatas; desempate por outra chave é explicado.",
+      "evidence": "Na tabela, qual lista resulta de SELECT nome FROM cursos WHERE instituicao = 'Aurora' ORDER BY id DESC? | opções: a: Algebra, Logica; b: Logica, Algebra; c: Redes, Algebra | gabarito salvo: a"
+    },
+    {
+      "screenId": "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+      "hash": "a34803f155691d2119fd313c417516cd8b73a7fcecdc5c3864a4d70d3ea15a1c",
+      "assessment": "A atividade combina seleção de linhas e projeção: ids 1 e 3 têm Aurora e SELECT nome devolve Logica/Algebra. Aurora/Aurora confunde coluna do filtro com a do resultado; Dados/Redes não passam.",
+      "evidence": "Qual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem? | opções: a: Aurora e Aurora; b: Logica e Algebra; c: Dados e Redes | gabarito salvo: b"
+    },
+    {
+      "screenId": "a02036dd-120f-4180-95a7-6a983681de85",
+      "hash": "1846121b3515501f78b33b980b10fe3fb34cf2389d2def473681dc7980fb3d27",
+      "assessment": "NULL é ausência, não string. Comparação ordinária produz desconhecido; desconhecido OR verdadeiro é verdadeiro. Assim só B conserva a linha ausente; os retornos não equiparam desconhecido a falso em toda a lógica.",
+      "evidence": "Uma linha tem instituicao NULL. Compare A: instituicao <> 'Aurora' e B: instituicao <> 'Aurora' OR instituicao IS NULL. Em quais filtros essa linha permanece? | opções: a: Somente em A; b: Em A e em B; c: Somente em B | gabarito salvo: c"
+    }
+  ],
+  "requirements": [
+    {
+      "requirementId": "5009173c-277a-400c-a660-ec9437cb7e71",
+      "screens": [
+        {
+          "screenId": "43e876ed-85fe-41c4-9f63-c865fd05bfb0",
+          "relationship": "Consulta básica: relaciona origem, projeção, filtro e resultado, incluindo ausência de valor e ordenação.",
+          "evidence": "Linhas, colunas, identificador, projeção e origem são relacionados à pergunta. SELECT não altera a fonte e o resultado não tem ordem garantida sem ORDER BY; os limites entre sistemas são explicitados."
+        },
+        {
+          "screenId": "94304a51-d1ee-45b1-a2b4-13ab87ac23e7",
+          "relationship": "Consulta básica: relaciona origem, projeção, filtro e resultado, incluindo ausência de valor e ordenação.",
+          "evidence": "A atividade combina seleção de linhas e projeção: ids 1 e 3 têm Aurora e SELECT nome devolve Logica/Algebra. Aurora/Aurora confunde coluna do filtro com a do resultado; Dados/Redes não passam."
+        },
+        {
+          "screenId": "a02036dd-120f-4180-95a7-6a983681de85",
+          "relationship": "Consulta básica: relaciona origem, projeção, filtro e resultado, incluindo ausência de valor e ordenação.",
+          "evidence": "NULL é ausência, não string. Comparação ordinária produz desconhecido; desconhecido OR verdadeiro é verdadeiro. Assim só B conserva a linha ausente; os retornos não equiparam desconhecido a falso em toda a lógica."
+        },
+        {
+          "screenId": "8dc262d7-9b19-46c4-8b62-302e4e209705",
+          "relationship": "Consulta básica: relaciona origem, projeção, filtro e resultado, incluindo ausência de valor e ordenação.",
+          "evidence": "O filtro conserva ids 1/3, DESC coloca 3 antes de 1 e o resultado é Algebra/Logica. A ordenação não elimina duplicatas; desempate por outra chave é explicado."
+        },
+        {
+          "screenId": "2555d8a6-5498-4ff6-8e11-40cd02023f6c",
+          "relationship": "Consulta básica: relaciona origem, projeção, filtro e resultado, incluindo ausência de valor e ordenação.",
+          "evidence": "Tela sem explicação anterior; título neutro. SELECT/FROM/WHERE/ORDER BY são opções plausíveis, sem marca de correção na interface antes da tentativa; retorno distingue todas as funções."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
+      "revision": 3,
+      "evidence": "Fonte original de sustentação: explicações, exemplos, tabelas e distinções dos retornos. Comparação de conteúdo e referências registrada por tela; não é questão oficial nem dado real."
+    },
+    {
+      "sourceId": "a9f7e7ab-b66e-4b5f-b423-271150b2751e",
+      "revision": 1,
+      "evidence": "Registro de conferência do edital FCC 01/2026, cargo Q Sistemas, p.40 e p.58–59; retificação 03/2026 altera cronograma, não ementa."
+    }
+  ],
+  "findings": [],
+  "globalConsistency": "Comparadas todas as telas, a ordem do índice, os vínculos com o edital, as representações e as opções/retornos. Os achados anteriores têm correção e releitura vinculadas; o aceite de interface/ambiente continua separado. Releitura integral da nova preparação comparada com edition-1: conteúdo, plano e entradas idênticos. O par de padrões foi conferido byte a byte com o pacote v3; templateRevision=2 corrige a identidade das quebras de linha. Não há achado aberto nesta preparação."
+}

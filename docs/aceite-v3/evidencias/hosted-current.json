@@ -1,0 +1,125 @@
+{
+  "kind": "Consulta somente leitura via conector Supabase",
+  "project": "jrfkphuhcseqmratijjr",
+  "function": {
+    "id": "9dc9a313-5fce-4711-8302-04f114aa9d8f",
+    "slug": "um-api",
+    "name": "um-api",
+    "status": "ACTIVE",
+    "version": 8,
+    "created_at": 1793622249927,
+    "updated_at": 1793698982209,
+    "verify_jwt": false,
+    "import_map": true,
+    "ezbr_sha256": "8f843b9ec18d948492ab3078b06588b6ecda21b1d2ea16a7bef4533ade6368c3"
+  },
+  "migrations": [
+    {
+      "version": "20261102122158",
+      "name": "um_foundation"
+    },
+    {
+      "version": "20261102122201",
+      "name": "um_rls_visible_rows"
+    },
+    {
+      "version": "20261102122203",
+      "name": "um_authoring_history"
+    },
+    {
+      "version": "20261102122205",
+      "name": "um_scope_integrity"
+    },
+    {
+      "version": "20261102122208",
+      "name": "um_source_pages"
+    },
+    {
+      "version": "20261102122210",
+      "name": "um_retention"
+    },
+    {
+      "version": "20261102122212",
+      "name": "um_shared_provenance"
+    },
+    {
+      "version": "20261102122215",
+      "name": "um_shared_revisions"
+    },
+    {
+      "version": "20261102122217",
+      "name": "um_orphan_cleanup"
+    },
+    {
+      "version": "20261102122219",
+      "name": "um_oauth_broker"
+    },
+    {
+      "version": "20261102122222",
+      "name": "um_oauth_server_role"
+    },
+    {
+      "version": "20261102122224",
+      "name": "um_oauth_session_check"
+    },
+    {
+      "version": "20261102122227",
+      "name": "um_storage_guards"
+    },
+    {
+      "version": "20261102122229",
+      "name": "um_registered_clients"
+    },
+    {
+      "version": "20261102122232",
+      "name": "um_authoring_batches"
+    },
+    {
+      "version": "20261102122234",
+      "name": "um_authoring_files"
+    },
+    {
+      "version": "20261102122236",
+      "name": "um_source_metadata_history"
+    },
+    {
+      "version": "20261102122239",
+      "name": "um_source_dependents"
+    },
+    {
+      "version": "20261102122241",
+      "name": "um_published_source_guards"
+    },
+    {
+      "version": "20261102122243",
+      "name": "um_source_link_integrity"
+    },
+    {
+      "version": "20261102122245",
+      "name": "um_authorized_source_lock"
+    },
+    {
+      "version": "20261102122247",
+      "name": "um_parameters"
+    },
+    {
+      "version": "20261102122250",
+      "name": "um_parameter_inspection"
+    },
+    {
+      "version": "20261102122252",
+      "name": "um_private"
+    },
+    {
+      "version": "20261102122254",
+      "name": "um_private_hardening"
+    },
+    {
+      "version": "20261102130600",
+      "name": "um_hosted_server_role"
+    }
+  ],
+  "mutations": 0,
+  "recordedAt": "2026-11-29T03:04:00Z",
+  "timestampNote": "Horário de registro aproximado; consulta somente leitura executada nesta retomada. Identidade remota usa updated_at retornado pelo servidor."
+}

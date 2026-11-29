@@ -1,0 +1,52 @@
+{
+  "form": {
+    "ok": true,
+    "data": {
+      "definition": {
+        "id": "53634a2d-0bfc-45f2-a1f3-ad0bc0370640",
+        "revision": 1,
+        "profileId": "f3fa84da-f528-4527-a493-06101d4199de",
+        "projectId": "f3fa84da-f528-4527-a493-06101d4199de",
+        "questions": [
+          {
+            "id": "contexto",
+            "type": "single_choice",
+            "prompt": "Ao representar o titular sintético deste teste, qual contexto você escolhe para os exemplos de uma futura explicação de lógica?",
+            "options": [
+              {
+                "id": "cotidiano",
+                "label": "Situações do cotidiano"
+              },
+              {
+                "id": "programacao",
+                "label": "Programação"
+              },
+              {
+                "id": "indiferente",
+                "label": "Sem preferência"
+              }
+            ],
+            "required": true
+          }
+        ],
+        "maxQuestions": 1,
+        "planningReference": "Aceite T08: resposta humana efetiva na conversa, num único item independente de curso. Não preencher nem inferir resposta; recuperar eventual submissão antes de perguntar novamente.",
+        "purposeByQuestion": {
+          "contexto": "Escolher um contexto familiar declarado pelo titular; esta escolha não é evidência de domínio e não reescreve cursos existentes."
+        }
+      },
+      "published": true,
+      "draft": null,
+      "submission": null
+    }
+  },
+  "submissions": {
+    "ok": true,
+    "data": {
+      "items": [],
+      "offset": 0,
+      "limit": 30
+    }
+  },
+  "reason": "Resposta humana solicitada e ainda não recebida. Nenhum valor preselecionado foi tratado como resposta."
+}

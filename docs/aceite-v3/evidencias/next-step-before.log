@@ -1,0 +1,29 @@
+✖ curso integral: releitura, parecer, correção, publicação, histórico e atualização atômica (1338.5156ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5128.9979
+
+✖ failing tests:
+
+test at tests\courses.integration.test.ts:1:1831
+✖ curso integral: releitura, parecer, correção, publicação, histórico e atualização atômica (1338.5156ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Corrigir achados impeditivos/. Input:
+  
+  'Reler todos os itens salvos e registrar parecer.'
+  
+      at TestContext.<anonymous> (C:\Users\008031\Documents\Um\tests\courses.integration.test.ts:30:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Reler todos os itens salvos e registrar parecer.',
+    expected: /Corrigir achados impeditivos/,
+    operator: 'match',
+    diff: 'simple'
+  }

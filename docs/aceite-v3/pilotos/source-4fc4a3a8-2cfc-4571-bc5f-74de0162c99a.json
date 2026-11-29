@@ -1,6 +1,6 @@
 {
   "id": "4fc4a3a8-2cfc-4571-bc5f-74de0162c99a",
-  "revision": 3,
+  "revision": 4,
   "metadata": {
     "title": "Notas originais · consultas SQL",
     "extent": "full",
@@ -30,50 +30,60 @@
       "removed_elements": 0,
       "textual_elements": 5,
       "original_required": false,
-      "useful_characters": 4823
+      "useful_characters": 4945
     },
     "provenance": "https://www.postgresql.org/docs/19/tutorial-select.html ; https://www.postgresql.org/docs/19/functions-comparison.html",
-    "canonicalHash": "62982e8ec20b99ec65aeefa86f99730d1642003ece0dbbd53522d6a97c5b1b38"
+    "canonicalHash": "60bee1084ef26d2bd017f596c17f5874763309c6dcb989e052e2ef32ac89828c"
   },
   "offlineAllowed": true,
-  "changeReason": "Releitura integral: corrigir referências por prefixo, consolidar passagens completas e aprimorar aplicações/representações.",
-  "sha256": "584b2f8c4356383e7c1154fc32da01b44b96e000952e293875d5519ed2b17fd5",
+  "changeReason": "Retirar chaves internas e serialização JSON da consulta; preservar conteúdo em apresentação Markdown legível e histórica.",
+  "sha256": "cf2aaf309cbfcba56043699870bb3a6e0c433ec4db329eda970a18df6bc057fc",
   "originalSha256": "aafc8023199060370def6c6ce53e19f220028ee0d3659b21d94218bcf50ba1d3",
   "blocks": [
     {
       "id": "ee346b36-b15b-4c5e-bab8-726065d158a2",
       "kind": "paragraph",
-      "text": "sql-table\nA tabela e a pergunta\nImagine um catálogo de cursos. Cada linha descreve um curso; as colunas id, nome e instituicao registram atributos. A coluna id distingue linhas mesmo quando dois cursos têm o mesmo nome. SELECT nome, instituicao FROM cursos devolve essas duas colunas para cada linha. SELECT define o que aparece; FROM, de onde vêm os dados. Essa escolha de colunas é chamada projeção. A consulta não altera a tabela de origem.\n\nO resultado é tabular e pode estar vazio. Sem ORDER BY, a ordem das linhas não é garantida. Os exemplos usam a forma comum dessas cláusulas; tipos e extensões variam entre sistemas gerenciadores.\n{\"headers\":[\"id\",\"nome\",\"instituicao\"],\"rows\":[[\"1\",\"Logica\",\"Aurora\"],[\"2\",\"Dados\",\"Horizonte\"],[\"3\",\"Algebra\",\"Aurora\"],[\"4\",\"Redes\",\"NULL (ausência de valor)\"]]}",
-      "locator": "sql-table",
-      "meta": {}
+      "text": "# A tabela e a pergunta\n\nImagine um catálogo de cursos. Cada linha descreve um curso; as colunas id, nome e instituicao registram atributos. A coluna id distingue linhas mesmo quando dois cursos têm o mesmo nome. SELECT nome, instituicao FROM cursos devolve essas duas colunas para cada linha. SELECT define o que aparece; FROM, de onde vêm os dados. Essa escolha de colunas é chamada projeção. A consulta não altera a tabela de origem.\n\nO resultado é tabular e pode estar vazio. Sem ORDER BY, a ordem das linhas não é garantida. Os exemplos usam a forma comum dessas cláusulas; tipos e extensões variam entre sistemas gerenciadores.\n\n| id | nome | instituicao |\n| --- | --- | --- |\n| 1 | Logica | Aurora |\n| 2 | Dados | Horizonte |\n| 3 | Algebra | Aurora |\n| 4 | Redes | NULL (ausência de valor) |\n\n```SQL\nSELECT nome, instituicao\nFROM cursos;\n```",
+      "locator": "",
+      "meta": {
+        "lessonKey": "sql-table"
+      }
     },
     {
       "id": "b14715ec-0232-411d-a70e-503bcedd5000",
       "kind": "paragraph",
-      "text": "sql-where\nAplicar uma condição a cada linha\nPara obter nomes de cursos de uma instituição, combinamos projeção e seleção de linhas: SELECT nome FROM cursos WHERE instituicao = 'Horizonte'. WHERE avalia a condição por linha; ficam apenas aquelas em que o resultado é verdadeiro. SELECT conserva somente a coluna nome. O texto entre aspas simples é um valor, e instituicao é o nome da coluna.\n\nNa tabela abaixo, examine primeiro a instituição de cada linha, decida quais passam e só então projete a coluna solicitada. A sequência escrita das cláusulas não é uma instrução para percorrer manualmente a tabela.\n{\"headers\":[\"id\",\"nome\",\"instituicao\"],\"rows\":[[\"1\",\"Logica\",\"Aurora\"],[\"2\",\"Dados\",\"Horizonte\"],[\"3\",\"Algebra\",\"Aurora\"],[\"4\",\"Redes\",\"NULL\"]]}\nPergunta: Qual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem?\na: Aurora e Aurora — Esses valores pertencem à coluna instituicao. O filtro usa essa coluna, mas SELECT pede nome.\nb: Logica e Algebra — As linhas 1 e 3 atendem ao filtro; projetar nome devolve Logica e Algebra. A ordem não foi especificada.\nc: Dados e Redes — Dados pertence a Horizonte e Redes tem instituição ausente. Nenhuma dessas linhas satisfaz a igualdade com Aurora.\nGabarito: b",
-      "locator": "sql-where",
-      "meta": {}
+      "text": "# Aplicar uma condição a cada linha\n\nPara obter nomes de cursos de uma instituição, combinamos projeção e seleção de linhas: SELECT nome FROM cursos WHERE instituicao = 'Horizonte'. WHERE avalia a condição por linha; ficam apenas aquelas em que o resultado é verdadeiro. SELECT conserva somente a coluna nome. O texto entre aspas simples é um valor, e instituicao é o nome da coluna.\n\nNa tabela abaixo, examine primeiro a instituição de cada linha, decida quais passam e só então projete a coluna solicitada. A sequência escrita das cláusulas não é uma instrução para percorrer manualmente a tabela.\n\n| id | nome | instituicao |\n| --- | --- | --- |\n| 1 | Logica | Aurora |\n| 2 | Dados | Horizonte |\n| 3 | Algebra | Aurora |\n| 4 | Redes | NULL |\n\n## Atividade\n\nQual conjunto de valores é devolvido por SELECT nome FROM cursos WHERE instituicao = 'Aurora', sem considerar a ordem?\n\n- a) Aurora e Aurora\n- b) Logica e Algebra\n- c) Dados e Redes\n\n## Resolução\n\n- a) Esses valores pertencem à coluna instituicao. O filtro usa essa coluna, mas SELECT pede nome.\n- b) As linhas 1 e 3 atendem ao filtro; projetar nome devolve Logica e Algebra. A ordem não foi especificada.\n- c) Dados pertence a Horizonte e Redes tem instituição ausente. Nenhuma dessas linhas satisfaz a igualdade com Aurora.\n\nResposta: b.",
+      "locator": "",
+      "meta": {
+        "lessonKey": "sql-where"
+      }
     },
     {
       "id": "88742764-9f79-4756-ad00-ce47518495e2",
       "kind": "paragraph",
-      "text": "sql-null\nDistinguir ausência de valor de diferença\nNULL representa ausência de valor; não é uma instituição chamada NULL nem uma string vazia. As comparações usuais com NULL produzem desconhecido. Como WHERE só mantém verdadeiro, instituicao <> 'Aurora' não inclui automaticamente as linhas de instituição ausente. Para testá-las, use instituicao IS NULL.\n\nAND exige duas condições verdadeiras; OR aceita pelo menos uma verdadeira. Para incluir instituições diferentes de Aurora ou ausentes, a condição é instituicao <> 'Aurora' OR instituicao IS NULL. Os parênteses tornam explícito o agrupamento quando misturamos AND e OR.\nPergunta: Uma linha tem instituicao NULL. Compare A: instituicao <> 'Aurora' e B: instituicao <> 'Aurora' OR instituicao IS NULL. Em quais filtros essa linha permanece?\na: Somente em A — A comparação com NULL é desconhecida; sozinha, não passa por WHERE.\nb: Em A e em B — B é verdadeiro porque IS NULL é verdadeiro. Isso não transforma A, isoladamente, em verdadeiro.\nc: Somente em B — Em A, o resultado é desconhecido. Em B, desconhecido OR verdadeiro é verdadeiro, portanto a linha permanece.\nGabarito: c",
-      "locator": "sql-null",
-      "meta": {}
+      "text": "# Distinguir ausência de valor de diferença\n\nNULL representa ausência de valor; não é uma instituição chamada NULL nem uma string vazia. As comparações usuais com NULL produzem desconhecido. Como WHERE só mantém verdadeiro, instituicao <> 'Aurora' não inclui automaticamente as linhas de instituição ausente. Para testá-las, use instituicao IS NULL.\n\nAND exige duas condições verdadeiras; OR aceita pelo menos uma verdadeira. Para incluir instituições diferentes de Aurora ou ausentes, a condição é instituicao <> 'Aurora' OR instituicao IS NULL. Os parênteses tornam explícito o agrupamento quando misturamos AND e OR.\n\n## Atividade\n\nUma linha tem instituicao NULL. Compare A: instituicao <> 'Aurora' e B: instituicao <> 'Aurora' OR instituicao IS NULL. Em quais filtros essa linha permanece?\n\n- a) Somente em A\n- b) Em A e em B\n- c) Somente em B\n\n## Resolução\n\n- a) A comparação com NULL é desconhecida; sozinha, não passa por WHERE.\n- b) B é verdadeiro porque IS NULL é verdadeiro. Isso não transforma A, isoladamente, em verdadeiro.\n- c) Em A, o resultado é desconhecido. Em B, desconhecido OR verdadeiro é verdadeiro, portanto a linha permanece.\n\nResposta: c.",
+      "locator": "",
+      "meta": {
+        "lessonKey": "sql-null"
+      }
     },
     {
       "id": "7fb6566f-fa1f-4412-b043-d769123a0de4",
       "kind": "paragraph",
-      "text": "sql-order\nDefinir a ordem que será utilizada\nUma consulta pode devolver as linhas certas em ordens diferentes. Se a apresentação exige ordem, declare ORDER BY. Por exemplo: SELECT nome FROM cursos WHERE instituicao IS NOT NULL ORDER BY id DESC. O filtro elimina a instituição ausente; a projeção mostra nomes; a ordenação usa id decrescente, mesmo que id não apareça no resultado.\n\nASC indica ordem crescente e é o padrão; DESC indica decrescente. Empates em uma coluna exigem outra chave quando a ordem total importa, como ORDER BY instituicao ASC, id ASC. ORDER BY não elimina duplicatas: ordenação e eliminação de repetições são operações diferentes.\n{\"headers\":[\"id\",\"nome\",\"instituicao\"],\"rows\":[[\"1\",\"Logica\",\"Aurora\"],[\"2\",\"Dados\",\"Horizonte\"],[\"3\",\"Algebra\",\"Aurora\"],[\"4\",\"Redes\",\"NULL\"]]}\nPergunta: Na tabela, qual lista resulta de SELECT nome FROM cursos WHERE instituicao = 'Aurora' ORDER BY id DESC?\na: Algebra, Logica — O filtro conserva ids 1 e 3. Em ordem decrescente de id, 3 vem antes de 1; SELECT mostra os nomes.\nb: Logica, Algebra — São os nomes corretos, mas esta é a ordem crescente dos ids, contrária a DESC.\nc: Redes, Algebra — O id 4 seria o primeiro em uma ordenação geral, mas sua instituição ausente não atende ao filtro.\nGabarito: a",
-      "locator": "sql-order",
-      "meta": {}
+      "text": "# Definir a ordem que será utilizada\n\nUma consulta pode devolver as linhas certas em ordens diferentes. Se a apresentação exige ordem, declare ORDER BY. Por exemplo: SELECT nome FROM cursos WHERE instituicao IS NOT NULL ORDER BY id DESC. O filtro elimina a instituição ausente; a projeção mostra nomes; a ordenação usa id decrescente, mesmo que id não apareça no resultado.\n\nASC indica ordem crescente e é o padrão; DESC indica decrescente. Empates em uma coluna exigem outra chave quando a ordem total importa, como ORDER BY instituicao ASC, id ASC. ORDER BY não elimina duplicatas: ordenação e eliminação de repetições são operações diferentes.\n\n| id | nome | instituicao |\n| --- | --- | --- |\n| 1 | Logica | Aurora |\n| 2 | Dados | Horizonte |\n| 3 | Algebra | Aurora |\n| 4 | Redes | NULL |\n\n## Atividade\n\nNa tabela, qual lista resulta de SELECT nome FROM cursos WHERE instituicao = 'Aurora' ORDER BY id DESC?\n\n- a) Algebra, Logica\n- b) Logica, Algebra\n- c) Redes, Algebra\n\n## Resolução\n\n- a) O filtro conserva ids 1 e 3. Em ordem decrescente de id, 3 vem antes de 1; SELECT mostra os nomes.\n- b) São os nomes corretos, mas esta é a ordem crescente dos ids, contrária a DESC.\n- c) O id 4 seria o primeiro em uma ordenação geral, mas sua instituição ausente não atende ao filtro.\n\nResposta: a.",
+      "locator": "",
+      "meta": {
+        "lessonKey": "sql-order"
+      }
     },
     {
       "id": "46c42270-9925-47f2-9e3e-b338ea2351ba",
       "kind": "paragraph",
-      "text": "sql-recall\nRetomar uma ideia\nAtividade de recuperação, sem explicação prévia.\nPergunta: Qual cláusula filtra linhas segundo uma condição?\na: SELECT — Escolhe expressões e colunas do resultado.\nb: FROM — Define as tabelas ou relações de origem.\nc: WHERE — Mantém as linhas cuja condição é verdadeira.\nd: ORDER BY — Ordena as linhas do resultado.\nGabarito: c",
-      "locator": "sql-recall",
-      "meta": {}
+      "text": "# Retomar uma ideia\n\n## Atividade\n\nQual cláusula filtra linhas segundo uma condição?\n\n- a) SELECT\n- b) FROM\n- c) WHERE\n- d) ORDER BY\n\n## Resolução\n\n- a) Escolhe expressões e colunas do resultado.\n- b) Define as tabelas ou relações de origem.\n- c) Mantém as linhas cuja condição é verdadeira.\n- d) Ordena as linhas do resultado.\n\nResposta: c.",
+      "locator": "",
+      "meta": {
+        "lessonKey": "sql-recall"
+      }
     }
   ],
   "total": 5,

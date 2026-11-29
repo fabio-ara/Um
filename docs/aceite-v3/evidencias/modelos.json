@@ -129,7 +129,7 @@
         {
           "model": "gpt-6-astra",
           "effort": "ultra",
-          "timestamp": "2026-11-28T14:22:05.110Z"
+          "timestamp": "2026-11-28T14:22:05.11Z"
         }
       ],
       "executou_testes": false,
@@ -205,6 +205,76 @@
       "executou_testes": false,
       "retorno": null,
       "tarefa": "W9-revisao-pedagogia"
+    },
+    {
+      "arquivo": "W13-talkback.json",
+      "agent": "01a224f0-ffe7-73e3-abf6-445ccfeb6f09",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-29T01:35:06.072Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 1,
+      "tarefa": "W13-critica-evidencia-talkback"
+    },
+    {
+      "arquivo": "W14-focus.json",
+      "agent": "01a2250b-ac04-7850-9ada-9d8d6554b2ff",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-29T02:04:14.219Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 1,
+      "tarefa": "W14-revisao-foco"
+    },
+    {
+      "arquivo": "W15",
+      "agent": "01a2251e-e215-75b2-94f6-dacc22e42c1f",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-29T02:25:13.235Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": "Texto revisto pelo coordenador; worker encerrado",
+      "tarefa": "Revisão independente das duas explicações corrigidas"
+    },
+    {
+      "arquivo": "W16",
+      "agent": "01a2253b-34c0-7ba0-aaf5-291439058b99",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-29T02:56:09.423Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": "Texto revisto pelo coordenador; worker encerrado",
+      "tarefa": "Revisão adversarial dos critérios T22/T23/T40/T45/T46"
+    },
+    {
+      "arquivo": "W17-lifecycle.json",
+      "agent": "01a2254f-9b87-76e1-95b1-096b80fe9543",
+      "contextos": [
+        {
+          "model": "deepseek/deepseek-flash",
+          "effort": "high",
+          "timestamp": "2026-11-29T03:18:25.89Z"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": "Revisão textual: ordem de encerramento preserva isolamento; nenhuma supressão de erro no diff. Coordenador reproduziu/testou. Worker encerrado.",
+      "tarefa": "W17-revisao-encerramento-sessao"
     }
   ],
   "indisponivel": {
@@ -212,5 +282,10 @@
     "motivo": "403 assinatura OpenCode Go",
     "executou": false
   },
-  "incidente": "Retomada W4 foi reconfigurada pelo host para gpt-6-astra ultra; não atribuída a DeepSeek. W6 revisou independentemente as oito lições. W5 excedeu limite de saída e não produziu resultado. Root aplicou, confrontou e testou as propostas; não houve workers concorrentes editando arquivos."
+  "incidente": "Retomada W4 foi reconfigurada pelo host para gpt-6-astra ultra; não atribuída a DeepSeek. W6 revisou independentemente as oito lições. W5 excedeu limite de saída e não produziu resultado. Root aplicou, confrontou e testou as propostas; não houve workers concorrentes editando arquivos.",
+  "clientes_de_aceite": {
+    "Chat": "UI 6 Pro; ID bruto/esforço não expostos; não atribuído ao grupo de workers",
+    "Work": "UI GPT-6 Astra Ultra explicitamente selecionada; cliente de aceite, não worker DeepSeek",
+    "incidente": "Primeira descoberta Chat iniciou subagente sem modelo comprovável. Esse resultado não é creditado a DeepSeek; importação/autoria/retomadas posteriores proibiram novas delegações."
+  }
 }

@@ -1,0 +1,20 @@
+✔ prompts persistidos têm o texto exato e hash dos bytes; snapshot inconsistente impede produção (865.4397ms)
+✔ curso integral: releitura, parecer, correção, publicação, histórico e atualização atômica (3646.299ms)
+✔ código sem conta: escopo, respostas reais, recibos, revogação e transferência (2476.1865ms)
+✔ prompts versionados, campos removíveis e isolamento entre perfis (2179.2939ms)
+✔ correção, fontes alteradas, abandono e exclusão mantêm o alcance e rejeitam inspeção antiga (2360.9625ms)
+✔ dois perfis próprios e um terceiro: contexto separa declaração, diagnóstico e percurso; exclusão tem alcance explícito (2268.9923ms)
+✔ falha na ativação reverte edição e recibo; leitor paralelo vê somente publicação completa (2041.997ms)
+✔ remoção e substituição localizadas mantêm histórico sem transferir progresso a conteúdo novo (2136.5791ms)
+✔ parecer exige cada tela, vínculo e fonte; recibo antigo não prova leitura da nova revisão (1734.4798ms)
+✔ Q1/Q2 distintos, nova rodada e edições preservam pendências pertinentes e progresso real (2670.6428ms)
+✔ relato do administrador não pode forjar titular por API ou SQL; campos removidos perdem procedência (591.6075ms)
+✔ edição concorrente dos metadados não publica um retrato anterior à aquisição do bloqueio (963.7617ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16656.8971

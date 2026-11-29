@@ -1,11 +1,15 @@
 # Estado e verificação da entrega
 
-A evolução **0.2.0** está implementada no repositório e validada localmente, sem
-deploy, push ou alteração de configuração hospedada. A base foi
-`f88c77efd42514cd45be800190c25a0052fba698` (0.1.2). O
-[relatório corrente](docs/evolucao-concursos.md) registra os novos contratos,
-as migrações, a demonstração CETESB, as provas e as pendências. As evidências
-hospedadas abaixo pertencem às versões anteriores e não homologam o catálogo novo.
+A candidata **0.3.0** está implementada no repositório e verificada localmente,
+sem implantação em produção. Web/APK: `0af817548036e6a981888a7b5e8f52208c85706d`;
+backend: `d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7`;
+base local preservada: `346028340bc4657965f5f195761159c902820b6b` (0.2.0).
+O [relatório corrente](docs/aceite-v3/RELATORIO_FINAL_MODELO.md) registra os
+contratos, migrações, 67 telas dos pilotos, 99 testes de integração/domínio e
+provas separadas de navegador, Android/TalkBack e clientes reais Chat e Work.
+São 43/46 aceites e 76/79 requisitos aprovados; T08/T45/T46 ainda impedem a
+homologação integral. O [relatório 0.2.0](docs/evolucao-concursos.md)
+e as evidências hospedadas abaixo são históricos; não homologam a candidata v3.
 
 ## Histórico até 0.1.2
 

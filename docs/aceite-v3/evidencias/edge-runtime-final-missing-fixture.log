@@ -1,0 +1,15 @@
+node:internal/fs/promises:637
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open 'C:\Users\008031\Documents\Um\.local\final-candidate\.local\contest-v3.json'
+    at async open (node:internal/fs/promises:637:25)
+    at async readFile (node:internal/fs/promises:1269:14)
+    at async <anonymous> (C:\Users\008031\Documents\Um\.local\final-candidate\scripts\prove-edge-local.ts:4:24) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\008031\\Documents\\Um\\.local\\final-candidate\\.local\\contest-v3.json'
+}
+
+Node.js v24.14.0

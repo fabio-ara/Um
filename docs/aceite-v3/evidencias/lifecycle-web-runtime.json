@@ -1,0 +1,11 @@
+{
+  "context": "Identidade servida durante a prova final de67telas no Chrome novo, sem cache de sessão anterior.",
+  "url": "http://127.0.0.1:4419/Um/build-identity.json",
+  "identity": {
+    "product": "Um",
+    "head": "0af817548036e6a981888a7b5e8f52208c85706d",
+    "dirty": false,
+    "apiOrigin": "http://127.0.0.1:4417"
+  },
+  "at": "2026-11-29T03:26:19.6995171Z"
+}
