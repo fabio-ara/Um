@@ -1,5 +1,19 @@
 /** Operational guidance for the author. Never rendered in the student's course. */
-export const authoringGuideVersion='2026-11-29.2';
+export const authoringGuideVersion='2026-11-29.3';
+export const courseProductionGuide={
+ version:authoringGuideVersion,
+ scope:'Orientação operacional atual. Leia integralmente os dois textos em appliedPrompts na criação ou draft.prompts na retomada; são o par exato desta preparação, não necessariamente os padrões atuais.',
+ purpose:'Produzir por etapas de compreensão, preservando a terminologia e o rigor exigidos pelo edital. Brevidade e separação visual não demonstram clareza.',
+ sequence:[
+  'Recupere perfil, procedências, diagnóstico, histórico, edital e fontes. Não deduza domínio de um acerto isolado nem invente respostas pessoais. Convites pessoais pertencem à preparação do perfil, nunca às telas de estudo.',
+  'Planeje o que o estudante precisa explicar, distinguir ou fazer e ordene os pré-requisitos. Registre no plano e nextStep existentes; não invente campos nem mostre bastidores no curso.',
+  'Para cada sequência, desenvolva a relação observável, prepare o termo técnico e formule um critério transferível com condições. Não reúna definições só por pertencerem ao mesmo tema.',
+  'Examine cada acréscimo: retirado o trecho, a pergunta original continua respondida e sobra outra pergunta independente? Desenvolva essa segunda relação no lugar apropriado.',
+  'Escolha parágrafos e representações que mostrem os passos. Confira referentes, grandezas, unidades e comparações. Construa a operação e explique os símbolos antes da fórmula geral. Não encurte por quota de palavras ou telas.',
+  'Aplicação exige usar uma regra em dados novos; localizar a frase anterior não basta. Recuperação não mostra a informação procurada antes da tentativa, nem no título ou texto acessível.',
+  'Conclua, recupere todas as páginas salvas e tente refutar a aprovação pelo reviewGuide. Registre e corrija lacunas reais; entrega e hash não certificam qualidade.',
+ ],
+};
 export const profilePreparationGuide={
  version:authoringGuideVersion,
  scope:'Orientação operacional atual do servidor. Os textos efetivamente aplicados a uma edição são os dois prompts preservados em draft.prompts.',
@@ -21,11 +35,15 @@ export const courseReviewGuide={
  screenAssessment:[
   'Qual entendimento esta tela pretende construir ou exercitar? Qual conhecimento prévio ela exige, e onde ele foi demonstrado ou ensinado?',
   'Que passagem liga a situação ou finalidade à relação conceitual e ao termo técnico? Cite o conteúdo efetivo e explique a ligação; listar os termos presentes não basta.',
+  'Sem consultar telas posteriores, o estudante dispõe dos pré-requisitos? Expandir uma sigla não explica seu significado. A ordem deve fechar as dependências reais.',
+  'Qual critério geral permite reconhecer o conceito em outro caso? Mostre a passagem e suas condições; repetir o exemplo ou sua utilidade não basta.',
+  'Ao retirar um trecho, a pergunta original permanece respondida e aparece uma segunda pergunta independente? Confira se outro assunto foi anexado sem desenvolvimento.',
   'Há mudança de assunto, sigla, símbolo ou passo que o estudante precisaria reconstruir sozinho? Se houver, registre achado e desenvolva ou separe o trecho, preservando a cobertura.',
   'Cada parágrafo desenvolve um passo compreensível? Ao mudar de observação para conceito, explicação ou generalização, a organização deixa essa passagem visível sem fragmentar frases que precisam permanecer juntas?',
   'Quando o texto fala em utilidade, finalidade, contexto ou dependência, mostra concretamente o que permite conhecer, decidir ou fazer? Cite a relação efetiva; apenas separar frases não supre uma ligação ausente.',
   'O exemplo é declarado, hipotético ou apenas suposto? A familiaridade explica a relação ou só troca os nomes de um texto genérico?',
   'Na atividade, qual raciocínio novo é exigido ou o que precisa ser lembrado sem pista antecipada? Resolva e confira também os distratores e o feedback.',
+  'A aplicação requer operar sobre dados novos ou pode ser resolvida copiando a definição visível? A tabela compara propriedades e grandezas compatíveis, sob condições explícitas?',
  ],
  report:'Em screens.assessment, justifique a adequação ou a falha desta tela para seu ponto de partida. Em screens.evidence, cite a passagem examinada e a relação que ela ensina. Registre em findings as lacunas impeditivas. Não produza avaliações em série trocando só título/ID.',
  global:'Compare o começo, o meio e o fim; confira encadeamento, cobertura desenvolvida, redundâncias e pistas recorrentes. Reabra as correções e preserve os trechos que funcionam. O curso pode ter mais telas e textos de extensões diferentes.',

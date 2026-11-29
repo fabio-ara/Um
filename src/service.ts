@@ -30,7 +30,9 @@ export const readTasks=new Set(['capabilities','operation_get','account_grants',
 const studyTasks=new Set(['study_session_get','course_list','course_get','course_source_get','course_study_get','course_study_event','course_attempts','questionnaire_list','questionnaire_get','questionnaire_draft','questionnaire_submit','operation_get']);
 const detailed:Partial<Record<TaskName,string>>={
  course_create:'Cria curso individual de uma disciplina real do edital, para um perfil autorizado, sem base comum. Consulte course_list para retomar antes de criar.',
- course_draft_create:'Abre revisão integral; copia conteúdo publicado e prompts anteriores quando houver. A versão anterior continua disponível.',
+ course_draft_create:'Abre revisão integral e entrega appliedPrompts com os dois textos exatos salvos e productionGuide. Leia-os antes de planejar. Copia a publicação e seus prompts, salvo useCurrentPrompts explícito. A versão anterior continua disponível.',
+ course_draft_get:'Retoma a preparação com os textos integrais em draft.prompts, productionGuide e reviewGuide. Leia o par aplicado; padrões atuais não substituem o snapshot histórico.',
+ course_prompt_get:'Consulta textos integrais dos dois prompts permanentes, revisões, hashes e histórico, com productionGuide. Padrões atuais não reescrevem cursos nem preparações existentes.',
  course_draft_save:'Salva plano e até 20 telas completas com revisão esperada e próxima etapa. Toda alteração retorna à produção e invalida inspeção.',
  course_production_complete:'Confere estrutura e entradas, conclui primeira rodada e habilita releitura. Não certifica correção pedagógica.',
  course_review_read:'Entrega conteúdo salvo integral, paginado, e registra sua entrega para a segunda rodada. Leia todos os itens e siga nextOffset antes de inspecionar.',

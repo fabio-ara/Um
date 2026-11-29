@@ -45,6 +45,40 @@ papel da aplicação. O cliente MCP HTTP/OAuth confirmou a entrega dos novos gui
 Esses resultados verificam persistência e contrato, não certificam a qualidade de
 qualquer texto futuro. A inspeção semântica continua obrigatória.
 
+## Revisões 5–6: progressão e entrega na origem
+
+A leitura das demais telas mostrou que a revisão 4 ainda permitia blocos por tema,
+pré-requisitos antecipados e generalizações insuficientes. A revisão 5 reorganizou
+os dois textos por entendimentos, dependências, construção do conceito, transferência
+e critérios de rejeição. Um ensaio novo em DNS e aumentos percentuais foi rejeitado:
+antecipava termos, condensava a notação e continha um erro no feedback.
+
+A revisão 6 calibra esse resultado: coleta pessoal pertence à preparação do perfil,
+fora da aula; a estrutura formal vem quando seu problema já é compreensível; operações
+e símbolos precedem fórmulas gerais; cada retorno exige conferência literal. As
+migrações conservam a revisão intermediária 5 e todos os padrões anteriores. Somente
+a revisão 6 é selecionada como padrão pelo servidor. Não há quota de palavras,
+frases ou telas, nem remoção de terminologia técnica para aparentar simplicidade.
+
+`course_draft_create` agora entrega automaticamente os dois textos aplicados em
+`appliedPrompts`, junto de `productionGuide`. A retomada entrega esse mesmo par em
+`draft.prompts`. As instruções MCP deixaram de anunciar uma revisão antiga fixa.
+O guia de releitura examina dependências, critério transferível, acréscimos sem
+relação, grandezas comparáveis e atividades que não possam ser resolvidas por cópia.
+
+Os metadados ficam fora do recibo imutável. Repetir uma operação exige autorização
+atual e recupera os textos salvos, mesmo depois de mudar o padrão da conta. Não
+atualiza preparações ou cursos históricos silenciosamente. Nove testes focais e
+56 testes determinísticos passaram sem skips. Um cliente MCP HTTP/OAuth real
+confirmou criação, replay e retomada. Em clone com respostas, progresso e tentativas,
+a migração 4→6 preservou esses dados, personalizações, preparações e publicações.
+O backup remoto teve sua tabela de padrões restaurada e migrada em banco isolado.
+
+Essas verificações comprovam entrega e preservação, não obediência infalível do autor
+nem aprendizagem garantida. O ensaio rejeitado faz parte da evidência: a segunda
+leitura precisa encontrar e corrigir defeitos reais antes da publicação. Mudança de
+padrão não certifica novamente o conteúdo de um curso existente.
+
 ## Validação anterior da revisão 3
 
 - Tipos, build web e verificação Deno aprovados.
