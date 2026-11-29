@@ -11,6 +11,7 @@ import {oauthHandler,authenticateMcp} from './oauth.ts';
 import type {AuthInfo} from '@modelcontextprotocol/server';
 import type {Identity} from './contracts.ts';
 import {studyIdentity,exchangeStudyCode} from './study-access.ts';
+import {limitStudyExchange} from './study-rate-limit.ts';
 
 const allowed=new Set([new URL(config.origin).origin,'https://appassets.androidplatform.net',...(config.local?['http://localhost:4419','http://127.0.0.1:4420']:[])]);
 const windows=new Map<string,{count:number;until:number}>();
@@ -18,7 +19,7 @@ const json=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,
 async function boundedBody(request:Request,limit:number){const reader=request.body?.getReader(),chunks:Uint8Array[]=[];let size=0;if(reader)for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>limit){await reader.cancel();throw new AppError('TOO_LARGE','Solicitação muito grande.',413);}chunks.push(value);}return Buffer.concat(chunks);}
 
 /** One request implementation for Node and Supabase's Web Standard runtime. */
-export async function httpHandler(request:Request):Promise<Response>{
+export async function httpHandler(request:Request,context:{clientAddress?:string}={}):Promise<Response>{
  const headers=new Headers({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Vary':'Origin'});
  const finish=(response:Response)=>{const combined=new Headers(response.headers);for(const [k,v]of headers)combined.set(k,v);return new Response(response.body,{status:response.status,statusText:response.statusText,headers:combined});};
  try{
@@ -40,6 +41,7 @@ export async function httpHandler(request:Request):Promise<Response>{
   }
   ensure(path.startsWith('/api/')||path==='/mcp','NOT_FOUND','Rota inexistente.',404);
   if(path==='/api/study_code_exchange'&&request.method==='POST'){
+   await limitStudyExchange(context.clientAddress);
    let body:unknown;try{body=JSON.parse((await boundedBody(request,2048)).toString('utf8'));}catch{throw new AppError('VALIDATION','Informe um código de estudo válido.',400);}
    return finish(json({ok:true,data:await exchangeStudyCode(body)}));
   }
@@ -50,5 +52,5 @@ export async function httpHandler(request:Request):Promise<Response>{
   ensure(request.method==='POST','NOT_FOUND','Rota inexistente.',404);const task=path.slice('/api/'.length) as TaskName;ensure(Object.hasOwn(schemas,task),'NOT_FOUND','Tarefa inexistente.',404);
   ensure(request.headers.get('content-type')?.startsWith('application/json'),'VALIDATION','Envie JSON.');let input:unknown;try{input=JSON.parse((await boundedBody(request,16*1024*1024)).toString('utf8'));}catch(e){if(e instanceof AppError)throw e;throw new AppError('VALIDATION','JSON inválido.');}
   return finish(json({ok:true,data:await execute(task,input,identity)}));
- }catch(error){const e=error instanceof AppError?error:new AppError('INTERNAL','Não foi possível confirmar a operação. Consulte o recibo antes de repetir.',500);if(e.status===401||e.status===403)headers.set('WWW-Authenticate',`Bearer resource_metadata="${config.apiOrigin}/.well-known/oauth-protected-resource/mcp"`);if(e.status>=500)console.error(JSON.stringify({event:'request_failed',code:(error as any)?.code||'INTERNAL'}));return finish(json({ok:false,error:{code:e.code,message:e.message,...(e.details?{details:e.details}:{})}},e.status));}
+ }catch(error){const e=error instanceof AppError?error:new AppError('INTERNAL','Não foi possível confirmar a operação. Consulte o recibo antes de repetir.',500);if(e.status===429)headers.set('Retry-After','60');if(e.status===401||e.status===403)headers.set('WWW-Authenticate',`Bearer resource_metadata="${config.apiOrigin}/.well-known/oauth-protected-resource/mcp"`);if(e.status>=500)console.error(JSON.stringify({event:'request_failed',code:(error as any)?.code||'INTERNAL'}));return finish(json({ok:false,error:{code:e.code,message:e.message,...(e.details?{details:e.details}:{})}},e.status));}
 }
