@@ -1,9 +1,10 @@
 /** Operational guidance for the author. Never rendered in the student's course. */
-export const authoringGuideVersion='2026-11-29.3';
+export const authoringGuideVersion='2026-11-29.4';
 export const courseProductionGuide={
  version:authoringGuideVersion,
  scope:'Orientação operacional atual. Leia integralmente os dois textos em appliedPrompts na criação ou draft.prompts na retomada; são o par exato desta preparação, não necessariamente os padrões atuais.',
  purpose:'Produzir por etapas de compreensão, preservando a terminologia e o rigor exigidos pelo edital. Brevidade e separação visual não demonstram clareza.',
+ completeReading:'Leia cada texto paginado: course_draft_get com view=prompts e kind=pedagogical/editorial para o par salvo; course_prompt_get com view=current e kind para os padrões atuais. Siga nextTextOffset em textOffset até null, enviando o hash da primeira página em expectedHash, e junte text na ordem. Hash identifica o texto completo, não a página; textComplete só vale para uma entrega integral. Não substitua snapshot antigo pelos padrões atuais nem considere trecho truncado como texto integral.',
  sequence:[
   'Recupere perfil, procedências, diagnóstico, histórico, edital e fontes. Não deduza domínio de um acerto isolado nem invente respostas pessoais. Convites pessoais pertencem à preparação do perfil, nunca às telas de estudo.',
   'Planeje o que o estudante precisa explicar, distinguir ou fazer e ordene os pré-requisitos. Registre no plano e nextStep existentes; não invente campos nem mostre bastidores no curso.',

@@ -46,8 +46,14 @@ o administrador anterior perde acesso. IDs, respostas, progresso e cursos perman
 course_prompt_get oferece os textos integrais pedagógico/editorial revisão ${coursePromptTemplateRevision} persistidos,
 seus hashes, revisões e históricos. Substituições são versionadas por conta. Só altere
 via course_prompt_save sob pedido explícito; não crie prompts arbitrários por curso.
-Leia os dois textos e seus exemplos de aceitação/rejeição antes de planejar. Cursos
-curtos ou leitura em pequenas pausas não autorizam condensar as relações que ensinam.
+Leia os dois textos e seus exemplos de aceitação/rejeição antes de planejar.
+Use course_prompt_get view=current e kind=pedagogical/editorial para evitar histórico
+volumoso. Na retomada, use course_draft_get view=prompts e kind para ler o par salvo
+sem plano/pareceres. Siga nextTextOffset em textOffset até null para cada texto,
+enviando o hash da primeira página em expectedHash para impedir mistura de versões.
+Hash identifica o texto completo; resposta
+truncada não é leitura integral. Cursos curtos ou leitura em pequenas pausas não
+autorizam condensar as relações que ensinam.
 Cada preparação guarda as versões efetivamente aplicadas. Atualização dos prompts
 não altera publicação anterior. useCurrentPrompts é uma escolha deliberada na revisão.
 

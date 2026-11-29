@@ -11,6 +11,7 @@ import {courseInspectionSchema,validateCourseInspection,inspectionFindings} from
 import {profilePreparationGuide,courseReviewGuide,courseProductionGuide} from './course-authoring-guide.ts';
 const title=z.string().trim().min(1).max(500),text=z.string().trim().min(1).max(12000);
 const page={offset:z.number().int().nonnegative().default(0),limit:z.number().int().min(1).max(50).default(20)};
+const promptPageInput={textOffset:z.number().int().nonnegative().default(0),textLimit:z.number().int().min(256).max(12000).default(6000),expectedHash:z.string().regex(/^[a-f0-9]{64}$/).optional()};
 const draftInput={operationId:id,draftId:id,expectedRevision:revision};
 export const courseSchemas={
  course_list:z.strictObject({profileId:id,query:z.string().max(200).default(''),...page}),
@@ -18,10 +19,10 @@ export const courseSchemas={
  course_create:z.strictObject({operationId:id,profileId:id,title,metadata:courseMetadataSchema}),
  course_update:z.strictObject({operationId:id,courseId:id,expectedRevision:revision,title,metadata:courseMetadataSchema}),
  course_delete:z.strictObject({operationId:id,courseId:id,expectedRevision:revision}),
- course_prompt_get:z.strictObject({kind:z.enum(['pedagogical','editorial']).optional(),...page}),
+ course_prompt_get:z.strictObject({kind:z.enum(['pedagogical','editorial']).optional(),view:z.enum(['all','current']).default('all'),...page,...promptPageInput}),
  course_prompt_save:z.strictObject({operationId:id,kind:z.enum(['pedagogical','editorial']),expectedRevision:z.number().int().nonnegative(),text:text.max(40000).optional(),restoreDefault:z.boolean().default(false)}),
  course_draft_create:z.strictObject({operationId:id,courseId:id,expectedPublishedRevision:z.number().int().nonnegative(),useCurrentPrompts:z.boolean().default(false),nextStep:text}),
- course_draft_get:z.strictObject({draftId:id}),
+ course_draft_get:z.strictObject({draftId:id,view:z.enum(['full','prompts']).default('full'),kind:z.enum(['pedagogical','editorial']).optional(),...promptPageInput}),
  course_items:z.strictObject({draftId:id,expectedRevision:revision,...page}),
  course_draft_save:z.strictObject({...draftInput,plan:coursePlanSchema.optional(),screens:z.array(courseScreenSchema).max(20).default([]),remove:z.array(id).max(20).default([]),refreshInputs:z.boolean().default(false),nextStep:text}),
  course_production_complete:z.strictObject({...draftInput}),
@@ -50,6 +51,12 @@ async function currentPrompts(db:Transaction,accountId:string){
   ensure(template.sha256===promptHash(template.body),'CONFIGURATION','Identidade do padrão de autoria inconsistente.',503);
   result[kind]=row?{revision:row.revision,text:row.body,hash:promptHash(row.body)}:{revision:0,templateRevision:template.revision,text:template.body,hash:template.sha256};
  }return result;
+}
+function promptPage(prompt:any,a:{textOffset:number;textLimit:number;expectedHash?:string}){
+ ensure(a.textOffset===0||a.expectedHash,'VALIDATION','Informe o hash da primeira página para continuar.');
+ ensure(!a.expectedHash||a.expectedHash===prompt.hash,'CONFLICT','O prompt mudou. Reinicie a leitura.',409);
+ const characters=Array.from(prompt.text as string),end=Math.min(a.textOffset+a.textLimit,characters.length);
+ return {...prompt,text:characters.slice(a.textOffset,end).join(''),textOffset:a.textOffset,totalCharacters:characters.length,nextTextOffset:end<characters.length?end:null,hashScope:'complete_text',textComplete:a.textOffset===0&&end===characters.length};
 }
 async function inputs(db:Transaction,c:any){
  const p=(await db.query('select revision from um.profiles where id=$1',[c.profile_id])).rows[0];
@@ -100,7 +107,11 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
   for(const sourceId of preflight.course.metadata.sourceIds)preparedSources.set(sourceId,await sourceView(identity,sourceId));
  }
  return transaction(identity,async db=>{
-  if(task==='course_prompt_get')return {productionGuide:courseProductionGuide,preparationGuide:profilePreparationGuide,reviewGuide:courseReviewGuide,current:await currentPrompts(db,identity.id),history:(await db.query('select kind,revision,body from um.course_prompts where account_id=$1 and ($2::text is null or kind=$2) order by kind,revision desc limit $3 offset $4',[identity.id,a.kind??null,a.limit,a.offset])).rows,templateHistory:(await db.query('select kind,revision,body,sha256 from um.course_prompt_templates where ($1::text is null or kind=$1) order by kind,revision desc limit $2 offset $3',[a.kind??null,a.limit,a.offset])).rows,offset:a.offset,limit:a.limit};
+  if(task==='course_prompt_get'){
+   const current=await currentPrompts(db,identity.id);
+   if(a.view==='current'){ensure(a.kind,'VALIDATION','Escolha o prompt pedagógico ou editorial.');return {productionGuide:courseProductionGuide,current:{[a.kind]:promptPage(current[a.kind],a)}};}
+   return {productionGuide:courseProductionGuide,preparationGuide:profilePreparationGuide,reviewGuide:courseReviewGuide,current,history:(await db.query('select kind,revision,body from um.course_prompts where account_id=$1 and ($2::text is null or kind=$2) order by kind,revision desc limit $3 offset $4',[identity.id,a.kind??null,a.limit,a.offset])).rows,templateHistory:(await db.query('select kind,revision,body,sha256 from um.course_prompt_templates where ($1::text is null or kind=$1) order by kind,revision desc limit $2 offset $3',[a.kind??null,a.limit,a.offset])).rows,offset:a.offset,limit:a.limit};
+  }
   if(task==='course_list')return {items:(await db.query('select c.*,p.data as progress from um.courses c left join um.course_progress p on p.course_id=c.id where c.profile_id=$1 and c.title ilike $2 order by c.title,c.id limit $3 offset $4',[a.profileId,`%${a.query}%`,a.limit,a.offset])).rows.filter(c=>!identity.study||c.active_revision),offset:a.offset,limit:a.limit};
   if(task==='course_get'){
    const c=await courseRow(db,a.courseId),pkg=c.active_revision?await coursePackage(db,c.id):null;
@@ -112,7 +123,10 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
   if(task==='course_delete'){const prior=await priorOperation<any>(db,identity,a.operationId,task,a);if(prior){ensure((await db.query('select um.profile_admin($1) as allowed',[prior.result.profileId])).rows[0].allowed,'FORBIDDEN','Perfil sem autorização vigente.',403);return prior;}}
   const d=a.draftId?await draftRow(db,a.draftId):null;
   const c=a.courseId||d?await courseRow(db,a.courseId??d.course_id,true):null;
-  if(task==='course_draft_get')return {productionGuide:courseProductionGuide,reviewGuide:courseReviewGuide,draft:d,count:(await db.query('select count(*)::int as total from um.course_items where draft_id=$1',[d.id])).rows[0].total,inspections:(await db.query('select id,revision,report,created_at from um.course_inspections where draft_id=$1 order by created_at desc,id desc limit 10',[d.id])).rows.map(x=>({...x,report:{...x.report,findings:inspectionFindings(x)}}))};
+  if(task==='course_draft_get'){
+   if(a.view==='prompts'){ensure(a.kind,'VALIDATION','Escolha o prompt pedagógico ou editorial.');return {productionGuide:courseProductionGuide,draft:{id:d.id,revision:d.revision,status:d.status,prompts:{[a.kind]:promptPage(d.prompts[a.kind],a)}}};}
+   return {productionGuide:courseProductionGuide,reviewGuide:courseReviewGuide,draft:d,count:(await db.query('select count(*)::int as total from um.course_items where draft_id=$1',[d.id])).rows[0].total,inspections:(await db.query('select id,revision,report,created_at from um.course_inspections where draft_id=$1 order by created_at desc,id desc limit 10',[d.id])).rows.map(x=>({...x,report:{...x.report,findings:inspectionFindings(x)}}))};
+  }
   if(task==='course_items'){ensure(d.revision===a.expectedRevision,'CONFLICT','Preparação mudou.',409);const rows=(await items(db,d.id)).slice(a.offset,a.offset+a.limit);return {revision:d.revision,items:rows,offset:a.offset,limit:a.limit,total:(await items(db,d.id)).length};}
   let readItems:any[]|undefined;
   const receipt=await operation(db,identity,a.operationId,task,a,async()=>{
