@@ -6,7 +6,7 @@ enumerar termos e repetir uma avaliação favorável sem examinar como o texto e
 Isso reabre a avaliação da qualidade pedagógica do fluxo; as evidências anteriores
 de transporte, autorização e publicação não demonstram a qualidade de cursos futuros.
 
-Os padrões pedagógico e editorial passam à revisão 3, com exemplos sintéticos de
+Os padrões pedagógico e editorial chegaram à revisão 3, com exemplos sintéticos de
 aceitação e rejeição, limites para inferências diagnósticas e coleta opcional de
 pessoas, lugares e experiências significativas. O critério é preservar as relações
 necessárias à compreensão, sem impor uma quantidade fixa de palavras ou conceitos.
@@ -24,7 +24,28 @@ Uma edição nova pode adotar os padrões atuais deliberadamente; a anterior con
 disponível durante a preparação. Respostas opcionais ausentes não são preenchidas
 pela IA nem interpretadas automaticamente como recusa.
 
-## Validação do delta de código
+## Revisão 4: parágrafos e relações explícitas
+
+Uma nova leitura de uso real encontrou condensação também em um exemplo aprovado
+no padrão anterior. A revisão 4 organiza os parágrafos pelas etapas do raciocínio
+e exige que finalidade, utilidade e dependência sejam explicadas no caso concreto:
+o que o estudante pode conhecer, decidir ou fazer com aquela informação.
+
+Os exemplos de dados/informação e de filtro/classificação foram reescritos junto
+com a orientação. A regra não exige uma frase por parágrafo, contagem fixa de
+palavras ou uma nova tela a cada passo. Frases que desenvolvem a mesma relação
+podem permanecer juntas. Dividir um texto em blocos não corrige uma ligação omitida.
+O guia `2026-11-29.2` leva essas perguntas às páginas de releitura e à retomada.
+
+A migração da revisão 4 acrescenta dois padrões imutáveis e mantém as revisões
+1–3, personalizações e snapshots das edições. Sete testes de integração passaram,
+sem skips. Em clone local preenchido, a migração 3→4 preservou personalização,
+rascunho, publicação e respostas; recusou duplicação, hash inválido e escrita pelo
+papel da aplicação. O cliente MCP HTTP/OAuth confirmou a entrega dos novos guias.
+Esses resultados verificam persistência e contrato, não certificam a qualidade de
+qualquer texto futuro. A inspeção semântica continua obrigatória.
+
+## Validação anterior da revisão 3
 
 - Tipos, build web e verificação Deno aprovados.
 - Sete testes focais aprovados, sem skips: coleta opcional, releitura paginada,
