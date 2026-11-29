@@ -1,0 +1,50 @@
+import {test,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID as uuid} from 'node:crypto';
+import {localContext} from './local-context.ts';
+import {courseFixture} from './course-fixture.ts';
+import {courseProductionGuide} from '../src/course-authoring-guide.ts';
+const ctx=await localContext();after(ctx.close);
+
+test('criação, replay e retomada entregam o par salvo; padrões posteriores não o substituem',async()=>{
+ const owner=await ctx.account(),f=await courseFixture(owner);
+ await f.publish();
+ const original=(await f.call('course_draft_get',{draftId:f.draftId})).draft.prompts;
+ const text='Orientação editorial sintética personalizada: explique relações com exemplos e preserve termos técnicos.';
+ await f.call('course_prompt_save',{operationId:uuid(),kind:'editorial',expectedRevision:0,text});
+ const args={operationId:uuid(),courseId:f.courseId,expectedPublishedRevision:1,useCurrentPrompts:true,nextStep:'Planejar a sequência pelo par aplicado.'};
+ const created=await f.call('course_draft_create',args);
+ assert.deepEqual(created.productionGuide,courseProductionGuide);
+ assert.equal(created.appliedPrompts.editorial.text,text);
+ assert.equal(created.appliedPrompts.editorial.revision,1);
+ assert.deepEqual(created.appliedPrompts.pedagogical,original.pedagogical);
+ assert.equal(created.result.appliedPrompts,undefined);
+ const receipt=await f.call('operation_get',{operationId:args.operationId});
+ assert.deepEqual(receipt.result,created.result);
+ const nextText='Nova orientação sintética: construir relações e verificar condições de generalização.';
+ await f.call('course_prompt_save',{operationId:uuid(),kind:'editorial',expectedRevision:1,text:nextText});
+ assert.deepEqual(await f.call('course_draft_create',args),created);
+ const resumed=await f.call('course_draft_get',{draftId:created.result.draftId});
+ assert.deepEqual(resumed.draft.prompts,created.appliedPrompts);
+ assert.deepEqual(resumed.productionGuide,courseProductionGuide);
+ const current=await f.call('course_prompt_get',{});
+ assert.equal(current.current.editorial.text,nextText);
+ assert.deepEqual(current.productionGuide,courseProductionGuide);
+ await f.call('course_abandon',{operationId:uuid(),draftId:created.result.draftId,expectedRevision:1});
+ const historical=await f.call('course_draft_create',{...args,operationId:uuid(),useCurrentPrompts:false});
+ assert.deepEqual(historical.appliedPrompts,original);
+});
+
+test('metadados não ampliam autorização de criação/replay nem sobrevivem à revogação',async()=>{
+ const owner=await ctx.account(),other=await ctx.account(),f=await courseFixture(owner);
+ await f.publish();
+ const args={operationId:uuid(),courseId:f.courseId,expectedPublishedRevision:1,nextStep:'Retomar com autorização vigente.'};
+ const created=await f.call('course_draft_create',args);
+ assert.ok(created.appliedPrompts.editorial.text);
+ await assert.rejects(f.call('course_draft_create',args,{...owner,permission:'read'}),/leitura/);
+ await assert.rejects(f.call('course_draft_create',args,other),/indisponível/);
+ await assert.rejects(f.call('course_draft_get',{draftId:created.result.draftId},other),/indisponível/);
+ await ctx.admin.query('delete from auth.sessions where id=$1',[owner.sessionId]);
+ await assert.rejects(f.call('course_draft_create',args),/revogada/);
+ await assert.rejects(f.call('course_draft_get',{draftId:created.result.draftId}),/revogada/);
+});

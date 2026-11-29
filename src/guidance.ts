@@ -1,3 +1,4 @@
+import {coursePromptTemplateRevision} from './course-prompts.ts';
 export const guidance=`Um — cursos individuais para concursos públicos, contrato um-course/2, autoria rigorosa v3.
 A conversa no ChatGPT Chat/Work é a interface de autoria. O aplicativo permite entrar,
 responder questionários finitos e estudar cursos publicados, sem modelo de IA próprio.
@@ -42,7 +43,7 @@ Transferência usa transfer_request com e-mail de conta existente confirmado; o
 aceite pertence à conta destinatária no aplicativo, em transação única. Por padrão,
 o administrador anterior perde acesso. IDs, respostas, progresso e cursos permanecem.
 
-course_prompt_get oferece os textos integrais pedagógico/editorial v3 persistidos,
+course_prompt_get oferece os textos integrais pedagógico/editorial revisão ${coursePromptTemplateRevision} persistidos,
 seus hashes, revisões e históricos. Substituições são versionadas por conta. Só altere
 via course_prompt_save sob pedido explícito; não crie prompts arbitrários por curso.
 Leia os dois textos e seus exemplos de aceitação/rejeição antes de planejar. Cursos
@@ -50,7 +51,12 @@ curtos ou leitura em pequenas pausas não autorizam condensar as relações que 
 Cada preparação guarda as versões efetivamente aplicadas. Atualização dos prompts
 não altera publicação anterior. useCurrentPrompts é uma escolha deliberada na revisão.
 
-Produção: course_draft_create recupera publicação anterior, quando houver. Salve plano
+Produção: course_draft_create recupera publicação anterior, quando houver, e entrega
+appliedPrompts com os dois textos integrais efetivamente salvos, além de productionGuide.
+Leia-os antes de planejar; não basta reconhecer os títulos ou hashes. Na retomada,
+course_draft_get entrega draft.prompts e os guias. Planeje por entendimentos e
+pré-requisitos, desenvolva relações e chegue a definições transferíveis. Não reúna
+definições por categoria nem confunda aplicação com copiar uma frase visível. Salve plano
 com assuntos, telas previstas e cobertura de todos os itens reais da ementa e seus
 pré-requisitos. course_draft_save grava lotes de até 20 telas completas e nextStep.
 O limite é de transporte; não reduza conteúdo por isso. Telas inteiramente pessoais

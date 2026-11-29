@@ -30,18 +30,23 @@ respostas autorizadas. Conclusão de telas é evidência de percurso, não de do
 
 ## Escrever, reler, corrigir e publicar
 
-`course_prompt_get` fornece os dois padrões v3, pedagógico e editorial. Seus
+`course_prompt_get` fornece os dois padrões vigentes, pedagógico e editorial. Seus
 textos integrais, hashes e versões são persistidos em `um.course_prompt_templates`;
 `src/course-prompts.ts` conserva a referência versionada. `course_prompt_save`
 cria uma substituição por conta ou restaura o padrão, quando solicitado. Cursos e
 preparações existentes conservam o par de textos/revisões efetivamente aplicado.
 
 `course_draft_create` fixa os prompts e as revisões do perfil, curso, fontes e
-respostas usadas. Uma atualização parte da publicação completa anterior.
+respostas usadas. Entrega os dois textos integrais em `appliedPrompts` e o guia
+operacional `productionGuide`; leia-os antes de planejar. Esses metadados ficam
+fora do recibo imutável e exigem autorização vigente também em uma repetição da
+operação. Uma atualização parte da publicação completa anterior.
 `useCurrentPrompts:true` troca explicitamente os prompts aplicados à nova
 preparação. `course_draft_save` aceita até 20 telas por lote, plano, exclusões e
 próxima ação. Todas as alterações exigem revisão esperada. `course_draft_get` e
-`course_items` permitem retomar sem repetir gravações.
+`course_items` permitem retomar sem repetir gravações. A retomada entrega o par
+exato em `draft.prompts`, junto de `productionGuide` e `reviewGuide`. O padrão
+atual não substitui silenciosamente o par histórico da preparação.
 
 O plano contém assuntos, ordem das telas, exigências do edital relacionadas a
 telas efetivas e pressupostos com evidência. Cada tela tem IDs estáveis, blocos,
