@@ -1,5 +1,5 @@
 /** Operational guidance for the author. Never rendered in the student's course. */
-export const authoringGuideVersion='2026-11-29.1';
+export const authoringGuideVersion='2026-11-29.2';
 export const profilePreparationGuide={
  version:authoringGuideVersion,
  scope:'Orientação operacional atual do servidor. Os textos efetivamente aplicados a uma edição são os dois prompts preservados em draft.prompts.',
@@ -22,6 +22,8 @@ export const courseReviewGuide={
   'Qual entendimento esta tela pretende construir ou exercitar? Qual conhecimento prévio ela exige, e onde ele foi demonstrado ou ensinado?',
   'Que passagem liga a situação ou finalidade à relação conceitual e ao termo técnico? Cite o conteúdo efetivo e explique a ligação; listar os termos presentes não basta.',
   'Há mudança de assunto, sigla, símbolo ou passo que o estudante precisaria reconstruir sozinho? Se houver, registre achado e desenvolva ou separe o trecho, preservando a cobertura.',
+  'Cada parágrafo desenvolve um passo compreensível? Ao mudar de observação para conceito, explicação ou generalização, a organização deixa essa passagem visível sem fragmentar frases que precisam permanecer juntas?',
+  'Quando o texto fala em utilidade, finalidade, contexto ou dependência, mostra concretamente o que permite conhecer, decidir ou fazer? Cite a relação efetiva; apenas separar frases não supre uma ligação ausente.',
   'O exemplo é declarado, hipotético ou apenas suposto? A familiaridade explica a relação ou só troca os nomes de um texto genérico?',
   'Na atividade, qual raciocínio novo é exigido ou o que precisa ser lembrado sem pista antecipada? Resolva e confira também os distratores e o feedback.',
  ],
