@@ -48,6 +48,16 @@ próxima ação. Todas as alterações exigem revisão esperada. `course_draft_g
 exato em `draft.prompts`, junto de `productionGuide` e `reviewGuide`. O padrão
 atual não substitui silenciosamente o par histórico da preparação.
 
+Se a exibição do host truncar uma resposta, não a trate como leitura integral.
+`course_prompt_get` com `view:"current"` e `kind` lê somente um padrão atual;
+`course_draft_get` com `view:"prompts"`, `draftId` e `kind` lê somente um texto do
+snapshot salvo. Ambos entregam páginas de até `textLimit` caracteres Unicode.
+Siga `nextTextOffset` em `textOffset` até `null`, enviando o `hash` da primeira
+página em `expectedHash` nas seguintes. Uma mudança de texto provoca conflito;
+reinicie a leitura. O hash identifica o texto completo, não o fragmento. Reúna
+`text` na ordem e confira `totalCharacters`; `textComplete` indica uma entrega
+integral em uma só resposta. Os modos padrão completos continuam compatíveis.
+
 O plano contém assuntos, ordem das telas, exigências do edital relacionadas a
 telas efetivas e pressupostos com evidência. Cada tela tem IDs estáveis, blocos,
 conhecimentos e âncoras verificáveis de fonte. Atividades são opcionais; cada

@@ -79,6 +79,13 @@ nem aprendizagem garantida. O ensaio rejeitado faz parte da evidência: a segund
 leitura precisa encontrar e corrigir defeitos reais antes da publicação. Mudança de
 padrão não certifica novamente o conteúdo de um curso existente.
 
+A prova hospedada no Chat confirmou a revisão 6, mas revelou truncamento do retorno
+que incluía o histórico. A leitura específica de cada prompt passou a ser paginada,
+com continuação vinculada ao hash inicial, tanto para padrões atuais quanto para
+snapshots. Isso limita cada resposta sem cortar o texto nem substituir versões.
+Os modos completos existentes permanecem disponíveis. O guia `2026-11-29.4`
+ensina a recuperar todas as páginas e distingue hash integral de fragmento entregue.
+
 ## Validação anterior da revisão 3
 
 - Tipos, build web e verificação Deno aprovados.
