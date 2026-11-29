@@ -1,0 +1,50 @@
+import {test,expect,type Page} from '@playwright/test';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {localContext} from './local-context.ts';
+import {navigationFixture} from './navigation-fixture.ts';
+
+const dir='.local/frame-proof';
+const configurations=[...([320,360,390,480,1280,1920].map(width=>({width,height:900,font:100}))),{width:320,height:360,font:100},{width:480,height:360,font:200},{width:1920,height:600,font:200}];
+const rectSelectors=['.course-header-controls','.course-tabbar-controls','.course-reading','.course-footer-controls','.course-position','[data-action=c-back]','[data-action=c-home]','[data-action=c-review]','[data-action=c-marks]','[data-action=c-sync]','[data-action=c-account]','[data-action=c-index]','[data-action=c-prev]','[data-action=c-bookmark]','[data-action=c-next]'];
+async function idle(page:Page){await expect(page.locator('main')).not.toHaveAttribute('aria-busy','true');}
+async function action(page:Page,name:string){await page.locator(`[data-action="${name}"]`).first().click();await idle(page);}
+
+test('moldura pintada e controles permanecem no lugar em todos os estados de leitura',async({page})=>{
+ test.setTimeout(180000);const ctx=await localContext({closePool:false}),f=await navigationFixture(await ctx.account());
+ const baseline=new Map<string,any>(),tabSizes=new Map<string,any>(),pagers=new Map<string,any>(),rows:any[]=[];
+ async function verify(state:string){for(const config of configurations){
+  await page.setViewportSize({width:config.width,height:config.height});await page.evaluate(font=>document.documentElement.style.fontSize=font+'%',config.font);
+  const measured=await page.evaluate(selectors=>{
+   const fixed=selectors.map(selector=>{const r=document.querySelector(selector)!.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};});
+   const r=document.querySelector('.course-content')!.getBoundingClientRect();
+   const outside=['.course-header','.course-tabbar','.course-footer'].map(s=>{const c=getComputedStyle(document.querySelector(s)!);return {background:c.backgroundColor,borders:[c.borderTopWidth,c.borderRightWidth,c.borderBottomWidth,c.borderLeftWidth]};});
+   const tabs=[...document.querySelectorAll('.course-tab')].map(e=>{const r=e.getBoundingClientRect();return {y:r.y,width:r.width,height:r.height};});
+   const input=document.querySelector('#course-page')?.getBoundingClientRect(),jump=document.querySelector('[data-action=c-jump]')?.getBoundingClientRect();
+   return {fixed,content:{x:r.x,width:r.width},outside,tabs,pager:input&&jump?{inputX:input.x,inputY:input.y,inputHeight:input.height,jumpX:jump.x,jumpY:jump.y,jumpWidth:jump.width,jumpHeight:jump.height}:null,overflow:document.documentElement.scrollWidth>innerWidth,bodyScroll:scrollY,readingHeight:document.querySelector('.course-reading')!.clientHeight};
+  },rectSelectors);
+  const key=JSON.stringify(config);
+  if(baseline.has(key))expect(measured.fixed,state+' '+key).toEqual(baseline.get(key));else baseline.set(key,measured.fixed);
+  for(const i of [0,1,3]){expect(measured.fixed[i].x).toBe(measured.content.x);expect(measured.fixed[i].width).toBe(measured.content.width);}
+  for(const outer of measured.outside){expect(outer.background).toBe('rgba(0, 0, 0, 0)');expect(outer.borders).toEqual(['0px','0px','0px','0px']);}
+  expect(measured.fixed[3].y+measured.fixed[3].height).toBeLessThanOrEqual(config.height);expect(measured.readingHeight).toBeGreaterThanOrEqual(44);expect(measured.overflow).toBe(false);expect(measured.bodyScroll).toBe(0);
+  for(const tab of measured.tabs){if(tabSizes.has(key))expect(tab).toEqual(tabSizes.get(key));else tabSizes.set(key,tab);expect(tab.height).toBe(measured.fixed[11].height);}
+  if(measured.pager){if(pagers.has(key))expect(measured.pager).toEqual(pagers.get(key));else pagers.set(key,measured.pager);}
+  rows.push({state,config,...measured});
+  if(config.width===1920&&config.font===100||config.width===480&&config.font===200)await page.screenshot({path:`${dir}/${state}-${config.width}-${config.height}-${config.font}.png`});
+ }}
+ try{
+  await mkdir(dir,{recursive:true});await page.goto('/');await action(page,'use-code');await page.getByLabel('Código de acesso',{exact:true}).fill(f.code);await action(page,'code-submit');await expect(page.locator('.study-areas')).toBeVisible();await action(page,'contests');await action(page,'contest');await action(page,'open-course');await expect(page.locator('.course-index')).toBeVisible();await verify('index');
+  await action(page,'c-topic');await verify('short');await action(page,'c-next');await verify('long');await page.locator('.course-reading').evaluate(e=>{e.scrollTop=e.scrollHeight;});await verify('scrolled');
+  await action(page,'c-bookmark');await action(page,'c-marks');await verify('marks');await action(page,'c-review');await verify('review');
+  await action(page,'c-index');await page.locator('[data-action=c-topic]').last().click();await idle(page);await page.getByLabel('FROM',{exact:true}).check();await action(page,'c-answer');await expect(page.locator('.course-feedback')).toBeVisible();await verify('feedback');await action(page,'c-source');await expect(page.locator('#course-page')).toHaveCount(0);await verify('source');
+  for(let i=0;i<5;i++){await action(page,'c-index');await action(page,'c-topic');}await expect(page.locator('.course-tab')).toHaveCount(8);await verify('many-tabs');
+  // Selecting a tab cannot resize its box or displace adjacent close buttons.
+  await page.setViewportSize({width:1920,height:900});await page.evaluate(()=>document.documentElement.style.fontSize='100%');const sizes=await page.locator('.course-tab').evaluateAll(es=>es.map(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})));
+  await page.locator('[data-action=c-tab]').nth(1).click();await idle(page);expect(await page.locator('.course-tab').evaluateAll(es=>es.map(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})))).toEqual(sizes);
+  await action(page,'c-sync');await expect(page.getByRole('dialog')).toBeVisible();await page.getByRole('button',{name:'Fechar conexão',exact:true}).click();await verify('after-dialog');
+  await page.getByRole('tab',{name:'Índice',exact:true}).focus();await page.keyboard.press('Enter');await idle(page);await expect(page.locator('.course-reading')).toBeFocused();
+  await expect(page.locator('.course-reading')).toHaveCSS('outline-style','none');await expect(page.locator('.course-content')).toHaveCSS('outline-style','solid');
+  const focus=await page.locator('.course-content').boundingBox();expect(focus!.width).toBe(760);await page.screenshot({path:dir+'/keyboard-focus-1920.png'});
+  await writeFile(dir+'/frame-geometry.json',JSON.stringify(rows,null,2));
+ }finally{await ctx.close();}
+});
