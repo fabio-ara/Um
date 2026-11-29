@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: course_get {"code":"NOT_FOUND","message":"Curso indisponível."}
+
+404 !== 403
+
+    at call (<host-user>/Documents/Um/.local/production-host-lib.mjs:25:35)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async <anonymous> (<host-user>\Documents\Um\.local\production-course.ts:35:1) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 404,
+  expected: 403,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.0

@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29T03:06:50.653369+00:00",
+  "at": "2026-11-29T13:15:10.352032+00:00",
   "candidateContract": {
     "course": "um-course/2",
     "evolution": "UM-20261128-rigor-v3",
@@ -12,14 +12,17 @@
     "pluginVersion": "1.0.0",
     "endpoint": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api/mcp",
     "program": "UM-20261101-v1",
-    "tasks": 86,
-    "edgeVersion": 8,
-    "identityEvidence": "evidencias/hosted-current.json"
+    "tasks": 122,
+    "edgeVersion": 10,
+    "identityEvidence": "evidencias/producao/canonical-capabilities-v10.json",
+    "evolution": "UM-20261128-rigor-v3"
   },
   "inventory": {
     "normalUmCount": 1,
     "historicalDuplicate": "Não encontrado no inventário disponível. Nenhum segundo histórico identificado ou removido.",
-    "removedByName": false
+    "removedByName": false,
+    "installedCanonicalForNormalUse": 1,
+    "temporaryInstalled": false
   },
   "temporary": {
     "pluginId": "plugin_asdk_app_6b0b85d1f88c81918d1134697f8c00bc",
@@ -27,15 +30,15 @@
     "endpoint": "https://packing-tricks-stands-edited.trycloudflare.com/mcp",
     "backendCurrent": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
     "purpose": "Prova sintética local; OAuth preservado; não é integração canônica de uso normal",
-    "status": "Mantido temporariamente para concluir T08; depois desconectar por ID",
+    "status": "Desinstalado pelo gerenciador após aprovação humana do ID exato; túnel encerrado. Não se alega exclusão da definição remota do app.",
     "nameNote": "Nome conserva o build da criação, distinto do backend efetivo C4"
   },
   "chat": {
     "status": "aprovado no escopo T40 local",
     "modelUi": "6 Pro; ID bruto/esforço não expostos",
     "conversations": [
-      "6b0b8662-525c-83e9-a964-a616e5995353",
-      "6b0b8dfc-a2f4-83e8-8c62-aa050322611d"
+      "private-test-conversation-01",
+      "private-test-conversation-02"
     ],
     "readScreens": 31,
     "publication": 3,
@@ -47,8 +50,8 @@
     "status": "aprovado separadamente no escopo T40 local",
     "modelUi": "GPT-6 Astra Ultra explicitamente selecionado",
     "conversations": [
-      "6b0b8bd7-6f98-83e9-83f2-f95b973c8c02",
-      "6b0b8fc2-636c-83e9-b6b4-6cd0671203ee"
+      "private-test-conversation-03",
+      "private-test-conversation-04"
     ],
     "readScreens": 31,
     "activities": 16,
@@ -77,24 +80,54 @@
     "forbiddenWrites": 0
   },
   "t08": {
-    "status": "bloqueado aguardando resposta humana real",
+    "status": "aprovado",
     "profile": "f3fa84da-f528-4527-a493-06101d4199de",
     "questionnaire": "53634a2d-0bfc-45f2-a1f3-ad0bc0370640",
     "revision": 1,
     "questions": 1,
-    "submission": null,
-    "remaining": "Receber resposta humana, registrar pelo cliente Chat autenticado, reler origem/versão e conferir no app ausência de duplicata. Opção preselecionada não é resposta."
+    "submission": "f472c89f-a397-4bfa-b2e3-eb0c34894950",
+    "remaining": null,
+    "humanAnswer": "Situações do cotidiano",
+    "origin": "holder_chat",
+    "evidence": [
+      "evidencias/producao/t08-host.json",
+      "evidencias/producao/t08-app.json"
+    ]
   },
   "canonical": {
-    "status": "bloqueado T45",
-    "reason": "Inventário identifica um único registro normal Um e o temporário criado para este ensaio. Duplicata histórica não encontrada; nenhuma remoção por nome. Normal segue Edgev8/contratoNov1. Falta implantação autorizada da candidata no canônico, desconexão do temporário por ID e nova sessão funcional.",
-    "productionAuthorized": false
+    "status": "aprovado T45",
+    "productionAuthorized": true,
+    "toolRefreshExecuted": true,
+    "newChat": "private-test-conversation-05",
+    "newWork": "private-test-conversation-06",
+    "newSessionCalls": [
+      "capabilities",
+      "course_prompt_get"
+    ],
+    "evidence": [
+      "evidencias/producao/canonical-chat-ui.txt",
+      "evidencias/producao/canonical-work-ui.txt",
+      "evidencias/producao/temporary-plugin-removal.json",
+      "evidencias/producao/canonical-capabilities-v10.json"
+    ]
   },
   "limits": [
-    "Publicações somente no banco sintético local; produção não alterada.",
+    "T40 integral executado em Chat e Work contra banco de teste; promoção comprovada separadamente por novas sessões no canônico, leitura dos prompts e contrato122. Não se afirma nova importação oficial em produção.",
     "Transcrições são extratos da resposta final visível, complementados por recibos e auditoria da conta.",
     "Work enviou inicialmente argumentos inválidos; a tentativa corrigida importou oficialmente.",
     "Consulta do coordenador selecionou course_source_get por regex e foi recusada pelo schema; consulta exata source_get posterior recuperou a fonte.",
-    "Primeira descoberta Chat iniciou subagente sem modelo comprovável; não creditado a DeepSeek. Demais etapas proibiram nova delegação."
-  ]
+    "Primeira descoberta Chat iniciou subagente sem modelo comprovável; não creditado a DeepSeek. Demais etapas proibiram nova delegação.",
+    "Tentativa adicional opcional de upload DevTools recusada por caminho fora das raízes autorizadas; não houve contorno nem importação. A prova oficial anterior continua identificada pelos bytes originais, sem reclassificação."
+  ],
+  "historicalNormalBeforePromotion": {
+    "pluginId": "plugin_asdk_app_6ae9a7f6d1dc8191a73612268066f74f",
+    "appId": "asdk_app_6ae9a7f6d1dc8191a73612268066f74f",
+    "versionId": "asdk_app_v_6ae9a7f6d1fc81918ea2bdb81f5499e0",
+    "pluginVersion": "1.0.0",
+    "endpoint": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api/mcp",
+    "program": "UM-20261101-v1",
+    "tasks": 86,
+    "edgeVersion": 8,
+    "identityEvidence": "evidencias/hosted-current.json"
+  }
 }

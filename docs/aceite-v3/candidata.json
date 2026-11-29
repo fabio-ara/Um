@@ -1,98 +1,136 @@
 {
-  "commit": "0af817548036e6a981888a7b5e8f52208c85706d",
+  "commit": "fa57ff8999addade6c85c0ece7476982bf2eea7d",
   "base": "346028340bc4657965f5f195761159c902820b6b",
   "repositorio": "fabio-ara/Um",
-  "branch": "feat/rigor-v3",
+  "branch": "main",
   "versao": "0.3.0",
-  "estado": "candidata local; aceite integral bloqueado",
-  "gerado": "2026-11-29T03:29:29.931163+00:00",
+  "estado": "publicada em produção; aceite final documentado",
+  "gerado": "2026-11-29T13:15:10.352032+00:00",
   "artefatos": [
     {
-      "tipo": "web",
-      "arquivo": ".local/artifacts/v3/Um-web-0.3.0-0af8175.zip",
-      "bytes": 2068822,
-      "sha256": "9ff41d9ccca3e7a9746b4cd77e06898545daa216947e40f643a20a83b1008acb",
+      "tipo": "apk-release",
+      "name": "Um-0.3.0.apk",
+      "bytes": 4026954,
+      "sha256": "4b17b8bbcf8566373af3823cefb79ab81ea5903080f0e756d20ced06d31ff1dc",
+      "arquivo": ".local/release/Um-0.3.0.apk",
+      "url": "https://github.com/fabio-ara/Um/releases/download/v0.3.0/Um-0.3.0.apk",
       "identidade": {
-        "product": "Um",
-        "head": "0af817548036e6a981888a7b5e8f52208c85706d",
+        "head": "a456652597fc278810953527fe3ef35a00e981ef",
         "dirty": false,
-        "apiOrigin": "http://127.0.0.1:4417"
+        "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+      }
+    },
+    {
+      "tipo": "web",
+      "name": "Um-web-0.3.0-a456652.zip",
+      "bytes": 2067528,
+      "sha256": "57374a90e48fc2de1cda71dd630f820838ce2c61cbbcaa404a0a949ae435b86a",
+      "arquivo": ".local/release/Um-web-0.3.0-a456652.zip",
+      "url": "https://github.com/fabio-ara/Um/releases/download/v0.3.0/Um-web-0.3.0-a456652.zip",
+      "identidade": {
+        "head": "a456652597fc278810953527fe3ef35a00e981ef",
+        "dirty": false,
+        "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
       }
     },
     {
       "tipo": "backend",
-      "arquivo": ".local/artifacts/v3/Um-backend-0.3.0-d904ef7.zip",
-      "bytes": 135030,
-      "sha256": "5d61218c44c40b331d5f9274c7f0c3f431b8e1769d1cee98b738a36605aa6dea",
+      "name": "Um-backend-0.3.0-fa57ff8.zip",
+      "bytes": 131288,
+      "sha256": "b3a900e298d6649b63ad627d69203a0238c62ce7d95dd0181914f75de3c395ef",
+      "arquivo": ".local/release/Um-backend-0.3.0-fa57ff8.zip",
+      "url": "https://github.com/fabio-ara/Um/releases/download/v0.3.0/Um-backend-0.3.0-fa57ff8.zip",
       "identidade": {
-        "product": "Um",
-        "head": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
+        "head": "fa57ff8999addade6c85c0ece7476982bf2eea7d",
         "dirty": false,
-        "function": "um-api"
-      }
-    },
-    {
-      "tipo": "apk-debug",
-      "arquivo": ".local/artifacts/v3/Um-0.3.0-0af8175-debug.apk",
-      "bytes": 4748493,
-      "sha256": "7a45d663a8f2420f6ca25c1d13f967ca150502befd245fa871a4a8e2f3c5d76f",
-      "identidade": {
-        "product": "Um",
-        "package": "com.fabioara.um.debug",
-        "head": "0af817548036e6a981888a7b5e8f52208c85706d",
-        "dirty": false,
-        "kind": "debug",
-        "apiOrigin": "http://127.0.0.1:4417"
+        "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
       }
     }
   ],
   "contrato": {
     "curso": "um-course/2",
     "evolucao": "UM-20261128-rigor-v3",
-    "mcp": "evidencias/contrato-mcp-local.json"
+    "mcp": "evidencias/producao/canonical-capabilities-v10.json"
   },
   "ambiente": {
-    "web": "http://127.0.0.1:4419/Um/ — Vite preview do dist compilado",
-    "node_api": "http://127.0.0.1:4417",
-    "deno_edge": "http://127.0.0.1:4424 — runtime local, sem gateway hospedado",
-    "auth": "GoTrue local :4418",
-    "storage": "Storage privado local :4422",
-    "banco": "PostgreSQL 17.11 local :57432/um",
-    "android": "emulator-5554, Android 15/API35, APK debug instalado, adb reverse para API local"
+    "web": "https://fabio-ara.github.io/Um/",
+    "backend": "Supabase um-api v10",
+    "banco": "Supabase compartilhado jrfkphuhcseqmratijjr; domínio um",
+    "android": "com.fabioara.um 0.3.0/code5 release instalado em Android15/API35 (emulador)",
+    "provas_locais": "Mantidas com a identidade original C4 backend/C6 frontend, sem reclassificação como produção"
   },
   "migracoes": [
     {
       "arquivo": "supabase/migrations/20261127230231_individual_courses.sql",
-      "sha256": "0ee4bfa5035ef5ccd618573f8ec325a98373f299cc2897adf84dcd4e1c191077",
-      "aplicada": "PostgreSQL local; ainda ausente no remoto segundo inventário"
+      "sha256_git": "0ee4bfa5035ef5ccd618573f8ec325a98373f299cc2897adf84dcd4e1c191077",
+      "remoto_nome": "um_individual_courses",
+      "remoto_versao": "20261129123431",
+      "aplicada": "PostgreSQL local/clones e produção; preservação verificada"
     },
     {
       "arquivo": "supabase/migrations/20261127233647_transfer_labels.sql",
-      "sha256": "ddb639a5befa11172b409fe1972ba5a74ed68a81b676532d7354a93ecdbde649",
-      "aplicada": "PostgreSQL local; ainda ausente no remoto segundo inventário"
+      "sha256_git": "ddb639a5befa11172b409fe1972ba5a74ed68a81b676532d7354a93ecdbde649",
+      "remoto_nome": "um_transfer_labels",
+      "remoto_versao": "20261129123433",
+      "aplicada": "PostgreSQL local/clones e produção; preservação verificada"
     },
     {
       "arquivo": "supabase/migrations/20261128141510_rigorous_authoring_evidence.sql",
-      "sha256": "2be58e586d20e5979ffc062c6898e47771b35dcca2f8908f3623e64e1c63cd61",
-      "aplicada": "somente PostgreSQL local e clones de ensaio"
+      "sha256_git": "2be58e586d20e5979ffc062c6898e47771b35dcca2f8908f3623e64e1c63cd61",
+      "remoto_nome": "um_rigorous_authoring_evidence",
+      "remoto_versao": "20261129123436",
+      "aplicada": "PostgreSQL local/clones e produção; preservação verificada"
     },
     {
       "arquivo": "supabase/migrations/20261128143718_rigorous_identity_and_response_guards.sql",
-      "sha256": "585412fd412fc8121396bd1c7c12a54e84fc7e055487116b59b4c52ef0a959eb",
-      "aplicada": "somente PostgreSQL local e clones de ensaio"
+      "sha256_git": "585412fd412fc8121396bd1c7c12a54e84fc7e055487116b59b4c52ef0a959eb",
+      "remoto_nome": "um_rigorous_identity_and_response_guards",
+      "remoto_versao": "20261129123438",
+      "aplicada": "PostgreSQL local/clones e produção; preservação verificada"
     },
     {
       "arquivo": "supabase/migrations/20261128152933_canonical_prompt_identity.sql",
-      "sha256": "9ddda8bf7fe95734c755f03754a0c83a6392d45d1efd544f0ecb0c9ff06c5419",
-      "aplicada": "somente PostgreSQL local e clones de ensaio"
+      "sha256_git": "9ddda8bf7fe95734c755f03754a0c83a6392d45d1efd544f0ecb0c9ff06c5419",
+      "remoto_nome": "um_canonical_prompt_identity",
+      "remoto_versao": "20261129123440",
+      "aplicada": "PostgreSQL local/clones e produção; preservação verificada"
+    },
+    {
+      "arquivo": "supabase/migrations/20261129122400_access_availability.sql",
+      "sha256_git": "1b00ffaac715fbcb1cb8f4f4f4b0bdb0bb1999402f4dad2db5c4c9ff409a4ccd",
+      "remoto_nome": "um_access_availability",
+      "remoto_versao": "20261129123443",
+      "aplicada": "PostgreSQL local/clones e produção; preservação verificada"
+    },
+    {
+      "arquivo": "supabase/migrations/20261129133000_study_exchange_source_limits.sql",
+      "sha256_git": "b575b75386e7f938b225deef008491f2079329c48484094543080f7ce00b802b",
+      "remoto_nome": "um_study_exchange_source_limits",
+      "remoto_versao": "20261129130734",
+      "aplicada": "PostgreSQL local/clones e produção; preservação verificada"
+    },
+    {
+      "arquivo": "supabase/migrations/20261129134500_study_exchange_budget_fast_reject.sql",
+      "sha256_git": "05ff7e0ad66b2d78f6b7fa7d2c0d1afcee0477287d8b39338e0cf5f7fcb99a29",
+      "remoto_nome": "um_study_exchange_budget_fast_reject",
+      "remoto_versao": "20261129130738",
+      "aplicada": "PostgreSQL local/clones e produção; preservação verificada"
     }
   ],
   "producao": {
-    "publicada": false,
-    "migrada": false,
-    "homologada": false
+    "publicada": true,
+    "autorizada": true,
+    "pagesRun": 46263105161,
+    "edgeVersion": 10,
+    "release": "https://github.com/fabio-ara/Um/releases/tag/v0.3.0",
+    "backupRestore": "evidencias/producao/rehearsal-receipt.json",
+    "sourcePrs": [
+      18,
+      19
+    ],
+    "notes": "Web/APK mantêm a456652; o delta fa57ff8 altera somente backend, migrações e provas. Documentação posterior não reidentifica builds."
   },
-  "proveniencia": "Web/APK finais C6 limpos: correção de encerramento da sessão, sem gravação após limpeza. Backend C4 permanece idêntico; C5 contém o gerador das notas. Chrome9/9dev e4/4build, 67telas no buildC6 e APKC6 instalado com zero exceções WebView e sincronização offline única. Prova de fala TalkBackC3 preservada: C6 não altera foco, texto acessível ou renderer, e jornada nativa foi repetida.",
+  "proveniencia": "Publicação web/APK release a456652 e backend fa57ff8/v10, todos builds limpos. Evidência C4/C6 anterior permanece no alcance original; correções de disponibilidade/origem receberam integração, ensaio SQL e provas no endpoint real. Artefatos públicos baixados com SHA idêntico; Android release instalado, Chrome publicado e conector canônico verificados.",
   "commit_fixtures": "93e788e4bb28472d79d03fc8fe44799e44e850b9",
   "artefatos_historicos": [
     {
@@ -160,5 +198,66 @@
       }
     }
   ],
-  "commit_backend": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7"
+  "commit_backend": "fa57ff8999addade6c85c0ece7476982bf2eea7d",
+  "historico_pre_promocao": {
+    "commit": "0af817548036e6a981888a7b5e8f52208c85706d",
+    "commit_backend": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
+    "artefatos": [
+      {
+        "tipo": "web",
+        "arquivo": ".local/artifacts/v3/Um-web-0.3.0-0af8175.zip",
+        "bytes": 2068822,
+        "sha256": "9ff41d9ccca3e7a9746b4cd77e06898545daa216947e40f643a20a83b1008acb",
+        "identidade": {
+          "product": "Um",
+          "head": "0af817548036e6a981888a7b5e8f52208c85706d",
+          "dirty": false,
+          "apiOrigin": "http://127.0.0.1:4417"
+        }
+      },
+      {
+        "tipo": "backend",
+        "arquivo": ".local/artifacts/v3/Um-backend-0.3.0-d904ef7.zip",
+        "bytes": 135030,
+        "sha256": "5d61218c44c40b331d5f9274c7f0c3f431b8e1769d1cee98b738a36605aa6dea",
+        "identidade": {
+          "product": "Um",
+          "head": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
+          "dirty": false,
+          "function": "um-api"
+        }
+      },
+      {
+        "tipo": "apk-debug",
+        "arquivo": ".local/artifacts/v3/Um-0.3.0-0af8175-debug.apk",
+        "bytes": 4748493,
+        "sha256": "7a45d663a8f2420f6ca25c1d13f967ca150502befd245fa871a4a8e2f3c5d76f",
+        "identidade": {
+          "product": "Um",
+          "package": "com.fabioara.um.debug",
+          "head": "0af817548036e6a981888a7b5e8f52208c85706d",
+          "dirty": false,
+          "kind": "debug",
+          "apiOrigin": "http://127.0.0.1:4417"
+        }
+      }
+    ],
+    "ambiente": {
+      "web": "http://127.0.0.1:4419/Um/ — Vite preview do dist compilado",
+      "node_api": "http://127.0.0.1:4417",
+      "deno_edge": "http://127.0.0.1:4424 — runtime local, sem gateway hospedado",
+      "auth": "GoTrue local :4418",
+      "storage": "Storage privado local :4422",
+      "banco": "PostgreSQL 17.11 local :57432/um",
+      "android": "emulator-5554, Android 15/API35, APK debug instalado, adb reverse para API local"
+    },
+    "producao": {
+      "publicada": false,
+      "migrada": false,
+      "homologada": false
+    },
+    "proveniencia": "Web/APK finais C6 limpos: correção de encerramento da sessão, sem gravação após limpeza. Backend C4 permanece idêntico; C5 contém o gerador das notas. Chrome9/9dev e4/4build, 67telas no buildC6 e APKC6 instalado com zero exceções WebView e sincronização offline única. Prova de fala TalkBackC3 preservada: C6 não altera foco, texto acessível ou renderer, e jornada nativa foi repetida."
+  },
+  "commit_web_android": "a456652597fc278810953527fe3ef35a00e981ef",
+  "gerado_relogio": "Relógio local; não usar para ordenar eventos do GitHub. Ver evidencias/producao/release-downloads-server-clock.json."
 }

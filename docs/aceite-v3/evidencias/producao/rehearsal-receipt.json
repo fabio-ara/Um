@@ -1,0 +1,45 @@
+{
+  "project": "jrfkphuhcseqmratijjr",
+  "at": "2026-11-29T12:27:34.869237+00:00",
+  "archive": "7290a4eb6e340546d98d9057245f7edf6e38f7733426deb87247ab81db115fbb",
+  "restoredTablesComparedToArchive": 125,
+  "restoredRowsComparedToArchive": 30090,
+  "oldTablesComparedBeforeAfter": 126,
+  "allOldRowsPreserved": true,
+  "otherProductsFunctionsPoliciesGrantsUserTriggersUnchanged": true,
+  "migrations": [
+    {
+      "name": "20261127230231_individual_courses.sql",
+      "sha256": "0ee4bfa5035ef5ccd618573f8ec325a98373f299cc2897adf84dcd4e1c191077",
+      "seconds": 0.297
+    },
+    {
+      "name": "20261127233647_transfer_labels.sql",
+      "sha256": "ddb639a5befa11172b409fe1972ba5a74ed68a81b676532d7354a93ecdbde649",
+      "seconds": 0.156
+    },
+    {
+      "name": "20261128141510_rigorous_authoring_evidence.sql",
+      "sha256": "2be58e586d20e5979ffc062c6898e47771b35dcca2f8908f3623e64e1c63cd61",
+      "seconds": 0.172
+    },
+    {
+      "name": "20261128143718_rigorous_identity_and_response_guards.sql",
+      "sha256": "585412fd412fc8121396bd1c7c12a54e84fc7e055487116b59b4c52ef0a959eb",
+      "seconds": 0.14
+    },
+    {
+      "name": "20261128152933_canonical_prompt_identity.sql",
+      "sha256": "9ddda8bf7fe95734c755f03754a0c83a6392d45d1efd544f0ecb0c9ff06c5419",
+      "seconds": 0.141
+    },
+    {
+      "name": "20261129122400_access_availability.sql",
+      "sha256": "1b00ffaac715fbcb1cb8f4f4f4b0bdb0bb1999402f4dad2db5c4c9ff409a4ccd",
+      "seconds": 0.156
+    }
+  ],
+  "network": "none",
+  "scheduledJobs": "disabled",
+  "productionMutated": false
+}

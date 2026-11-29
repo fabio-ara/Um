@@ -1,0 +1,89 @@
+{
+  "humanAnswer": "Situações do cotidiano",
+  "source": "Resposta explícita do usuário nesta conversa em 29/11/2026, depois de recuperar o questionário sintético; não inferida.",
+  "schema": "questionnaire_submit descoberto no cliente MCP real",
+  "submission": {
+    "ok": true,
+    "data": {
+      "operationId": "4eab5f47-61df-4ea7-98ab-2faf4aa10d7a",
+      "status": "confirmed",
+      "result": {
+        "questionnaireId": "53634a2d-0bfc-45f2-a1f3-ad0bc0370640",
+        "profileId": "f3fa84da-f528-4527-a493-06101d4199de",
+        "submissionId": "f472c89f-a397-4bfa-b2e3-eb0c34894950"
+      },
+      "committedAt": "2026-11-29T12:35:01.296Z"
+    }
+  },
+  "readback": {
+    "ok": true,
+    "data": {
+      "definition": {
+        "id": "53634a2d-0bfc-45f2-a1f3-ad0bc0370640",
+        "revision": 1,
+        "profileId": "f3fa84da-f528-4527-a493-06101d4199de",
+        "projectId": "f3fa84da-f528-4527-a493-06101d4199de",
+        "questions": [
+          {
+            "id": "contexto",
+            "type": "single_choice",
+            "prompt": "Ao representar o titular sintético deste teste, qual contexto você escolhe para os exemplos de uma futura explicação de lógica?",
+            "options": [
+              {
+                "id": "cotidiano",
+                "label": "Situações do cotidiano"
+              },
+              {
+                "id": "programacao",
+                "label": "Programação"
+              },
+              {
+                "id": "indiferente",
+                "label": "Sem preferência"
+              }
+            ],
+            "required": true
+          }
+        ],
+        "maxQuestions": 1,
+        "planningReference": "Aceite T08: resposta humana efetiva na conversa, num único item independente de curso. Não preencher nem inferir resposta; recuperar eventual submissão antes de perguntar novamente.",
+        "purposeByQuestion": {
+          "contexto": "Escolher um contexto familiar declarado pelo titular; esta escolha não é evidência de domínio e não reescreve cursos existentes."
+        }
+      },
+      "published": true,
+      "draft": null,
+      "submission": {
+        "id": "f472c89f-a397-4bfa-b2e3-eb0c34894950",
+        "form_revision": 1,
+        "answers": {
+          "contexto": "cotidiano"
+        },
+        "formRevision": 1
+      }
+    }
+  },
+  "answers": {
+    "ok": true,
+    "data": {
+      "items": [
+        {
+          "id": "f472c89f-a397-4bfa-b2e3-eb0c34894950",
+          "questionnaire_id": "53634a2d-0bfc-45f2-a1f3-ad0bc0370640",
+          "profile_id": "f3fa84da-f528-4527-a493-06101d4199de",
+          "form_revision": 1,
+          "origin": "holder_chat",
+          "respondent_id": "d868d0bc-dc2c-4310-afc2-06693a0806c0",
+          "answers": {
+            "contexto": "cotidiano"
+          },
+          "created_at": "2026-11-29T12:35:01.296Z"
+        }
+      ],
+      "offset": 0,
+      "limit": 100
+    }
+  },
+  "environment": "Integração temporária Um candidata, OAuth sintético, backend local C4 e migrações atualizadas; não produção",
+  "appDuplicateProof": "t08-app.json: no responder button before/after reload; exact revision1/holder_chat answer retained"
+}

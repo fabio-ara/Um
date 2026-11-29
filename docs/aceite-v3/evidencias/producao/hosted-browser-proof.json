@@ -1,0 +1,146 @@
+{
+  "at": "2026-11-29T12:47:24.760Z",
+  "identity": {
+    "product": "Um",
+    "head": "a456652597fc278810953527fe3ef35a00e981ef",
+    "dirty": false,
+    "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+  },
+  "url": "https://fabio-ara.github.io/Um/",
+  "backend": "HTTPS um-api v9",
+  "screens": [
+    "53ac2554-f092-4f69-a11f-02fe3fd19f85",
+    "6b7b891f-434e-4a85-b1b3-7ec235a0190b",
+    "f9ad9fb7-4c84-45d6-a14e-9868980cae1d",
+    "0de92eca-32e6-4541-a110-e52359ced8b7",
+    "0feaaad3-ad32-40d5-b38c-5af648866df9"
+  ],
+  "geometry": [
+    {
+      "width": 320,
+      "stable": true,
+      "rects": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 320,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 320,
+          "height": 64
+        }
+      }
+    },
+    {
+      "width": 360,
+      "stable": true,
+      "rects": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 360,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 360,
+          "height": 64
+        }
+      }
+    },
+    {
+      "width": 390,
+      "stable": true,
+      "rects": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 390,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 390,
+          "height": 64
+        }
+      }
+    },
+    {
+      "width": 480,
+      "stable": true,
+      "rects": {
+        "course-header": {
+          "x": 0,
+          "y": 0,
+          "width": 480,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 0,
+          "y": 60,
+          "width": 480,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 0,
+          "y": 780,
+          "width": 480,
+          "height": 64
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "stable": true,
+      "rects": {
+        "course-header": {
+          "x": 90,
+          "y": 0,
+          "width": 1100,
+          "height": 60
+        },
+        "course-tabbar": {
+          "x": 90,
+          "y": 60,
+          "width": 1100,
+          "height": 61
+        },
+        "course-footer": {
+          "x": 90,
+          "y": 780,
+          "width": 1100,
+          "height": 64
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "failures": [],
+  "codeAdministrationDenied": false,
+  "resume": true,
+  "passed": true,
+  "codeAdministrationDenied_scope": "The false field was an unused harness initializer, not an authorization test result. Actual production denial403 is in hosted-v10-request-proof.json."
+}

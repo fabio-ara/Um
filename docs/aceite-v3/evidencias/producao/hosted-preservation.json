@@ -1,0 +1,12 @@
+{
+  "oldTablesCompared": 119,
+  "changedOldTables": [],
+  "otherProductsMetadataUnchanged": true,
+  "otherProductsMetadataSha256": "918c52188e6b14aee7d0a4251dc1ae1a96d6e4a9dad86b5caa8d930421ea4cb7",
+  "scope": "Captured immediately before/after initial six hosted migrations, before synthetic hosted fixture production; later source-counter migrations additive and separately verified.",
+  "normalizations": [
+    "profiles: omit new field_evidence",
+    "authoring_drafts: omit new review_state/review_report",
+    "invite_create operation results: removed secret token/inviteUrl"
+  ]
+}

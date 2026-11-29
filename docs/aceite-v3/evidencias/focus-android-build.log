@@ -1,29 +1,29 @@
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>if "Windows_NT" == "Windows_NT" setlocal
+<host-user>\Documents\Um\.local\focus-candidate>if "Windows_NT" == "Windows_NT" setlocal
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>set DIRNAME=C:\Users\008031\Documents\Um\.local\focus-candidate\android\ 
+<host-user>\Documents\Um\.local\focus-candidate>set DIRNAME=<host-user>\Documents\Um\.local\focus-candidate\android\ 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>if "C:\Users\008031\Documents\Um\.local\focus-candidate\android\" == "" set DIRNAME=. 
+<host-user>\Documents\Um\.local\focus-candidate>if "<host-user>\Documents\Um\.local\focus-candidate\android\" == "" set DIRNAME=. 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>set APP_BASE_NAME=gradlew 
+<host-user>\Documents\Um\.local\focus-candidate>set APP_BASE_NAME=gradlew 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>set APP_HOME=C:\Users\008031\Documents\Um\.local\focus-candidate\android\ 
+<host-user>\Documents\Um\.local\focus-candidate>set APP_HOME=<host-user>\Documents\Um\.local\focus-candidate\android\ 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>for %i in ("C:\Users\008031\Documents\Um\.local\focus-candidate\android\") do set APP_HOME=%~fi 
+<host-user>\Documents\Um\.local\focus-candidate>for %i in ("<host-user>\Documents\Um\.local\focus-candidate\android\") do set APP_HOME=%~fi 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>set APP_HOME=C:\Users\008031\Documents\Um\.local\focus-candidate\android\ 
+<host-user>\Documents\Um\.local\focus-candidate>set APP_HOME=<host-user>\Documents\Um\.local\focus-candidate\android\ 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m" 
+<host-user>\Documents\Um\.local\focus-candidate>set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m" 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>if defined JAVA_HOME goto findJavaFromJavaHome 
+<host-user>\Documents\Um\.local\focus-candidate>if defined JAVA_HOME goto findJavaFromJavaHome 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>set JAVA_HOME=C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot\ 
+<host-user>\Documents\Um\.local\focus-candidate>set JAVA_HOME=C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot\ 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>set JAVA_EXE=C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot\/bin/java.exe 
+<host-user>\Documents\Um\.local\focus-candidate>set JAVA_EXE=C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot\/bin/java.exe 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>if exist "C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot\/bin/java.exe" goto execute 
+<host-user>\Documents\Um\.local\focus-candidate>if exist "C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot\/bin/java.exe" goto execute 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>"C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot\/bin/java.exe" "-Xmx64m" "-Xms64m"   "-Dorg.gradle.appname=gradlew" -jar "C:\Users\008031\Documents\Um\.local\focus-candidate\android\\gradle\wrapper\gradle-wrapper.jar" -p android assembleDebug --no-daemon 
+<host-user>\Documents\Um\.local\focus-candidate>"C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot\/bin/java.exe" "-Xmx64m" "-Xms64m"   "-Dorg.gradle.appname=gradlew" -jar "<host-user>\Documents\Um\.local\focus-candidate\android\\gradle\wrapper\gradle-wrapper.jar" -p android assembleDebug --no-daemon 
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 
@@ -92,6 +92,6 @@ BUILD SUCCESSFUL in 42s
 34 actionable tasks: 34 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>if 0 EQU 0 goto mainEnd 
+<host-user>\Documents\Um\.local\focus-candidate>if 0 EQU 0 goto mainEnd 
 
-C:\Users\008031\Documents\Um\.local\focus-candidate>if "Windows_NT" == "Windows_NT" endlocal
+<host-user>\Documents\Um\.local\focus-candidate>if "Windows_NT" == "Windows_NT" endlocal

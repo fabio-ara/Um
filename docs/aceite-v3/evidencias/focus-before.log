@@ -29,7 +29,7 @@ Running 1 test using 1 worker
       21 |   await page.getByRole('button',{name:'Marcar tela',exact:true}).click();await expect(page.getByRole('button',{name:'Desmarcar tela'})).toBeVisible();await page.screenshot({path:'.local/proofs/courses/feedback-mobile.png'});
       22 |   await page.getByRole('button',{name:'Concluir assunto',exact:true}).click();await expect(page.getByText('100% percorrido',{exact:true})).toBeVisible();
       23 |   await page.getByRole('button',{name:'Revisar erros',exact:true}).click();await page.getByRole('button',{name:'Filtrar registros',exact:true}).click();await page.getByLabel('WHERE',{exact:true}).check();await page.getByRole('button',{name:'Responder atividade'}).focus();await page.keyboard.press('Enter');await expect(page.getByRole('heading',{name:'Resposta correta'})).toBeVisible();await expect(page.getByRole('button',{name:'Responder atividade'})).toBeFocused();await page.getByRole('button',{name:'Voltar à revisão',exact:true}).click();await expect(page.getByText('Nenhum erro pendente de revisão.')).toBeVisible();
-        at C:\Users\008031\Documents\Um\tests\courses.browser.ts:20:312
+        at <host-user>\Documents\Um\tests\courses.browser.ts:20:312
 
     Error Context: test-results\courses.browser.ts-curso-p-4483d-são-marcas-fontes-e-offline\error-context.md
 

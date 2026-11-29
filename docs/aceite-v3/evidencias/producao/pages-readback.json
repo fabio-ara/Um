@@ -1,0 +1,82 @@
+{
+  "origin": "https://fabio-ara.github.io/Um/",
+  "head": "a456652597fc278810953527fe3ef35a00e981ef",
+  "files": [
+    {
+      "name": "build-identity.json",
+      "bytes": 173,
+      "sha256": "379e1f6e051f420d54079b0a7f8422312ee8ca8f81a72750012e5a1941c30a1f"
+    },
+    {
+      "name": "index.html",
+      "bytes": 805,
+      "sha256": "33dde7b7d290cfacde97b93a375866d4905634a99a3404c15863bb7faa9cdece"
+    },
+    {
+      "name": "styles-tokens.css",
+      "bytes": 8955,
+      "sha256": "fcbb9b0c6c3e46090fc7940e77e3bf519736b240f73dba40edec2571cefd35d7"
+    },
+    {
+      "name": "sw.js",
+      "bytes": 1764,
+      "sha256": "652ab38c9956c7b199d95e01c4379dbef092b6edc5c4c58c9a36c94c96ce4cac"
+    },
+    {
+      "name": "art/socrates-david-small.jpg",
+      "bytes": 71388,
+      "sha256": "7d8d840424e3747c14b203b67192fff726c897bb05cf9d3f7fa227e1ee4510de"
+    },
+    {
+      "name": "art/socrates-david.jpg",
+      "bytes": 1793830,
+      "sha256": "eaff5a04103361fed9fba6f10ea7bed80ccdc595d664b6997c6bd32f0eee06a6"
+    },
+    {
+      "name": "assets/dom-BZh76fPZ.js",
+      "bytes": 20747,
+      "sha256": "e93e833d69b51b687c56e63838d7622811bf82527c6128ffe8765319da73bf61"
+    },
+    {
+      "name": "assets/index-C5CfI0xq.js",
+      "bytes": 1537,
+      "sha256": "0c8ab37795db0a63062faba7e8c7974f956be0e0bde1fcf0b22cc89ebb055722"
+    },
+    {
+      "name": "assets/main-A7d88nVa.css",
+      "bytes": 24054,
+      "sha256": "058f97845dc21a957f7e037596662c78aabcd1a2cc845865a275b032b0fa2570"
+    },
+    {
+      "name": "assets/main-rWQH5Tfr.js",
+      "bytes": 435890,
+      "sha256": "89185b7a4f4268bcc889d8026e5502ff4245d31b334c999d6fdcac3977f6ba7b"
+    },
+    {
+      "name": "assets/preload-helper-BMgAjqhe.js",
+      "bytes": 1522,
+      "sha256": "798e29f30c0a381514c46b20c50f53fb3517bd03acf7f7e1fdbea682c0bb8865"
+    },
+    {
+      "name": "assets/preload-helper-CWf_ClIQ.css",
+      "bytes": 5359,
+      "sha256": "a3a47a8fa8762061d04b9150c176972e1bb4533fb5fd479bf881b04c52afa95b"
+    },
+    {
+      "name": "assets/reader-view-C7wciCbQ.css",
+      "bytes": 8644,
+      "sha256": "deeb87c2cf5f73dddd8d6ea04ef822073ec10db6eecef14465bf3c79c8365672"
+    },
+    {
+      "name": "assets/reader-view-DycrsnVh.js",
+      "bytes": 68703,
+      "sha256": "5eca77b325196a2d7648b19aa7ac6176cb7d2f45813a54fa6ed0a9cfbac8c2be"
+    },
+    {
+      "name": "map/land.geojson",
+      "bytes": 138160,
+      "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9"
+    }
+  ],
+  "everyPublishedByteMatchesBuild": true
+}

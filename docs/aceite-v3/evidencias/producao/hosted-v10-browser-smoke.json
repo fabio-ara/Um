@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-29T13:12:56.835Z",
+  "browser": "Chrome real, Playwright",
+  "backendVersion": 10,
+  "webHead": "a456652597fc278810953527fe3ef35a00e981ef",
+  "codeEntry": true,
+  "indexFirst": true,
+  "completion100": true,
+  "resume": "5 / 5",
+  "savedFeedback": true,
+  "errors": [],
+  "passed": true
+}

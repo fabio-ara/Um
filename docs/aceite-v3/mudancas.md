@@ -1,9 +1,12 @@
 # Mudanças, compatibilidade e reprodução
 
 Base local preservada: `346028340bc4657965f5f195761159c902820b6b` (0.2.0).
-Branch da evolução: `feat/rigor-v3`. O código útil vindo do PR17 já estava nessa
-base; a evolução substitui as decisões incompatíveis com o pacote v3 sem criar
-outro aplicativo. O módulo de cursos usa o mesmo app, banco, Auth, Storage
+Branch de entrega: `main`, PR18/PR19 integrados. O PR17 não foi mesclado nem
+cherry-picked: sua proposta útil de formatação e geometria foi reconciliada no
+percurso v3 por `src/web/course-renderer.ts`, `course-reader.ts/css` e provas
+próprias. O antigo `tests/reader-format.test.ts` do PR17 não foi adotado.
+Ocultar bastidores em `sr-only` conflita com o pacote e não foi incorporado.
+A evolução substitui as decisões incompatíveis sem criar outro aplicativo. O módulo de cursos usa o mesmo app, banco, Auth, Storage
 privado, IndexedDB, fila e recibos do Um. O legado continua autorizado por suas
 próprias regras e não é convertido em curso individual por simples mudança de nome.
 
@@ -115,15 +118,16 @@ Android: definir `ANDROID_HOME` e `JAVA_HOME`17, compilar com
 `android/gradlew.bat -p android --no-daemon :app:assembleDebug`, instalar por ADB e
 executar `npx tsx scripts/prove-android-courses.ts`. O script usa somente emulador
 local e fixtures sintéticas, salva capturas nativas por bytes, restaura fonte e
-serviços assistivos e confere escrita offline após reinício. Release assinado e
-dispositivo físico não foram certificados.
+serviços assistivos e confere escrita offline após reinício. Esse roteiro é da
+candidata debug. O release assinado foi depois instalado e verificado contra
+produção, com evidências próprias; dispositivo físico não foi certificado.
 
-O runtime não depende dos modelos da execução. O relatório distingue a candidata,
-as publicações no banco de teste, os artefatos construídos e os canais ainda sem
-homologação. Produção e outros produtos não foram alterados.
+O runtime não depende dos modelos da execução. O relatório distingue as provas
+locais históricas e a promoção concluída. Somente o Um foi alterado em produção;
+os demais produtos foram preservados.
 
 
-## Verificação dos bytes finais
+## Histórico da verificação dos bytes C3–C5
 
 Web/APK C3 `46207cf` foram compilados de árvore limpa e instalados/carregados.
 Backend C4 `d904ef7` foi verificado em Node e Deno reais. C5 `93e788e` muda apenas
@@ -184,11 +188,11 @@ final após restabelecer `adb reverse tcp:4417 tcp:4417`.
 Chat e Work foram ensaiados separadamente pelo host real, com upload do anexo
 sintético oficial, OAuth, contrato descoberto, recibos, autoria31 telas cada e
 novas conversas. Os detalhes estão em `host.json`; o cliente HTTP local não foi
-usado como substituto dessas provas. O temporário continua identificado até
-concluir T08. A produção permanece inalterada, com passos e gates em
-`implantacao-pendente.md`.
+usado como substituto dessas provas. Depois de concluir T08, o temporário foi
+removido pelo ID autorizado. A promoção e as sessões novas no conector canônico
+estão descritas em `promocao-20261129.md`.
 
-## Encerramento da sessão — candidata final C6
+## Histórico do encerramento da sessão — candidata C6
 
 `0af8175` corrige gravação de abas depois da limpeza/fechamento do armazenamento.
 O teste real de revogação de código reproduziu `offline store is closed` em C3.
@@ -206,5 +210,26 @@ vez, com marca preservada. O script agora exige ausência de Runtime.exceptionTh
 na WebView; o resultado foi uma lista vazia. A fala TalkBack detalhada continua
 sendo a prova C3, sem mudança dos respectivos textos/foco/renderer em C6.
 
-Artefatos C3 antigos são históricos; `candidata.json` aponta web/APK C6 e backend
-C4. Os estados de produção e T08/T45/T46 continuam pendentes.
+Artefatos C3–C6 locais permanecem históricos. `candidata.json` agora aponta
+web/APK publicados a456652 e backend fa57ff8/v10, preservando as identidades
+anteriores. T08/T45/T46 foram concluídos com as provas complementares da promoção.
+
+
+## Promoção final
+
+O código está integrado em `fa57ff8`; web/APK publicados mantêm `a456652`, pois
+o delta seguinte é de backend/migrações/testes. O PR17 histórico fica superado
+por esse caminho, sem alegação de integração literal. As provas de formatação,
+geometria e foco do percurso v3 estão em `lifecycle-built-browser.log`,
+`browser-pilots-C6.json` e nas jornadas hospedadas.
+
+As correções de disponibilidade foram cobertas por
+`tests/transfer-v3.integration.test.ts` e `tests/study-rate-limit.integration.test.ts`.
+O ensaio `python scripts/prove-v3-migration.py` agora inclui todos os SQL v3
+e preserva linhas no clone descartável. Não o execute contra produção.
+[Oito migrações, hashes e ambientes](candidata.json), [política de limite](limite-de-tentativas.md).
+
+As evidências `evidencias/producao/` registram backup/restauração, readback do
+backend, bytes do Pages e dos assets, jornada nativa do release, Chrome final,
+consolidação MCP e avaliações W18–W20. Os roteiros privados só contêm fixtures
+credenciadas de teste e não são necessários durante o estudo do aluno.

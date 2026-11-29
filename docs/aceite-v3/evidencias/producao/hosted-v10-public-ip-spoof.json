@@ -1,0 +1,14 @@
+[
+  {
+    "injectedAddress": "1.1.1.1",
+    "status": 403,
+    "server": "cloudflare",
+    "title": "DNS points to prohibited IP | jrfkphuhcseqmratijjr.supabase.co | Cloudflare"
+  },
+  {
+    "injectedAddress": "8.8.8.8",
+    "status": 403,
+    "server": "cloudflare",
+    "title": "DNS points to prohibited IP | jrfkphuhcseqmratijjr.supabase.co | Cloudflare"
+  }
+]

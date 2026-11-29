@@ -1,0 +1,34 @@
+[
+  {
+    "version": "20261129123431",
+    "name": "um_individual_courses"
+  },
+  {
+    "version": "20261129123433",
+    "name": "um_transfer_labels"
+  },
+  {
+    "version": "20261129123436",
+    "name": "um_rigorous_authoring_evidence"
+  },
+  {
+    "version": "20261129123438",
+    "name": "um_rigorous_identity_and_response_guards"
+  },
+  {
+    "version": "20261129123440",
+    "name": "um_canonical_prompt_identity"
+  },
+  {
+    "version": "20261129123443",
+    "name": "um_access_availability"
+  },
+  {
+    "version": "20261129130734",
+    "name": "um_study_exchange_source_limits"
+  },
+  {
+    "version": "20261129130738",
+    "name": "um_study_exchange_budget_fast_reject"
+  }
+]

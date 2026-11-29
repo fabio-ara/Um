@@ -1,0 +1,12 @@
+✔ transferência expirada libera nova solicitação sem reativar o aceite antigo (966.2143ms)
+✔ limite de trocas pertence ao código; esgotar um não bloqueia outro (566.6344ms)
+✔ transferência: recusa, falha antes do commit e repetição não separam identidade e permissões (1365.9561ms)
+✔ códigos expiram e revogam; canários pessoais e segredos não entram em recibos persistidos (1074.6627ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8876.0637

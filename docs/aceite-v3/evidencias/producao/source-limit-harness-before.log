@@ -1,0 +1,31 @@
+✔ invalid attempts are bounded per source before validation; another source can use a valid code (852.4609ms)
+✔ concurrent source attempts share one atomic budget and source counters are not publicly readable (62.9962ms)
+✖ Node adapter takes the socket peer and ignores forged forwarding headers (40.2454ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6373.2779
+
+✖ failing tests:
+
+test at tests\study-rate-limit.integration.test.ts:3:2698
+✖ Node adapter takes the socket peer and ignores forged forwarding headers (40.2454ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  403 !== 429
+  
+      at TestContext.<anonymous> (<host-user>\Documents\Um\tests\study-rate-limit.integration.test.ts:46:257)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 403,
+    expected: 429,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,121 @@
+Conversation: private-test-conversation-06
+Document text: ```
+Pular para o conteúdo
+￼
+Exibir barra lateral
+￼
+Verificação de publicação
+Ações do chat
+Compartilhar
+￼
+￼
+￼
+Você disse:
+￼
+Um  Verificação de publicação do Um, somente leitura. Não delegue nem crie agentes. Use apenas esta integração Um normal. Execute capabilities e, se constar do contrato efetivamente disponível, prompts_get (ou o nome exato descoberto para os dois prompts permanentes). Não liste perfis nem dados de pessoas. Informe versão, contrato, quantidade de tarefas e revisões dos dois prompts; diferencie chamada real de descrição. Não faça alterações nem use terminal, rede direta ou outras integrações.
+Copiar mensagem
+Trabalhou por 13 s
+￼
+ChatGPT disse:
+￼
+Vou verificar quais chamadas a integração Um de produção disponibiliza e executar somente as leituras solicitadas.
+⁨Used⁩ ⁨Um⁩
+Listando capacidades e limites de autoria
+Consultando o prompt do curso
+ChatGPT disse:
+A integração normal do Um respondeu com sucesso às duas chamadas de leitura, capabilities e course_prompt_get.
+• Versão informada pelo servidor — UM-20261101-v1, evolução UM-20261128-rigor-v3.
+• Contrato informado pelo servidor — um-course/2 para cursos e um-package/1 para o fluxo legado.
+• Tarefas anunciadas por capabilities — 122, das quais 50 marcadas como somente leitura.
+Prompt permanente
+Revisão na conta
+Revisão do modelo padrão
+Pedagógico
+0
+2
+Editorial
+0
+2
+Copiar tabela
+Expandir tabela
+course_prompt_get é o nome exato anunciado porcapabilities. A chamada real retornou os dois prompts ativos, com histórico de personalização vazio. As 122 tarefas são a contagem do catálogo retornado pelo servidor. A execução se limitou às duas chamadas acima, sem consulta a perfis ou dados de pessoas e sem alterações.
+￼
+Ler em voz alta
+Compartilhar
+Mais ações
+￼
+Rolar até o final
+Resposta mais recente
+Adicionar arquivos e mais
+￼
+Selecionar modelo do ChatGPT
+Ditar
+Iniciar conversa por voz
+￼
+￼
+￼
+Resposta concluída
+￼
+￼
+```
+
+Focused element: 17 text field (editar) (settable, string) Barra de endereço e de pesquisa Description: Pergunte ao Google ou digite um URL Value: chatgpt.com/c/private-test-conversation-06 ID: view_1012
+
+Document text:
+Pular para o conteúdo
+￼
+Exibir barra lateral
+￼
+Verificação de publicação
+Ações do chat
+Compartilhar
+￼
+￼
+￼
+Você disse:
+￼
+Um  Verificação de publicação do Um, somente leitura. Não delegue nem crie agentes. Use apenas esta integração Um normal. Execute capabilities e, se constar do contrato efetivamente disponível, prompts_get (ou o nome exato descoberto para os dois prompts permanentes). Não liste perfis nem dados de pessoas. Informe versão, contrato, quantidade de tarefas e revisões dos dois prompts; diferencie chamada real de descrição. Não faça alterações nem use terminal, rede direta ou outras integrações.
+Copiar mensagem
+Trabalhou por 13 s
+￼
+ChatGPT disse:
+￼
+Vou verificar quais chamadas a integração Um de produção disponibiliza e executar somente as leituras solicitadas.
+⁨Used⁩ ⁨Um⁩
+Listando capacidades e limites de autoria
+Consultando o prompt do curso
+ChatGPT disse:
+A integração normal do Um respondeu com sucesso às duas chamadas de leitura, capabilities e course_prompt_get.
+• Versão informada pelo servidor — UM-20261101-v1, evolução UM-20261128-rigor-v3.
+• Contrato informado pelo servidor — um-course/2 para cursos e um-package/1 para o fluxo legado.
+• Tarefas anunciadas por capabilities — 122, das quais 50 marcadas como somente leitura.
+Prompt permanente
+Revisão na conta
+Revisão do modelo padrão
+Pedagógico
+0
+2
+Editorial
+0
+2
+Copiar tabela
+Expandir tabela
+course_prompt_get é o nome exato anunciado porcapabilities. A chamada real retornou os dois prompts ativos, com histórico de personalização vazio. As 122 tarefas são a contagem do catálogo retornado pelo servidor. A execução se limitou às duas chamadas acima, sem consulta a perfis ou dados de pessoas e sem alterações.
+￼
+Ler em voz alta
+Compartilhar
+Mais ações
+￼
+Rolar até o final
+Resposta mais recente
+Adicionar arquivos e mais
+￼
+Selecionar modelo do ChatGPT
+Ditar
+Iniciar conversa por voz
+￼
+￼
+￼
+Resposta concluída
+￼
+￼

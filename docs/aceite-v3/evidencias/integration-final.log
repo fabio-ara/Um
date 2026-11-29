@@ -123,10 +123,10 @@
 test at tests\source-pages.integration.test.ts:1:370
 ✖ índices preservam revisão e ACL, localizam bloco e leem página sem arquivo integral (14074.7118ms)
   error: canceling statement due to statement timeout
-      at C:\Users\008031\Documents\Um\node_modules\pg\lib\client.js:545:17
+      at <host-user>\Documents\Um\node_modules\pg\lib\client.js:545:17
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-      at async transaction (C:\Users\008031\Documents\Um\.local\final-candidate\src\db.ts:31:20)
-      at async TestContext.<anonymous> (C:\Users\008031\Documents\Um\.local\final-candidate\tests\source-pages.integration.test.ts:17:16)
+      at async transaction (<host-user>\Documents\Um\.local\final-candidate\src\db.ts:31:20)
+      at async TestContext.<anonymous> (<host-user>\Documents\Um\.local\final-candidate\tests\source-pages.integration.test.ts:17:16)
       at async Test.run (node:internal/test_runner/test:1125:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
     length: 236,

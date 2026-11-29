@@ -1,0 +1,16 @@
+✔ HTTP parses a valid authenticated JSON body and preserves source bytes (470.4966ms)
+✔ invalid attempts are bounded per source before validation; another source can use a valid code (746.8503ms)
+✔ concurrent source attempts share one atomic budget and source counters are not publicly readable (92.5959ms)
+✔ Node adapter takes the socket peer and ignores forged forwarding headers (44.9541ms)
+✔ transferência expirada libera nova solicitação sem reativar o aceite antigo (1411.6899ms)
+✔ limite de trocas pertence ao código; esgotar um não bloqueia outro (678.5491ms)
+✔ transferência: recusa, falha antes do commit e repetição não separam identidade e permissões (1293.0937ms)
+✔ códigos expiram e revogam; canários pessoais e segredos não entram em recibos persistidos (813.4292ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12308.5738

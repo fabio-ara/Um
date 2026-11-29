@@ -1,0 +1,207 @@
+Conversation: private-test-conversation-05
+Document text: ```
+Pular para o conteúdo
+￼
+Exibir barra lateral
+￼
+Verificação de publicação
+Ações do chat
+Compartilhar
+￼
+￼
+Você disse:
+Verificação de publicação do Um, somente leitura, nesta nova conversa Chat. Use a integração Um normal (plugin_asdk_app_6ae9a7f6d1dc8191a73612268066f74f), já conectada. Não use a antiga candidata de teste, removida. Não delegue nem crie agentes. Execute capabilities e course_prompt_get se estiverem efetivamente disponíveis. Não liste perfis nem dados pessoais. Informe o contrato, evolução, total de tarefas e revisões dos dois prompts permanentes. Diferencie chamada real de descrição. Não faça alterações nem use terminal, rede direta ou outras integrações.
+Copiar mensagem
+Compartilhar prompt
+Editar mensagem
+Pensou por 30s
+￼
+Contou os itens
+Consultou capacidades do aplicativo e contou funções do curso
+ChatGPT disse:
+A integração normal do Um está acessível nesta nova conversa Chat. A chamada real de capabilities foi executada com sucesso (ok: true).
+1. Identificação da versão disponível
+Propriedade
+Retorno efetivo do servidor
+Programa
+UM-20261101-v1
+Evolução
+UM-20261128-rigor-v3
+Contrato principal
+um-course/2
+Contrato legado
+um-package/1
+Total de tarefas
+122
+Autoria
+ChatGPT Chat/Work MCP
+Estudo
+Web/Android
+Personalização
+Curso integral por perfil
+Importação de arquivos
+openai/fileParams
+Essas informações foram retornadas pelo servidor em uma chamada real, não apenas extraídas da descrição da integração.
+2. Prompts permanentes
+A chamada real de course_prompt_get também foi executada com sucesso (ok: true), retornando o conteúdo dos dois prompts.
+Propriedade
+Pedagógico
+Editorial
+Disponível
+Sim
+Sim
+Revisão da conta (revision)
+0
+0
+Revisão do padrão (templateRevision)
+2
+2
+Conteúdo recuperado
+Integral
+Integral
+A revisão 0, associada ao histórico de personalizações vazio, indica que estão ativos os padrões originais do sistema, ambos na revisão 2.
+Os dois prompts possuem identificadores SHA-256 distintos, também retornados pelo servidor.
+3. Verificação das chamadas
+Tarefa
+Resultado
+capabilities
+Executada
+course_prompt_get
+Executada
+Demais 120 tarefas
+Apenas declaradas
+4. Ressalva técnica
+O servidor retornou ainda:
+hostFileProof: new-catalog-awaiting-host-proof
+Isso indica que permanece pendente a comprovação da importação de arquivos pelo ambiente hospedeiro com o novo catálogo. A disponibilidade do contrato não comprova, isoladamente, o funcionamento de todas as operações.
+5. Conclusão
+￼
+Publicação da integração confirmada no Chat.
+A evolução UM-20261128-rigor-v3, o contrato um-course/2, as 122 tarefas e os dois prompts permanentes na revisão 2 estão disponíveis.
+Nenhuma alteração foi realizada. Não foram consultados perfis ou dados pessoais, utilizados agentes, terminal, rede direta ou outras integrações.
+￼
+Ler em voz alta
+Compartilhar
+Mais ações
+￼
+O ChatGPT pode cometer erros. Confira informações importantes.
+Rolar até o final
+Resposta mais recente
+￼
+Adicionar arquivos e mais
+￼
+Selecionar modelo do ChatGPT
+Ditar
+Iniciar conversa por voz
+￼
+￼
+￼
+Resposta concluída
+￼
+Resposta concluída
+￼
+```
+
+Focused element: 17 text field (editar) (settable, string) Barra de endereço e de pesquisa Description: Pergunte ao Google ou digite um URL Value: chatgpt.com/c/private-test-conversation-05 ID: view_1012
+
+Document text:
+Pular para o conteúdo
+￼
+Exibir barra lateral
+￼
+Verificação de publicação
+Ações do chat
+Compartilhar
+￼
+￼
+Você disse:
+Verificação de publicação do Um, somente leitura, nesta nova conversa Chat. Use a integração Um normal (plugin_asdk_app_6ae9a7f6d1dc8191a73612268066f74f), já conectada. Não use a antiga candidata de teste, removida. Não delegue nem crie agentes. Execute capabilities e course_prompt_get se estiverem efetivamente disponíveis. Não liste perfis nem dados pessoais. Informe o contrato, evolução, total de tarefas e revisões dos dois prompts permanentes. Diferencie chamada real de descrição. Não faça alterações nem use terminal, rede direta ou outras integrações.
+Copiar mensagem
+Compartilhar prompt
+Editar mensagem
+Pensou por 30s
+￼
+Contou os itens
+Consultou capacidades do aplicativo e contou funções do curso
+ChatGPT disse:
+A integração normal do Um está acessível nesta nova conversa Chat. A chamada real de capabilities foi executada com sucesso (ok: true).
+1. Identificação da versão disponível
+Propriedade
+Retorno efetivo do servidor
+Programa
+UM-20261101-v1
+Evolução
+UM-20261128-rigor-v3
+Contrato principal
+um-course/2
+Contrato legado
+um-package/1
+Total de tarefas
+122
+Autoria
+ChatGPT Chat/Work MCP
+Estudo
+Web/Android
+Personalização
+Curso integral por perfil
+Importação de arquivos
+openai/fileParams
+Essas informações foram retornadas pelo servidor em uma chamada real, não apenas extraídas da descrição da integração.
+2. Prompts permanentes
+A chamada real de course_prompt_get também foi executada com sucesso (ok: true), retornando o conteúdo dos dois prompts.
+Propriedade
+Pedagógico
+Editorial
+Disponível
+Sim
+Sim
+Revisão da conta (revision)
+0
+0
+Revisão do padrão (templateRevision)
+2
+2
+Conteúdo recuperado
+Integral
+Integral
+A revisão 0, associada ao histórico de personalizações vazio, indica que estão ativos os padrões originais do sistema, ambos na revisão 2.
+Os dois prompts possuem identificadores SHA-256 distintos, também retornados pelo servidor.
+3. Verificação das chamadas
+Tarefa
+Resultado
+capabilities
+Executada
+course_prompt_get
+Executada
+Demais 120 tarefas
+Apenas declaradas
+4. Ressalva técnica
+O servidor retornou ainda:
+hostFileProof: new-catalog-awaiting-host-proof
+Isso indica que permanece pendente a comprovação da importação de arquivos pelo ambiente hospedeiro com o novo catálogo. A disponibilidade do contrato não comprova, isoladamente, o funcionamento de todas as operações.
+5. Conclusão
+￼
+Publicação da integração confirmada no Chat.
+A evolução UM-20261128-rigor-v3, o contrato um-course/2, as 122 tarefas e os dois prompts permanentes na revisão 2 estão disponíveis.
+Nenhuma alteração foi realizada. Não foram consultados perfis ou dados pessoais, utilizados agentes, terminal, rede direta ou outras integrações.
+￼
+Ler em voz alta
+Compartilhar
+Mais ações
+￼
+O ChatGPT pode cometer erros. Confira informações importantes.
+Rolar até o final
+Resposta mais recente
+￼
+Adicionar arquivos e mais
+￼
+Selecionar modelo do ChatGPT
+Ditar
+Iniciar conversa por voz
+￼
+￼
+￼
+Resposta concluída
+￼
+Resposta concluída
+￼

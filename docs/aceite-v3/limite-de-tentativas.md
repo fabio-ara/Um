@@ -34,3 +34,10 @@ rejeições repetidas preservam `xmin`/`ctid`; janela antiga expira; IPv4 mapead
 em IPv6 tem a mesma identidade; contador é inacessível ao papel autenticado;
 adaptador Node real usa o socket. O limite próprio do código e sua revogação
 continuam cobertos por `transfer-v3.integration.test.ts`.
+
+A verificação hospedada em 29/11/2026 passou no endpoint canônico `um-api` v10:
+quatro valores forjados de `CF-Connecting-IP` foram rejeitados pelo gateway
+Cloudflare com 403 antes do aplicativo; `X-Forwarded-For`/`X-Real-IP` não dividiram
+a origem persistida. O código legítimo recebeu 200; administração por sessão de
+estudo recebeu 403. Não se afirma normalização dos pedidos que foram rejeitados.
+[Resultado e limites](evidencias/producao/hosted-v10-ingress-verdict.json).

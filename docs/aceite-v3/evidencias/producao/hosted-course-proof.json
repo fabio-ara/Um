@@ -1,0 +1,26 @@
+{
+  "at": "2026-11-29T12:45:04.097Z",
+  "head": "a456652597fc278810953527fe3ef35a00e981ef",
+  "backendVersion": 9,
+  "profileId": "8602b09c-ae35-45f1-98c4-9ee2d9ee8bef",
+  "courseId": "2d019474-35cc-425e-b8bb-241833846236",
+  "sourceId": "e980215d-e5a7-47a0-b132-49c781cea111",
+  "draftId": "58c0dfc9-e440-4394-85d8-3619a05e9557",
+  "readScreens": 5,
+  "publication": {
+    "operationId": "0a8b6d44-31b9-4811-ae6f-ff87f5788eac",
+    "status": "confirmed",
+    "result": {
+      "draftId": "58c0dfc9-e440-4394-85d8-3619a05e9557",
+      "courseId": "2d019474-35cc-425e-b8bb-241833846236",
+      "revision": 1,
+      "courseUrl": "https://fabio-ara.github.io/Um/#course=2d019474-35cc-425e-b8bb-241833846236&profile=8602b09c-ae35-45f1-98c4-9ee2d9ee8bef",
+      "profileId": "8602b09c-ae35-45f1-98c4-9ee2d9ee8bef",
+      "published": true
+    },
+    "committedAt": "2026-11-29T12:46:07.970Z"
+  },
+  "unauthenticated": 401,
+  "crossAccount": 404,
+  "questionnaireSubmissions": 0
+}

@@ -25,7 +25,7 @@ Running 1 test using 1 worker
       44 |  }finally{await context.setOffline(false);await ctx.close();}
       45 | });
       46 |
-        at C:\Users\008031\Documents\Um\tests\courses.browser.ts:43:53
+        at <host-user>\Documents\Um\tests\courses.browser.ts:43:53
 
     Error Context: test-results\courses.browser.ts-curso-p-4483d-são-marcas-fontes-e-offline\error-context.md
 

@@ -275,6 +275,82 @@
       "executou_testes": false,
       "retorno": "Revisão textual: ordem de encerramento preserva isolamento; nenhuma supressão de erro no diff. Coordenador reproduziu/testou. Worker encerrado.",
       "tarefa": "W17-revisao-encerramento-sessao"
+    },
+    {
+      "arquivo": "producao/independent-final-reviews.json",
+      "agent": "01a2273a-ebb6-76c1-a083-def609086176",
+      "contextos": [
+        {
+          "at": "2026-11-29T12:15:05.206Z",
+          "model": "deepseek/deepseek-flash",
+          "effort": "high"
+        },
+        {
+          "at": "2026-11-29T12:20:24.324Z",
+          "model": "deepseek/deepseek-flash",
+          "effort": "high"
+        },
+        {
+          "at": "2026-11-29T12:23:48.153Z",
+          "model": "deepseek/deepseek-flash",
+          "effort": "high"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 3,
+      "tarefa": "W18 revisão adversarial da promoção"
+    },
+    {
+      "arquivo": "producao/independent-final-reviews.json",
+      "agent": "01a22758-fcff-7041-a552-503257390610",
+      "contextos": [
+        {
+          "at": "2026-11-29T12:47:57.035Z",
+          "model": "deepseek/deepseek-flash",
+          "effort": "high"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 1,
+      "tarefa": "W19 revisão adversarial da promoção"
+    },
+    {
+      "arquivo": "producao/independent-final-reviews.json",
+      "agent": "01a22762-8299-7931-afda-3a753b7b37e6",
+      "contextos": [
+        {
+          "at": "2026-11-29T12:58:19.266Z",
+          "model": "deepseek/deepseek-flash",
+          "effort": "high"
+        },
+        {
+          "at": "2026-11-29T13:03:04.333Z",
+          "model": "deepseek/deepseek-flash",
+          "effort": "high"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 2,
+      "tarefa": "W20 revisão adversarial da promoção"
+    },
+    {
+      "arquivo": "producao/W21-evidence-review.json",
+      "agent": "01a22774-031d-7e21-926d-9bb3e1e0278f",
+      "contextos": [
+        {
+          "at": "2026-11-29T13:17:25.854Z",
+          "model": "deepseek/deepseek-flash",
+          "effort": "high"
+        },
+        {
+          "at": "2026-11-29T13:24:06.053Z",
+          "model": "deepseek/deepseek-flash",
+          "effort": "high"
+        }
+      ],
+      "executou_testes": false,
+      "retorno": 2,
+      "tarefa": "W21 revisão final das evidências"
     }
   ],
   "indisponivel": {

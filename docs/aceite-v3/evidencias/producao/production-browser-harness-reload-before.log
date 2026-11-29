@@ -1,0 +1,61 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toHaveText(expected) failed
+
+Locator: locator('.course-position')
+Expected: "5 / 5"
+Timeout: 30000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toHaveText" locator('.course-position') with timeout 30000ms
+  - waiting for locator('.course-position')
+
+    at captureRawStack (<host-user>\Documents\Um\node_modules\playwright-core\lib\coreBundle.js:9282:17)
+    at callMatcherAsStep (<host-user>\Documents\Um\node_modules\playwright\lib\matchers\expect.js:13316:57)
+    at Object.toHaveText (<host-user>\Documents\Um\node_modules\playwright\lib\matchers\expect.js:13308:23)
+    at <host-user>\Documents\Um\.local\production-browser.mjs:26:303 {
+  matcherResult: {
+    name: 'toHaveText',
+    expected: '5 / 5',
+    message: 'expect(locator).toHaveText(expected) failed\n' +
+      '\n' +
+      "Locator: locator('.course-position')\n" +
+      'Expected: "5 / 5"\n' +
+      'Timeout: 30000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toHaveText" locator('.course-position') with timeout 30000ms\n` +
+      "  - waiting for locator('.course-position')\n",
+    pass: false,
+    actual: undefined,
+    log: [
+      `  - Expect "toHaveText" locator('.course-position') with timeout 30000ms`,
+      "  - waiting for locator('.course-position')"
+    ],
+    timeout: 30000,
+    ariaSnapshot: '- link "Ir ao conteúdo":\n' +
+      '  - /url: "#main"\n' +
+      '- banner:\n' +
+      '  - text: Um\n' +
+      '  - button "Conexão e sincronização"\n' +
+      '  - button "Conta"\n' +
+      '- navigation "Principal":\n' +
+      '  - button "Meus estudos"\n' +
+      '  - button "Explorar acervo"\n' +
+      '- main:\n' +
+      '  - heading "Meus cursos" [level=1]\n' +
+      '  - button "Sair do acesso por código"\n' +
+      '  - heading "Ambiente sintético de verificação — Estudante de teste" [level=2]\n' +
+      '  - article:\n' +
+      '    - heading "Consultas SQL · verificação de produção" [level=3]\n' +
+      '    - paragraph: 100% percorrido\n' +
+      '    - button "Abrir Consultas SQL · verificação de produção"\n' +
+      '- status'
+  }
+}
+
+Node.js v24.14.0

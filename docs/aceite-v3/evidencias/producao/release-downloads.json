@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-29T13:15:40.626005+00:00",
+  "method": "HTTPS direct transfer outside browser UI",
+  "assets": [
+    {
+      "name": "Um-0.3.0.apk",
+      "bytes": 4026954,
+      "sha256": "4b17b8bbcf8566373af3823cefb79ab81ea5903080f0e756d20ced06d31ff1dc",
+      "url": "https://github.com/fabio-ara/Um/releases/download/v0.3.0/Um-0.3.0.apk",
+      "downloadVerified": true
+    },
+    {
+      "name": "Um-web-0.3.0-a456652.zip",
+      "bytes": 2067528,
+      "sha256": "57374a90e48fc2de1cda71dd630f820838ce2c61cbbcaa404a0a949ae435b86a",
+      "url": "https://github.com/fabio-ara/Um/releases/download/v0.3.0/Um-web-0.3.0-a456652.zip",
+      "downloadVerified": true
+    },
+    {
+      "name": "Um-backend-0.3.0-fa57ff8.zip",
+      "bytes": 131288,
+      "sha256": "b3a900e298d6649b63ad627d69203a0238c62ce7d95dd0181914f75de3c395ef",
+      "url": "https://github.com/fabio-ara/Um/releases/download/v0.3.0/Um-backend-0.3.0-fa57ff8.zip",
+      "downloadVerified": true
+    }
+  ],
+  "atClock": "Local host clock, observed approximately97–98seconds behind HTTP Date; not an authoritative GitHub event timestamp.",
+  "followup": "release-downloads-server-clock.json repeats the actual HTTPS transfers with server headers."
+}
