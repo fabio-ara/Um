@@ -20,9 +20,9 @@
 test at tests\rigor-v3.integration.test.ts:1:3371
 ✖ remoção e substituição localizadas mantêm histórico sem transferir progresso a conteúdo novo (1024.4143ms)
   Error: Parâmetros incompatíveis com o contrato.
-      at execute (C:\Users\008031\Documents\Um\src\service.ts:102:1012)
+      at execute (<host-user>\Documents\Um\src\service.ts:102:1012)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-      at async TestContext.<anonymous> (C:\Users\008031\Documents\Um\tests\rigor-v3.integration.test.ts:36:2)
+      at async TestContext.<anonymous> (<host-user>\Documents\Um\tests\rigor-v3.integration.test.ts:36:2)
       at async Test.run (node:internal/test_runner/test:1125:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
     code: 'VALIDATION',

@@ -1,0 +1,19 @@
+{
+  "kind": "Installed signed release APK 0.3.0 on Android 15 API35 emulator-5554, native UIAutomator+ADB, HTTPS production API",
+  "head": "a456652597fc278810953527fe3ef35a00e981ef",
+  "screens": [
+    "53ac2554-f092-4f69-a11f-02fe3fd19f85",
+    "6b7b891f-434e-4a85-b1b3-7ec235a0190b",
+    "f9ad9fb7-4c84-45d6-a14e-9868980cae1d",
+    "0de92eca-32e6-4541-a110-e52359ced8b7",
+    "0feaaad3-ad32-40d5-b38c-5af648866df9"
+  ],
+  "source": true,
+  "passed": true,
+  "restartPosition": "5 / 5",
+  "bookmarkPreserved": true,
+  "fontScaleChecked": 2.0,
+  "fontScaleRestored": "1.0",
+  "completion": "100% percorrido",
+  "attemptScope": "Reopened persisted correct attempts from Chrome; no new attempt claimed in this release run. New offline attempt/feedback already proven on C6 unchanged reader."
+}

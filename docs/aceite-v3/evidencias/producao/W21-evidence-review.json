@@ -1,0 +1,30 @@
+{
+  "worker": {
+    "worker": "W21",
+    "id": "01a22774-031d-7e21-926d-9bb3e1e0278f",
+    "contexts": [
+      {
+        "at": "2026-11-29T13:17:25.854Z",
+        "model": "deepseek/deepseek-flash",
+        "effort": "high"
+      },
+      {
+        "at": "2026-11-29T13:24:06.053Z",
+        "model": "deepseek/deepseek-flash",
+        "effort": "high"
+      }
+    ],
+    "reviews": [
+      "Revisei como **W21, usando DeepSeek Flash (`deepseek/deepseek-flash`)**. Não encontrei novo defeito funcional em T40: Chat e Work têm subprovas separadas, o anexo versionado tem 1.195 bytes LF e SHA `391bfb…` igual ao recibo, e a publicação está expressamente delimitada ao backend local. A correção de T33 também está consistente. T08 permanece corretamente identificado como C4 local.\n\nHá três problemas probatórios que ainda impedem fechar T46 como “sem contradições”:\n\n1. **A cronologia do recibo de release contradiz os próprios eventos do GitHub.** [release-downloads.json](/<host-user>/Documents/Um/docs/aceite-v3/evidencias/producao/release-downloads.json:2) registra downloads verificados às `13:15:40Z`, mas os assets foram criados às `13:16:58Z` e a release foi publicada às `13:17:00Z`, conforme [github-release.json](/<host-user>/Documents/Um/docs/aceite-v3/evidencias/producao/github-release.json:1). O CI Android também só terminou às `13:16:37Z` ([main-ci-final.json](/<host-user>/Documents/Um/docs/aceite-v3/evidencias/producao/main-ci-final.json:1)). O [candidato](/<host-user>/Documents/Um/docs/aceite-v3/candidata.json:7) já se declara publicado com o timestamp anterior. Os hashes atuais conferem, mas o recibo não prova que esses bytes foram baixados daquela release; se houve desvio de relógio ou substituição de assets, isso precisa constar na evidência. Requisito: **REL-04**, [matriz.json](/<host-user>/Documents/Um/docs/aceite-v3/matriz.json:2861).\n\n2. **As evidências destinadas ao repositório contêm referências privadas não sanitizadas.** [canonical-chat-ui.txt](/<host-user>/Documents/Um/docs/aceite-v3/evidencias/producao/canonical-chat-ui.txt:1) e [canonical-work-ui.txt](/<host-user>/Documents/Um/docs/aceite-v3/evidencias/producao/canonical-work-ui.txt:1) expõem URLs de conversas privadas. Revisões e logs também contêm caminhos absolutos do perfil local, por exemplo [independent-final-reviews.json](/<host-user>/Documents/Um/docs/aceite-v3/evidencias/producao/independent-final-reviews.json:41) e [production-browser-harness-reload-before.log](/<host-user>/Documents/Um/docs/aceite-v3/evidencias/producao/production-browser-harness-reload-before.log:16). Isso contraria a exigência de evidência sanitizada e de não publicar dados brutos desnecessários: **DAD-04** ([matriz.json](/<host-user>/Documents/Um/docs/aceite-v3/matriz.json:383)) e inventário sanitizado de T45 ([matriz.json](/<host-user>/Documents/Um/docs/aceite-v3/matriz.json:4554)).\n\n3. **T42 continua aprovado contra `995edd5`, embora a entrega final seja composta por `fa57ff8` e `a456652`.** O critério exige resultados no mesmo commit/contrato final ([matriz.json](/<host-user>/Documents/Um/docs/aceite-v3/matriz.json:4434)), enquanto T42 declara `995edd5` ([matriz.json](/<host-user>/Documents/Um/docs/aceite-v3/matriz.json:4442)). A movimentação de C4/C6 para `historico_pre_promocao` esclareceu a história, mas não alterou esse vínculo. É necessário marcar o recorte final em T42 ou explicitar uma cadeia validada entre `995edd5`, `a456652` e `fa57ff8`. Requisitos: **REL-04 e REL-06**.\n\nOs totais de 46/46 e 79/79, a cobertura dos caminhos citados e os SHA dos três artefatos locais estão internamente coerentes. Não editei nem executei mutações.",
+      "**Ausência de impeditivos remanescentes nos três pontos focais.**\n\n- A nova prova de release é consistente: os três GETs retornaram HTTP 200 com bytes e SHA-256 idênticos, medindo desvio de 97,235 s, 97,703 s e 98,035 s entre o servidor e o relógio local ([release-downloads-server-clock.json](/<host-user>/Documents/Um/docs/aceite-v3/evidencias/producao/release-downloads-server-clock.json:3)). `github-release` e `github-release-rechecked` são idênticos, sem substituição de assets. O candidato agora identifica explicitamente o timestamp como relógio local ([candidata.json](/<host-user>/Documents/Um/docs/aceite-v3/candidata.json:262)).\n\n- A sanitização pública está fechada. As URLs e IDs reais foram substituídos por aliases, os caminhos pessoais foram desidentificados, e os 20 hashes sanitizados registrados em [public-sanitization.json](/<host-user>/Documents/Um/docs/aceite-v3/evidencias/producao/public-sanitization.json:4) correspondem aos arquivos atuais. Não restaram URLs reais de conversa nem caminhos pessoais nas cópias públicas examinadas.\n\n- T42 agora aponta `fa57ff8` e declara `web_android: a456652` ([matriz.json](/<host-user>/Documents/Um/docs/aceite-v3/matriz.json:4448)). Os artefatos novos existem, o delta está representado por `component-delta.json`, e a suíte C4 99/99 está expressamente identificada como histórica, sem alegação de reexecução no commit final ([matriz.json](/<host-user>/Documents/Um/docs/aceite-v3/matriz.json:4468)).\n\nRevisão encerrada como **W21 em DeepSeek Flash**. Nenhum arquivo foi editado e nenhuma mutação foi executada."
+    ],
+    "scope": "Confronto independente somente leitura dos vínculos, identidades e contradições de evidência. Não executou testes do produto."
+  },
+  "coordinatorDisposition": {
+    "T33": "Corrigido resíduo histórico; T40 permanece comprovado separadamente.",
+    "clock": "Novo GET real dos três assets registrou HTTP Date e relógio local: desvio observado97–98s. Horário original preservado e rotulado local. IDs dos assets conferidos.",
+    "privacy": "Referências a conversas privadas e caminhos do usuário removidas das cópias públicas; originais preservados em Um_private.",
+    "T42": "Vinculado ao conjunto final fa57ff8/a456652 com CI, regressões da promoção, delta de componentes e alcance histórico explícito."
+  },
+  "closure": "Revisor independente reabriu os três pontos e não encontrou impeditivos remanescentes. Testes do produto executados pelo coordenador."
+}

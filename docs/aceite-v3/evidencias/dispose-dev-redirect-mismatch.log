@@ -27,7 +27,7 @@ Running 9 tests using 1 worker
       70 |   const second=await fetch('http://127.0.0.1:4418/admin/generate_link',{method:'POST',headers:{authorization:'Bearer '+admin,'content-type':'application/json'},body:JSON.stringify({type:'recovery',email:account.credentials.email})});expect(second.status).toBe(200);const recovery=await second.json() as any;
       71 |   const verified=await page.evaluate(async token=>{const path='/src/web/api.ts',{auth}=await import(path);return (await auth.verifyOtp({token_hash:token,type:'recovery'})).error?.message||null;},recovery.hashed_token);expect(verified).toBeNull();await expect(page.getByRole('heading',{name:'Escolher nova senha',exact:true})).toBeVisible();
       72 |   const kept=await page.evaluate(async accountId=>{const path='/src/web/offline.ts',offline=await import(path),store=await offline.openOffline(accountId,'account');const note=await store.record('recovery-preservation');store.close();return note;},account.identity.id);expect(kept).toEqual({note:'Nota local ainda não sincronizada'});
-        at C:\Users\008031\Documents\Um\tests\first-access.browser.ts:69:14
+        at <host-user>\Documents\Um\tests\first-access.browser.ts:69:14
 
     Error Context: test-results\first-access.browser.ts-re-9413c--Auth-e-nova-senha-funciona\error-context.md
 

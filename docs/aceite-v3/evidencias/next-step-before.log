@@ -16,7 +16,7 @@ test at tests\courses.integration.test.ts:1:1831
   
   'Reler todos os itens salvos e registrar parecer.'
   
-      at TestContext.<anonymous> (C:\Users\008031\Documents\Um\tests\courses.integration.test.ts:30:9)
+      at TestContext.<anonymous> (<host-user>\Documents\Um\tests\courses.integration.test.ts:30:9)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1125:7)
       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {

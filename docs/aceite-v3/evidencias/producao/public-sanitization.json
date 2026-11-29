@@ -1,0 +1,106 @@
+{
+  "scope": "Public evidence copies only. Private conversation URLs/IDs replaced by stable aliases; local user-home paths deidentified. Source code, submitted attachment bytes and release assets not changed. Exact original copies and alias map retained privately.",
+  "privateArchiveSha256": "fdb86445d39bc22a0a47efb96a5483899218b953cafa1346e6456504c3755de4",
+  "changedFiles": [
+    {
+      "file": "host.json",
+      "originalSha256": "99cbc944f261afa5f8b6e0c8ae2d61dc39fe939e6b8a0a623d02e0950cad9464",
+      "sanitizedSha256": "2e572cf14f5af0603683ed7c94483d70cde423fa941e6201b5e0186532dfdef2"
+    },
+    {
+      "file": "evidencias/android-build-candidate.log",
+      "originalSha256": "64d83c69e521d25030534c55df7d4365abb4331b5856e18706d1a938e6f823ac",
+      "sanitizedSha256": "972f74ee7f2af5f205b8161894a9f00880c1b12842f322291ed225a514ec94b1"
+    },
+    {
+      "file": "evidencias/atomic-transfer.log",
+      "originalSha256": "0a337f868d2cb06db847788a79c8982e41ba75195f47f833b60604956bda53f9",
+      "sanitizedSha256": "94278c0f75b93d0ec1226634424e1badb2a4d15d0401316afdf1c58040bcec0e"
+    },
+    {
+      "file": "evidencias/browser-built-candidate.log",
+      "originalSha256": "12a0a2c6b06f495efda10a1f9bc746dc1504fc95e8187972207405e0f45ce6d1",
+      "sanitizedSha256": "daa1530675b226b23ae1b7ea8a1717e4624fedab9e5fe9ff037f1041dd84667f"
+    },
+    {
+      "file": "evidencias/dispose-before.log",
+      "originalSha256": "ee8e95335fd2e2c8cbfbde5dc611c842dc2079556a64524ba5817630170c50b2",
+      "sanitizedSha256": "f8d367370bb453b1cab693991d15adceb700a085faa63ac461bfb2633edc0352"
+    },
+    {
+      "file": "evidencias/dispose-dev-redirect-mismatch.log",
+      "originalSha256": "213a3c0eea3ec92844e21749c64ba9d09ff51ef010ba175e0206de2dada6767c",
+      "sanitizedSha256": "0e4726c2173bd4a85d32ca942ccfb072a34984c692a2b800e5a26f0518d6d6f3"
+    },
+    {
+      "file": "evidencias/dispose-missing-env.log",
+      "originalSha256": "19bc8daf424e19ead4fa73278d5567790fc8cdd825aff9b086a22e0fe238dea9",
+      "sanitizedSha256": "b281415847b6260182e632c3c5bd338dee46d2ce487cc5d11bfc59137c1b7146"
+    },
+    {
+      "file": "evidencias/edge-runtime-final-missing-fixture.log",
+      "originalSha256": "95951c41c3bf364a5558da32ffd727ac656c98ec00bb11675f4ecd4df8b7ff68",
+      "sanitizedSha256": "5a6a83cabf2bb49b3a19c48585e97ee4cc499802bafc49edaf3102c56b0170a3"
+    },
+    {
+      "file": "evidencias/focus-android-build.log",
+      "originalSha256": "b1af7cd1d28e6bb28263a9193f314c42c70d36fb998d609bb5cbcf85fe31d08f",
+      "sanitizedSha256": "988cc55a31926efd45bc9bb35c9c4606e53a116beb42a8c46de93236c29d9b72"
+    },
+    {
+      "file": "evidencias/focus-before.log",
+      "originalSha256": "9be2f79453ee396d4609cbc62c6c478e6637d58bd3e887a0ec73b477a536b4ea",
+      "sanitizedSha256": "7547e7ad1089e899cc59e9c313bd4bb10c48aa2e4d1565a9d9f52469130e4ccc"
+    },
+    {
+      "file": "evidencias/integration-final.log",
+      "originalSha256": "eb11d93074910983b9faddef1ef75c6fbf2aacb08b29b1403aef47bae0d74a07",
+      "sanitizedSha256": "54721e21a41259f04b7879cb4d1175fce4669ef7644fa479d76597f9236a8d86"
+    },
+    {
+      "file": "evidencias/lifecycle-android-build.log",
+      "originalSha256": "1de861ea64eb1ee0290cee566ecafab5ae85d7f4903d49d39a14d19e56e75c1f",
+      "sanitizedSha256": "02e572365584cd9a9b9debbfe95b5ce4cc6a4c58b5f23212c45b3c7a09d28320"
+    },
+    {
+      "file": "evidencias/next-step-before.log",
+      "originalSha256": "1c3c4c6daf6060a57dc2b1936132499c843db3d2967ec85cf8544305fb7101af",
+      "sanitizedSha256": "03db3b603781ebf72c91e68277217c85c663f4d6921c981a643b213fc49751d0"
+    },
+    {
+      "file": "evidencias/producao/canonical-chat-ui.txt",
+      "originalSha256": "34b34b70feba705a97bed759d973c4763dc8c6c7887d94655c61fec77f8fb9de",
+      "sanitizedSha256": "d59749780722997ecd0331fa64272f0f37837d66f04a294721016386b25fbe0e"
+    },
+    {
+      "file": "evidencias/producao/canonical-work-ui.txt",
+      "originalSha256": "d0d7956abc566be06e3195c60e764786c56d2d3562400fcef78016ed4913df45",
+      "sanitizedSha256": "9dda9ab2b4609f6932ec7e2545be436eb45b0bf57421c422dff2cca6c83bb758"
+    },
+    {
+      "file": "evidencias/producao/independent-final-reviews.json",
+      "originalSha256": "c5d625f0a20d4d86afad43c81e2655a64dcf4ffc358666d467e668ad6615ae3f",
+      "sanitizedSha256": "636d13b92129dc1227e2b1fd4d8c20de79f46f707fcb6b83cd92178333bbdf5b"
+    },
+    {
+      "file": "evidencias/producao/production-browser-harness-reload-before.log",
+      "originalSha256": "1e3e7ab5c38e4f78d5bc4a86b62e285d92d91da31882db8b4fc68b72b8f78880",
+      "sanitizedSha256": "f68b520b38873a5fec293abb7a290b4c361508aa63fdf642b60912fa4e914ed1"
+    },
+    {
+      "file": "evidencias/producao/production-course-harness-status-before.log",
+      "originalSha256": "ccf31753bf10791cbb11139251c7d8a581c3e440ed7a1bd88a02ef91153db480",
+      "sanitizedSha256": "9b4e8888e1c8c54efc185a6b7c6f2ff65ef8339d02b6cc260a081af0302b7b02"
+    },
+    {
+      "file": "evidencias/producao/source-limit-harness-before.log",
+      "originalSha256": "8d456a8f2a7f00c8ab0cfe5f228974f362cff2f3c214a181350a030cc936b2f8",
+      "sanitizedSha256": "5a74253ce899fe4bc28af345ecc29c6fa427c5f7b11e2ded11eb2ecec6ea80ab"
+    },
+    {
+      "file": "evidencias/producao/W21-evidence-review.json",
+      "originalSha256": "67e1e46feb558645f1ce1b79acf087a8c0980ec16da3754d91ccdd0586f3078c",
+      "sanitizedSha256": "c1de60de80175bfca37b1fd658eee1993ac0292911de55a8b480bb42a705cf97"
+    }
+  ]
+}

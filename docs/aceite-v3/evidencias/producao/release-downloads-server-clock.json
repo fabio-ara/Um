@@ -1,0 +1,60 @@
+{
+  "method": "Direct HTTPS GET outside browser UI, following redirects and comparing actual response bytes",
+  "clockNote": "Host wall-clock timestamps are not synchronized with GitHub/CDN clocks. Earlier local at fields are local-clock observations, not authoritative GitHub chronology. No release asset was replaced. HTTP Date may include cache effects; it is recorded verbatim rather than used to rewrite earlier timestamps.",
+  "assets": [
+    {
+      "name": "Um-0.3.0.apk",
+      "bytes": 4026954,
+      "sha256": "4b17b8bbcf8566373af3823cefb79ab81ea5903080f0e756d20ced06d31ff1dc",
+      "requestedUrl": "https://github.com/fabio-ara/Um/releases/download/v0.3.0/Um-0.3.0.apk",
+      "status": 200,
+      "redirectHost": "release-assets.githubusercontent.com",
+      "responseHeaders": {
+        "Date": "Sun, 29 Nov 2026 13:24:43 GMT",
+        "Last-Modified": "Sun, 29 Nov 2026 13:16:59 GMT",
+        "Age": "447",
+        "ETag": "\"0x8DF4E1B0CC9D588\"",
+        "Content-Length": "4026954"
+      },
+      "localClockAtStart": "2026-11-29T13:23:05.764665+00:00",
+      "serverDateMinusLocalStartSeconds": 97.235,
+      "downloadVerified": true
+    },
+    {
+      "name": "Um-web-0.3.0-a456652.zip",
+      "bytes": 2067528,
+      "sha256": "57374a90e48fc2de1cda71dd630f820838ce2c61cbbcaa404a0a949ae435b86a",
+      "requestedUrl": "https://github.com/fabio-ara/Um/releases/download/v0.3.0/Um-web-0.3.0-a456652.zip",
+      "status": 200,
+      "redirectHost": "release-assets.githubusercontent.com",
+      "responseHeaders": {
+        "Date": "Sun, 29 Nov 2026 13:24:44 GMT",
+        "Last-Modified": "Sun, 29 Nov 2026 13:16:58 GMT",
+        "Age": "447",
+        "ETag": "\"0x8DF4E1B0C6E0921\"",
+        "Content-Length": "2067528"
+      },
+      "localClockAtStart": "2026-11-29T13:23:06.296975+00:00",
+      "serverDateMinusLocalStartSeconds": 97.703,
+      "downloadVerified": true
+    },
+    {
+      "name": "Um-backend-0.3.0-fa57ff8.zip",
+      "bytes": 131288,
+      "sha256": "b3a900e298d6649b63ad627d69203a0238c62ce7d95dd0181914f75de3c395ef",
+      "requestedUrl": "https://github.com/fabio-ara/Um/releases/download/v0.3.0/Um-backend-0.3.0-fa57ff8.zip",
+      "status": 200,
+      "redirectHost": "release-assets.githubusercontent.com",
+      "responseHeaders": {
+        "Date": "Sun, 29 Nov 2026 13:24:45 GMT",
+        "Last-Modified": "Sun, 29 Nov 2026 13:16:58 GMT",
+        "Age": "448",
+        "ETag": "\"0x8DF4E1B0C567CF7\"",
+        "Content-Length": "131288"
+      },
+      "localClockAtStart": "2026-11-29T13:23:06.965096+00:00",
+      "serverDateMinusLocalStartSeconds": 98.035,
+      "downloadVerified": true
+    }
+  ]
+}

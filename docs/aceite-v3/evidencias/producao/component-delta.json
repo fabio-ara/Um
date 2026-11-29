@@ -1,0 +1,18 @@
+{
+  "webApkHead": "a456652597fc278810953527fe3ef35a00e981ef",
+  "backendHead": "fa57ff8999addade6c85c0ece7476982bf2eea7d",
+  "changedFiles": [
+    "docs/aceite-v3/limite-de-tentativas.md",
+    "scripts/prove-v3-migration.py",
+    "src/http.ts",
+    "src/server.ts",
+    "src/service.ts",
+    "src/study-rate-limit.ts",
+    "supabase/functions/um-api/index.ts",
+    "supabase/migrations/20261129133000_study_exchange_source_limits.sql",
+    "supabase/migrations/20261129134500_study_exchange_budget_fast_reject.sql",
+    "tests/study-rate-limit.integration.test.ts"
+  ],
+  "frontendAndAndroidUnchanged": true,
+  "publicChecksumFileMatches": true
+}

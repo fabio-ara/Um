@@ -1,0 +1,404 @@
+{
+  "at": "2026-11-29T13:04:43.895907+00:00",
+  "result": "pass",
+  "environment": {
+    "container": "um-db-1",
+    "rehearsal": "um_v3_rehearsal_a5affb8a484f",
+    "restored": "um_v3_restore_a5affb8a484f"
+  },
+  "baseline": "Reconstructed pre-v3 shape from actual local synthetic snapshot; not a historical production backup",
+  "migrations": [
+    {
+      "name": "20261128141510_rigorous_authoring_evidence.sql",
+      "sha256": "2be58e586d20e5979ffc062c6898e47771b35dcca2f8908f3623e64e1c63cd61"
+    },
+    {
+      "name": "20261128143718_rigorous_identity_and_response_guards.sql",
+      "sha256": "585412fd412fc8121396bd1c7c12a54e84fc7e055487116b59b4c52ef0a959eb"
+    },
+    {
+      "name": "20261128152933_canonical_prompt_identity.sql",
+      "sha256": "9ddda8bf7fe95734c755f03754a0c83a6392d45d1efd544f0ecb0c9ff06c5419"
+    },
+    {
+      "name": "20261129122400_access_availability.sql",
+      "sha256": "1b00ffaac715fbcb1cb8f4f4f4b0bdb0bb1999402f4dad2db5c4c9ff409a4ccd"
+    },
+    {
+      "name": "20261129133000_study_exchange_source_limits.sql",
+      "sha256": "b575b75386e7f938b225deef008491f2079329c48484094543080f7ce00b802b"
+    },
+    {
+      "name": "20261129134500_study_exchange_budget_fast_reject.sql",
+      "sha256": "05ff7e0ad66b2d78f6b7fa7d2c0d1afcee0477287d8b39338e0cf5f7fcb99a29"
+    }
+  ],
+  "normalizedRowsPreserved": {
+    "auth.audit_log_entries": {
+      "rows": 3221,
+      "sha256": "ba8d64d68e4c462013c068c4dce6697fc12520dc2d41394644f06e369ad3bb17"
+    },
+    "auth.custom_oauth_providers": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.flow_state": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.identities": {
+      "rows": 16,
+      "sha256": "c5f8604a3e50c0ad835277d4cfa481f3f45b6314cfc713c3ec75011da724f225"
+    },
+    "auth.instances": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.mfa_amr_claims": {
+      "rows": 208,
+      "sha256": "4d40b8d53f2a9045dd97d0f9a228edf1a573350bc64c416f7d293c4a2a23887f"
+    },
+    "auth.mfa_challenges": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.mfa_factors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.mfa_recovery_code_sets": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.mfa_recovery_codes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.oauth_authorizations": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.oauth_client_states": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.oauth_clients": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.oauth_consents": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.one_time_tokens": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.refresh_tokens": {
+      "rows": 245,
+      "sha256": "f83d2f78158cb6e905dd3477ddad65862239ee6a9a129d0444d364c300ea8300"
+    },
+    "auth.saml_providers": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.saml_relay_states": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.schema_migrations": {
+      "rows": 75,
+      "sha256": "949b7c4e361cacfde26ebb21d636dec5eab793f1774af5fdb9055c5bf3ab8d92"
+    },
+    "auth.scim_tokens": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.scim_users": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.sessions": {
+      "rows": 208,
+      "sha256": "4c85309bf645385a02c1fe10ed10e8c7b7bbdeaca3fff1fab1dccf41f38b9c6e"
+    },
+    "auth.sso_domains": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.sso_providers": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.users": {
+      "rows": 16,
+      "sha256": "38a5d6385c7049ab297e97b743756d87b895c189c34589ebc6fdb924188e906b"
+    },
+    "auth.webauthn_challenges": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "auth.webauthn_credentials": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.buckets": {
+      "rows": 1,
+      "sha256": "67070ac90ecf9819bddc27d6d1a73fec6dfacd6dd8d874d944b4dbd48372be99"
+    },
+    "storage.buckets_analytics": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.buckets_vectors": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.iceberg_namespaces": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.iceberg_tables": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.migrations": {
+      "rows": 68,
+      "sha256": "f321a469a0dc8f13983c5f12f7d864fc8b2724157710023034918beae9a88162"
+    },
+    "storage.objects": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.s3_multipart_uploads": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.s3_multipart_uploads_parts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage.vector_indexes": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.account_parameters": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.authoring_drafts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.authoring_items": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.bundle_sources": {
+      "rows": 21,
+      "sha256": "cbc22d5581f219f460d4eaef4568ad267f7be7fbcb4a3e6d10cfac460192113e"
+    },
+    "um.bundles": {
+      "rows": 9,
+      "sha256": "65915b750170731e80104b78ff20f132c69453f999f2c82b7d3bbdb33d501dcb"
+    },
+    "um.catalog": {
+      "rows": 29,
+      "sha256": "4f4fd932a5411935327b3e091848fc526b95c15b6acbbd91fee5bd8c70c07fcb"
+    },
+    "um.client_grants": {
+      "rows": 7,
+      "sha256": "8fb940aea92662d11c37c45ef5fc179ba70716d1cc02b74dcb017ef783772a90"
+    },
+    "um.comments": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.course_attempts": {
+      "rows": 199,
+      "sha256": "e7d43b15c90591d68de9ddc92c2fb261d045e9b20f09cd54e9df65bed9792f0d"
+    },
+    "um.course_drafts": {
+      "rows": 14,
+      "sha256": "928d93822680718073792ceaa53f28dc89fd89c0b2313f238a1562b77ea8f24d"
+    },
+    "um.course_inspections": {
+      "rows": 27,
+      "sha256": "35e2faf1da9a61028a21a2066c370510d83591b98eb7cebe287979a756cd6534"
+    },
+    "um.course_items": {
+      "rows": 320,
+      "sha256": "71232b8f0803c12d67c6f61e16441d03028295786a996441058738b2ddb12b37"
+    },
+    "um.course_progress": {
+      "rows": 5,
+      "sha256": "8d46e3189d6b34270ce3a71906da16e06fc88444f0880c477ceb11ba91fb4c3f"
+    },
+    "um.course_prompts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.course_publications": {
+      "rows": 14,
+      "sha256": "27a99f18f7fcbc31225cf7569c73d951fdce7850e65c2172dee1a52bc275f919"
+    },
+    "um.course_reads": {
+      "rows": 605,
+      "sha256": "9a14229432f28e84be53d544cd768652a6681b88de14b429e8e3b1039ecf2dd5"
+    },
+    "um.course_sources": {
+      "rows": 14,
+      "sha256": "bdfac2fcb75b82b1c4ee56d4a6dbf31d68721a279d09e428f816728bd85b5c72"
+    },
+    "um.courses": {
+      "rows": 7,
+      "sha256": "7b22b01964ab8a7c2ce673a17213d0846fd969b8f70e18463a0e13bf95245462"
+    },
+    "um.file_deletions": {
+      "rows": 2,
+      "sha256": "c0808b5842b32d2d81592cc95d777d0c0808dc197620a887c008bd9be0378617"
+    },
+    "um.files": {
+      "rows": 119,
+      "sha256": "9224dd16df35df1a29e4a8a078b4faf2b14e7eeff949d86711f617e9dff582f8"
+    },
+    "um.form_revisions": {
+      "rows": 4,
+      "sha256": "2b64ff3297b97515bd66d2781c8f4c872f6a38bfe1238d96486964cd385a5a8f"
+    },
+    "um.forms": {
+      "rows": 4,
+      "sha256": "ef199d61bc5b1080d9addd9d566a61820d6ce70b72e7a6474d380f00b11520d1"
+    },
+    "um.invites": {
+      "rows": 12,
+      "sha256": "c687a4ad468af8e3b77cb8803023cffafad7ddf9fd4915af10d294f8d798809c"
+    },
+    "um.oauth_clients": {
+      "rows": 7,
+      "sha256": "1bbf66fab4e50ae2da416930cd513bcf9c224d4d4abe7e07d6e4225ea92194d2"
+    },
+    "um.oauth_grants": {
+      "rows": 23,
+      "sha256": "3c57fcd1e41bf62cfcd87d243a0db0704e6eb7a9efb167ec73c48fa97f413f74"
+    },
+    "um.oauth_requests": {
+      "rows": 23,
+      "sha256": "65bbf7fb3b50270dff80d0c0983f75149f2c370eea183428bd0fa3ef6f96f318"
+    },
+    "um.oauth_tokens": {
+      "rows": 97,
+      "sha256": "aff8fc77879f851601c068a383a1921c801b99bd1097e5e6585bf3097782fecd"
+    },
+    "um.observations": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.operations": {
+      "rows": 2716,
+      "sha256": "24b2b9441b6c688189c4bcd61fca9f8606c4d72d49bf1f252b8a33c7d064b2eb"
+    },
+    "um.participations": {
+      "rows": 7,
+      "sha256": "52a76c4d6a97ff40fc58f5b1fb10833774bbd96312d4dacb12860e88934f9c1f"
+    },
+    "um.personalization_reasons": {
+      "rows": 18,
+      "sha256": "2ce62168f386c45c9b05b5d491641ab36a75414babb3b547d7f748e73ae85bc0"
+    },
+    "um.profile_transfers": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.profiles": {
+      "rows": 12,
+      "sha256": "36730fb19992b04b1aec2c445e165ed612d1fc63c5bd91a88bf3e0eef925e75a"
+    },
+    "um.project_sources": {
+      "rows": 5,
+      "sha256": "1ab3f44f857f2f97eb588595095177063794bec395c3ce585b9b7a4496ee1995"
+    },
+    "um.projects": {
+      "rows": 5,
+      "sha256": "ee8f0d051d9c687128df24e379a51e4cc4f8fdfddcba74996ac60acd650aff0d"
+    },
+    "um.questionnaire_answers": {
+      "rows": 1,
+      "sha256": "d3447dbaf1c15776b7f38f506641e499b0b837b4a0282f072d2dafe69bde5ecb"
+    },
+    "um.questionnaire_drafts": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "um.questionnaire_versions": {
+      "rows": 1,
+      "sha256": "8f0da4b12119a11c1ccf16b26703df0044d4974562577d50edf03ace2695ea1b"
+    },
+    "um.questionnaires": {
+      "rows": 1,
+      "sha256": "af5fc00510131a139e58ffce858c5d2cbc5ec4c14869b3201f8bd581c0197083"
+    },
+    "um.reader_records": {
+      "rows": 96,
+      "sha256": "96755c5ab62eb64ed4f9dec8fc865eb6acb88207997bc3ac466cbf6882615e1a"
+    },
+    "um.source_block_index": {
+      "rows": 682,
+      "sha256": "ca3c1c957062a50399a61953815ae43e06f569f0a4d3c125d9c35b7d9f07a312"
+    },
+    "um.source_pages": {
+      "rows": 26,
+      "sha256": "aa8dde4b11d592ab546dd1d59420ba0096c7f8bbe3772a89adbd9caaa747c372"
+    },
+    "um.source_revisions": {
+      "rows": 26,
+      "sha256": "40e832de680f0fbf6f3079e9c24463f8299d8d028a66601e97b3534e100ca4ca"
+    },
+    "um.sources": {
+      "rows": 14,
+      "sha256": "558b23727e2f526647ea10285188e04eeed6a4a514256cb21b95175f71faa15e"
+    },
+    "um.study_codes": {
+      "rows": 3,
+      "sha256": "f4b52a1b014e5231b43495078507bc2e6a580fcd62f2a4b9917da4be8e9e38a1"
+    },
+    "um.study_exchange_limits": {
+      "rows": 1,
+      "sha256": "484fb1e4e17e998816bbdec74fdc004c3520785c1d86eea0ce102e1d293a0771"
+    },
+    "um.study_operations": {
+      "rows": 96,
+      "sha256": "13118f05d5e9b55de8efd5511d7f88f6c247f06f1ff5b3e42c7510b1db00df94"
+    },
+    "um.study_sessions": {
+      "rows": 8,
+      "sha256": "c2272a816fec823a2c3844607662c411f57ba10e6e14e33e9e6e9873ed9c1fdb"
+    },
+    "um.submissions": {
+      "rows": 4,
+      "sha256": "8c3663c9311dd79daaff84ae29c7ad15c7d6aa060c9c27a4dbd4ab41b5bafed5"
+    },
+    "um.unit_parameters": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "unrelated_fixture.notes": {
+      "rows": 1,
+      "sha256": "cec5e8fbd12d977b1c8a5f1a0f2b1e8d02989fbc32bd3b453aba2525648134a7"
+    }
+  },
+  "allRestoredRowsEqual": true,
+  "otherSchemaMetadataSHA256": "73eff2d149cad1dcda950966a48edfd4ba9ef600c17278e838c023ad9c16df1a",
+  "checks": [
+    "legacy provenance explicitly unknown",
+    "old read receipts revision zero",
+    "invitation secrets removed from receipts",
+    "both persisted prompt hashes match body"
+  ],
+  "artifactHashes": {
+    "candidate-local.dump": "a3009fdff56ed5fcddbbbaf85d98d8879979f9e96d729a5d598c85e4b251fb7b",
+    "migrated.dump": "3c237bae7f85fb1b3f8eda8de2fb7c51153c78113ad28484a525699cd6182649",
+    "reconstructed-pre-v3.dump": "a3a51e900148cf2aaddb6cb33ef716ed2c7a6d84edcd0ad234d68d73239de492"
+  },
+  "remoteMutated": false
+}

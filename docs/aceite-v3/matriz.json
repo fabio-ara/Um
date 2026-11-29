@@ -1,7 +1,7 @@
 {
-  "titulo": "Um — matriz de resultados da candidata rigorosa v3",
-  "versao": "2026-11-28",
-  "natureza": "Resultados observados e bloqueios; camada/limites discriminados por teste, não homologação de produção.",
+  "titulo": "Um — matriz final da implementação rigorosa v3 publicada",
+  "versao": "2026-11-29",
+  "natureza": "Aceites executados nas camadas indicadas; promoção e verificações hospedadas separadas das provas locais.",
   "estados_validos": [
     "não executado",
     "aprovado",
@@ -62,11 +62,9 @@
     {
       "id": "D08",
       "titulo": "Perfis, diagnóstico e reaproveitamento de conhecimentos",
-      "avaliacao_atual": "Aceite pendente",
+      "avaliacao_atual": "Boa base",
       "avaliacao_alvo": "Boa base",
-      "pendencias": [
-        "PER-07"
-      ]
+      "pendencias": []
     },
     {
       "id": "D09",
@@ -78,11 +76,9 @@
     {
       "id": "D10",
       "titulo": "MCP, prompts e continuidade da autoria",
-      "avaliacao_atual": "Aceite pendente",
+      "avaliacao_atual": "Boa base",
       "avaliacao_alvo": "Boa base",
-      "pendencias": [
-        "MCP-09"
-      ]
+      "pendencias": []
     },
     {
       "id": "D11",
@@ -94,11 +90,9 @@
     {
       "id": "D12",
       "titulo": "Verificação integrada e entrega identificável",
-      "avaliacao_atual": "Aceite pendente",
+      "avaliacao_atual": "Boa base",
       "avaliacao_alvo": "Boa base",
-      "pendencias": [
-        "REL-05"
-      ]
+      "pendencias": []
     }
   ],
   "requisitos": [
@@ -137,7 +131,7 @@
         "docs/aceite-v3/evidencias/edge-runtime.json",
         "docs/aceite-v3/evidencias/transfer-browser.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-edge-local.ts",
         "tests/built-account.browser.ts",
@@ -181,7 +175,7 @@
         "docs/aceite-v3/evidencias/edge-runtime.json",
         "docs/aceite-v3/evidencias/transfer-browser.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-edge-local.ts",
         "tests/built-account.browser.ts",
@@ -224,7 +218,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/demo-contests.ts",
         "scripts/review-contest-pilots.ts",
@@ -269,7 +263,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-edge-local.ts",
         "scripts/prove-v3-migration.py",
@@ -305,7 +299,7 @@
         "docs/aceite-v3/evidencias/migration-run.log",
         "docs/aceite-v3/evidencias/migration.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-v3-migration.py"
       ]
@@ -341,7 +335,7 @@
         "docs/aceite-v3/evidencias/migration-run.log",
         "docs/aceite-v3/evidencias/migration.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-v3-migration.py",
         "tests/rigor-v3.integration.test.ts"
@@ -376,7 +370,7 @@
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/evidencias/transfer-prompts.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-log-canaries.ts"
       ]
@@ -412,7 +406,7 @@
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/evidencias/transfer-prompts.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-log-canaries.ts",
         "tests/rigor-v3.integration.test.ts"
@@ -448,7 +442,7 @@
         "docs/aceite-v3/evidencias/browser-full.log",
         "docs/aceite-v3/evidencias/renderer-regression.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-android-courses.ts",
         "tests/built-account.browser.ts"
@@ -482,7 +476,7 @@
         "docs/aceite-v3/evidencias/browser-pilots.json",
         "docs/aceite-v3/evidencias/pedagogy.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/built-account.browser.ts",
         "tests/first-access.browser.ts"
@@ -518,7 +512,7 @@
         "docs/aceite-v3/evidencias/pedagogy.json",
         "docs/aceite-v3/evidencias/transfer-browser.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/built-account.browser.ts",
         "tests/first-access.browser.ts"
@@ -554,7 +548,7 @@
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/evidencias/pedagogy.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/built-account.browser.ts",
         "tests/first-access.browser.ts"
@@ -592,7 +586,7 @@
         "docs/aceite-v3/evidencias/pedagogy.json",
         "docs/aceite-v3/evidencias/renderer-regression.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-android-courses.ts",
         "tests/built-account.browser.ts",
@@ -635,7 +629,7 @@
         "docs/aceite-v3/evidencias/pedagogy.json",
         "docs/aceite-v3/evidencias/transfer-prompts.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-android-courses.ts",
         "scripts/prove-log-canaries.ts",
@@ -670,7 +664,7 @@
         "docs/aceite-v3/evidencias/browser-pilots.json",
         "docs/aceite-v3/evidencias/renderer-regression.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/contest-demo.browser.ts",
         "tests/courses.browser.ts"
@@ -703,7 +697,7 @@
         "docs/aceite-v3/evidencias/browser-pilots.json",
         "docs/aceite-v3/evidencias/renderer-regression.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/contest-demo.browser.ts",
         "tests/courses.browser.ts"
@@ -735,7 +729,7 @@
         "docs/aceite-v3/evidencias/browser-pilots.json",
         "docs/aceite-v3/evidencias/renderer-regression.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/contest-demo.browser.ts",
         "tests/courses.browser.ts"
@@ -770,7 +764,7 @@
         "docs/aceite-v3/evidencias/renderer-regression.log",
         "docs/aceite-v3/evidencias/renderer.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-android-courses.ts",
         "tests/contest-demo.browser.ts",
@@ -806,7 +800,7 @@
         "docs/aceite-v3/evidencias/browser-pilots.json",
         "docs/aceite-v3/evidencias/renderer.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-android-courses.ts",
         "tests/contest-demo.browser.ts",
@@ -843,7 +837,7 @@
         "docs/aceite-v3/evidencias/browser-pilots.json",
         "docs/aceite-v3/evidencias/renderer.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-android-courses.ts",
         "tests/contest-demo.browser.ts",
@@ -880,7 +874,7 @@
         "docs/aceite-v3/evidencias/browser-pilots.json",
         "docs/aceite-v3/evidencias/renderer-regression.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-android-courses.ts",
         "tests/built-account.browser.ts",
@@ -914,7 +908,7 @@
         "docs/aceite-v3/evidencias/renderer-regression.log",
         "docs/aceite-v3/evidencias/renderer.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/course-renderer-v3.browser.ts"
       ]
@@ -1017,7 +1011,7 @@
         "docs/aceite-v3/evidencias/renderer-regression.log",
         "docs/aceite-v3/evidencias/renderer.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-android-courses.ts",
         "tests/contest-demo.browser.ts",
@@ -1057,7 +1051,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -1100,7 +1094,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -1145,7 +1139,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -1186,7 +1180,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -1226,7 +1220,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -1268,7 +1262,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -1309,7 +1303,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -1344,7 +1338,7 @@
         "docs/aceite-v3/evidencias/pedagogy.json",
         "docs/aceite-v3/pedagogia.md"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/pedagogy-v3.browser.ts",
         "tests/pedagogy-v3.integration.test.ts"
@@ -1380,7 +1374,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -1418,7 +1412,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -1456,7 +1450,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -1495,7 +1489,7 @@
         "docs/aceite-v3/evidencias/renderer-regression.log",
         "docs/aceite-v3/pedagogia.md"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/courses.browser.ts",
         "tests/pedagogy-v3.browser.ts",
@@ -1530,7 +1524,7 @@
         "docs/aceite-v3/evidencias/atomic-history.log",
         "docs/aceite-v3/evidencias/browser-pilots.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/courses.browser.ts",
         "tests/rigor-v3.integration.test.ts"
@@ -1563,7 +1557,7 @@
         "docs/aceite-v3/evidencias/atomic-history.log",
         "docs/aceite-v3/evidencias/browser-pilots.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/courses.browser.ts",
         "tests/rigor-v3.integration.test.ts"
@@ -1596,7 +1590,7 @@
         "docs/aceite-v3/evidencias/atomic-history.log",
         "docs/aceite-v3/evidencias/renderer-regression.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/courses.browser.ts",
         "tests/rigor-v3.integration.test.ts"
@@ -1629,7 +1623,7 @@
         "docs/aceite-v3/evidencias/atomic-history.log",
         "docs/aceite-v3/evidencias/renderer-regression.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/courses.browser.ts",
         "tests/rigor-v3.integration.test.ts"
@@ -1664,7 +1658,7 @@
         "docs/aceite-v3/evidencias/browser-pilots.json",
         "docs/aceite-v3/evidencias/integration-candidate-final.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/courses.browser.ts",
         "tests/rigor-v3.integration.test.ts"
@@ -1697,7 +1691,7 @@
         "docs/aceite-v3/evidencias/atomic-history.log",
         "docs/aceite-v3/evidencias/integration-candidate-final.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/rigor-v3.integration.test.ts"
       ]
@@ -1732,7 +1726,7 @@
         "docs/aceite-v3/evidencias/independent-review.log",
         "docs/aceite-v3/evidencias/integration-candidate-final.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/rigor-v3.integration.test.ts"
       ]
@@ -1766,7 +1760,7 @@
         "docs/aceite-v3/pedagogia.md",
         "docs/aceite-v3/pilotos/context.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/courses.integration.test.ts"
       ]
@@ -1805,7 +1799,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -1842,7 +1836,7 @@
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/evidencias/transfer-prompts.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-log-canaries.ts"
       ]
@@ -1875,7 +1869,7 @@
         "docs/aceite-v3/evidencias/browser-full.log",
         "docs/aceite-v3/evidencias/integration-candidate-final.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/course-questionnaire.browser.ts",
         "tests/questionnaires.integration.test.ts"
@@ -1910,7 +1904,7 @@
         "docs/aceite-v3/evidencias/browser-full.log",
         "docs/aceite-v3/evidencias/integration-candidate-final.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/built-account.browser.ts",
         "tests/course-questionnaire.browser.ts",
@@ -1928,7 +1922,7 @@
       ],
       "obrigatorio": true,
       "critico": true,
-      "estado": "bloqueado",
+      "estado": "aprovado",
       "arquivos": [
         "src/profiles.ts",
         "src/questionnaires.ts",
@@ -1942,9 +1936,11 @@
         "tests/course-questionnaire.browser.ts"
       ],
       "evidencias_execucao": [
-        "docs/aceite-v3/host.json"
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/evidencias/producao/t08-host.json",
+        "docs/aceite-v3/evidencias/producao/t08-app.json"
       ],
-      "observacao_aceite": "Questionário de uma pergunta preparado e publicado em perfil sintético próprio. Aguarda resposta humana solicitada nesta conversa. Nenhuma submissão foi inventada. Ainda registrar no Chat e conferir ausência de duplicata no app.",
+      "observacao_aceite": "Resposta humana real Situações do cotidiano registrada pelo MCP no titular sintético: holder_chat, revisão1, recibo lido de volta. Chrome390 confirma ausência de duplicata antes/depois de recarregar.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -1975,7 +1971,7 @@
         "docs/aceite-v3/evidencias/browser-full.log",
         "docs/aceite-v3/evidencias/integration-candidate-final.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -2005,7 +2001,7 @@
         "docs/aceite-v3/evidencias/browser-full.log",
         "docs/aceite-v3/evidencias/transfer-browser.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -2025,7 +2021,8 @@
         "src/study-access.ts",
         "src/db.ts",
         "src/web/code-session.ts",
-        "supabase/migrations/20261127230231_individual_courses.sql"
+        "supabase/migrations/20261127230231_individual_courses.sql",
+        "src/study-rate-limit.ts"
       ],
       "testes_existentes": [
         "tests/courses.integration.test.ts",
@@ -2035,12 +2032,16 @@
       "evidencias_execucao": [
         "docs/aceite-v3/evidencias/independent-review.log",
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
-        "docs/aceite-v3/evidencias/transfer-prompts.log"
+        "docs/aceite-v3/evidencias/transfer-prompts.log",
+        "docs/aceite-v3/evidencias/producao/source-limit-final.log",
+        "docs/aceite-v3/evidencias/producao/hosted-v10-ingress-verdict.json",
+        "docs/aceite-v3/evidencias/producao/hosted-v10-request-proof.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/rigor-v3.integration.test.ts",
-        "tests/transfer-v3.integration.test.ts"
+        "tests/transfer-v3.integration.test.ts",
+        "tests/study-rate-limit.integration.test.ts"
       ]
     },
     {
@@ -2073,7 +2074,7 @@
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/evidencias/renderer-regression.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/rigor-v3.integration.test.ts"
       ]
@@ -2105,7 +2106,7 @@
         "docs/aceite-v3/evidencias/transfer-browser.log",
         "docs/aceite-v3/evidencias/transfer.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/transfer-v3.browser.ts"
       ]
@@ -2139,7 +2140,7 @@
         "docs/aceite-v3/evidencias/transfer-prompts.log",
         "docs/aceite-v3/evidencias/transfer.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/transfer-v3.browser.ts",
         "tests/transfer-v3.integration.test.ts"
@@ -2290,7 +2291,7 @@
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/evidencias/mcp-sessoes.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/demo-contests.ts",
         "scripts/local-mcp-client.ts",
@@ -2397,7 +2398,7 @@
         "docs/aceite-v3/evidencias/transfer-prompts.log",
         "docs/aceite-v3/pilotos/context.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/transfer-v3.integration.test.ts"
       ]
@@ -2434,7 +2435,7 @@
         "docs/aceite-v3/evidencias/transfer-prompts.log",
         "docs/aceite-v3/pilotos/context.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/rigor-v3.integration.test.ts",
         "tests/transfer-v3.integration.test.ts"
@@ -2451,7 +2452,7 @@
       ],
       "obrigatorio": true,
       "critico": true,
-      "estado": "bloqueado",
+      "estado": "aprovado",
       "arquivos": [
         "src/mcp.ts",
         "src/service.ts",
@@ -2466,9 +2467,14 @@
         "tests/courses.integration.test.ts"
       ],
       "evidencias_execucao": [
-        "docs/aceite-v3/host.json"
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/evidencias/hosted-current.json",
+        "docs/aceite-v3/evidencias/producao/temporary-plugin-removal.json",
+        "docs/aceite-v3/evidencias/producao/canonical-chat-ui.txt",
+        "docs/aceite-v3/evidencias/producao/canonical-work-ui.txt",
+        "docs/aceite-v3/evidencias/producao/canonical-capabilities-v10.json"
       ],
-      "observacao_aceite": "Inventário identifica um único registro normal Um e o temporário criado para este ensaio. Duplicata histórica não encontrada; nenhuma remoção por nome. Normal segue Edgev8/contratoNov1. Falta implantação autorizada da candidata no canônico, desconexão do temporário por ID e nova sessão funcional.",
+      "observacao_aceite": "Único Um normal canônico atualizado para122tarefas, Edgev10. Registro temporário identificado e desinstalado após autorização exata; túnel encerrado. Novas conversas Chat e Work chamaram capabilities/course_prompt_get. Histórico de segundo Um não encontrado, sem remoção por nome.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -2508,7 +2514,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -2545,7 +2551,7 @@
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/evidencias/pedagogy.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/rigor-v3.integration.test.ts"
       ]
@@ -2579,7 +2585,7 @@
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/pilotos/edition-1/inspection-blocked-0.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/rigor-v3.integration.test.ts"
       ]
@@ -2619,7 +2625,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts",
@@ -2656,7 +2662,7 @@
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/pilotos/edition-1/inspection-blocked-0.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/rigor-v3.integration.test.ts"
       ]
@@ -2688,7 +2694,7 @@
       "evidencias_execucao": [
         "docs/aceite-v3/evidencias/atomic-history.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "tests/rigor-v3.integration.test.ts"
       ]
@@ -2723,7 +2729,7 @@
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
         "docs/aceite-v3/evidencias/mcp-sessoes.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/demo-contests.ts",
         "scripts/local-mcp-client.ts",
@@ -2759,7 +2765,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/contest-demo.browser.ts"
@@ -2799,7 +2805,7 @@
         "docs/aceite-v3/pilotos/read-1.json",
         "docs/aceite-v3/pilotos/read-2.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/review-contest-pilots.ts",
         "tests/built-account.browser.ts",
@@ -2839,7 +2845,7 @@
         "docs/aceite-v3/evidencias/browser-pilots.json",
         "docs/aceite-v3/evidencias/transfer-browser.log"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-android-courses.ts",
         "tests/built-account.browser.ts",
@@ -2878,9 +2884,10 @@
         "docs/aceite-v3/evidencias/contrato-mcp-local.json",
         "docs/aceite-v3/evidencias/edge-runtime.json",
         "docs/aceite-v3/evidencias/integration-candidate-final.log",
-        "docs/aceite-v3/evidencias/typecheck-delivery.log"
+        "docs/aceite-v3/evidencias/typecheck-delivery.log",
+        "docs/aceite-v3/evidencias/producao/W21-evidence-review.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": [
         "scripts/prove-edge-local.ts"
       ]
@@ -2896,7 +2903,7 @@
       ],
       "obrigatorio": true,
       "critico": true,
-      "estado": "bloqueado",
+      "estado": "aprovado",
       "arquivos": [
         "scripts/demo-contests.ts",
         "tests/contest-demo.browser.ts",
@@ -2910,9 +2917,14 @@
       "evidencias_execucao": [
         "docs/aceite-v3/evidencias/modelos.json",
         "docs/aceite-v3/host.json",
-        "docs/aceite-v3/mudancas.md"
+        "docs/aceite-v3/mudancas.md",
+        "docs/aceite-v3/RELATORIO_FINAL_MODELO.md",
+        "docs/aceite-v3/evidencias/producao/independent-final-reviews.json",
+        "docs/aceite-v3/evidencias/producao/edge-v10-readback.json",
+        "docs/aceite-v3/evidencias/producao/release-artifacts.json",
+        "docs/aceite-v3/evidencias/producao/W21-evidence-review.json"
       ],
-      "observacao_aceite": "Revisões independentes W0–W16 e confronto root registrados; configuração real dos modelos comprovada com divergência W4 explicitada e revista por W6. T08 e T45 ainda impedem aceite integral. Nenhuma nota Boa base atribuída às dimensões afetadas.",
+      "observacao_aceite": "Revisões independentes W0–W20 e confronto do coordenador; achados de expiração, limite, migração e identidade corrigidos. T08/T45 concluídos. Modelos reais conferidos por contextos; divergência histórica W4 permanece explicitada. Relatório/matriz/artefatos verificados separadamente.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -2949,7 +2961,7 @@
         "docs/aceite-v3/host.json",
         "docs/aceite-v3/mudancas.md"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": []
     },
     {
@@ -2984,9 +2996,10 @@
         "docs/aceite-v3/evidencias/modelos.json",
         "docs/aceite-v3/evidencias/typecheck-delivery.log",
         "docs/aceite-v3/host.json",
-        "docs/aceite-v3/mudancas.md"
+        "docs/aceite-v3/mudancas.md",
+        "docs/aceite-v3/evidencias/producao/W21-evidence-review.json"
       ],
-      "observacao_aceite": "Avaliação do requisito específico: os subitens de áudio assistivo/cliente real permanecem bloqueados nos requisitos correspondentes; um teste composto bloqueado não invalida provas de outros subitens.",
+      "observacao_aceite": "Aceite específico confrontado com os testes relacionados e suas evidências. Limites de camada e identidade permanecem explícitos; não se infere prova hospedada de uma prova local.",
       "testes_adicionados_ou_ampliados": []
     }
   ],
@@ -3012,7 +3025,10 @@
       "artefatos": [
         "docs/aceite-v3/candidata.json",
         "docs/aceite-v3/evidencias/contrato-mcp-local.json",
-        "docs/aceite-v3/evidencias/edge-runtime.json"
+        "docs/aceite-v3/evidencias/edge-runtime.json",
+        "docs/aceite-v3/evidencias/producao/migration-final.json",
+        "docs/aceite-v3/evidencias/producao/rehearsal-receipt.json",
+        "docs/aceite-v3/evidencias/producao/migrations-hosted.json"
       ],
       "observacoes": "Um original; estudo servido por API/IndexedDB, sem gerador. Identidades históricas e candidata separadas.",
       "requisitos": [
@@ -3024,7 +3040,7 @@
       "provas_executaveis": [
         "scripts/prove-edge-local.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T02",
@@ -3057,7 +3073,7 @@
         "tests/contest-demo.browser.ts",
         "scripts/demo-contests.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T03",
@@ -3087,7 +3103,7 @@
         "PER-01"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T04",
@@ -3121,7 +3137,7 @@
       "provas_executaveis": [
         "tests/courses.integration.test.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T05",
@@ -3149,7 +3165,7 @@
         "PER-04"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T06",
@@ -3182,7 +3198,7 @@
         "tests/questionnaires.integration.test.ts",
         "tests/course-questionnaire.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T07",
@@ -3213,7 +3229,7 @@
         "tests/course-questionnaire.browser.ts",
         "tests/built-account.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T08",
@@ -3230,18 +3246,20 @@
         "submissão lida de volta"
       ],
       "obrigatorio": true,
-      "estado": "bloqueado",
+      "estado": "aprovado",
       "commit": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
-      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "ambiente": "Cliente MCP real contra backend C4 sintético local; Chrome390 no aplicativo de teste. A resposta humana não é uma submissão de aluno em produção.",
       "artefatos": [
-        "docs/aceite-v3/host.json"
+        "docs/aceite-v3/host.json",
+        "docs/aceite-v3/evidencias/producao/t08-host.json",
+        "docs/aceite-v3/evidencias/producao/t08-app.json"
       ],
-      "observacoes": "Questionário de uma pergunta preparado e publicado em perfil sintético próprio. Aguarda resposta humana solicitada nesta conversa. Nenhuma submissão foi inventada. Ainda registrar no Chat e conferir ausência de duplicata no app.",
+      "observacoes": "Resposta humana real Situações do cotidiano registrada pelo MCP no titular sintético: holder_chat, revisão1, recibo lido de volta. Chrome390 confirma ausência de duplicata antes/depois de recarregar.",
       "requisitos": [
         "PER-07"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T09",
@@ -3270,7 +3288,7 @@
         "PER-08"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T10",
@@ -3300,7 +3318,7 @@
         "ACE-01"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T11",
@@ -3319,20 +3337,24 @@
       ],
       "obrigatorio": true,
       "estado": "aprovado",
-      "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
-      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "commit": "fa57ff8999addade6c85c0ece7476982bf2eea7d",
+      "ambiente": "Camada local real e endpoint/host publicados; ver artefatos para o alcance exato",
       "artefatos": [
         "docs/aceite-v3/evidencias/transfer-prompts.log",
-        "docs/aceite-v3/evidencias/integration-candidate-final.log"
+        "docs/aceite-v3/evidencias/integration-candidate-final.log",
+        "docs/aceite-v3/evidencias/producao/source-limit-final.log",
+        "docs/aceite-v3/evidencias/producao/hosted-v10-ingress-verdict.json",
+        "docs/aceite-v3/evidencias/producao/hosted-v10-request-proof.json"
       ],
-      "observacoes": "Códigos expirado/inválido/revogado; segredo fora da listagem/recibo. Limitador SQL real: 61 tentativas e rejeição posterior de código válido em transação local revertida.",
+      "observacoes": "Limites separados: 60 por código válido/minuto e60 por origem/minuto UTC. Código inválido não consome outro código. SQL concorrente, rejeição sem reescrever linha, cache limitado, expiração, IPv4/IPv6 e HTTP Node reais passaram. Na produção, gateway rejeita CF forjado, XFF não divide a origem, código legítimo200 e administração403.",
       "requisitos": [
         "ACE-02"
       ],
       "provas_executaveis": [
-        "tests/transfer-v3.integration.test.ts"
+        "tests/transfer-v3.integration.test.ts",
+        "tests/study-rate-limit.integration.test.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T12",
@@ -3368,7 +3390,7 @@
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T13",
@@ -3401,7 +3423,7 @@
       "provas_executaveis": [
         "tests/transfer-v3.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T14",
@@ -3433,7 +3455,7 @@
         "ACE-03"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T15",
@@ -3463,7 +3485,7 @@
       "provas_executaveis": [
         "tests/transfer-v3.integration.test.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T16",
@@ -3500,7 +3522,7 @@
         "tests/built-account.browser.ts",
         "tests/first-access.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T17",
@@ -3533,7 +3555,7 @@
         "tests/courses.browser.ts",
         "tests/contest-demo.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T18",
@@ -3569,7 +3591,7 @@
         "tests/courses.browser.ts",
         "tests/contest-demo.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T19",
@@ -3598,7 +3620,7 @@
       "provas_executaveis": [
         "tests/contest-demo.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T20",
@@ -3634,7 +3656,7 @@
         "tests/course-renderer-v3.browser.ts",
         "scripts/prove-android-courses.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T21",
@@ -3666,7 +3688,7 @@
       "provas_executaveis": [
         "tests/course-renderer-v3.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T22",
@@ -3707,7 +3729,7 @@
         "tests/courses.browser.ts",
         "tests/course-renderer-v3.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T23",
@@ -3740,7 +3762,7 @@
         "REN-02"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T24",
@@ -3780,7 +3802,7 @@
         "tests/pedagogy-v3.integration.test.ts",
         "scripts/review-contest-pilots.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T25",
@@ -3811,7 +3833,7 @@
         "ATV-05"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T26",
@@ -3849,7 +3871,7 @@
         "tests/pedagogy-v3.integration.test.ts",
         "tests/pedagogy-v3.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T27",
@@ -3884,7 +3906,7 @@
         "tests/rigor-v3.integration.test.ts",
         "tests/courses.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T28",
@@ -3918,7 +3940,7 @@
         "tests/rigor-v3.integration.test.ts",
         "tests/courses.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T29",
@@ -3950,7 +3972,7 @@
         "AUT-02"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T30",
@@ -3972,16 +3994,17 @@
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
         "docs/aceite-v3/evidencias/contrato-mcp-local.json",
-        "docs/aceite-v3/pilotos/context.json"
+        "docs/aceite-v3/pilotos/context.json",
+        "docs/aceite-v3/evidencias/producao/canonical-capabilities-v10.json"
       ],
-      "observacoes": "Catálogo tipado descoberto via HTTP/OAuth/PKCE real local; capabilities/guidance v3. Não equivale ao catálogo histórico ainda exposto no host Chat/Work.",
+      "observacoes": "Catálogo tipado descoberto via HTTP/OAuth/PKCE real local; capabilities/guidance v3. Contrato de122 tarefas também descoberto no cliente Chat/Work e, após a promoção, no conector canônico; ver T40/T45.",
       "requisitos": [
         "MCP-01",
         "MCP-03",
         "MCP-06"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T31",
@@ -4018,7 +4041,7 @@
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T32",
@@ -4051,7 +4074,7 @@
       "provas_executaveis": [
         "tests/transfer-v3.integration.test.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T33",
@@ -4073,9 +4096,11 @@
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
         "docs/aceite-v3/evidencias/mcp-sessoes.json",
-        "docs/aceite-v3/evidencias/integration-candidate-final.log"
+        "docs/aceite-v3/evidencias/integration-candidate-final.log",
+        "docs/aceite-v3/evidencias/chat-resume-publication.txt",
+        "docs/aceite-v3/evidencias/work-resume-publication.txt"
       ],
-      "observacoes": "Processos/sessões OAuth novos retomam lotes e revisão paginada; recibos repetidos sem segunda publicação. Nova conversa Chat continua exclusivamente bloqueada em T40.",
+      "observacoes": "Processos/sessões OAuth novos retomam lotes e revisão paginada; recibos repetidos sem segunda publicação. Retomada em nova conversa real Chat/Work foi executada separadamente em T40, com31 telas por perfil e correção antes de publicar.",
       "requisitos": [
         "MCP-03",
         "MCP-04",
@@ -4085,7 +4110,7 @@
         "scripts/local-mcp-client.ts",
         "scripts/demo-contests.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T34",
@@ -4117,7 +4142,7 @@
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T35",
@@ -4149,7 +4174,7 @@
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T36",
@@ -4184,7 +4209,7 @@
       "provas_executaveis": [
         "tests/rigor-v3.integration.test.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T37",
@@ -4219,7 +4244,7 @@
         "scripts/prove-android-courses.ts",
         "tests/built-account.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T38",
@@ -4256,7 +4281,7 @@
       "provas_executaveis": [
         "scripts/prove-log-canaries.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T39",
@@ -4290,7 +4315,7 @@
       "provas_executaveis": [
         "scripts/prove-v3-migration.py"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T40",
@@ -4314,7 +4339,8 @@
         "docs/aceite-v3/host.json",
         "docs/aceite-v3/evidencias/host-receipts.json",
         "docs/aceite-v3/evidencias/chat-resume-publication.txt",
-        "docs/aceite-v3/evidencias/work-resume-publication.txt"
+        "docs/aceite-v3/evidencias/work-resume-publication.txt",
+        "docs/aceite-v3/evidencias/producao/attachment-byte-identity.json"
       ],
       "observacoes": "Chat obrigatório e Work disponível executados separadamente: contrato122tarefas, OAuth, arquivo oficial com SHA idêntico, conteúdo recuperado, recibos, revisão integral31telas por perfil, interrupção e nova conversa, fonte/âncoras corrigidas e publicação local. Nenhuma homologação de produção por analogia.",
       "requisitos": [
@@ -4328,22 +4354,26 @@
         {
           "modo": "Chat",
           "obrigatoriedade": "obrigatória",
-          "estado": "bloqueado",
+          "estado": "aprovado",
           "evidencias": [
-            "docs/aceite-v3/host.json"
+            "docs/aceite-v3/host.json",
+            "docs/aceite-v3/evidencias/host-receipts.json",
+            "docs/aceite-v3/evidencias/chat-resume-publication.txt"
           ]
         },
         {
           "modo": "Work",
           "obrigatoriedade": "obrigatória se disponível; ausência deve ser registrada sem homologação",
-          "estado": "bloqueado",
+          "estado": "aprovado",
           "evidencias": [
-            "docs/aceite-v3/host.json"
+            "docs/aceite-v3/host.json",
+            "docs/aceite-v3/evidencias/host-receipts.json",
+            "docs/aceite-v3/evidencias/work-resume-publication.txt"
           ]
         }
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T41",
@@ -4396,7 +4426,7 @@
         "tests/contest-demo.browser.ts",
         "scripts/review-contest-pilots.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T42",
@@ -4415,7 +4445,7 @@
       ],
       "obrigatorio": true,
       "estado": "aprovado",
-      "commit": "995edd5db14f3be8fa52c2288e2c9c0f2341789c",
+      "commit": "fa57ff8999addade6c85c0ece7476982bf2eea7d",
       "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
       "artefatos": [
         "docs/aceite-v3/candidata.json",
@@ -4423,16 +4453,30 @@
         "docs/aceite-v3/evidencias/browser-full.log",
         "docs/aceite-v3/evidencias/browser-built-candidate.log",
         "docs/aceite-v3/evidencias/browser-built-account.log",
-        "docs/aceite-v3/evidencias/typecheck-delivery.log"
+        "docs/aceite-v3/evidencias/typecheck-delivery.log",
+        "docs/aceite-v3/evidencias/producao/migration-final.json",
+        "docs/aceite-v3/evidencias/producao/rehearsal-receipt.json",
+        "docs/aceite-v3/evidencias/producao/migrations-hosted.json",
+        "docs/aceite-v3/evidencias/producao/main-ci-final.json",
+        "docs/aceite-v3/evidencias/producao/component-delta.json",
+        "docs/aceite-v3/evidencias/producao/source-limit-final.log",
+        "docs/aceite-v3/evidencias/producao/access-availability-integrated.log",
+        "docs/aceite-v3/evidencias/producao/access-availability-concurrency.log",
+        "docs/aceite-v3/evidencias/producao/hosted-v10-browser-smoke.json",
+        "docs/aceite-v3/evidencias/producao/edge-v10-readback.json"
       ],
-      "observacoes": "C1 limpo identificado nos três artefatos; 99/99 integração, zero skips. Chrome dev39/39; build11/13, duas falhas de harness /src preservadas, provas equivalentes build2/2. Alterações documentadas em mudancas.md.",
+      "observacoes": "Gate final composto: CI fa57ff8 passou, integração focal de disponibilidade16+4 e origem8/8, migração final, bytes v10 e Chrome hospedado aprovados. A suíte99/99 C4 e pilotos C6 são provas históricas conservadas, com delta explícito e novas regressões sobre cada alteração; não são declaradas reexecutadas em fa57ff8. Web/APK a456652 não mudaram no delta fa57ff8, conferido por gitdiff e artefatos.",
       "requisitos": [
         "REL-04",
         "REL-06",
         "REL-07"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas.",
+      "identidades_componente": {
+        "web_android": "a456652597fc278810953527fe3ef35a00e981ef",
+        "backend": "fa57ff8999addade6c85c0ece7476982bf2eea7d"
+      }
     },
     {
       "id": "T43",
@@ -4459,7 +4503,9 @@
         "docs/aceite-v3/evidencias/browser-pilots.json",
         "docs/aceite-v3/evidencias/transfer-browser.log",
         "docs/aceite-v3/evidencias/dispose-after.log",
-        "docs/aceite-v3/evidencias/lifecycle-built-browser.log"
+        "docs/aceite-v3/evidencias/lifecycle-built-browser.log",
+        "docs/aceite-v3/evidencias/producao/hosted-browser-proof.json",
+        "docs/aceite-v3/evidencias/producao/hosted-v10-browser-smoke.json"
       ],
       "observacoes": "Chrome real com backend/Auth/PostgreSQL local: entrada, perfis, formulário, cursos, fontes, erro, revisão, marcas, transferência e retomada.",
       "requisitos": [
@@ -4473,7 +4519,7 @@
         "tests/contest-demo.browser.ts",
         "tests/transfer-v3.browser.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T44",
@@ -4498,7 +4544,9 @@
         "docs/aceite-v3/evidencias/android-runtime.json",
         "docs/aceite-v3/evidencias/focus-android-build.log",
         "docs/aceite-v3/evidencias/android-runtime-final.json",
-        "docs/aceite-v3/evidencias/lifecycle-android-runtime.log"
+        "docs/aceite-v3/evidencias/lifecycle-android-runtime.log",
+        "docs/aceite-v3/evidencias/producao/hosted-android-proof.json",
+        "docs/aceite-v3/evidencias/producao/android-artifact.json"
       ],
       "observacoes": "APK C6 limpo instalado; código/índice/fontes/abas/atividade/fonte200/teclado/back/retomada; tentativa offline27 após26 anteriores, sem duplicação; marca preservada. Zero exceções WebView. Fala TalkBack específica é evidênciaC3 com mesmo foco/texto/renderer. Preferências e fonte restauradas.",
       "requisitos": [
@@ -4508,7 +4556,7 @@
       "provas_executaveis": [
         "scripts/prove-android-courses.ts"
       ],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T45",
@@ -4526,19 +4574,23 @@
         "nova sessão com somente a integração Um canônica para uso normal"
       ],
       "obrigatorio": true,
-      "estado": "bloqueado",
-      "commit": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7",
-      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "estado": "aprovado",
+      "commit": "fa57ff8999addade6c85c0ece7476982bf2eea7d",
+      "ambiente": "Camada local real e endpoint/host publicados; ver artefatos para o alcance exato",
       "artefatos": [
         "docs/aceite-v3/host.json",
-        "docs/aceite-v3/evidencias/hosted-current.json"
+        "docs/aceite-v3/evidencias/hosted-current.json",
+        "docs/aceite-v3/evidencias/producao/temporary-plugin-removal.json",
+        "docs/aceite-v3/evidencias/producao/canonical-chat-ui.txt",
+        "docs/aceite-v3/evidencias/producao/canonical-work-ui.txt",
+        "docs/aceite-v3/evidencias/producao/canonical-capabilities-v10.json"
       ],
-      "observacoes": "Inventário identifica um único registro normal Um e o temporário criado para este ensaio. Duplicata histórica não encontrada; nenhuma remoção por nome. Normal segue Edgev8/contratoNov1. Falta implantação autorizada da candidata no canônico, desconexão do temporário por ID e nova sessão funcional.",
+      "observacoes": "Único Um normal canônico atualizado para122tarefas, Edgev10. Registro temporário identificado e desinstalado após autorização exata; túnel encerrado. Novas conversas Chat e Work chamaram capabilities/course_prompt_get. Histórico de segundo Um não encontrado, sem remoção por nome.",
       "requisitos": [
         "MCP-09"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     },
     {
       "id": "T46",
@@ -4554,43 +4606,48 @@
         "registro real de delegação/modelos"
       ],
       "obrigatorio": true,
-      "estado": "bloqueado",
-      "commit": "0af817548036e6a981888a7b5e8f52208c85706d",
-      "ambiente": "Candidata local: PostgreSQL17/Auth/Storage, Chrome real, emulador API35; canal MCP indicado separadamente",
+      "estado": "aprovado",
+      "commit": "fa57ff8999addade6c85c0ece7476982bf2eea7d",
+      "ambiente": "Camada local real e endpoint/host publicados; ver artefatos para o alcance exato",
       "artefatos": [
         "docs/aceite-v3/evidencias/modelos.json",
         "docs/aceite-v3/host.json",
-        "docs/aceite-v3/RELATORIO_FINAL_MODELO.md"
+        "docs/aceite-v3/RELATORIO_FINAL_MODELO.md",
+        "docs/aceite-v3/evidencias/producao/independent-final-reviews.json",
+        "docs/aceite-v3/evidencias/producao/edge-v10-readback.json",
+        "docs/aceite-v3/evidencias/producao/release-artifacts.json",
+        "docs/aceite-v3/evidencias/producao/W21-evidence-review.json"
       ],
-      "observacoes": "Revisões independentes W0–W17 e confronto root registrados; configuração real dos modelos comprovada com divergência W4 explicitada e revista por W6. T08 e T45 ainda impedem aceite integral. Nenhuma nota Boa base atribuída às dimensões afetadas.",
+      "observacoes": "Revisões independentes W0–W21 e confronto do coordenador; achados de expiração, limite, migração e identidade corrigidos. T08/T45 concluídos. Modelos reais conferidos por contextos; divergência histórica W4 permanece explicitada. Relatório/matriz/artefatos verificados separadamente. Revisão probatória final corrigiu cronologia de relógios, referências privadas e vínculo de T42.",
       "requisitos": [
         "REL-05",
         "REL-06",
         "REL-07"
       ],
       "provas_executaveis": [],
-      "validade_candidata": "Provas originais preservadas por identidade. Backend C4 passou99/99 e não mudou. C6 web/APK corrige encerramento de sessão:9/9dev,4/4build,67telas no Chrome e APK instalado; fala TalkBackC3 continua vinculada ao mesmo foco/texto/renderer, sem alteração em C6."
+      "validade_candidata": "Identidade original preservada em cada prova. C4 integração99/99; C6 frontend completo. Promoção a456652 acrescenta correções de expiração/orçamento por código; fa57ff8 acrescenta orçamento por origem. Recortes novos8/8, migração e gatewayv10 verificados. Web/APK a456652 compilados com HTTPS e exercitados hospedados; não se rebatizam execuções antigas."
     }
   ],
   "candidato_base": "346028340bc4657965f5f195761159c902820b6b",
   "nota_mapeamento": "Arquivos e testes reais preservados; caminhos das novas regressões também descritos em mudancas.md. Nenhuma nota por média.",
-  "candidato_final": "0af817548036e6a981888a7b5e8f52208c85706d",
-  "atualizado": "2026-11-29T03:29:29.931163+00:00",
-  "candidato_web_android": "0af817548036e6a981888a7b5e8f52208c85706d",
+  "candidato_final": "fa57ff8999addade6c85c0ece7476982bf2eea7d",
+  "atualizado": "2026-11-29T13:15:10.352032+00:00",
+  "candidato_web_android": "a456652597fc278810953527fe3ef35a00e981ef",
   "candidato_fixtures": "93e788e4bb28472d79d03fc8fe44799e44e850b9",
   "resumo": {
     "testes": {
-      "aprovado": 43,
-      "bloqueado": 3
+      "aprovado": 46,
+      "reprovado": 0,
+      "bloqueado": 0,
+      "não executado": 0
     },
     "requisitos": {
-      "aprovado": 76,
-      "bloqueado": 3
+      "aprovado": 79,
+      "bloqueado": 0
     },
     "dimensoes": {
-      "Boa base": 9,
-      "Aceite pendente": 3
+      "Boa base": 12
     }
   },
-  "candidato_backend": "d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7"
+  "candidato_backend": "fa57ff8999addade6c85c0ece7476982bf2eea7d"
 }

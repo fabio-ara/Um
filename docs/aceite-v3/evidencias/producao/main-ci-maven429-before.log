@@ -1,0 +1,67 @@
+android-debug	Compile the isolated debug application	﻿2026-11-29T13:12:39.1146208Z ##[group]Run chmod +x gradlew
+android-debug	Compile the isolated debug application	2026-11-29T13:12:39.1146446Z [36;1mchmod +x gradlew[0m
+android-debug	Compile the isolated debug application	2026-11-29T13:12:39.1146675Z [36;1m./gradlew --no-daemon :app:assembleDebug[0m
+android-debug	Compile the isolated debug application	2026-11-29T13:12:39.1170675Z shell: /usr/bin/bash -e {0}
+android-debug	Compile the isolated debug application	2026-11-29T13:12:39.1170964Z env:
+android-debug	Compile the isolated debug application	2026-11-29T13:12:39.1171308Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+android-debug	Compile the isolated debug application	2026-11-29T13:12:39.1171769Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+android-debug	Compile the isolated debug application	2026-11-29T13:12:39.1172047Z   MAVEN_ARGS: -ntp
+android-debug	Compile the isolated debug application	2026-11-29T13:12:39.1172209Z ##[endgroup]
+android-debug	Compile the isolated debug application	2026-11-29T13:12:41.8156010Z Downloading https://services.gradle.org/distributions/gradle-9.3.1-bin.zip
+android-debug	Compile the isolated debug application	2026-11-29T13:12:43.8485607Z .............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+android-debug	Compile the isolated debug application	2026-11-29T13:12:44.9191791Z 
+android-debug	Compile the isolated debug application	2026-11-29T13:12:44.9192969Z Welcome to Gradle 9.3.1!
+android-debug	Compile the isolated debug application	2026-11-29T13:12:44.9193293Z 
+android-debug	Compile the isolated debug application	2026-11-29T13:12:44.9193925Z Here are the highlights of this release:
+android-debug	Compile the isolated debug application	2026-11-29T13:12:44.9199240Z  - Test reporting improvements
+android-debug	Compile the isolated debug application	2026-11-29T13:12:44.9199841Z  - Error and warning improvements
+android-debug	Compile the isolated debug application	2026-11-29T13:12:44.9200426Z  - Build authoring improvements
+android-debug	Compile the isolated debug application	2026-11-29T13:12:44.9200720Z 
+android-debug	Compile the isolated debug application	2026-11-29T13:12:44.9201147Z For more details see https://docs.gradle.org/9.3.1/release-notes.html
+android-debug	Compile the isolated debug application	2026-11-29T13:12:44.9201600Z 
+android-debug	Compile the isolated debug application	2026-11-29T13:12:45.0189462Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+android-debug	Compile the isolated debug application	2026-11-29T13:12:46.1187961Z Daemon will be stopped at the end of the build 
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2198279Z 
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2199788Z FAILURE: Build failed with an exception.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2200190Z 
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2200385Z * What went wrong:
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2200901Z A problem occurred configuring root project 'UmAndroid'.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2201523Z > Could not resolve all artifacts for configuration 'classpath'.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2202148Z    > Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.2.21.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2202635Z      Required by:
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2202997Z          buildscript of root project 'UmAndroid'
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2203496Z       > Repository MavenRepo is disabled due to earlier error below:
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2204401Z          > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2205243Z             > Could not get resource 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2206475Z                > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'. Received status code 429 from server: Too Many Requests
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2207383Z    > Could not resolve commons-io:commons-io:2.16.1.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2207823Z      Required by:
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2208651Z          buildscript of root project 'UmAndroid' > com.android.application:com.android.application.gradle.plugin:9.1.0 > com.android.tools.build:gradle:9.1.0
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2210438Z          buildscript of root project 'UmAndroid' > com.android.application:com.android.application.gradle.plugin:9.1.0 > com.android.tools.build:gradle:9.1.0 > androidx.databinding:databinding-compiler-common:9.1.0
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2211550Z       > Could not resolve commons-io:commons-io:2.16.1.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2212416Z          > Could not get resource 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2213658Z             > Could not GET 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'. Received status code 429 from server: Too Many Requests
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2214563Z    > Could not resolve org.ow2.asm:asm:9.9.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2215038Z      Required by:
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2215868Z          buildscript of root project 'UmAndroid' > com.android.application:com.android.application.gradle.plugin:9.1.0 > com.android.tools.build:gradle:9.1.0
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2217733Z          buildscript of root project 'UmAndroid' > com.android.application:com.android.application.gradle.plugin:9.1.0 > com.android.tools.build:gradle:9.1.0 > com.android.tools.lint:lint-typedef-remover:32.1.0
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2219636Z          buildscript of root project 'UmAndroid' > com.android.application:com.android.application.gradle.plugin:9.1.0 > com.android.tools.build:gradle:9.1.0 > com.android.tools.build:gradle-api:9.1.0
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2220599Z       > Could not resolve org.ow2.asm:asm:9.9.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2221230Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom'.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2222103Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom'. Received status code 429 from server: Too Many Requests
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2237814Z    > Could not resolve org.ow2.asm:asm-analysis:9.9.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2241806Z      Required by:
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2270155Z          buildscript of root project 'UmAndroid' > com.android.application:com.android.application.gradle.plugin:9.1.0 > com.android.tools.build:gradle:9.1.0
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2279743Z       > Could not resolve org.ow2.asm:asm-analysis:9.9.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2280486Z          > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.9/asm-analysis-9.9.pom'.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2281320Z             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.9/asm-analysis-9.9.pom'. Received status code 429 from server: Too Many Requests
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2281951Z > There are 47 more failures with identical causes.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2282313Z 
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2282468Z * Try:
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2282787Z > Run with --stacktrace option to get the stack trace.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2283188Z > Run with --info or --debug option to get more log output.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2283652Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2284073Z > Get more help at https://help.gradle.org.
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2284299Z 
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.2284463Z BUILD FAILED in 25s
+android-debug	Compile the isolated debug application	2026-11-29T13:13:06.4685584Z ##[error]Process completed with exit code 1.

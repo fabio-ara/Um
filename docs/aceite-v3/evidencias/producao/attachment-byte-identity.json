@@ -1,0 +1,13 @@
+{
+  "originalOfficialUpload": {
+    "bytes": 1195,
+    "sha256": "391bfb3665a89281597f92eafba1aaf437064f43cae7403c478e796a66b1e84e",
+    "file": "../anexo-oficial-um-candidata.txt"
+  },
+  "historicCheckoutCopy": {
+    "bytes": 1217,
+    "sha256": "beb1e050658a1041c06904704126d2f89915c6da584eddf453ed92c87781c152",
+    "file": "anexo-copia-crlf-historica.txt"
+  },
+  "explanation": "The submitted original uses LF. The previous evidence copy had CRLF; replacing only CRLF with LF reproduces the exact server hash. Original-byte file is now retained under -text gitattributes. No reimport or new host proof claimed."
+}

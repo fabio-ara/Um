@@ -1,15 +1,18 @@
 # Estado e verificação da entrega
 
-A candidata **0.3.0** está implementada no repositório e verificada localmente,
-sem implantação em produção. Web/APK: `0af817548036e6a981888a7b5e8f52208c85706d`;
-backend: `d904ef7ed6f9d1bc9957d723ba77d5b3c5fcc9e7`;
-base local preservada: `346028340bc4657965f5f195761159c902820b6b` (0.2.0).
-O [relatório corrente](docs/aceite-v3/RELATORIO_FINAL_MODELO.md) registra os
-contratos, migrações, 67 telas dos pilotos, 99 testes de integração/domínio e
-provas separadas de navegador, Android/TalkBack e clientes reais Chat e Work.
-São 43/46 aceites e 76/79 requisitos aprovados; T08/T45/T46 ainda impedem a
-homologação integral. O [relatório 0.2.0](docs/evolucao-concursos.md)
-e as evidências hospedadas abaixo são históricos; não homologam a candidata v3.
+**Um 0.3.0 publicado e verificado**, com 46/46 aceites, 79/79 requisitos e 12 dimensões
+Boa base. Web/APK: `a456652597fc278810953527fe3ef35a00e981ef`; backend:
+`fa57ff8999addade6c85c0ece7476982bf2eea7d`, Edge v10. Oito migrações aplicadas
+com backup/restauração e preservação comprovados. O conector normal foi atualizado
+e o temporário removido por ID; novas sessões Chat/Work foram verificadas.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) ·
+[APK assinado](https://github.com/fabio-ara/Um/releases/tag/v0.3.0) ·
+[Relatório e limites](docs/aceite-v3/RELATORIO_FINAL_MODELO.md).
+As provas separam integração local 99/99, recortes da promoção, 67 telas de pilotos,
+Chrome publicado, Android instalado e clientes MCP reais. O CI inicial de main
+recebeu 429 do Maven; a repetição do job afetado passou sem alteração do produto.
+Nenhuma pendência impeditiva permanece aberta. Os registros abaixo são históricos.
 
 ## Histórico até 0.1.2
 

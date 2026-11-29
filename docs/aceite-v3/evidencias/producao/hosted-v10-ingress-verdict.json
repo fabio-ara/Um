@@ -1,0 +1,19 @@
+{
+  "endpoint": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api",
+  "version": 10,
+  "observed": {
+    "ordinaryMalformedCode": 400,
+    "forgedCfConnectingIpFourAddresses": 403,
+    "rejectionLayer": "Cloudflare HTML: DNS points to prohibited IP",
+    "forgedXForwardedForAndXRealIp": 400,
+    "validSyntheticCode": 200,
+    "studySessionAdministration": 403,
+    "persistedDistinctSourceHashes": 1,
+    "persistedAttemptsBeforeFinalBrowser": 4,
+    "persistedAttemptsAfterFinalBrowser": 5,
+    "rawIpStoredOrExported": false
+  },
+  "passed": true,
+  "interpretation": "No public-path attempt selected a caller-controlled source bucket. The four CF-Connecting-IP injections were rejected by the gateway before the application; X-Forwarded-For/X-Real-IP did not split the persisted identity. The legitimate code and final Chrome journey succeeded. Local SQL/HTTP tests prove the 60/minute limit and concurrent last-slot behavior.",
+  "limits": "Observed canonical Supabase endpoint and this client path only. No claim of arbitrary future proxy/custom-domain behavior or distributed load test. The proof does not claim normalization of requests that the gateway rejected."
+}

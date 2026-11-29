@@ -1,29 +1,29 @@
 
-C:\Users\008031\Documents\Um>if "Windows_NT" == "Windows_NT" setlocal
+<host-user>\Documents\Um>if "Windows_NT" == "Windows_NT" setlocal
 
-C:\Users\008031\Documents\Um>set DIRNAME=C:\Users\008031\Documents\Um\android\ 
+<host-user>\Documents\Um>set DIRNAME=<host-user>\Documents\Um\android\ 
 
-C:\Users\008031\Documents\Um>if "C:\Users\008031\Documents\Um\android\" == "" set DIRNAME=. 
+<host-user>\Documents\Um>if "<host-user>\Documents\Um\android\" == "" set DIRNAME=. 
 
-C:\Users\008031\Documents\Um>set APP_BASE_NAME=gradlew 
+<host-user>\Documents\Um>set APP_BASE_NAME=gradlew 
 
-C:\Users\008031\Documents\Um>set APP_HOME=C:\Users\008031\Documents\Um\android\ 
+<host-user>\Documents\Um>set APP_HOME=<host-user>\Documents\Um\android\ 
 
-C:\Users\008031\Documents\Um>for %i in ("C:\Users\008031\Documents\Um\android\") do set APP_HOME=%~fi 
+<host-user>\Documents\Um>for %i in ("<host-user>\Documents\Um\android\") do set APP_HOME=%~fi 
 
-C:\Users\008031\Documents\Um>set APP_HOME=C:\Users\008031\Documents\Um\android\ 
+<host-user>\Documents\Um>set APP_HOME=<host-user>\Documents\Um\android\ 
 
-C:\Users\008031\Documents\Um>set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m" 
+<host-user>\Documents\Um>set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m" 
 
-C:\Users\008031\Documents\Um>if defined JAVA_HOME goto findJavaFromJavaHome 
+<host-user>\Documents\Um>if defined JAVA_HOME goto findJavaFromJavaHome 
 
-C:\Users\008031\Documents\Um>set JAVA_HOME=C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot 
+<host-user>\Documents\Um>set JAVA_HOME=C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot 
 
-C:\Users\008031\Documents\Um>set JAVA_EXE=C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot/bin/java.exe 
+<host-user>\Documents\Um>set JAVA_EXE=C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot/bin/java.exe 
 
-C:\Users\008031\Documents\Um>if exist "C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot/bin/java.exe" goto execute 
+<host-user>\Documents\Um>if exist "C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot/bin/java.exe" goto execute 
 
-C:\Users\008031\Documents\Um>"C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot/bin/java.exe" "-Xmx64m" "-Xms64m"   "-Dorg.gradle.appname=gradlew" -jar "C:\Users\008031\Documents\Um\android\\gradle\wrapper\gradle-wrapper.jar" -p android --no-daemon :app:assembleDebug 
+<host-user>\Documents\Um>"C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot/bin/java.exe" "-Xmx64m" "-Xms64m"   "-Dorg.gradle.appname=gradlew" -jar "<host-user>\Documents\Um\android\\gradle\wrapper\gradle-wrapper.jar" -p android --no-daemon :app:assembleDebug 
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 
@@ -92,6 +92,6 @@ BUILD SUCCESSFUL in 23s
 34 actionable tasks: 4 executed, 30 up-to-date
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.3.1/userguide/configuration_cache_enabling.html
 
-C:\Users\008031\Documents\Um>if 0 EQU 0 goto mainEnd 
+<host-user>\Documents\Um>if 0 EQU 0 goto mainEnd 
 
-C:\Users\008031\Documents\Um>if "Windows_NT" == "Windows_NT" endlocal
+<host-user>\Documents\Um>if "Windows_NT" == "Windows_NT" endlocal
