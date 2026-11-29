@@ -49,7 +49,13 @@ test('pilotos v3: leitura das 67 telas, dois perfis, retomada, fontes e geometri
    await expect(page.locator('.course-tab-name').filter({hasText:/^[123] · Consultas SQL$/})).toHaveCount(3);
    for(const width of [320,360,390,480,1280]){
     await page.setViewportSize({width,height:844});const base=await geometry(page);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`${dir}/tabs-${width}.png`});await act(page,'c-prev');stable(base,await geometry(page));
-    await page.locator('[data-action="c-source"]').first().click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');stable(base,await geometry(page));await page.screenshot({path:`${dir}/source-${width}.png`});
+    await page.locator('[data-action="c-source"]').first().click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');stable(base,await geometry(page));
+    await expect(page.locator('.course-content table')).toHaveCount(3);
+    await expect(page.locator('.course-content pre code')).toContainText('SELECT nome, instituicao');
+    await expect(page.locator('.course-content')).not.toContainText('"headers"');
+    await expect(page.locator('.course-content')).not.toContainText('sql-table');
+    proof.sourcePresentation={tables:3,sqlCode:true,technicalSerializationAbsent:true};
+    await page.screenshot({path:`${dir}/source-${width}.png`});
     await page.locator('.course-tab:has([aria-selected="true"]) [data-action="c-close"]').click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');await expect(page.getByRole('button',{name:'Tela anterior',exact:true})).toBeVisible();
     const selected=page.locator('.course-tab:has([aria-selected="true"])');const close=await selected.locator('[data-action="c-close"]').boundingBox(),strip=await page.locator('.course-tabs').boundingBox();expect(close!.x).toBeGreaterThanOrEqual(strip!.x-1);expect(close!.x+close!.width).toBeLessThanOrEqual(strip!.x+strip!.width+1);proof.geometry.push({width,base,after:await geometry(page)});await act(page,'c-next');
    }

@@ -25,7 +25,7 @@ try{
    const lessons=contestLessons(index);
    assert.equal(new Set(lessons.map(l=>l.key)).size,lessons.length);
    const references=sql?'https://www.postgresql.org/docs/19/tutorial-select.html ; https://www.postgresql.org/docs/19/functions-comparison.html':'https://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements ; https://openstax.org/books/contemporary-mathematics/pages/2-7-logical-arguments';
-   const sourceId=(await call('source_import',{operationId:uuid(),format:'structured',blocks:lessons.map(l=>({kind:'paragraph',locator:l.key,text:lessonSourceText(l),meta:{}})),metadata:meta(sql?'Notas originais · consultas SQL':`Notas originais · raciocínio lógico · ${index===0?'agenda e cotidiano':'programação'}`,references)})).result.sourceId;
+   const sourceId=(await call('source_import',{operationId:uuid(),format:'structured',blocks:lessons.map(l=>({kind:'paragraph',locator:'',text:lessonSourceText(l),meta:{lessonKey:l.key}})),metadata:meta(sql?'Notas originais · consultas SQL':`Notas originais · raciocínio lógico · ${index===0?'agenda e cotidiano':'programação'}`,references)})).result.sourceId;
    const sourceBlocks:any[]=[];for(let offset=0;;offset+=100){const page=await call('source_get',{sourceId,offset,limit:100});sourceBlocks.push(...page.blocks);if(page.blocks.length<100)break;}
    const courseId=(await call('course_create',{operationId:uuid(),profileId,title:sql?'Conhecimentos Específicos · consultas SQL':'Raciocínio Lógico',metadata:{contest:'CETESB 2026',role:'Analista de Tecnologia da Informação — Sistemas',discipline:sql?'Conhecimentos Específicos — Tecnologia da Informação (Sistemas)':'Raciocínio Lógico',notice:'Edital 01/2026',noticeVersion:'01/2026 + retificação 03/2026, conferidas em 28/11/2026',board:'FCC',sourceIds:[syllabus,sourceId]}})).result.courseId;
    const {screens,topics}=compilePilot(lessons,sourceId,1,sourceBlocks);
@@ -62,7 +62,7 @@ try{
    assert.ok(c.blockedInspectionId,'Registre os achados da leitura antes de corrigir.');
    const lessons=contestLessons(c.index),sourceId=c.correct[0].references[0].sourceId,sourceBlocks:any[]=[];let source:any;
    for(let offset=0;;offset+=100){source=await call('source_get',{sourceId,offset,limit:100});sourceBlocks.push(...source.blocks);if(source.blocks.length<100)break;}
-   const revisedBlocks=lessons.map(l=>({id:sourceBlocks.find(b=>b.locator===l.key||b.text.split('\n')[0]===l.key)?.id??uuid(),kind:'paragraph',locator:l.key,text:lessonSourceText(l),meta:{}}));
+   const revisedBlocks=lessons.map(l=>({id:sourceBlocks.find(b=>b.meta?.lessonKey===l.key||b.locator===l.key||b.text.split('\n')[0]===l.key)?.id??uuid(),kind:'paragraph',locator:'',text:lessonSourceText(l),meta:{lessonKey:l.key}}));
    const sourceRevision=(await call('source_revise',{operationId:uuid(),sourceId,expectedRevision:source.revision,blocks:revisedBlocks,reason:'Releitura integral: corrigir referências por prefixo, consolidar passagens completas e aprimorar aplicações/representações.'})).result.revision;
    const {screens,topics}=compilePilot(lessons,sourceId,sourceRevision,revisedBlocks,c);
    const plan={...c.plan,topics,requirements:c.plan.requirements.map((r:any,i:number)=>({...r,screenIds:lessons.flatMap((l,j)=>l.requirements.includes(i)?[screens[j].id]:[])}))};
