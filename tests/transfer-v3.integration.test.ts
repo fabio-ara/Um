@@ -7,6 +7,43 @@ import {transaction,operation} from '../src/db.ts';
 import {exchangeStudyCode,studyIdentity} from '../src/study-access.ts';
 const ctx=await localContext();after(ctx.close);
 
+test('transferência expirada libera nova solicitação sem reativar o aceite antigo',async()=>{
+ const owner=await ctx.account(),recipient=await ctx.accountSession(),f=await courseFixture(owner,false),{call}=f;
+ const request=async()=> (await call('transfer_request',{operationId:uuid(),profileId:f.profileId,expectedRevision:1,destinationEmail:recipient.credentials.email})).result.transferId;
+ const expired=await request();
+ await ctx.admin.query("update um.profile_transfers set expires_at=now()-interval '1 second' where id=$1",[expired]);
+ await assert.rejects(call('transfer_accept',{operationId:uuid(),transferId:expired,accept:true},recipient.identity),/Transferência indisponível/);
+ const concurrent=await Promise.allSettled([
+  call('transfer_accept',{operationId:uuid(),transferId:expired,accept:true},recipient.identity),request()
+ ]);
+ assert.equal(concurrent[0].status,'rejected');
+ if(concurrent[0].status==='rejected')assert.match(concurrent[0].reason.message,/Transferência indisponível/);
+ assert.equal(concurrent[1].status,'fulfilled');
+ const current=concurrent[1].status==='fulfilled'?concurrent[1].value:undefined;assert.notEqual(current,expired);
+ assert.equal((await ctx.admin.query('select status from um.profile_transfers where id=$1',[expired])).rows[0].status,'cancelled');
+ await assert.rejects(call('transfer_accept',{operationId:uuid(),transferId:expired,accept:true},recipient.identity),/Transferência indisponível/);
+ await call('transfer_accept',{operationId:uuid(),transferId:current,accept:true},recipient.identity);
+ await assert.rejects(call('transfer_request',{operationId:uuid(),profileId:f.profileId,expectedRevision:2,destinationEmail:recipient.credentials.email}),/indisponível/);
+});
+
+test('limite de trocas pertence ao código; esgotar um não bloqueia outro',async()=>{
+ const owner=await ctx.account(),f=await courseFixture(owner,false),{call}=f;
+ const issue=()=>call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId],questionnaireIds:[],expiresInDays:1});
+ const a=await issue(),b=await issue();
+ await ctx.admin.query('begin');
+ try {
+  const bucket=Number((await ctx.admin.query('select floor(extract(epoch from clock_timestamp())/60) bucket')).rows[0].bucket),digest=(await ctx.admin.query('select token_hash from um.study_codes where id=$1',[a.result.codeId])).rows[0].token_hash;
+  // Exhaust both adjacent windows so crossing a minute during the assertion
+  // cannot make this a flaky test. The clock comes from the actual database.
+  await ctx.admin.query('insert into um.study_exchange_limits(bucket,attempts,code_id) values($1,60,$3),($2,60,$3)',[bucket,bucket+1,a.result.codeId]);
+  // A whole minute of calls is represented by the actual persisted counter.
+  assert.equal((await ctx.admin.query('select um.exchange_study_code($1,$2,$3) id',[digest,uuid(),'3'.repeat(64)])).rows[0].id,null);
+  assert.equal((await ctx.admin.query('select max(attempts) attempts from um.study_exchange_limits where code_id=$1',[a.result.codeId])).rows[0].attempts,61);
+  const other=(await ctx.admin.query('select token_hash from um.study_codes where id=$1',[b.result.codeId])).rows[0].token_hash;
+  assert.equal((await ctx.admin.query('select um.exchange_study_code($1,$2,$3) id',[other,uuid(),'4'.repeat(64)])).rows[0].id,f.profileId);
+ } finally {await ctx.admin.query('rollback');}
+});
+
 test('transferência: recusa, falha antes do commit e repetição não separam identidade e permissões',async()=>{
  const owner=await ctx.account(),recipient=await ctx.accountSession(),f=await courseFixture(owner,false),{call}=f;await f.publish();
  const request=async()=> (await call('transfer_request',{operationId:uuid(),profileId:f.profileId,expectedRevision:(await call('profile_get',{profileId:f.profileId})).revision,destinationEmail:recipient.credentials.email})).result.transferId;
@@ -36,11 +73,9 @@ test('códigos expiram e revogam; canários pessoais e segredos não entram em r
  // counters by rollback. No production/global rate configuration is changed.
  await ctx.admin.query('begin');
  try{
-  const bucket=Math.floor(Date.now()/60000);await ctx.admin.query('insert into um.study_exchange_limits values($1,0) on conflict(bucket) do update set attempts=0',[bucket]);
   for(let i=0;i<61;i++)assert.equal((await ctx.admin.query('select um.exchange_study_code($1,$2,$3) id',['0'.repeat(64),uuid(),'1'.repeat(64)])).rows[0].id,null);
-  const rate=(await ctx.admin.query('select attempts from um.study_exchange_limits where bucket=$1',[bucket])).rows[0];assert.equal(rate.attempts,61);
   const digest=(await ctx.admin.query('select token_hash from um.study_codes where id=$1',[issued.result.codeId])).rows[0].token_hash;
-  assert.equal((await ctx.admin.query('select um.exchange_study_code($1,$2,$3) id',[digest,uuid(),'2'.repeat(64)])).rows[0].id,null,'Mesmo um código válido é limitado após o orçamento esgotado.');
+  assert.equal((await ctx.admin.query('select um.exchange_study_code($1,$2,$3) id',[digest,uuid(),'2'.repeat(64)])).rows[0].id,f.profileId,'Tentativas inválidas não bloqueiam um estudante com código válido.');
  }finally{await ctx.admin.query('rollback');}
  const student=studyIdentity('Bearer '+(await exchangeStudyCode({code:issued.code})).token)!;
  await ctx.admin.query("update um.study_codes set expires_at=now()-interval '1 second' where id=$1",[issued.result.codeId]);
