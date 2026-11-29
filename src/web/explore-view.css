@@ -17,9 +17,8 @@
 
   display: block;
   width: 100%;
-  max-width: 430px;
   margin-inline: auto;
-  padding: 12px;
+  padding: 12px 0;
   color: var(--explore-text);
   background: var(--explore-bg);
   font-family: var(--font-ui, "Aptos", "Segoe UI Variable Text", "Inter", sans-serif);

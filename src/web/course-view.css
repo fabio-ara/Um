@@ -8,3 +8,14 @@
 .course-workspace{grid-template-rows:max(60px,3.5rem) max(68px,4rem) minmax(0,1fr) max(68px,4rem)}.course-tabbar{height:100%}.course-tabs{height:100%;min-height:0;align-items:stretch}.course-tab{max-width:min(260px,100%)}.course-tab>[role=tab]{min-width:0;max-width:none;flex:1;height:auto}.course-index-tab{height:100%;min-height:44px}.course-tab-name{line-height:1.3}.course-pager{gap:2px}.course-pager input{flex-shrink:1;min-width:36px}.course-footer{gap:2px}
 
 .course-sync{max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);padding:20px}.course-sync::backdrop{background:#0008}
+
+/* All fixed controls follow the reading column. Reserve the same scrollbar
+   gutter even in non-scrolling bars, so short and long pages stay aligned. */
+.course-workspace{--course-content-width:760px;--course-inline-padding:18px}
+.course-header,.course-tabbar,.course-footer{display:block;overflow:hidden;scrollbar-gutter:stable;padding-inline:var(--course-inline-padding)}
+.course-reading{padding-inline:var(--course-inline-padding)}
+.course-header-controls,.course-tabbar-controls,.course-footer-controls,.course-content{width:100%;max-width:var(--course-content-width);margin-inline:auto;min-width:0}
+.course-header-controls,.course-tabbar-controls{display:flex;align-items:center;gap:4px;height:100%}
+.course-footer-controls{display:grid;grid-template-columns:44px 1fr 44px 44px;align-items:center;gap:2px;height:100%}
+.course-tabbar button:focus-visible{outline-offset:-3px}
+@media(max-width:600px){.course-workspace{--course-inline-padding:12px}.course-header-controls{justify-content:space-between;gap:3px}}
