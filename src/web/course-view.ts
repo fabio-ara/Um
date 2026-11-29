@@ -87,5 +87,7 @@ export async function mountCourseWorkspace(root:HTMLElement,options:{courseId:st
  tabstrip.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const all=[...tabstrip.querySelectorAll<HTMLButtonElement>('[role=tab]')],i=all.indexOf(document.activeElement as HTMLButtonElement);if(i<0)return;e.preventDefault();all[(i+(e.key==='ArrowRight'?1:all.length-1))%all.length]?.focus();},{signal});
  const tabsObserver=new ResizeObserver(revealActiveTab);tabsObserver.observe(tabstrip);
  for(const name of ['pagehide','um-flush'])window.addEventListener(name,()=>void save(),{signal});
- await draw();return ()=>{void save();disposed=true;tabsObserver.disconnect();controller.abort();root.classList.remove('course-main');};
+ // Session cleanup removes this partition; do not enqueue a new tab write while
+ // it is being cleared. Ordinary navigation still persists the reading position.
+ await draw();return (discard=false)=>{if(disposed)return;disposed=true;if(!discard)void save();tabsObserver.disconnect();controller.abort();root.classList.remove('course-main');};
 }

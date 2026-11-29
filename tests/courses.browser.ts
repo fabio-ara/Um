@@ -4,6 +4,7 @@ import {mkdir} from 'node:fs/promises';
 import {localContext} from './local-context.ts';
 import {courseFixture} from './course-fixture.ts';
 test('curso por código: índice, abas entre cursos, feedback, revisão, marcas, fontes e offline',async({page,context})=>{
+ const pageErrors:string[]=[];page.on('pageerror',error=>pageErrors.push(error.message));
  const ctx=await localContext({closePool:false}),account=await ctx.account(),f=await courseFixture(account,false);
  try{
   await f.publish();
@@ -39,5 +40,6 @@ test('curso por código: índice, abas entre cursos, feedback, revisão, marcas,
   expect(await page.evaluate(()=>localStorage.getItem('um-study-session-v2'))).not.toBeNull();await page.getByRole('button',{name:'Abrir Banco de Dados',exact:true}).click();await expect(page.locator('.course-index')).toBeVisible();await page.unroute('**/api/**');
   const codeMeta=(await f.call('study_code_list',{profileId:f.profileId})).items[0];await f.call('study_code_update',{operationId:uuid(),profileId:f.profileId,codeId:codeMeta.id,expectedRevision:1,courseIds:[],questionnaireIds:[],revoked:true});
   await context.setOffline(true);await context.setOffline(false);await expect(page.getByRole('button',{name:'Usar código de acesso'})).toBeVisible();expect(await page.evaluate(()=>localStorage.getItem('um-study-session-v2'))).toBeNull();
+  await page.waitForTimeout(100);expect(pageErrors).toEqual([]);
  }finally{await context.setOffline(false);await ctx.close();}
 });

@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
-const adb=join(process.env.ANDROID_HOME!,'platform-tools','adb.exe'),serial='emulator-5554',pkg='com.fabioara.um.debug';
+const adb=join(process.env.ANDROID_HOME!,'platform-tools','adb.exe'),serial='emulator-5554',pkg='com.fabioara.um.debug',uncaught:string[]=[];
 const run=(args:string[])=>execFileSync(adb,['-s',serial,...args],{windowsHide:true});
 const demo=JSON.parse(await readFile('.local/contest-v3.json','utf8'));assert.equal(demo.kind,'local-synthetic-contest-demonstration');assert.equal(demo.published,true);
 const authResponse=await fetch('http://127.0.0.1:4418/token?grant_type=password',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(demo.credentials)});assert.ok(authResponse.ok);const authorToken=(await authResponse.json() as any).access_token;
@@ -15,12 +15,12 @@ async function attach(){
  let pid='';for(let i=0;i<80;i++){try{pid=run(['shell','pidof',pkg]).toString().trim();if(/^\d+$/.test(pid))break;}catch{}await new Promise(r=>setTimeout(r,250));}assert.match(pid,/^\d+$/);run(['forward','tcp:9223','localabstract:webview_devtools_remote_'+pid]);
  let targets:any[]=[];for(let i=0;i<80;i++){try{targets=await fetch('http://127.0.0.1:9223/json').then(r=>r.json()) as any[];if(targets[0])break;}catch{}await new Promise(r=>setTimeout(r,250));}assert.ok(targets[0]);
  const ws=new WebSocket(targets[0].webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));let next=0;const pending=new Map<number,{resolve:(x:any)=>void,reject:(x:any)=>void,timer:any}>();
- ws.addEventListener('message',e=>{const m=JSON.parse(String(e.data));if(m.id&&pending.has(m.id)){const p=pending.get(m.id)!;clearTimeout(p.timer);pending.delete(m.id);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result);}});
+ ws.addEventListener('message',e=>{const m=JSON.parse(String(e.data));if(m.method==='Runtime.exceptionThrown')uncaught.push(m.params.exceptionDetails.text);if(m.id&&pending.has(m.id)){const p=pending.get(m.id)!;clearTimeout(p.timer);pending.delete(m.id);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result);}});
  const cmd=(method:string,params:any={})=>new Promise<any>((resolve,reject)=>{const id=++next,timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout '+method));},15000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}));});
  const evaluate=async(expression:string)=>{const v=await cmd('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(v.exceptionDetails)throw Error(v.exceptionDetails.text);return v.result.value;};
  const wait=async(expression:string)=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(r=>setTimeout(r,200));}throw Error('Condition not reached: '+expression);};
  const click=async(selector:string)=>{await wait(`!!document.querySelector(${JSON.stringify(selector)})`);await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);await wait('!document.querySelector("[aria-busy=true]")');await new Promise(r=>setTimeout(r,100));};
- return {ws,cmd,evaluate,wait,click};
+ await cmd('Runtime.enable');return {ws,cmd,evaluate,wait,click};
 }
 
 let c=await attach(),runtime:any,keyboard:any;
@@ -82,6 +82,7 @@ try{
  run(['reverse','tcp:4417','tcp:4417']);await c.evaluate('window.dispatchEvent(new Event("online"))');
  let saved:any[]=[];for(let i=0;i<50;i++){saved=(await attempts(sqlId));if(saved.length===priorAttempts.length+1)break;await new Promise(r=>setTimeout(r,200));}assert.equal(saved.length,priorAttempts.length+1);
  await c.evaluate('window.dispatchEvent(new Event("online"))');await new Promise(r=>setTimeout(r,300));assert.equal((await attempts(sqlId)).length,priorAttempts.length+1,'Reconexão repetida não duplica tentativa.');
- await writeFile(dir+'/android-runtime.json',JSON.stringify({...runtime,offlineRestart:'pass',offlineWriteRestartSync:{attemptsBefore:priorAttempts.length,attemptsAfter:saved.length,duplicate:false,bookmarkPreserved:marked}},null,2));
+ assert.deepEqual(uncaught,[],'A jornada não deve produzir exceções não tratadas na WebView.');
+ await writeFile(dir+'/android-runtime.json',JSON.stringify({...runtime,webViewUnhandledErrors:uncaught,offlineRestart:'pass',offlineWriteRestartSync:{attemptsBefore:priorAttempts.length,attemptsAfter:saved.length,duplicate:false,bookmarkPreserved:marked}},null,2));
  console.log('PASS: Android código, índice, fontes, abas, atividade, fonte 200%, TalkBack ativo; escrita offline sobrevive a reinício e sincroniza uma vez.');
 }catch(e){await writeFile(dir+'/android-diagnostic.txt',await c.evaluate('document.body.innerText'));throw e;}finally{c.ws.close();run(['reverse','tcp:4417','tcp:4417']);}
