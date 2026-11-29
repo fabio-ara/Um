@@ -159,7 +159,10 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
    if(task==='course_inspect'){
     const read=(await db.query('select item_id,hash from um.course_reads where draft_id=$1 and reader_id=$2 and revision=$3',[d.id,identity.id,d.revision])).rows;ensure(rows.every(r=>read.some(x=>x.item_id===r.id&&x.hash===r.hash)),'READ_REQUIRED','Releia integralmente os itens atuais antes do parecer.',409);
     await validateCourseInspection(db,d,rows,plan,fingerprint,a.report);
-    const r=(await db.query('insert into um.course_inspections(draft_id,revision,content_hash,report) values($1,$2,$3,$4) returning id',[d.id,d.revision,fingerprint,JSON.stringify(a.report)])).rows[0];return {draftId:d.id,courseId:c.id,profileId:c.profile_id,inspectionId:r.id,blocked:a.report.findings.some((f:any)=>f.blocking)};
+    const r=(await db.query('insert into um.course_inspections(draft_id,revision,content_hash,report) values($1,$2,$3,$4) returning id',[d.id,d.revision,fingerprint,JSON.stringify(a.report)])).rows[0];
+    const blocked=a.report.findings.some((f:any)=>f.blocking);
+    await db.query('update um.course_drafts set next_step=$2 where id=$1',[d.id,blocked?'Corrigir achados impeditivos, concluir a produção e reler a nova revisão.':'Parecer registrado sem impedimentos. Publicar integralmente após conferir as entradas.']);
+    return {draftId:d.id,courseId:c.id,profileId:c.profile_id,inspectionId:r.id,blocked};
    }
    ensure(task==='course_publish','TASK','Tarefa inválida.');
    await db.query('select id from um.profiles where id=$1 for share',[c.profile_id]);await db.query('select id from um.sources where id=any($1::uuid[]) for share',[c.metadata.sourceIds]);await db.query('select id from um.courses where id=$1 for update',[c.id]);

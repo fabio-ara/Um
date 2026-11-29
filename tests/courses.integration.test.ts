@@ -27,6 +27,7 @@ test('curso integral: releitura, parecer, correção, publicação, histórico e
  await call('course_review_read',{operationId:uuid(),draftId:f.draftId,expectedRevision:2,offset:1,limit:1});
  const findingId=uuid();const blocked=await call('course_inspect',{operationId:uuid(),draftId:f.draftId,expectedRevision:2,report:{...f.report,findings:[{findingId,screenId:f.screenId,blocking:true,evidence:'A finalidade da condição precisa ser explícita.',correction:'Explicar quais linhas passam.'}]}});
  await assert.rejects(call('course_publish',{operationId:uuid(),draftId:f.draftId,expectedRevision:2}),/Inspeção/);
+ assert.match((await call('course_draft_get',{draftId:f.draftId})).draft.next_step,/Corrigir achados impeditivos/);
  await assert.rejects(call('course_inspect',{operationId:uuid(),draftId:f.draftId,expectedRevision:2,report:f.report}),/Achado/);
  await call('course_draft_save',{operationId:uuid(),draftId:f.draftId,expectedRevision:2,screens:[{...f.screens[0],blocks:[...f.screens[0].blocks,{type:'text',text:'A condição conserva apenas cursos cuja instituição é Instituto Horizonte.'}]}],nextStep:'Reler a correção da condição.'});
  await f.publish(3,f.draftId,[{findingId,screenId:f.screenId,blocking:false,status:'resolved',evidence:'Finalidade acrescentada na explicação.',correction:'Explicadas as linhas conservadas.',resolution:{inspectionId:blocked.result.inspectionId,evidence:'Reaberta a tela corrigida na revisão 3.'}}]);const pkg=(await call('course_get',{courseId:f.courseId})).package;assert.equal(pkg.screens.length,2);
@@ -88,7 +89,9 @@ test('correção, fontes alteradas, abandono e exclusão mantêm o alcance e rej
  const owner=await ctx.account(),f=await courseFixture(owner),second=await courseFixture(owner),{call}=f;await f.publish();
  const draft=(await call('course_draft_create',{operationId:uuid(),courseId:f.courseId,expectedPublishedRevision:1,nextStep:'Corrigir sem retirar a versão antiga.'})).result.draftId;
  await call('course_production_complete',{operationId:uuid(),draftId:draft,expectedRevision:1});await call('course_review_read',{operationId:uuid(),draftId:draft,expectedRevision:1});await call('course_inspect',{operationId:uuid(),draftId:draft,expectedRevision:1,report:f.report});
+ const resumed=await call('course_draft_get',{draftId:draft});assert.match(resumed.draft.next_step,/Parecer registrado sem impedimentos/);assert.equal(resumed.draft.revision,1);assert.equal(resumed.inspections[0].revision,1);
  await call('course_draft_save',{operationId:uuid(),draftId:draft,expectedRevision:1,screens:[{...f.screens[0],title:'Nova redação'}],nextStep:'Reler.'});
+ assert.equal((await call('course_draft_get',{draftId:draft})).draft.next_step,'Reler.');
  await assert.rejects(call('course_publish',{operationId:uuid(),draftId:draft,expectedRevision:2}),/Conclua/);
  const source=await call('source_get',{sourceId:f.sourceId});const {origin,extraction,canonicalHash,...metadata}=source.metadata;await call('source_revise',{operationId:uuid(),sourceId:f.sourceId,expectedRevision:1,metadata:{...metadata,rights:{...metadata.rights,offlineAllowed:false},provenance:'Fonte sintética revista durante a preparação.'},reason:'Teste de concorrência com fonte.'});
  await assert.rejects(call('course_production_complete',{operationId:uuid(),draftId:draft,expectedRevision:2}),/mudaram/);assert.equal((await call('course_get',{courseId:f.courseId})).package.revision,1);
