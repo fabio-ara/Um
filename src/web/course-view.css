@@ -1,10 +1,8 @@
 /* A fixed viewport frame; only reading and the tab rail scroll. */
-.shell:has(.course-main){padding:0;max-width:none}
+.shell:has(.course-main){padding:0;max-width:none;overflow:hidden;scrollbar-gutter:auto}
 .shell:has(.course-main)>.topbar,.shell:has(.course-main)>.nav,.shell:has(.course-main)>#connection-status{display:none}
 .course-main{padding:0!important;margin:0!important;max-width:none!important}
 .course-workspace{
-  --course-content-width:760px;
-  --course-inline-padding:18px;
   --course-tab-height:max(52px,3rem);
   height:100dvh;
   display:grid;
@@ -19,10 +17,10 @@
    Paint and borders belong to the shared content column, never the window. */
 .course-header,.course-tabbar,.course-footer{
   min-width:0;min-height:0;overflow:hidden;scrollbar-gutter:stable;
-  padding-inline:var(--course-inline-padding);
+  padding-inline:var(--app-inline-padding);
 }
 .course-header-controls,.course-tabbar-controls,.course-footer-controls,.course-content{
-  width:100%;max-width:var(--course-content-width);min-width:0;margin-inline:auto;
+  width:100%;max-width:var(--app-content-width);min-width:0;margin-inline:auto;
 }
 .course-header-controls,.course-tabbar-controls{display:flex;align-items:center;gap:4px;height:100%;border-bottom:1px solid var(--border)}
 .course-header-controls{padding-block:6px}
@@ -42,7 +40,7 @@
 .course-index-tab{flex:none;height:var(--course-tab-height);min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:9px 9px 0 0;background:var(--surface);font-weight:600}
 .course-index-tab[aria-selected=true]{color:var(--accent);border-bottom:3px solid var(--accent)}
 
-.course-reading{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0;padding:20px var(--course-inline-padding) 32px;scrollbar-gutter:stable}
+.course-reading{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0;padding:20px var(--app-inline-padding) 32px;scrollbar-gutter:stable}
 .course-reading:focus,.course-main:focus{outline:none}
 .course-reading:focus-visible .course-content{outline:2px solid var(--accent);outline-offset:4px}
 .course-main:focus-visible .course-header-controls{outline:3px solid var(--accent);outline-offset:-3px}
@@ -75,7 +73,6 @@
 .course-sync::backdrop{background:#0008}
 
 @media(max-width:600px){
-  .course-workspace{--course-inline-padding:12px}
   .course-course-name{display:none}
   .course-header-controls{justify-content:space-between;gap:3px}
 }

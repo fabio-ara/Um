@@ -6,8 +6,8 @@
   --reader-border: var(--border, #d7d7d0);
   --reader-accent: var(--accent, #2e5d50);
   width: 100%;
-  max-width: 430px;
-  height: 100dvh;
+  max-width: none;
+  height: calc(100dvh - 64px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   max-height: 100dvh;
   margin: 0 auto;
   display: flex;
