@@ -31,13 +31,13 @@
 .course-tabs{height:100%;display:flex;align-items:flex-start;gap:4px;overflow-x:auto;overflow-y:hidden;min-width:0;min-height:0;flex:1;scrollbar-width:none}
 .course-tabs::-webkit-scrollbar{display:none}
 /* Width is independent of title, page number and selected font weight. */
-.course-tab{display:flex;flex:none;align-items:center;width:min(260px,100%);height:var(--course-tab-height);min-width:0;border:1px solid var(--border);border-radius:9px 9px 0 0;background:var(--surface)}
+.course-tab{display:flex;flex:none;align-items:center;width:min(260px,100%);height:100%;min-width:0;border:1px solid var(--border);border-radius:9px 9px 0 0;background:var(--surface)}
 .course-tab>[role=tab]{min-width:0;min-height:48px;flex:1;height:auto;overflow:hidden;border:0;background:transparent;color:var(--text);padding:4px 10px;text-align:start}
 .course-tab>[aria-selected=true]{font-weight:650;color:var(--accent)}
 .course-tab>.icon-button{flex:none;border:0;background:transparent}
 .course-tab-name,.course-tab>[role=tab]>small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
 .course-tab>[role=tab]>small{font-size:.75rem;font-weight:400;color:var(--muted);margin-top:3px}
-.course-index-tab{flex:none;height:var(--course-tab-height);min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:9px 9px 0 0;background:var(--surface);font-weight:600}
+.course-index-tab{flex:none;height:100%;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:9px 9px 0 0;background:var(--surface);font-weight:600}
 .course-index-tab[aria-selected=true]{color:var(--accent);border-bottom:3px solid var(--accent)}
 
 .course-reading{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;min-height:0;padding:20px var(--app-inline-padding) 32px;scrollbar-gutter:stable}
