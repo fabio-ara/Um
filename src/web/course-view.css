@@ -7,7 +7,7 @@
   height:100dvh;
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  grid-template-rows:max(60px,2.75rem) calc(var(--course-tab-height) + 24px) minmax(0,1fr) max(68px,2.75rem);
+  grid-template-rows:max(60px,2.75rem) calc(var(--course-tab-height) + 4px) minmax(0,1fr) max(68px,2.75rem);
   overflow:hidden;
   background:var(--surface);
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
@@ -25,11 +25,11 @@
 .course-header-controls,.course-tabbar-controls{display:flex;align-items:center;gap:4px;height:100%;border-bottom:1px solid var(--border)}
 .course-header-controls{padding-block:6px}
 .course-header .icon-button{flex:none;margin:0}
-.course-course-name{flex:1;min-width:0;font-size:.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-inline-start:auto;color:var(--muted)}
-.course-tabbar-controls{align-items:flex-start;padding-block:3px;background:var(--surface-subtle)}
-/* A permanent lower lane accommodates a classic horizontal scrollbar without
-   changing tab height when the rail starts or stops overflowing. */
-.course-tabs{height:100%;display:flex;align-items:flex-start;gap:4px;overflow-x:auto;overflow-y:hidden;min-width:0;min-height:0;flex:1;scrollbar-width:thin}
+.course-course-name{flex:1;min-width:0;font-size:.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-inline-start:8px;color:var(--muted)}
+.course-tabbar-controls{align-items:flex-start;padding-top:3px;background:var(--surface-subtle)}
+/* Keep horizontal scrolling without a lower scrollbar lane beneath the tabs. */
+.course-tabs{height:100%;display:flex;align-items:flex-start;gap:4px;overflow-x:auto;overflow-y:hidden;min-width:0;min-height:0;flex:1;scrollbar-width:none}
+.course-tabs::-webkit-scrollbar{display:none}
 /* Width is independent of title, page number and selected font weight. */
 .course-tab{display:flex;flex:none;align-items:center;width:min(260px,100%);height:var(--course-tab-height);min-width:0;border:1px solid var(--border);border-radius:9px 9px 0 0;background:var(--surface)}
 .course-tab>[role=tab]{min-width:0;min-height:48px;flex:1;height:auto;overflow:hidden;border:0;background:transparent;color:var(--text);padding:4px 10px;text-align:start}
