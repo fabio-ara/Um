@@ -1,3 +1,5 @@
+> **Registro da entrega v3.** Este documento conserva o estado e as evidências de sua revisão histórica. Para o funcionamento vigente, consulte o [manual](../manual.md) e o [estado atual](../estado-atual.md).
+
 # Mudanças, compatibilidade e reprodução
 
 Base local preservada: `346028340bc4657965f5f195761159c902820b6b` (0.2.0).

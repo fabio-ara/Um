@@ -1,3 +1,5 @@
+> **Referência do leitor anterior.** O modelo de obra/tema, base comum e complementos pessoais abaixo descreve o caminho legado preservado. Para cursos integrais de concursos por perfil, use o [guia de preparação](preparar-cursos.md), o [manual](manual.md) e, quando necessário, o [contrato de cursos](cursos-mcp.md).
+
 # Autoria e retomada pelo MCP
 
 `capabilities` lista as tarefas tipadas; o recurso `um://assistant/guidance` orienta a primeira e a segunda tomada. A autoria acontece no ChatGPT. O aplicativo apresenta formulário, estudo e colaboração.

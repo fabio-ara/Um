@@ -1,3 +1,5 @@
+> **Referência de manutenção.** Para o funcionamento do produto e sua pedagogia, comece pelo [manual do Um](manual.md).
+
 # Backend e provas locais
 
 O adaptador `supabase/functions/um-api/index.ts` compartilha o contrato HTTP/MCP

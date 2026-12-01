@@ -1,3 +1,5 @@
+> **Referência de engenharia.** Parte dos contratos abaixo descreve o leitor anterior. O modelo pedagógico atual de concursos é de curso integral por perfil; consulte o [manual](manual.md) e o [contrato de cursos](cursos-mcp.md).
+
 # Fundação do Um
 
 O Um separa o estudo comum dos formulários, complementos e estado pessoal. O

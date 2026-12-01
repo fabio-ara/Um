@@ -1,52 +1,68 @@
 # Um
 
-Preparação e estudo de disciplinas de concursos públicos, com cursos integrais
-por perfil. Autoria pelo assistente/MCP; estudo no mesmo aplicativo web/Android.
-A versão publicada **0.3.0** preserva os estudos anteriores de Humanidades.
+O Um é um aplicativo para preparar e estudar disciplinas de concursos públicos. Cada curso é desenvolvido integralmente para um perfil de estudante, a partir da disciplina real do edital, das fontes e do que já se conhece sobre a pessoa.
 
-[Abrir o Um](https://fabio-ara.github.io/Um/) · [APK e releases](https://github.com/fabio-ara/Um/releases)
+A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente reúne as informações, planeja o percurso, produz o conteúdo, relê o que foi salvo e corrige os problemas antes de publicar a edição completa. O estudo acontece no aplicativo, pelo navegador ou pelo Android, com explicações, exemplos, atividades e fontes já preparados. Quem estuda não precisa manter uma conversa com IA nem ter uma conta ChatGPT.
 
-A evolução está publicada e verificada. Consulte o
-[relatório de implementação rigorosa v3](docs/aceite-v3/RELATORIO_FINAL_MODELO.md),
-com artefatos, 79 requisitos, 46 aceites e as evidências das 12 dimensões.
+[Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-Entre com conta e selecione um perfil, ou use **Usar código de acesso** para
-estudar somente os cursos e questionários compartilhados. O estudante por código
-não precisa criar conta ou contratar IA. A conta pode manter vários perfis.
+## Como o Um procura ensinar
 
-O conector MCP canônico usa este endereço:
-`https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api/mcp`.
-O contrato `um-course/2` tem 122 tarefas; Chat e Work foram verificados
-separadamente. A integração temporária de teste foi removida por ID.
-Veja o [contrato de cursos](docs/cursos-mcp.md).
-O aplicativo não exige assinatura de IA para ler o material preparado.
+O percurso é organizado pelas relações que precisam ser compreendidas. Um exemplo apresenta uma situação; a explicação mostra o que acontece e por quê; a terminologia técnica nomeia o que foi construído; uma formulação mais geral permite reconhecer o conceito em outro contexto. Essa sequência orienta a autoria, sem impor o mesmo molde a todas as telas.
 
-Para desenvolvimento local, com Node 24.14+ e Docker:
+Simplicidade significa facilitar a compreensão. O texto conserva os conceitos, as condições e o vocabulário exigidos na prova. Quando uma relação precisa de mais desenvolvimento, a explicação pode ocupar mais espaço ou mais telas. Parágrafos, tabelas, diagramas e exemplos ajudam a tornar o raciocínio visível; uma tela não precisa conter uma pergunta para ter valor didático.
 
-```sh
-npm ci
-npm run local:setup
-docker compose up -d
-npm run db:migrate
-npm run dev
-```
+As atividades distinguem **aplicação**, que exige usar o conhecimento em uma situação nova, e **recuperação de memória**, na qual a informação procurada não deve ser antecipada antes da tentativa. Depois de responder, o estudante recebe um retorno que explica as alternativas. Errar não impede continuar.
 
-Em outro terminal, `npm run web`. A interface usa `http://127.0.0.1:4419` e a API
-`http://127.0.0.1:4417`. O ambiente é exclusivo do Um. Credenciais geradas, arquivos
-locais e worktrees ficam ignorados pelo Git. Não use os valores locais em produção.
+O [guia pedagógico](docs/pedagogia-compreensao.md) desenvolve esses critérios com exemplos e limites.
 
-Validações focais são selecionadas por arquivo, por exemplo:
+## O papel da personalização
 
-```sh
-npm run check
-npx tsx --env-file-if-exists=.env --test tests/authoring.integration.test.ts
-npx playwright test tests/offline.browser.ts
-```
+O perfil pode reunir experiências, interesses e referências familiares, além de conhecimentos declarados, respostas de diagnóstico e histórico de estudo. Essas informações têm procedências distintas: uma profissão não prova domínio de uma disciplina; uma tela percorrida não prova aprendizagem; a opinião de outra pessoa não vira resposta do estudante.
 
-As provas de integração usam PostgreSQL e GoTrue reais locais. A prova offline usa
-IndexedDB no Chrome. Os serviços remotos e o cliente ChatGPT exigem evidências
-próprias. [Estado da entrega](STATUS.md).
+Pessoas, lugares e episódios significativos podem servir de apoio às explicações, quando o estudante quiser compartilhá-los. Esse convite é opcional e pertence à preparação do perfil. A personalização deve modificar os pontos de partida, as relações explicadas e os exemplos quando isso for pertinente. Trocar os nomes de personagens de um curso genérico é insuficiente.
 
-Extração, padrões de transação/HTTP e utilidades reaproveitam AraRead; tokens e
-ícones reaproveitam AraLearn; o contrato de anexos considera AraHub. Todos sob MIT,
-Copyright © 2026 Fabio Ara. Os produtos de origem permanecem independentes.
+Veja [perfis e questionários](docs/perfis-questionarios.md).
+
+## Como estudar
+
+Na entrada, escolha seu perfil e siga por **Concursos → concurso e cargo → disciplina**. Abrir um curso mostra seu índice. Um assunto retoma a posição registrada e abre em uma aba; assuntos e fontes podem permanecer abertos para consulta.
+
+Três registros ajudam a organizar o estudo e têm significados diferentes:
+
+| Registro | O que representa |
+| --- | --- |
+| Progresso | Telas efetivamente percorridas; saltar páginas não completa as intermediárias. |
+| Revisar erros | Pendências decorrentes das respostas, ligadas ao conhecimento que precisa ser revisto. |
+| Marcações | Escolhas voluntárias de telas às quais o estudante quer voltar. |
+
+O estudo sem conexão exige conteúdo armazenado no dispositivo e direitos que permitam sua conservação. Abrir um material online não garante que ele ficará disponível offline. A sincronização envia os registros de estudo quando a conexão retorna; a organização das abas permanece local ao dispositivo. O [guia de estudo](docs/estudar.md) explica a navegação e esses cuidados.
+
+## Preparar para si ou para outra pessoa
+
+Uma conta pode administrar mais de um perfil. A preparação recupera as informações já existentes antes de solicitar novas respostas. Questionários podem conhecer o repertório geral do perfil ou investigar conhecimentos de uma disciplina específica.
+
+Outra pessoa pode estudar por um código de acesso, sem criar conta. Esse acesso fica limitado ao estudo compartilhado e não concede poderes de administração. Também é possível transferir o mesmo perfil para uma conta, mediante aceite, conservando cursos e histórico.
+
+O [guia de preparação](docs/preparar-cursos.md) acompanha a produção, a revisão integral e a publicação. A alteração das orientações de autoria vale para as preparações que as adotarem; ela não reescreve automaticamente cursos já publicados.
+
+## O que está disponível
+
+A versão publicada é a **0.4.5**. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
+
+O [estado atual](docs/estado-atual.md) separa funções disponíveis, condições de uso e limites. A documentação descreve o produto existente; não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
+
+## Documentação
+
+- [Manual do Um](docs/manual.md): visão completa do funcionamento e regra de atualização da documentação.
+- [Primeiros passos](docs/primeiros-passos.md): começar a preparar ou a estudar.
+- [Pedagogia](docs/pedagogia-compreensao.md): compreensão, rigor, exemplos e atividades.
+- [Preparar cursos](docs/preparar-cursos.md): trabalho pelo ChatGPT e revisão antes da publicação.
+- [Estudar](docs/estudar.md): índice, abas, fontes, progresso, revisão e retomada.
+- [Perfis e questionários](docs/perfis-questionarios.md): personalização sem inventar informações.
+- [Dados e acesso](docs/dados.md): compartilhamento, transferência, edição e exclusão.
+- [Mapa da documentação](docs/README.md): guias atuais e referências históricas e técnicas.
+
+## Licenças
+
+O código é distribuído sob a [licença MIT](LICENSE). Componentes reaproveitados conservam os [avisos de terceiros](THIRD_PARTY_NOTICES.md). Os direitos de cada fonte de estudo são próprios e precisam ser respeitados; a licença do aplicativo não libera automaticamente os materiais utilizados em um curso.

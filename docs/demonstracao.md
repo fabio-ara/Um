@@ -1,3 +1,5 @@
+> **Demonstração histórica de Humanidades.** Este registro não descreve a entrada atual de Concursos nem autoriza recriar demonstrações na produção. Para um exemplo pedagógico sem criar dados, leia o [exemplo de percurso](exemplo-de-percurso.md). Para o uso atual, consulte o [manual](manual.md).
+
 # Demonstração editorial local
 
 Com o ambiente local inicializado, execute `scripts/demo-catalog.ts` e

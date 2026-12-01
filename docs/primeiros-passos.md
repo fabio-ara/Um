@@ -1,50 +1,51 @@
-> Para a evolução local 0.2.0 de concursos, consulte [cursos por perfil](cursos-mcp.md). Este guia descreve também os fluxos legados disponíveis na instalação anterior.
-
 # Primeiros passos no Um
 
-O Um conecta o ChatGPT à preparação do estudo e o aplicativo ao estudo em si. A autoria e as decisões pedagógicas acontecem na conversa com o ChatGPT; o aplicativo apresenta o formulário, a leitura, as fontes, as escolhas, as notas e a colaboração.
+O Um prepara cursos pelo ChatGPT conectado e oferece o estudo no aplicativo. O caminho depende de você já ter recebido material ou estar começando a prepará-lo.
 
-## Antes de começar
+## Recebi um código para estudar
 
-Entre no aplicativo com e-mail e senha. Uma conta AraLearn existente compartilha a mesma autenticação; não é preciso criar outra. Seus dados de acesso não devem ser divulgados.
+1. Abra o [Um](https://fabio-ara.github.io/Um/) no navegador ou o aplicativo Android.
+2. Escolha **Usar código de acesso** e informe o código recebido.
+3. Se houver questionário a responder, abra **Conta → Estudos e repertório** e escolha **Responder questionário** no cartão correspondente.
+4. Para estudar um curso publicado, abra **Concursos**, escolha concurso e cargo e depois a disciplina.
+5. No índice, escolha um assunto. A leitura abre em uma aba e retoma a posição registrada quando houver estudo anterior.
 
-Se você vai estudar por conta própria, não precisa de convite. Use o botão **Criar meu perfil** no aplicativo e siga para a conversa com o ChatGPT.
+O código não exige criar conta ou contratar uma IA. Ele dá acesso somente ao que foi compartilhado. Se não funcionar, confira o código e peça a quem o forneceu que verifique sua validade e o alcance do compartilhamento.
 
-Se outra pessoa está preparando o estudo para você, ela cria o perfil e gera um convite. O link do convite é compartilhado por ela no canal que preferir; o Um não envia e-mail automaticamente. Aceite o convite na sua Conta.
+## Quero preparar meu primeiro curso
 
-## Conectar o Um ao ChatGPT
+Entre com sua conta ou use **Criar conta**. Siga a confirmação de e-mail quando solicitada. Na Conta, use **Criar meu perfil** quando a opção estiver disponível; a conversa conectada também pode organizar seus perfis.
 
-O caminho abaixo segue a [documentação oficial do ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt), conferida em 2 de novembro de 2026. A conexão e a retomada de autoria do Um foram verificadas no ChatGPT; a disponibilidade pode variar conforme a conta e as regras do espaço de trabalho. Consulte o [estado da entrega](../STATUS.md) para o alcance das provas e as pendências.
+Use a integração normal **Um** no ChatGPT e autorize o acesso à sua conta. O conector deve corresponder ao Um que você utiliza no aplicativo. A configuração pertence ao ambiente de conversa; não é preciso criar outra integração só porque uma nova versão do aplicativo foi publicada.
 
-1. No ChatGPT, abra **Plugins**, escolha **+** e **Adicionar servidor MCP personalizado**.
-2. Informe o nome **Um**, uma descrição e o endereço público do servidor, terminado em `/mcp`:
+Um pedido possível é:
 
-   `https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api/mcp`
+> Quero preparar a disciplina [nome da disciplina] do concurso [nome], para o cargo [cargo], usando meu perfil. Consulte primeiro o que já está salvo. Vou fornecer o edital e as fontes de que disponho.
 
-3. Escolha a autenticação **OAuth**. Em **Configurações avançadas de OAuth**, mantenha o registro dinâmico (DCR), os escopos `um.read` e `um.write` e desative **OIDC habilitado**, caso o ChatGPT o tenha marcado: o Um usa OAuth sem OpenID Connect. Entre com a mesma conta usada no aplicativo. O host apresenta seus próprios avisos e pede consentimento; autorize a leitura e a escrita.
-4. Marque **Create as a plugin**, instale e, em uma conversa nova, selecione **@Um**.
+O assistente deve conferir a disciplina no edital e nas retificações, recuperar seu perfil e identificar quais informações ainda fazem falta. O nome de um tópico isolado não basta para definir a disciplina inteira.
 
-O aplicativo fica em `https://fabio-ara.github.io/Um/`.
+## Responder às perguntas de preparação
 
-Se o endereço ou a configuração do servidor mudarem, atualize os metadados da conexão existente para que o ChatGPT use a versão nova.
+As perguntas podem conhecer seu repertório geral ou diagnosticar conhecimentos de uma disciplina. Responda com o que sabe e com as experiências que deseja usar como referência. Você pode dizer que não conhece um assunto ou que não quer responder a uma pergunta pessoal opcional.
 
-## Seu primeiro estudo
+Pessoas, lugares e episódios significativos podem ajudar a construir exemplos. Não é necessário compartilhar contatos ou detalhes íntimos. A preparação deve oferecer essa oportunidade sem repeti-la em cada aula.
 
-Na primeira conversa, o ChatGPT identifica a obra ou o tema, as fontes autorizadas e os perfis envolvidos. Em seguida, publica o formulário e entrega o link para você responder no aplicativo. O link preserva o destino depois do login e exige o titular do perfil; não é preciso copiar identificadores técnicos.
+Se você é o titular do perfil, suas respostas reais podem ser fornecidas na conversa e registradas pelo assistente. Quando o estudo é preparado por outra pessoa, o estudante responde pelo aplicativo; uma descrição feita pelo administrador não deve ser apresentada como resposta dele.
 
-O formulário é respondido uma pergunta por vez. Ao concluir o envio, volte ao ChatGPT e peça a continuação: não há um agente de fundo que perceba o envio sozinho. A segunda conversa retoma a sua submissão real e produz os complementos. A base já publicada continua acessível mesmo enquanto uma nova preparação é feita.
+No formulário, você pode interromper e retomar o rascunho. Ao terminar, envie suas respostas e confira a confirmação. Depois, volte à conversa e peça:
 
-Dois pedidos naturais para começar:
+> Já respondi ao questionário. Recupere as respostas salvas e continue a preparação do curso.
 
-- “Quero preparar um estudo para mim sobre [obra ou tema].”
-- “Já respondi ao formulário. Retome minhas respostas e continue a preparação.”
+Não há um agente de fundo que perceba sozinho o envio e conclua a produção.
 
-## Conta e recuperação
+## Quando o curso fica disponível
 
-O login é por e-mail e senha. A conta existente do AraLearn compartilha a autenticação do Um. Se esquecer a senha, escolha **Recuperar acesso** na tela de Conta. O link enviado por e-mail abre o site do Um para escolher uma nova senha.
+O assistente produz o percurso completo, recupera o conteúdo salvo para revisão e corrige o que encontrou. A edição é disponibilizada integralmente após esse processo. Se já existe um curso publicado, ele continua disponível enquanto sua atualização é preparada.
 
-O serviço hospedado já envia os e-mails de confirmação e recuperação por SMTP configurado. Confirme o endereço pelo link recebido para concluir um novo cadastro; confira também a pasta de spam. Esses e-mails são distintos dos convites de perfil, que são compartilhados manualmente por quem prepara o estudo. Para criar seu próprio perfil, você não precisa de convite.
+Abra **Concursos → concurso e cargo → disciplina**. Use o índice, as abas e os controles de leitura. Leia o retorno das atividades mesmo quando acertar. As áreas **Revisar erros** e **Marcações** servem a finalidades diferentes.
 
-## Limites úteis
+## Acesso e retomada
 
-Servidores personalizados podem ser restringidos pela conta ou pelo espaço de trabalho no ChatGPT. O aplicativo não é um editor pedagógico nem traz IA em tempo real.
+Se esquecer a senha, use **Recuperar acesso** na Conta e siga o link recebido por e-mail. Antes de trocar de dispositivo, conecte o aparelho em que estudou e confira **Sincronizar**. Para estudar sem rede, o conteúdo precisa estar armazenado e seus direitos devem permitir esse uso. As abas abertas permanecem no dispositivo em que foram organizadas.
+
+Para continuar: [guia de estudo](estudar.md), [preparação de cursos](preparar-cursos.md), [manual completo](manual.md).

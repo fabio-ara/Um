@@ -1,3 +1,5 @@
+> **Referência técnica de cursos.** Para compreender a preparação e a pedagogia sem nomes de operações, leia [preparar cursos](preparar-cursos.md), [pedagogia](pedagogia-compreensao.md) e o [manual](manual.md).
+
 # Cursos por perfil: autoria e estudo
 
 Um curso pertence a um perfil e a uma disciplina identificada no edital. Concurso

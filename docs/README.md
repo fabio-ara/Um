@@ -1,0 +1,34 @@
+# Documentação do Um
+
+Esta documentação apresenta o funcionamento e a proposta pedagógica do **Um 0.4.5**, conferidos em **1º de dezembro de 2026**. O percurso atual é a preparação e o estudo de disciplinas de concursos públicos, com cursos integrais por perfil.
+
+## Para começar
+
+| Quero entender | Leia |
+| --- | --- |
+| O que é o Um e como suas partes se relacionam | [Manual do Um](manual.md) |
+| Como iniciar meu primeiro estudo | [Primeiros passos](primeiros-passos.md) |
+| Como usar o leitor e retomar meu estudo | [Guia de estudo](estudar.md) |
+| Como preparar e revisar um curso pelo ChatGPT | [Guia de preparação](preparar-cursos.md) |
+| Como o material deve ensinar | [Pedagogia orientada à compreensão](pedagogia-compreensao.md) |
+| Como minhas experiências e respostas entram na preparação | [Perfis e questionários](perfis-questionarios.md) |
+| Como compartilhar, transferir ou remover dados | [Dados e acesso](dados.md) |
+| Como uma explicação se transforma em percurso | [Exemplo comentado](exemplo-de-percurso.md) |
+| O que está disponível hoje | [Estado atual](estado-atual.md) |
+
+## Manter a documentação junto do produto
+
+O [manual](manual.md#documentação-e-implementação-devem-caminhar-juntas) estabelece a regra: uma mudança de funcionamento ou pedagogia deve vir acompanhada da atualização dos guias afetados, na mesma entrega. Exemplos e instruções precisam corresponder ao que o estudante e quem prepara o curso encontram de fato.
+
+## Referências técnicas e histórico
+
+As referências abaixo são voltadas à manutenção ou ao registro das entregas. Elas não substituem os guias de uso e não devem ser lidas como promessa de funções futuras.
+
+- [Contrato de cursos](cursos-mcp.md), [backend](backend.md), [arquitetura](arquitetura.md) e [validação](validacao-entrega.md).
+- [Autoria do leitor anterior](autoria-mcp.md) e [demonstração antiga de Humanidades](demonstracao.md): caminhos preservados, distintos do curso integral atual.
+- [Evolução inicial de concursos](evolucao-concursos.md): registro histórico da preparação da versão 0.2.0.
+- [Relatório de aceite v3](aceite-v3/RELATORIO_FINAL_MODELO.md): evidências e avaliações da entrega então examinada.
+- [Histórico das orientações pedagógicas](historico/pedagogia-20261129.md) e [estado registrado até 0.3.0](historico/estado-ate-0.3.0.md).
+- [Versão publicada e canais de distribuição](../STATUS.md).
+
+Os registros históricos conservam suas datas e seus limites. Uma prova antiga de funcionamento não demonstra, por si só, a qualidade de um curso novo.

@@ -1,3 +1,5 @@
+> **Registro histórico da preparação de 0.2.0.** As referências a evolução local e ausência de publicação valem para aquele momento. O funcionamento hoje publicado está no [estado atual](estado-atual.md) e no [manual](manual.md).
+
 # Evolução local 0.2.0
 
 Implementação no próprio Um, a partir de `f88c77efd42514cd45be800190c25a0052fba698`.

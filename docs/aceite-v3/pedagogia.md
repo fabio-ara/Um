@@ -1,3 +1,5 @@
+> **Registro da entrega v3.** Este documento conserva o estado e as evidências de sua revisão histórica. Para o funcionamento vigente, consulte o [manual](../manual.md) e o [estado atual](../estado-atual.md).
+
 # Evidência pedagógica da candidata 0.3.0
 
 Esta avaliação é de conteúdo preparado, não de aprendizagem demonstrada. O

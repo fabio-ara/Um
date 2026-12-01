@@ -1,3 +1,5 @@
+> **Registro da entrega v3.** Este documento conserva o estado e as evidências de sua revisão histórica. Para o funcionamento vigente, consulte o [manual](../manual.md) e o [estado atual](../estado-atual.md).
+
 # Implantação concluída
 
 A autorização posterior do usuário permitiu a promoção. O nome deste arquivo

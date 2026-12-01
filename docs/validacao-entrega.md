@@ -1,3 +1,5 @@
+> **Referência de verificação técnica.** As capacidades atuais e suas condições de uso estão no [estado atual](estado-atual.md); o percurso do estudante está no [manual](manual.md).
+
 # Validação e entrega
 
 O workflow `Validate Um` verifica contratos, testes determinísticos, build web e

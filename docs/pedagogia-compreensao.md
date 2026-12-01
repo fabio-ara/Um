@@ -1,108 +1,112 @@
-# Autoria orientada à compreensão — 29/11/2026
+# A pedagogia do Um
 
-O uso real revelou que instruções gerais de clareza não impediam a produção de
-resumos com conceitos acumulados e ligações omitidas. A revisão por tela podia
-enumerar termos e repetir uma avaliação favorável sem examinar como o texto ensina.
-Isso reabre a avaliação da qualidade pedagógica do fluxo; as evidências anteriores
-de transporte, autorização e publicação não demonstram a qualidade de cursos futuros.
+O Um procura preparar o estudante para compreender, distinguir e usar os conhecimentos exigidos em uma disciplina de concurso público. O material deve tornar o raciocínio acompanhável e conservar o rigor conceitual e acadêmico. Isso orienta a preparação inteira, desde a escolha dos pontos de partida até a revisão das atividades.
 
-Os padrões pedagógico e editorial chegaram à revisão 3, com exemplos sintéticos de
-aceitação e rejeição, limites para inferências diagnósticas e coleta opcional de
-pessoas, lugares e experiências significativas. O critério é preservar as relações
-necessárias à compreensão, sem impor uma quantidade fixa de palavras ou conceitos.
+Os critérios desta página descrevem as orientações de autoria do produto atual. São compromissos de produção e revisão do material; sua presença em um prompt não garante que toda geração de IA os cumpra. A qualidade precisa ser examinada no curso efetivamente salvo.
 
-O MCP entrega instruções de coleta em `profile_context` e `course_prompt_get`, e
-perguntas de revisão em `course_prompt_get`, `course_draft_get` e cada página de
-`course_review_read`. Guias são orientações operacionais atuais, identificadas por
-versão; o par de prompts efetivamente aplicado permanece no snapshot da edição.
-Não há modelo de IA no aplicativo, mudança na interface ou certificação semântica
-automática por preenchimento de campos. O autor deve examinar o conteúdo real.
+## Compreensão como unidade de organização
 
-A migração insere somente os dois novos padrões. Preserva os padrões anteriores,
-as substituições da conta, os rascunhos, os pareceres e os cursos publicados.
-Uma edição nova pode adotar os padrões atuais deliberadamente; a anterior continua
-disponível durante a preparação. Respostas opcionais ausentes não são preenchidas
-pela IA nem interpretadas automaticamente como recusa.
+Uma categoria temática pode conter muitas relações diferentes. “Fundamentos de informática”, por exemplo, pode reunir dados, processamento, representação binária e unidades de medida. O fato de esses conteúdos pertencerem ao mesmo assunto não significa que devam ser apresentados juntos em um único parágrafo.
 
-## Revisão 4: parágrafos e relações explícitas
+A preparação começa por identificar o que o estudante precisa compreender em cada etapa. Para entender a representação binária, é necessário construir o significado de dois valores e de suas combinações. Para comparar quantidade de dados e taxa de transferência, é preciso entender que se está comparando grandezas diferentes. Cada relação precisa de desenvolvimento suficiente e de uma transição compreensível para a seguinte.
 
-Uma nova leitura de uso real encontrou condensação também em um exemplo aprovado
-no padrão anterior. A revisão 4 organiza os parágrafos pelas etapas do raciocínio
-e exige que finalidade, utilidade e dependência sejam explicadas no caso concreto:
-o que o estudante pode conhecer, decidir ou fazer com aquela informação.
+O índice pode organizar assuntos amplos. As telas, dentro deles, desenvolvem entendimentos. Uma tela pode comparar dois ou mais elementos quando a comparação é a relação a aprender. Não existe a regra de um conceito, uma frase ou uma quantidade fixa de palavras por tela.
 
-Os exemplos de dados/informação e de filtro/classificação foram reescritos junto
-com a orientação. A regra não exige uma frase por parágrafo, contagem fixa de
-palavras ou uma nova tela a cada passo. Frases que desenvolvem a mesma relação
-podem permanecer juntas. Dividir um texto em blocos não corrige uma ligação omitida.
-O guia `2026-11-29.2` leva essas perguntas às páginas de releitura e à retomada.
+## Simplicidade, brevidade e rigor
 
-A migração da revisão 4 acrescenta dois padrões imutáveis e mantém as revisões
-1–3, personalizações e snapshots das edições. Sete testes de integração passaram,
-sem skips. Em clone local preenchido, a migração 3→4 preservou personalização,
-rascunho, publicação e respostas; recusou duplicação, hash inválido e escrita pelo
-papel da aplicação. O cliente MCP HTTP/OAuth confirmou a entrega dos novos guias.
-Esses resultados verificam persistência e contrato, não certificam a qualidade de
-qualquer texto futuro. A inspeção semântica continua obrigatória.
+| Qualidade | O que significa no Um |
+| --- | --- |
+| Simplicidade | A pessoa consegue acompanhar a explicação sem precisar reconstruir relações omitidas. |
+| Brevidade | O texto elimina o que não contribui para o entendimento em curso. |
+| Rigor | Conceitos, termos, condições, distinções e limites são preservados. |
 
-## Revisões 5–6: progressão e entrega na origem
+Um texto pode ser curto e continuar difícil. Expandir uma sigla, por exemplo, não explica necessariamente seu significado. Escrever “RAM é memória de acesso aleatório” ainda deixa a explicar o que esse acesso significa e em que relação ele importa.
 
-A leitura das demais telas mostrou que a revisão 4 ainda permitia blocos por tema,
-pré-requisitos antecipados e generalizações insuficientes. A revisão 5 reorganizou
-os dois textos por entendimentos, dependências, construção do conceito, transferência
-e critérios de rejeição. Um ensaio novo em DNS e aumentos percentuais foi rejeitado:
-antecipava termos, condensava a notação e continha um erro no feedback.
+O critério é retirar o dispensável e desenvolver o necessário. Se uma explicação precisa de mais palavras ou de outra tela, o percurso deve acomodá-la. Diminuir a fonte, cortar uma condição ou oferecer apenas uma lista de definições não resolve a dificuldade de compreensão.
 
-A revisão 6 calibra esse resultado: coleta pessoal pertence à preparação do perfil,
-fora da aula; a estrutura formal vem quando seu problema já é compreensível; operações
-e símbolos precedem fórmulas gerais; cada retorno exige conferência literal. As
-migrações conservam a revisão intermediária 5 e todos os padrões anteriores. Somente
-a revisão 6 é selecionada como padrão pelo servidor. Não há quota de palavras,
-frases ou telas, nem remoção de terminologia técnica para aparentar simplicidade.
+## Do caso concreto ao conceito geral
 
-`course_draft_create` agora entrega automaticamente os dois textos aplicados em
-`appliedPrompts`, junto de `productionGuide`. A retomada entrega esse mesmo par em
-`draft.prompts`. As instruções MCP deixaram de anunciar uma revisão antiga fixa.
-O guia de releitura examina dependências, critério transferível, acréscimos sem
-relação, grandezas comparáveis e atividades que não possam ser resolvidas por cópia.
+Um exemplo útil mostra uma relação que a pessoa pode acompanhar. Depois, a explicação precisa chegar a um critério que funcione também fora daquele exemplo.
 
-Os metadados ficam fora do recibo imutável. Repetir uma operação exige autorização
-atual e recupera os textos salvos, mesmo depois de mudar o padrão da conta. Não
-atualiza preparações ou cursos históricos silenciosamente. Nove testes focais e
-56 testes determinísticos passaram sem skips. Um cliente MCP HTTP/OAuth real
-confirmou criação, replay e retomada. Em clone com respostas, progresso e tentativas,
-a migração 4→6 preservou esses dados, personalizações, preparações e publicações.
-O backup remoto teve sua tabela de padrões restaurada e migrada em banco isolado.
+Considere uma situação hipotética: hoje é dia 10, e dois livros emprestados ainda não foram devolvidos.
 
-Essas verificações comprovam entrega e preservação, não obediência infalível do autor
-nem aprendizagem garantida. O ensaio rejeitado faz parte da evidência: a segunda
-leitura precisa encontrar e corrigir defeitos reais antes da publicação. Mudança de
-padrão não certifica novamente o conteúdo de um curso existente.
+| Livro | Data prevista de devolução |
+| --- | --- |
+| Livro A | Dia 8 |
+| Livro B | Dia 15 |
 
-A prova hospedada no Chat confirmou a revisão 6, mas revelou truncamento do retorno
-que incluía o histórico. A leitura específica de cada prompt passou a ser paginada,
-com continuação vinculada ao hash inicial, tanto para padrões atuais quanto para
-snapshots. Isso limita cada resposta sem cortar o texto nem substituir versões.
-Os modos completos existentes permanecem disponíveis. O guia `2026-11-29.4`
-ensina a recuperar todas as páginas e distingue hash integral de fragmento entregue.
+As datas da tabela são registros disponíveis: **dados**.
 
-## Validação anterior da revisão 3
+Ao compará-las com a data de hoje, você identifica que o prazo do Livro A já passou, enquanto o do Livro B ainda não chegou.
 
-- Tipos, build web e verificação Deno aprovados.
-- Sete testes focais aprovados, sem skips: coleta opcional, releitura paginada,
-  retomada, recibos, prompts, publicação atômica e preservação dos controles existentes.
-- Suíte geral: 104 aprovados, zero falhas, dois testes com ativação explícita.
-  Storage real foi executado separadamente e aprovado. O outro depende da antiga
-  demonstração de humanidades, removida na limpeza solicitada; não foi recriado
-  nem usado como evidência desta alteração.
-- Dois testes de navegador Chrome aprovados: questionário com rascunho/retomada e
-  percurso com índice, abas, fontes, feedback, revisão, marcação e acesso offline.
-- Clone local de base preenchida: atualização revisão 2→3 preservou exatamente
-  personalização, rascunho, publicação e respostas. Corpos/hashes canônicos conferidos;
-  execução duplicada falhou sem novas linhas; hash incorreto e escrita/exclusão pelo
-  papel autenticado foram recusados.
-- Cliente MCP HTTP/OAuth real confirmou descoberta e entrega dos novos guias.
+Saber que o Livro A está atrasado é uma **informação** obtida pela interpretação dos dados naquele contexto. Essa informação permite decidir a quem enviar um lembrete.
 
-Essas provas verificam engenharia e compatibilidade. A qualidade pedagógica deve
-ser avaliada no conteúdo salvo, em sua revisão exata; nenhum build ou contagem de
-testes substitui esse exame. Evidências de cursos pessoais permanecem privadas.
+A distinção pode ser formulada para outros casos: dados são registros que podem ser organizados e interpretados; a informação expressa o que se compreende deles em um contexto, como a resposta a uma pergunta. A mesma tabela pode servir a perguntas diferentes. Saber quais livros estão atrasados é diferente de descobrir quantos empréstimos foram feitos.
+
+Essa formulação geral impede que o estudante aprenda apenas a história do Livro A. A terminologia é apresentada com um referente, e a relação permite reconhecer outro caso.
+
+## Tornar visíveis as etapas do raciocínio
+
+No exemplo anterior, apresentar a situação, comparar as datas, nomear os conceitos e formular a distinção geral são movimentos diferentes. A organização dos parágrafos ajuda a percebê-los.
+
+Cada parágrafo desenvolve uma ideia ou relação coerente. Frases que explicam o mesmo passo podem permanecer juntas. Quando a função muda — por exemplo, da descrição do caso para a definição de um conceito —, pode ser necessário iniciar outro parágrafo. A decisão acompanha o raciocínio, sem dividir mecanicamente a cada ponto final.
+
+Separar frases em blocos não basta quando falta uma relação. “A utilidade depende da finalidade” continua pouco explicativo se a pessoa não souber de qual utilidade e de qual finalidade se está falando. O texto deve mostrar concretamente o que é possível conhecer, decidir ou fazer, ou qual distinção passa a ser compreendida.
+
+## Pré-requisitos e terminologia
+
+A sequência deve permitir compreender o próximo passo com o que já foi explicado e com o conhecimento efetivamente disponível do estudante. Se uma explicação usa “sistema operacional”, “software” ou “codificação”, esses termos precisam estar preparados no momento em que forem necessários.
+
+O nome técnico não deve desaparecer para que o texto pareça fácil. O estudante precisará reconhecê-lo nas questões e nas fontes. A autoria deve construir a relação e chegar ao termo com precisão, incluindo as condições e as exceções pertinentes ao edital.
+
+Também é preciso distinguir propriedades e consequências. Dizer que uma memória perde seu conteúdo sem alimentação é explicar uma propriedade. Discutir o que acontece com um trabalho não salvo é examinar uma consequência sob determinadas condições. Juntar as duas frases pode ser suficiente para um perfil e insuficiente para outro; a preparação precisa avaliar essa dependência.
+
+## Personalizar de maneira substantiva
+
+A personalização começa antes da primeira tela. Dois perfis podem precisar de pontos de partida, retomadas, exemplos e ritmos de desenvolvimento diferentes para estudar a mesma disciplina, conservando a cobertura exigida pelo edital.
+
+Uma experiência familiar pode tornar uma operação reconhecível. Quem já organizou uma lista de empréstimos pode compreender uma comparação por datas nesse contexto. Outra pessoa pode preferir um exemplo de compromissos domésticos, desde que seja uma referência verdadeira ou uma hipótese claramente apresentada.
+
+A experiência não comprova domínio técnico. Trabalhar com uma lista não demonstra, por si só, saber distinguir classificação, filtro e exclusão. O curso precisa desenvolver essas relações quando não há evidência suficiente de conhecimento.
+
+Pessoas significativas podem participar dos exemplos se o estudante desejar e se isso ajudar a explicar a relação. Não é necessário conhecer detalhes íntimos nem atribuir profissões, falas ou experiências a essas pessoas. Uma analogia tem limites: usar a mesma história para explicar todos os assuntos pode produzir confusão.
+
+O Um não classifica o estudante em um “estilo de aprendizagem” fixo. Ele reúne pontos de apoio e evidências situadas, que podem ser revistos. Veja [perfis e questionários](perfis-questionarios.md).
+
+## Escolher a representação pelo que ela permite compreender
+
+Texto conectado desenvolve relações. Uma lista reúne elementos paralelos. Uma tabela pode tornar diferenças comparáveis. Um diagrama pode mostrar direção, estrutura ou sequência. Código e fórmulas apresentam relações próprias, cujos símbolos e operações também precisam ser explicados.
+
+A representação não ensina sozinha. Uma tabela de memórias que apenas associe nomes a propriedades pode continuar insuficiente se o estudante não entender por que o computador utiliza componentes diferentes. É preciso orientar o que comparar e interpretar a relação observada.
+
+Antes de uma fórmula geral, a autoria deve construir uma operação em um caso e explicar seus símbolos. Condições, grandezas e unidades devem permanecer claras. Um diagrama precisa existir de fato, ter os rótulos necessários e oferecer uma descrição da relação essencial para quem não vê a imagem.
+
+O percurso principal contém o essencial. As fontes permitem consulta, conferência e aprofundamento, sem se tornarem uma explicação paralela obrigatória para compensar uma aula incompleta.
+
+## Aplicar e recuperar da memória
+
+**Aplicar** é usar uma relação para realizar uma operação nova: interpretar outro caso, prever um efeito, comparar alternativas ou calcular com dados diferentes. Encontrar a mesma palavra na definição que está logo acima não é suficiente.
+
+**Recuperar da memória** exige tentar lembrar antes de receber a informação procurada. A autoria deve conferir não apenas o corpo do texto, mas também o título, o enunciado, as legendas e as descrições acessíveis. Uma pista que anuncia o gabarito invalida essa finalidade.
+
+As alternativas devem representar distinções e confusões plausíveis. A resposta correta não deve se denunciar repetidamente por ser a mais longa, a mais cuidadosa ou estar sempre na mesma posição. O retorno posterior explica o raciocínio e as diferenças entre as opções, inclusive depois de um acerto.
+
+Nem toda tela precisa de atividade. O exercício deve ter uma função definida na aprendizagem, e não servir como ritual ao final de qualquer texto.
+
+## O que os registros de estudo permitem concluir
+
+O progresso mostra percurso. Uma resposta registra uma tentativa em determinada atividade. Um conjunto de tentativas pode fornecer informação mais específica sobre conhecimentos exercitados. Nenhum desses registros autoriza concluir automaticamente que a pessoa domina toda a disciplina.
+
+O erro não impede continuar. Ele pode criar uma pendência de revisão relacionada ao conhecimento correspondente. A resolução dessa pendência não elimina outras dificuldades. Marcações são escolhas do estudante e permanecem independentes desses resultados.
+
+O Um oferece esses registros para orientar o estudo e a preparação de novas edições. Não promete uma nota, uma aprovação em concurso ou uma medida completa de domínio a partir de um percentual percorrido.
+
+## Revisar o conteúdo, não apenas sua aparência
+
+A segunda leitura deve recuperar o que foi salvo e examinar a sequência inteira. Uma tela pode parecer clara isoladamente e ainda usar um conceito não preparado. Um exemplo pode ser compreensível e não chegar à definição geral. Uma atividade pode ter gabarito correto e retorno conceitualmente errado.
+
+Uma revisão útil identifica a passagem problemática, explica o que falta ou o que está incorreto e orienta a correção. Depois, é preciso reabrir o material alterado e verificar sua relação com as telas vizinhas. Nenhuma contagem de palavras, recibo de leitura ou lista de itens preenchidos substitui esse exame.
+
+Os dois textos permanentes de orientação são o **pedagógico**, que orienta a aprendizagem e a preparação, e o **editorial**, que orienta a construção textual e as representações. Os padrões incluídos no produto chegaram à revisão 6; uma conta pode ter orientações próprias. Cada edição conserva o par que efetivamente utilizou.
+
+Mudar essas orientações melhora a referência para as preparações que as adotarem, mas não reescreve cursos já publicados. O [guia de preparação](preparar-cursos.md) explica como atualizar um percurso inteiro. O [histórico das revisões](historico/pedagogia-20261129.md) conserva os problemas e correções que levaram às orientações atuais.
