@@ -1,5 +1,5 @@
 /** Operational guidance for the author. Never rendered in the student's course. */
-export const authoringGuideVersion='2026-11-29.4';
+export const authoringGuideVersion='2026-12-02.1';
 export const courseProductionGuide={
  version:authoringGuideVersion,
  scope:'Orientação operacional atual. Leia integralmente os dois textos em appliedPrompts na criação ou draft.prompts na retomada; são o par exato desta preparação, não necessariamente os padrões atuais.',
@@ -7,6 +7,7 @@ export const courseProductionGuide={
  completeReading:'Leia cada texto paginado: course_draft_get com view=prompts e kind=pedagogical/editorial para o par salvo; course_prompt_get com view=current e kind para os padrões atuais. Siga nextTextOffset em textOffset até null, enviando o hash da primeira página em expectedHash, e junte text na ordem. Hash identifica o texto completo, não a página; textComplete só vale para uma entrega integral. Não substitua snapshot antigo pelos padrões atuais nem considere trecho truncado como texto integral.',
  sequence:[
   'Recupere perfil, procedências, diagnóstico, histórico, edital e fontes. Não deduza domínio de um acerto isolado nem invente respostas pessoais. Convites pessoais pertencem à preparação do perfil, nunca às telas de estudo.',
+  'Uma fonte curricular independente pode ser reutilizada. Ao importar nota, resumo ou arquivo que use memória pessoal, informe preparationId em source_import: o Um vincula as referências autorizadas, inclusive metadados, índices, arquivos e revisões históricas. Não copie a mesma nota como fonte genérica nem use uma fonte pessoal em outra preparação. Os vínculos também entram nos insumos da edição e são revalidados antes de publicar.',
   'Planeje o que o estudante precisa explicar, distinguir ou fazer e ordene os pré-requisitos. Registre no plano e nextStep existentes; não invente campos nem mostre bastidores no curso.',
   'Para cada sequência, desenvolva a relação observável, prepare o termo técnico e formule um critério transferível com condições. Não reúna definições só por pertencerem ao mesmo tema.',
   'Examine cada acréscimo: retirado o trecho, a pergunta original continua respondida e sobra outra pergunta independente? Desenvolva essa segunda relação no lugar apropriado.',
@@ -19,14 +20,14 @@ export const profilePreparationGuide={
  version:authoringGuideVersion,
  scope:'Orientação operacional atual do servidor. Os textos efetivamente aplicados a uma edição são os dois prompts preservados em draft.prompts.',
  purpose:'Conhecer pontos de apoio reais para explicar, sem classificar a pessoa num estilo de aprendizagem.',
- reuse:'Leia campos, procedências, perguntas e respostas já salvas. Uma resposta ausente não é recusa; uma recusa não é lacuna a preencher por inferência.',
+ reuse:'Use preparation_context para recuperar somente referências autorizadas por finalidade/autor/destinatário; não exporte todo o perfil nem consulte memória externa. Uma resposta ausente não é recusa; uma recusa não é lacuna a preencher por inferência.',
  personalReferences:{
   optional:true,
   question:'Há pessoas, lugares ou situações reais da sua vida que você gostaria de usar como referência nas explicações? Pode contar um episódio breve e dizer o que lhe é familiar. Use nomes, apelidos ou apenas a relação, como preferir; pode também não responder.',
   followUp:'Pergunte somente o esclarecimento que muda a explicação. Não peça lista de contatos, detalhes íntimos ou conversas inteiras. Não atribua profissão, setor, vínculo ou experiência a alguém sem declaração.',
   unavailable:'Se a pessoa não estiver disponível, use o repertório já autorizado ou uma hipótese explícita. Deixe a pergunta opcional recuperável; não registre resposta, consentimento ou recusa fictícios.',
  },
- collection:'Inclua explicitamente esse convite ao criar o perfil, salvo se já respondido ou recusado. Formação, trabalho e interesses não substituem experiências concretas. Mantenha o questionário finito, com respostas discursivas e possibilidade de pular; não há obrigação de seis perguntas.',
+ collection:'Publique perguntas no Um, onde o estudante responde. Inclua explicitamente esse convite facultativo no banco de repertório, salvo se já respondido ou recusado. Formação, trabalho e interesses não substituem experiências concretas. Mantenha o questionário finito, com respostas discursivas e possibilidade de pular; não há obrigação de seis perguntas.',
  diagnosis:'Para cada resposta, distinga conhecimento demonstrado, erro observado e conhecimento ainda não avaliado. Acertar RAM versus SSD não permite classificar hardware e software inteiros como revisão. Declaração de familiaridade também não prova domínio.',
 };
 export const courseReviewGuide={

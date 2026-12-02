@@ -26,8 +26,8 @@ export const projectSchemas={
  form_save:z.strictObject({operationId:id,expectedRevision:z.number().int().nonnegative(),definition}),
  form_publish:z.strictObject({operationId:id,formId:id,expectedRevision:revision}),
  form_get:z.strictObject({formId:id}),
- form_draft:z.strictObject({operationId:id,formId:id,formRevision:revision,answers,expectedRevision:z.number().int().nonnegative()}),
- form_submit:z.strictObject({operationId:id,formId:id,formRevision:revision,answers}),
+ form_draft:z.strictObject({operationId:id,formId:id,formRevision:revision,expectedEpoch:z.number().int().nonnegative().default(0),answers,expectedRevision:z.number().int().nonnegative()}),
+ form_submit:z.strictObject({operationId:id,formId:id,formRevision:revision,expectedEpoch:z.number().int().nonnegative().default(0),answers}),
  submission_get:z.strictObject({submissionId:id}),
  submission_list:z.strictObject({projectId:id,profileId:id,...page}),
 };
@@ -95,6 +95,7 @@ export async function projectTask(identity:Identity,task:keyof typeof projectSch
    if(task==='form_draft'||task==='form_submit'){
     const f=await formRow(db,a.formId);ensure(f.published&&f.revision===a.formRevision,'CONFLICT','Formulário atualizado. Reabra para conferir o percurso.',409);
     ensure((await db.query('select um.profile_holder($1) as allowed',[f.profile_id])).rows[0].allowed,'FORBIDDEN','Só o titular responde ao formulário.',403);
+    const epoch=Number((await db.query('select um.memory_epoch($1,true) as epoch',[f.profile_id])).rows[0].epoch);ensure(epoch===a.expectedEpoch,'MEMORY_EPOCH','Referências alteradas. Reabra antes de reenviar respostas antigas.',409);
     if(task==='form_draft'){
      const data={formId:f.id,formRevision:f.revision,answers:effectiveAnswers(f.definition,a.answers)};
      const r=await db.query("insert into um.reader_records(id,account_id,profile_id,project_id,kind,data) select $1,$2,$3,$4,'draft',$5 where $6=0 on conflict(id) do update set data=excluded.data,revision=um.reader_records.revision+1 where um.reader_records.revision=$6 returning revision",[f.id,identity.id,f.profile_id,f.project_id,JSON.stringify(data),a.expectedRevision]);
@@ -105,6 +106,14 @@ export async function projectTask(identity:Identity,task:keyof typeof projectSch
     const normalized=validateSubmission(f.definition,a.answers);
     await db.query('select id from um.forms where id=$1 for update',[f.id]);
     const r=await db.query('insert into um.submissions(form_id,profile_id,respondent_id,project_id,form_revision,revision,answers) select $1,$2,$3,$4,$5,coalesce(max(revision),0)+1,$6 from um.submissions where form_id=$1 returning id,revision',[f.id,f.profile_id,identity.id,f.project_id,f.revision,JSON.stringify(normalized)]);
+    // A genuine new submission supersedes the recovered memory of this form.
+    // Lazy recovery alone must never retain an old answer after resubmission.
+    for(const question of f.definition.questions){
+     const key=`legacy_form:${f.id}:${question.id}`,answer=normalized[question.id],old=(await db.query('select id from um.memory_items where profile_id=$1 and question_key=$2',[f.profile_id,key])).rows[0];
+     if(old)await db.query('select um.withdraw_memory_derivatives($1)',[old.id]);
+     const provenance={origin:'holder_legacy_form',legacyFormId:f.id,formRevision:f.revision,submissionId:r.rows[0].id,questionId:question.id,questionPrompt:question.prompt,questionOptions:question.options??[],meaning:'recorded_response_not_mastery'};
+     await db.query("insert into um.memory_items(id,profile_id,question_key,bank_version,kind,semantic_state,value,provenance) values($1,$2,$3,$4,'diagnostic',$5,$6,$7) on conflict(id) do update set value=excluded.value,semantic_state=excluded.semantic_state,provenance=excluded.provenance,revision=um.memory_items.revision+1",[old?.id??randomUUID(),f.profile_id,key,'legacy/form/'+f.revision,answer===undefined?'skipped':'answered',answer===undefined?null:JSON.stringify(answer),JSON.stringify(provenance)]);
+    }
     await db.query("delete from um.reader_records where id=$1 and kind='draft'",[f.id]);return {submissionId:r.rows[0].id,revision:r.rows[0].revision,visibleQuestions:visibleQuestions(f.definition,normalized).map(q=>q.id)};
    }
    throw Error('Tarefa de projeto não implementada.');

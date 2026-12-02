@@ -162,6 +162,7 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
   syncing=(async()=>{
    let authFailure:AppError|null=null;
    if(profileId!=='account')try{await remote('profile_get',{profileId});}catch(e){if(isAuth(e)||(e instanceof AppError&&e.status===404)){await clearStore();throw e;}throw e;}
+   if(profileId!=='account'){const current=await remote('memory_epoch_get',{profileId}) as any,prior=await store.record('memory-epoch');if(prior!==current.epoch){await store.invalidateMemory(current.epoch);if(prior!==null)window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId}}));}}
    if(projectId)for(const personal of [false,true]){
     const installed=await store.package(projectId,personal);if(!installed)continue;
     try{
@@ -202,6 +203,7 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
  }
  const api:StudyApi=async(task,args)=>{
   await active();
+  if((task==='form_draft'||task==='form_submit')&&args.expectedEpoch===undefined)args={...args,expectedEpoch:Number(await store.record('memory-epoch')??0)};
   if(writable.has(task)&&projectId){
    const op=args.operationId as string,existing=(await store.operations()).find(x=>x.id===op);
    const same=Boolean(existing&&existing.task===task&&stable(existing.arguments)===stable(args));

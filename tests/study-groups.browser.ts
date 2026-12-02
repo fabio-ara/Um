@@ -1,0 +1,63 @@
+import {test,expect,type Page} from '@playwright/test';
+import {randomUUID as uuid} from 'node:crypto';
+import {localContext} from './local-context.ts';
+import {courseFixture} from './course-fixture.ts';
+import {execute} from '../src/service.ts';
+
+async function login(page:Page,credentials:{email:string;password:string},courseId:string){
+ await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();
+ await page.getByLabel('E-mail',{exact:true}).fill(credentials.email);await page.getByLabel('Senha',{exact:true}).fill(credentials.password);
+ await page.getByRole('button',{name:'Entrar',exact:true}).click();await page.getByRole('button',{name:'Concursos',exact:true}).click();
+ await page.locator('[data-action="contest"]').click();await page.locator(`[data-action="open-course"][data-course="${courseId}"]`).click();
+ await expect(page.locator('.course-index')).toBeVisible();
+}
+async function panel(page:Page){
+ const details=page.locator('details.study-groups');await expect(details).toBeVisible();
+ if(!await details.evaluate(el=>(el as HTMLDetailsElement).open))await details.locator('summary').click();
+ return details;
+}
+test('dois estudantes compartilham bloco, com extensões próprias, entrada tardia, offline e saída',async({browser})=>{
+ test.setTimeout(90000);const ctx=await localContext({closePool:false}),a=await ctx.accountSession(),b=await ctx.accountSession();
+ const f=await courseFixture(a.identity),g=await courseFixture(b.identity),contextA=await browser.newContext(),contextB=await browser.newContext();
+ const call=(actor:any,name:any,args:any)=>execute(name,args,actor) as Promise<any>;
+ let curriculum:string|undefined,groupId:string|undefined;
+ try{
+  const blockId=uuid(),sourceUrl='https://example.org/synthetic-group-scope';
+  curriculum=(await call(a.identity,'curriculum_register',{operationId:uuid(),objective:{contest:'Concurso sintético',role:'Analista de Sistemas',discipline:'Banco de Dados',notice:'Edital sintético',noticeVersion:'1',curriculumVersion:uuid()},sources:[{url:sourceUrl,title:'Escopo sintético',version:'1',sha256:'f'.repeat(64)}],blocks:[{id:blockId,title:'Consultas',topicId:f.topicId,topicTitle:'Consultas SQL',objective:'Distinguir filtragem.',knowledgeIds:[f.knowledgeId],prerequisiteBlockIds:[],sourceUrls:[sourceUrl]}],publicStructureOnly:true})).result.curriculumVersionId;
+  async function prepare(c:typeof f,extra:boolean){
+   const screens=c.screens.map(s=>({...s,topicId:f.topicId,knowledgeIds:[f.knowledgeId],...(s.activity?{activity:{...s.activity,knowledgeId:f.knowledgeId}}:{})}));
+   if(extra)screens.push({...screens[0],id:uuid(),title:'Outra comparação sintética'});
+   const screenIds=screens.map(s=>s.id),plan={...c.plan,topics:[{...c.plan.topics[0],id:f.topicId,screenIds}],curriculumVersionId:curriculum,learningBlocks:[{id:blockId,title:'Consultas',topicId:f.topicId,screenIds,knowledgeIds:[f.knowledgeId],prerequisiteBlockIds:[]}]};
+   await c.call('course_draft_save',{operationId:uuid(),draftId:c.draftId,expectedRevision:2,plan,screens,nextStep:'Revisar fixture técnica do estudo conjunto.'});await c.publish(3);
+  }
+  await prepare(f,false);
+  const pageA=await contextA.newPage(),pageB=await contextB.newPage();await login(pageA,a.credentials,f.courseId);
+  await panel(pageA);await pageA.locator('#group-name').fill('Pessoa A');await pageA.locator('#group-title').fill('Grupo sintético UI');
+  const created=pageA.waitForResponse(r=>r.url().endsWith('/api/group_create')&&r.request().method()==='POST');await pageA.locator('[data-action="c-group-create"]').click();
+  groupId=(await(await created).json()).data.result.groupId;expect(groupId).toBeTruthy();
+  await expect(pageA.locator('details.study-groups')).toContainText('Grupo sintético UI');await panel(pageA);
+  await pageA.locator('[data-action="c-group-invite"]').click();await panel(pageA);
+  const tokenInput=pageA.getByLabel('Código para compartilhar',{exact:true});await expect(tokenInput).toBeVisible();const token=await tokenInput.inputValue();expect(token).toHaveLength(48);
+  await pageA.locator('[data-action="c-topic"]').click();await pageA.getByRole('button',{name:'Próxima tela',exact:true}).click();await expect(pageA.getByLabel('Página',{exact:true})).toHaveValue('2');
+  // O segundo autor prepara e publica depois que o primeiro já começou.
+  await prepare(g,true);await login(pageB,b.credentials,g.courseId);await panel(pageB);
+  await pageB.locator('#group-name').fill('Pessoa B');await pageB.locator('#group-token').fill(token);await pageB.locator('[data-action="c-group-join"]').click();
+  await expect(pageB.locator('details.study-groups')).toContainText('Grupo sintético UI');await pageB.locator('[data-action="c-topic"]').click();
+  await expect(pageB.getByLabel('Página',{exact:true})).toHaveValue('1');
+  await expect.poll(async()=>{const s=await call(a.identity,'group_get',{groupId});return s.participants.filter((p:any)=>p.position?.learningBlockId===blockId).length;}).toBe(2);
+  const shared=await call(a.identity,'group_get',{groupId});expect(shared.participants.map((p:any)=>p.position.totalScreens).sort()).toEqual([2,3]);
+  expect(JSON.stringify(shared.participants)).not.toContain(g.profileId);expect(JSON.stringify(shared.participants)).not.toContain(g.courseId);expect(JSON.stringify(shared.participants)).not.toContain('correctOptionId');
+  await expect(pageB.locator('.course-group-status')).toContainText('mesmo bloco');
+  await contextA.setOffline(true);await expect(pageA.locator('.course-group-status')).toContainText('última posição conhecida');
+  // O estudo individual permanece navegável; avançar não espera o grupo.
+  await pageA.getByRole('button',{name:'Tela anterior',exact:true}).click();await expect(pageA.getByLabel('Página',{exact:true})).toHaveValue('1');
+  const before=(await g.call('course_study_get',{courseId:g.courseId})).data;
+  await pageB.getByRole('tab',{name:'Índice',exact:true}).click();await panel(pageB);await pageB.locator('[data-action="c-group-leave"]').click();
+  await expect(pageB.locator('details.study-groups')).not.toContainText('Grupo sintético UI');expect((await call(a.identity,'group_get',{groupId})).participants).toHaveLength(1);
+  expect((await g.call('course_get',{courseId:g.courseId})).package.screens).toHaveLength(3);expect((await g.call('course_study_get',{courseId:g.courseId})).data).toEqual(before);
+  await pageB.locator('[data-action="c-topic"]').click();await expect(pageB.getByLabel('Página',{exact:true})).toHaveValue('1');
+ }finally{
+  await contextA.close();await contextB.close();
+  try{if(curriculum){await ctx.admin.query('delete from um.study_groups where curriculum_version_id=$1',[curriculum]);await ctx.admin.query('delete from um.curriculum_versions where id=$1',[curriculum]);}}finally{await ctx.close();}
+ }
+});

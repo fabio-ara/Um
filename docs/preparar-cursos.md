@@ -1,22 +1,28 @@
 # Preparar e revisar um curso pelo ChatGPT
 
+**Consolidação de 1º de dezembro de 2026: implementação em validação. A versão publicada está identificada em [Estado atual](estado-atual.md).**
+
 A preparação reúne informações sobre o estudante e a disciplina para produzir um curso integral. Ela acontece na conversa com o ChatGPT conectado ao Um. O aplicativo apresenta o material preparado e recebe os registros do estudo.
+
+## Preparação persistente antes do curso
+
+A preparação é registrada no Um antes de existir um curso publicado. Ela tem perfil, título, finalidade, próximo passo, estado e revisão. Pode ficar em estados como perguntas, pronta, escrita, revisão, pausada ou publicada; o estado publicado só deve ser usado depois da revisão e integração previstas. O trabalho salvo pode ser retomado em outra conversa conectada à mesma conta.
+
+Comece pela finalidade. Um curso de concurso exige concurso, cargo, disciplina, edital e versão confirmados, com fontes pertinentes. Um curso de integração pessoal exige finalidade própria e não deve receber edital, cargo ou banca fictícios. Em ambos os casos, o perfil correto precisa ser escolhido.
 
 ## Definir a disciplina e o perfil
 
 Comece pelo concurso, cargo, edital e retificações. Confira qual é a disciplina real e quais conteúdos a compõem. Um tópico como Banco de Dados pode integrar uma disciplina mais ampla; seu nome isolado não autoriza tratá-lo como toda a cobertura exigida.
 
-Selecione o perfil correto e recupere as informações já existentes. Considere contexto pessoal, conhecimentos declarados, respostas de diagnóstico e histórico como evidências diferentes. Não peça novamente o que já está respondido e não deduza domínio de profissão, formação ou percentual percorrido.
+Selecione o perfil correto e recupere as informações já existentes e autorizadas para essa preparação. Considere contexto pessoal, conhecimentos declarados, respostas de diagnóstico e histórico como evidências diferentes. Não peça novamente o que já está respondido e não deduza domínio de profissão, formação ou percentual percorrido.
 
 Quando fizer falta uma informação que muda a preparação, formule uma pergunta pertinente. O repertório geral pode ser conhecido antes de existir um curso. O diagnóstico de conhecimentos pertence à disciplina correspondente. Veja [perfis e questionários](perfis-questionarios.md).
 
-## Usar as orientações permanentes
+## Orientações permanentes e responsabilidades
 
-O Um mantém dois textos de orientação: **pedagógico** e **editorial**. Eles orientam automaticamente a preparação, e o par aplicado fica registrado na edição. Na retomada, o assistente deve recuperar os textos daquela preparação e lê-los integralmente.
+O Um mantém dois textos de orientação permanente e amadurecidos: **pedagógico** e **editorial**. Eles orientam automaticamente a preparação, e o par aplicado fica registrado na edição. Na retomada, o assistente deve recuperar os textos daquela preparação e lê-los integralmente.
 
-Você pode pedir para consultar ou alterar as orientações ativas. Se houver um problema recorrente de condensação ou de conceitos sem preparação, a correção deve alcançar essas instruções e o modo de produzir o percurso, além das telas afetadas.
-
-Alterar o padrão não reescreve material antigo. Para aplicar uma orientação nova a um curso existente, peça uma atualização que a adote deliberadamente, conservando a edição anterior durante o trabalho.
+Esses dois prompts distribuem responsabilidades de investigação, memória, produção pedagógica, revisão editorial e avaliação, sem exigir uma coleção de prompts por curso nem cinco painéis separados. Você pode pedir para consultar ou alterar as orientações ativas. Se houver um problema recorrente de condensação ou de conceitos sem preparação, a correção deve alcançar essas instruções e o modo de produzir o percurso, além das telas afetadas. Alterar o padrão não reescreve material antigo; para aplicar uma orientação nova a um curso existente, peça uma atualização que a adote deliberadamente, conservando a edição anterior durante o trabalho.
 
 ## Planejar por entendimentos
 
@@ -24,7 +30,7 @@ O planejamento relaciona cada exigência da disciplina ao que o estudante dever�
 
 Uma lista de títulos não demonstra cobertura. Um item só está adequadamente desenvolvido quando o percurso ensina os conhecimentos necessários, com exemplos, condições e atividades pertinentes. A ordem de ensino pode diferir da ordem do edital, desde que a cobertura permaneça íntegra e verificável.
 
-O curso é personalizado desde o início. Fontes e componentes úteis podem ser reutilizados, mas o percurso deve fazer sentido para aquele perfil inteiro, sem exigir uma base comum obrigatória seguida de explicações pessoais à parte.
+O curso é personalizado desde o início. Fontes e componentes úteis podem ser reutilizados, mas o percurso deve fazer sentido para aquele perfil inteiro, sem exigir uma base comum obrigatória seguida de explicações pessoais à parte. Integração pessoal é facultativa e não substitui a cobertura de um concurso quando essa é a finalidade.
 
 ## Produzir o material completo
 
@@ -52,13 +58,17 @@ Examine, pelo menos, estas relações:
 
 Registre achados concretos, com a passagem examinada e a razão da correção. Depois de alterar o conteúdo, recupere a versão modificada e confira as relações com as telas próximas. Se o conteúdo muda depois de um parecer, a revisão anterior não vale automaticamente para o novo texto.
 
-## Publicar e atualizar
+## Discursivas e avaliação
 
-A publicação deve disponibilizar a edição completa, com suas fontes, cobertura e revisão. Não publique uma sequência incompleta como se o restante estivesse sendo produzido durante o estudo.
+Atividades discursivas de curso são opcionais e começam desligadas por padrão. A reflexão pessoal não tem gabarito e não deve ser tratada como prova de domínio. A avaliação discursiva usa rubrica, resposta e evidência literal; pode ser feita em lote, com abstenção quando faltar evidência e com revisão solicitada pelo estudante sem bloquear o estudo. O resultado é formativo e localizado, não uma verdade definitiva sobre a pessoa.
+
+## Publicar, atualizar e distinguir edições
+
+A publicação deve disponibilizar a edição completa, com suas fontes, cobertura e revisão. Não publique uma sequência incompleta como se o restante estivesse sendo produzido durante o estudo. Nesta documentação candidata, a publicação ainda não está anunciada.
 
 Uma atualização preserva o acesso à edição anterior enquanto é preparada. O histórico de estudo não deve ser apagado para introduzir a nova edição. Quando uma tela ou atividade muda ou deixa de existir, o aplicativo conserva o histórico e pode indicar que um vínculo antigo está indisponível.
 
-O sistema controla a integridade do processo de publicação, mas a existência de um parecer não demonstra, sozinha, que a explicação é boa. A análise precisa ter examinado o significado do conteúdo e suas relações.
+Uma correção editorial ajusta texto, representação ou legibilidade sem mudar deliberadamente a decisão didática. Uma nova edição tem cartão e progresso próprios, começando sem leitura herdada. Ela responde a evidências com mudança didática útil, como outra explicação, representação, comparação ou apoio, e não apenas paráfrase superficial. Retomadas por distância em telas estudadas são uma política de produto a avaliar; não equivalem a calendário, intervalo temporal ou fórmula ótima.
 
 ## Interromper e retomar
 
@@ -68,9 +78,9 @@ Depois de o estudante enviar um questionário, é preciso voltar à conversa e s
 
 Pedidos úteis:
 
-- “Recupere meu perfil e as respostas já salvas antes de perguntar algo novo.”
+- “Recupere minha preparação e as referências que autorizei antes de perguntar algo novo.”
 - “Prepare toda a disciplina do edital, ordenando os conceitos pelos pré-requisitos.”
 - “O texto está curto, mas omite relações. Examine as orientações de produção e todas as telas afetadas.”
 - “Retome a preparação salva, confira o que falta e releia a edição inteira antes de publicar.”
 
-Para os critérios de escrita, consulte a [pedagogia do Um](pedagogia-compreensao.md). Para o lado do estudante, consulte o [guia de estudo](estudar.md).
+Para os critérios de escrita, consulte a [pedagogia do Um](pedagogia-compreensao.md). Para o repertório e os questionários, consulte [perfis e questionários](perfis-questionarios.md). Para os limites das alegações, veja a [revisão de literatura](revisao-de-literatura.md) e as [referências](referencias.md).

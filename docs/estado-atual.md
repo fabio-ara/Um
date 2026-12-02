@@ -1,17 +1,19 @@
-# O que o Um oferece hoje
+# Estado atual
 
-**Referência: Um 0.4.5, publicado para web e Android. Atualizado em 1º de dezembro de 2026.**
+**Versão publicada: Um 0.4.5, para web e Android. Atualizado em 1º de dezembro de 2026.**
 
-O percurso principal disponível é a preparação e o estudo de disciplinas de concursos públicos. O conteúdo é preparado antes do estudo e pertence a um perfil. A biblioteca se organiza por concurso, cargo e disciplina.
+**Candidata de consolidação local, ainda não publicada.** A candidata em revisão inclui edição, preparação, repertório, consentimentos de memória, recuperação local, estudo conjunto e atividades discursivas em validação real. Esta página não anuncia liberação, não emite certificado de versão e não substitui a conferência da implementação. Quando a candidata divergir do que está no ar, prevalece a versão publicada 0.4.5 para descrever a disponibilidade; a candidata descreve o que está em revisão.
 
-## Funcionalidades disponíveis
+## Histórico publicado
 
-| Área | Funcionamento atual |
+O estado conferido em 1º de dezembro de 2026 era a versão 0.4.5, publicada para web e Android. O percurso principal era a preparação e o estudo de disciplinas de concursos públicos, com conteúdo preparado antes do estudo e pertencente a um perfil. A biblioteca organizava-se por concurso, cargo e disciplina. Esse registro permanece como histórico do que estava publicado naquela data; a descrição da candidata não altera retroativamente aquele estado.
+
+| Área | Registro histórico da versão 0.4.5 |
 | --- | --- |
 | Preparação | Pelo ChatGPT conectado ao Um, com recuperação do que já está salvo e retomada em outra conversa. |
 | Perfis | Mais de um perfil por conta, com contexto, conhecimentos e registros de procedências distintas. |
 | Questionários | Coleta geral de repertório e diagnóstico por disciplina; rascunho e retomada no aplicativo. |
-| Respostas no Chat | Respostas reais do titular podem ser registradas com essa origem; relato de terceiro permanece distinto. |
+| Respostas no Chat | Respostas reais do titular podiam ser registradas com essa origem; relato de terceiro permanecia distinto. |
 | Curso | Percurso integral por disciplina e perfil, com índice, telas, atividades, retornos, cobertura e fontes. |
 | Revisão de autoria | Recuperação do conteúdo salvo, parecer sobre o material, correções e conferência antes da publicação completa. |
 | Orientações permanentes | Textos pedagógico e editorial consultáveis e editáveis pela conversa; cada edição conserva o par aplicado. |
@@ -19,29 +21,41 @@ O percurso principal disponível é a preparação e o estudo de disciplinas de 
 | Estudo | Explicações preparadas, atividades com retorno, revisão dos erros pendentes e marcações voluntárias. |
 | Acesso por código | Estudo e questionários compartilhados sem conta administrativa e sem conta ChatGPT do estudante. |
 | Transferência | Aceite por conta autenticada, conservando o mesmo perfil e histórico, sem mesclar outro perfil. |
-| Continuidade | Material armazenado com direitos que permitam seu uso offline; registros de estudo sincronizados quando a conexão retorna. As abas permanecem locais ao dispositivo. |
+| Continuidade | Material armazenado com direitos que permitam uso offline; registros sincronizados quando a conexão retorna. As abas permanecem locais ao dispositivo. |
 
-## Interface atual
+## Candidata local em validação
 
-A entrada mostra seis áreas, mas **Concursos** é a área ativa. **Humanidades e sociedade**, **Idiomas**, **Artes**, **Ciências naturais e aplicações** e **Matemática e computação** ainda não abrem novos percursos nessa entrada. Os métodos dessas áreas não estão definidos por sua simples presença na tela.
+A candidata não é uma liberação. As funcionalidades abaixo estão em validação real e não receberam certificado de publicação. A documentação deve acompanhar a implementação e não certificar o que ainda falta.
 
-No leitor, cabeçalho, abas e rodapé conservam sua geometria, e o conteúdo longo rola na área de leitura. As telas compartilham uma largura comum responsiva. Na versão 0.4.5, o título do curso ficou mais afastado do botão Início e as abas passaram a encostar na borda inferior da faixa cinza, mantendo seu deslocamento horizontal.
+### Edição e progresso
 
-O índice é o caminho para abrir assuntos. A faixa pode conter duas abas do mesmo assunto em páginas distintas; página e curso ajudam a identificá-las. As novas abas de assunto são abertas pelo índice.
+Correções técnicas e editoriais menores preservam o progresso do estudante. Uma nova edição didática começa sem telas percorridas, com cartão e progresso próprios; a edição anterior permanece acessível durante a preparação. A publicação disponibiliza a edição completa, e uma alteração de conteúdo depois de um parecer exige nova conferência do trecho modificado e das relações próximas.
 
-## Condições de uso
+### Preparação e respostas
 
-A autoria exige uma conversa conectada e autorizada. A disponibilidade de conexão no ChatGPT depende da conta e do ambiente de uso. Utilize a integração normal Um já configurada; uma atualização do aplicativo não exige criar uma duplicata.
+A preparação é persistente e retomável em conversa conectada e autorizada. O estudante responde questionários e atividades no Um; o assistente não completa respostas em nome da pessoa nem inventa respostas como se tivessem sido dadas no aplicativo. Depois do envio, a continuação precisa ser solicitada na conversa; não há agente de fundo concluindo a autoria. Estudar não exige conta ChatGPT; a autoria conectada exige conversa autorizada.
 
-A primeira obtenção de um curso, uma fonte ainda não carregada, a autenticação e a confirmação remota de alterações podem exigir conexão. O modo sem rede exige conteúdo armazenado no dispositivo e direitos que permitam sua conservação. Abrir online não garante disponibilidade offline.
+### Repertório e personalização
 
-Uma edição nova pode adotar orientações atuais. Edições anteriores não são reescritas por uma troca de padrão. Fontes e materiais conservam seus direitos próprios.
+O repertório é facultativo e pode incluir um banco opcional de referências. A preparação produz explicação completa e personalizada para o perfil; não exige integração pessoal obrigatória nem organiza o curso como base comum seguida de apêndices pessoais. Familiaridade com uma referência não é domínio. O consentimento para memória é por contexto exato: preparação, finalidade e autor. Resposta privada no Um não autoriza, por si só, o envio ao ChatGPT. A revogação alcança derivados controlados pelo Um e caches quando reconectam, mas não apaga cópias externas, aparelhos desconectados ou material levado a outro sistema.
 
-## Limites pedagógicos
+### Recuperação local
 
-O aplicativo não gera aulas em tempo real durante o estudo, não oferece chat pedagógico obrigatório e não mantém um agente de fundo produzindo depois do envio de um questionário. A produção continua quando solicitada na conversa.
+As retomadas usam distância de telas lógicas únicas efetivamente percorridas na mesma edição. Essa distância não é calendário, intervalo temporal ou fórmula comprovada de aprendizagem. Saltos e revisitas não aumentam a distância; as telas intermediárias de um salto não contam como percorridas.
 
-Progresso não é medida de domínio. Um acerto isolado não representa toda uma disciplina. As orientações de clareza e os controles de publicação não tornam infalível a revisão feita por IA: é necessário examinar o texto, as relações conceituais e as atividades de cada edição.
+### Estudo conjunto
+
+Grupos usam blocos compatíveis. A associação ao grupo permanece até ser desfeita, a posição é compartilhada por bloco e cada participante avança de forma independente; não há exigência de todos estarem prontos. A autorização conjunta é separada e explícita. Colegas veem apenas o nome escolhido e a posição por bloco, não respostas, referências ou mapa de erros. Uma posição offline é a última posição conhecida, não presença atual.
+
+### Atividades discursivas
+
+Atividades discursivas começam desligadas por padrão e são configuráveis. A reflexão não recebe nota nem gabarito. A avaliação discursiva por rubrica pode ser autorizada depois, em lote, via MCP, para as respostas daquele estudo, inclusive posteriores, e não bloqueia o estudo. A correção é formativa e localizada, com abstenção quando faltar evidência; não é verdade definitiva sobre a pessoa.
+
+## Condições e limites
+
+A primeira obtenção de um curso, uma fonte ainda não carregada, a autenticação e a confirmação remota de alterações podem exigir conexão. O modo sem rede exige conteúdo armazenado no dispositivo e direitos que permitam sua conservação. Abrir online não garante disponibilidade offline. Fontes e materiais conservam seus direitos próprios.
+
+O aplicativo não gera aulas em tempo real durante o estudo, não oferece chat pedagógico obrigatório e não mantém um agente de fundo produzindo depois do envio de um questionário. Progresso não é medida de domínio. Um acerto isolado não representa toda uma disciplina. A candidata não registra revisão humana fictícia nem alega eficácia; parecer autoral e teste só podem ser declarados quando efetivamente realizados.
 
 O Um não garante memorização ou aprovação em concurso. Sua proposta é preparar um percurso rigoroso e compreensível, com registros que ajudam a orientar o estudo e as correções.
 

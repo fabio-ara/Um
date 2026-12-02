@@ -57,9 +57,10 @@ test('código sem conta: escopo, respostas reais, recibos, revogação e transfe
  await call('questionnaire_draft',{operationId:uuid(),questionnaireId,formRevision:1,expectedRevision:0,answers:{context:'Aprendi listas.',sql:'no'}},student);assert.equal((await call('questionnaire_get',{questionnaireId},student)).draft.answers.sql,'no');
  await call('questionnaire_draft',{operationId:uuid(),questionnaireId,formRevision:1,expectedRevision:1,answers:{context:'Retomei e acrescentei tabelas.',sql:'yes'}},student);assert.equal((await call('questionnaire_get',{questionnaireId},student)).draft.revision,2);
  await assert.rejects(call('questionnaire_draft',{operationId:uuid(),questionnaireId,formRevision:1,expectedRevision:1,answers:{sql:'no'}},student),/mudou/);
- await assert.rejects(call('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,answers:{sql:'no'},origin:'holder_chat'},student),/origem/);
+ await assert.rejects(call('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,answers:{sql:'no'},origin:'account_app'},student),/origem/);
  await call('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,answers:{sql:'no'},origin:'study_session'},student);
- assert.equal((await call('profile_context',{profileId:f.profileId})).submissions[0].origin,'study_session');
+ assert.equal((await call('profile_context',{profileId:f.profileId})).submissions.length,0,'Criador do perfil não recebe respostas privadas automaticamente.');
+ assert.deepEqual((await call('questionnaire_get',{questionnaireId},student)).submission.answers,{sql:'no'});
  await call('course_draft_save',{operationId:uuid(),draftId:f.draftId,expectedRevision:2,refreshInputs:true,nextStep:'Incorporar resposta real.'});await f.publish(3);
  const event={operationId:uuid(),courseId:f.courseId,publicationRevision:1,event:{kind:'visited',screenId:f.screenId}};const receipt=await call('course_study_event',event,student);assert.deepEqual(await call('course_study_event',event,student),receipt);
  await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Outro perfil do destinatário'}},recipient.identity);

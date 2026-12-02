@@ -26,6 +26,7 @@ function table(headers:string[],rows:string[][],caption?:string){return `<div cl
 export function renderCourseBlocks(blocks:CourseBlock[]){return blocks.map(b=>{
  if(b.type==='text')return renderCourseMarkdown(b.text);
  if(b.type==='callout')return `<aside class="course-callout">${b.title?`<h3>${inline(b.title)}</h3>`:''}${renderCourseMarkdown(b.text)}</aside>`;
+ if(b.type==='concept')return `<section class="course-concept" aria-label="Conceito"><h2>${inline(b.term)}</h2>${renderCourseMarkdown(b.definition)}${b.conditions?renderCourseMarkdown(b.conditions):''}</section>`;
  if(b.type==='list')return `<${b.ordered?'ol':'ul'}>${b.items.map(i=>`<li>${inline(i)}</li>`).join('')}</${b.ordered?'ol':'ul'}>`;
  if(b.type==='table')return table(b.headers,b.rows,b.caption);
  if(b.type==='code')return `<pre tabindex="0" aria-label="${esc(b.language||'Código')}"><code>${esc(b.code)}</code></pre>`;

@@ -1,16 +1,18 @@
 # Primeiros passos no Um
 
+**Produto candidato em validação, ainda não publicado.** Este guia descreve o caminho da candidata. A versão publicada permanece identificada em [Estado atual](estado-atual.md); não trate este texto como anúncio de disponibilidade.
+
 O Um prepara cursos pelo ChatGPT conectado e oferece o estudo no aplicativo. O caminho depende de você já ter recebido material ou estar começando a prepará-lo.
 
 ## Recebi um código para estudar
 
 1. Abra o [Um](https://fabio-ara.github.io/Um/) no navegador ou o aplicativo Android.
-2. Escolha **Usar código de acesso** e informe o código recebido.
-3. Se houver questionário a responder, abra **Conta → Estudos e repertório** e escolha **Responder questionário** no cartão correspondente.
+2. Escolha **Usar código de acesso**, informe o código recebido e use **Abrir meu estudo**.
+3. Se houver questionário a responder, abra **Meus estudos, repertório e preparações** — ou **Conta → Estudos e repertório** — e escolha **Responder questionário** no cartão correspondente.
 4. Para estudar um curso publicado, abra **Concursos**, escolha concurso e cargo e depois a disciplina.
 5. No índice, escolha um assunto. A leitura abre em uma aba e retoma a posição registrada quando houver estudo anterior.
 
-O código não exige criar conta ou contratar uma IA. Ele dá acesso somente ao que foi compartilhado. Se não funcionar, confira o código e peça a quem o forneceu que verifique sua validade e o alcance do compartilhamento.
+O código não exige criar conta nem contratar uma IA. Ele dá acesso somente ao que foi compartilhado. Se não funcionar, confira o código e peça a quem o forneceu que verifique sua validade e o alcance do compartilhamento.
 
 ## Quero preparar meu primeiro curso
 
@@ -18,11 +20,11 @@ Entre com sua conta ou use **Criar conta**. Siga a confirmação de e-mail quand
 
 Use a integração normal **Um** no ChatGPT e autorize o acesso à sua conta. O conector deve corresponder ao Um que você utiliza no aplicativo. A configuração pertence ao ambiente de conversa; não é preciso criar outra integração só porque uma nova versão do aplicativo foi publicada.
 
-Um pedido possível é:
+A preparação vem antes do curso. Você pode registrar a finalidade em **Preparar um estudo**: disciplina de concurso ou **Integração pessoal facultativa**, que não depende de edital. Para concurso, informe concurso, cargo, disciplina e, se tiver, o link do edital. Um pedido possível é:
 
 > Quero preparar a disciplina [nome da disciplina] do concurso [nome], para o cargo [cargo], usando meu perfil. Consulte primeiro o que já está salvo. Vou fornecer o edital e as fontes de que disponho.
 
-O assistente deve conferir a disciplina no edital e nas retificações, recuperar seu perfil e identificar quais informações ainda fazem falta. O nome de um tópico isolado não basta para definir a disciplina inteira.
+O assistente deve conferir a disciplina no edital e nas retificações, recuperar seu perfil e identificar quais informações ainda fazem falta. O nome de um tópico isolado não basta para definir a disciplina inteira. Na integração pessoal, o objetivo é relacionar referências que você já conhece, sem simular cobertura de edital.
 
 ## Responder às perguntas de preparação
 
@@ -30,22 +32,22 @@ As perguntas podem conhecer seu repertório geral ou diagnosticar conhecimentos 
 
 Pessoas, lugares e episódios significativos podem ajudar a construir exemplos. Não é necessário compartilhar contatos ou detalhes íntimos. A preparação deve oferecer essa oportunidade sem repeti-la em cada aula.
 
-Se você é o titular do perfil, suas respostas reais podem ser fornecidas na conversa e registradas pelo assistente. Quando o estudo é preparado por outra pessoa, o estudante responde pelo aplicativo; uma descrição feita pelo administrador não deve ser apresentada como resposta dele.
+Questionários são respondidos **no Um**, tanto pelo titular quanto por uma pessoa que estuda com código. A conversa pode esclarecer uma pergunta e preparar o material; não registra respostas como se o estudante tivesse preenchido o aplicativo. Uma descrição feita pelo administrador conserva essa procedência.
 
 No formulário, você pode interromper e retomar o rascunho. Ao terminar, envie suas respostas e confira a confirmação. Depois, volte à conversa e peça:
 
 > Já respondi ao questionário. Recupere as respostas salvas e continue a preparação do curso.
 
-Não há um agente de fundo que perceba sozinho o envio e conclua a produção.
+Não há agente de fundo que perceba sozinho o envio e conclua a produção. Respostas privadas guardadas no Um também não autorizam automaticamente o envio ao ChatGPT; a autorização é feita por preparação, finalidade e autor, com a ciência de que o operador da conversa poderá ler os dados enviados.
 
 ## Quando o curso fica disponível
 
-O assistente produz o percurso completo, recupera o conteúdo salvo para revisão e corrige o que encontrou. A edição é disponibilizada integralmente após esse processo. Se já existe um curso publicado, ele continua disponível enquanto sua atualização é preparada.
+O assistente produz o percurso completo, recupera o conteúdo salvo para revisão e corrige o que encontrou. A edição é disponibilizada integralmente após esse processo. Se já existe um curso publicado, ele continua disponível enquanto sua atualização é preparada. Edições têm cartões e progressos distintos; uma correção pequena não cria edição nova.
 
-Abra **Concursos → concurso e cargo → disciplina**. Use o índice, as abas e os controles de leitura. Leia o retorno das atividades mesmo quando acertar. As áreas **Revisar erros** e **Marcações** servem a finalidades diferentes.
+Abra **Concursos → concurso e cargo → disciplina**. Use o índice, as abas e os controles de leitura. Leia o retorno das atividades mesmo quando acertar. As áreas **Revisar erros** e **Marcações** servem a finalidades diferentes. Atividades discursivas começam desligadas por padrão; a reflexão não tem gabarito, e a avaliação posterior pode ser autorizada em lote sem bloquear o estudo.
 
 ## Acesso e retomada
 
 Se esquecer a senha, use **Recuperar acesso** na Conta e siga o link recebido por e-mail. Antes de trocar de dispositivo, conecte o aparelho em que estudou e confira **Sincronizar**. Para estudar sem rede, o conteúdo precisa estar armazenado e seus direitos devem permitir esse uso. As abas abertas permanecem no dispositivo em que foram organizadas.
 
-Para continuar: [guia de estudo](estudar.md), [preparação de cursos](preparar-cursos.md), [manual completo](manual.md).
+A retomada usa telas únicas percorridas e a posição registrada; saltos de página não contam como percurso completo. Para continuar: [guia de estudo](estudar.md), [preparação de cursos](preparar-cursos.md), [manual completo](manual.md).

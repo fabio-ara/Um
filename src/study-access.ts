@@ -20,9 +20,9 @@ export async function exchangeStudyCode(input:unknown){
 }
 const page={offset:z.number().int().nonnegative().default(0),limit:z.number().int().min(1).max(100).default(30)};
 export const accessSchemas={
- study_code_create:z.strictObject({operationId:id,profileId:id,courseIds:z.array(id).max(100),questionnaireIds:z.array(id).max(100),expiresInDays:z.number().int().min(1).max(365).default(90)}),
+ study_code_create:z.strictObject({operationId:id,profileId:id,courseIds:z.array(id).max(100),questionnaireIds:z.array(id).max(100),repertoireAccess:z.boolean().default(false),expiresInDays:z.number().int().min(1).max(365).default(90)}),
  study_code_list:z.strictObject({profileId:id,...page}),
- study_code_update:z.strictObject({operationId:id,profileId:id,codeId:id,expectedRevision:revision,courseIds:z.array(id).max(100),questionnaireIds:z.array(id).max(100),revoked:z.boolean()}),
+ study_code_update:z.strictObject({operationId:id,profileId:id,codeId:id,expectedRevision:revision,courseIds:z.array(id).max(100),questionnaireIds:z.array(id).max(100),repertoireAccess:z.boolean().default(false),revoked:z.boolean()}),
  transfer_request:z.strictObject({operationId:id,profileId:id,expectedRevision:revision,destinationEmail:z.email()}),
  transfer_list:z.strictObject({...page}),
  transfer_accept:z.strictObject({operationId:id,transferId:id,accept:z.boolean()}),
@@ -32,11 +32,11 @@ export const accessReadTasks=new Set(['study_code_list','transfer_list','study_s
 export async function accessTask(identity:Identity,task:keyof typeof accessSchemas,input:unknown){
  const a=accessSchemas[task].parse(input) as any;
  return transaction(identity,async db=>{
-  if(task==='study_session_get'){ensure(identity.study,'FORBIDDEN','Esta consulta pertence à sessão de estudo.',403);return {profileId:identity.study.profileId,sessionId:identity.sessionId};}
+  if(task==='study_session_get'){ensure(identity.study,'FORBIDDEN','Esta consulta pertence à sessão de estudo.',403);return {profileId:identity.study.profileId,sessionId:identity.sessionId,repertoireAccess:(await db.query('select um.student_memory_access($1) as allowed',[identity.study.profileId])).rows[0].allowed};}
   ensure(!identity.study,'FORBIDDEN','O código permite apenas estudar.',403);
   if(task==='transfer_list')return {items:(await db.query('select id,profile_id,profile_label,from_id,to_id,status,expires_at from um.profile_transfers order by id limit $1 offset $2',[a.limit,a.offset])).rows};
   if(a.profileId)ensure((await db.query('select um.profile_admin($1) as allowed',[a.profileId])).rows[0].allowed,'FORBIDDEN','Administração de perfil indisponível.',403);
-  if(task==='study_code_list')return {items:(await db.query('select id,profile_id,course_ids,questionnaire_ids,expires_at,revoked,revision from um.study_codes where profile_id=$1 order by id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows};
+  if(task==='study_code_list')return {items:(await db.query('select id,profile_id,course_ids,questionnaire_ids,repertoire_access,expires_at,revoked,revision from um.study_codes where profile_id=$1 order by id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows};
   // The plaintext capability is deliberately excluded from idempotent receipts.
   let code:string|undefined;
   const receipt=await operation(db,identity,a.operationId,task,a,async()=>{
@@ -48,10 +48,10 @@ export async function accessTask(identity:Identity,task:keyof typeof accessSchem
    for(const courseId of a.courseIds)ensure((await db.query('select id from um.courses where id=$1 and profile_id=$2',[courseId,a.profileId])).rowCount,'SCOPE','Curso fora do perfil.');
    for(const formId of a.questionnaireIds)ensure((await db.query('select id from um.questionnaires where id=$1 and profile_id=$2',[formId,a.profileId])).rowCount,'SCOPE','Questionário fora do perfil.');
    if(task==='study_code_create'){
-    ensure(a.courseIds.length+a.questionnaireIds.length>0,'SCOPE','Autorize ao menos um curso ou questionário.');code=randomBytes(32).toString('base64url');
-    const r=(await db.query("insert into um.study_codes(profile_id,token_hash,course_ids,questionnaire_ids,expires_at) values($1,$2,$3,$4,now()+make_interval(days=>$5)) returning id,expires_at",[a.profileId,tokenDigest(code),a.courseIds,a.questionnaireIds,a.expiresInDays])).rows[0];return {profileId:a.profileId,codeId:r.id,revision:1,expiresAt:r.expires_at};
+    ensure(a.repertoireAccess||a.courseIds.length+a.questionnaireIds.length>0,'SCOPE','Autorize repertório, curso ou questionário.');code=randomBytes(32).toString('base64url');
+    const r=(await db.query("insert into um.study_codes(profile_id,token_hash,course_ids,questionnaire_ids,expires_at,repertoire_access) values($1,$2,$3,$4,now()+make_interval(days=>$5),$6) returning id,expires_at",[a.profileId,tokenDigest(code),a.courseIds,a.questionnaireIds,a.expiresInDays,a.repertoireAccess])).rows[0];return {profileId:a.profileId,codeId:r.id,revision:1,expiresAt:r.expires_at};
    }
-   const r=await db.query('update um.study_codes set course_ids=$4,questionnaire_ids=$5,revoked=$6,revision=revision+1 where id=$1 and profile_id=$2 and revision=$3 returning revision',[a.codeId,a.profileId,a.expectedRevision,a.courseIds,a.questionnaireIds,a.revoked]);ensure(r.rowCount,'CONFLICT','Código mudou.',409);return {profileId:a.profileId,codeId:a.codeId,revision:r.rows[0].revision};
+   const r=await db.query('update um.study_codes set course_ids=$4,questionnaire_ids=$5,revoked=$6,repertoire_access=$7,revision=revision+1 where id=$1 and profile_id=$2 and revision=$3 returning revision',[a.codeId,a.profileId,a.expectedRevision,a.courseIds,a.questionnaireIds,a.revoked,a.repertoireAccess]);ensure(r.rowCount,'CONFLICT','Código mudou.',409);return {profileId:a.profileId,codeId:a.codeId,revision:r.rows[0].revision};
   });
   return {...receipt,...(code?{code,appUrl:config.origin}:task==='study_code_create'?{codeUnavailable:true,message:'Código já emitido; se a resposta original se perdeu, revogue e emita outro.'}:{})};
  });

@@ -33,9 +33,12 @@ test('questionário independente: ramos finitos, CAS, descarte de resposta ocult
  assert.equal((await draft(1,{area:'history',detail:'Resposta que saiu do ramo'})).result.draftRevision,2);
  await assert.rejects(draft(1,{area:'math',detail:'Concorrente'}),(e:any)=>e.code==='CONFLICT');
  assert.deepEqual((await call('questionnaire_get',{questionnaireId})).draft.answers,{area:'history'});
- const submitted=await call('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,origin:'holder_chat',answers:{area:'history',detail:'Não deve ser persistida'}});
+ // Consolidation v2.1 moves every student submission to the app. Legacy Chat
+ // submission is replaced by this real app-origin proof plus an MCP denial.
+ await assert.rejects(execute('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,origin:'account_app',answers:{area:'history'}},actor,'mcp'),(e:any)=>e.code==='FORBIDDEN');
+ const submitted=await call('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,origin:'account_app',answers:{area:'history',detail:'Não deve ser persistida'}});
  const answer=(await call('questionnaire_answers',{profileId,questionnaireId})).items.find((x:any)=>x.id===submitted.result.submissionId);
- assert.equal(answer.origin,'holder_chat');assert.deepEqual(answer.answers,{area:'history'});
+ assert.equal(answer.origin,'account_app');assert.deepEqual(answer.answers,{area:'history'});
  const excessive=uuid();await assert.rejects(call('questionnaire_save',{...save,operationId:uuid(),questionnaireId:excessive,maxQuestions:1}),(e:any)=>e.code==='QUESTION_BUDGET_EXCEEDED');
  assert.equal((await call('questionnaire_list',{profileId})).items.some((x:any)=>x.id===excessive),false);
  await assert.rejects(call('questionnaire_save',{...save,operationId:uuid(),questionnaireId:uuid(),questions:[questions[1],questions[0]]}),(e:any)=>e.code==='CONDITION_NOT_PREVIOUS');

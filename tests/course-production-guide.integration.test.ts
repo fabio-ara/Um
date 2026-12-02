@@ -4,6 +4,7 @@ import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
 import {courseFixture} from './course-fixture.ts';
 import {courseProductionGuide} from '../src/course-authoring-guide.ts';
+import {consolidationPromptAddenda} from '../src/course-prompt-responsibilities.ts';
 import {promptHash} from '../src/course-prompts.ts';
 const ctx=await localContext();after(ctx.close);
 
@@ -16,7 +17,8 @@ test('criação, replay e retomada entregam o par salvo; padrões posteriores n�
  const args={operationId:uuid(),courseId:f.courseId,expectedPublishedRevision:1,useCurrentPrompts:true,nextStep:'Planejar a sequência pelo par aplicado.'};
  const created=await f.call('course_draft_create',args);
  assert.deepEqual(created.productionGuide,courseProductionGuide);
- assert.equal(created.appliedPrompts.editorial.text,text);
+ // Consolidation composes the authored override with versioned responsibilities.
+ assert.equal(created.appliedPrompts.editorial.text,text+'\n\n'+consolidationPromptAddenda.editorial);
  assert.equal(created.appliedPrompts.editorial.revision,1);
  assert.deepEqual(created.appliedPrompts.pedagogical,original.pedagogical);
  assert.equal(created.result.appliedPrompts,undefined);
@@ -29,7 +31,7 @@ test('criação, replay e retomada entregam o par salvo; padrões posteriores n�
  assert.deepEqual(resumed.draft.prompts,created.appliedPrompts);
  assert.deepEqual(resumed.productionGuide,courseProductionGuide);
  const current=await f.call('course_prompt_get',{});
- assert.equal(current.current.editorial.text,nextText);
+ assert.equal(current.current.editorial.text,nextText+'\n\n'+consolidationPromptAddenda.editorial);
  assert.deepEqual(current.productionGuide,courseProductionGuide);
  await f.call('course_abandon',{operationId:uuid(),draftId:created.result.draftId,expectedRevision:1});
  const historical=await f.call('course_draft_create',{...args,operationId:uuid(),useCurrentPrompts:false});
@@ -46,7 +48,7 @@ test('leitura de prompts sem histórico é paginada, completa, estável e preser
  assert.equal(first.history,undefined);assert.equal(first.templateHistory,undefined);assert.deepEqual(Object.keys(first.current),['editorial']);
  let body=p.text,offset=p.nextTextOffset;
  while(offset!==null){const page=(await f.call('course_prompt_get',{view:'current',kind:'editorial',textOffset:offset,textLimit:256,expectedHash:p.hash})).current.editorial;assert.equal(page.hash,p.hash);body+=page.text;offset=page.nextTextOffset;}
- assert.equal(body,text);assert.equal(promptHash(body),p.hash);
+ assert.equal(body,text+'\n\n'+consolidationPromptAddenda.editorial);assert.equal(promptHash(body),p.hash);
  await assert.rejects(f.call('course_prompt_get',{view:'current',kind:'editorial',textOffset:256}),/hash da primeira/);
  await f.call('course_prompt_save',{operationId:uuid(),kind:'editorial',expectedRevision:1,text:text+' mudou'});
  await assert.rejects(f.call('course_prompt_get',{view:'current',kind:'editorial',textOffset:256,expectedHash:p.hash}),(e:any)=>e.code==='CONFLICT');

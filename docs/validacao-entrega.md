@@ -16,6 +16,47 @@ npx tsx --env-file-if-exists=.env --test tests/parameters.integration.test.ts
 npx tsx --env-file-if-exists=.env node_modules/@playwright/test/cli.js test tests/reader-update.browser.ts tests/update-races.browser.ts
 ```
 
+## Gate local da consolidação
+
+No ambiente local descartável, execute os comandos a partir da raiz do repositório.
+Os comandos abaixo são os gates atuais para a consolidação; não substituem a
+verificação de uma candidata publicada.
+
+Contratos e build:
+
+```sh
+npm run check
+npm test
+npm run build
+```
+
+Integração direcionada a fontes pessoais, consentimento, preparação, discurso e
+estudo conjunto:
+
+```sh
+npx tsx --env-file-if-exists=.env --test tests/personal-sources.integration.test.ts tests/course-consent.integration.test.ts tests/preparations.integration.test.ts tests/discourse.integration.test.ts tests/study-groups.integration.test.ts
+```
+
+Navegador e recuperação local:
+
+```sh
+npx tsx --env-file-if-exists=.env node_modules/@playwright/test/cli.js test tests/repertoire-offline.browser.ts tests/study-groups.browser.ts
+```
+
+Ensaio de restauração e repetição da exclusão:
+
+```sh
+npx tsx --env-file-if-exists=.env scripts/prove-erasure-restore.ts
+```
+
+O ensaio de restauração usa dados sintéticos, PostgreSQL e Docker locais e exige
+`MIGRATION_DATABASE_URL` no ambiente privado. Seus artefatos são provas locais e
+privadas; não devem ser publicados.
+
+Uma execução local aprovada não prova funcionamento no ChatGPT, no Work, no APK
+assinado ou em produção. A promoção continua exigindo as verificações e
+evidências específicas de cada canal.
+
 O gate final registra SHA/árvore limpa, revisão independente resolvida, comandos,
 ambiente, resultados e limitações. A integração completa usa `npm test`; as provas
 de demonstração e Storage exigem `UM_DEMO_PROOF=1` e `UM_STORAGE_PROOF=1`, com seus

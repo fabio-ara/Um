@@ -1,7 +1,8 @@
+import {incorporateConsolidation} from './course-prompt-responsibilities.ts';
 import {createHash} from 'node:crypto';
-export const coursePromptTemplateRevision=6;
+export const coursePromptTemplateRevision=7;
 export const promptHash=(text:string)=>createHash('sha256').update(text,'utf8').digest('hex');
-export const defaultCoursePrompts = {
+const matureCoursePrompts = {
  pedagogical: [
   "# Prompt pedagógico permanente do Um — concursos públicos",
   "Produza um curso integral da disciplina real do edital para o perfil indicado. O objetivo é que o estudante compreenda as relações, reconheça seus limites e consiga usá-las em situações diferentes, inclusive nas questões da banca. Simplicidade é facilidade de compreensão; brevidade é pequena extensão; superficialidade é desenvolvimento insuficiente. Prefira brevidade quando possível, mas preserve o conhecimento e os passos necessários para aprendê-lo. Não transforme o curso em resumo de revisão para quem ainda precisa aprender.",
@@ -76,3 +77,5 @@ export const defaultCoursePrompts = {
   "Na releitura do conteúdo salvo, examine a sequência, não apenas o acabamento de cada parágrafo. Marque onde um termo depende do que ainda não foi explicado; onde o leitor precisa completar uma ligação; onde o exemplo não chega a uma definição transferível; onde outra finalidade foi anexada; e onde a atividade só solicita localização. Cite o trecho e a consequência para a compreensão. Corrija o problema, recupere a nova versão e confira sua relação com as telas vizinhas. Não aprove um texto só porque ficou mais curto, ganhou parágrafos ou não contém erro factual.",
  ].join('\n\n')+'\n',
 } as const;
+
+export const defaultCoursePrompts={pedagogical:incorporateConsolidation('pedagogical',matureCoursePrompts.pedagogical),editorial:incorporateConsolidation('editorial',matureCoursePrompts.editorial)};

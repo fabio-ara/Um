@@ -6,6 +6,8 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
+**Publicado:** Um 0.4.5 para web e Android, na revisão 36077252f851e9370fd984bd3c244667d12ce7fc. **Candidata de consolidação:** implementação e provas locais na árvore de trabalho, ainda sem commit ou deploy. Não há declaração de 0.5.0 publicada, e os aceites da consolidação ainda não estão concluídos.
+
 ## Como o Um procura ensinar
 
 O percurso é organizado pelas relações que precisam ser compreendidas. Um exemplo apresenta uma situação; a explicação mostra o que acontece e por quê; a terminologia técnica nomeia o que foi construído; uma formulação mais geral permite reconhecer o conceito em outro contexto. Essa sequência orienta a autoria, sem impor o mesmo molde a todas as telas.
@@ -50,17 +52,27 @@ O [guia de preparação](docs/preparar-cursos.md) acompanha a produção, a revi
 
 A versão publicada é a **0.4.5**. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
 
-O [estado atual](docs/estado-atual.md) separa funções disponíveis, condições de uso e limites. A documentação descreve o produto existente; não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
+A candidata local acrescenta edições com cartões e progressos próprios; preparação retomável com consentimento por finalidade; repertório opcional; recuperação sem rede; estudo conjunto por blocos; e atividades discursivas com avaliação facultativa em lote. Esses recursos estão em validação e não devem ser tomados como disponibilidade da versão publicada. As provas locais e as pendências estão no [status da entrega](STATUS.md).
+
+O [estado atual](docs/estado-atual.md) separa a versão publicada, a candidata, as condições de uso e os limites. A documentação descreve o produto e a consolidação em revisão; não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
 
 ## Documentação
 
 - [Manual do Um](docs/manual.md): visão completa do funcionamento e regra de atualização da documentação.
+- [Estado atual](docs/estado-atual.md): diferença entre a versão publicada e a candidata em validação.
 - [Primeiros passos](docs/primeiros-passos.md): começar a preparar ou a estudar.
 - [Pedagogia](docs/pedagogia-compreensao.md): compreensão, rigor, exemplos e atividades.
+- [Revisão de literatura](docs/revisao-de-literatura.md): fundamentos, decisões de desenho e limites das alegações.
+- [Bibliografia](docs/referencias.md): fontes, acesso registrado e limites de uso.
+- [Rastreabilidade pedagógica](docs/rastreabilidade-pedagogica.md): ligação entre critérios, decisões e verificação.
 - [Preparar cursos](docs/preparar-cursos.md): trabalho pelo ChatGPT e revisão antes da publicação.
 - [Estudar](docs/estudar.md): índice, abas, fontes, progresso, revisão e retomada.
 - [Perfis e questionários](docs/perfis-questionarios.md): personalização sem inventar informações.
 - [Dados e acesso](docs/dados.md): compartilhamento, transferência, edição e exclusão.
+- [Privacidade](docs/privacidade.md): autorizações, memória, evidência de estudo e limites da revogação.
+- [Governança operacional](docs/governanca-operacional.md): responsabilidades, revisão e critérios de publicação.
+- [Validação e entrega](docs/validacao-entrega.md): verificações técnicas, gates e condições de promoção.
+- [Status da entrega](STATUS.md): canais publicados, provas locais fornecidas, pilotos e pendências.
 - [Mapa da documentação](docs/README.md): guias atuais e referências históricas e técnicas.
 
 ## Licenças

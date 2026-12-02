@@ -69,6 +69,16 @@ test('primeira tomada, rascunho, envio idempotente e retomada independente por p
  assert.deepEqual((await projectTask(holder,'form_get',{formId}) as any).submission.answers,{familiar:'no'});
  const resume=await projectTask(author,'project_get',{projectId}) as any;assert.equal(resume.participations.find((p:any)=>p.profile_id===p1).nextAction,'prepare_standard');assert.equal(resume.participations.find((p:any)=>p.profile_id===p2).nextAction,'prepare_form');
  const submitted=await projectTask(author,'submission_get',{submissionId:sent.result.submissionId}) as any;assert.deepEqual(submitted.answers,{familiar:'no'});assert.equal(submitted.form_snapshot.revision,1);
+ const mcpForm=await projectTask({...author,channel:'mcp'},'form_get',{formId}) as any;assert.equal(mcpForm.submission,null);assert.equal(mcpForm.draft,null,'formulário legado não contorna consentimento do contexto');
+ await assert.rejects(projectTask({...author,channel:'mcp'},'submission_get',{submissionId:sent.result.submissionId}),/indisponível/);
+ const priorMemory=await execute('memory_list',{profileId:p1},holder,'app') as any;
+ assert.equal(priorMemory.items.find((m:any)=>m.question_key===`legacy_form:${formId}:familiar`).value,'no');
+ await projectTask(holder,'form_submit',{...input,operationId:uuid(),expectedEpoch:priorMemory.epoch,answers:{familiar:'yes',example:'Situação nova sintética'}});
+ const currentMemory=await execute('memory_list',{profileId:p1},holder,'app') as any;
+ const changed=currentMemory.items.find((m:any)=>m.question_key===`legacy_form:${formId}:familiar`);
+ assert.equal(changed.value,'yes');assert.equal(changed.provenance.questionOptions.find((o:any)=>o.id==='yes').label,'Sim');
+ assert.equal(currentMemory.items.find((m:any)=>m.question_key===`legacy_form:${formId}:example`).value,'Situação nova sintética');
+ await assert.rejects(projectTask(holder,'form_submit',{...input,operationId:uuid(),expectedEpoch:priorMemory.epoch}),/Referências alteradas/);
  await projectTask(author,'form_save',{operationId:uuid(),expectedRevision:1,definition:{...definition,revision:2,planningReference:'Plano corrigido'}});
  assert.equal((await projectTask(author,'submission_get',{submissionId:sent.result.submissionId}) as any).form_snapshot.planningReference,'Plano sintético do autor');
  assert.deepEqual((await profileTask(holder,'profile_get',{profileId:p1}) as any).fields,{name:'Sintético A'});

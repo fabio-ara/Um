@@ -1,0 +1,28 @@
+import {test,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID as uuid} from 'node:crypto';
+import {localContext} from './local-context.ts';
+import {courseFixture} from './course-fixture.ts';
+import {courseActivitySchema} from '../src/course-contracts.ts';
+import {gradeActivity} from '../src/activity-answer.ts';
+const ctx=await localContext();after(ctx.close);
+test('conjunto objetivo exige todas e somente as opções corretas, conserva snapshot e condição da tentativa',async()=>{
+ const f=await courseFixture(await ctx.account()),single=f.screens[1].activity!;
+ const {correctOptionId,...base}=single;
+ const multi={...base,id:uuid(),selection:'multiple' as const,grading:'exact-set' as const,correctOptionIds:['where','order'],prompt:'Quais cláusulas alteram o conjunto de linhas ou sua ordem, sem escolher colunas? Marque todas as corretas.'};
+ assert.equal(courseActivitySchema.safeParse({...multi,grading:undefined}).success,false);
+ assert.equal(courseActivitySchema.safeParse({...multi,correctOptionId:'where'}).success,false);
+ assert.equal(gradeActivity(multi,{optionIds:['order','where']}).correct,true);
+ assert.equal(gradeActivity(multi,{optionIds:['where']}).correct,false);
+ assert.equal(gradeActivity(multi,{optionIds:['where','order','select']}).correct,false);
+ assert.throws(()=>gradeActivity(multi,{optionId:'where'}));assert.throws(()=>gradeActivity(multi,{optionIds:['where','where']}));
+ const screens=[f.screens[0],{...f.screens[1],activity:multi}];
+ await f.call('course_draft_save',{operationId:uuid(),draftId:f.draftId,expectedRevision:2,plan:f.plan,screens,nextStep:'Conferir conjunto de respostas.'});await f.publish(3);
+ const attempt=(optionIds:string[],operationId=uuid())=>f.call('course_study_event',{operationId,courseId:f.courseId,publicationRevision:1,event:{kind:'attempt',screenId:screens[1].id,activityId:multi.id,review:false,optionIds}});
+ const first=await attempt(['where']);assert.equal(first.feedback.correct,false);
+ const operationId=uuid(),second=await attempt(['order','where'],operationId);assert.equal(second.feedback.correct,true);assert.deepEqual(second.feedback.correctOptionIds,['where','order']);
+ assert.deepEqual(await attempt(['order','where'],operationId),second);
+ const rows=(await ctx.admin.query('select option_ids,support,snapshot from um.course_attempts where course_id=$1 order by created_at',[f.courseId])).rows;
+ assert.equal(rows.length,2);assert.deepEqual(rows[1].option_ids,['order','where']);assert.equal(rows[0].support,'independent');assert.equal(rows[1].support,'feedback_exposed');assert.deepEqual(rows[0].snapshot.correctOptionIds,['where','order']);
+ assert.equal(Object.keys((await f.call('course_study_get',{courseId:f.courseId})).data.review).length,0);
+});

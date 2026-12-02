@@ -37,12 +37,13 @@ async function requireProfile(db:Transaction,profileId:string){const q=await db.
 export async function profileTask(identity:Identity,task:keyof typeof profileSchemas,input:unknown){
   if(Object.hasOwn(personalExportSchemas,task))return personalExportTask(identity,task as keyof typeof personalExportSchemas,input);
   const args=profileSchemas[task].parse(input) as any;
+  const exposed=(p:Profile)=>identity.channel==='mcp'?{...p,fields:{},fieldEvidence:{},contextInstructions:'Consulte preparation_context: somente referências explicitamente autorizadas podem sair pelo MCP.'}:p;
   return transaction(identity,async db=>{
     if(task==='profile_control'&&args.action==='delete'){
       const prior=await priorOperation(db,identity,args.operationId,task,args);if(prior)return prior;
     }
-    if(task==='profile_list')return {items:(await db.query('select * from um.profiles order by id limit $1 offset $2',[args.limit,args.offset])).rows.map(profile),offset:args.offset,limit:args.limit};
-    if(task==='profile_get')return requireProfile(db,args.profileId);
+    if(task==='profile_list')return {items:(await db.query('select * from um.profiles order by id limit $1 offset $2',[args.limit,args.offset])).rows.map(r=>exposed(profile(r))),offset:args.offset,limit:args.limit};
+    if(task==='profile_get')return exposed(await requireProfile(db,args.profileId));
     if(task==='invite_list'){await requireProfile(db,args.profileId);return {items:(await db.query('select id,profile_id,expires_at,revoked,used_by is not null as used from um.invites where profile_id=$1 order by expires_at desc,id limit $2 offset $3',[args.profileId,args.limit,args.offset])).rows,offset:args.offset,limit:args.limit};}
     // Check current access BEFORE a receipt can be returned after revocation.
     if(args.profileId)await requireProfile(db,args.profileId);

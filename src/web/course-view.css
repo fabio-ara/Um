@@ -7,7 +7,7 @@
   height:100dvh;
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  grid-template-rows:max(60px,2.75rem) calc(var(--course-tab-height) + 4px) minmax(0,1fr) max(68px,2.75rem);
+  grid-template-rows:max(60px,2.75rem) calc(var(--course-tab-height) + 4px) minmax(0,1fr) max(88px,4.2rem);
   overflow:hidden;
   background:var(--surface);
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
@@ -78,3 +78,8 @@
 }
 @media(max-width:360px){.course-reading{padding-block:18px}}
 @media(min-width:800px){.course-reading{padding-top:32px}}
+
+.course-group-status{grid-column:1/-1;margin:0;min-width:0;height:1.4em;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem;color:var(--muted)}
+.study-groups{margin-top:1.5rem}.study-groups button{min-height:44px;padding:8px 12px;margin:4px 0;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+
+.course-context{width:min(760px,95vw);max-height:90dvh;overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px}.course-context pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.course-context button{min-height:44px}

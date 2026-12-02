@@ -5,7 +5,18 @@ import {localContext} from './local-context.ts';
 import {courseFixture} from './course-fixture.ts';
 import {authoringGuideVersion} from '../src/course-authoring-guide.ts';
 import {coursePromptTemplateRevision} from '../src/course-prompts.ts';
+import {promptHash,defaultCoursePrompts} from '../src/course-prompts.ts';
+import {consolidationPromptMarker} from '../src/course-prompt-responsibilities.ts';
 const ctx=await localContext();after(ctx.close);
+test('responsabilidades novas alcançam override e snapshot exato sem reescrever a publicação anterior',async()=>{
+ const f=await courseFixture(await ctx.account());await f.publish();
+ const old=(await f.call('course_draft_get',{draftId:f.draftId})).draft.prompts;
+ await f.call('course_prompt_save',{operationId:uuid(),kind:'pedagogical',expectedRevision:0,text:defaultCoursePrompts.pedagogical.split(consolidationPromptMarker)[0]+'\nPreferência editorial sintética: explicar cada referente.'});
+ const current=(await f.call('course_prompt_get',{})).current;assert.equal(current.pedagogical.revision,1);assert.ok(current.pedagogical.text.includes(consolidationPromptMarker));assert.ok(current.pedagogical.text.includes('Preferência editorial sintética'));assert.equal(current.pedagogical.hash,promptHash(current.pedagogical.text));
+ const id=(await f.call('course_draft_create',{operationId:uuid(),courseId:f.courseId,expectedPublishedRevision:1,useCurrentPrompts:true,nextStep:'Conferir o snapshot atualizado.'})).result.draftId;
+ const actual=(await f.call('course_draft_get',{draftId:id})).draft.prompts;assert.equal(actual.pedagogical.hash,current.pedagogical.hash);assert.equal(actual.editorial.hash,current.editorial.hash);
+ const context=await f.call('course_context_get',{courseId:f.courseId,publicationRevision:1});assert.equal(context.prompts.pedagogical.hash,old.pedagogical.hash);assert.notEqual(context.prompts.pedagogical.hash,actual.pedagogical.hash);
+});
 
 test('perfil oferece referências opcionais sem criar respostas ou recusa; a omissão pode ser enviada de verdade',async()=>{
  const f=await courseFixture(await ctx.account());
@@ -19,7 +30,8 @@ test('perfil oferece referências opcionais sem criar respostas ou recusa; a omi
  assert.equal((await f.call('profile_context',{profileId:f.profileId})).submissions.length,0);
  const form=await f.call('questionnaire_get',{questionnaireId});
  assert.equal(form.definition.questions[0].required,false);
- await f.call('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,answers:{},origin:'holder_chat'});
+ // Consolidation: the holder responds in Um; omission stays an empty response.
+ await f.call('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,answers:{},origin:'account_app'});
  const saved=(await f.call('profile_context',{profileId:f.profileId})).submissions;
  assert.equal(saved.length,1);assert.deepEqual(saved[0].answers,{});
 });

@@ -8,6 +8,7 @@ import {extract,type ImportInput} from './importers.ts';
 import {blockSchema} from './ingestion/contracts.ts';
 import {requireReadable,assessExtraction,canonicalHash} from './ingestion/quality.ts';
 import {getFile,putFile,hostFileSchema,hostFile,hashBytes} from './files.ts';
+import {selectedMemoryContext} from './preparations.ts';
 const page={offset:z.number().int().nonnegative().default(0),limit:z.number().int().min(1).max(100).default(30)};
 const metadata=z.strictObject({title:z.string().min(1).max(500),language:z.string().min(2).max(40),nature:z.enum(['original','translation','commentary','bibliography']),extent:z.enum(['full','fragment','reference']),workId:id.nullable().default(null),editionId:id.nullable().default(null),authors:z.array(z.strictObject({name:z.string().min(1).max(300),role:z.enum(['author','translator','editor','commentator'])})).max(40).default([]),rights:z.strictObject({status:z.enum(['public-domain','licensed','permission','private-use']),statement:z.string().min(1).max(2000),evidence:z.string().min(1).max(2000),offlineAllowed:z.boolean()}),provenance:z.string().min(1).max(2000)});
 export const sourceSchemas={
@@ -16,7 +17,7 @@ export const sourceSchemas={
  source_history:z.strictObject({sourceId:id,...page}),
  source_locate:z.strictObject({sourceId:id,sourceRevision:revision,elementId:z.string().min(1).max(500)}),
  source_index_build:z.strictObject({operationId:id,sourceId:id,sourceRevision:revision}),
- source_import:z.strictObject({operationId:id,metadata,format:z.enum(['text','markdown','html','pdf','docx','pptx','epub','url','structured']),text:z.string().max(4000000).optional(),file:hostFileSchema.optional(),url:z.url().max(2000).optional(),blocks:z.array(blockSchema).max(20000).optional(),webInclusionConfirmed:z.boolean().default(false)}),
+ source_import:z.strictObject({operationId:id,metadata,preparationId:id.optional().describe('Obrigatório para notas ou materiais que usem referências pessoais; vincula todas as referências autorizadas nesta preparação e sua revogação. Omitir somente para fonte curricular independente.'),format:z.enum(['text','markdown','html','pdf','docx','pptx','epub','url','structured']),text:z.string().max(4000000).optional(),file:hostFileSchema.optional(),url:z.url().max(2000).optional(),blocks:z.array(blockSchema).max(20000).optional(),webInclusionConfirmed:z.boolean().default(false)}),
  source_attach:z.strictObject({operationId:id,projectId:id,sourceId:id}),
  source_detach:z.strictObject({operationId:id,projectId:id,sourceId:id}),
  source_delete:z.strictObject({operationId:id,sourceId:id,expectedRevision:revision}),
@@ -76,7 +77,7 @@ export async function sourceTask(identity:Identity,task:keyof typeof sourceSchem
   return sourcePage(identity,args.sourceId,row.revision,offset,1);
  }
  if(task==='source_index_build'){
-  const row=await sourceRow(identity,args.sourceId,args.sourceRevision);ensure(row.owner_id===identity.id,'FORBIDDEN','Só o proprietário indexa esta fonte.',403);
+  const row=await sourceRow(identity,args.sourceId,args.sourceRevision);await transaction(identity,async db=>ensure((await db.query('select um.source_mutation_access($1) as allowed',[args.sourceId])).rows[0].allowed,'FORBIDDEN','A administração desta fonte não está autorizada.',403));
   const prior=await transaction(identity,db=>priorOperation(db,identity,args.operationId,task,args));if(prior)return prior;
   const source=await sourceView(identity,args.sourceId,args.sourceRevision);
   return transaction(identity,db=>operation(db,identity,args.operationId,task,args,async()=>{await indexSource(db,identity,source.id,source.revision,source.blocks,source.metadata.rights.offlineAllowed);return {sourceId:source.id,revision:source.revision,indexed:true};}));
@@ -93,7 +94,7 @@ export async function sourceTask(identity:Identity,task:keyof typeof sourceSchem
  }));
  if(task==='source_delete'){
   try{return await transaction(identity,db=>operation(db,identity,args.operationId,task,args,async()=>{
-   const row=(await db.query('delete from um.sources where id=$1 and owner_id=$2 and revision=$3 returning id',[args.sourceId,identity.id,args.expectedRevision])).rows[0];ensure(row,'CONFLICT','Fonte indisponível ou alterada. Releia antes de excluir.',409);return {sourceId:row.id,deleted:true};
+   const row=(await db.query('delete from um.sources where id=$1 and um.source_mutation_access(id) and revision=$2 returning id',[args.sourceId,args.expectedRevision])).rows[0];ensure(row,'CONFLICT','Fonte indisponível ou alterada. Releia antes de excluir.',409);return {sourceId:row.id,deleted:true};
   }));}catch(error){if((error as any)?.code==='23503')throw new AppError('SOURCE_IN_USE','Fonte ainda vinculada a curso ou projeto; nenhuma publicação foi removida.',409);throw error;}
  }
  if(task==='source_revise'){
@@ -101,7 +102,7 @@ export async function sourceTask(identity:Identity,task:keyof typeof sourceSchem
   const blocks=args.blocks??(await sourceView(identity,args.sourceId,current.revision)).blocks;
   ensure(new Set(blocks.map((b:SourceBlock)=>b.id)).size===blocks.length,'VALIDATION','Identidades de bloco repetidas.');
   return transaction(identity,db=>operation(db,identity,args.operationId,task,args,async()=>{
-   const own=(await db.query('select id from um.sources where id=$1 and owner_id=$2 for update',[args.sourceId,identity.id])).rows[0];ensure(own,'FORBIDDEN','Só o proprietário corrige esta fonte.',403);
+   const own=(await db.query('select id from um.sources where id=$1 and um.source_mutation_access(id) for update',[args.sourceId])).rows[0];ensure(own,'FORBIDDEN','A administração desta fonte não está autorizada.',403);
    const quality=args.blocks?assessExtraction(blocks,[],'provided-revision-v1'):current.metadata.extraction;
    if(quality)requireReadable(quality);
    const meta={...current.metadata,...args.metadata,...(args.blocks?{extraction:quality,canonicalHash:canonicalHash(blocks)}:{})};
@@ -114,7 +115,7 @@ export async function sourceTask(identity:Identity,task:keyof typeof sourceSchem
   }));
  }
  // Authenticate and check capability before contacting an external source.
- const intent={metadata:args.metadata,format:args.format,text:args.text,url:args.url,blocks:args.blocks,webInclusionConfirmed:args.webInclusionConfirmed,...(args.file?{fileId:args.file.file_id}: {})};
+ const intent={metadata:args.metadata,...(args.preparationId?{preparationId:args.preparationId}:{}),format:args.format,text:args.text,url:args.url,blocks:args.blocks,webInclusionConfirmed:args.webInclusionConfirmed,...(args.file?{fileId:args.file.file_id}: {})};
  const replay=await transaction(identity,db=>priorOperation(db,identity,args.operationId,task,intent));if(replay)return replay;
  ensure(args.format!=='url'||args.webInclusionConfirmed,'INCLUSION_REQUIRED','Confirme a inclusão da fonte encontrada antes de incorporá-la.',409);
  ensure([args.file!==undefined,args.text!==undefined,args.url!==undefined,args.blocks!==undefined].filter(Boolean).length===1,'VALIDATION','Forneça exatamente um material.');
@@ -123,12 +124,14 @@ export async function sourceTask(identity:Identity,task:keyof typeof sourceSchem
  requireReadable(extraction.quality);
  const sha256=hashBytes(extraction.original);
  return transaction(identity,db=>operation(db,identity,args.operationId,task,intent,async()=>{
-  const prior=await db.query('select id,revision from um.sources where owner_id=$1 and sha256=$2',[identity.id,sha256]);
-  if(prior.rowCount)return {sourceId:prior.rows[0].id,revision:prior.rows[0].revision,reused:true};
+  let memory:{id:string;revision:number}[]=[];
+  if(args.preparationId){await db.query('select um.lock_authoring_memory($1)',[args.preparationId]);memory=(await selectedMemoryContext(db,args.preparationId)).map(m=>({id:m.id,revision:m.revision}));ensure(memory.length,'CONTEXT_REQUIRED','Uma fonte pessoal exige referências autorizadas nesta preparação.',409);}
+  const prior=await db.query('select id,revision,preparation_id from um.sources where owner_id=$1 and sha256=$2',[identity.id,sha256]);
+  if(prior.rowCount){ensure(prior.rows[0].preparation_id===(args.preparationId??null),'SOURCE_SCOPE','O mesmo material já pertence a outro alcance. Não é permitido convertê-lo em fonte compartilhada.',409);return {sourceId:prior.rows[0].id,revision:prior.rows[0].revision,reused:true};}
   const sourceId=randomUUID(),blocks=extraction.blocks.map(b=>({...b,id:randomUUID()}));
   const body=await putFile(identity,Buffer.from(JSON.stringify({blocks})),'application/json'),original=await putFile(identity,extraction.original,extraction.mime);
   const meta={...args.metadata,extraction:extraction.quality,canonicalHash:extraction.canonical_hash,origin:acquired?{kind:'chatgpt_file',fileId:acquired.fileId}:args.url?{kind:'web',url:args.url,decision:'included'}:{kind:'provided'}};
-  await db.query('insert into um.sources(id,owner_id,sha256,metadata,body_file,original_file) values($1,$2,$3,$4,$5,$6)',[sourceId,identity.id,sha256,JSON.stringify(meta),body.path,original.path]);
+  await db.query('insert into um.sources(id,owner_id,sha256,metadata,body_file,original_file,preparation_id,memory_context) values($1,$2,$3,$4,$5,$6,$7,$8)',[sourceId,identity.id,sha256,JSON.stringify(meta),body.path,original.path,args.preparationId??null,JSON.stringify(memory)]);
   await db.query('insert into um.source_revisions(source_id,revision,body_file,sha256,metadata) values($1,1,$2,$3,$4)',[sourceId,body.path,body.sha256,JSON.stringify(meta)]);
   await fileRow(db,identity,body,{sourceId},args.metadata.rights.offlineAllowed);await fileRow(db,identity,original,{sourceId},args.metadata.rights.offlineAllowed);
   await indexSource(db,identity,sourceId,1,blocks as SourceBlock[],args.metadata.rights.offlineAllowed);

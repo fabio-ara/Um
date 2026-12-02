@@ -1,5 +1,62 @@
 import { expect, test, type Page } from "@playwright/test";
 
+test('mudança de memória apaga conteúdo antigo e recupera somente recibos, sem reenviar payload revogado',async({page})=>{
+ await boot(page);
+ const result=await page.evaluate(async()=>{
+  const t=(window as any).__offlineTest,{openOffline}=await t.load(),s=await openOffline('epoch-receipts','profile');
+  await s.enqueue(t.operation('committed','epoch-receipts','profile','memory_save',{expectedEpoch:0,value:'conteúdo retirado'}));
+  await s.enqueue(t.operation('not-committed','epoch-receipts','profile','memory_save',{expectedEpoch:0,value:'rascunho retirado'}));
+  await s.putRecord('private-context',{text:'cópia retirada'});await s.invalidateMemory(1);
+  const scrubbed=await s.operations(),cache=await s.record('private-context'),sent:string[]=[],recovered:string[]=[];
+  await s.sync(async(o:any)=>{sent.push(o.id);return t.receipt(o.id);},async(id:string)=>{recovered.push(id);if(id==='committed')return t.receipt(id);return null;});
+  const states=(await s.operations()).map((o:any)=>[o.id,o.state]);await s.clear();s.close();return {scrubbed: scrubbed.map((o:any)=>o.arguments),cache,sent,recovered,states};
+ });
+ expect(result).toEqual({scrubbed:[{operationId:'committed'},{operationId:'not-committed'}],cache:null,sent:[],recovered:['committed','not-committed'],states:[['committed','confirmed'],['not-committed','conflict']]});
+});
+
+test('duas abas não ultrapassam uma operação ainda reclamada pela outra',async({page,context})=>{
+ await boot(page);const second=await context.newPage();await boot(second);
+ await page.evaluate(async()=>{
+  const t=(window as any).__offlineTest,s=await (await t.load()).openOffline('tabs-causal','profile');
+  await s.enqueue(t.operation('first','tabs-causal','profile','course_study_event'));
+  await s.enqueue(t.operation('second','tabs-causal','profile','course_study_event'));
+  (window as any).releaseQueue=null;(window as any).queueStarted=false;
+  (window as any).syncPromise=s.sync(async(o:any)=>{if(o.id==='first'){(window as any).queueStarted=true;await new Promise<void>(resolve=>(window as any).releaseQueue=resolve);}return t.receipt(o.id);},async()=>null).then(()=>s.close());
+ });
+ await expect.poll(()=>page.evaluate(()=>(window as any).queueStarted)).toBe(true);
+ const sent=await second.evaluate(async()=>{const t=(window as any).__offlineTest,s=await (await t.load()).openOffline('tabs-causal','profile'),sent:string[]=[];await s.sync(async(o:any)=>{sent.push(o.id);return t.receipt(o.id);},async()=>null);s.close();return sent;});
+ expect(sent).toEqual([]);
+ const states=await page.evaluate(async()=>{(window as any).releaseQueue();await (window as any).syncPromise;const t=(window as any).__offlineTest,s=await (await t.load()).openOffline('tabs-causal','profile'),states=(await s.operations()).map((o:any)=>[o.id,o.state]);await s.clear();s.close();return states;});
+ expect(states).toEqual([['first','confirmed'],['second','confirmed']]);await second.close();
+});
+
+test('replay mantém a ordem de inserção, inclusive com UUID invertido, relógio recuado e contador removido',async({page})=>{
+ await boot(page);
+ const result=await page.evaluate(async()=>{
+  const t=(window as any).__offlineTest,{openOffline}=await t.load(),s=await openOffline('order-account','order-profile');
+  const first={...t.operation('z-visited','order-account','order-profile','course_study_event'),createdAt:'2026-12-01T12:00:00Z'};
+  await s.enqueue(first);await s.enqueue({...first,id:'a-position'});
+  await s.invalidateMemory(1);
+  await s.enqueue({...first,id:'b-retrieval',createdAt:'2026-11-30T12:00:00Z'});
+  const listed=(await s.operations()).map((o:any)=>o.id),sent:string[]=[];
+  await s.sync(async(o:any)=>{sent.push(o.id);return t.receipt(o.id);},async()=>null);
+  await s.clear();s.close();return {listed,sent};
+ });expect(result).toEqual({listed:['z-visited','a-position','b-retrieval'],sent:['z-visited','a-position','b-retrieval']});
+});
+
+test('falha incerta recupera o recibo antes de enviar a operação dependente',async({page})=>{
+ await boot(page);
+ const result=await page.evaluate(async()=>{
+  const t=(window as any).__offlineTest,{openOffline}=await t.load(),s=await openOffline('causal-account','causal-profile');
+  await s.enqueue(t.operation('first','causal-account','causal-profile','course_study_event'));
+  await s.enqueue(t.operation('second','causal-account','causal-profile','course_study_event'));
+  const sent:string[]=[],recovered:string[]=[];
+  await s.sync(async(o:any)=>{sent.push(o.id);throw new Error('transport lost');},async()=>null);
+  await s.sync(async(o:any)=>{sent.push(o.id);return t.receipt(o.id);},async(id:string)=>{recovered.push(id);return t.receipt(id);});
+  await s.clear();s.close();return {sent,recovered};
+ });expect(result).toEqual({sent:['first','second'],recovered:['first']});
+});
+
 test('fila e projeção persistem atomicamente e repetição não reescreve a projeção',async({page})=>{
  await boot(page);
  const result=await page.evaluate(async()=>{

@@ -1,6 +1,6 @@
 # Documentação do Um
 
-Esta documentação apresenta o funcionamento e a proposta pedagógica do **Um 0.4.5**, conferidos em **1º de dezembro de 2026**. O percurso atual é a preparação e o estudo de disciplinas de concursos públicos, com cursos integrais por perfil.
+Os guias estão sendo atualizados com a consolidação de **1º de dezembro de 2026**, ainda em validação. A versão publicada continua **0.4.5**, identificada em [Estado atual](estado-atual.md). Os avisos nos guias distinguem a implementação candidata do que já está disponível. O percurso é a preparação e o estudo de disciplinas de concursos públicos, com cursos integrais por perfil.
 
 ## Para começar
 
@@ -11,8 +11,9 @@ Esta documentação apresenta o funcionamento e a proposta pedagógica do **Um 0
 | Como usar o leitor e retomar meu estudo | [Guia de estudo](estudar.md) |
 | Como preparar e revisar um curso pelo ChatGPT | [Guia de preparação](preparar-cursos.md) |
 | Como o material deve ensinar | [Pedagogia orientada à compreensão](pedagogia-compreensao.md) |
+| Quais pesquisas fundamentam as decisões e quais são seus limites | [Revisão de literatura](revisao-de-literatura.md), [bibliografia](referencias.md) e [rastreabilidade](rastreabilidade-pedagogica.md) |
 | Como minhas experiências e respostas entram na preparação | [Perfis e questionários](perfis-questionarios.md) |
-| Como compartilhar, transferir ou remover dados | [Dados e acesso](dados.md) |
+| Como compartilhar, transferir ou remover dados | [Dados e acesso](dados.md) e [privacidade](privacidade.md) |
 | Como uma explicação se transforma em percurso | [Exemplo comentado](exemplo-de-percurso.md) |
 | O que está disponível hoje | [Estado atual](estado-atual.md) |
 

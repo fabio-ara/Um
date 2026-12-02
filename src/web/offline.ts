@@ -19,9 +19,16 @@ type Scope = "common" | "personal";
 
 type OperationRow = QueuedOperation & {
   key: string;
+  queueOrder?: number;
   claimToken?: string;
   claimedAt?: number;
+  /** Revoked payload removed; only its uncertain server receipt may be recovered. */
+  receiptOnly?: boolean;
 };
+
+function operationOrder(a:OperationRow,b:OperationRow){
+ return a.queueOrder!==undefined&&b.queueOrder!==undefined?a.queueOrder-b.queueOrder:a.createdAt.localeCompare(b.createdAt)||Number(a.arguments.expectedRevision||0)-Number(b.arguments.expectedRevision||0)||a.id.localeCompare(b.id);
+}
 
 interface StoredPackage {
   key: string;
@@ -56,6 +63,7 @@ export interface OfflineStore {
   clear(): Promise<void>;
   discardPreparedReads(): Promise<void>;
   discardCourseReads(): Promise<void>;
+  invalidateMemory(epoch:number): Promise<void>;
   evictPackage(projectId:string,personal:boolean): Promise<void>;
   close(): void;
 }
@@ -471,8 +479,17 @@ class OfflineStoreImpl implements OfflineStore {
           request.onsuccess = () => {
             const existing = request.result as OperationRow | undefined;
             if (!existing) {
-              store.put(next);
-              for(const [recordId,value]of Object.entries(records))tx.objectStore('records').put({key:this.recordKey(recordId),id:recordId,value});
+              // Persist insertion order in the same IDB transaction as the intent.
+              // UUID order and wall-clock time cannot preserve offline dependencies.
+              const recordStore=tx.objectStore('records'),clockKey=this.recordKey('internal:queue-order'),clock=recordStore.get(clockKey);
+              const append=(last:number)=>{next.queueOrder=last+1;store.put(next);for(const [recordId,value]of Object.entries(records))recordStore.put({key:this.recordKey(recordId),id:recordId,value});recordStore.put({key:clockKey,value:next.queueOrder});};
+              clock.onsuccess=()=>{
+                if(Number.isSafeInteger(clock.result?.value)){append(clock.result.value);return;}
+                // Upgrade existing partitions without deleting their pending writes.
+                // A privacy purge may remove the counter, but not the ordering metadata.
+                const previous=store.getAll(rangeForPrefix(this.prefix));
+                previous.onsuccess=()=>{const rows=(previous.result as OperationRow[]).sort(operationOrder);let last=0;for(const row of rows){last=Math.max(last+1,row.queueOrder??0);if(row.queueOrder!==last)store.put({...row,queueOrder:last});}append(last);};
+              };
               return;
             }
             if (!sameIntent(existing, intent)) {
@@ -507,7 +524,7 @@ class OfflineStoreImpl implements OfflineStore {
     this.assertOpen();
     return withLock(this.prefix, async () => {
       const rows = (await this.getAll("operations")) as unknown as OperationRow[];
-      rows.sort((a,b)=>a.createdAt.localeCompare(b.createdAt)||Number(a.arguments.expectedRevision||0)-Number(b.arguments.expectedRevision||0)||a.id.localeCompare(b.id));
+      rows.sort(operationOrder);
       return rows.map(publicOperation);
     });
   };
@@ -603,10 +620,11 @@ class OfflineStoreImpl implements OfflineStore {
       fail("INVALID_ARGUMENT", "send and recover are required");
     }
     await withLock(this.prefix, async () => {
-      const rows = (await this.getAll("operations")) as unknown as OperationRow[];
+      const rows = ((await this.getAll("operations")) as unknown as OperationRow[]).sort(operationOrder);
       for (const row of rows) {
         if (isTerminal(row.state)) continue;
-        if (typeof row.claimToken === "string" && !isStale(row, Date.now())) continue;
+        // Another tab owns the earlier write. Its receipt is a causal barrier.
+        if (typeof row.claimToken === "string" && !isStale(row, Date.now())) break;
 
         const id = row.id;
         const key = this.operationKey(id);
@@ -615,6 +633,7 @@ class OfflineStoreImpl implements OfflineStore {
             ? crypto.randomUUID()
             : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
         const claim = await this.claim(key, token, Date.now());
+        if (claim.status === "busy") break;
         if (claim.status !== "claimed") continue;
 
         const mustRecoverFirst = row.state === "uncertain" || claim.previouslyClaimed;
@@ -631,6 +650,10 @@ class OfflineStoreImpl implements OfflineStore {
               continue;
             }
           }
+          if (row.receiptOnly) {
+            await this.settle(key, token, "conflict", "A alteração antiga não foi confirmada. Reabra a preparação antes de responder novamente.");
+            continue;
+          }
           const receipt = await send(publicOperation(row));
           if (!isConfirmedReceipt(receipt, id)) {
             fail("BAD_RECEIPT", "receipt does not confirm the operation", 502);
@@ -640,7 +663,9 @@ class OfflineStoreImpl implements OfflineStore {
         }
 
         if (failure !== null) {
-          await this.settle(key, token, classifyFailure(failure), messageOf(failure));
+          const state=classifyFailure(failure);
+          await this.settle(key, token, state, messageOf(failure));
+          if(state==='uncertain')break; // Recover this receipt before dependent writes.
           continue;
         }
         await this.settle(key, token, "confirmed");
@@ -691,6 +716,22 @@ class OfflineStoreImpl implements OfflineStore {
     await withLock(this.prefix,()=>this.transaction(['records'],'readwrite',tx=>{
       tx.objectStore('records').delete(rangeForPrefix(this.recordKey('course-cache:')));
       tx.objectStore('records').delete(this.recordKey('course-tabs'));
+    }));
+  };
+
+  /** A server revocation is checked before replay. Remove local copies and
+   * stale personal payloads atomically; keep unrelated study events. */
+  invalidateMemory = async (epoch:number): Promise<void> => {
+    this.assertOpen();
+    await withLock(this.prefix,()=>this.transaction([...STORES],'readwrite',tx=>{
+      for(const name of ['records','packages','heads'] as const)tx.objectStore(name).delete(rangeForPrefix(this.prefix));
+      tx.objectStore('records').put({key:this.recordKey('memory-epoch'),value:epoch});
+      const cursor=tx.objectStore('operations').openCursor(rangeForPrefix(this.prefix));
+      cursor.onsuccess=()=>{const c=cursor.result;if(!c)return;const row=c.value as OperationRow;
+        if(['memory_save','questionnaire_draft','questionnaire_submit','discourse_save','form_draft','form_submit'].includes(row.task)&&Number(row.arguments.expectedEpoch??-1)<epoch){
+          c.update({...row,arguments:{operationId:row.id},state:row.state==='confirmed'?'confirmed':isTerminal(row.state)?'conflict':'uncertain',receiptOnly:true,error:row.state==='confirmed'?undefined:'Uma referência ou autorização mudou. A cópia antiga foi retirada; confira o recibo antes de responder novamente.',claimToken:undefined,claimedAt:undefined});
+        }c.continue();
+      };
     }));
   };
 

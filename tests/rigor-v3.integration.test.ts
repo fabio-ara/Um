@@ -119,10 +119,12 @@ test('relato do administrador não pode forjar titular por API ou SQL; campos re
  await assert.rejects(call('profile_update',{operationId:uuid(),profileId,expectedRevision:1,fields:{experience:'Falsa declaração'},fieldEvidence:{experience:{kind:'declared_knowledge',origin:'holder_declaration'}}}),code('RESPONDENT'));
  const questionnaireId=uuid();await call('questionnaire_save',{operationId:uuid(),questionnaireId,profileId,courseId:null,expectedRevision:0,questions:[{id:'q',type:'text',prompt:'Qual contexto você deseja registrar?',required:false}],purposeByQuestion:{q:'Conhecer o repertório real'},planningReference:'Fixture de procedência'});
  await call('questionnaire_publish',{operationId:uuid(),questionnaireId,expectedRevision:1});
- await assert.rejects(call('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,answers:{q:'Falso titular'},origin:'holder_chat'}),code('RESPONDENT'));
+ await assert.rejects(call('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,answers:{q:'Falso titular'},origin:'account_app'}),code('RESPONDENT'));
  await assert.rejects(transaction(actor,db=>db.query("insert into um.questionnaire_answers(questionnaire_id,profile_id,form_revision,origin,respondent_id,answers) values($1,$2,1,'holder_chat',$3,'{}')",[questionnaireId,profileId,actor.id])),/RESPONDENT/);
  await assert.rejects(call('questionnaire_draft',{operationId:uuid(),questionnaireId,formRevision:1,expectedRevision:0,answers:{q:'Falso rascunho do estudante'}}),code('RESPONDENT'));
- await call('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,answers:{q:'Relato identificado'},origin:'administrator_report'});
+ // Relatos administrativos continuam campos com procedência, nunca respostas do estudante.
+ await assert.rejects(call('questionnaire_submit',{operationId:uuid(),questionnaireId,formRevision:1,answers:{q:'Relato identificado'},origin:'administrator_report'}),code('VALIDATION'));
+ assert.equal((await call('profile_get',{profileId})).fieldEvidence.experience.origin,'administrator_report');
  assert.equal((await call('questionnaire_get',{questionnaireId})).submission,null);
  await call('profile_edit',{operationId:uuid(),profileId,expectedRevision:1,removeFields:['experience']});
  const p=await call('profile_get',{profileId});assert.equal(p.fields.experience,undefined);assert.equal(p.fieldEvidence.experience,undefined);

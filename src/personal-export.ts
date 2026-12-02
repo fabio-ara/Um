@@ -6,6 +6,11 @@ import {getFile} from './files.ts';
 import {coursePackage} from './courses.ts';
 
 const sections={
+ preparations:'select * from um.preparations where profile_id=$1',
+ memory:'select * from um.memory_items where profile_id=$1',
+ memoryGrants:"select preparation_id::text||':'||item_id::text as id,* from um.memory_grants where profile_id=$1",
+ courseEditions:'select e.* from um.course_editions e join um.courses c on c.id=e.course_id where c.profile_id=$1',
+ editionProgress:'select edition_id as id,* from um.course_edition_progress where profile_id=$1',
  courses:'select * from um.courses where profile_id=$1',
  coursePublications:"select p.course_id::text||':'||p.revision::text as id,p.* from um.course_publications p join um.courses c on c.id=p.course_id where c.profile_id=$1",
  courseProgress:'select course_id as id,* from um.course_progress where profile_id=$1',

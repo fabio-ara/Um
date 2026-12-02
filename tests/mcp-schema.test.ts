@@ -18,8 +18,8 @@ test('o catálogo MCP não exporta padrões dependentes de flags Unicode ausente
   for(const [key,child] of Object.entries(value))visit(child,`${path}/${key}`);
  }
  for(const tool of tools)visit(tool.inputSchema,tool.name);
- for(const name of ['project_create','project_update','bundle_publish','authoring_save','parameter_save','course_create','course_draft_save','course_inspect','course_publish','questionnaire_submit','study_code_create','transfer_request'])assert.ok(tools.some((t:any)=>t.name===name),name);
- assert.ok(!tools.some((t:any)=>['form_draft','form_submit','account_grant_set','transfer_accept','study_session_get'].includes(t.name)));
+ for(const name of ['project_create','project_update','bundle_publish','authoring_save','parameter_save','course_create','course_draft_save','course_inspect','course_publish','questionnaire_save','preparation_context','discourse_batch','study_code_create','transfer_request'])assert.ok(tools.some((t:any)=>t.name===name),name);
+ assert.ok(!tools.some((t:any)=>['form_draft','form_submit','questionnaire_draft','questionnaire_submit','memory_save','preparation_authorize','discourse_save','account_grant_set','transfer_accept','study_session_get'].includes(t.name)));
 });
 
 test('parâmetros conservam nomes Unicode, JSON arbitrário e rejeitam nomes reservados ou inválidos',()=>{

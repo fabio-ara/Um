@@ -1,0 +1,122 @@
+import {test,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID as uuid} from 'node:crypto';
+import {stat} from 'node:fs/promises';
+import {localContext} from './local-context.ts';
+import {execute} from '../src/service.ts';
+import {transaction} from '../src/db.ts';
+import {getFile} from '../src/files.ts';
+import {courseFixture} from './course-fixture.ts';
+import {exchangeStudyCode,studyIdentity} from '../src/study-access.ts';
+const ctx=await localContext();after(ctx.close);
+test('fonte pessoal conserva alcance, dependência indireta e retirada de todas as revisões/arquivos',async()=>{
+ const owner=await ctx.account(),stranger=await ctx.account();
+ const call=(task:any,args:any,channel:'app'|'mcp'='app')=>execute(task,args,owner,channel) as Promise<any>;
+ const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Fonte pessoal sintética'}})).result.profileId;
+ const preparationId=(await call('preparation_create',{operationId:uuid(),profileId,title:'Fontes pessoais',objective:{purpose:'contest',contest:'Concurso sintético',role:'Analista de Sistemas',discipline:'Banco de Dados',notice:'Edital sintético',noticeVersion:'1',sourceUrls:[]},nextStep:'Conferir contexto.'})).result.preparationId;
+ const itemId=uuid();await call('memory_save',{operationId:uuid(),profileId,itemId,expectedEpoch:0,expectedRevision:0,questionKey:'QFP-03',kind:'repertoire',state:'answered',value:'Ponte fictícia da biblioteca sintética.'});
+ await call('preparation_authorize',{operationId:uuid(),preparationId,expectedRevision:1,authorAllowed:true,items:[{itemId,revision:1}],recipient:'chatgpt',understandsDisclosure:true});
+ const f=await courseFixture(owner,true,{profileId,preparationId,contextIds:[]});await f.publish();
+ const imported={operationId:uuid(),preparationId,format:'text',text:'A ponte fictícia organiza livros por assunto para comparar a seleção de registros.',metadata:{title:'Nota da ponte sintética',language:'pt',nature:'commentary',extent:'fragment',authors:[],rights:{status:'permission',statement:'Autoria sintética autorizada.',evidence:'Fixture descartável.',offlineAllowed:true},provenance:'Derivada de referência sintética selecionada.'}};
+ const sourceId=(await call('source_import',imported,'mcp')).result.sourceId;
+ const source=await call('source_get',{sourceId});
+ await call('source_revise',{operationId:uuid(),sourceId,expectedRevision:1,blocks:source.blocks.map((b:any)=>({...b,text:b.text+' Cada linha corresponde a um registro.'})),reason:'Explicitar a relação sintética.'});
+ assert.equal((await call('source_history',{sourceId})).items.length,2);
+ await assert.rejects(execute('source_get',{sourceId},stranger,'mcp'),(e:any)=>e.code==='NOT_FOUND');
+ await assert.rejects(call('source_import',{...imported,operationId:uuid(),preparationId:undefined}), (e:any)=>e.code==='SOURCE_SCOPE');
+ const other=await courseFixture(owner);
+ await transaction({...owner,channel:'app'},db=>assert.rejects(db.query('insert into um.course_sources values($1,$2)',[other.courseId,sourceId]),/PERSONAL_SOURCE_SCOPE/));
+ await transaction({...owner,channel:'app'},db=>assert.rejects(db.query('update um.sources set preparation_id=null,memory_context=\'[]\' where id=$1',[sourceId]),/SOURCE_CONTEXT_IMMUTABLE/));
+ const c=(await call('course_get',{courseId:f.courseId})).course;
+ await call('course_update',{operationId:uuid(),courseId:f.courseId,expectedRevision:c.revision,title:c.title,metadata:{...c.metadata,sourceIds:[f.sourceId,sourceId]}});
+ const draft=(await call('course_draft_create',{operationId:uuid(),courseId:f.courseId,expectedPublishedRevision:1,changeKind:'new_edition',contextIds:[],nextStep:'Explicação com nota pessoal.'})).result;
+ assert.deepEqual((await call('course_draft_get',{draftId:draft.draftId})).draft.inputs.memory,[{id:itemId,revision:1}],'fonte propaga dependência mesmo quando contextIds é vazio');
+ const screens=structuredClone(f.screens);(screens[0].blocks[0] as any).text+=' A ponte fictícia ajuda a comparar os registros.';
+ await call('course_draft_save',{operationId:uuid(),draftId:draft.draftId,expectedRevision:1,screens,nextStep:'Revisar.'});
+ f.report.sources.push({sourceId,revision:2,evidence:'Nota pessoal sintética sobre seleção de registros e a ponte fictícia.'});await f.publish(2,draft.draftId);
+ const paths=(await ctx.admin.query('select path from um.files where source_id=$1',[sourceId])).rows.map(r=>r.path);assert.equal(paths.length,5);
+ const p=(await call('preparation_get',{preparationId})).preparation;
+ await call('preparation_authorize',{operationId:uuid(),preparationId,expectedRevision:p.revision,authorAllowed:true,items:[],recipient:'chatgpt',understandsDisclosure:true});
+ for(const channel of ['app','mcp'] as const){await assert.rejects(call('source_get',{sourceId},channel),(e:any)=>e.code==='NOT_FOUND');assert.equal((await call('source_list',{},channel)).items.some((s:any)=>s.id===sourceId),false);}
+ await assert.rejects(getFile(owner,paths[0]),(e:any)=>e.code==='NOT_FOUND');
+ await assert.rejects(call('course_get',{courseId:f.courseId,editionId:draft.editionId}),(e:any)=>e.code==='CONTEXT_REVOKED');
+ assert.equal((await call('course_get',{courseId:f.courseId,publicationRevision:1})).package.revision,1,'edição independente preservada');
+ await transaction({...owner,channel:'mcp'},async db=>{
+  assert.equal((await db.query('select * from um.source_revisions where source_id=$1',[sourceId])).rowCount,0);
+  assert.equal((await db.query('select * from um.files where source_id=$1',[sourceId])).rowCount,0);
+ });
+ assert.ok((await ctx.admin.query('select metadata,change_reason from um.source_revisions where source_id=$1',[sourceId])).rows.every(r=>r.metadata.withdrawn&&r.change_reason===null));
+ assert.equal((await ctx.admin.query('select * from um.source_block_index where source_id=$1',[sourceId])).rowCount,0);
+ assert.equal((await call('data_cleanup',{operationId:uuid()})).result.removed,5);
+ for(const path of paths)await assert.rejects(stat('.local/blobs/'+path),(e:any)=>e.code==='ENOENT');
+ assert.equal((await call('source_import',imported,'mcp')).result.sourceId,sourceId,'recibo não recria os bytes');
+ await assert.rejects(call('source_import',{...imported,operationId:uuid()},'mcp'),(e:any)=>e.code==='CONTEXT_REQUIRED');
+});
+
+test('transferência preserva estudo e dá ao titular atual controle das fontes sem poder residual do importador',async()=>{
+ const owner=await ctx.account(),recipient=await ctx.accountSession();
+ const call=(task:any,args:any,actor=owner,channel:'app'|'mcp'='app')=>execute(task,args,actor,channel) as Promise<any>;
+ const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Transferência sintética de fonte'}})).result.profileId;
+ const preparationId=(await call('preparation_create',{operationId:uuid(),profileId,title:'Material a transferir',objective:{purpose:'contest',contest:'Concurso sintético',role:'Analista de Sistemas',discipline:'Banco de Dados',notice:'Edital sintético',noticeVersion:'1',sourceUrls:[]},nextStep:'Preparar.'})).result.preparationId;
+ const itemId=uuid();await call('memory_save',{operationId:uuid(),profileId,itemId,expectedEpoch:0,expectedRevision:0,questionKey:'QFP-03',kind:'repertoire',state:'answered',value:'Jardim de teste inteiramente fictício.'});
+ await call('preparation_authorize',{operationId:uuid(),preparationId,expectedRevision:1,authorAllowed:true,items:[{itemId,revision:1}],recipient:'chatgpt',understandsDisclosure:true});
+ const sourceId=(await call('source_import',{operationId:uuid(),preparationId,format:'structured',blocks:[{kind:'paragraph',text:'No jardim fictício, uma lista distingue plantas por nome e local.'},{kind:'paragraph',text:'Referência pessoal sintética não citada no curso: CANARIO-FONTE-INTEGRAL.'}],metadata:{title:'Nota do jardim sintético',language:'pt',nature:'commentary',extent:'fragment',authors:[],rights:{status:'permission',statement:'Fonte sintética autorizada.',evidence:'Fixture de transferência.',offlineAllowed:true},provenance:'Derivação de memória sintética.'}})).result.sourceId;
+ const f=await courseFixture(owner,true,{profileId,preparationId,contextIds:[itemId]}),c=(await call('course_get',{courseId:f.courseId})).course;
+ await call('course_update',{operationId:uuid(),courseId:f.courseId,expectedRevision:c.revision,title:c.title,metadata:{...c.metadata,sourceIds:[f.sourceId,sourceId]}});
+ const personal=await call('source_get',{sourceId});
+ f.screens[0].references.push({sourceId,sourceRevision:1,elementId:personal.blocks[0].id,start:0,end:2,exact:'No',prefix:'',suffix:''});
+ await call('course_draft_save',{operationId:uuid(),draftId:f.draftId,expectedRevision:2,refreshInputs:true,screens:f.screens,nextStep:'Conferir fontes pessoais.'});
+ f.report.sources.push({sourceId,revision:1,evidence:'Lista sintética de plantas, nomes e local.'});await f.publish(3);
+ const paths=(await ctx.admin.query('select path from um.files where source_id=$1',[sourceId])).rows.map(r=>r.path);
+ const profile=await call('profile_get',{profileId});
+ const transferId=(await call('transfer_request',{operationId:uuid(),profileId,expectedRevision:profile.revision,destinationEmail:recipient.credentials.email})).result.transferId;
+ await call('transfer_accept',{operationId:uuid(),transferId,accept:true},recipient.identity);
+ assert.ok((await call('course_get',{courseId:f.courseId},recipient.identity)).package,'mesma edição continua acessível');
+ const issued=await call('study_code_create',{operationId:uuid(),profileId,courseIds:[f.courseId],questionnaireIds:[],repertoireAccess:false},recipient.identity);
+ const student=studyIdentity('Bearer '+(await exchangeStudyCode({code:issued.code})).token)!;
+ assert.ok((await call('course_get',{courseId:f.courseId},student)).package,'código continua lendo a publicação');
+ assert.equal((await call('course_source_get',{courseId:f.courseId,publicationRevision:1,sourceId:f.sourceId},student)).blocks.length,1,'fonte citada disponível somente pelo snapshot');
+ const cited=await call('course_source_get',{courseId:f.courseId,publicationRevision:1,sourceId},student);
+ assert.equal(cited.blocks.length,1);assert.doesNotMatch(JSON.stringify(cited),/CANARIO-FONTE-INTEGRAL/,'bloco pessoal não citado permanece fora do código de estudo');
+ await transaction({...student,channel:'app'},async db=>{
+  assert.equal((await db.query('select * from um.sources where id=$1',[sourceId])).rowCount,0,'código sem repertório não recebe a fonte pessoal inteira');
+  assert.equal((await db.query('select * from um.source_revisions where source_id=$1',[sourceId])).rowCount,0,'nem versões não citadas');
+  assert.equal((await db.query('select * from um.files where source_id=$1',[sourceId])).rowCount,0,'nem os arquivos originais');
+ });
+ assert.match((await getFile(recipient.identity,paths[0])).toString(),/jardim fictício/);
+ for(const channel of ['app','mcp'] as const)await assert.rejects(call('source_get',{sourceId},owner,channel),(e:any)=>e.code==='NOT_FOUND');
+ await assert.rejects(transaction({...owner,channel:'app'},async db=>{
+  // No WHERE/RETURNING: exercise write policies without SELECT filtering.
+  assert.equal((await db.query("update um.sources set metadata=metadata||'{\"attack\":true}'")).rowCount,1,'somente fonte curricular própria permanece administrável');
+  assert.equal((await db.query('update um.files set offline_allowed=false')).rowCount,3,'arquivos pessoais transferidos não são alterados pelo importador anterior');
+  throw Error('rollback-write-probe');
+ }),/rollback-write-probe/);
+ assert.equal((await ctx.admin.query('select count(*)::int n from um.files where source_id=$1',[sourceId])).rows[0].n,3);
+ const source=await call('source_get',{sourceId},recipient.identity);
+ await call('source_revise',{operationId:uuid(),sourceId,expectedRevision:1,blocks:source.blocks.map((b:any)=>({...b,text:b.text+' A lista não representa dados de pessoa real.'})),reason:'Correção pelo titular atual.'},recipient.identity);
+ assert.equal((await call('source_get',{sourceId},recipient.identity)).revision,2);
+ assert.equal((await call('course_source_get',{courseId:f.courseId,publicationRevision:1,sourceId},student)).revision,1,'revisão posterior não altera o snapshot autorizado');
+ await assert.rejects(call('source_get',{sourceId},recipient.identity,'mcp'),(e:any)=>e.code==='NOT_FOUND');
+ const p=(await call('preparation_get',{preparationId},recipient.identity)).preparation;assert.equal(p.author_id,recipient.identity.id);assert.equal(p.creator_id,owner.id);assert.equal(p.author_allowed,false);
+ await call('preparation_authorize',{operationId:uuid(),preparationId,expectedRevision:p.revision,authorAllowed:true,items:[{itemId,revision:1}],recipient:'chatgpt',understandsDisclosure:true},recipient.identity);
+ assert.equal((await call('source_get',{sourceId},recipient.identity,'mcp')).revision,2);
+ const next=await call('course_draft_create',{operationId:uuid(),courseId:f.courseId,expectedPublishedRevision:1,changeKind:'new_edition',contextIds:[itemId],nextStep:'Nova edição pelo titular transferido.'},recipient.identity,'mcp');assert.ok(next.result.draftId);
+ await assert.rejects(call('source_get',{sourceId},owner,'mcp'),(e:any)=>e.code==='NOT_FOUND');
+});
+
+test('DELETE sem filtro não contorna a custódia de arquivos de um perfil transferido',async()=>{
+ const owner=await ctx.account(),recipient=await ctx.accountSession(),call=(task:any,args:any,actor=owner)=>execute(task,args,actor,'app') as Promise<any>;
+ const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Custódia sintética'}})).result.profileId;
+ const preparationId=(await call('preparation_create',{operationId:uuid(),profileId,title:'Fonte isolada',objective:{purpose:'personal_integration',goal:'Provar custódia de uma nota sintética.'},nextStep:'Aguardar referência.'})).result.preparationId,itemId=uuid();
+ await call('memory_save',{operationId:uuid(),profileId,itemId,expectedEpoch:0,expectedRevision:0,questionKey:'QFP-03',kind:'repertoire',state:'answered',value:'Referência fictícia exclusiva desta prova.'});
+ await call('preparation_authorize',{operationId:uuid(),preparationId,expectedRevision:1,authorAllowed:true,items:[{itemId,revision:1}],recipient:'chatgpt',understandsDisclosure:true});
+ const sourceId=(await call('source_import',{operationId:uuid(),preparationId,format:'text',text:'Nota da referência fictícia exclusiva desta prova de custódia.',metadata:{title:'Fonte sintética de custódia',language:'pt',nature:'commentary',extent:'fragment',authors:[],rights:{status:'permission',statement:'Teste sintético.',evidence:'Fixture descartável.',offlineAllowed:true},provenance:'Teste de fonte pessoal.'}})).result.sourceId;
+ const transferId=(await call('transfer_request',{operationId:uuid(),profileId,expectedRevision:(await call('profile_get',{profileId})).revision,destinationEmail:recipient.credentials.email})).result.transferId;
+ await call('transfer_accept',{operationId:uuid(),transferId,accept:true},recipient.identity);
+ await transaction({...owner,channel:'app'},async db=>{
+  assert.equal((await db.query('delete from um.files')).rowCount,0);
+  assert.equal((await db.query('delete from um.sources')).rowCount,0);
+ });
+ assert.equal((await ctx.admin.query('select count(*)::int n from um.files where source_id=$1',[sourceId])).rows[0].n,3);
+ assert.equal((await call('source_get',{sourceId},recipient.identity)).revision,1);
+});

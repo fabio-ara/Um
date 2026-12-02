@@ -5,6 +5,7 @@ export interface ReaderTab {
   id: string;
   kind: 'topic' | 'source';
   courseId: string;
+  editionId?: string;
   topicId?: string;
   screenId?: string;
   sourceId?: string;
@@ -13,13 +14,14 @@ export interface ReaderTab {
   title: string;
   scroll: number;
   review?: boolean;
-  feedback?: Record<string, { optionId: string; correct: boolean }>;
+  reviewActivityId?:string;
+  feedback?: Record<string, { optionId?: string; optionIds?: string[]; correct: boolean; support?: string }>;
   pageIndex?: number;
 }
 
 export type NavigationPackage = Pick<
   CoursePackage,
-  'courseId' | 'revision' | 'plan'
+  'courseId' | 'revision' | 'plan' | 'editionId'
 >;
 
 type Topic = NavigationPackage['plan']['topics'][number];
@@ -71,6 +73,7 @@ export function reconcileTab(
   if (tab.courseId !== pkg.courseId) {
     return null;
   }
+  if (tab.editionId && pkg.editionId && tab.editionId !== pkg.editionId) return null;
 
   if (tab.kind === 'source') {
     return {
@@ -112,6 +115,7 @@ export function reconcileTab(
   return {
     ...tab,
     courseId: pkg.courseId,
+    editionId: pkg.editionId ?? tab.editionId,
     topicId: topic.id,
     screenId,
     title: tab.review ? 'Revisão · ' + topic.title : topic.title,
