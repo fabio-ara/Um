@@ -2,6 +2,38 @@ import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
 import {courseFixture} from './course-fixture.ts';
+import {execute} from '../src/service.ts';
+import {profileBank} from '../src/profile-bank.ts';
+
+test('F02: duas pessoas escolhem temas distintos, retomam respostas curtas e longas e conservam a versão do banco',async({browser})=>{
+ const ctx=await localContext({closePool:false}),owner=await ctx.account();
+ const call=(name:any,args:any)=>execute(name,args,owner) as Promise<any>;
+ const contexts=[];
+ const samples=[{theme:'Cozinha e comida',key:'QFP-01',value:'Arroz.'},{theme:'Música',key:'QFP-02',value:'Lembro uma melodia fictícia que começa devagar e depois acelera. '+ 'Reconheço a mudança de ritmo, mas não sei os nomes técnicos dos acordes. '.repeat(14)}];
+ const profiles:string[]=[];
+ try{
+  for(const [index,sample] of samples.entries()){
+   const profileId=(await call('profile_create',{operationId:uuid(),self:false,fields:{name:'Pessoa sintética F02 '+index}})).result.profileId;profiles.push(profileId);
+   const code=await call('study_code_create',{operationId:uuid(),profileId,courseIds:[],questionnaireIds:[],repertoireAccess:true});
+   const context=await browser.newContext();contexts.push(context);const page=await context.newPage();
+   await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
+   await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
+   const themes=page.locator('#q-QFP-00');await expect(themes.locator('input:checked')).toHaveCount(0);
+   await themes.getByRole('checkbox',{name:sample.theme,exact:true}).check();await themes.getByRole('button',{name:'Confirmar resposta',exact:true}).click();await expect(themes).toContainText('Respondido');
+   const question=page.locator('#q-'+sample.key);await question.getByRole('textbox').fill(sample.value);await question.getByRole('button',{name:'Confirmar resposta',exact:true}).click();await expect(question).toContainText('Respondido');
+   await page.locator('.repertoire-view').getByRole('button',{name:'Voltar',exact:true}).click();await page.reload();
+   await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
+   await expect(question.getByRole('textbox')).toHaveValue(sample.value);await expect(themes.locator('input:checked')).toHaveCount(1);await expect(themes.getByRole('checkbox',{name:sample.theme,exact:true})).toBeChecked();
+   const items=(await ctx.admin.query('select * from um.memory_items where profile_id=$1',[profileId])).rows;
+   expect(items.filter((item:any)=>item.semantic_state==='answered')).toHaveLength(2);
+   expect(items.find((item:any)=>item.question_key===sample.key)).toMatchObject({value:sample.value,bank_version:profileBank.version});
+   expect(items.some((item:any)=>item.question_key===samples[1-index].key)).toBe(false);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+   await page.screenshot({path:'.local/consolidation-F02-persona-'+index+'.png',fullPage:false});
+  }
+  expect(new Set(profiles).size).toBe(2);
+ }finally{for(const context of contexts)await context.close();await ctx.close();}
+});
 
 test('F05: três temas permanecem independentes após estudo e correção direta da segunda resposta',async({page})=>{
  const ctx=await localContext({closePool:false}),owner=await ctx.account(),f=await courseFixture(owner,true);

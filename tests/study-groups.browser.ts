@@ -1,8 +1,21 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect,type Page,type BrowserContext} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
 import {courseFixture} from './course-fixture.ts';
 import {execute} from '../src/service.ts';
+
+async function shiftHostClock(context:BrowserContext,offsetMs:number){
+ await context.addInitScript(({offsetMs})=>{
+  const NativeDate=Date;
+  const ShiftedDate:any=function(this:any,...args:any[]){
+   return args.length?new (NativeDate as any)(...args):new NativeDate(NativeDate.now()+offsetMs);
+  };
+  ShiftedDate.now=()=>NativeDate.now()+offsetMs;
+  ShiftedDate.prototype=NativeDate.prototype;
+  Object.setPrototypeOf(ShiftedDate,NativeDate);
+  (window as any).Date=ShiftedDate;
+ },{offsetMs});
+}
 
 async function openSavedCourse(page:Page,courseId:string){
  await page.getByRole('button',{name:'Concursos',exact:true}).click();
@@ -23,6 +36,7 @@ test('três estudantes compartilham bloco, com extensões próprias, entrada tar
  test.setTimeout(120000);const ctx=await localContext({closePool:false}),a=await ctx.accountSession(),b=await ctx.accountSession(),c=await ctx.accountSession();
  const f=await courseFixture(a.identity),g=await courseFixture(b.identity),h=await courseFixture(c.identity);
  const contextA=await browser.newContext(),contextB=await browser.newContext(),contextC=await browser.newContext();
+ await Promise.all([shiftHostClock(contextA,120000),shiftHostClock(contextB,-120000)]);
  const call=(actor:any,name:any,args:any)=>execute(name,args,actor) as Promise<any>;
  let curriculum:string|undefined,groupId:string|undefined;
  try{
@@ -42,7 +56,33 @@ test('três estudantes compartilham bloco, com extensões próprias, entrada tar
   await expect(pageA.locator('details.study-groups')).toContainText('Grupo sintético UI');await panel(pageA);
   await pageA.locator('[data-action="c-group-invite"]').click();await panel(pageA);
   const tokenInput=pageA.getByLabel('Código para compartilhar',{exact:true});await expect(tokenInput).toBeVisible();const token=await tokenInput.inputValue();expect(token).toHaveLength(48);
+ let claimHeld=false,releaseClaim=()=>{};
+ await pageA.route('**/api/group_position_claim',async route=>{
+  if(claimHeld){await route.continue();return;}
+  claimHeld=true;const response=await route.fetch();
+  await new Promise<void>(resolve=>{releaseClaim=resolve;});
+  await route.fulfill({response}).catch(()=>{});
+ });
   await pageA.locator('[data-action="c-topic"]').click();await pageA.getByRole('button',{name:'Próxima tela',exact:true}).click();await expect(pageA.getByLabel('Página',{exact:true})).toHaveValue('2');
+ await expect.poll(()=>claimHeld).toBe(true);
+ await pageA.evaluate(()=>{
+  (window as any).__nativeHasFocus=document.hasFocus.bind(document);
+  Object.defineProperty(document,'hasFocus',{configurable:true,value:()=>false});
+  window.dispatchEvent(new Event('blur'));
+ });
+ await expect.poll(()=>pageA.evaluate(()=>document.hasFocus())).toBe(false);
+ releaseClaim();await expect.poll(async()=>{const s=await call(a.identity,'group_get',{groupId});return s.participants[0].position?.online;}).toBe(false);
+ await pageA.evaluate(()=>{
+  Object.defineProperty(document,'hasFocus',{configurable:true,value:(window as any).__nativeHasFocus});
+  window.dispatchEvent(new Event('focus'));
+ });await expect.poll(async()=>{const s=await call(a.identity,'group_get',{groupId});return s.participants[0].position?.online;}).toBe(true);await pageA.unroute('**/api/group_position_claim');
+ const memberA=(await call(a.identity,'group_get',{groupId})).participants[0].memberId;
+ await call(a.identity,'group_position_claim',{operationId:uuid(),memberId:memberA,leaseId:uuid()});
+ await pageA.getByRole('button',{name:'Tela anterior',exact:true}).click();await expect(pageA.getByLabel('Página',{exact:true})).toHaveValue('1');
+ await expect(pageA.locator('.course-group-status')).toContainText('Outra aba ou dispositivo compartilha sua posição.');
+ await pageA.evaluate(()=>window.dispatchEvent(new Event('focus')));
+ await expect.poll(async()=>{const s=await call(a.identity,'group_get',{groupId});return s.participants[0].position?.online;}).toBe(true);
+ await pageA.getByRole('button',{name:'Próxima tela',exact:true}).click();await expect(pageA.getByLabel('Página',{exact:true})).toHaveValue('2');
   // O segundo autor prepara e publica depois que o primeiro já começou.
   await prepare(g,true);await login(pageB,b.credentials,g.courseId);await panel(pageB);
   await pageB.locator('#group-name').fill('Pessoa B');await pageB.locator('#group-token').fill(token);await pageB.locator('[data-action="c-group-join"]').click();
@@ -76,7 +116,9 @@ test('três estudantes compartilham bloco, com extensões próprias, entrada tar
   // O estudo individual permanece navegável; avançar não espera o grupo.
   await pageA.getByRole('button',{name:'Próxima tela',exact:true}).click();await expect(pageA.getByLabel('Página',{exact:true})).toHaveValue('2');
   const before=(await g.call('course_study_get',{courseId:g.courseId})).data;
-  await pageB.getByRole('tab',{name:'Índice',exact:true}).click();await panel(pageB);await pageB.locator('[data-action="c-group-leave"]').click();
+  await pageB.getByRole('tab',{name:'Índice',exact:true}).click();
+  await expect.poll(async()=>{const s=await call(a.identity,'group_get',{groupId});return s.participants.find((p:any)=>p.name==='Pessoa B')?.position?.online;}).toBe(false);
+  await panel(pageB);await pageB.locator('[data-action="c-group-leave"]').click();
   await expect(pageB.locator('details.study-groups')).not.toContainText('Grupo sintético UI');expect((await call(a.identity,'group_get',{groupId})).participants).toHaveLength(1);
   expect((await g.call('course_get',{courseId:g.courseId})).package.screens).toHaveLength(3);expect((await g.call('course_study_get',{courseId:g.courseId})).data).toEqual(before);
   await pageB.locator('[data-action="c-topic"]').click();await expect(pageB.getByLabel('Página',{exact:true})).toHaveValue('1');

@@ -40,8 +40,9 @@ export async function groupTask(identity:Identity,task:keyof typeof groupSchemas
    const prior=(await db.query('select * from um.study_group_positions where member_id=$1',[a.memberId])).rows[0];
    ensure(prior&&prior.lease_id===a.leaseId&&Number(prior.lease_epoch)===a.leaseEpoch,'CONFLICT','Outro dispositivo ou aba assumiu esta posição. Retome o compartilhamento.',409);
    const previous=Number(prior.position_epoch)===a.leaseEpoch?prior.data:null;
-   const incoming={...a,completedScreens:0,totalScreens:1,receivedAt:new Date().toISOString()};
-   const accepted=acceptBlockPosition(previous,incoming,new Date());
+   const now=new Date((await db.query('select clock_timestamp() as now')).rows[0].now);
+   const incoming={...a,completedScreens:0,totalScreens:1,receivedAt:now.toISOString()};
+   const accepted=acceptBlockPosition(previous,incoming,now);
    if(previous&&accepted.sequence===previous.sequence)return {accepted:false,reason:'older_position'};
    await db.query('select um.save_group_position($1,$2,$3,$4)',[a.memberId,a.leaseId,a.leaseEpoch,JSON.stringify(accepted)]);return {accepted:true};
   }
@@ -55,7 +56,7 @@ export async function groupTask(identity:Identity,task:keyof typeof groupSchemas
    if(task==='group_join')return (await db.query('select um.join_study_group($1,$2,$3) as result',[contentHash(a.token),a.courseId,a.displayName])).rows[0].result;
    if(task==='group_leave'){await db.query('select um.leave_study_group($1)',[a.memberId]);return {memberId:a.memberId,sharing:false};}
    if(task==='group_authorize'){await db.query('select um.authorize_joint_revision($1,$2,$3)',[a.memberId,a.expectedRevision,a.preparationId]);return {memberId:a.memberId,revision:a.expectedRevision+1,authorized:a.preparationId!==null};}
-   if(task==='group_position_claim'){const row=(await db.query('select um.claim_group_position($1,$2) as epoch',[a.memberId,a.leaseId])).rows[0];return {memberId:a.memberId,leaseId:a.leaseId,leaseEpoch:Number(row.epoch)};}
+   if(task==='group_position_claim'){const row=(await db.query('select um.claim_group_position($1,$2) as epoch',[a.memberId,a.leaseId])).rows[0];const now=(await db.query('select clock_timestamp() as now')).rows[0].now;return {memberId:a.memberId,leaseId:a.leaseId,leaseEpoch:Number(row.epoch),serverNow:new Date(now).toISOString()};}
    if(task==='joint_plan_create'){
     ensure(new Set(a.members.map((m:any)=>m.memberId)).size===a.members.length,'DUPLICATE','Participante repetido.');
     const members=(await db.query('select * from um.study_group_members where group_id=$1 and id=any($2::uuid[]) and active order by profile_id,id',[a.groupId,a.members.map((m:any)=>m.memberId)])).rows;
