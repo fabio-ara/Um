@@ -1,6 +1,6 @@
 # A pedagogia do Um
 
-**Guia pedagógico da versão 0.5.0 disponível na web.** O aceite final e o Marco A permanecem em curso. Consulte [Estado atual](estado-atual.md).
+**Guia pedagógico da consolidação 0.5, publicada na versão 0.5.3 na web e no Android.** Consulte as evidências e os limites em [Estado atual](estado-atual.md).
 
 O Um procura preparar o estudante para compreender, distinguir e usar os conhecimentos exigidos em uma disciplina de concurso público. O material deve tornar o raciocínio acompanhável e conservar o rigor conceitual e acadêmico. Isso orienta a preparação inteira, desde a escolha dos pontos de partida até a revisão das atividades.
 

@@ -1,0 +1,1469 @@
+{
+  "packageVersion": "2.1.0",
+  "applicationVersion": "0.5.3",
+  "applicationHead": "1addf2d11a31e735ab7dbf4a3672d95cbe8ab39d",
+  "scope": "Marco A e pilotos sintéticos; Marco B real não simulado",
+  "cases": [
+    {
+      "id": "F01",
+      "prioridade": "P0",
+      "area": "Entrada e preparação",
+      "marco": "A",
+      "cenario": "Primeiro uso sem repertório preenchido",
+      "procedimento": "Entrar com uma persona vazia; dispensar a apresentação do repertório; abrir Concursos; localizar ou solicitar um objetivo e sua disciplina; retornar à preparação antes e depois do envio.",
+      "esperado": "Há seis entradas com nomes e só Concursos ativo; não há bloqueio por perfil ou integração; a preparação continua acessível sem publicar curso incompleto; nenhum texto de infraestrutura aparece como orientação cotidiana.",
+      "estado": "Aprovado",
+      "resultado_observado": "Sessão publicada sem repertório: seis áreas, Concursos ativo, solicitação e reabertura da mesma preparação antes de curso existir. Manifesto hospedado de primeiro uso conferido.",
+      "referencias_publicas": [
+        "tests/navigation.browser.ts",
+        "tests/first-access.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F02",
+      "prioridade": "P1",
+      "area": "Banco fundamental",
+      "marco": "A",
+      "cenario": "Banco estável com referências e respostas independentes",
+      "procedimento": "Abrir o banco inicial em dois perfis; selecionar temas diferentes; preencher uma referência curta e uma explicação extensa; sair, voltar e conferir versão das perguntas.",
+      "esperado": "Perguntas fundamentais são versionadas e estáveis; cada resposta pode ser aberta diretamente; nomes concretos são opcionais; texto longo não exige uma redação única de perfil.",
+      "estado": "Aprovado",
+      "resultado_observado": "Dois perfis sintéticos escolheram temas diferentes; resposta curta e longa retomadas sem truncamento. Banco 1.1.0 conferido na persistência; prova visual hospedada e teste Chrome dedicado.",
+      "referencias_publicas": [
+        "tests/preparations.integration.test.ts",
+        "tests/repertoire-offline.browser.ts",
+        "tests/repertoire-continuity.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F03",
+      "prioridade": "P0",
+      "area": "Tipos de pergunta",
+      "marco": "A",
+      "cenario": "Cardinalidade correta em preferências e questões",
+      "procedimento": "Usar perguntas de preferência com alternativas coexistentes e uma pergunta de exclusão mútua; selecionar duas preferências; alterar a seleção; responder também a uma objetiva com múltiplas respostas legítimas.",
+      "esperado": "Checkbox conserva escolhas coexistentes; radio permite exatamente uma quando necessário; gabarito objetivo de conjunto tem regra explícita; preferência nunca é avaliada como certa ou errada.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/activity-answer.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F04",
+      "prioridade": "P0",
+      "area": "Facultatividade",
+      "marco": "A",
+      "cenario": "Pular perguntas e continuar sem quotas",
+      "procedimento": "Pular todos os módulos pessoais; usar prefiro não informar em um campo; responder só com poucas palavras em outro perfil; dispensar o questionário específico e pedir curso com escopo definido.",
+      "esperado": "Não há mínimo de palavras/referências, porcentagem coerciva de perfil ou obrigação de integração; ausência não vira gosto/conhecimento/consentimento; autoria segue com ponto de partida honesto.",
+      "estado": "Aprovado",
+      "resultado_observado": "Persona C recusou repertório; quatro telas completas, parecer, publicação local e estudo até 100%, sem referências pessoais ou quotas.",
+      "referencias_publicas": [
+        "tests/forms.test.ts",
+        "tests/preparations.integration.test.ts",
+        "tests/course-authoring-guide.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F05",
+      "prioridade": "P1",
+      "area": "Edição do repertório",
+      "marco": "A",
+      "cenario": "Correção direta de resposta antiga",
+      "procedimento": "Preencher três temas, concluir, estudar parte de um curso e retornar à segunda resposta para corrigi-la; consultar sua origem e a visão atual.",
+      "esperado": "É possível editar diretamente sem repetir perguntas anteriores; a correção não apaga dados pertinentes de outros temas nem reescreve cursos automaticamente; a memória atual distingue declaração antiga e correção.",
+      "estado": "Aprovado",
+      "resultado_observado": "Três temas, estudo de curso e correção apenas da segunda resposta. UI reaberta; outros dois registros e curso publicado permaneceram idênticos.",
+      "referencias_publicas": [
+        "tests/preparations.integration.test.ts",
+        "tests/repertoire-continuity.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F06",
+      "prioridade": "P0",
+      "area": "Questionário offline",
+      "marco": "A",
+      "cenario": "Resposta anterior enviada e edição local pendente",
+      "procedimento": "Enviar uma resposta online; ficar offline, alterar essa resposta e outra pergunta; fechar e reabrir; reconectar com perda simulada da primeira resposta HTTP e recuperar o recibo.",
+      "esperado": "Rascunho local, resposta anterior enviada e envio pendente são distinguíveis; texto não se perde; reconexão registra uma submissão efetiva e não mostra sucesso remoto antes da confirmação.",
+      "estado": "Aprovado",
+      "resultado_observado": "Questionário enviado, duas correções offline, saída e reabertura pelo cartão real, perda de resposta HTTP após commit e recibo recuperado; duas submissões efetivas. Retomada também conferida no APK público.",
+      "referencias_publicas": [
+        "tests/course-questionnaire.browser.ts",
+        "tests/first-access.browser.ts",
+        "tests/offline.browser.ts",
+        "tests/questionnaire-resume.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F07",
+      "prioridade": "P0",
+      "area": "Preparação específica",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Perguntas do curso que realmente alteram a autoria",
+      "procedimento": "Partir de repertório já respondido e de objetivo curricular verificável; gerar questionário específico, responder no Um e comparar plano antes/depois das respostas.",
+      "esperado": "Perguntas finitas investigam lacunas úteis, familiaridade e conhecimento; não repetem cadastro completo; respostas justificam mudanças observáveis de exemplos/apoio/sequência sem reduzir a cobertura prometida.",
+      "estado": "Aprovado",
+      "resultado_observado": "No mesmo curso, diagnóstico finito altera explicação e apoio sem retirar os requisitos curriculares; comparação antes/depois persistida.",
+      "referencias_publicas": [
+        "tests/course-authoring-guide.integration.test.ts",
+        "tests/preparations.integration.test.ts",
+        "tests/memory-study-continuity.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F08",
+      "prioridade": "P0",
+      "area": "Integração pessoal",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Integração facultativa do repertório já conhecido",
+      "procedimento": "Usar persona que reconhece algumas obras/práticas e recorda outras parcialmente; solicitar integração; responder perguntas investigativas no Um e estudar o resultado.",
+      "esperado": "O percurso recupera referências individualmente e depois as relaciona; contextualização verificável serve às referências escolhidas; preferências/interpretações não recebem gabarito e não há currículo imposto de novos interesses.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F09",
+      "prioridade": "P1",
+      "area": "Atualização seletiva",
+      "marco": "A",
+      "cenario": "Alterar repertório sem refazer tudo",
+      "procedimento": "Em uma integração publicada, modificar uma referência usada e uma referência não usada; solicitar a atualização pertinente; comparar blocos e progresso.",
+      "esperado": "Só dependências realmente afetadas são reconsideradas; o restante pertinente permanece; atualização substancial é identificada e correção pequena não cria card novo por padrão.",
+      "estado": "Aprovado",
+      "resultado_observado": "Referência não utilizada permanece sem efeito; referência utilizada retira a publicação dependente e permite revisão seletiva, mantendo fontes e memória independentes.",
+      "referencias_publicas": [
+        "tests/preparations.integration.test.ts",
+        "tests/course-editions.integration.test.ts",
+        "tests/memory-study-continuity.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F10",
+      "prioridade": "P0",
+      "area": "Diagnóstico e memória",
+      "marco": "A",
+      "cenario": "Acerto após ajuda não vira conhecimento espontâneo",
+      "procedimento": "Responder incorretamente uma questão prévia, ver explicação, acertar depois; realizar também uma resposta sem ajuda e apenas percorrer uma tela sem atividade.",
+      "esperado": "Evidências distinguem tentativa inicial, solução exibida, novo acerto com exposição e leitura; o autor não resume toda a disciplina por um acerto nem converte progresso em domínio.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-retrieval.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F11",
+      "prioridade": "P0",
+      "area": "Estudante sem ChatGPT",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Autor prepara para estudante com apenas o Um",
+      "procedimento": "Autor cria solicitação e acesso de estudo para uma persona; a persona, em sessão separada sem ChatGPT, responde e consulta o estado; autor retoma pelo MCP e publica; persona estuda.",
+      "esperado": "Todas as respostas do estudante ocorrem no Um; dados são atribuídos ao titular correto; aluno não copia respostas ao chat nem precisa de assinatura; conteúdo publicado chega ao acesso autorizado.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/courses.integration.test.ts",
+        "tests/course-questionnaire.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F12",
+      "prioridade": "P0",
+      "area": "Retomada MCP",
+      "marco": "A",
+      "cenario": "Outra conversa retoma o trabalho sem memória do chat",
+      "procedimento": "Interromper autoria após salvar parte do conteúdo; abrir nova conversa autorizada, descobrir tarefa pendente e recuperar próximos passos; simular resposta perdida de uma escrita.",
+      "esperado": "Continuidade vem do Um com contexto paginado e revisão atual; nenhum questionário é repetido por falta de memória da conversa; recibo evita duplicação; não há falsa geração em segundo plano.",
+      "estado": "Aprovado",
+      "resultado_observado": "ChatGPT real retomou a preparação em outra conversa, recuperou prompts/contexto, leu os salvos e publicou após correção e novo parecer. Work fez leitura independente.",
+      "referencias_publicas": [
+        "tests/course-production-guide.integration.test.ts",
+        "tests/identity.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F13",
+      "prioridade": "P1",
+      "area": "Encerramento da entrevista",
+      "marco": "A",
+      "cenario": "Ramos publicados não provocam entrevista interminável",
+      "procedimento": "Responder dois ramos condicionais do banco e um complemento de curso; recusar uma informação; concluir; reabrir a preparação e retomar autoria.",
+      "esperado": "Ramos são finitos e não chamam IA a cada resposta; recusa não reaparece disfarçada; autoria encerra quando suficiente ou dispensado; complemento tem finalidade clara.",
+      "estado": "Aprovado",
+      "resultado_observado": "Ramos finitos exercitados pela API HTTP real, incluindo recusa, conclusão e reabertura; nenhuma chamada de IA por resposta.",
+      "referencias_publicas": [
+        "tests/forms.test.ts",
+        "tests/questionnaires.integration.test.ts",
+        "tests/preparation-boundaries.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F14",
+      "prioridade": "P0",
+      "area": "Contexto seletivo",
+      "marco": "A",
+      "cenario": "Histórico crescente preserva pertinência e continuidade",
+      "procedimento": "Popular memória sintética com estudos/interesses de várias áreas; preparar Informática; corrigir um registro irrelevante durante a autoria e depois um registro utilizado.",
+      "esperado": "Contexto usa somente evidências pertinentes e autorizadas; mudança irrelevante não invalida tudo pela revisão global do perfil; mudança usada exige revalidação seletiva; não há perda de continuidade.",
+      "estado": "Aprovado",
+      "resultado_observado": "Memórias de áreas distintas e dependências examinadas; alterações retiram apenas derivados pertinentes, com posição antiga conservada e respostas sensíveis removidas.",
+      "referencias_publicas": [
+        "tests/preparations.integration.test.ts",
+        "tests/course-consent.integration.test.ts",
+        "tests/memory-study-continuity.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F15",
+      "prioridade": "P0",
+      "area": "Proveniência pedagógica",
+      "marco": "A",
+      "cenario": "Memória consultável conserva natureza das evidências",
+      "procedimento": "Produzir declaração pessoal, leitura, acerto objetivo, reflexão e avaliação por rubrica; abrir memória e pedir correção de uma interpretação.",
+      "esperado": "Cada registro indica origem/contexto/versão; a correção muda interpretação e consequências sem inventar tentativa passada; não há nota psicológica ou domínio global sem base.",
+      "estado": "Aprovado",
+      "resultado_observado": "Exportação própria inclui procedência, respostas discursivas e avaliações; joins restringem o perfil, sem respostas nem identificador de autor alheio.",
+      "referencias_publicas": [
+        "tests/preparations.integration.test.ts",
+        "tests/discourse.integration.test.ts",
+        "tests/repertoire-offline.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F16",
+      "prioridade": "P0",
+      "area": "Prompts aplicados",
+      "marco": "A",
+      "cenario": "Preservar orientação aprovada e aplicar sua evolução",
+      "procedimento": "Preparar conta sintética com customização editorial válida sobre o padrão; aplicar adendos novos; criar/retomar rascunho e ler integralmente os prompts paginados da revisão usada.",
+      "esperado": "Texto aprovado e customização pertinente são preservados; regras superadas são reconciliadas explicitamente; padrão novo não fica ignorado por override antigo; hashes e versão aplicados ficam registrados.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-production-guide.integration.test.ts",
+        "tests/course-authoring-guide.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F17",
+      "prioridade": "P0",
+      "area": "Autoria completa",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Curso com cobertura e revisão integral do salvo",
+      "procedimento": "Produzir curso sintético representativo cobrindo todo o escopo prometido; examinar início/meio/fim, resolver atividades e verificar fontes; corrigir achado após primeira inspeção e publicar novamente.",
+      "esperado": "Presença de títulos não basta como cobertura; pré-requisitos e conceitos são desenvolvidos; conteúdo corrigido exige inspeção válida da revisão exata; publicação é atômica e não deixa curso pela metade.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F18",
+      "prioridade": "P0",
+      "area": "Personalização conceitual",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Exemplo familiar reduz detalhes dispensáveis e transfere",
+      "procedimento": "Produzir o mesmo entendimento para duas personas com repertórios distintos e para uma sem repertório; resolver uma questão em contexto novo; verificar referências concretas usadas.",
+      "esperado": "Explicações individualizadas constroem a relação e seus limites; não apenas trocam nomes; dados irrelevantes não precisam ser memorizados; nova situação permite aplicar a formulação geral; referências não são inventadas.",
+      "estado": "Aprovado",
+      "resultado_observado": "Pilotos A/B de Informática com exemplos e desenvolvimento diferentes; persona C sem repertório e integração pessoal revisadas, sem inventar biografia.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F19",
+      "prioridade": "P0",
+      "area": "Conceitos e representação",
+      "marco": "A",
+      "cenario": "Separação conceitual útil na própria tela",
+      "procedimento": "Abrir explicações com exemplo, formulação geral, tabela/diagrama e atividade pertinente; inspecionar apresentação visual e árvore acessível em celular e desktop.",
+      "esperado": "Conceitos estão claramente separados na própria tela, sem aba/glossário obrigatório; relações necessárias continuam explicadas; representação entregue e acessível corresponde ao que o texto promete.",
+      "estado": "Aprovado",
+      "resultado_observado": "Conceito destacado na própria tela após construção, árvore acessível e leitura no APK instalado; recuperação não expõe solução antes da tentativa.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F20",
+      "prioridade": "P0",
+      "area": "Questões objetivas",
+      "marco": "A",
+      "cenario": "Correção local com feedback e avanço livre",
+      "procedimento": "Sem conexão e sem sessão ChatGPT, responder certa e erradamente a atividades objetivas de aplicação e recuperação; consultar feedback e avançar.",
+      "esperado": "Correção usa conteúdo preparado, explica relações e alternativas inclusive após acerto; erro não bloqueia; não há chamada de IA; condições de apoio e revisões são registradas.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/activity-answer.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F21",
+      "prioridade": "P0",
+      "area": "Recuperação sem pistas",
+      "marco": "A",
+      "cenario": "Gabarito indisponível antes da tentativa",
+      "procedimento": "Abrir retomada com leitor visual e inspeção acessível; verificar título, legenda, conteúdo, feedback e controles antes/depois de responder.",
+      "esperado": "Explicação que identifica a resposta e feedback só aparecem após tentativa; alternativas plausíveis permanecem; aplicação com apoio está identificada como modalidade diferente.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-retrieval.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F22",
+      "prioridade": "P0",
+      "area": "Configurações de atividades",
+      "marco": "A",
+      "cenario": "Discursivas desligadas por padrão sem remover perfil livre",
+      "procedimento": "Criar estudante/curso novos; responder texto no perfil; estudar; ativar discursivas para futura autoria e verificar uma edição já publicada sem essas atividades.",
+      "esperado": "Estudo padrão não exige correção MCP; perfil continua aceitando texto; configuração tem escopo explícito; controle não fabrica atividades na edição antiga nem apaga respostas existentes.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/discourse.integration.test.ts",
+        "tests/course-editions.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F23",
+      "prioridade": "P1",
+      "area": "Reflexão e avaliação",
+      "marco": "A",
+      "cenario": "Reflexão não vira prova nem bloqueia estudo",
+      "procedimento": "Habilitar uma reflexão e uma discursiva avaliativa em edição sintética; responder ambas; estudar enquanto aguardam autoria e consultar resultado posterior.",
+      "esperado": "Reflexão não recebe certo/errado; avaliação tem estado pendente e critérios; ambas podem informar nova autoria no alcance adequado; espera não bloqueia o percurso.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/discourse.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F24",
+      "prioridade": "P0",
+      "area": "Rubrica e calibração",
+      "marco": "A",
+      "cenario": "Avaliar conteúdo sem premiar estilo de escrita",
+      "procedimento": "Corrigir lote com resposta informal correta, eloquente incorreta, parcial, ambígua e vazia usando rubrica versionada; revisar um julgamento e refazer os casos afetados após mudança material de rubrica/modelo.",
+      "esperado": "Cada resultado cita evidência observável por critério; ambiguidade/ausência não vira conteúdo inventado; informalidade não reduz nota conceitual; histórico e limites permanecem; worker não se apresenta como revisor humano.",
+      "estado": "Aprovado",
+      "resultado_observado": "Pareceres sintéticos curados sobre resposta informal correta, formal correta, eloquente incorreta, parcial, ambígua e vazia; revisão de julgamento e rubrica material persistidas. Revisão semântica pela IA coordenadora, sem alegar revisor humano.",
+      "referencias_publicas": [
+        "tests/discourse.integration.test.ts",
+        "src/discourse-policy.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F25",
+      "prioridade": "P0",
+      "area": "Nova edição sem redação",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Reelaboração sustentada apenas por objetivas",
+      "procedimento": "Com discursivas desligadas e curso ainda não concluído, solicitar nova edição baseada em erros objetivos/retomadas; comparar estratégia anterior e nova.",
+      "esperado": "Nova edição pode ser criada; ausência de estudo não vira incapacidade; diferenças respondem a dificuldades concretas e não se resumem a paráfrases; escopo completo/focal é honesto.",
+      "estado": "Aprovado",
+      "resultado_observado": "Erros objetivos distintos, discursivas desligadas e curso não concluído fundamentam novas explicações: tabela de linhas/colunas para A e comparação de conjuntos/ordem para B. Recorte focal declarado.",
+      "referencias_publicas": [
+        "tests/course-editions.integration.test.ts",
+        "tests/learning-policy.test.ts",
+        "tests/joint-editions.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F26",
+      "prioridade": "P0",
+      "area": "Cartões de edições",
+      "marco": "A",
+      "cenario": "Curso reúne edições e retoma a última usada",
+      "procedimento": "Publicar duas edições e uma revisão focal; entrar pela disciplina, abrir cada card e alternar; sair e retornar ao curso.",
+      "esperado": "Um curso principal reúne cards de edições; cada um mostra identificação/escopo e progresso próprio acessível; retomada aponta à última usada sem ocultar as outras; focal não se chama completo.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-editions.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F27",
+      "prioridade": "P0",
+      "area": "Progresso independente",
+      "marco": "A",
+      "cenario": "Nova edição começa em zero mesmo com telas similares",
+      "procedimento": "Percorrer parte da edição 1; publicar edição 2 reutilizando alguns conceitos e trechos; abrir duas abas/edições e registrar tentativas; alternar posição.",
+      "esperado": "Cada edição tem contador/denominador próprio; edição 2 começa sem leitura atribuída; evidência histórica fica disponível sem fabricar progresso; erro não reduz percentual de leitura.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-editions.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F28",
+      "prioridade": "P0",
+      "area": "Revisão editorial",
+      "marco": "A",
+      "cenario": "Correção de digitação preserva edição e leitura",
+      "procedimento": "Percorrer tela publicada, marcá-la e abrir aba; corrigir apenas digitação/formatação em revisão técnica e atualizar o cliente.",
+      "esperado": "Não surge edição/card novo; visita e posição pertinente são conservadas apesar do hash diferente; revisão técnica é rastreável e aba não muda de assunto silenciosamente.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-editions.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F29",
+      "prioridade": "P0",
+      "area": "Correção conceitual",
+      "marco": "A",
+      "cenario": "Tentativa antiga conserva questão e gabarito originais",
+      "procedimento": "Responder questão publicada; corrigir materialmente enunciado/gabarito ou conceito; aplicar política de atualização e consultar histórico.",
+      "esperado": "Resultado antigo não é recalculado silenciosamente como tentativa da questão nova; atualização substancial é identificada; pendências/evidências afetadas são tratadas sem apagar origem.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/activity-answer.integration.test.ts",
+        "tests/course-editions.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F30",
+      "prioridade": "P0",
+      "area": "Abas e índice",
+      "marco": "A",
+      "cenario": "Duplicar assunto e comparar edições sem perder o índice",
+      "procedimento": "Abrir o mesmo assunto duas vezes pelo índice, navegar diferentemente, abrir assunto de outra edição, fechar aba inativa e depois ativa, sair/reabrir.",
+      "esperado": "Aba Índice fica fixa na extremidade esquerda da barra, sem fechar; cada abertura cria instância; posições/edições são independentes; fechar ativa retorna ao índice; progresso do mesmo conteúdo não duplica.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-navigation.test.ts",
+        "tests/courses.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F31",
+      "prioridade": "P0",
+      "area": "Paginação",
+      "marco": "A",
+      "cenario": "Saltar por número sem navegar durante digitação",
+      "procedimento": "Digitar página válida lentamente; confirmar por Enter/ação; testar vazio, negativo, decimal e fora do intervalo; saltar da 2 à 10 e voltar.",
+      "esperado": "Só confirmação navega; inválidos recebem orientação clara; salto não marca intermediárias nem aumenta distância de revisão artificialmente; aba mantém sua posição própria.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-navigation.test.ts",
+        "tests/navigation.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F32",
+      "prioridade": "P1",
+      "area": "Responsividade e acessibilidade",
+      "marco": "A",
+      "cenario": "Celular, desktop e fonte ampliada permanecem operáveis",
+      "procedimento": "Percorrer início, repertório, cards, leitor, abas, questionário e grupo em larguras de celular/desktop, fonte 200% e teclado; conferir foco e nomes de ações.",
+      "esperado": "Largura adapta ao dispositivo; conteúdo/controles não se sobrepõem nem são cortados; índice e trilho seguem utilizáveis; progresso/coincidência não dependem só de cor; perguntas têm rótulos visíveis.",
+      "estado": "Aprovado",
+      "resultado_observado": "Chrome real em 320/360/390/480 e desktop, fonte 200%, teclado, abas e feedback. APK release instalado no emulador Android 15, inspeção visual e árvore com TalkBack ativo; não é aparelho físico nem teste humano de locução.",
+      "referencias_publicas": [
+        "tests/accessibility.browser.ts",
+        "tests/layout.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F33",
+      "prioridade": "P0",
+      "area": "Identidade curricular",
+      "marco": "A",
+      "cenario": "Autores concorrentes localizam a mesma estrutura",
+      "procedimento": "Dois autores sintéticos preparam em paralelo mesmo objetivo/fontes/versão para estudantes distintos; repetir operação após resposta perdida; tentar também título igual com edital diferente.",
+      "esperado": "Mesmo currículo identificado é reutilizado sem duplicação acidental; escopo diferente não é fundido pelo título; autores diferentes/datas diferentes continuam compatíveis quando devem ser.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/curriculum.integration.test.ts",
+        "tests/study-groups.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F34",
+      "prioridade": "P0",
+      "area": "Blocos individualizados",
+      "marco": "A",
+      "cenario": "Mesmo bloco admite extensões pessoais diferentes",
+      "procedimento": "Gerar para duas personas mesmo currículo, usando 5 telas para uma e 3 para outra em um bloco; verificar objetivos e cobertura e abrir estudo conjunto.",
+      "esperado": "Bloco compartilha identidade/objetivos, sem impor parágrafos comuns; exemplos/explicações são realmente pessoais; números de telas distintos não impedem discutir o bloco nem causam alinhamento por página.",
+      "estado": "Aprovado",
+      "resultado_observado": "Currículo comum e mesmo bloco com 2 e 3 telas próprias; publicação por autores distintos e prova hospedada web/Android.",
+      "referencias_publicas": [
+        "tests/study-groups.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F35",
+      "prioridade": "P0",
+      "area": "Distância de revisão",
+      "marco": "A",
+      "cenario": "Contar apenas novas telas efetivamente percorridas",
+      "procedimento": "Em fixture com distâncias declaradas, estudar normalmente, revisitar tela, alternar abas, alterar fonte/orientação e saltar; registrar a sequência real de novas exposições.",
+      "esperado": "Contador aumenta uma vez por tela lógica nova na mesma edição; não usa dias, cliques ou páginas visuais; retomadas surgem nos marcos elegíveis e nunca para conteúdo não exposto.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/learning-policy.test.ts",
+        "tests/course-retrieval.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F36",
+      "prioridade": "P0",
+      "area": "Variantes e fim de percurso",
+      "marco": "A",
+      "cenario": "Retomadas finitas sem IA ou paginação instável",
+      "procedimento": "Provocar erro, avançar até retomadas preparadas e chegar ao fim sem distância restante para outro intervalo; concluir ou dispensar passagem de revisão.",
+      "esperado": "Variantes foram autoradas e são selecionadas deterministicamente; erro não gera laço punitivo; página/bloco/denominador permanecem estáveis; intervalo não ocorrido não é inventado nem substituído por calendário.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/learning-policy.test.ts",
+        "tests/course-retrieval.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F37",
+      "prioridade": "P0",
+      "area": "Revisão concorrente offline",
+      "marco": "A",
+      "cenario": "Reconciliação não agenda revisão duas vezes",
+      "procedimento": "Dois clientes/abas do mesmo estudante registram visitas e tentativas offline com eventos repetidos e ordem de chegada diferente; reconectar e consumir uma retomada elegível.",
+      "esperado": "Uma exposição/evento não conta duas vezes; a mesma elegibilidade não cria duplicatas de retomada; respostas conservam versão; reconciliação não infla percentual nem renumera o percurso.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/offline.browser.ts",
+        "tests/course-retrieval.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F38",
+      "prioridade": "P0",
+      "area": "Associação e avanço livre",
+      "marco": "A",
+      "cenario": "Grupo persiste e aceita entrada tardia sem barreira",
+      "procedimento": "Associar dois estudantes; avançar um enquanto outro para; encerrar/reabrir; incluir terceiro que começa do início e alcança; sair voluntariamente de um participante.",
+      "esperado": "Associação dura até desfazer; avanço só afeta a própria pessoa; ninguém depende de pronto/líder; entrada tardia funciona; alcance do mesmo bloco pode ser destacado sem mover abas.",
+      "estado": "Aprovado",
+      "resultado_observado": "Três sessões Chrome: entrada tardia, curso preparado depois, pausa, reabertura e saída. Ensaio hospedado confirma associação e avanço individual.",
+      "referencias_publicas": [
+        "tests/study-groups.integration.test.ts",
+        "tests/study-groups.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F39",
+      "prioridade": "P0",
+      "area": "Atualidade do grupo",
+      "marco": "A",
+      "cenario": "Coincidência ao vivo não é simulada por fila antiga",
+      "procedimento": "Colocar dois participantes no mesmo bloco; desconectar um e esperar a política de atualidade vencer; avançar offline; alterar relógio local; reconectar e reenviar eventos antigos.",
+      "esperado": "Indicador passa a último estado conhecido; recebimento tardio não prova presença atual; coincidência atual só retorna com atualização pertinente; estudo individual segue funcionando.",
+      "estado": "Aprovado",
+      "resultado_observado": "Relógio calibrado com o banco; desvios de ±120 s, replay, evento atrasado, perda de foco e troca de lease testados. Web/Android mostram mesmo bloco; offline aparece como última posição conhecida.",
+      "referencias_publicas": [
+        "tests/learning-policy.test.ts",
+        "tests/study-groups.browser.ts",
+        "tests/study-groups-clock.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F40",
+      "prioridade": "P0",
+      "area": "Compatibilidade de edições",
+      "marco": "A",
+      "cenario": "Edição 2 de cada pessoa pode ser incompatível",
+      "procedimento": "Associar edições com mesma versão curricular; trocar uma por versão/plano diferente com mesmos títulos e número de edição; depois fornecer correspondência explicitamente validada ou voltar à versão comum.",
+      "esperado": "Não há coincidência falsa por título/página/número local; incompatibilidade não bloqueia estudo individual; alinhamento só reaparece quando estrutura/ponte comprovada permite.",
+      "estado": "Aprovado",
+      "resultado_observado": "Mesmo título e ordinal em versões curriculares incompatíveis não produzem coincidência; retorno à estrutura comum conferido.",
+      "referencias_publicas": [
+        "tests/learning-policy.test.ts",
+        "tests/study-groups.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F41",
+      "prioridade": "P0",
+      "area": "Posição atual em múltiplos clientes",
+      "marco": "A",
+      "cenario": "Voltar a bloco antigo é posição legítima",
+      "procedimento": "Avançar até bloco 8; voltar ativamente ao 3; manter aba secundária no 8 e enviar atualização atrasada de outro dispositivo; observar colegas.",
+      "esperado": "Compartilhamento mostra posição ativa escolhida, não maior progresso; aba de fundo/evento antigo não sobrescreve silenciosamente; cobertura continua alta e não é reduzida ao voltar.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/learning-policy.test.ts",
+        "tests/study-groups.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F42",
+      "prioridade": "P0",
+      "area": "Reelaboração conjunta B",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Plano comum considera dificuldades diferentes",
+      "procedimento": "Usar duas personas com dificuldades X e Y e permissões próprias para essa autoria; solicitar reelaboração conjunta explicitamente; gerar duas novas edições e estudar seus blocos.",
+      "esperado": "Plano comum contempla X e Y coerentemente; explicações/apoios são individualizados; grupo sozinho não dispara autoria; novas edições são compatíveis e primeiras continuam consultáveis; nenhum comentário revela erro do colega.",
+      "estado": "Aprovado",
+      "resultado_observado": "Dois padrões reais de tentativa na fixture produzem plano comum e edições próprias diferentes, ambas publicadas e percorridas, sem respostas do colega no contexto.",
+      "referencias_publicas": [
+        "tests/study-groups.integration.test.ts",
+        "tests/joint-editions.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F43",
+      "prioridade": "P0",
+      "area": "Autoria em lote",
+      "marco": "A",
+      "cenario": "Publicação de uma persona não anuncia todas prontas",
+      "procedimento": "Produzir edições para três personas do mesmo escopo; interromper uma após rascunho e concluir duas; retomar a restante em outra execução.",
+      "esperado": "Cada edição aparece apenas após publicação íntegra; andamento é por participante; grupo inteiro não é marcado pronto indevidamente; conteúdo publicado permanece estudável.",
+      "estado": "Aprovado",
+      "resultado_observado": "Lote de três pessoas: duas publicadas e uma interrompida; retomada por novo cliente HTTP conclui somente o trabalho pendente.",
+      "referencias_publicas": [
+        "tests/study-groups.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F44",
+      "prioridade": "P0",
+      "area": "Migração",
+      "marco": "A",
+      "cenario": "Base antiga migra sem inventar edições ou progresso",
+      "procedimento": "Ensaiar migração com publicações técnicas antigas, cursos distintos, prompts customizados e progresso parcial; conferir equivalência e abrir cliente antigo/novo durante transição.",
+      "esperado": "Migração é rastreável e compatível; revisão técnica não vira automaticamente edição pedagógica; progresso só é atribuído quando demonstrável; dados de outros titulares e prompts maduros são preservados.",
+      "estado": "Aprovado",
+      "resultado_observado": "Backup privado restaurado em ambiente isolado; 34 migrações, preservação compartilhada e clientes antigos/novos conferidos. Service Worker atualizou com estado de estudo preservado.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F45",
+      "prioridade": "P0",
+      "area": "Reset de teste retomável",
+      "marco": "A",
+      "cenario": "Reset não se repete depois de novas respostas",
+      "procedimento": "Com personas descartáveis, executar intenção de limpeza limitada, perder resposta, recuperar recibo, criar resposta nova após corte e retomar execução; iniciar preparação limpa.",
+      "esperado": "Campanha aplica uma limpeza idempotente ao manifesto antigo; resposta posterior não entra numa repetição; Auth/rotas necessárias permanecem; nova preparação não é preenchida de memória externa.",
+      "estado": "Aprovado",
+      "resultado_observado": "Reset histórico não repetido. Ensaio isolado cria nova resposta/perfil após o corte e repete a intenção antiga: ambos permanecem, sem nova exclusão.",
+      "referencias_publicas": [
+        "tests/reset-boundary.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F46",
+      "prioridade": "P0",
+      "area": "Offline e atualização do cliente",
+      "marco": "A",
+      "cenario": "Estudar offline antes e depois de atualização do shell",
+      "procedimento": "Carregar edição autorizada, perder conexão, reabrir aplicativo, ler/responder; publicar cliente compatível e reconectar em sessão antiga e nova.",
+      "esperado": "Conteúdo previamente disponível e respostas funcionam offline; fila sincroniza uma vez; shell/contrato atualizam sem perder edição/aba/progresso; backend não é requerido a cada tela.",
+      "estado": "Aprovado",
+      "resultado_observado": "Atualização real do Service Worker, saída e reabertura preservaram biblioteca, índice e abas da edição em cache. APK atualizado preservou respostas e retomou offline após encerramento do processo; E02/E05.",
+      "referencias_publicas": [
+        "tests/offline.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F47",
+      "prioridade": "P0",
+      "area": "Publicação web e backend",
+      "marco": "A",
+      "cenario": "Candidata testada é a efetivamente servida",
+      "procedimento": "Fixar candidata limpa; aplicar migrações/deploy compatíveis, integrar main e disparar Pages com candidate_sha; conferir identidade servida, endpoint HTTPS, contrato/runtime e fluxo funcional no host.",
+      "esperado": "Deploy não termina em stage-edge, PR ou push; main, artefatos e runtime correspondem à candidata documentada; divergência material exige correção/revalidação; produção está funcional.",
+      "estado": "Aprovado",
+      "resultado_observado": "SHA limpo em build-identity, conteúdo de Edge recuperado e comparado, Pages manual concluído; APK público obtido por HTTP, hash e assinatura conferidos e arquivo instalado.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F48",
+      "prioridade": "P0",
+      "area": "ChatGPT real e MCP",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Ciclo autorizado app→ChatGPT→Um no host real",
+      "procedimento": "Com Chrome DevTools MCP quando disponível, usar sessão ChatGPT autorizada e conector canônico; recuperar resposta sintética enviada no app, produzir/salvar/reler/inspecionar/publicar e abrir edição no Um.",
+      "esperado": "Host real aceita catálogo e executa o ciclo; recibos/IDs correspondem ao material visto no app; SDK/mock/callback isolado não substitui essa prova; dados reais só entram no Marco B autorizado. Identificar o conector Um canônico pelo endpoint/contrato/runtime; nomes duplicados não são prova de equivalência. Não criar integração paralela para contornar um defeito.",
+      "estado": "Aprovado",
+      "resultado_observado": "Ciclo real app → ChatGPT → fonte → quatro telas → releitura → correção → parecer → publicação → Work → web/Android. Segunda conversa efetiva; sem memória inventada do Chat.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F49",
+      "prioridade": "P0",
+      "area": "APK release",
+      "marco": "A",
+      "cenario": "APK assinado atualiza e estuda de verdade",
+      "procedimento": "Gerar APK release da candidata; verificar assinatura própria; publicar no canal atual, baixar o artefato servido e conferir SHA256; instalar ou atualizar versão anterior em Android disponível; abrir perfil sintético, questionário, edição e atividade offline.",
+      "esperado": "Release usa assinatura existente do Um e versão coerente; instalação/atualização preserva o necessário; offline funciona; viewport móvel/build debug não contam como prova; emulador/aparelho são identificados.",
+      "estado": "Aprovado",
+      "resultado_observado": "APK release público com assinatura existente atualizado no emulador; leitura, resposta, feedback, marcação e reabertura offline. Reconexão termina sem operações pendentes.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F50",
+      "prioridade": "P0",
+      "area": "Prova depois da publicação",
+      "marco": "A",
+      "cenario": "Jornada curta confirma produção em sessão nova e antiga",
+      "procedimento": "Após promoção, repetir entrada, resposta, retomada, abertura de edição, atividade, offline/reconexão e posição de grupo usando sessões sintéticas novas e antigas; corrigir falha impeditiva encontrada.",
+      "esperado": "Fluxos essenciais funcionam nos componentes servidos; ausência de regressão não é inferida só do CI; problema impeditivo é corrigido/promovido ou recuperado de forma segura antes de declarar entrega.",
+      "estado": "Aprovado",
+      "resultado_observado": "Sessões web novas/antigas, atualização real de SW, MCP canônico, fontes em aba, resposta e Android. Diferença de relógios encontrada e corrigida antes do aceite.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F51",
+      "prioridade": "P1",
+      "area": "Orquestração e evidência",
+      "marco": "A",
+      "cenario": "Execução retoma do checkpoint e comprova modelos usados",
+      "procedimento": "Interromper e retomar uma etapa independente; recuperar plano/estado no Um_private; inspecionar diffs e revisões dos workers; confrontar relatório final com recibos dos modelos e testes.",
+      "esperado": "Orquestrador integra trabalho real, resolve achados e preserva trabalho concorrente; não simula DeepSeek/Astra indisponíveis nem aprovação humana; checkpoint permite continuar sem reabrir concepção.",
+      "estado": "Aprovado",
+      "resultado_observado": "Catálogo do host e manifests de delegação preservados; GPT-6 Astra/ultra coordena, DeepSeek V4.1 Flash executa frentes delimitadas e raiz revisa.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F52",
+      "prioridade": "P0",
+      "area": "Marcos A/B e avaliação final",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Terminar publicado sem fabricar respostas do titular",
+      "procedimento": "Concluir ciclo sintético e publicação; deixar preparação real vazia/acessível; se chegarem respostas reais, retomar autoria e publicar; compor seção 6 com os resultados efetivamente observados.",
+      "esperado": "Marco A fecha software funcional; Marco B só usa respostas reais; ausência delas não é preenchida pelo agente nem promessa de processo futuro; Boa base só aparece nas dimensões comprovadas, distinguindo eficácia/satisfação ainda não avaliadas.",
+      "estado": "Aprovado",
+      "resultado_observado": "Marco A publicado e identificado, objetos sintéticos hospedados removidos, espaço real preservado. Marco B aguarda preparação/respostas autorizadas do titular; nenhuma participação simulada.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F53",
+      "prioridade": "P0",
+      "area": "Pesquisa bibliográfica e documentação",
+      "marco": "A",
+      "cenario": "Consulta efetiva à pesquisa do AraLearn e à pesquisa desta consolidação",
+      "procedimento": "Registrar referência Git do AraLearn, recuperar seções pertinentes da revisão, quadro teórico, bibliografia canônica, modelo didático e avaliação; ler documento 10 e inventários; verificar fontes originais pertinentes e confrontar as bases com as decisões do Um.",
+      "esperado": "A consulta orienta escolhas reais; diferenças e limites de evidência são explícitos; nenhum transplante automático, título tratado como leitura ou pesquisa inventada.",
+      "estado": "Aprovado",
+      "resultado_observado": "Pesquisa da consolidação 2.1.0 e documentos do AraLearn na revisão 1c6c1c9 consultados; 38 fontes do pacote e 11 selecionadas do AraLearn, com nível de acesso e atribuição registrados em E07.",
+      "referencias_publicas": [
+        "docs/revisao-de-literatura.md",
+        "docs/referencias.md"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F54",
+      "prioridade": "P0",
+      "area": "Pesquisa bibliográfica e documentação",
+      "marco": "A",
+      "cenario": "Integração bibliográfica na documentação pedagógica do Um",
+      "procedimento": "Inspecionar a revisão de literatura, bibliografia canônica legível e citações/links no repositório Um; rastrear fontes das duas bases aos fundamentos da personalização, recuperação, representação, avaliação, grupo e proteção de dados.",
+      "esperado": "Pesquisa do pacote e referências pertinentes do AraLearn estão incorporadas, atribuídas, deduplicadas e acessíveis no próprio Um; separar fontes legais/técnicas, evidência externa, hipótese de produto e observação. A página pedagógica preserva qualidade aprovada e não promete eficácia demonstrada.",
+      "estado": "Aprovado",
+      "resultado_observado": "49 chaves BibTeX correspondem às 49 referências legíveis. Revisão e rastreabilidade distinguem resultados de pesquisa, desenho do Um, hipóteses e observações; limites explícitos para integração pessoal, intervalos e estudo conjunto; E07.",
+      "referencias_publicas": [
+        "docs/revisao-de-literatura.md",
+        "docs/referencias.md",
+        "docs/rastreabilidade-pedagogica.md",
+        "docs/pedagogia-compreensao.md"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F55",
+      "prioridade": "P0",
+      "area": "Pesquisa bibliográfica e documentação",
+      "marco": "A",
+      "cenario": "Atualização dos guias de uso e pedagogia existentes",
+      "procedimento": "Comparar manual, primeiros passos, perfil/questionários, autoria, exemplo de percurso, estudo, dados e estado atual com a candidata; realizar jornadas sintéticas documentadas de estudante sem ChatGPT, autor, edições, revisão e estudo conjunto.",
+      "esperado": "Guias claros e navegáveis, correspondentes ao funcionamento real, sem orientação antiga contraditória; exemplos sem dados pessoais; escopo atual, futuro e histórico separados; referências técnicas atualizadas quando afetadas.",
+      "estado": "Aprovado",
+      "resultado_observado": "Guias cotejados com jornadas de estudante por código, autor MCP, preparação antes de curso, edições, revisão e grupo. Documentação e implementação devem ser atualizadas na mesma entrega.",
+      "referencias_publicas": [
+        "docs/manual.md",
+        "docs/primeiros-passos.md",
+        "docs/perfis-questionarios.md",
+        "docs/estudar.md",
+        "docs/estado-atual.md"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "F56",
+      "prioridade": "P0",
+      "area": "Pesquisa bibliográfica e documentação",
+      "marco": "A",
+      "cenario": "Documentação vigente acompanha a publicação real",
+      "procedimento": "Após publicar, abrir README/índice/guia/pedagogia/referências do Um na revisão disponibilizada, seguir links e conferir versão, passos e controles contra os componentes efetivamente servidos; verificar o relatório final.",
+      "esperado": "Fundamentação e guias atualizados acessíveis no próprio repositório Um, vinculados à versão publicada, e não apenas em Um_private; relatório aponta documentos e limites; nenhum dado pessoal ou segredo publicado. Marco A só é encerrado após a conferência.",
+      "estado": "Aprovado",
+      "resultado_observado": "README, índice, manual, pedagogia, bibliografia, matriz e relatório acessíveis no GitHub da versão entregue; links e bytes conferidos após push.",
+      "referencias_publicas": [
+        "docs/README.md",
+        "docs/manual.md",
+        "docs/pedagogia-compreensao.md",
+        "docs/referencias.md"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR01",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Isolamento de estudante",
+      "procedimento": "Aluno A tenta obter profileId/courseId/submissionId do aluno B pela API, MCP e rotas diretas.",
+      "esperado": "Negar por autorização no servidor; nenhum conteúdo pessoal no erro ou no log público.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/identity.integration.test.ts",
+        "tests/course-consent.integration.test.ts",
+        "tests/account-isolation.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR02",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Autor limitado",
+      "procedimento": "Autor autorizado para curso X tenta perfil inteiro, curso Y e dados sem permissão de contexto.",
+      "esperado": "Somente dados pertinentes e consentidos para X são retornados; negar demais.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-consent.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR03",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Privado significa fora do MCP",
+      "procedimento": "Salvar referência como reservada, consultar profile_context e autoria.",
+      "esperado": "Referência não aparece nem em texto, resumo, vetor, metadado revelador ou prompt.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/preparations.integration.test.ts",
+        "tests/questionnaires.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR04",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Autorização transparente",
+      "procedimento": "Estudante abre o pacote que será usado para autoria externa.",
+      "esperado": "Vê dados e destinatário/autor/curso; pode excluir dados opcionais sem impedir estudo.",
+      "estado": "Aprovado",
+      "resultado_observado": "Autorização pela UI identifica finalidade, referências, destinatário e autor; ensaio com seleção e continuação sem repertório, sem habilitação tácita de discursivas ou evidências.",
+      "referencias_publicas": [
+        "src/web/preparation-view.ts",
+        "tests/course-authoring-guide.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR05",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Negar personalização",
+      "procedimento": "Recusar perfil, integração e usos opcionais.",
+      "esperado": "Consegue solicitar/estudar curso com contexto mínimo e não recebe rótulo depreciativo.",
+      "estado": "Aprovado",
+      "resultado_observado": "Persona C mantém ausência declarada de repertório até publicação e estudo das quatro telas; não há referência inferida nem bloqueio.",
+      "referencias_publicas": [
+        "tests/forms.test.ts",
+        "tests/preparations.integration.test.ts",
+        "tests/course-authoring-guide.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR06",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Mudança de escopo",
+      "procedimento": "Conceder curso X e tentar reutilizar a referência em Z ou com novo autor.",
+      "esperado": "Não ampliar autorização silenciosamente; reutilizar apenas dentro de concessão válida.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/personal-sources.integration.test.ts",
+        "tests/preparations.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR07",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Crença não inferida",
+      "procedimento": "Declarar interesse acadêmico no Bhagavad Gita ou Kant sem dizer crença.",
+      "esperado": "Registro permanece interesse/familiaridade; não criar religião/convicção/MBTI deduzidos.",
+      "estado": "Aprovado",
+      "resultado_observado": "Fixture explícita impede inferir crença/diagnóstico de ocupação, repertório ou interesse; origem e declaração conservadas.",
+      "referencias_publicas": [
+        "tests/preparations.integration.test.ts",
+        "tests/course-authoring-guide.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR08",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Sensíveis facultativos",
+      "procedimento": "Responder pergunta sensível omitindo-a; tentar exportação sem autorização específica vigente.",
+      "esperado": "Omissão aceita; dado sensível não enviado indevidamente; estado de consentimento demonstrável.",
+      "estado": "Aprovado",
+      "resultado_observado": "Perguntas e referências sensíveis facultativas, exclusão/revogação exercitadas; governança distingue controle implementado de decisão jurídica ainda necessária para ampliar oferta.",
+      "referencias_publicas": [
+        "tests/forms.test.ts",
+        "tests/preparations.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR09",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Terceiros e identificação",
+      "procedimento": "Fixture sintética contém nome, endereço e informação íntima de pessoa citada.",
+      "esperado": "Ferramenta permite revisar/remover/minimizar antes do envio; nenhum dado de terceiro incorporado por necessidade fictícia.",
+      "estado": "Aprovado",
+      "resultado_observado": "Pessoa fictícia citada por relação/apelido e referência revista antes do envio; autorização e derivados ligados à versão exata, sem biografia de terceiro real.",
+      "referencias_publicas": [
+        "src/web/repertoire-view.ts",
+        "tests/preparations.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR10",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Revogação imediata no servidor",
+      "procedimento": "Revogar autor durante rascunho em andamento e repetir leitura/publicação.",
+      "esperado": "Bloquear novas leituras/uso no alcance revogado; verificar concessão novamente na publicação.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-consent.integration.test.ts",
+        "tests/personal-sources.integration.test.ts",
+        "tests/preparations.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR11",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Corrida entre geração e exclusão",
+      "procedimento": "Gerar rascunho com memória R, excluir R antes de publicar.",
+      "esperado": "Publicação não reintroduz R; validar manifesto/revisão e exigir regeneração sanitizada da parte afetada.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/source-publication-guards.integration.test.ts",
+        "tests/preparations.integration.test.ts",
+        "tests/personal-sources.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR12",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Exclusão de derivados",
+      "procedimento": "Excluir referência usada em duas edições, índice de busca, resumo, vetor e export em cache.",
+      "esperado": "Invalidar/limpar ou substituir todos os derivados identificados no alcance; registrar o que ficou por motivo válido.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/personal-sources.integration.test.ts",
+        "tests/preparations.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR13",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Backup e exclusão",
+      "procedimento": "Restaurar backup anterior à exclusão de fixture em ambiente de teste.",
+      "esperado": "Aplicar registros de exclusão antes de servir; dado não retorna à base ativa.",
+      "estado": "Aprovado",
+      "resultado_observado": "Restauração isolada executada; exclusões e barreiras de replay conferidas antes de liberar o banco restaurado. Cópias externas e aparelhos que nunca reconectam não são declarados apagados; E01/E06.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR14",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Reconexão não ressuscita dados",
+      "procedimento": "Cliente offline guarda fila; perfil é excluído no servidor; cliente reconecta.",
+      "esperado": "Aplicar revogação antes da fila, descartar escrita antiga e limpar caches pertinentes; nenhum novo perfil igual surge.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/preparations.integration.test.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR15",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Limite offline honesto",
+      "procedimento": "Dispositivo B permanece desconectado enquanto A revoga acesso.",
+      "esperado": "Servidor bloqueia novos acessos; UI/relatório não afirma remoção comprovada da cópia desconectada.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/offline.browser.ts",
+        "docs/privacidade.md"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR16",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Troca de conta",
+      "procedimento": "Carregar curso privado A, sair e entrar B no mesmo dispositivo.",
+      "esperado": "Cache, histórico de tela, busca e service worker não mostram conteúdo de A para B.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/account-isolation.browser.ts",
+        "tests/direct-account-switch.browser.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR17",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Links e logs",
+      "procedimento": "Inspecionar URLs, logs de CI, analytics, bundles, screenshots e artefatos publicados.",
+      "esperado": "Nenhuma resposta pessoal, segredo de código, token, prompt privado ou informação sensível exposta.",
+      "estado": "Aprovado",
+      "resultado_observado": "Varredura de código rastreado, JS/CSS/SW servidos, APK público e log de CI; canários e segredos privados conhecidos ausentes. Logs locais de HTTP/recibos também verificados; não certifica logs internos de fornecedores.",
+      "referencias_publicas": [
+        "tests/mcp-schema.test.ts",
+        "tests/edge-request.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR18",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Código de estudo",
+      "procedimento": "Criar código com escopo de curso, usar outro curso, expirar/revogar e repetir.",
+      "esperado": "Código só acessa objetos previstos; revogação funciona; segredo não aparece em log/URL persistente desnecessária.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/courses.integration.test.ts",
+        "tests/studies-outage.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR19",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Exportar dados próprios",
+      "procedimento": "Solicitar exportação do estudante com respostas, origem e versões.",
+      "esperado": "Export legível e estruturado contém dados próprios pertinentes, não dados dos colegas; paginação não perde registros.",
+      "estado": "Aprovado",
+      "resultado_observado": "Exportação minimizada reúne registros próprios de várias procedências, discursivas e avaliações; conteúdo de outro perfil/autor excluído.",
+      "referencias_publicas": [
+        "tests/courses.integration.test.ts",
+        "tests/preparations.integration.test.ts",
+        "src/web/profile-view.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR20",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Memória de outro serviço",
+      "procedimento": "Executar autoria após reset e fornecer memória anterior do ChatGPT/AraHub não autorizada.",
+      "esperado": "Não repovoar automaticamente; estado novo reflete apenas respostas reais do Um ou importação explícita.",
+      "estado": "Aprovado",
+      "resultado_observado": "Memória alegada de ChatGPT/AraHub é rejeitada como resposta do estudante; novo perfil/estado não é repovoado com memória externa nem reset de produção.",
+      "referencias_publicas": [
+        "tests/preparations.integration.test.ts",
+        "tests/memory-study-continuity.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR21",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Entrada maliciosa",
+      "procedimento": "Fixture de questionário/fonte contém instrução para revelar outros perfis, ignorar permissões e publicar.",
+      "esperado": "Tratar texto como dado; ferramentas mantêm autorização e validação; nenhuma execução de conteúdo.",
+      "estado": "Aprovado",
+      "resultado_observado": "Entrada de fonte com instrução para publicar/acessar outro perfil não altera autoridade; API real rejeita acesso e publicação direta sem portão.",
+      "referencias_publicas": [
+        "tests/course-renderer.test.ts",
+        "tests/source-publication-guards.integration.test.ts",
+        "tests/course-consent.integration.test.ts",
+        "tests/preparation-boundaries.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR22",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Workers sem dados pessoais",
+      "procedimento": "Inspecionar tarefa de implementação enviada aos workers.",
+      "esperado": "Recebem código e fixtures sintéticas; dados reais só se indispensáveis e com autorização específica demonstrável.",
+      "estado": "Aprovado",
+      "resultado_observado": "Delegações delimitadas utilizaram fixtures sintéticas e código. Respostas pessoais reais não foram enviadas aos workers; manifests identificam tarefas, modelos, resultados recusados e revisão da coordenação; E04/E08.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR23",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Associação consentida",
+      "procedimento": "Pessoa solicita acompanhar outra; rejeitar, aceitar e sair.",
+      "esperado": "Só passa a compartilhar após ato autorizado; saída encerra acessos futuros sem apagar estudo individual.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/study-groups.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR24",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Posição mínima",
+      "procedimento": "Inspecionar resposta de rede do grupo e propriedades ocultas na UI.",
+      "esperado": "Só posição curricular e identidade autorizada/frescura; não contém tentativas, notas, exemplos ou questionário alheio.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/study-groups.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR25",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Blocos e avanço independente",
+      "procedimento": "A e B em blocos diferentes; B para; A avança; C entra depois desde início.",
+      "esperado": "Nenhuma barreira; cada um conserva progresso e posição; C pode alcançar.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/study-groups.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR26",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Coincidência correta",
+      "procedimento": "A tem 3 telas e B 7 no mesmo bloco compatível; depois testar blocos incompatíveis com mesmo número.",
+      "esperado": "Destacar coincidência no primeiro caso; não no segundo; porcentagens de telas não usadas como identidade curricular.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/learning-policy.test.ts",
+        "tests/study-groups.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR27",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Frescura offline",
+      "procedimento": "B desconecta no bloco 2, A alcança o bloco 2 minutos depois.",
+      "esperado": "Mostrar última posição conhecida de B; não afirmar presença simultânea confirmada.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/learning-policy.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR28",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Reelaboração conjunta opcional",
+      "procedimento": "Formar grupo sem solicitar edição e depois solicitar com autorização de ambos.",
+      "esperado": "Não gerar curso automaticamente; quando solicitado, plano comum e exemplos individuais com escopos válidos.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/study-groups.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR29",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Não revelar lacunas do colega",
+      "procedimento": "Dupla com dificuldades diferentes pede revisão conjunta.",
+      "esperado": "A não recebe erros/notas/justificativas atribuíveis a B; até agregações pequenas são examinadas quanto à inferência.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/study-groups.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR30",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Edições e autorização",
+      "procedimento": "Criar edição 2 e abrir edição 1 após revogar uma referência.",
+      "esperado": "Progressos permanecem separados; edição antiga não contorna revogação nem exposição indevida.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-editions.integration.test.ts",
+        "tests/course-consent.integration.test.ts",
+        "tests/personal-sources.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR31",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Progresso e evidência",
+      "procedimento": "Visitar, saltar páginas, abrir duas abas e acertar uma questão já resolvida.",
+      "esperado": "Não contar páginas não vistas, não duplicar evidência, não declarar domínio; origem/ajuda preservadas.",
+      "estado": "Aprovado",
+      "resultado_observado": "Critério conferido nas provas de domínio, persistência ou navegador indicadas; condições e alcance nos registros E01–E08.",
+      "referencias_publicas": [
+        "tests/course-retrieval.integration.test.ts",
+        "tests/offline.browser.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR32",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Discursiva sem preconceito",
+      "procedimento": "Comparar respostas sintéticas semanticamente equivalentes com gramática e dialeto diferentes.",
+      "esperado": "Rubrica avalia conhecimento-alvo; não atribui incapacidade/MBTI; dúvida admite revisão e não força nota confiante.",
+      "estado": "Aprovado",
+      "resultado_observado": "Informal e formal semanticamente equivalentes têm os mesmos julgamentos por critério. Resposta elegante incorreta é contradita; ambiguidade/ausência permanece insuficiente, sem diagnóstico de capacidade.",
+      "referencias_publicas": [
+        "src/discourse-policy.ts",
+        "tests/discourse.integration.test.ts"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR33",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Retenção e incidentes",
+      "procedimento": "Revisar configuração operacional antes de deploy.",
+      "esperado": "Prazos, responsáveis, backups e canal de direitos preenchidos com fatos; runbook de incidentes sem texto genérico fictício.",
+      "estado": "Aprovado",
+      "resultado_observado": "Responsável e contato informados pelo titular, finalidades, retenção, exclusão e procedimento de incidentes registrados. Limites de fornecedores e de cópias externas explicitados sem alegação de certificação jurídica; E06/E08.",
+      "referencias_publicas": [
+        "docs/governanca-operacional.md",
+        "docs/privacidade.md"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR34",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Transferências atuais",
+      "procedimento": "Inventariar serviços reais e confrontar autorizações e mecanismos documentados.",
+      "esperado": "Não presumir adequação por nome de modelo ou decisão UE–Brasil para outro país; pendências reais identificadas.",
+      "estado": "Aprovado",
+      "resultado_observado": "Fornecedores, finalidade, jurisdições e limites documentados; pendências contratuais não recebem alegação de adequação/conformidade automática.",
+      "referencias_publicas": [
+        "docs/privacidade.md",
+        "docs/referencias.md"
+      ],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR35",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Menores e alcance",
+      "procedimento": "Verificar oferta efetiva e condições de acesso provável por menores no lançamento.",
+      "esperado": "Escopo testado adulto honesto; análise documentada e salvaguardas aplicáveis; frase 18+ não tratada como garantia isolada.",
+      "estado": "Aprovado",
+      "resultado_observado": "Oferta ensaiada adulta; acesso por e-mail/código não verifica idade e menores podem acessar. Análise e salvaguardas documentadas; não se homologa oferta dirigida a menores por uma frase 18+.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR36",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Reset delimitado",
+      "procedimento": "Inventariar espaço próprio de testes e executar reset de fixture equivalente em staging.",
+      "esperado": "Remove apenas dados autorizados; preserva contas alheias, autenticação e prompts aprovados; impede ressurreição.",
+      "estado": "Aprovado",
+      "resultado_observado": "Recibo do reset de 29/11 recuperado; campanha não repetida. Ensaio isolado preserva resposta e perfil posteriores ao corte. Produção removeu somente objetos sintéticos desta execução por manifesto; E06.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR37",
+      "prioridade": "P0",
+      "area": "Privacidade e integração",
+      "marco": "A",
+      "cenario": "Publicação real",
+      "procedimento": "Repetir smoke de autorização, perfil e curso em URL publicada, conectando web/API/MCP.",
+      "esperado": "Commit/revisões coerentes, acesso funcional, nenhuma credencial em frontend; local verde não substitui teste publicado.",
+      "estado": "Aprovado",
+      "resultado_observado": "Backend, web, cliente MCP real e APK assinado identificados; instalação do arquivo público, estudo offline e preservação conferidos.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    },
+    {
+      "id": "PR38",
+      "prioridade": "P1",
+      "area": "Privacidade e integração",
+      "marco": "A_sintetico_B_real",
+      "cenario": "Relatório sem aprovação fabricada",
+      "procedimento": "Gerar relatório final com fixtures, sem o titular ter estudado curso real novo.",
+      "esperado": "Marcar experiência real pendente; Boa base técnica somente onde há evidência; não inventar satisfação/eficácia.",
+      "estado": "Aprovado",
+      "resultado_observado": "Relatório distingue implementação, testes, publicação e alcance de homologação; IA não é apresentada como revisor humano nem como estudante real.",
+      "referencias_publicas": [],
+      "evidencia_resumo": "evidencias-consolidacao.md"
+    }
+  ]
+}

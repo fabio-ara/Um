@@ -1,0 +1,91 @@
+{
+  "packageVersion": "2.1.0",
+  "version": "0.5.3",
+  "sourceCommit": "1addf2d11a31e735ab7dbf4a3672d95cbe8ab39d",
+  "apk": {
+    "url": "https://github.com/fabio-ara/Um/releases/download/v0.5.3/Um-0.5.3.apk",
+    "bytes": 4050394,
+    "sha256": "165f651f8b1494659bdd8570c551ec9da30d709e5a59f7c709629fcd32700891",
+    "certificateSha256": "c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e"
+  },
+  "artifacts": [
+    {
+      "file": "pilot-A-semantic-report-r6.json",
+      "scope": "local sintético; original na execução privada consolidacao-20261201",
+      "bytes": 353453,
+      "sha256": "415809d4acaccdd2725a60bba76faa0e6763084ffedef004d81f76ce7e6a306f"
+    },
+    {
+      "file": "pilot-B-semantic-report-r6.json",
+      "scope": "local sintético; original na execução privada consolidacao-20261201",
+      "bytes": 339417,
+      "sha256": "e7faf4db13e859d36fd462d8233a5eca31a937d6236b9d1805fd30ee597d07e4"
+    },
+    {
+      "file": "pilot-A-published-local.json",
+      "scope": "local sintético; original na execução privada consolidacao-20261201",
+      "bytes": 270391,
+      "sha256": "c315c2314015a2c8c7038b9d20f945ee1fab70b80f1c3634a1a920ce67a5f0a2"
+    },
+    {
+      "file": "pilot-B-published-local.json",
+      "scope": "local sintético; original na execução privada consolidacao-20261201",
+      "bytes": 267433,
+      "sha256": "2d633c80e9597c84b3eafc4d370e21fa430a26a561dbc14c40d02dd4346cc22a"
+    },
+    {
+      "file": "pilot-C-published-local.json",
+      "scope": "local sintético; original na execução privada consolidacao-20261201",
+      "bytes": 24000,
+      "sha256": "c5a381c303a78f36947b1a7f328ceca9a214b7660febc4db16d2d25c8bae5dea"
+    },
+    {
+      "file": "pilot-C-saved-review.json",
+      "scope": "local sintético; original na execução privada consolidacao-20261201",
+      "bytes": 14159,
+      "sha256": "ff513a48a3a05980d3095628bddb8b44a71348ce3e1826fa26c2756804973ce0"
+    },
+    {
+      "file": "small-pilot-portugues-r3.json",
+      "scope": "local sintético; original na execução privada consolidacao-20261201",
+      "bytes": 61787,
+      "sha256": "e60b15166a0e2078922893bc77a5597cd79f47f38099a82db1abf47b5b4c05da"
+    },
+    {
+      "file": "small-pilot-portugues-report-r3.json",
+      "scope": "local sintético; original na execução privada consolidacao-20261201",
+      "bytes": 28631,
+      "sha256": "3c9b52288025507c797786bbcabd9b9aed2cd3161ebdaa14be77405c473ecaab"
+    },
+    {
+      "file": "small-pilot-integracao-r2.json",
+      "scope": "local sintético; original na execução privada consolidacao-20261201",
+      "bytes": 54823,
+      "sha256": "68b267c17098a8dff15720e8d34a43e939efd2edf062cade889e7c85ec58e116"
+    },
+    {
+      "file": "small-pilot-integracao-report-r2.json",
+      "scope": "local sintético; original na execução privada consolidacao-20261201",
+      "bytes": 19591,
+      "sha256": "6eee6a519df77ecaabf17b5a4fa0c7efb0b0f34bf7c464c5d8fd25006e45d845"
+    },
+    {
+      "file": "docs/evidencias-consolidacao/android-acesso-revogado.png",
+      "scope": "captura nativa, somente dados sintéticos",
+      "bytes": 115735,
+      "sha256": "9fba9a9491a007ef55329d57170189b77ca2537e0d844198f6573122407e1260"
+    },
+    {
+      "file": "docs/evidencias-consolidacao/android-mesmo-bloco.png",
+      "scope": "captura nativa, somente dados sintéticos",
+      "bytes": 228343,
+      "sha256": "a1fc7712fcc80e6e501267070191cf5e4a0041d3cdee56d7ebf39db0da942bc6"
+    },
+    {
+      "file": "docs/evidencias-consolidacao/android-questionario-offline.png",
+      "scope": "APK público0.5.3, questionário sintético, reabertura offline com envio pendente",
+      "bytes": 182571,
+      "sha256": "c919c75696e2af3ccca95a3913d36c2182537f8165793e29dc67b67b661190d8"
+    }
+  ]
+}

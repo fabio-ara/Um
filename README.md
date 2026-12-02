@@ -6,7 +6,7 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Publicado:** Um 0.5.0 na web e no Android. A identidade web conferida é `69695ff8b7f9f5b4b581aa5f44116a1005ab8bcd`, Pages `46829377600`. O backend canônico é um-api v15, com 34 migrações e 127 tarefas MCP. O APK da [release 0.5.0](https://github.com/fabio-ara/Um/releases/tag/v0.5.0) foi obtido por HTTP, teve seu hash conferido e foi instalado. A atualização corretiva 0.5.1 e o fechamento da matriz estão em verificação; o Marco A ainda não foi encerrado.
+**Publicado:** Um 0.5.3 na web e no Android. A revisão `1addf2d11a31e735ab7dbf4a3672d95cbe8ab39d` foi publicada no Pages e no backend canônico; o APK público assinado foi conferido e instalado. [Relatório, 12 dimensões e limites](docs/consolidacao-0.5.0.md) · [94 critérios de aceite](docs/aceite-consolidacao.md). Marco A concluído; a autoria pessoal do Marco B aguarda preparação/respostas autorizadas.
 
 ## Como o Um procura ensinar
 
@@ -50,18 +50,18 @@ O [guia de preparação](docs/preparar-cursos.md) acompanha a produção, a revi
 
 ## O que está disponível
 
-A web publica a versão **0.5.0**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
+A web publica a versão **0.5.3**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
 
-O APK público 0.5.0 foi instalado e exercitado offline no emulador Android 15. A atualização 0.5.1 corrige a retomada quando a verificação de acesso demora e completa a exportação das discursivas. Consulte as identidades e provas no [status da entrega](STATUS.md).
+O APK público 0.5.3 foi instalado sobre a versão anterior no emulador Android 15. A consolidação inclui recuperação offline, questionários retomáveis, exportação das discursivas e posições de estudo conjunto calibradas com o banco. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
 
-O [estado atual](docs/estado-atual.md) separa versão web publicada, backend, APK público, artefato Android em publicação, condições de uso e limites. A documentação não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
+O [estado atual](docs/estado-atual.md) identifica a versão web publicada, o backend, o APK público, as condições de uso e os limites. A documentação não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
 
 
 ## Documentação
 
 - [Manual do Um](docs/manual.md): visão completa do funcionamento e regra de atualização da documentação.
 - [Estado atual](docs/estado-atual.md): versão web e backend publicados, situação do APK e limites atuais.
-- [Relatório da consolidação 0.5.0](docs/consolidacao-0.5.0.md): fechamento da entrega e evidências reunidas pela raiz.
+- [Relatório da consolidação 0.5](docs/consolidacao-0.5.0.md): fechamento da entrega e evidências reunidas pela coordenação.
 - [Primeiros passos](docs/primeiros-passos.md): começar a preparar ou a estudar.
 - [Pedagogia](docs/pedagogia-compreensao.md): compreensão, rigor, exemplos e atividades.
 - [Revisão de literatura](docs/revisao-de-literatura.md): fundamentos, decisões de desenho e limites das alegações.

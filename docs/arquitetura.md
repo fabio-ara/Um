@@ -1,4 +1,4 @@
-> **Referência de engenharia da versão 0.5.0.** A web e o backend canônico estão publicados; o APK 0.5.0 também foi publicado e conferido. As correções e identidades ficam no [estado atual](estado-atual.md). Parte dos contratos abaixo descreve o leitor anterior e as APIs legadas. O modelo pedagógico atual de concursos é de curso integral por perfil; consulte o [manual](manual.md), o [contrato de cursos](cursos-mcp.md), [preparar cursos](preparar-cursos.md) e [dados e acesso](dados.md).
+> **Referência de engenharia da versão 0.5.3.** A web e o backend canônico estão publicados; o APK 0.5.3 também foi publicado e conferido. As correções e identidades ficam no [estado atual](estado-atual.md). Parte dos contratos abaixo descreve o leitor anterior e as APIs legadas. O modelo pedagógico atual de concursos é de curso integral por perfil; consulte o [manual](manual.md), o [contrato de cursos](cursos-mcp.md), [preparar cursos](preparar-cursos.md) e [dados e acesso](dados.md).
 
 # Fundação do Um
 

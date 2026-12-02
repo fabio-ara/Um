@@ -1,21 +1,22 @@
 # Status da entrega do Um
 
-Um **0.5.0 publicado na web e no Android**. Atualização corretiva **0.5.1 em verificação**, sem encerramento do Marco A neste registro.
+**Um 0.5.3 publicado e verificado na web e no Android. Marco A concluído em 2 de dezembro de 2026.**
 
-[Aplicativo web](https://fabio-ara.github.io/Um/) · [APK 0.5.0](https://github.com/fabio-ara/Um/releases/tag/v0.5.0) · [Manual](docs/manual.md) · [Relatório da consolidação](docs/consolidacao-0.5.0.md)
+[Aplicativo web](https://fabio-ara.github.io/Um/) · [APK 0.5.3](https://github.com/fabio-ara/Um/releases/tag/v0.5.3) · [Manual](docs/manual.md) · [Relatório](docs/consolidacao-0.5.0.md) · [Matriz de 94 cenários](docs/aceite-consolidacao.md)
 
-| Componente | Publicação conferida |
+| Componente | Identidade conferida |
 | --- | --- |
-| Web | `69695ff8b7f9f5b4b581aa5f44116a1005ab8bcd`; Pages `46829377600`, identidade servida conferida. |
-| API | `um-api` v15, fonte `e6780eacdfc6a997cd593e6c9f2ddfd8d693f56e`, 0.5.0. |
-| Banco | Bundle `um_consolidation_050`, 34 migrações; preservação e restauração isolada verificadas. |
-| MCP | Uma integração canônica observada, 127 tarefas, runtime `UM-20261201-consolidation-v2.1`. |
-| APK | 0.5.0, versionCode 12, mesmo HEAD da web; assinatura existente. |
+| Web e APK | Fonte `1addf2d11a31e735ab7dbf4a3672d95cbe8ab39d`, versão 0.5.3, árvore limpa no build. |
+| Pages / CI | [46846331160](https://github.com/fabio-ara/Um/actions/runs/46846331160) / [46846231676](https://github.com/fabio-ara/Um/actions/runs/46846231676), sucesso. |
+| API | `um-api` v18, mesma fonte; identidade e código recuperados. |
+| Banco | Bundle `um_consolidation_050`, 34 migrações; restauração isolada e preservação conferidas. |
+| MCP | Um canônico; 127 tarefas, runtime `UM-20261201-consolidation-v2.1`, contrato `um-course/2`. |
+| APK | Release 0.5.3, versionCode 15, 4050394 bytes; assinatura existente. |
 
-O APK público tem 4.049.342 bytes e SHA-256 `38e4b8ddbad8d50911e08f795eb22fe2bfb430f7a5b7196170e84e4d41d237f0`. O arquivo obtido da release foi conferido, instalado e aberto offline no emulador Android 15. Não se declara ensaio em aparelho físico.
+SHA-256 do APK: `165f651f8b1494659bdd8570c551ec9da30d709e5a59f7c709629fcd32700891`. O arquivo público foi obtido por HTTP, conferido e instalado sobre a versão anterior no emulador Android 15. Leitura, questionário, feedback, marcação, offline e reconexão foram exercitados. Não se afirma teste em aparelho físico ou eficácia pedagógica demonstrada.
 
-A consolidação inclui repertório opcional, preparação retomável, consentimento por finalidade e autor, edições pessoais, retomadas por telas percorridas, estudo conjunto por blocos e discursivas facultativas. O ciclo real de autoria Chat→MCP→publicação→web/Android foi executado com dados sintéticos. Os objetos do primeiro ciclo já foram removidos; o ensaio adicional de estudo conjunto tem manifesto próprio e limpeza pendente. Não houve novo reset do titular.
+O reset de 29/11 não foi repetido. Objetos sintéticos hospedados desta execução foram removidos por manifesto; dados reais e outros produtos preservados. A implementação inclui repertório facultativo, preparação persistente, privacidade por finalidade/autor, edições próprias, retomadas por telas percorridas e estudo conjunto por blocos. A publicação incorpora as correções de recuperação de sessão, exportação, relógio do grupo e questionário offline.
 
-A revisão encontrou demora indefinida na validação de acesso por código após revogação e ausência das discursivas na exportação pessoal. As correções 0.5.1 passam por testes de regressão, nova publicação e conferência do APK. A matriz final e a avaliação das 12 dimensões permanecem abertas até completar esses gates.
+A [documentação](docs/README.md), a [revisão de literatura](docs/revisao-de-literatura.md) e a [bibliografia](docs/referencias.md) acompanham o produto. O relatório distingue implementado, testado, publicado e homologado no alcance dos ensaios. As 12 dimensões receberam **Boa base**, com os limites indicados; a avaliação real do estudante não foi simulada.
 
-O [estado atual](docs/estado-atual.md), a [revisão de literatura](docs/revisao-de-literatura.md), a [bibliografia](docs/referencias.md) e o [relatório](docs/consolidacao-0.5.0.md) registram funcionamento, evidências e limites. O histórico 0.4.5 permanece delimitado no estado atual. Hashes identificam artefatos; não demonstram aprendizagem.
+Marco B: não havia preparação autorizada com respostas novas do titular na última consulta. O aplicativo está pronto para responder e depois solicitar a continuação pelo MCP, sem reset nem agente de fundo.

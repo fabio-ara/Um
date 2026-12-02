@@ -1,4 +1,4 @@
-> **Referência técnica de cursos da versão 0.5.0.** A web e o backend canônico estão publicados; o APK 0.5.0 também foi publicado e conferido. Consulte [Estado atual](estado-atual.md). Para compreender preparação e pedagogia sem nomes de operações, leia [preparar cursos](preparar-cursos.md), [pedagogia](pedagogia-compreensao.md), o [manual](manual.md), [perfis e questionários](perfis-questionarios.md) e [dados e acesso](dados.md).
+> **Referência técnica de cursos da versão 0.5.3.** A web e o backend canônico estão publicados; o APK 0.5.3 também foi publicado e conferido. Consulte [Estado atual](estado-atual.md). Para compreender preparação e pedagogia sem nomes de operações, leia [preparar cursos](preparar-cursos.md), [pedagogia](pedagogia-compreensao.md), o [manual](manual.md), [perfis e questionários](perfis-questionarios.md) e [dados e acesso](dados.md).
 
 # Cursos por perfil: autoria no MCP e estudo no Um
 
@@ -95,3 +95,7 @@ Esta página não promete eficácia pedagógica, conformidade jurídica, revisã
 `source_import.preparationId` é obrigatório para notas, resumos ou materiais derivados da memória pessoal. Fontes curriculares independentes continuam reutilizáveis. O vínculo abrange metadados, original, extração, índices e revisões anteriores; uma fonte pessoal não pode ser anexada a outra preparação. Os insumos do curso incorporam automaticamente suas dependências de memória. Revogar retira a edição afetada e enfileira a exclusão física dos arquivos, sem retirar edições independentes.
 
 A transferência preserva conteúdo e histórico do estudante, altera o responsável pela autoria futura e encerra as autorizações externas anteriores. O novo titular pode consultar e corrigir a fonte pelo aplicativo; a retomada no MCP exige sua seleção e autorização. A conta que importou os arquivos perde leitura e mutação, inclusive pela API direta do banco.
+
+## Relógio das posições de grupo
+
+`group_position_claim` entrega `serverNow` do banco. O cliente ancora esse horário em tempo monotônico e confirma foco/visibilidade antes de compartilhar. O servidor conserva prazo, sequência e lease; evento atrasado não renova presença. Esta calibração corrige diferenças entre dispositivo, Edge e banco, sem prometer presença contínua.

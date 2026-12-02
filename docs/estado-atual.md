@@ -1,18 +1,12 @@
 # Estado atual
 
-**Versão web publicada: Um 0.5.0, na revisão 69695ff8b7f9f5b4b581aa5f44116a1005ab8bcd. Atualizado em 2 de dezembro de 2026.**
+**Um 0.5.3 publicado na web, no backend e no Android — 2 de dezembro de 2026. Marco A concluído.**
 
-O Pages 46829377600 foi concluído com sucesso, e o build-identity servido corresponde ao build publicado. O backend canônico está na versão 0.5.0: um-api v15 em e6780eacdfc6a997cd593e6c9f2ddfd8d693f56e, com o bundle um_consolidation_050 de 34 migrações aplicado. O MCP canônico observado é único e expõe 127 tarefas no runtime UM-20261201-consolidation-v2.1.
+A fonte publicada é `1addf2d11a31e735ab7dbf4a3672d95cbe8ab39d`. Pages 46846331160 e CI 46846231676 concluídos; backend `um-api` v18, 34 migrações e MCP canônico com 127 tarefas. O APK público assinado foi baixado por HTTP, conferido e instalado no emulador Android 15. Consulte [artefatos e limites](consolidacao-0.5.0.md#5-identidade-publicada-modelos-e-limites).
 
-O APK release **0.5.0** foi publicado, obtido diretamente da release, conferido por hash e instalado no emulador Android 15. A atualização corretiva **0.5.1** está em validação para resolver demora na verificação de acesso por código e completar a exportação das discursivas.
+A preparação existe antes do curso. O estudante responde no Um, controla o uso de referências, consulta suas respostas e retoma rascunhos. A autoria autorizada ocorre na conversa MCP; o estudo funciona com conteúdo previamente preparado. Há edições com cartões/progresso próprios, retomadas por telas, grupo por blocos compatíveis e discursivas facultativas.
 
-O aceite final permanece em curso. Esta página não declara todos os 94 cenários aprovados, não confirma Boa base nas 12 dimensões e não encerra o Marco A.
-
-## Implementação 0.5.0 disponível
-
-Uma nova conversa real do ChatGPT concluiu fonte, quatro telas sintéticas, releitura da revisão 3, parecer e publicação 1d3642f6. A saída foi lida pelas superfícies Work e web e aberta no Android instalado, inclusive offline. O par de prompts foi conferido na revisão 7, com hashes verificados no checkpoint pela raiz. O parecer recebeu avaliação de IA da raiz.
-
-A implementação publicada na web inclui edições com cartão e progresso próprios; preparação persistente e retomável; consentimento por preparação, finalidade e autor; repertório facultativo; recuperação sem rede; estudo conjunto por blocos compatíveis; e atividades discursivas configuráveis, com avaliação facultativa por rubrica.
+O ciclo real Chat→MCP→publicação→web/Android e a leitura independente Work foram executados com dados sintéticos. As [94 provas](aceite-consolidacao.md), a [bibliografia](referencias.md) e os [guias](README.md) estão no próprio Um. Os dados sintéticos hospedados foram removidos, sem reset dos dados reais. Marco B aguarda preparação e respostas autorizadas do titular; nenhuma resposta pessoal foi inventada.
 
 ## Histórico publicado
 
@@ -33,9 +27,9 @@ O estado conferido em 1º de dezembro de 2026 era a versão 0.4.5, publicada par
 | Transferência | Aceite por conta autenticada, conservando o mesmo perfil e histórico, sem mesclar outro perfil. |
 | Continuidade | Material armazenado com direitos que permitam uso offline; registros sincronizados quando a conexão retorna. As abas permanecem locais ao dispositivo. |
 
-## Funcionamento da versão 0.5.0
+## Funcionamento da consolidação 0.5
 
-A consolidação 0.5.0 está disponível na web, no backend e no APK público. A atualização 0.5.1 e a conferência final dos aceites são identificadas no [STATUS](../STATUS.md).
+A consolidação está publicada na versão 0.5.3. Identidades, artefatos e evidências estão no [STATUS](../STATUS.md) e no [relatório](consolidacao-0.5.0.md).
 
 ### Edição e progresso
 
