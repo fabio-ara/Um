@@ -6,7 +6,7 @@ A pesquisa reúne o inventário da consolidação Um 2.1.0 e uma seleção perti
 
 ## Fontes da consolidação
 
-<a id="ref-P01"></a>
+<a id="ref-p01"></a>
 ### P01 — The Personalized Learning by Interest Effect on Interest, Cognitive Load, Retention, and Transfer: A Meta-Analysis
 
 Lijia Lin; Xin Lin; Xiaofang Zhang; Paul Ginns. 2024. [The Personalized Learning by Interest Effect on Interest, Cognitive Load, Retention, and Transfer: A Meta-Analysis](https://link.springer.com/article/10.1007/s10648-024-09933-7). DOI: `10.1007/s10648-024-09933-7`.
@@ -15,7 +15,7 @@ Lijia Lin; Xin Lin; Xiaofang Zhang; Paul Ginns. 2024. [The Personalized Learning
 
 **Limite registrado:** Não é ensaio do Um, de personalização biográfica extensa ou de curso de integração pessoal.
 
-<a id="ref-P02"></a>
+<a id="ref-p02"></a>
 ### P02 — Using adaptive learning technologies to personalize instruction to student interests: The impact of relevant contexts on performance and learning outcomes
 
 Candace A. Walkington. 2013. [Using adaptive learning technologies to personalize instruction to student interests: The impact of relevant contexts on performance and learning outcomes](https://eric.ed.gov/?id=EJ1054444). DOI: `10.1037/a0031882`.
@@ -24,7 +24,7 @@ Candace A. Walkington. 2013. [Using adaptive learning technologies to personaliz
 
 **Limite registrado:** Contexto específico de matemática escolar; não validação geral entre disciplinas.
 
-<a id="ref-P03"></a>
+<a id="ref-p03"></a>
 ### P03 — The effectiveness of self: A meta-analysis of using self-referential encoding techniques in education
 
 Zheng Liu; Jiahui Wen; Yikang Liu; Chuan-Peng Hu. 2024. [The effectiveness of self: A meta-analysis of using self-referential encoding techniques in education](https://bpspsychub.onlinelibrary.wiley.com/doi/10.1111/bjep.12636). DOI: `10.1111/bjep.12636`.
@@ -33,7 +33,7 @@ Zheng Liu; Jiahui Wen; Yikang Liu; Chuan-Peng Hu. 2024. [The effectiveness of se
 
 **Limite registrado:** Não demonstra benefício de coleta autobiográfica ilimitada ou de curso preparatório de integração.
 
-<a id="ref-P04"></a>
+<a id="ref-p04"></a>
 ### P04 — Learning Styles: Concepts and Evidence
 
 Harold Pashler; Mark McDaniel; Doug Rohrer; Robert Bjork. 2008. [Learning Styles: Concepts and Evidence](https://journals.sagepub.com/doi/10.1111/j.1539-6053.2009.01038.x). DOI: `10.1111/j.1539-6053.2009.01038.x`.
@@ -42,7 +42,7 @@ Harold Pashler; Mark McDaniel; Doug Rohrer; Robert Bjork. 2008. [Learning Styles
 
 **Limite registrado:** Não nega preferências ou diferenças individuais; não examina cada uso possível do MBTI.
 
-<a id="ref-P05"></a>
+<a id="ref-p05"></a>
 ### P05 — Domain-specific prior knowledge and learning: A meta-analysis
 
 Bianca A. Simonsmeier; Maja Flaig; Anne Deiglmayr; Lennart Schalk; Michael Schneider. 2022. [Domain-specific prior knowledge and learning: A meta-analysis](https://www.tandfonline.com/doi/full/10.1080/00461520.2021.1939700). DOI: `10.1080/00461520.2021.1939700`.
@@ -51,7 +51,7 @@ Bianca A. Simonsmeier; Maja Flaig; Anne Deiglmayr; Lennart Schalk; Michael Schne
 
 **Limite registrado:** Interesse, exposição prévia e acerto isolado não equivalem a domínio.
 
-<a id="ref-P06"></a>
+<a id="ref-p06"></a>
 ### P06 — Learning and Transfer: A General Role for Analogical Encoding
 
 Dedre Gentner; Jeffrey Loewenstein; Leigh Thompson. 2003. [Learning and Transfer: A General Role for Analogical Encoding](https://groups.psych.northwestern.edu/gentner/papers/GentnerLoewensteinThompson03.pdf). DOI: `10.1037/0022-0663.95.2.393`.
@@ -60,7 +60,7 @@ Dedre Gentner; Jeffrey Loewenstein; Leigh Thompson. 2003. [Learning and Transfer
 
 **Limite registrado:** Tarefas de negociação; correção e alcance de cada analogia ainda exigem revisão.
 
-<a id="ref-P07"></a>
+<a id="ref-p07"></a>
 ### P07 — Keep it Coherent: A Meta-Analysis of the Seductive Details Effect
 
 NarayanKripa Sundararajan; Olusola Adesope. 2020. [Keep it Coherent: A Meta-Analysis of the Seductive Details Effect](https://link.springer.com/article/10.1007/s10648-020-09522-4). DOI: `10.1007/s10648-020-09522-4`.
@@ -69,7 +69,7 @@ NarayanKripa Sundararajan; Olusola Adesope. 2020. [Keep it Coherent: A Meta-Anal
 
 **Limite registrado:** Efeitos variam; não justifica retirar contexto pertinente ou impor quotas de palavras.
 
-<a id="ref-P08"></a>
+<a id="ref-p08"></a>
 ### P08 — Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review
 
 Chunliang Yang; Liang Luo; Miguel A. Vadillo; Rongjun Yu; David R. Shanks. 2021. [Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review](https://scholars.hkbu.edu.hk/en/publications/testing-quizzing-boosts-classroom-learning-a-systematic-and-meta-/). DOI: `10.1037/bul0000309`.
@@ -78,7 +78,7 @@ Chunliang Yang; Liang Luo; Miguel A. Vadillo; Rongjun Yu; David R. Shanks. 2021.
 
 **Limite registrado:** O desenho da atividade e o contexto importam; nem todo questionário produz benefício.
 
-<a id="ref-P09"></a>
+<a id="ref-p09"></a>
 ### P09 — A Meta-Analytic Review of the Benefit of Spacing out Retrieval Practice Episodes on Retention
 
 Alice Latimier; Hugo Peyre; Franck Ramus. 2021. [A Meta-Analytic Review of the Benefit of Spacing out Retrieval Practice Episodes on Retention](https://link.springer.com/article/10.1007/s10648-020-09572-8). DOI: `10.1007/s10648-020-09572-8`.
@@ -87,7 +87,7 @@ Alice Latimier; Hugo Peyre; Franck Ramus. 2021. [A Meta-Analytic Review of the B
 
 **Limite registrado:** Não estabelece intervalo universal validado em telas ou dias.
 
-<a id="ref-P10"></a>
+<a id="ref-p10"></a>
 ### P10 — Spacing effects in learning: A temporal ridgeline of optimal retention
 
 Nicholas J. Cepeda; Edward Vul; Doug Rohrer; John T. Wixted; Harold Pashler. 2008. [Spacing effects in learning: A temporal ridgeline of optimal retention](https://www.yorku.ca/ncepeda/publications/CVRWP2008.html). DOI: `10.1111/j.1467-9280.2008.02209.x`.
@@ -96,7 +96,7 @@ Nicholas J. Cepeda; Edward Vul; Doug Rohrer; John T. Wixted; Harold Pashler. 200
 
 **Limite registrado:** Distância em telas é decisão de produto, sem equivalência demonstrada com tempo decorrido.
 
-<a id="ref-P11"></a>
+<a id="ref-p11"></a>
 ### P11 — Similarity matters: A meta-analysis of interleaved learning and its moderators
 
 Matthias Brunmair; Tobias Richter. 2019. [Similarity matters: A meta-analysis of interleaved learning and its moderators](https://www.uni-wuerzburg.de/fileadmin/06020400/2019/Brunmair_Richter_in_press__2019_META-ANALYSIS_OF_INTERLEAVED_LEARNING.pdf). DOI: `10.1037/bul0000209`.
@@ -105,7 +105,7 @@ Matthias Brunmair; Tobias Richter. 2019. [Similarity matters: A meta-analysis of
 
 **Limite registrado:** Não recomenda misturar textos e conceitos aleatoriamente.
 
-<a id="ref-P12"></a>
+<a id="ref-p12"></a>
 ### P12 — Transfer of test-enhanced learning: Meta-analytic review and synthesis
 
 Steven C. Pan; Timothy C. Rickard. 2018. [Transfer of test-enhanced learning: Meta-analytic review and synthesis](https://sc-pan.github.io/pdf/PR_2018.pdf). DOI: `10.1037/bul0000151`.
@@ -114,7 +114,7 @@ Steven C. Pan; Timothy C. Rickard. 2018. [Transfer of test-enhanced learning: Me
 
 **Limite registrado:** Acertar uma repetição idêntica não demonstra domínio geral.
 
-<a id="ref-P13"></a>
+<a id="ref-p13"></a>
 ### P13 — Why Peer Discussion Improves Student Performance on In-Class Concept Questions
 
 M. K. Smith; W. B. Wood; W. K. Adams; C. Wieman; J. K. Knight; N. Guild; T. T. Su. 2009. [Why Peer Discussion Improves Student Performance on In-Class Concept Questions](https://web.mit.edu/jrankin/www/MIST/Peer_Discussion_Smith.pdf). DOI: `10.1126/science.1165919`.
@@ -123,7 +123,7 @@ M. K. Smith; W. B. Wood; W. K. Adams; C. Wieman; J. K. Knight; N. Guild; T. T. S
 
 **Limite registrado:** Não testa cursos pessoais assíncronos no celular nem indicadores de progresso.
 
-<a id="ref-P14"></a>
+<a id="ref-p14"></a>
 ### P14 — Comparing the quality of human and ChatGPT feedback of students’ writing
 
 Jacob Steiss; Tamara Tate; Steve Graham; Jazmin Cruz; Michael Hebert; Jiali Wang; Youngsun Moon; Waverly Tseng; Mark Warschauer; Carol Booth Olson. 2024. [Comparing the quality of human and ChatGPT feedback of students’ writing](https://asu.elsevierpure.com/en/publications/comparing-the-quality-of-human-and-chatgpt-feedback-of-students-w/). DOI: `10.1016/j.learninstruc.2024.101894`.
@@ -132,7 +132,7 @@ Jacob Steiss; Tamara Tate; Steve Graham; Jazmin Cruz; Michael Hebert; Jiali Wang
 
 **Limite registrado:** Modelo, domínio e idioma diferentes; não é teste do GPT-6 Astra.
 
-<a id="ref-P15"></a>
+<a id="ref-p15"></a>
 ### P15 — Rubric-guided Prompting for Automatic Assessment Scoring
 
 Samiha Haque; Danula Hettiachchi; Daniel Beck. 2026. [Rubric-guided Prompting for Automatic Assessment Scoring](https://www.danulahettiachchi.com/papers/las26.pdf). DOI: `10.1145/3774398.3811581`.
@@ -141,7 +141,7 @@ Samiha Haque; Danula Hettiachchi; Daniel Beck. 2026. [Rubric-guided Prompting fo
 
 **Limite registrado:** Conjuntos de dados e questões limitados; não valida um avaliador universal.
 
-<a id="ref-P16"></a>
+<a id="ref-p16"></a>
 ### P16 — Evaluating the Reliability and Agreement of Rubric-Guided LLM Scoring Versus Human Grading Across Three University Courses
 
 Howard Kim; Sung-Tae Lee; Jongwon Lee. 2026. [Evaluating the Reliability and Agreement of Rubric-Guided LLM Scoring Versus Human Grading Across Three University Courses](https://www.mdpi.com/2076-3417/16/12/5902). DOI: `10.3390/app16125902`.
@@ -150,7 +150,7 @@ Howard Kim; Sung-Tae Lee; Jongwon Lee. 2026. [Evaluating the Reliability and Agr
 
 **Limite registrado:** Uma instituição, um modelo e rubrica local; consenso humano também pode falhar.
 
-<a id="ref-T01"></a>
+<a id="ref-t01"></a>
 ### T01 — Local-first software: You own your data, in spite of the cloud
 
 Kleppmann, Martin; Wiggins, Adam; van Hardenberg, Peter; McGranaghan, Mark. 2019. [Local-first software: You own your data, in spite of the cloud](https://www.inkandswitch.com/essay/local-first/). DOI: `10.1145/3359591.3359737`.
@@ -159,7 +159,7 @@ Kleppmann, Martin; Wiggins, Adam; van Hardenberg, Peter; McGranaghan, Mark. 2019
 
 **Uso:** interpretar no alcance delimitado na revisão; não transportar resultados automaticamente ao Um.
 
-<a id="ref-T02"></a>
+<a id="ref-t02"></a>
 ### T02 — PROV-DM: The PROV Data Model
 
 Moreau, Luc; Missier, Paolo (eds.); W3C. 2013. [PROV-DM: The PROV Data Model](https://www.w3.org/TR/prov-dm/).
@@ -168,7 +168,7 @@ Moreau, Luc; Missier, Paolo (eds.); W3C. 2013. [PROV-DM: The PROV Data Model](ht
 
 **Uso:** interpretar no alcance delimitado na revisão; não transportar resultados automaticamente ao Um.
 
-<a id="ref-T03"></a>
+<a id="ref-t03"></a>
 ### T03 — Web Content Accessibility Guidelines (WCAG) 2.2
 
 W3C. 2024, versão consultada. [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/).
@@ -177,7 +177,7 @@ W3C. 2024, versão consultada. [Web Content Accessibility Guidelines (WCAG) 2.2]
 
 **Uso:** interpretar no alcance delimitado na revisão; não transportar resultados automaticamente ao Um.
 
-<a id="ref-T04"></a>
+<a id="ref-t04"></a>
 ### T04 — Understanding SC 3.3.2: Labels or Instructions
 
 W3C WAI. s.d.; consulta 2026. [Understanding SC 3.3.2: Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions).
@@ -186,7 +186,7 @@ W3C WAI. s.d.; consulta 2026. [Understanding SC 3.3.2: Labels or Instructions](h
 
 **Uso:** interpretar no alcance delimitado na revisão; não transportar resultados automaticamente ao Um.
 
-<a id="ref-T05"></a>
+<a id="ref-t05"></a>
 ### T05 — Understanding SC 4.1.3: Status Messages
 
 W3C WAI. s.d.; consulta 2026. [Understanding SC 4.1.3: Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
@@ -195,7 +195,7 @@ W3C WAI. s.d.; consulta 2026. [Understanding SC 4.1.3: Status Messages](https://
 
 **Uso:** interpretar no alcance delimitado na revisão; não transportar resultados automaticamente ao Um.
 
-<a id="ref-T06"></a>
+<a id="ref-t06"></a>
 ### T06 — Deploy to Production — Edge Functions
 
 Supabase. s.d.; consulta 2026. [Deploy to Production — Edge Functions](https://supabase.com/docs/guides/functions/deploy).
@@ -204,7 +204,7 @@ Supabase. s.d.; consulta 2026. [Deploy to Production — Edge Functions](https:/
 
 **Uso:** interpretar no alcance delimitado na revisão; não transportar resultados automaticamente ao Um.
 
-<a id="ref-T07"></a>
+<a id="ref-t07"></a>
 ### T07 — Row Level Security
 
 Supabase. s.d.; consulta 2026. [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security).
@@ -213,7 +213,7 @@ Supabase. s.d.; consulta 2026. [Row Level Security](https://supabase.com/docs/gu
 
 **Uso:** interpretar no alcance delimitado na revisão; não transportar resultados automaticamente ao Um.
 
-<a id="ref-T08"></a>
+<a id="ref-t08"></a>
 ### T08 — Supabase Changelog
 
 Supabase. 2026. [Supabase Changelog](https://supabase.com/changelog.md).
@@ -222,7 +222,7 @@ Supabase. 2026. [Supabase Changelog](https://supabase.com/changelog.md).
 
 **Uso:** interpretar no alcance delimitado na revisão; não transportar resultados automaticamente ao Um.
 
-<a id="ref-L01"></a>
+<a id="ref-l01"></a>
 ### L01 — Lei nº 13.709, de 14 de agosto de 2018 — LGPD
 
 Brasil. Presidência da República. 2018 (texto compilado vigente consultado em 2026). [Lei nº 13.709, de 14 de agosto de 2018 — LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm).
@@ -231,7 +231,7 @@ Brasil. Presidência da República. 2018 (texto compilado vigente consultado em 
 
 **Limite registrado:** Lei; texto oficial compilado. Não presumir exceção doméstica para serviço a terceiros.
 
-<a id="ref-L02"></a>
+<a id="ref-l02"></a>
 ### L02 — Regulamento (UE) 2016/679 — RGPD
 
 Parlamento Europeu e Conselho. 2016. [Regulamento (UE) 2016/679 — RGPD](https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32016R0679).
@@ -240,7 +240,7 @@ Parlamento Europeu e Conselho. 2016. [Regulamento (UE) 2016/679 — RGPD](https:
 
 **Limite registrado:** Regulamento; aplicação territorial e condições de cada direito devem ser verificadas.
 
-<a id="ref-L03"></a>
+<a id="ref-l03"></a>
 ### L03 — Guidelines 05/2020 on consent under Regulation 2016/679, version 1.1
 
 European Data Protection Board. 2020. [Guidelines 05/2020 on consent under Regulation 2016/679, version 1.1](https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_202005_consent_en.pdf).
@@ -249,7 +249,7 @@ European Data Protection Board. 2020. [Guidelines 05/2020 on consent under Regul
 
 **Limite registrado:** Diretriz oficial; consentimento é uma base, não licença para coleta desnecessária.
 
-<a id="ref-L04"></a>
+<a id="ref-l04"></a>
 ### L04 — Guidelines 4/2019 on Article 25 Data Protection by Design and by Default, version 2.0
 
 European Data Protection Board. 2020. [Guidelines 4/2019 on Article 25 Data Protection by Design and by Default, version 2.0](https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_201904_dataprotection_by_design_and_by_default_v2.0_en.pdf).
@@ -258,7 +258,7 @@ European Data Protection Board. 2020. [Guidelines 4/2019 on Article 25 Data Prot
 
 **Limite registrado:** Diretriz oficial; arquitetura proposta do Um é inferência de projeto, não arquitetura prescrita pelo EDPB.
 
-<a id="ref-L05"></a>
+<a id="ref-l05"></a>
 ### L05 — Guidelines 07/2020 on the concepts of controller and processor in the GDPR, final
 
 European Data Protection Board. 2021. [Guidelines 07/2020 on the concepts of controller and processor in the GDPR, final](https://www.edpb.europa.eu/system/files/documents/2023-10/EDPB_guidelines_202007_controllerprocessor_final_en.pdf).
@@ -267,7 +267,7 @@ European Data Protection Board. 2021. [Guidelines 07/2020 on the concepts of con
 
 **Limite registrado:** Não determina por si o enquadramento das partes concretas do Um.
 
-<a id="ref-L06"></a>
+<a id="ref-l06"></a>
 ### L06 — Transferência Internacional de Dados — orientação oficial sobre Resolução CD/ANPD 19/2024
 
 ANPD. s.d.; consultado em 01/12/2026 (norma pertinente de 2024). [Transferência Internacional de Dados — orientação oficial sobre Resolução CD/ANPD 19/2024](https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados).
@@ -276,7 +276,7 @@ ANPD. s.d.; consultado em 01/12/2026 (norma pertinente de 2024). [Transferência
 
 **Limite registrado:** Página oficial atual. A URL do DOU diretamente apontada pela página devolveu 502 na consulta; mecanismo foi confirmado pela página oficial.
 
-<a id="ref-L07"></a>
+<a id="ref-l07"></a>
 ### L07 — Resolução CD/ANPD nº 32, de 26 de janeiro de 2026
 
 ANPD. 2026. [Resolução CD/ANPD nº 32, de 26 de janeiro de 2026](https://bibliotecadigital.mj.gov.br/bitstream/1/16638/2/RES_ANPD_2026_32.pdf).
@@ -285,7 +285,7 @@ ANPD. 2026. [Resolução CD/ANPD nº 32, de 26 de janeiro de 2026](https://bibli
 
 **Limite registrado:** Decisão de adequação UE, EEE abrangido e instituições indicadas; não é adequação automática de qualquer fornecedor ou país.
 
-<a id="ref-L08"></a>
+<a id="ref-l08"></a>
 ### L08 — Decisão de Execução (UE) 2026/179, de 26 de janeiro de 2026; C(2026) 373 final
 
 Comissão Europeia. 2026. [Decisão de Execução (UE) 2026/179, de 26 de janeiro de 2026; C(2026) 373 final](https://commission.europa.eu/document/download/5e457271-4292-4b47-bb10-b6b6cb6700e1_en?filename=JUST_template_comingsoon_standard_2.pdf).
@@ -294,7 +294,7 @@ Comissão Europeia. 2026. [Decisão de Execução (UE) 2026/179, de 26 de janeir
 
 **Limite registrado:** PDF oficial integral aberto pela Comissão; EUR-Lex índice confirmado mas abertura direta encontrou parede técnica. URL canônica: https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=OJ:L_202600179
 
-<a id="ref-L09"></a>
+<a id="ref-l09"></a>
 ### L09 — Enunciado CD/ANPD nº 1, de 22 de maio de 2023
 
 ANPD. 2023. [Enunciado CD/ANPD nº 1, de 22 de maio de 2023](https://bibliotecadigital.mj.gov.br/bitstream/1/10215/2/Enunciado_ANPD_2023_1.html).
@@ -303,7 +303,7 @@ ANPD. 2023. [Enunciado CD/ANPD nº 1, de 22 de maio de 2023](https://bibliotecad
 
 **Limite registrado:** Fonte oficial; não universalizar regra de consentimento para todos os tratamentos de menores.
 
-<a id="ref-L10"></a>
+<a id="ref-l10"></a>
 ### L10 — Lei nº 15.211, de 17 de setembro de 2025 — Estatuto Digital da Criança e do Adolescente
 
 Brasil. Presidência da República. 2025 (texto consultado em 2026). [Lei nº 15.211, de 17 de setembro de 2025 — Estatuto Digital da Criança e do Adolescente](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm).
@@ -312,7 +312,7 @@ Brasil. Presidência da República. 2025 (texto consultado em 2026). [Lei nº 15
 
 **Limite registrado:** Não basta autodeclarar serviço adulto sem avaliar uso provável.
 
-<a id="ref-L11"></a>
+<a id="ref-l11"></a>
 ### L11 — Decreto nº 12.880, de 18 de março de 2026
 
 Brasil. Presidência da República. 2026. [Decreto nº 12.880, de 18 de março de 2026](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12880.htm).
@@ -321,7 +321,7 @@ Brasil. Presidência da República. 2026. [Decreto nº 12.880, de 18 de março d
 
 **Limite registrado:** Não equivale a exigir biometria de todos os estudantes.
 
-<a id="ref-L12"></a>
+<a id="ref-l12"></a>
 ### L12 — ECA Digital — portal oficial e estado das orientações de aferição de idade
 
 ANPD. 2026; atualizado em 26/11/2026. [ECA Digital — portal oficial e estado das orientações de aferição de idade](https://www.gov.br/anpd/pt-br/assuntos/eca-digital/).
@@ -330,7 +330,7 @@ ANPD. 2026; atualizado em 26/11/2026. [ECA Digital — portal oficial e estado d
 
 **Limite registrado:** Guia preliminar não tratado como regulamento definitivo.
 
-<a id="ref-L13"></a>
+<a id="ref-l13"></a>
 ### L13 — Relatório de Impacto à Proteção de Dados Pessoais (RIPD) — Perguntas e respostas
 
 ANPD. 2023; atualizado em 23/09/2026. [Relatório de Impacto à Proteção de Dados Pessoais (RIPD) — Perguntas e respostas](https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/relatorio-de-impacto-a-protecao-de-dados-pessoais-ripd).
@@ -339,7 +339,7 @@ ANPD. 2023; atualizado em 23/09/2026. [Relatório de Impacto à Proteção de Da
 
 **Limite registrado:** Recomendação e hipóteses de exigência; não afirma exigência universal de submissão prévia à ANPD.
 
-<a id="ref-L14"></a>
+<a id="ref-l14"></a>
 ### L14 — Comunicação de Incidente de Segurança — orientação oficial
 
 ANPD. s.d.; consultado em 01/12/2026 (norma pertinente de 2024). [Comunicação de Incidente de Segurança — orientação oficial](https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis).

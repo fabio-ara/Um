@@ -53,6 +53,6 @@ A revisão deve conferir se o curso ensina a regra de representação, a combina
 
 ## Nota de fundamentação
 
-A explicitação da relação entre exemplo e conceito e o uso de situação nova para generalização dialogam com [P06](referencias.md#ref-P06) e [P07](referencias.md#ref-P07). A segmentação não estabelece quota de palavras ou de telas ([Sweller](referencias.md#ref-sweller1988cognitiveload); [Rey et al.](referencias.md#ref-rey2019segmenting)). Essas referências orientam decisões de autoria e não comprovam eficácia do Um.
+A explicitação da relação entre exemplo e conceito e o uso de situação nova para generalização dialogam com [P06](referencias.md#ref-p06) e [P07](referencias.md#ref-p07). A segmentação não estabelece quota de palavras ou de telas ([Sweller](referencias.md#ref-sweller1988cognitiveload); [Rey et al.](referencias.md#ref-rey2019segmenting)). Essas referências orientam decisões de autoria e não comprovam eficácia do Um.
 
 [Pedagogia do Um](pedagogia-compreensao.md) · [Preparar cursos](preparar-cursos.md) · [Manual](manual.md)
