@@ -59,6 +59,7 @@ export interface OfflineStore {
     recover: (id: string) => Promise<Receipt | null>,
   ): Promise<void>;
   putRecord(id: string, value: unknown): Promise<void>;
+  putRecordAtMemoryEpoch(id: string, value: unknown, epoch: number): Promise<boolean>;
   record(id: string): Promise<unknown | null>;
   clear(): Promise<void>;
   discardPreparedReads(): Promise<void>;
@@ -729,6 +730,25 @@ class OfflineStoreImpl implements OfflineStore {
         tx.objectStore("records").put({ key, id, value });
       }),
     );
+  };
+
+  /** A response that began before revocation must not repopulate the cache.
+   * Compare and write in the same transaction used by invalidation. */
+  putRecordAtMemoryEpoch = async (id:string,value:unknown,epoch:number):Promise<boolean> => {
+    this.assertOpen();
+    if(!isNonEmptyString(id))fail('INVALID_RECORD_ID','record id is required');
+    let written=false;
+    await withLock(this.prefix,()=>{
+      this.assertOpen();
+      return this.transaction(['records'],'readwrite',tx=>{
+        const records=tx.objectStore('records'),read=records.get(this.recordKey('memory-epoch'));
+        read.onsuccess=()=>{
+          if(this.closed||read.result?.value!==epoch)return;
+          records.put({key:this.recordKey(id),id,value});written=true;
+        };
+      });
+    });
+    return written;
   };
 
   record = async (id: string): Promise<unknown | null> => {

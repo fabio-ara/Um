@@ -1,5 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
 
+test('resposta em voo não grava cache depois de revogação ou limpeza de outra aba',async({page,context})=>{
+ await boot(page);const other=await context.newPage();await boot(other);
+ await page.evaluate(async()=>{const s=await (await (window as any).__offlineTest.load()).openOffline('cache-epoch','person');await s.putRecord('memory-epoch',2);(window as any).epochStore=s;});
+ await other.evaluate(async()=>{const s=await (await (window as any).__offlineTest.load()).openOffline('cache-epoch','person');await s.invalidateMemory(3);s.close();});
+ expect(await page.evaluate(async()=>{const s=(window as any).epochStore;return {saved:await s.putRecordAtMemoryEpoch('questionnaire','old private response',2),value:await s.record('questionnaire')};})).toEqual({saved:false,value:null});
+ expect(await page.evaluate(async()=>{const s=(window as any).epochStore;return await s.putRecordAtMemoryEpoch('questionnaire','new authorized response',3);})).toBe(true);
+ await other.evaluate(async()=>{const s=await (await (window as any).__offlineTest.load()).openOffline('cache-epoch','person');await s.clear();s.close();});
+ expect(await page.evaluate(async()=>{const s=(window as any).epochStore,result={saved:await s.putRecordAtMemoryEpoch('questionnaire','response after logout',3),value:await s.record('questionnaire')};s.close();return result;})).toEqual({saved:false,value:null});
+ await other.close();
+});
+
 test('outra aba recupera recibo com claim vivo e aguarda quando o servidor ainda não confirmou',async({page,context})=>{
  await boot(page);const second=await context.newPage();await boot(second);
  await page.evaluate(async()=>{

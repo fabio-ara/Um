@@ -19,7 +19,7 @@ val stageWeb by tasks.registering(Exec::class) {
 }
 android {
  namespace="com.fabioara.um";compileSdk=36
- defaultConfig { applicationId="com.fabioara.um";minSdk=24;targetSdk=36;versionCode=14;versionName="0.5.2" }
+ defaultConfig { applicationId="com.fabioara.um";minSdk=24;targetSdk=36;versionCode=15;versionName="0.5.3" }
  signingConfigs { if(signingReady)create("release") { storeFile=file(signingPath);storePassword=signingStorePassword;keyAlias=signingAlias;keyPassword=signingKeyPassword } }
  buildTypes {
   release { isMinifyEnabled=false;if(signingReady)signingConfig=signingConfigs.getByName("release") }

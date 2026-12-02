@@ -4,26 +4,56 @@ import type {CoursePackage} from '../course-contracts.ts';
 import type {StudyApi} from './dom.ts';
 import {AppError} from '../errors.ts';
 import {applyRetrieval,retrievalVariants,studyActivity} from '../course-retrieval.ts';
+type SyncResult={refreshed:Set<string>;invalidated:boolean};
 const reads=new Set(['course_list','course_context_get','course_get','course_source_get','course_study_get','course_attempts','questionnaire_list','questionnaire_get','preparation_list','preparation_get','repertoire_bank','memory_list','memory_epoch_get','discourse_settings_get','discourse_responses','group_list','group_get']);
 const writes=new Set(['course_study_event','questionnaire_draft','questionnaire_submit','memory_save','discourse_save']);
 export async function courseClient(accountId:string,profileId:string,send:StudyApi){
  const store=await openOffline(accountId,profileId);let closed=false;
  const key=(task:string,args:Record<string,unknown>)=>'course-cache:'+task+':'+JSON.stringify(args);
- let syncing:Promise<void>|null=null;
+ const questionnaireKey=(questionnaireId:string)=>key('questionnaire_get',{questionnaireId});
+ async function refreshQuestionnaire(questionnaireId:string,observedEpoch:number):Promise<'refreshed'|'invalidated'|'unavailable'>{
+  try{
+   const fresh=await send('questionnaire_get',{questionnaireId});
+   if(closed)return 'unavailable';
+   const epoch=Number((await send('memory_epoch_get',{profileId})).epoch);
+   if(closed)return 'unavailable';
+   if(epoch!==observedEpoch){await store.invalidateMemory(epoch);if(!closed)window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId}}));return 'invalidated';}
+   const saved=await store.putRecordAtMemoryEpoch(questionnaireKey(questionnaireId),fresh,observedEpoch);
+   return saved?'refreshed':'invalidated';
+  }catch(e){
+   if(closed)return 'unavailable';
+   const status=(e as any)?.status;await store.putRecord(questionnaireKey(questionnaireId),null);
+   if(status===401)await store.clear();
+   return [401,403,404].includes(status)?'invalidated':'unavailable';
+  }
+ }
+ let syncing:Promise<SyncResult>|null=null;
  async function withPendingMemory(task:string,result:any){
   if(task!=='memory_list')return result;
   const pendingSaves=(await store.operations()).filter(o=>o.task==='memory_save'&&['local','pending','uncertain'].includes(o.state)&&o.arguments.profileId===profileId).map(o=>o.arguments);
   return {...result,pendingSaves};
  }
- async function sync(){if(closed||!navigator.onLine)return;if(syncing)return syncing;syncing=(async()=>{
+ async function sync():Promise<SyncResult>{if(closed||!navigator.onLine)return {refreshed:new Set(),invalidated:false};if(syncing)return syncing;syncing=(async()=>{
    // Resolve lost local receipts before treating an epoch jump as a revocation.
-   if(!await store.recoverMemoryReceipts(id=>send('operation_get',{operationId:id})))return;
+   if(!await store.recoverMemoryReceipts(id=>send('operation_get',{operationId:id})))return {refreshed:new Set<string>(),invalidated:false};
    const current=await send('memory_epoch_get',{profileId}),previous=await store.record('memory-epoch');
-   if(previous!==current.epoch){await store.invalidateMemory(current.epoch);if(previous!==null)window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId}}));}
+   let invalidated=false;
+   if(previous!==current.epoch){await store.invalidateMemory(current.epoch);invalidated=true;if(previous!==null)window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId}}));}
    let committedEpoch=current.epoch;
    const observe=(receipt:any)=>{if(receipt?.status==='confirmed'&&typeof receipt.result?.epoch==='number')committedEpoch=Math.max(committedEpoch,receipt.result.epoch);return receipt;};
+   const before=new Map((await store.operations()).filter(o=>o.task==='questionnaire_submit').map(o=>[o.id,o.state]));
    await store.sync(async op=>observe(await send(op.task,op.arguments)),async id=>observe(await send('operation_get',{operationId:id})));
-   if(committedEpoch>current.epoch){if(await store.record('memory-epoch')!==committedEpoch)await store.invalidateMemory(committedEpoch);window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId,reason:'local-memory-change'}}));}
+   if(committedEpoch>current.epoch){if(await store.record('memory-epoch')!==committedEpoch)await store.invalidateMemory(committedEpoch);invalidated=true;window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId,reason:'local-memory-change'}}));}
+   const refreshed=new Set<string>();
+   if(!invalidated){
+    const confirmed=(await store.operations()).filter(o=>o.task==='questionnaire_submit'&&o.state==='confirmed'&&before.get(o.id)!=='confirmed');
+    for(const questionnaireId of new Set(confirmed.map(o=>String(o.arguments.questionnaireId)))){
+     const result=await refreshQuestionnaire(questionnaireId,committedEpoch);
+     if(result==='refreshed')refreshed.add(questionnaireId);
+     if(result==='invalidated'){invalidated=true;break;}
+    }
+   }
+   return {refreshed,invalidated};
   })().finally(()=>{syncing=null;});return syncing;}
  async function api(task:string,args:Record<string,any>):Promise<any>{
   if(closed)throw Error('Perfil fechado.');
@@ -68,7 +98,7 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
    if(cached)records[formKey]={...cached,...(task==='questionnaire_draft'?{draft:{revision:args.expectedRevision+1,answers:args.answers}}:{pendingSubmission:args})};
   }
   await store.enqueue(op,records);
-  try{if(navigator.onLine){await sync();const receipt=await send('operation_get',{operationId:op.id});if(receipt){if(typeof receipt.result?.epoch==='number'&&await store.record('memory-epoch')!==receipt.result.epoch)await store.invalidateMemory(receipt.result.epoch);if(task==='questionnaire_submit')await store.putRecord(key('questionnaire_get',{questionnaireId:args.questionnaireId}),null);return {...receipt,...(feedback?{feedback}:{})};}}}catch(e){if([401,403,404].includes((e as any).status)){if((e as any).status===401)await store.clear();else await store.discardCourseReads();throw e;}if((e as any).status&&((e as any).status<500))throw e;}
+  try{if(navigator.onLine){const synced=await sync();const receipt=await send('operation_get',{operationId:op.id});if(receipt){let invalidated=synced.invalidated;if(typeof receipt.result?.epoch==='number'&&await store.record('memory-epoch')!==receipt.result.epoch){await store.invalidateMemory(receipt.result.epoch);invalidated=true;}if(task==='questionnaire_submit'&&!invalidated&&!synced.refreshed.has(args.questionnaireId)){const result=await refreshQuestionnaire(args.questionnaireId,Number((await send('memory_epoch_get',{profileId})).epoch));if(result==='invalidated')invalidated=true;}return {...receipt,...(feedback?{feedback}:{})};}}}catch(e){if([401,403,404].includes((e as any).status)){if((e as any).status===401)await store.clear();else await store.discardCourseReads();throw e;}if((e as any).status&&((e as any).status<500))throw e;}
   const queued=(await store.operations()).find(o=>o.id===op.id);if(queued&&['conflict','error'].includes(queued.state))throw new AppError('CONFLICT',queued.error||'Confira a alteração pendente.',409);
   return {operationId:op.id,status:'pending',result:{draftRevision:args.expectedRevision+1},feedback};
  }
