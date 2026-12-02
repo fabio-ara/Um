@@ -52,3 +52,22 @@ test('edição não carregada e questionários sem cache não escondem cursos di
   await expect(page.getByText('Esta edição ainda precisa ser carregada com conexão neste dispositivo.',{exact:true})).toHaveCount(0);
  }finally{await ctx.close();}
 });
+
+test('conta abre curso salvo sem exigir cache prévio de projetos anteriores',async({page})=>{
+ const ctx=await localContext({closePool:false}),account=await ctx.accountSession(),f=await courseFixture(account.identity);
+ try{
+  await f.publish();await page.goto('/');await page.getByRole('button',{name:'Entrar na conta',exact:true}).click();
+  await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
+  await page.getByRole('button',{name:'Concursos',exact:true}).click();
+  await page.getByRole('button',{name:'Concurso sintético Analista de Sistemas',exact:true}).click();
+  await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
+  await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
+  await page.route('**/api/**',route=>route.abort('failed'));await page.reload();
+  await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true})).toBeVisible();
+  await expect(page.getByText('Conecte-se para conferir outros estudos ainda não carregados neste dispositivo.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
+  await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
+ }finally{await ctx.close();}
+});
