@@ -58,6 +58,8 @@ O Um sincroniza registros como posição de tela, progresso, tentativas e marca�
 
 A organização das abas e suas posições de rolagem ficam no armazenamento local daquele dispositivo. Não espere encontrar em outro aparelho exatamente o mesmo conjunto de abas abertas. Sem rede, você pode continuar com o material armazenado quando seus direitos permitem esse uso. Abrir um conteúdo online não garante que ele será conservado para uso offline; fontes, imagens ou cursos ainda não carregados podem exigir conexão, e fontes com restrições de conservação também podem impedir o armazenamento do curso.
 
+Uma edição ou questionário ainda não carregado recebe um aviso para abrir com conexão. Os outros cursos salvos continuam disponíveis. Ao recuperar a conexão, reabra a edição indicada para carregá-la; o aviso não significa que seu progresso foi apagado.
+
 Se apagar os dados do navegador, desinstalar o aplicativo ou sair da conta antes de sincronizar, registros ainda locais podem se perder. O aplicativo não consegue recuperar de outro dispositivo uma alteração que nunca foi enviada.
 
 ## Quando uma explicação estiver confusa
