@@ -1,6 +1,6 @@
 # Estudar no Um
 
-**Guia do leitor 0.5.0 disponível na web, com uma limitação temporária no repertório offline.** O APK release 0.5.0 está assinado e testado, mas sua release pública ainda está em preparação; o APK público continua em 0.4.5. Consulte [Estado atual](estado-atual.md).
+**Guia do leitor 0.5.0 disponível na web.** O APK release 0.5.0 está assinado e testado, mas sua release pública ainda está em preparação; o APK público continua em 0.4.5. Consulte [Estado atual](estado-atual.md).
 
 O leitor apresenta um curso já preparado. Você pode acompanhar explicações, responder às atividades, consultar fontes e retomar o estudo sem manter uma conversa de IA aberta.
 
@@ -58,7 +58,6 @@ O Um sincroniza registros como posição de tela, progresso, tentativas e marca�
 
 A organização das abas e suas posições de rolagem ficam no armazenamento local daquele dispositivo. Não espere encontrar em outro aparelho exatamente o mesmo conjunto de abas abertas. Sem rede, você pode continuar com o material armazenado quando seus direitos permitem esse uso. Abrir um conteúdo online não garante que ele será conservado para uso offline; fontes, imagens ou cursos ainda não carregados podem exigir conexão, e fontes com restrições de conservação também podem impedir o armazenamento do curso.
 
-Na limitação temporária F06 do repertório, preserve fora do campo o texto do QFP-12 quando um QFP-11 existente for editado offline e o QFP-12 permanecer independente, especialmente durante a reconexão com perda de resposta HTTP.
 
 Uma edição ou questionário ainda não carregado recebe um aviso para abrir com conexão. Os outros cursos salvos continuam disponíveis. Ao recuperar a conexão, reabra a edição indicada para carregá-la; o aviso não significa que seu progresso foi apagado.
 

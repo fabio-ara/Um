@@ -1,6 +1,6 @@
 # Primeiros passos no Um
 
-**Guia da versão 0.5.0 disponível na web, com uma limitação temporária no repertório offline.** O APK release 0.5.0 está assinado e testado, mas a release pública ainda está em preparação; o APK publicado continua em 0.4.5. Confira [Estado atual](estado-atual.md) e o [relatório da consolidação](consolidacao-0.5.0.md).
+**Guia da versão 0.5.0 disponível na web.** O APK release 0.5.0 está assinado e testado, mas a release pública ainda está em preparação; o APK publicado continua em 0.4.5. Confira [Estado atual](estado-atual.md) e o [relatório da consolidação](consolidacao-0.5.0.md).
 
 O Um prepara cursos pelo ChatGPT conectado e oferece o estudo no aplicativo. O caminho depende de você já ter recebido material ou estar começando a prepará-lo.
 
@@ -50,6 +50,5 @@ Abra **Concursos → concurso e cargo → disciplina**. Use o índice, as abas e
 
 Se esquecer a senha, use **Recuperar acesso** na Conta e siga o link recebido por e-mail. Antes de trocar de dispositivo, conecte o aparelho em que estudou e confira **Sincronizar**. Para estudar sem rede, o conteúdo precisa estar armazenado e seus direitos devem permitir esse uso. As abas abertas permanecem no dispositivo em que foram organizadas.
 
-No repertório offline, a limitação temporária F06 pode deixar vazio o QFP-12 depois que um QFP-11 existente editado offline é revisado durante a reconexão com perda HTTP. Preserve o texto fora do campo até a correção ser publicada.
 
 A retomada usa telas únicas percorridas e a posição registrada; saltos de página não contam como percurso completo. Para continuar: [guia de estudo](estudar.md), [preparação de cursos](preparar-cursos.md), [manual completo](manual.md) e [relatório da consolidação](consolidacao-0.5.0.md).

@@ -1,8 +1,8 @@
 # Estado atual
 
-**Versão web publicada: Um 0.5.0, na revisão 55e6d8977ab18efed975e533d0c479b9dccbf4e9. Atualizado em 2 de dezembro de 2026.**
+**Versão web publicada: Um 0.5.0, na revisão a853809e08b476ca5f2de4e94772432663581fe3. Atualizado em 2 de dezembro de 2026.**
 
-O Pages 46823746368 foi concluído com sucesso, e o build-identity servido corresponde ao build publicado. O backend canônico está na versão 0.5.0: um-api v15 em e6780eacdfc6a997cd593e6c9f2ddfd8d693f56e, com o bundle um_consolidation_050 de 34 migrações aplicado. O MCP canônico observado é único e expõe 127 tarefas no runtime UM-20261201-consolidation-v2.1.
+O Pages 46827865660 foi concluído com sucesso, e o build-identity servido corresponde ao build publicado. O backend canônico está na versão 0.5.0: um-api v15 em e6780eacdfc6a997cd593e6c9f2ddfd8d693f56e, com o bundle um_consolidation_050 de 34 migrações aplicado. O MCP canônico observado é único e expõe 127 tarefas no runtime UM-20261201-consolidation-v2.1.
 
 O APK release **0.5.0** foi gerado e assinado com a chave existente do Um, instalado no emulador Android 15, com o APK instalado e abriu estudo offline. A release GitHub ainda não foi criada; portanto, o APK público continua identificado como **0.4.5** até a publicação ser confirmada.
 
@@ -13,12 +13,6 @@ O aceite final permanece em curso. Esta página não declara todos os 94 cenári
 Uma nova conversa real do ChatGPT concluiu fonte, quatro telas sintéticas, releitura da revisão 3, parecer e publicação 1d3642f6. A saída foi lida pelas superfícies Work e web e aberta no Android instalado, inclusive offline. O par de prompts foi conferido na revisão 7, com hashes verificados no checkpoint pela raiz. O parecer recebeu avaliação de IA da raiz.
 
 A implementação publicada na web inclui edições com cartão e progresso próprios; preparação persistente e retomável; consentimento por preparação, finalidade e autor; repertório facultativo; recuperação sem rede; estudo conjunto por blocos compatíveis; e atividades discursivas configuráveis, com avaliação facultativa por rubrica.
-
-### Limitação temporária da versão 0.5.0
-
-No repertório offline, um QFP-11 existente editado offline e um QFP-12 independente offline podem ser afetados pela reconexão com perda da resposta HTTP. Ao concluir a revisão do QFP-11, o campo do QFP-12 pode aparecer vazio.
-
-A correção passou nos 15 testes de navegador do recorte; o aceite publicado de F06 permanece pendente. Até a correção ser publicada, preserve o texto fora do campo e evite depender dessa retomada. Esta limitação não apaga a indicação de que a web está na versão 0.5.0; ela restringe uma operação específica enquanto o aceite continua em curso.
 
 ## Histórico publicado
 

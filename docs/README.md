@@ -1,8 +1,7 @@
 # Documentação do Um
 
-Os guias descrevem a versão **0.5.0 disponível na web**, publicada na revisão 55e6d8977ab18efed975e533d0c479b9dccbf4e9. O backend canônico também está em 0.5.0. O APK release 0.5.0 está assinado e foi instalado no emulador Android 15, com o APK instalado, mas a release pública ainda está em preparação; até sua confirmação, o APK publicado continua em **0.4.5**. O aceite final e o Marco A permanecem em curso. Consulte [Estado atual](estado-atual.md).
+Os guias descrevem a versão **0.5.0 disponível na web**, publicada na revisão a853809e08b476ca5f2de4e94772432663581fe3. O backend canônico também está em 0.5.0. O APK release 0.5.0 está assinado e foi instalado no emulador Android 15, com o APK instalado, mas a release pública ainda está em preparação; até sua confirmação, o APK publicado continua em **0.4.5**. O aceite final e o Marco A permanecem em curso. Consulte [Estado atual](estado-atual.md).
 
-Há uma limitação temporária no repertório offline desta versão: com QFP-11 existente editado offline e QFP-12 independente offline, a reconexão com perda HTTP pode terminar a revisão do QFP-11 e deixar o QFP-12 vazio. Consulte [Estado atual](estado-atual.md#limitação-temporária-da-versão-050).
 
 ## Para começar
 

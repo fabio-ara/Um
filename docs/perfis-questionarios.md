@@ -43,7 +43,6 @@ Depois do envio, quem conduz a preparação pede ao ChatGPT que recupere as resp
 
 Se você salvar uma resposta do repertório sem conexão, o Um informa que ela está salva neste dispositivo e aguarda sincronização. Você pode sair da tela e voltar: a resposta pendente continua visível. Enquanto o envio não for confirmado, os controles daquela resposta ficam desabilitados para evitar substituições conflitantes. Ao reconectar, confira a confirmação. Uma resposta ainda pendente não deve ser considerada recebida por quem prepara o curso. No acesso por código, a retomada offline exige que a permissão de repertório já tenha sido verificada neste dispositivo; o servidor confere novamente o acesso antes de aceitar o envio.
 
-Há uma limitação temporária conhecida na versão 0.5.0: com um QFP-11 existente editado offline e um QFP-12 independente offline, a reconexão com perda da resposta HTTP pode concluir a revisão do QFP-11 e deixar o QFP-12 vazio. Preserve o texto fora do campo até a correção ser publicada. O cenário F06 permanece não aprovado.
 
 ## Privacidade, autorização e correção
 

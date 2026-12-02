@@ -8,7 +8,7 @@ Abra o [Um](https://fabio-ara.github.io/Um/). Na entrada, **Meus estudos, repert
 
 O estudante responde no Um. Depois, pede a continuação da autoria em uma conversa com a integração Um autorizada. A conversa recupera a preparação e o contexto permitido. Não há agente produzindo conteúdo depois que a conversa termina, nem conta ChatGPT obrigatória para estudar.
 
-O APK público ainda é o da [release anterior](https://github.com/fabio-ara/Um/releases/latest). O novo APK assinado já foi instalado e exercitado no emulador Android 15; sua distribuição final aguarda a correção da fila offline descrita abaixo. Marco B depende de respostas reais e não foi substituído por participação fictícia do titular.
+O APK público ainda é o da [release anterior](https://github.com/fabio-ara/Um/releases/latest). O novo APK assinado já foi instalado e exercitado no emulador Android 15; sua distribuição final está em preparação, já com a correção da fila offline validada. Marco B depende de respostas reais e não foi substituído por participação fictícia do titular.
 
 ## 2. O que mudou
 
@@ -36,7 +36,7 @@ A suíte de integração anterior registrou 145 testes: 143 aprovados e duas pro
 
 O navegador real verificou fila offline, recibos perdidos, isolamento, cache parcial, largura de 320 a 480 CSS px e desktop, texto longo, feedback, fontes e fonte ampliada. Três sessões sintéticas demonstraram entrada tardia, avanço independente, reabertura e saída do grupo. Dois padrões distintos de erro produziram novas edições pessoais com explicações diferentes e blocos compatíveis. Cinco casos discursivos contrastam resposta informal correta, formal incorreta, parcial, ambígua e vazia.
 
-Na regressão combinada de repertório, editar uma resposta existente e salvar outra offline revelou perda da segunda após sincronizar. A correção distingue mudança local confirmada por recibo de revogação externa. Os testes incluem perda de resposta HTTP, claim ainda ativo em outra aba, dependência entre referências e revogação posterior. A correção local passou; sua publicação está pendente neste registro.
+Na regressão combinada de repertório, editar uma resposta existente e salvar outra offline revelou perda da segunda após sincronizar. A correção distingue mudança local confirmada por recibo de revogação externa. Os testes incluem perda de resposta HTTP, claim ainda ativo em outra aba, dependência entre referências e revogação posterior. A correção passou em 15 testes de navegador e foi publicada na web em a853809; a identidade servida foi conferida.
 
 O ChatGPT real retomou a preparação em outra conversa, recuperou os prompts, produziu quatro telas sintéticas, releu o conteúdo salvo, corrigiu uma ambiguidade, reabriu a revisão alterada, registrou parecer e publicou. O conteúdo foi lido independentemente pelo cliente MCP do Work, aberto na web e estudado no APK instalado. No Android, a resposta offline sobreviveu ao encerramento do aplicativo; depois da reconexão, a fila ficou sem pendências e o servidor registrou quatro telas percorridas. TalkBack foi ativado e sua árvore acessível inspecionada; não houve avaliação humana da locução. Não se afirma homologação em aparelho físico.
 
@@ -48,7 +48,7 @@ A importação oficial de anexo não foi repetida neste host: o instrumento de n
 
 | Componente | Identidade observada |
 | --- | --- |
-| Web | `55e6d8977ab18efed975e533d0c479b9dccbf4e9`, Pages `46823746368`; identidade servida conferida. |
+| Web | `a853809e08b476ca5f2de4e94772432663581fe3`, Pages `46827865660`; identidade servida conferida. |
 | API | `um-api` v15, fonte `e6780eacdfc6a997cd593e6c9f2ddfd8d693f56e`, versão 0.5.0. |
 | Migrações | Bundle `um_consolidation_050`, 34 migrações aplicadas atomicamente. |
 | MCP | Uma integração canônica observada; runtime `UM-20261201-consolidation-v2.1`, 127 tarefas; contrato `um-course/2`. |
@@ -57,7 +57,7 @@ A importação oficial de anexo não foi repetida neste host: o instrumento de n
 | Workers | Catálogo `deepseek/deepseek-flash`, DeepSeek V4.1 Flash; tarefas e esforços registrados no checkpoint privado, sem atribuição fictícia. |
 | Chat de autoria | GPT-6, configuração Pro 5/5 observada na conversa de retomada. A conversa inicial estava em Latest/Medium; não se atribui a ela uma identidade não confirmada. |
 
-Continuam abertos: distribuição da correção de sincronização, APK público final e sua conferência após download direto, limpeza exata dos objetos hospedados sintéticos e fechamento da matriz. O checkpoint privado desta mesma entrega fica em `Um_private/execucoes/consolidacao-20261201/`. Não foi criada nova campanha de reset.
+Continuam abertos: APK público final e sua conferência após download direto, limpeza exata dos objetos hospedados sintéticos e fechamento da matriz. O checkpoint privado desta mesma entrega fica em `Um_private/execucoes/consolidacao-20261201/`. Não foi criada nova campanha de reset.
 
 ## 6. Minha avaliação geral
 
@@ -72,7 +72,7 @@ A avaliação final ainda não foi atribuída. Nenhuma dimensão recebe **Boa ba
 | D05 — Personalização e qualidade das explicações | Pilotos sintéticos revistos; não substituem apreciação ou aprendizagem real. |
 | D06 — Atividades, memorização e feedback | Objetivas, rubricas e retomadas verificadas; matriz final em conferência. |
 | D07 — Progresso, edições e estudo conjunto | Provas com três participantes e duas reelaborações; cenários finais em execução. |
-| D08 — Perfil, integração e memória | Correção da fila offline validada localmente; distribuição pendente. |
+| D08 — Perfil, integração e memória | Correção da fila offline publicada na web; distribuição Android pendente. |
 | D09 — Acesso, privacidade e governança | Controles e limites registrados; não equivale a certificação jurídica. |
 | D10 — MCP, prompts e continuidade | Ciclo real Chat e leitura Work executados; anexo não repetido. |
 | D11 — Produção integral, inspeção e publicação | Ciclo hospedado executado; APK final ainda não distribuído. |

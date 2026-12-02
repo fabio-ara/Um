@@ -6,7 +6,7 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Publicado na web:** Um 0.5.0, na revisão 55e6d8977ab18efed975e533d0c479b9dccbf4e9, com o Pages 46823746368 concluído e a identidade servida igual ao build. O backend canônico está em 0.5.0, com um-api v15, 34 migrações aplicadas e o MCP de 127 tarefas. **Android:** a release pública permanece 0.4.5; o APK release 0.5.0 foi gerado, assinado, instalado e testado offline, mas a release GitHub ainda não existe. A conclusão aguarda a correção F06 e a publicação Android. O aceite final e o Marco A continuam em curso; não há declaração de aprovação dos 94 cenários nem de Boa base nas 12 dimensões.
+**Publicado na web:** Um 0.5.0, na revisão a853809e08b476ca5f2de4e94772432663581fe3, com o Pages 46827865660 concluído e a identidade servida igual ao build. O backend canônico está em 0.5.0, com um-api v15, 34 migrações aplicadas e o MCP de 127 tarefas. **Android:** a release pública permanece 0.4.5; o APK release 0.5.0 foi gerado, assinado, instalado e testado offline, mas a release GitHub ainda não existe. A conclusão aguarda a publicação Android e o fechamento da matriz. O aceite final e o Marco A continuam em curso; não há declaração de aprovação dos 94 cenários nem de Boa base nas 12 dimensões.
 
 ## Como o Um procura ensinar
 
@@ -56,7 +56,6 @@ O APK release 0.5.0 foi gerado e instalado no emulador Android 15, com o APK ins
 
 O [estado atual](docs/estado-atual.md) separa versão web publicada, backend, APK público, artefato Android em publicação, condições de uso e limites. A documentação não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
 
-**Limitação temporária da 0.5.0:** com um QFP-11 existente editado offline e um QFP-12 independente offline, a reconexão com perda da resposta HTTP pode terminar a revisão do QFP-11 e deixar o QFP-12 vazio. Preserve o texto fora do campo até a correção ser publicada. O cenário F06 não está aprovado.
 
 ## Documentação
 
