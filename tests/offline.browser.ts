@@ -1,5 +1,55 @@
 import { expect, test, type Page } from "@playwright/test";
 
+test('outra aba recupera recibo com claim vivo e aguarda quando o servidor ainda não confirmou',async({page,context})=>{
+ await boot(page);const second=await context.newPage();await boot(second);
+ await page.evaluate(async()=>{
+  const t=(window as any).__offlineTest,s=await (await t.load()).openOffline('claimed-memory','profile');
+  await s.putRecord('memory-epoch',0);
+  await s.enqueue(t.operation('first','claimed-memory','profile','memory_save',{profileId:'profile',itemId:'one',questionKey:'QFP-11',expectedEpoch:0}));
+  await s.enqueue(t.operation('second','claimed-memory','profile','memory_save',{profileId:'profile',itemId:'two',questionKey:'QFP-12',expectedEpoch:0,value:'independente'}));
+  await s.enqueue(t.operation('relations','claimed-memory','profile','memory_save',{profileId:'profile',itemId:'three',questionKey:'QFP-13',expectedEpoch:0,value:'relação antiga'}));
+  (window as any).queueStarted=false;
+  (window as any).syncPromise=s.sync(async(o:any)=>{(window as any).queueStarted=true;await new Promise<void>(resolve=>(window as any).releaseQueue=resolve);return {...t.receipt(o.id),result:{profileId:'profile',itemId:'one',epoch:1}};},async()=>null).then(()=>s.close());
+ });
+ await expect.poll(()=>page.evaluate(()=>(window as any).queueStarted)).toBe(true);
+ const outcome=await second.evaluate(async()=>{
+  const t=(window as any).__offlineTest,s=await (await t.load()).openOffline('claimed-memory','profile');
+  const waiting=await s.recoverMemoryReceipts(async()=>null),before=await s.record('memory-epoch');
+  const ready=await s.recoverMemoryReceipts(async(id:string)=>({...t.receipt(id),result:{profileId:'profile',itemId:'one',epoch:1}}));
+  const sent:any[]=[];await s.sync(async(o:any)=>{sent.push([o.id,o.arguments.expectedEpoch]);return t.receipt(o.id);},async()=>null);
+  const states=(await s.operations()).map((o:any)=>[o.id,o.state]);s.close();return {waiting,before,ready,sent,states};
+ });
+ expect(outcome).toEqual({waiting:false,before:0,ready:true,sent:[['second',1]],states:[['first','confirmed'],['second','confirmed'],['relations','conflict']]});
+ await page.evaluate(async()=>{(window as any).releaseQueue();await (window as any).syncPromise;const s=await (await (window as any).__offlineTest.load()).openOffline('claimed-memory','profile');await s.clear();s.close();});await second.close();
+});
+
+test('recibo perdido explica a mudança local, preserva resposta independente e não ultrapassa revogação posterior',async({page})=>{
+ await boot(page);
+ const result=await page.evaluate(async()=>{
+  const t=(window as any).__offlineTest,{openOffline}=await t.load(),out=[];
+  for(const remoteRevocation of [false,true]){
+   const account='local-transition-'+remoteRevocation,s=await openOffline(account,'profile');
+   await s.putRecord('memory-epoch',0);
+   const op=(id:string,key:string,itemId:string)=>t.operation(id,account,'profile','memory_save',{profileId:'profile',itemId,questionKey:key,expectedRevision:1,expectedEpoch:0,value:'rascunho '+id});
+   await s.enqueue(op('first','QFP-11','one'));await s.enqueue(op('independent','QFP-12','two'));
+   await s.enqueue(op('dependent','QFP-14:one','three'));
+   const sent:any[]=[];await s.sync(async(o:any)=>{sent.push([o.id,o.arguments.expectedEpoch]);throw Error('response lost after commit');},async()=>null);
+   s.close();const reopened=await openOffline(account,'profile');
+   const receipt={...t.receipt('first'),result:{profileId:'profile',itemId:'one',epoch:1}};
+   await reopened.recoverMemoryReceipts(async(id:string)=>id==='first'?receipt:null);
+   const known=await reopened.record('memory-epoch');
+   if(remoteRevocation)await reopened.invalidateMemory(2);
+   await reopened.sync(async(o:any)=>{sent.push([o.id,o.arguments.expectedEpoch]);return t.receipt(o.id);},async()=>null);
+   out.push({remoteRevocation,known,sent,states:(await reopened.operations()).map((o:any)=>[o.id,o.state]),payloads:(await reopened.operations()).filter((o:any)=>o.state==='conflict').map((o:any)=>o.arguments)});
+   await reopened.clear();reopened.close();
+  }return out;
+ });
+ expect(result).toEqual([
+  {remoteRevocation:false,known:1,sent:[['first',0],['independent',1]],states:[['first','confirmed'],['independent','confirmed'],['dependent','conflict']],payloads:[{operationId:'dependent'}]},
+  {remoteRevocation:true,known:1,sent:[['first',0]],states:[['first','confirmed'],['independent','conflict'],['dependent','conflict']],payloads:[{operationId:'independent'},{operationId:'dependent'}]}
+ ]);
+});
+
 test('mudança de memória apaga conteúdo antigo e recupera somente recibos, sem reenviar payload revogado',async({page})=>{
  await boot(page);
  const result=await page.evaluate(async()=>{

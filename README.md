@@ -6,7 +6,7 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Publicado:** Um 0.4.5 para web e Android, na revisão 36077252f851e9370fd984bd3c244667d12ce7fc. **Candidata de consolidação:** implementação e provas locais na árvore de trabalho, ainda sem commit ou deploy. Não há declaração de 0.5.0 publicada, e os aceites da consolidação ainda não estão concluídos.
+**Publicado na web:** Um 0.5.0, na revisão 55e6d8977ab18efed975e533d0c479b9dccbf4e9, com o Pages 46823746368 concluído e a identidade servida igual ao build. O backend canônico está em 0.5.0, com um-api v15, 34 migrações aplicadas e o MCP de 127 tarefas. **Android:** a release pública permanece 0.4.5; o APK release 0.5.0 foi gerado, assinado, instalado e testado offline, mas a release GitHub ainda não existe. A conclusão aguarda a correção F06 e a publicação Android. O aceite final e o Marco A continuam em curso; não há declaração de aprovação dos 94 cenários nem de Boa base nas 12 dimensões.
 
 ## Como o Um procura ensinar
 
@@ -50,16 +50,19 @@ O [guia de preparação](docs/preparar-cursos.md) acompanha a produção, a revi
 
 ## O que está disponível
 
-A versão publicada é a **0.4.5**. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
+A web publica a versão **0.5.0**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
 
-A candidata local acrescenta edições com cartões e progressos próprios; preparação retomável com consentimento por finalidade; repertório opcional; recuperação sem rede; estudo conjunto por blocos; e atividades discursivas com avaliação facultativa em lote. Esses recursos estão em validação e não devem ser tomados como disponibilidade da versão publicada. As provas locais e as pendências estão no [status da entrega](STATUS.md).
+O APK release 0.5.0 foi gerado e instalado no emulador Android 15, com o APK instalado com estudo offline. A release GitHub ainda não foi criada, então o APK disponível na release pública continua na versão **0.4.5**. As provas e pendências estão no [status da entrega](STATUS.md).
 
-O [estado atual](docs/estado-atual.md) separa a versão publicada, a candidata, as condições de uso e os limites. A documentação descreve o produto e a consolidação em revisão; não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
+O [estado atual](docs/estado-atual.md) separa versão web publicada, backend, APK público, artefato Android em publicação, condições de uso e limites. A documentação não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
+
+**Limitação temporária da 0.5.0:** com um QFP-11 existente editado offline e um QFP-12 independente offline, a reconexão com perda da resposta HTTP pode terminar a revisão do QFP-11 e deixar o QFP-12 vazio. Preserve o texto fora do campo até a correção ser publicada. O cenário F06 não está aprovado.
 
 ## Documentação
 
 - [Manual do Um](docs/manual.md): visão completa do funcionamento e regra de atualização da documentação.
-- [Estado atual](docs/estado-atual.md): diferença entre a versão publicada e a candidata em validação.
+- [Estado atual](docs/estado-atual.md): versão web e backend publicados, situação do APK e limites atuais.
+- [Relatório da consolidação 0.5.0](docs/consolidacao-0.5.0.md): fechamento da entrega e evidências reunidas pela raiz.
 - [Primeiros passos](docs/primeiros-passos.md): começar a preparar ou a estudar.
 - [Pedagogia](docs/pedagogia-compreensao.md): compreensão, rigor, exemplos e atividades.
 - [Revisão de literatura](docs/revisao-de-literatura.md): fundamentos, decisões de desenho e limites das alegações.

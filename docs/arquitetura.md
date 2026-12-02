@@ -1,4 +1,4 @@
-> **Referência de engenharia — candidata, ainda não publicada.** Parte dos contratos abaixo descreve o leitor anterior e as APIs legadas. O modelo pedagógico atual de concursos é de curso integral por perfil; consulte o [manual](manual.md), o [contrato de cursos](cursos-mcp.md), [preparar cursos](preparar-cursos.md) e [dados e acesso](dados.md). A candidata não anuncia disponibilidade nem substitui a indicação de [Estado atual](estado-atual.md).
+> **Referência de engenharia da versão 0.5.0.** A web e o backend canônico estão publicados; o APK 0.5.0 está assinado e em publicação, enquanto o APK público permanece em 0.4.5. Parte dos contratos abaixo descreve o leitor anterior e as APIs legadas. O modelo pedagógico atual de concursos é de curso integral por perfil; consulte o [manual](manual.md), o [contrato de cursos](cursos-mcp.md), [preparar cursos](preparar-cursos.md) e [dados e acesso](dados.md).
 
 # Fundação do Um
 
@@ -54,7 +54,7 @@ A documentação pública deve acompanhar a implementação na mesma entrega. Ma
 
 As APIs legadas de formulário, autoria, projetos, convites, acervo, pacotes e estudo permanecem por compatibilidade histórica. O antigo curso comum e o antigo fluxo por pacote não são a pedagogia atual. `bundle_publish` e `authoring_*` mantêm o portão histórico de produção, releitura integral e inspeção separada, mas não recebem consentimento MCP presumido nem substituem cursos por perfil. A migração de identidade preserva snapshots de edições antigas; preparação com hash inconsistente deve ser recriada com `useCurrentPrompts`, sem alterar a edição publicada disponível.
 
-Para fundamentação, decisões e limites, consulte [revisão de literatura](revisao-de-literatura.md), [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) e [bibliografia](referencias.md). Esta arquitetura candidata não promete eficácia, conformidade, revisão humana, validação de produção nem exclusão externa mágica.
+Para fundamentação, decisões e limites, consulte [revisão de literatura](revisao-de-literatura.md), [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) e [bibliografia](referencias.md). Esta arquitetura da versão 0.5.0 não promete eficácia, conformidade, revisão humana ou exclusão externa mágica.
 
 ### Custódia de fontes pessoais
 

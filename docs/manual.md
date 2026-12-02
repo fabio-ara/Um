@@ -1,6 +1,6 @@
 # Manual do Um
 
-**Produto candidato em validação, ainda não publicado.** Esta página descreve o funcionamento implementado na candidata e não anuncia disponibilidade. A versão publicada continua identificada em [Estado atual](estado-atual.md); quando as duas divergirem, prevalece a indicação do estado publicado para o que já está no ar, e este manual para o candidato em revisão.
+**Manual da versão 0.5.0 disponível na web, com uma limitação temporária no repertório offline.** O backend canônico também está em 0.5.0. O APK release 0.5.0 está assinado, instalado e testado offline, mas sua release pública ainda está em preparação; o APK publicado continua em 0.4.5. Consulte [Estado atual](estado-atual.md) e o [relatório da consolidação](consolidacao-0.5.0.md).
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 
@@ -66,6 +66,8 @@ As referências de uma tela abrem fontes em abas de consulta. Volte à aba do as
 
 O estudo sem conexão depende de conteúdo armazenado e de direitos que permitam sua conservação. Abrir um material online não garante disponibilidade offline. A primeira abertura de um curso, uma fonte ainda não obtida ou uma atualização podem exigir rede. O controle **Sincronizar** informa a situação da conexão e dos registros locais.
 
+Na limitação temporária F06 da versão 0.5.0, preserve fora do campo o texto do QFP-12 quando um QFP-11 existente for editado offline e o QFP-12 permanecer independente offline, sobretudo antes de reconectar após perda de resposta HTTP. Consulte [Estado atual](estado-atual.md#limitação-temporária-da-versão-050).
+
 Posição de tela, progresso, tentativas e marcações podem acompanhar a sincronização. A organização das abas e suas posições de rolagem permanecem locais ao dispositivo. Antes de trocar de aparelho ou sair, conecte o aparelho usado no estudo e confira a sincronização. Limpar dados do navegador, desinstalar o aplicativo ou perder o dispositivo pode eliminar registros ainda não enviados; sair da conta também limpa os dados locais naquele aparelho.
 
 ## Estudo conjunto por blocos
@@ -96,4 +98,4 @@ Para continuar, veja [primeiros passos](primeiros-passos.md), [estudo](estudar.m
 
 ## Fundamentação e limites
 
-A [revisão de literatura](revisao-de-literatura.md) reúne a pesquisa desta consolidação e a base consultada no AraLearn. A [bibliografia](referencias.md) identifica as fontes e os limites de acesso; a [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) liga evidências e decisões. O intervalo em telas, a integração pessoal e o indicador de blocos são decisões do Um a avaliar, não resultados de eficácia demonstrados por essas referências.
+A [revisão de literatura](revisao-de-literatura.md) reúne a pesquisa desta consolidação e a base consultada no AraLearn. A [bibliografia](referencias.md) identifica as fontes e os limites de acesso; a [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) liga evidências e decisões. O intervalo em telas, a integração pessoal e o indicador de blocos são decisões do Um a avaliar, não resultados de eficácia demonstrados por essas referências. O [relatório da consolidação 0.5.0](consolidacao-0.5.0.md) registra o fechamento da entrega.

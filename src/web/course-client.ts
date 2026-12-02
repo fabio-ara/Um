@@ -16,12 +16,14 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
   return {...result,pendingSaves};
  }
  async function sync(){if(closed||!navigator.onLine)return;if(syncing)return syncing;syncing=(async()=>{
+   // Resolve lost local receipts before treating an epoch jump as a revocation.
+   if(!await store.recoverMemoryReceipts(id=>send('operation_get',{operationId:id})))return;
    const current=await send('memory_epoch_get',{profileId}),previous=await store.record('memory-epoch');
    if(previous!==current.epoch){await store.invalidateMemory(current.epoch);if(previous!==null)window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId}}));}
    let committedEpoch=current.epoch;
    const observe=(receipt:any)=>{if(receipt?.status==='confirmed'&&typeof receipt.result?.epoch==='number')committedEpoch=Math.max(committedEpoch,receipt.result.epoch);return receipt;};
    await store.sync(async op=>observe(await send(op.task,op.arguments)),async id=>observe(await send('operation_get',{operationId:id})));
-   if(committedEpoch>current.epoch){await store.invalidateMemory(committedEpoch);window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId,reason:'local-memory-change'}}));}
+   if(committedEpoch>current.epoch){if(await store.record('memory-epoch')!==committedEpoch)await store.invalidateMemory(committedEpoch);window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId,reason:'local-memory-change'}}));}
   })().finally(()=>{syncing=null;});return syncing;}
  async function api(task:string,args:Record<string,any>):Promise<any>{
   if(closed)throw Error('Perfil fechado.');

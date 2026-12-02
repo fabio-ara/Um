@@ -64,6 +64,7 @@ export interface OfflineStore {
   discardPreparedReads(): Promise<void>;
   discardCourseReads(): Promise<void>;
   invalidateMemory(epoch:number): Promise<void>;
+  recoverMemoryReceipts(recover:(id:string)=>Promise<Receipt|null>): Promise<boolean>;
   evictPackage(projectId:string,personal:boolean): Promise<void>;
   close(): void;
 }
@@ -611,6 +612,47 @@ class OfflineStoreImpl implements OfflineStore {
     });
   }
 
+  /** A receipt can explain a local epoch transition. Only independent, never
+   * sent bank answers may follow it; dependent/uncertain payloads stay guarded. */
+  private acceptMemoryReceipt(row:OperationRow,receipt:Receipt):Promise<void>{
+    const result=receipt.result as {profileId?:string;itemId?:string;epoch?:number};
+    const before=Number(row.arguments.expectedEpoch),after=result?.epoch;
+    if(row.task!=='memory_save'||row.receiptOnly||!isConfirmedReceipt(receipt,row.id)||result?.profileId!==this.profileId||result.itemId!==row.arguments.itemId||!Number.isSafeInteger(before)||typeof after!=='number'||!Number.isSafeInteger(after)||after<=before)return Promise.resolve();
+    return this.transaction([...STORES],'readwrite',tx=>{
+      const records=tx.objectStore('records'),read=records.get(this.recordKey('memory-epoch'));
+      read.onsuccess=()=>{
+        if(read.result?.value!==before)return; // An unexplained/remote change is never rebased.
+        for(const name of ['records','packages','heads'] as const)tx.objectStore(name).delete(rangeForPrefix(this.prefix));
+        records.put({key:this.recordKey('memory-epoch'),value:after});
+        const cursor=tx.objectStore('operations').openCursor(rangeForPrefix(this.prefix));
+        cursor.onsuccess=()=>{const c=cursor.result;if(!c)return;const next=c.value as OperationRow;
+          if(next.id===row.id)c.update({...next,state:'confirmed',arguments:{operationId:next.id},receiptOnly:true,claimToken:undefined,claimedAt:undefined,error:undefined});
+          else if(next.task==='memory_save'&&['local','pending'].includes(next.state)&&!next.claimToken&&!next.receiptOnly&&next.arguments.expectedEpoch===before&&next.arguments.itemId!==row.arguments.itemId&&/^QFP-(0[0-9]|1[0-2])$/.test(String(next.arguments.questionKey))){
+            c.update({...next,arguments:{...next.arguments,expectedEpoch:after}});
+          }else if(['memory_save','questionnaire_draft','questionnaire_submit','discourse_save','form_draft','form_submit'].includes(next.task)&&Number(next.arguments.expectedEpoch??-1)<after){
+            c.update({...next,arguments:{operationId:next.id},state:next.state==='confirmed'?'confirmed':isTerminal(next.state)?'conflict':'uncertain',receiptOnly:true,error:next.state==='confirmed'?undefined:'Uma referência ou autorização mudou. Confira sua resposta antes de reenviar.',claimToken:undefined,claimedAt:undefined});
+          }c.continue();
+        };
+      };
+    });
+  }
+
+  recoverMemoryReceipts=async(recover:(id:string)=>Promise<Receipt|null>):Promise<boolean>=>{
+    this.assertOpen();
+    return withLock(this.prefix,async()=>{
+      const rows=((await this.getAll('operations')) as unknown as OperationRow[]).sort(operationOrder);
+      for(const row of rows){
+        if(isTerminal(row.state)||row.task!=='memory_save'||row.receiptOnly)continue;
+        if(row.state==='uncertain'||row.claimToken){
+          const receipt=await recover(row.id);
+          if(receipt&&isConfirmedReceipt(receipt,row.id))await this.acceptMemoryReceipt(row,receipt);
+          else if(row.claimToken&&!isStale(row,Date.now()))return false;
+        }
+      }
+      return true;
+    });
+  };
+
   sync = async (
     send: (operation: QueuedOperation) => Promise<Receipt>,
     recover: (id: string) => Promise<Receipt | null>,
@@ -621,7 +663,10 @@ class OfflineStoreImpl implements OfflineStore {
     }
     await withLock(this.prefix, async () => {
       const rows = ((await this.getAll("operations")) as unknown as OperationRow[]).sort(operationOrder);
-      for (const row of rows) {
+      for (const snapshot of rows) {
+        // A prior confirmed memory write may have advanced independent drafts.
+        const row=await this.getOne('operations',snapshot.key) as OperationRow|null;
+        if(!row)continue;
         if (isTerminal(row.state)) continue;
         // Another tab owns the earlier write. Its receipt is a causal barrier.
         if (typeof row.claimToken === "string" && !isStale(row, Date.now())) break;
@@ -646,6 +691,7 @@ class OfflineStoreImpl implements OfflineStore {
               if (!isConfirmedReceipt(recovered, id)) {
                 fail("BAD_RECEIPT", "recovered receipt does not confirm the operation", 502);
               }
+              await this.acceptMemoryReceipt(row,recovered);
               await this.settle(key, token, "confirmed");
               continue;
             }
@@ -658,6 +704,7 @@ class OfflineStoreImpl implements OfflineStore {
           if (!isConfirmedReceipt(receipt, id)) {
             fail("BAD_RECEIPT", "receipt does not confirm the operation", 502);
           }
+          await this.acceptMemoryReceipt(row,receipt);
         } catch (error) {
           failure = error;
         }

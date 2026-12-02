@@ -1,6 +1,6 @@
 # Operação, retenção e recuperação
 
-Registro da consolidação iniciada em 1º de dezembro de 2026. **Candidata em validação**, sem declarar publicação por este documento. O aviso para estudantes está em [Privacidade](privacidade.md); a identidade publicada deve ser conferida em [Estado atual](estado-atual.md).
+Registro da consolidação iniciada em 1º de dezembro de 2026. A versão **0.5.0 está disponível na web** e o backend canônico também está publicado; o APK 0.5.0 aguarda a confirmação da release pública, com o APK público ainda em 0.4.5. O aviso para estudantes está em [Privacidade](privacidade.md); as identidades publicadas devem ser conferidas em [Estado atual](estado-atual.md).
 
 ## Responsabilidade e alcance
 

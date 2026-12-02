@@ -1,6 +1,6 @@
 # Estudar no Um
 
-**Produto candidato em validação, ainda não publicado.** Este guia descreve o leitor da candidata. A versão publicada permanece identificada em [Estado atual](estado-atual.md).
+**Guia do leitor 0.5.0 disponível na web, com uma limitação temporária no repertório offline.** O APK release 0.5.0 está assinado e testado, mas sua release pública ainda está em preparação; o APK público continua em 0.4.5. Consulte [Estado atual](estado-atual.md).
 
 O leitor apresenta um curso já preparado. Você pode acompanhar explicações, responder às atividades, consultar fontes e retomar o estudo sem manter uma conversa de IA aberta.
 
@@ -58,6 +58,8 @@ O Um sincroniza registros como posição de tela, progresso, tentativas e marca�
 
 A organização das abas e suas posições de rolagem ficam no armazenamento local daquele dispositivo. Não espere encontrar em outro aparelho exatamente o mesmo conjunto de abas abertas. Sem rede, você pode continuar com o material armazenado quando seus direitos permitem esse uso. Abrir um conteúdo online não garante que ele será conservado para uso offline; fontes, imagens ou cursos ainda não carregados podem exigir conexão, e fontes com restrições de conservação também podem impedir o armazenamento do curso.
 
+Na limitação temporária F06 do repertório, preserve fora do campo o texto do QFP-12 quando um QFP-11 existente for editado offline e o QFP-12 permanecer independente, especialmente durante a reconexão com perda de resposta HTTP.
+
 Uma edição ou questionário ainda não carregado recebe um aviso para abrir com conexão. Os outros cursos salvos continuam disponíveis. Ao recuperar a conexão, reabra a edição indicada para carregá-la; o aviso não significa que seu progresso foi apagado.
 
 Se apagar os dados do navegador, desinstalar o aplicativo ou sair da conta antes de sincronizar, registros ainda locais podem se perder. O aplicativo não consegue recuperar de outro dispositivo uma alteração que nunca foi enviada.
@@ -66,4 +68,4 @@ Se apagar os dados do navegador, desinstalar o aplicativo ou sair da conta antes
 
 Leve à conversa de preparação o curso, o assunto e a tela em que a dificuldade apareceu. Dizer “não entendi como essa conclusão sai do exemplo” ou “este termo aparece antes de ser explicado” ajuda a localizar o problema. Peça que o assistente consulte o conteúdo salvo e examine o restante da sequência, especialmente quando a dificuldade se repete. Uma edição revisada deve manter o rigor e corrigir o desenvolvimento da explicação, sem apenas encurtá-la.
 
-Veja também [pedagogia](pedagogia-compreensao.md), [preparação e revisão](preparar-cursos.md) e [manual](manual.md).
+Veja também [pedagogia](pedagogia-compreensao.md), [preparação e revisão](preparar-cursos.md), [manual](manual.md) e [relatório da consolidação](consolidacao-0.5.0.md).
