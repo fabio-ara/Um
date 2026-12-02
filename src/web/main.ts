@@ -5,7 +5,7 @@ import {gettingStarted,allPages} from './getting-started.ts';
 import {mountAuth} from './auth-view.ts';
 import {escapeHtml as esc,iconButton,announce} from './dom.ts';
 import {mountRepertoire} from './repertoire-view.ts';
-import {mountPreparation} from './preparation-view.ts';
+import {mountPreparation,preparationStatus} from './preparation-view.ts';
 import {mountForm} from './form-view.ts';
 import {mountProfiles} from './profile-view.ts';
 import {mountExplore} from './explore-view.ts';
@@ -77,7 +77,7 @@ async function renderPreparations(target:HTMLElement,profile:string,contest?:str
  const guest=getCodeSession(),allowed=!guest||guest.repertoireAccess===true;
  let count=0;if(allowed){target.insertAdjacentHTML('beforeend','<div class="actions"><button type="button" data-action="repertoire">Seu repertório e privacidade</button><button type="button" data-action="preparation-request">Preparar um estudo</button></div>');count++;}
  for(const p of preparations){if(contestOnly&&p.purpose!=='contest'||contest&&JSON.stringify([p.objective.contest,p.objective.role])!==contest)continue;
- target.insertAdjacentHTML('beforeend',`<article class="card"><h2>${esc(p.title)}</h2><p>${esc(p.next_step)}</p><button type="button" data-action="preparation" data-preparation="${esc(p.id)}">Abrir preparação e respostas</button></article>`);count++;}
+ target.insertAdjacentHTML('beforeend',`<article class="card"><h2>${esc(p.title)}</h2><p>${esc(preparationStatus(p.status))}</p><button type="button" data-action="preparation" data-preparation="${esc(p.id)}">Abrir preparação e respostas</button></article>`);count++;}
  return count;
 }
 async function openCourseQuestionnaire(root:HTMLElement,id:string){

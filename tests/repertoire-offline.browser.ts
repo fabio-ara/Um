@@ -8,9 +8,19 @@ test('repertório por código retoma rascunho offline, sincroniza e recupera rec
  const ctx=await localContext({closePool:false}),actor=await ctx.account(),call=(n:any,a:any)=>execute(n,a,actor) as Promise<any>;
  try{
   const profileId=(await call('profile_create',{operationId:uuid(),self:false,fields:{name:'Repertório offline sintético'}})).result.profileId;
+  const authorStep='Ler productionGuide e appliedPrompts; conferir recibos internos.';
+  const preparationId=(await call('preparation_create',{operationId:uuid(),profileId,title:'Preparação sintética persistente',objective:{purpose:'personal_integration',goal:'Relacionar referências facultativas.'},nextStep:authorStep})).result.preparationId;
   const issued=await call('study_code_create',{operationId:uuid(),profileId,courseIds:[],questionnaireIds:[],repertoireAccess:true});
   await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(issued.code);await page.getByRole('button',{name:'Abrir meu estudo'}).click();await expect(page.locator('.study-areas')).toBeVisible();
-  await openStudies(page);await page.getByRole('button',{name:'Seu repertório e privacidade'}).click();
+  await openStudies(page);
+  await expect(page.getByText('Perguntas em preparação',{exact:true})).toBeVisible();
+  await expect(page.getByText(authorStep,{exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Abrir preparação e respostas',exact:true}).click();
+  await expect(page.getByText('Perguntas em preparação',{exact:true})).toBeVisible();
+  await expect(page.getByText(authorStep,{exact:true})).toHaveCount(0);
+  expect((await call('preparation_get',{preparationId})).preparation.next_step).toBe(authorStep);
+  await page.locator('.preparation-view').getByRole('button',{name:'Voltar',exact:true}).click();
+  await page.getByRole('button',{name:'Seu repertório e privacidade'}).click();
   const question=page.locator('#q-QFP-11');await question.getByRole('button',{name:'Adicionar interesse'}).click();await question.getByRole('textbox',{name:'Interesse',exact:true}).fill('Astronomia sintética');await question.getByRole('textbox',{name:'O que conhece ou gosta nele (opcional)'}).fill('Reconheço nomes; não sei explicar.');
   await context.setOffline(true);await question.getByRole('button',{name:'Salvar rascunho',exact:true}).click();await expect(question).toContainText('aguardando sincronização');
   await page.locator('.repertoire-view').getByRole('button',{name:'Voltar',exact:true}).click();await page.getByRole('button',{name:'Seu repertório e privacidade'}).click();
@@ -22,8 +32,8 @@ test('repertório por código retoma rascunho offline, sincroniza e recupera rec
   await page.reload();await openStudies(page);await page.getByRole('button',{name:'Seu repertório e privacidade'}).click();await expect(question).toContainText('Respondido');await expect(question.getByRole('textbox',{name:'Interesse',exact:true})).toHaveValue('Astronomia sintética');
   const rows=(await ctx.admin.query("select revision,value from um.memory_items where profile_id=$1 and question_key='QFP-11'",[profileId])).rows;
   expect(lost).toBe(true);expect(rows).toHaveLength(1);expect(rows[0].revision).toBe(2);expect(rows[0].value).toEqual([{name:'Astronomia sintética',description:'Reconheço nomes; não sei explicar.'}]);
-  const receiptState=await page.evaluate(async id=>new Promise<string>((resolve,reject)=>{const request=indexedDB.open('um-offline-v1');request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,read=db.transaction('operations').objectStore('operations').getAll();read.onerror=()=>{db.close();reject(read.error);};read.onsuccess=()=>{const state=read.result.find(o=>o.id===id)?.state;db.close();resolve(state);};};}),lostOperation);
-  expect(receiptState).toBe('confirmed');
+  const receiptState=()=>page.evaluate(async id=>new Promise<string>((resolve,reject)=>{const request=indexedDB.open('um-offline-v1');request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,read=db.transaction('operations').objectStore('operations').getAll();read.onerror=()=>{db.close();reject(read.error);};read.onsuccess=()=>{const state=read.result.find(o=>o.id===id)?.state;db.close();resolve(state);};};}),lostOperation);
+  await expect.poll(receiptState).toBe('confirmed');
   const familiarity=page.locator('article[id^="q-QFP-14:"]');await familiarity.getByRole('radio',{name:'Reconheço só o nome',exact:true}).check();await familiarity.getByRole('button',{name:'Confirmar resposta',exact:true}).click();await expect(familiarity.getByRole('radio',{name:'Reconheço só o nome',exact:true})).toBeChecked();
   await question.getByRole('textbox',{name:'O que conhece ou gosta nele (opcional)'}).fill('Lembro um exemplo, mas ainda não consigo explicar.');await question.getByRole('button',{name:'Confirmar resposta',exact:true}).click();
   await expect(question.getByRole('textbox',{name:'O que conhece ou gosta nele (opcional)'})).toHaveValue('Lembro um exemplo, mas ainda não consigo explicar.');await expect(question.getByRole('button',{name:'Confirmar resposta',exact:true})).toBeEnabled();
