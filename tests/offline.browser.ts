@@ -4,6 +4,8 @@ test('resposta em voo não grava cache depois de revogação ou limpeza de outra
  await boot(page);const other=await context.newPage();await boot(other);
  await page.evaluate(async()=>{const s=await (await (window as any).__offlineTest.load()).openOffline('cache-epoch','person');await s.putRecord('memory-epoch',2);(window as any).epochStore=s;});
  await other.evaluate(async()=>{const s=await (await (window as any).__offlineTest.load()).openOffline('cache-epoch','person');await s.invalidateMemory(3);s.close();});
+ await page.evaluate(async()=>{const s=(window as any).epochStore;await s.invalidateMemory(2);});
+ expect(await page.evaluate(async()=>await (window as any).epochStore.record('memory-epoch'))).toBe(3);
  expect(await page.evaluate(async()=>{const s=(window as any).epochStore;return {saved:await s.putRecordAtMemoryEpoch('questionnaire','old private response',2),value:await s.record('questionnaire')};})).toEqual({saved:false,value:null});
  expect(await page.evaluate(async()=>{const s=(window as any).epochStore;return await s.putRecordAtMemoryEpoch('questionnaire','new authorized response',3);})).toBe(true);
  await other.evaluate(async()=>{const s=await (await (window as any).__offlineTest.load()).openOffline('cache-epoch','person');await s.clear();s.close();});

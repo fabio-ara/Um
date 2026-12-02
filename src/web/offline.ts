@@ -791,6 +791,10 @@ class OfflineStoreImpl implements OfflineStore {
   invalidateMemory = async (epoch:number): Promise<void> => {
     this.assertOpen();
     await withLock(this.prefix,()=>this.transaction([...STORES],'readwrite',tx=>{
+      const prior=tx.objectStore('records').get(this.recordKey('memory-epoch'));
+      prior.onsuccess=()=>{
+      // A delayed epoch check from another tab cannot undo a newer revocation.
+      if(Number(prior.result?.value??-1)>epoch)return;
       for(const name of ['records','packages','heads'] as const)tx.objectStore(name).delete(rangeForPrefix(this.prefix));
       tx.objectStore('records').put({key:this.recordKey('memory-epoch'),value:epoch});
       const cursor=tx.objectStore('operations').openCursor(rangeForPrefix(this.prefix));
@@ -798,6 +802,7 @@ class OfflineStoreImpl implements OfflineStore {
         if(['memory_save','questionnaire_draft','questionnaire_submit','discourse_save','form_draft','form_submit'].includes(row.task)&&Number(row.arguments.expectedEpoch??-1)<epoch){
           c.update({...row,arguments:{operationId:row.id},state:row.state==='confirmed'?'confirmed':isTerminal(row.state)?'conflict':'uncertain',receiptOnly:true,error:row.state==='confirmed'?undefined:'Uma referência ou autorização mudou. A cópia antiga foi retirada; confira o recibo antes de responder novamente.',claimToken:undefined,claimedAt:undefined});
         }c.continue();
+      };
       };
     }));
   };

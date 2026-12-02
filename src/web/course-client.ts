@@ -19,6 +19,7 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
    if(closed)return 'unavailable';
    if(epoch!==observedEpoch){await store.invalidateMemory(epoch);if(!closed)window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId}}));return 'invalidated';}
    const saved=await store.putRecordAtMemoryEpoch(questionnaireKey(questionnaireId),fresh,observedEpoch);
+   if(!saved&&!closed)window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId}}));
    return saved?'refreshed':'invalidated';
   }catch(e){
    if(closed)return 'unavailable';
