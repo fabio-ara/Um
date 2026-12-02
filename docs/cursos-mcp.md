@@ -1,4 +1,4 @@
-> **Referência técnica de cursos da versão 0.5.0.** A web e o backend canônico estão publicados; o APK 0.5.0 está em publicação e o APK público permanece em 0.4.5. Consulte [Estado atual](estado-atual.md). Para compreender preparação e pedagogia sem nomes de operações, leia [preparar cursos](preparar-cursos.md), [pedagogia](pedagogia-compreensao.md), o [manual](manual.md), [perfis e questionários](perfis-questionarios.md) e [dados e acesso](dados.md).
+> **Referência técnica de cursos da versão 0.5.0.** A web e o backend canônico estão publicados; o APK 0.5.0 também foi publicado e conferido. Consulte [Estado atual](estado-atual.md). Para compreender preparação e pedagogia sem nomes de operações, leia [preparar cursos](preparar-cursos.md), [pedagogia](pedagogia-compreensao.md), o [manual](manual.md), [perfis e questionários](perfis-questionarios.md) e [dados e acesso](dados.md).
 
 # Cursos por perfil: autoria no MCP e estudo no Um
 
@@ -88,7 +88,7 @@ A migração de identidade preserva snapshots de edições antigas. Uma prepara�
 
 A documentação pública deve acompanhar a implementação na mesma entrega. Manuais, guias de estudo, preparação, estado atual e exemplos pertinentes precisam distinguir função disponível, condição de uso, limitação e proposta futura. Uma funcionalidade planejada não deve ser anunciada como pronta. Exemplos precisam ser hipotéticos ou autorizados e não expor perfis reais.
 
-Esta página não promete eficácia pedagógica, conformidade jurídica, revisão humana nem exclusão mágica de cópias externas. A web e o backend 0.5.0 estão publicados; a publicação Android ainda não foi confirmada. Para fundamentação e limites, consulte [revisão de literatura](revisao-de-literatura.md), [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) e [bibliografia](referencias.md).
+Esta página não promete eficácia pedagógica, conformidade jurídica, revisão humana nem exclusão mágica de cópias externas. A consolidação 0.5 está publicada na web, no backend e no Android; consulte as identidades e correções no [estado atual](estado-atual.md). Para fundamentação e limites, consulte [revisão de literatura](revisao-de-literatura.md), [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) e [bibliografia](referencias.md).
 
 ## Fontes pessoais e transferência
 

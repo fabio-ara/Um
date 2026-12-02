@@ -8,7 +8,7 @@ Abra o [Um](https://fabio-ara.github.io/Um/). Na entrada, **Meus estudos, repert
 
 O estudante responde no Um. Depois, pede a continuação da autoria em uma conversa com a integração Um autorizada. A conversa recupera a preparação e o contexto permitido. Não há agente produzindo conteúdo depois que a conversa termina, nem conta ChatGPT obrigatória para estudar.
 
-O APK público ainda é o da [release anterior](https://github.com/fabio-ara/Um/releases/latest). O novo APK assinado já foi instalado e exercitado no emulador Android 15; sua distribuição final está em preparação, já com a correção da fila offline validada. Marco B depende de respostas reais e não foi substituído por participação fictícia do titular.
+O [APK 0.5.0](https://github.com/fabio-ara/Um/releases/tag/v0.5.0) foi publicado, obtido por HTTP, conferido e instalado. A atualização 0.5.1 corrige a retomada de acesso revogado e completa a exportação de discursivas; a validação e distribuição dessa correção estão em andamento. Marco B não usa respostas fictícias do titular.
 
 ## 2. O que mudou
 
@@ -26,7 +26,7 @@ A [revisão de literatura](revisao-de-literatura.md), a [bibliografia legível](
 
 O reset anterior, concluído em 29 de novembro, não foi repetido. Respostas posteriores ao corte, autenticação e dados dos outros produtos permanecem protegidos. A atualização foi precedida por cópia privada, restauração isolada e ensaio das migrações.
 
-O ciclo hospedado utilizou um perfil explicitamente sintético e delimitado, no backend canônico. Não foi um banco separado de produção. Nenhuma resposta de pessoa real foi enviada aos workers. A remoção dos objetos sintéticos desse ciclo permanece pendente até concluir as provas dependentes; ela não autoriza limpar qualquer outro perfil.
+O ciclo hospedado utilizou um perfil explicitamente sintético e delimitado, no backend canônico. Não foi um banco separado de produção. Nenhuma resposta de pessoa real foi enviada aos workers. Os objetos do primeiro ciclo sintético foram removidos e os dados reais conferidos por assinatura antes/depois. Um segundo ensaio de estudo conjunto permanece delimitado por manifesto e será removido ao concluir a prova; ele não autoriza limpar qualquer outro perfil.
 
 O [registro operacional](governanca-operacional.md) identifica o responsável e o canal informados pelo titular, os fornecedores efetivamente usados, retenção e limites. Testes não certificam conformidade jurídica. Cópias externas e aparelhos que nunca reconectam não são declarados apagados pelo servidor.
 
@@ -48,16 +48,16 @@ A importação oficial de anexo não foi repetida neste host: o instrumento de n
 
 | Componente | Identidade observada |
 | --- | --- |
-| Web | `a853809e08b476ca5f2de4e94772432663581fe3`, Pages `46827865660`; identidade servida conferida. |
+| Web | `69695ff8b7f9f5b4b581aa5f44116a1005ab8bcd`, Pages `46829377600`; identidade servida conferida. |
 | API | `um-api` v15, fonte `e6780eacdfc6a997cd593e6c9f2ddfd8d693f56e`, versão 0.5.0. |
 | Migrações | Bundle `um_consolidation_050`, 34 migrações aplicadas atomicamente. |
 | MCP | Uma integração canônica observada; runtime `UM-20261201-consolidation-v2.1`, 127 tarefas; contrato `um-course/2`. |
-| Android ensaiado | Release 0.5.0, versionCode 12, assinatura existente; ainda sem release pública nova. |
+| Android ensaiado | Release pública 0.5.0, versionCode 12, assinatura existente; hash e instalação do arquivo público conferidos. |
 | Coordenação | Host `gpt-6-astra`, esforço `ultra`. |
 | Workers | Catálogo `deepseek/deepseek-flash`, DeepSeek V4.1 Flash; tarefas e esforços registrados no checkpoint privado, sem atribuição fictícia. |
 | Chat de autoria | GPT-6, configuração Pro 5/5 observada na conversa de retomada. A conversa inicial estava em Latest/Medium; não se atribui a ela uma identidade não confirmada. |
 
-Continuam abertos: APK público final e sua conferência após download direto, limpeza exata dos objetos hospedados sintéticos e fechamento da matriz. O checkpoint privado desta mesma entrega fica em `Um_private/execucoes/consolidacao-20261201/`. Não foi criada nova campanha de reset.
+Continuam abertos: publicação e conferência da correção 0.5.1, limpeza exata dos objetos do ensaio adicional de estudo conjunto e fechamento da matriz. O checkpoint privado desta mesma entrega fica em `Um_private/execucoes/consolidacao-20261201/`. Não foi criada nova campanha de reset.
 
 ## 6. Minha avaliação geral
 

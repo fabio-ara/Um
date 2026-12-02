@@ -1,6 +1,6 @@
 # Estudar no Um
 
-**Guia do leitor 0.5.0 disponível na web.** O APK release 0.5.0 está assinado e testado, mas sua release pública ainda está em preparação; o APK público continua em 0.4.5. Consulte [Estado atual](estado-atual.md).
+Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
 
 O leitor apresenta um curso já preparado. Você pode acompanhar explicações, responder às atividades, consultar fontes e retomar o estudo sem manter uma conversa de IA aberta.
 

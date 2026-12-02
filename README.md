@@ -6,7 +6,7 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Publicado na web:** Um 0.5.0, na revisão a853809e08b476ca5f2de4e94772432663581fe3, com o Pages 46827865660 concluído e a identidade servida igual ao build. O backend canônico está em 0.5.0, com um-api v15, 34 migrações aplicadas e o MCP de 127 tarefas. **Android:** a release pública permanece 0.4.5; o APK release 0.5.0 foi gerado, assinado, instalado e testado offline, mas a release GitHub ainda não existe. A conclusão aguarda a publicação Android e o fechamento da matriz. O aceite final e o Marco A continuam em curso; não há declaração de aprovação dos 94 cenários nem de Boa base nas 12 dimensões.
+**Publicado:** Um 0.5.0 na web e no Android. A identidade web conferida é `69695ff8b7f9f5b4b581aa5f44116a1005ab8bcd`, Pages `46829377600`. O backend canônico é um-api v15, com 34 migrações e 127 tarefas MCP. O APK da [release 0.5.0](https://github.com/fabio-ara/Um/releases/tag/v0.5.0) foi obtido por HTTP, teve seu hash conferido e foi instalado. A atualização corretiva 0.5.1 e o fechamento da matriz estão em verificação; o Marco A ainda não foi encerrado.
 
 ## Como o Um procura ensinar
 
@@ -52,7 +52,7 @@ O [guia de preparação](docs/preparar-cursos.md) acompanha a produção, a revi
 
 A web publica a versão **0.5.0**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
 
-O APK release 0.5.0 foi gerado e instalado no emulador Android 15, com o APK instalado com estudo offline. A release GitHub ainda não foi criada, então o APK disponível na release pública continua na versão **0.4.5**. As provas e pendências estão no [status da entrega](STATUS.md).
+O APK público 0.5.0 foi instalado e exercitado offline no emulador Android 15. A atualização 0.5.1 corrige a retomada quando a verificação de acesso demora e completa a exportação das discursivas. Consulte as identidades e provas no [status da entrega](STATUS.md).
 
 O [estado atual](docs/estado-atual.md) separa versão web publicada, backend, APK público, artefato Android em publicação, condições de uso e limites. A documentação não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
 

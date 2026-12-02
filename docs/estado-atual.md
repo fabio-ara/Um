@@ -1,10 +1,10 @@
 # Estado atual
 
-**Versão web publicada: Um 0.5.0, na revisão a853809e08b476ca5f2de4e94772432663581fe3. Atualizado em 2 de dezembro de 2026.**
+**Versão web publicada: Um 0.5.0, na revisão 69695ff8b7f9f5b4b581aa5f44116a1005ab8bcd. Atualizado em 2 de dezembro de 2026.**
 
-O Pages 46827865660 foi concluído com sucesso, e o build-identity servido corresponde ao build publicado. O backend canônico está na versão 0.5.0: um-api v15 em e6780eacdfc6a997cd593e6c9f2ddfd8d693f56e, com o bundle um_consolidation_050 de 34 migrações aplicado. O MCP canônico observado é único e expõe 127 tarefas no runtime UM-20261201-consolidation-v2.1.
+O Pages 46829377600 foi concluído com sucesso, e o build-identity servido corresponde ao build publicado. O backend canônico está na versão 0.5.0: um-api v15 em e6780eacdfc6a997cd593e6c9f2ddfd8d693f56e, com o bundle um_consolidation_050 de 34 migrações aplicado. O MCP canônico observado é único e expõe 127 tarefas no runtime UM-20261201-consolidation-v2.1.
 
-O APK release **0.5.0** foi gerado e assinado com a chave existente do Um, instalado no emulador Android 15, com o APK instalado e abriu estudo offline. A release GitHub ainda não foi criada; portanto, o APK público continua identificado como **0.4.5** até a publicação ser confirmada.
+O APK release **0.5.0** foi publicado, obtido diretamente da release, conferido por hash e instalado no emulador Android 15. A atualização corretiva **0.5.1** está em validação para resolver demora na verificação de acesso por código e completar a exportação das discursivas.
 
 O aceite final permanece em curso. Esta página não declara todos os 94 cenários aprovados, não confirma Boa base nas 12 dimensões e não encerra o Marco A.
 
@@ -35,7 +35,7 @@ O estado conferido em 1º de dezembro de 2026 era a versão 0.4.5, publicada par
 
 ## Funcionamento da versão 0.5.0
 
-A web e o backend abaixo já estão disponíveis. O APK público continua em 0.4.5, enquanto o artefato Android 0.5.0 aguarda a confirmação da release GitHub. A documentação descreve o funcionamento implementado no canal web e não antecipa a publicação Android como concluída.
+A consolidação 0.5.0 está disponível na web, no backend e no APK público. A atualização 0.5.1 e a conferência final dos aceites são identificadas no [STATUS](../STATUS.md).
 
 ### Edição e progresso
 

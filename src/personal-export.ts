@@ -9,6 +9,8 @@ const sections={
  preparations:'select * from um.preparations where profile_id=$1',
  memory:'select * from um.memory_items where profile_id=$1',
  memoryGrants:"select preparation_id::text||':'||item_id::text as id,* from um.memory_grants where profile_id=$1",
+ discourseResponses:'select * from um.discourse_responses where profile_id=$1',
+ discourseEvaluations:'select e.id,e.response_id,e.response_revision,e.report,e.created_at from um.discourse_evaluations e join um.discourse_responses r on r.id=e.response_id where r.profile_id=$1',
  courseEditions:'select e.* from um.course_editions e join um.courses c on c.id=e.course_id where c.profile_id=$1',
  editionProgress:'select edition_id as id,* from um.course_edition_progress where profile_id=$1',
  courses:'select * from um.courses where profile_id=$1',

@@ -36,7 +36,45 @@ function error(root:HTMLElement,e:unknown){root.insertAdjacentHTML('beforeend',`
 async function show(name:string){screen=name;activeClient=null;activeCourseClient=null;const root=shell();try{if(name==='course'){if(!session&&!getCodeSession()){await account(root);root.insertAdjacentHTML('afterbegin','<p>Entre para abrir o curso recebido, ou use seu código de acesso.</p><button data-action=use-code>Usar código de acesso</button>');}else{const target=new URLSearchParams(location.hash.slice(1)).get('course')!;const loaded=getCodeSession()?await codeRemote('course_get',{courseId:target,editionId:new URLSearchParams(location.hash.slice(1)).get('edition')??undefined}):await remote('course_get',{courseId:target,editionId:new URLSearchParams(location.hash.slice(1)).get('edition')??undefined},session!.user.id);profileId=loaded.course.profile_id;const c=await coursesClient(profileId!);dispose=await mountCourseWorkspace(root,{courseId:target,editionId:new URLSearchParams(location.hash.slice(1)).get('edition')??undefined,profileId:profileId!,api:c.api,store:c.store,onExit:returnToContest,onHome:returnHome,onAccount:()=>void show('account'),onSync:courseConnection});activeCourseClient=c;}}else if(name==='signup'){root.innerHTML='<h1>Criar conta</h1>';dispose=mountAuth(root,'signup',()=>void show('home'));root.querySelector<HTMLInputElement>('input[name=email]')?.focus();}else if(name==='code')codeEntry(root);else if(getCodeSession()&&name!=='account')await codeHome(root,name);else if(name==='authorize')dispose=await mountConsent(root,new URLSearchParams(location.hash.slice(1)).get('authorize')||'');else if(name==='recover'||name==='password'){root.innerHTML='<h1>Conta</h1>';dispose=mountAuth(root,name,()=>{recoveryPending=false;const url=new URL(location.href);url.searchParams.delete('recovery');url.hash='';history.replaceState(null,'',url);void show('account');},session?.user.id);}else if(name==='account')await account(root);else if(name==='form'){if(!session){await account(root);root.querySelector('h1')!.insertAdjacentHTML('afterend','<p>Entre na conta que recebeu esta preparação. O formulário será aberto após o login.</p>');}else await openForm(root,new URLSearchParams(location.hash.slice(1)).get('form')||'');}else if(!session)welcome(root);else if(name==='explore')await explore(root);else if(name==='studies')await studies(root);else await home(root,name);}catch(e){error(root,e);}}
 function welcome(root:HTMLElement){root.innerHTML=`<section class="card"><h1>Entrar no Um</h1><p>Use sua conta ou um código de acesso para continuar.</p><div class="entry-paths"><button type="button" data-action="account">Entrar na conta</button><button type="button" data-action="create-account">Criar conta</button><button type="button" data-action="use-code">Usar código de acesso</button></div></section>`;}
 function codeEntry(root:HTMLElement){root.innerHTML=`<section class="card"><h1>Usar código de acesso</h1><p>Cole o código recebido de quem preparou seu estudo.</p><label class="field">Código de acesso<input id="study-code" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><div class="submit-row">${iconButton('sign-in','Abrir meu estudo','code-submit')}</div></section>`;}
-async function codeHome(root:HTMLElement,name='home'){const guest=getCodeSession()!;profileId=guest.profileId;const c=await coursesClient(profileId);if(navigator.onLine){try{await codeRemote('study_session_get',{});}catch(e){if([401,403,404].includes((e as any).status)){await c.store.clear();c.close();courseClients.clear();clearCodeSession();welcome(root);throw e;}}}if(name==='studies'){root.innerHTML='<h1>Estudos e repertório</h1><div id="studies"></div>';await renderCourses(root.querySelector<HTMLElement>('#studies')!,profileId);}else await navigation(root,name);}
+async function codeHome(root:HTMLElement,name='home'){
+ const guest=getCodeSession()!;profileId=guest.profileId;
+ root.innerHTML='<section class="card code-session-check"><h1>Verificando acesso ao código</h1><p role="status">Conferindo se este acesso continua válido. O conteúdo salvo neste dispositivo permanece disponível.</p></section>';
+ const current=()=>root.isConnected&&getCodeSession()?.sessionId===guest.sessionId;
+ const c=await coursesClient(profileId);let warning='';
+ if(!current())return;
+ if(navigator.onLine){
+  try{await codeRemote('study_session_get',{});}
+  catch(e){
+   if(!current())return;
+   if([401,403,404].includes((e as any).status)){
+    let cleanupFailed=false;
+    try{await c.store.clear();}catch{cleanupFailed=true;}
+    c.close();
+    if(!current())return;
+    courseClients.clear();clearCodeSession();
+    try{await clearAccount(guest.sessionId);}catch{cleanupFailed=true;}
+    if(!root.isConnected||getCodeSession())return;
+    welcome(root);
+    root.insertAdjacentHTML('afterbegin',cleanupFailed
+     ?'<p class="error" role="alert">O acesso por código não está mais disponível. A limpeza local não terminou; reabra o aplicativo e tente novamente.</p>'
+     :'<p class="error" role="alert">O acesso por código não está mais disponível. Peça um novo código a quem preparou seu estudo.</p>');
+    return;
+   }
+   warning=(e as any)?.code==='TRANSPORT'
+    ?'Não foi possível confirmar o acesso a tempo. O conteúdo salvo neste dispositivo continua disponível.'
+    :'Sem conexão. O conteúdo salvo neste dispositivo continua disponível.';
+  }
+ }else warning='Sem conexão. O conteúdo salvo neste dispositivo continua disponível.';
+ if(!current())return;
+ if(name==='studies'){
+  root.innerHTML='<h1>Estudos e repertório</h1>'+(warning?`<p class="muted code-session-warning" role="status">${esc(warning)}</p>`:'')+'<div id="studies"></div>';
+  await renderCourses(root.querySelector<HTMLElement>('#studies')!,profileId);
+ }else{
+  root.querySelector('.code-session-check')?.remove();
+  if(warning)root.insertAdjacentHTML('beforeend',`<p class="muted code-session-warning" role="status">${esc(warning)}</p>`);
+  await navigation(root,name);
+ }
+}
 async function navigation(root:HTMLElement,name:string){
  if(name==='home'){root.insertAdjacentHTML('beforeend',areaGrid()+`<button type="button" data-action="studies">Meus estudos, repertório e preparações</button>`);return;}
  root.insertAdjacentHTML('beforeend','<div class="navigation-list"></div>');const target=root.querySelector<HTMLElement>('.navigation-list')!;
@@ -207,5 +245,26 @@ auth.onAuthStateChange((event,next)=>{
 window.addEventListener('hashchange',()=>{const hash=new URLSearchParams(location.hash.slice(1));if(['authorize','invite','form','course'].some(key=>hash.has(key)))void show(initialScreen());});
 session=(await auth.getSession()).data.session;await show(initialScreen());
 if(import.meta.env.PROD&&location.hostname!=='appassets.androidplatform.net'&&'serviceWorker'in navigator)void navigator.serviceWorker.register(new URL('sw.js',document.baseURI)).catch(()=>announce('A aplicação ainda não está preparada para reabrir sem conexão.'));
-window.addEventListener('online',()=>{for(const c of courseClients.values())void c.sync().catch(()=>{});if(getCodeSession())void codeRemote('study_session_get',{}).catch(async(e)=>{if(![401,403,404].includes((e as any).status))return;const guest=getCodeSession();dispose?.(true);dispose=undefined;for(const c of courseClients.values()){await c.store.clear();c.close();}courseClients.clear();clearCodeSession();if(guest)await clearAccount(guest.sessionId);await show('home');});if(session)void cleanupData().catch(()=>{});for(const c of clients.values())void c.sync().catch(()=>{});});
+window.addEventListener('online',()=>{
+ for(const c of courseClients.values())void c.sync().catch(()=>{});
+ const onlineGuest=getCodeSession();
+ const onlineAccount=session?.user.id??null;
+ if(onlineGuest)void codeRemote('study_session_get',{}).catch(async(e)=>{
+  if(![401,403,404].includes((e as any).status))return;
+  if(getCodeSession()?.sessionId!==onlineGuest.sessionId)return;
+  const staleClients=[...courseClients.values()],cleanupFailures:unknown[]=[];
+  courseClients.clear();dispose?.(true);dispose=undefined;
+  for(const c of staleClients){try{await c.store.clear();}catch(error){cleanupFailures.push(error);}finally{c.close();}}
+  if(getCodeSession()?.sessionId!==onlineGuest.sessionId)return;
+  clearCodeSession();
+  try{await clearAccount(onlineGuest.sessionId);}catch(error){cleanupFailures.push(error);}
+  if(getCodeSession()||(session?.user.id??null)!==onlineAccount)return;
+  await show('home');
+  app.querySelector('main')?.insertAdjacentHTML('afterbegin',cleanupFailures.length
+   ?'<p class="error" role="alert">O acesso por código não está mais disponível. A limpeza local não terminou; reabra o aplicativo e tente novamente.</p>'
+   :'<p class="error" role="alert">O acesso por código não está mais disponível. Peça um novo código a quem preparou seu estudo.</p>');
+ });
+ if(session)void cleanupData().catch(()=>{});
+ for(const c of clients.values())void c.sync().catch(()=>{});
+});
 (window as any).UmAndroid={flush:()=>{window.dispatchEvent(new Event('um-flush'));},back:()=>{if(screen==='course'){app.querySelector<HTMLButtonElement>('[data-action=c-back]')?.click();return true;}if(screen!=='home'||activeClient){void show(screen==='contest'?'contests':'home');return true;}return false;}};

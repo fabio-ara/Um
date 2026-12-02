@@ -1,6 +1,6 @@
 # Operação, retenção e recuperação
 
-Registro da consolidação iniciada em 1º de dezembro de 2026. A versão **0.5.0 está disponível na web** e o backend canônico também está publicado; o APK 0.5.0 aguarda a confirmação da release pública, com o APK público ainda em 0.4.5. O aviso para estudantes está em [Privacidade](privacidade.md); as identidades publicadas devem ser conferidas em [Estado atual](estado-atual.md).
+Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
 
 ## Responsabilidade e alcance
 
@@ -9,6 +9,12 @@ Fabio Ara é o responsável indicado pelo mantenedor. Pedidos sobre dados: **fab
 A preparação contempla estudo adulto de concursos, inicialmente Informática para a CETESB, e integração pessoal facultativa. O uso comercial, institucional ou exclusivamente doméstico não foi definido. Por isso, a documentação não invoca a exceção doméstica como dispensa de direitos. Não estão homologados atendimento dirigido a menores, diagnóstico psicológico, inferência de características sensíveis ou classificação de capacidade pela escrita.
 
 O desenho separa o serviço solicitado — acesso, persistência e estudo — dos usos opcionais: repertório, envio de contexto ao autor no ChatGPT, avaliação discursiva e compartilhamento de posição. Esses usos têm controles específicos. O enquadramento jurídico definitivo depende do alcance efetivo do serviço e das pessoas atendidas; os controles técnicos não são uma certificação de LGPD ou RGPD. Ampliação de público ou finalidade exige rever esse enquadramento antes de abrir o fluxo correspondente.
+
+### Acesso possível por menores
+
+A análise de 2 de dezembro considerou a oferta efetiva: site público, cadastro por e-mail e códigos que um administrador pode fornecer a terceiros. Não há verificação de idade. Portanto, embora o percurso ensaiado seja adulto, um adolescente pode alcançar o aplicativo; o tema concurso não impede esse acesso. Não se mediu a idade do público nem se presume que uma frase “18+” resolva a questão.
+
+As salvaguardas existentes incluem repertório facultativo, nenhuma resposta pré-marcada, contexto externo desautorizado por padrão, controles de retirada, ausência de anúncios comportamentais e de classificação psicológica. Elas reduzem exposição, mas não substituem uma avaliação específica do melhor interesse e das hipóteses legais. A [orientação da ANPD](https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-divulga-enunciado-sobre-o-tratamento-de-dados-pessoais-de-criancas-e-adolescentes) exige que esse interesse prevaleça no caso concreto. Oferta dirigida a menores e coleta sistemática de informações sensíveis permanecem fora da homologação desta entrega. O responsável deve avaliar esses fluxos antes de ampliá-los, sem usar dados reais de menores como ensaio de software.
 
 ## Inventário operacional confirmado
 

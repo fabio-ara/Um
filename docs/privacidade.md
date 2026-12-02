@@ -1,6 +1,6 @@
 # Privacidade e pedidos sobre dados
 
-Registro da implementação **0.5.0 disponível na web** e do backend canônico correspondente. O APK release 0.5.0 está em publicação; o APK público permanece em 0.4.5 até a release ser confirmada. A identidade dos canais está em [Estado atual](estado-atual.md). Este documento descreve o serviço e seus limites; não é certificado de conformidade jurídica.
+Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
 
 ## Responsável e contato
 

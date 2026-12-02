@@ -1,6 +1,6 @@
 # Primeiros passos no Um
 
-**Guia da versão 0.5.0 disponível na web.** O APK release 0.5.0 está assinado e testado, mas a release pública ainda está em preparação; o APK publicado continua em 0.4.5. Confira [Estado atual](estado-atual.md) e o [relatório da consolidação](consolidacao-0.5.0.md).
+Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
 
 O Um prepara cursos pelo ChatGPT conectado e oferece o estudo no aplicativo. O caminho depende de você já ter recebido material ou estar começando a prepará-lo.
 

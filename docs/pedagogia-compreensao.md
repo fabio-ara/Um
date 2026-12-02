@@ -91,6 +91,6 @@ A segunda leitura deve recuperar o que foi salvo e examinar a sequência inteira
 
 ## Orientações permanentes
 
-Os dois textos permanentes de orientação são o **pedagógico**, que orienta a aprendizagem e a preparação, e o **editorial**, que orienta a construção textual e as representações. Eles são maduros na consolidação em implementação e distribuem responsabilidades de investigação, memória, produção pedagógica, revisão editorial e avaliação. Cada edição conserva o par que efetivamente utilizou.
+Os dois textos permanentes de orientação são o **pedagógico**, que orienta a aprendizagem e a preparação, e o **editorial**, que orienta a construção textual e as representações. Eles são maduros na consolidação publicada e distribuem responsabilidades de investigação, memória, produção pedagógica, revisão editorial e avaliação. Cada edição conserva o par que efetivamente utilizou.
 
 Mudar essas orientações melhora a referência para as preparações que as adotarem, mas não reescreve cursos já publicados. O [guia de preparação](preparar-cursos.md) explica como atualizar um percurso inteiro. Para o repertório e os questionários, consulte [perfis e questionários](perfis-questionarios.md). Para os limites das alegações pedagógicas e as bases consultadas, veja a [revisão de literatura](revisao-de-literatura.md) e as [referências](referencias.md).

@@ -1,6 +1,6 @@
 # Manual do Um
 
-**Manual da versão 0.5.0 disponível na web.** O backend canônico também está em 0.5.0. O APK release 0.5.0 está assinado, instalado e testado offline, mas sua release pública ainda está em preparação; o APK publicado continua em 0.4.5. Consulte [Estado atual](estado-atual.md) e o [relatório da consolidação](consolidacao-0.5.0.md).
+Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 

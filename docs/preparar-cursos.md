@@ -1,6 +1,6 @@
 # Preparar e revisar um curso pelo ChatGPT
 
-**Guia da preparação na versão 0.5.0 disponível na web.** O APK release 0.5.0 está em publicação; o APK público permanece em 0.4.5. Consulte [Estado atual](estado-atual.md).
+Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
 
 A preparação reúne informações sobre o estudante e a disciplina para produzir um curso integral. Ela acontece na conversa com o ChatGPT conectado ao Um. O aplicativo apresenta o material preparado e recebe os registros do estudo.
 
@@ -64,7 +64,7 @@ Atividades discursivas de curso são opcionais e começam desligadas por padrão
 
 ## Publicar, atualizar e distinguir edições
 
-A publicação deve disponibilizar a edição completa, com suas fontes, cobertura e revisão. Não publique uma sequência incompleta como se o restante estivesse sendo produzido durante o estudo. A versão web 0.5.0 já está disponível; a publicação da release Android 0.5.0 ainda precisa ser confirmada.
+A publicação deve disponibilizar a edição completa, com suas fontes, cobertura e revisão. Não publique uma sequência incompleta como se o restante estivesse sendo produzido durante o estudo. A consolidação 0.5 está disponível na web e no Android; a identidade de cada canal e as correções estão no [estado atual](estado-atual.md).
 
 Uma atualização preserva o acesso à edição anterior enquanto é preparada. O histórico de estudo não deve ser apagado para introduzir a nova edição. Quando uma tela ou atividade muda ou deixa de existir, o aplicativo conserva o histórico e pode indicar que um vínculo antigo está indisponível.
 

@@ -1,6 +1,6 @@
 # Documentação do Um
 
-Os guias descrevem a versão **0.5.0 disponível na web**, publicada na revisão a853809e08b476ca5f2de4e94772432663581fe3. O backend canônico também está em 0.5.0. O APK release 0.5.0 está assinado e foi instalado no emulador Android 15, com o APK instalado, mas a release pública ainda está em preparação; até sua confirmação, o APK publicado continua em **0.4.5**. O aceite final e o Marco A permanecem em curso. Consulte [Estado atual](estado-atual.md).
+Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
 
 
 ## Para começar

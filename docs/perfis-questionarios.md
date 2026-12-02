@@ -1,6 +1,6 @@
 # Perfis, experiências e questionários
 
-**Guia da versão 0.5.0 disponível na web.** O APK release 0.5.0 está em publicação; o APK público permanece em 0.4.5. Consulte [Estado atual](estado-atual.md).
+Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
 
 O perfil reúne informações sobre uma pessoa para que seus cursos possam ser preparados e retomados ao longo do tempo. Ele existe independentemente de um curso e pode ser usado na preparação de diferentes disciplinas.
 

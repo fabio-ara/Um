@@ -1,6 +1,6 @@
 # Perfis, dados e acesso
 
-**Guia de dados da versão 0.5.0 disponível na web.** O backend canônico corresponde à mesma versão. O APK release 0.5.0 está em publicação; o APK público permanece em 0.4.5. Consulte [Estado atual](estado-atual.md). As informações de governança e os limites do ambiente são tratados no [registro de privacidade](privacidade.md); testes técnicos não equivalem a uma certificação jurídica.
+Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
 
 O Um relaciona cursos e registros de estudo a perfis. Uma conta pode administrar mais de um perfil, mas isso não mistura automaticamente conhecimentos, respostas ou progresso.
 
