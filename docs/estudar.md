@@ -8,7 +8,7 @@ O leitor apresenta um curso já preparado. Você pode acompanhar explicações, 
 
 Entre com sua conta ou com o código de acesso recebido. Quando houver mais de um perfil, confira qual está selecionado. Siga por **Concursos → concurso e cargo → disciplina**.
 
-O curso abre pelo índice. Os assuntos mostram o percentual percorrido, e cada um abre na posição registrada para a retomada, quando existente. O índice permite escolher por onde continuar sem marcar automaticamente os assuntos não percorridos. A hierarquia é **curso → assunto → bloco → tela**; o percentual do assunto não equivale a domínio de todos os conceitos.
+O curso abre pelo índice. Os assuntos mostram o percentual percorrido, e cada um abre na posição registrada para a retomada, quando existente. O índice permite escolher por onde continuar sem marcar automaticamente os assuntos não percorridos. As telas de um assunto são percorridas em sequência; blocos curriculares, quando existirem, são usados para verificar compatibilidade no estudo conjunto e não formam um nível separado do índice. O percentual do assunto não equivale a domínio de todos os conceitos.
 
 ## Entender as abas
 
@@ -30,7 +30,7 @@ O progresso registra **telas únicas efetivamente percorridas**. Em uma tela lon
 
 ## Responder às atividades
 
-Escolha uma alternativa e use **Responder atividade**. O retorno aparece depois da tentativa e explica as opções. Leia-o também após um acerto: ele mostra distinções que podem fazer diferença em outro problema.
+Nas atividades de escolha única, marque uma alternativa; quando o enunciado pedir, marque todas as alternativas corretas. Depois use **Responder atividade**. O retorno aparece após a tentativa e explica as opções. Leia-o também após um acerto: ele mostra distinções que podem fazer diferença em outro problema.
 
 Uma atividade de aplicação usa o que foi aprendido em uma situação nova. Uma atividade de recuperação pede que você tente lembrar antes de receber a explicação procurada. O curso deve preparar esses dois tipos de prática de acordo com sua finalidade, sem exigir uma pergunta em toda tela. Errar não impede continuar lendo; o erro é registrado para que você possa voltar ao conhecimento correspondente.
 
@@ -42,7 +42,7 @@ Use **Marcar tela** para registrar voluntariamente um ponto de interesse. O mesm
 
 ## Atividades discursivas
 
-As atividades discursivas do curso começam **desligadas por padrão**. Você pode ativar a exibição de reflexões e de avaliações discursivas nas preferências do curso. A reflexão não recebe gabarito. A avaliação discursiva é feita depois pelo autor, quando você autoriza o envio no Um; essa autorização pode ser dada em lote para as respostas avaliativas daquele estudo, inclusive as enviadas posteriormente, e não bloqueia o estudo. Você pode salvar rascunho, enviar depois ou continuar sem escrever.
+As atividades discursivas do curso começam **desligadas por padrão**. No índice, abra **Atividades discursivas opcionais** para mostrar ou ocultar reflexões e avaliações discursivas e use **Salvar preferências**. A reflexão não recebe gabarito. A avaliação discursiva é feita depois pelo autor, quando você autoriza o envio no Um; essa autorização pode ser dada em lote para as respostas avaliativas daquele estudo, inclusive as enviadas posteriormente, e não bloqueia o estudo. Você pode salvar rascunho, enviar depois ou continuar sem escrever.
 
 ## Consultar fontes
 
