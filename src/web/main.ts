@@ -58,8 +58,11 @@ async function editionCards(client:Awaited<ReturnType<typeof courseClient>>,cour
 }
 async function renderPreparations(target:HTMLElement,profile:string,contest?:string|null,contestOnly=false){
  const c=await coursesClient(profile),preparations=await allPages(c.api,'preparation_list',{profileId:profile});
- const guest=getCodeSession();let allowed=!guest||guest.repertoireAccess===true;if(guest&&navigator.onLine)allowed=(await codeRemote('study_session_get',{})).repertoireAccess;
- let count=0;if(allowed){target.insertAdjacentHTML('beforeend','<button type="button" data-action="repertoire">Seu repertório e privacidade</button><button type="button" data-action="preparation-request">Preparar um estudo</button>');count++;}
+ // codeHome already revalidates the session and records its current scope. A
+ // second unguarded request here must not prevent opening cached studies when
+ // the network is unavailable despite navigator.onLine reporting true.
+ const guest=getCodeSession(),allowed=!guest||guest.repertoireAccess===true;
+ let count=0;if(allowed){target.insertAdjacentHTML('beforeend','<div class="actions"><button type="button" data-action="repertoire">Seu repertório e privacidade</button><button type="button" data-action="preparation-request">Preparar um estudo</button></div>');count++;}
  for(const p of preparations){if(contestOnly&&p.purpose!=='contest'||contest&&JSON.stringify([p.objective.contest,p.objective.role])!==contest)continue;
  target.insertAdjacentHTML('beforeend',`<article class="card"><h2>${esc(p.title)}</h2><p>${esc(p.next_step)}</p><button type="button" data-action="preparation" data-preparation="${esc(p.id)}">Abrir preparação e respostas</button></article>`);count++;}
  return count;
