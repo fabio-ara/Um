@@ -84,22 +84,25 @@ async function navigation(root:HTMLElement,name:string){
  try{
  if(!profileId){target.innerHTML='<h1>Concursos</h1><p>Nenhum concurso.</p>'+gettingStarted(true);return;}
  const c=await coursesClient(profileId),courses=await allPages(c.api,'course_list',{profileId});
- let preparations:any[]=[];
- try{preparations=await allPages(c.api,'preparation_list',{profileId});}catch(e){if(!connectionUnavailable(e))throw e;target.insertAdjacentHTML('beforeend','<p>Conecte-se para consultar preparações ainda não salvas neste dispositivo.</p>');}
+ let preparations:any[]=[],html='',warning='';
+ try{preparations=await allPages(c.api,'preparation_list',{profileId});}catch(e){if(!connectionUnavailable(e))throw e;warning='<p>Conecte-se para consultar preparações ainda não salvas neste dispositivo.</p>';}
  const groups=contestTree(courses.filter((c:any)=>c.metadata.purpose!=='personal_integration'),preparations);
  if(!root.isConnected)return;
  if(name==='contest'||name==='discipline'){
-  const group=groups.find(g=>g.key===selectedContest);target.innerHTML=group?`<h1>${esc(group.title)}</h1>${group.role?`<p>${esc(group.role)}</p>`:''}`:'<h1>Concurso</h1>';
+  const group=groups.find(g=>g.key===selectedContest);html=group?`<h1>${esc(group.title)}</h1>${group.role?`<p>${esc(group.role)}</p>`:''}`:'<h1>Concurso</h1>';
   if(name==='discipline'){
    const discipline=group?.disciplines.find(d=>d.key===selectedDiscipline);
-   if(!discipline){target.insertAdjacentHTML('beforeend','<p>Esta disciplina não está disponível neste perfil.</p>');return;}
-   target.insertAdjacentHTML('beforeend',`<h2>${esc(discipline.title)}</h2>`);
-   for(const course of discipline.courses.filter(c=>c.active_revision)){target.insertAdjacentHTML('beforeend',`<section class="course-editions" aria-label="${esc(course.title)}">${await editionCards(c,course)}</section>`);if(!root.isConnected)return;}
-   for(const p of discipline.preparations)target.insertAdjacentHTML('beforeend',`<article class="card study-card"><div><h3>${p.course_id?'Perguntas e referências':'Preparação'}</h3><p>${esc(preparationStatus(p.status))}</p></div>${iconButton('edit','Abrir perguntas e preparação de '+discipline.title,'preparation',`data-preparation="${esc(p.id)}"`)}</article>`);
-   if(!discipline.preparations.length&&!discipline.courses.some(c=>c.active_revision))target.insertAdjacentHTML('beforeend','<p>Nenhum curso publicado ainda. A edição completa ficará disponível aqui.</p>');
-  }else target.insertAdjacentHTML('beforeend',group?.disciplines.map(contestDisciplineCard).join('')||'<p>Nenhuma disciplina preparada ainda.</p>');
- }else{target.innerHTML='<h1>Concursos</h1>'+(groups.length?groups.map(contestCard).join(''):'<p>Nenhum concurso publicado.</p>');}
- if(name!=='discipline'&&(!getCodeSession()||getCodeSession()?.repertoireAccess))target.insertAdjacentHTML('beforeend',`<div class="submit-row">${iconButton('plus',name==='contest'?'Preparar outra disciplina':'Preparar uma disciplina','preparation-request')}</div>`);
+   if(!discipline){target.innerHTML=html+'<p>Esta disciplina não está disponível neste perfil.</p>';return;}
+   html+=`<h2>${esc(discipline.title)}</h2>`;
+   for(const course of discipline.courses.filter(c=>c.active_revision)){html+=`<section class="course-editions" aria-label="${esc(course.title)}">${await editionCards(c,course)}</section>`;if(!target.isConnected)return;}
+   for(const p of discipline.preparations)html+=`<article class="card study-card"><div><h3>${p.course_id?'Perguntas e referências':'Preparação'}</h3><p>${esc(preparationStatus(p.status))}</p></div>${iconButton('edit','Abrir perguntas e preparação de '+discipline.title,'preparation',`data-preparation="${esc(p.id)}"`)}</article>`;
+   if(!discipline.preparations.length&&!discipline.courses.some(c=>c.active_revision))html+='<p>Nenhum curso publicado ainda. A edição completa ficará disponível aqui.</p>';
+  }else html+=group?.disciplines.map(contestDisciplineCard).join('')||'<p>Nenhuma disciplina preparada ainda.</p>';
+ }else{html='<h1>Concursos</h1>'+(groups.length?groups.map(contestCard).join(''):'<p>Nenhum concurso publicado.</p>');}
+ if(name!=='discipline'&&(!getCodeSession()||getCodeSession()?.repertoireAccess))html+=`<div class="submit-row">${iconButton('plus',name==='contest'?'Preparar outra disciplina':'Preparar uma disciplina','preparation-request')}</div>`;
+ // Publish one complete destination: older Android WebViews can omit cards
+ // from their accessibility tree when they arrive after the headings.
+ if(target.isConnected)target.innerHTML=html+warning;
  }finally{
   target.setAttribute('aria-busy','false');
   // Announce the completed destination, including cards inserted after reads.
