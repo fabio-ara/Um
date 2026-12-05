@@ -1,6 +1,6 @@
 # Status da entrega do Um
 
-**5 de dezembro de 2026 — candidata 0.6.0 em validação.** A revisão de concursos, simplicidade e personalização está implementada localmente. O [registro corrente](docs/concursos-simplicidade-0.6.0.md) distingue os testes concluídos dos gates de publicação e limpeza ainda pendentes. A identidade abaixo permanece como histórico da última versão publicada e não homologa a candidata nova.
+**5 de dezembro de 2026 — Um 0.6.0 publicado para verificação final.** Web/APK `b2b52427460de5653ef19f04fdbf6df959e58232`, Pages `47542137580`, backend `um-api` v19 e migração `20261205160223` conferidos. O [registro corrente](docs/concursos-simplicidade-0.6.0.md) distingue os testes concluídos da autoria ChatGPT e da limpeza delimitada ainda em execução. O APK público conserva a assinatura existente e foi instalado no emulador Android 15. A versão abaixo permanece como histórico.
 
 ## Publicação anterior — 2 de dezembro de 2026
 

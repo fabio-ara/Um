@@ -1,6 +1,6 @@
 # Estado atual
 
-**5 de dezembro de 2026 — revisão 0.6.0 em validação.** A nova hierarquia de concursos, o repertório por etapas e as referências individuais estão implementados e sendo conferidos. [Resultados e gates correntes](concursos-simplicidade-0.6.0.md). A publicação 0.5.3 descrita abaixo é o estado público anterior, não a identidade da candidata nova.
+**5 de dezembro de 2026 — Um 0.6.0 publicado para verificação final.** A nova hierarquia de concursos, o repertório por etapas e as referências individuais estão implementados. Web e APK carregam `b2b52427460de5653ef19f04fdbf6df959e58232`; o backend é `um-api` v19, com prompts template 8. O APK público foi obtido por transferência direta, conferido e instalado sobre a versão anterior com a mesma assinatura. [Resultados e gates correntes](concursos-simplicidade-0.6.0.md). A autoria real no ChatGPT e a limpeza delimitada ainda não recebem conclusão final. A publicação 0.5.3 descrita abaixo é o estado público anterior.
 
 ## Publicação anterior — 2 de dezembro de 2026
 
