@@ -40,6 +40,8 @@ Desenvolva as relações necessárias à compreensão e preserve os termos exigi
 
 As fontes devem ser identificadas com precisão e usadas de acordo com os direitos disponíveis. Se uma questão é autoral, não a apresente como questão oficial de uma banca. Se um exemplo é hipotético, deixe isso reconhecível. Não publique dados pessoais desnecessários nos exemplos.
 
+Confira também se o estudante pode receber as fontes usadas. O autor conseguir abrir um material de uso privado não concede esse direito a outra pessoa. O Um verifica essa condição ao concluir a produção e novamente ao publicar. Corrija uma classificação somente com fundamento nos direitos reais; se o material não puder ser entregue, use outra fonte autorizada e refaça a revisão afetada.
+
 ## Reler tudo o que foi salvo
 
 A releitura precisa alcançar o conteúdo integral da edição, incluindo a última tela, as atividades e seus retornos. Não basta confiar no texto que o assistente se recorda de ter produzido ou reler apenas o começo que recebeu uma correção.
