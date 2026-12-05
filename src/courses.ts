@@ -49,6 +49,18 @@ export async function coursePackage(db:Transaction,courseId:string,version?:numb
  const pkg=row.package;ensure(Object.keys(pkg.sourceRevisions).every(id=>allowed.some(s=>s.id===id)),'RIGHTS','Uma fonte deste curso deixou de estar autorizada.',403);
  return {...pkg,editionId:row.edition_id,editionOrdinal:row.ordinal,editionTitle:row.edition_title,editionScope:row.scope,offlineAllowed:pkg.offlineAllowed&&allowed.every(s=>s.offline_allowed)} as CoursePackage&{sourceDocuments:any[]};
 }
+async function validateRecipientSources(db:Transaction,c:any){
+ // Seeing a private source as its author does not authorize delivery to the
+ // profile's student. Personal preparation sources use the separate consent
+ // and immutable-excerpt path; do not widen source_access here.
+ const blocked=(await db.query(`select s.id from um.sources s cross join um.profiles p
+  where p.id=$1 and s.id=any($2::uuid[]) and s.preparation_id is null
+  and s.metadata->'rights'->>'status'='private-use'
+  and (s.owner_id is distinct from p.holder_id or exists(
+   select 1 from um.study_codes code where code.profile_id=p.id
+    and $3=any(code.course_ids) and not code.revoked and code.expires_at>now()))`,[c.profile_id,c.metadata.sourceIds,c.id])).rows;
+ ensure(!blocked.length,'RIGHTS','Uma fonte de uso privado não pode ser entregue ao destinatário deste curso. Confira os direitos ou substitua a fonte antes de publicar.',403);
+}
 async function currentPrompts(db:Transaction,accountId:string){
  const result:any={};for(const kind of ['pedagogical','editorial'] as const){
   const row=(await db.query('select revision,body from um.course_prompts where account_id=$1 and kind=$2 order by revision desc limit 1',[accountId,kind])).rows[0];
@@ -221,6 +233,7 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
    const fingerprint=contentHash({plan,items:rows.map(r=>({id:r.id,hash:r.hash})),inputs:d.inputs,prompts:d.prompts});
    if(task==='course_production_complete'){
     ensure(contentHash(await inputs(db,c,d.inputs.memory?.map((m:any)=>m.id)))===contentHash(d.inputs),'STALE_INPUTS','Perfil, respostas, curso ou fontes mudaram. Atualize as entradas e confira o conteúdo.',409);
+    await validateRecipientSources(db,c);
     await db.query("update um.course_drafts set status='reviewing',completed_revision=revision, next_step='Reler todos os itens salvos e registrar parecer.' where id=$1",[d.id]);return {draftId:d.id,courseId:c.id,profileId:c.profile_id,revision:d.revision,total:rows.length};
    }
    ensure(d.status==='reviewing'&&d.completed_revision===d.revision,'REVIEW_REQUIRED','Conclua a produção antes de reler e inspecionar.',409);
@@ -241,6 +254,7 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
    await db.query('select id from um.profiles where id=$1 for share',[c.profile_id]);await db.query('select id from um.sources where id=any($1::uuid[]) for share',[c.metadata.sourceIds]);await db.query('select id from um.courses where id=$1 for update',[c.id]);
    const lockedCourse=await courseRow(db,c.id,true);
    ensure(lockedCourse.revision===c.revision&&contentHash(lockedCourse.metadata)===contentHash(c.metadata),'STALE_INPUTS','Curso mudou durante a publicação. Atualize e reinspecione.',409);
+   await validateRecipientSources(db,c);
    ensure(contentHash(await inputs(db,c,d.inputs.memory?.map((m:any)=>m.id)))===contentHash(d.inputs),'STALE_INPUTS','Entradas mudaram. Atualize e reinspecione.',409);
    const inspection=(await db.query('select * from um.course_inspections where draft_id=$1 order by created_at desc,id desc limit 1',[d.id])).rows[0];ensure(inspection&&inspection.revision===d.revision&&inspection.content_hash===fingerprint&&!inspection.report.findings.some((f:any)=>f.blocking),'REVIEW_REQUIRED','Inspeção vigente sem pendências impeditivas é obrigatória.',409);
    ensure(courseInspectionSchema.safeParse(inspection.report).success,'REVIEW_REQUIRED','Reabra o conteúdo e complete o parecer por tela, item do edital e fonte.',409);

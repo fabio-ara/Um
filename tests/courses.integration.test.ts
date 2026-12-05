@@ -7,6 +7,36 @@ import {exchangeStudyCode,studyIdentity} from '../src/study-access.ts';
 import {defaultCoursePrompts,coursePromptTemplateRevision,promptHash} from '../src/course-prompts.ts';
 const ctx=await localContext();after(ctx.close);
 
+test('fonte privada do autor impede produção e publicação para outro estudante sem ampliar acesso',async()=>{
+ const owner=await ctx.account(),f=await courseFixture(owner,false);
+ const privateRights=()=>ctx.admin.query(`update um.sources set metadata=jsonb_set(metadata,'{rights,status}','"private-use"') where id=$1`,[f.sourceId]);
+ await privateRights();
+ await assert.rejects(f.call('course_production_complete',{operationId:uuid(),draftId:f.draftId,expectedRevision:2}),(e:any)=>e.code==='RIGHTS');
+ await ctx.admin.query(`update um.sources set metadata=jsonb_set(metadata,'{rights,status}','"permission"') where id=$1`,[f.sourceId]);
+ await f.call('course_production_complete',{operationId:uuid(),draftId:f.draftId,expectedRevision:2});
+ await f.call('course_review_read',{operationId:uuid(),draftId:f.draftId,expectedRevision:2});
+ await f.call('course_inspect',{operationId:uuid(),draftId:f.draftId,expectedRevision:2,report:await f.reportFor()});
+ // Adversarial metadata change without a revision bump: publication must
+ // independently recheck recipient rights, even with a current inspection.
+ await privateRights();
+ await assert.rejects(f.call('course_publish',{operationId:uuid(),draftId:f.draftId,expectedRevision:2}),(e:any)=>e.code==='RIGHTS');
+ assert.equal((await f.call('course_get',{courseId:f.courseId})).package,null);
+ await ctx.admin.query(`update um.sources set metadata=jsonb_set(metadata,'{rights,status}','"permission"') where id=$1`,[f.sourceId]);
+ await f.call('course_publish',{operationId:uuid(),draftId:f.draftId,expectedRevision:2});
+ const issued=await f.call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId],questionnaireIds:[]});
+ const student=studyIdentity('Bearer '+(await exchangeStudyCode({code:issued.code})).token)!;
+ assert.equal((await f.call('course_get',{courseId:f.courseId},student)).package.screens.length,2);
+ const own=await courseFixture(owner);
+ await ctx.admin.query(`update um.sources set metadata=jsonb_set(metadata,'{rights,status}','"private-use"') where id=$1`,[own.sourceId]);
+ await own.publish();
+ assert.equal((await own.call('course_get',{courseId:own.courseId})).package.screens.length,2,'o uso próprio autorizado permanece disponível');
+ const ownCode=await own.call('study_code_create',{operationId:uuid(),profileId:own.profileId,courseIds:[own.courseId],questionnaireIds:[]});
+ const restricted=studyIdentity('Bearer '+(await exchangeStudyCode({code:ownCode.code})).token)!;
+ await assert.rejects(own.call('course_get',{courseId:own.courseId},restricted),(e:any)=>e.code==='RIGHTS','um código emitido depois não transforma a fonte privada em compartilhável');
+ const next=(await own.call('course_draft_create',{operationId:uuid(),courseId:own.courseId,expectedPublishedRevision:1,nextStep:'Conferir destinatário do código.'})).result.draftId;
+ await assert.rejects(own.call('course_production_complete',{operationId:uuid(),draftId:next,expectedRevision:1}),(e:any)=>e.code==='RIGHTS');
+});
+
 test('prompts persistidos têm o texto exato e hash dos bytes; snapshot inconsistente impede produção',async()=>{
  const f=await courseFixture(await ctx.account()),current=(await f.call('course_prompt_get',{})).current;
  for(const kind of ['pedagogical','editorial'] as const){assert.equal(current[kind].text,defaultCoursePrompts[kind]);assert.equal(current[kind].templateRevision,coursePromptTemplateRevision);assert.equal(current[kind].hash,promptHash(current[kind].text));}
