@@ -30,3 +30,5 @@ button[data-action=submit]{background:var(--action-primary);color:var(--text-on-
 @media(max-width:600px){:root{--app-inline-padding:12px}}
 
 @media(max-width:390px){.study-areas{grid-template-columns:repeat(2,minmax(0,1fr))}.study-area>span:last-child{overflow-wrap:normal}}
+
+.removal-confirmation{max-width:min(32rem,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);padding:20px}.removal-confirmation::backdrop{background:#0006}.removal-confirmation form{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}.removal-confirmation button{min-height:44px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)}

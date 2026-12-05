@@ -32,6 +32,7 @@ test('pedido, repertório em etapas e autorizações ficam na disciplina e retor
   await expect(referenceDetails.locator('.memory-answer')).not.toBeVisible();
   await expect(page.locator('input:checked')).toHaveCount(0);
   await page.getByRole('checkbox',{name:'Permitir que este autor prepare o estudo',exact:true}).check();
+  await expect(page.getByRole('checkbox',{name:'Permitir que este autor prepare o estudo',exact:true})).toBeFocused();
   await page.locator('input[data-reference]').last().check();await page.getByRole('button',{name:'Salvar autorização',exact:true}).click();await expect(page.locator('.preparation-status')).toHaveText('Autorização salva para esta preparação.');
   const before=(await ctx.admin.query('select to_jsonb(p) as row from um.preparations p where profile_id=$1',[profileId])).rows;
   await page.getByRole('button',{name:'Salvar autorização',exact:true}).click();await expect(page.locator('.preparation-status')).toHaveText('Suas autorizações já estão salvas.');
@@ -77,6 +78,8 @@ test('pedido, repertório em etapas e autorizações ficam na disciplina e retor
   }
   await expect(page.getByRole('heading',{name:'Você chegou ao fim desta seleção',exact:true})).toBeVisible();
   await page.getByText('Consultar respostas e controlar o uso',{exact:true}).click();await page.getByRole('button',{name:'Consultar minhas respostas',exact:true}).click();
+  // Individual IDs are unordered; find the reference across history pages.
+  await page.getByLabel('Buscar em meus registros',{exact:true}).fill('Caderno sintético de receitas');
   const card=page.locator('article').filter({has:page.getByRole('heading',{name:'Caderno sintético de receitas',exact:true})});await card.getByRole('button',{name:'Consultar ou editar resposta',exact:true}).click();
   await page.getByLabel('O que você quer registrar sobre ela',{exact:true}).fill('Comparo ingredientes e mantenho todos os preparos.');await page.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();
   const famCard=page.locator('article').filter({has:page.getByRole('heading',{name:'Familiaridade — Caderno sintético de receitas',exact:true})});await expect(famCard).toContainText('Resposta excluída');
