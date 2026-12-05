@@ -80,6 +80,8 @@ async function codeHome(root:HTMLElement,name='home'){
 async function navigation(root:HTMLElement,name:string){
  if(name==='home'){root.insertAdjacentHTML('beforeend',areaGrid());return;}
  root.insertAdjacentHTML('beforeend','<div class="navigation-list"></div>');const target=root.querySelector<HTMLElement>('.navigation-list')!;
+ target.setAttribute('aria-busy','true');
+ try{
  if(!profileId){target.innerHTML='<h1>Concursos</h1><p>Nenhum concurso.</p>'+gettingStarted(true);return;}
  const c=await coursesClient(profileId),courses=await allPages(c.api,'course_list',{profileId});
  let preparations:any[]=[];
@@ -98,6 +100,12 @@ async function navigation(root:HTMLElement,name:string){
   }else target.insertAdjacentHTML('beforeend',group?.disciplines.map(contestDisciplineCard).join('')||'<p>Nenhuma disciplina preparada ainda.</p>');
  }else{target.innerHTML='<h1>Concursos</h1>'+(groups.length?groups.map(contestCard).join(''):'<p>Nenhum concurso publicado.</p>');}
  if(name!=='discipline'&&(!getCodeSession()||getCodeSession()?.repertoireAccess))target.insertAdjacentHTML('beforeend',`<div class="submit-row">${iconButton('plus',name==='contest'?'Preparar outra disciplina':'Preparar uma disciplina','preparation-request')}</div>`);
+ }finally{
+  target.setAttribute('aria-busy','false');
+  // Announce the completed destination, including cards inserted after reads.
+  // Do not leave keyboard/accessibility focus on a removed navigation button.
+  if(target.isConnected)root.focus({preventScroll:true});
+ }
 }
 function returnToContest(metadata?:{contest:string;role:string}){if(metadata){const key=JSON.stringify([metadata.contest,metadata.role]);if(key!==selectedContest)selectedDiscipline=null;selectedContest=key;}history.replaceState(null,'',location.pathname+location.search);void show(selectedDiscipline!==null?'discipline':selectedContest?'contest':'contests');}
 async function courseConnection(){const current=activeCourseClient;if(!current)return 'Nenhum estudo aberto.';let failure='';try{await current.sync();}catch(e){failure=` Não foi possível confirmar a sincronização. ${(e as Error).message} Feche esta janela e tente sincronizar novamente.`;}const ops=await current.store.operations();return `${navigator.onLine?'Conectado':'Sem conexão'}. ${ops.filter(o=>o.state!=='confirmed').length} operações aguardam confirmação ou revisão.${failure}`;}

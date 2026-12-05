@@ -4,6 +4,8 @@ export async function openContestEditions(page:Page,contest='Concurso sintético
  await page.getByRole('button',{name:'Concursos',exact:true}).click();
  await page.getByRole('button',{name:contest,exact:true}).click();
  await page.locator('[data-action=discipline]').filter({has:page.getByText(discipline,{exact:true})}).click();
+ await expect(page.locator('.navigation-list')).toHaveAttribute('aria-busy','false');
+ await expect(page.locator('main')).toBeFocused();
 }
 export async function openFixtureCourse(page:Page){
  await openContestEditions(page);
