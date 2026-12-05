@@ -1,6 +1,6 @@
 # Operação, retenção e recuperação
 
-Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
+Este guia descreve a operação do **Um 0.6.0**, preservando as responsabilidades e os limites definidos na consolidação 0.5. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](concursos-simplicidade-0.6.0.md).
 
 ## Responsabilidade e alcance
 

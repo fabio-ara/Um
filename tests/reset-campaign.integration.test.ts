@@ -6,8 +6,30 @@ import {execute} from '../src/service.ts';
 import {transaction} from '../src/db.ts';
 import {sealSyntheticReset} from './reset-fixture.ts';
 import {courseFixture} from './course-fixture.ts';
+import pg from 'pg';
 const ctx=await localContext();after(ctx.close);
 const proof={candidateSha:'a'.repeat(40),web:'isolated-test',backend:'isolated-test',android:'synthetic gate fixture; not APK proof',acceptance:'transactional erasure test only'};
+
+test('interrupção da conexão antes do commit desfaz a manutenção e permite retomar o mesmo manifesto',async()=>{
+ const owner=await ctx.account();
+ const profileId=(await execute('profile_create',{operationId:uuid(),self:true,fields:{name:'Interrupção sintética'}},owner) as any).result.profileId;
+ const campaign=await sealSyntheticReset(ctx,owner.id,profileId);
+ const runner=new pg.Client({connectionString:process.env.MIGRATION_DATABASE_URL});await runner.connect();
+ try{
+  await runner.query('begin');
+  const tentative=(await runner.query('select um.run_reset_campaign($1,$2,$3) r',[campaign.id,campaign.hash,proof])).rows[0].r;
+  assert.equal(tentative.state,'awaiting_files');
+  // Closing the connection without COMMIT models the lost controller. Its
+  // transactional locks and mutations must disappear, not strand maintenance.
+ }finally{await runner.end();}
+ const before=(await ctx.admin.query('select state,canonical_payload,manifest_hash from um.reset_campaigns where id=$1',[campaign.id])).rows[0];
+ assert.equal(before.state,'sealed');assert.equal(before.canonical_payload,campaign.serialized);assert.equal(before.manifest_hash,campaign.hash);
+ assert.equal((await ctx.admin.query('select fields from um.profiles where id=$1',[profileId])).rows[0].fields.name,'Interrupção sintética');
+ assert.equal((await ctx.admin.query('select count(*) from um.reset_epochs where campaign_id=$1',[campaign.id])).rows[0].count,'0');
+ assert.equal((await campaign.run()).state,'awaiting_files');
+ await ctx.admin.query('select um.complete_reset_campaign($1,$2)',[campaign.id,campaign.hash]);
+ assert.equal((await campaign.run()).state,'completed');
+});
 test('campanha congelada apaga curso pessoal completo, conserva Auth/fontes e bloqueia fila antiga com outro ID',async()=>{
  const owner=await ctx.account(),f=await courseFixture(owner);await f.publish();
  const campaign=await sealSyntheticReset(ctx,owner.id,f.profileId),beforeAuth=(await ctx.admin.query('select id from auth.users where id=$1',[owner.id])).rows;

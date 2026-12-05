@@ -6,7 +6,7 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Publicado:** Um 0.5.3 na web e no Android. A revisão `1addf2d11a31e735ab7dbf4a3672d95cbe8ab39d` foi publicada no Pages e no backend canônico; o APK público assinado foi conferido e instalado. [Relatório, 12 dimensões e limites](docs/consolidacao-0.5.0.md) · [94 critérios de aceite](docs/aceite-consolidacao.md). Marco A concluído; a autoria pessoal do Marco B aguarda preparação/respostas autorizadas.
+**Um 0.6.0 está publicado para a verificação final**, com a nova navegação de concursos, repertório por etapas e referências individuais. Web, backend e APK assinado foram conferidos; o ciclo de autoria no ChatGPT e a limpeza delimitada ainda estão sendo concluídos. [Resultado, identidade e 12 dimensões](docs/concursos-simplicidade-0.6.0.md) · [APK 0.6.0](https://github.com/fabio-ara/Um/releases/tag/v0.6.0). O [relatório 0.5.3](docs/consolidacao-0.5.0.md) permanece como histórico.
 
 ## Como o Um procura ensinar
 

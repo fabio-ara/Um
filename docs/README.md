@@ -1,6 +1,6 @@
 # Documentação do Um
 
-Este índice reúne os guias do Um. A revisão de simplicidade e personalização de **5/12/2026 está em validação**; a publicação anterior é a 0.5.3. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
+Este índice reúne os guias do Um. A revisão de simplicidade e personalização **0.6.0 está publicada para verificação final em 5/12/2026**. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](concursos-simplicidade-0.6.0.md). A documentação acompanha a implementação; os relatórios datados anteriores permanecem como histórico.
 
 
 ## Para começar

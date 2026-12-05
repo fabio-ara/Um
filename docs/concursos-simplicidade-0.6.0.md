@@ -1,6 +1,6 @@
 # Concursos, simplicidade e personalização — 0.6.0
 
-Registro da revisão iniciada em 5 de dezembro de 2026. **Candidata em validação; a versão pública continua identificada no [Estado atual](estado-atual.md).** Este documento será atualizado com as identidades conferidas depois da publicação.
+Registro da revisão iniciada em 5 de dezembro de 2026. **A versão 0.6.0 está publicada para verificação final.** Web, backend e APK foram conferidos. Autoria real no ChatGPT, retomada em nova conversa e limpeza delimitada permanecem em execução; a publicação técnica não encerra esses critérios. Consulte também o [Estado atual](estado-atual.md).
 
 ## 1. O que muda
 
@@ -42,7 +42,17 @@ Os [guias](README.md), o [manual](manual.md), a [revisão de literatura](revisao
 
 O host resolveu a coordenação como `gpt-6-astra`, esforço `ultra`, e os workers pela rota `deepseek/deepseek-flash`, retornando `deepseek-flash`. Workers propuseram e revisaram recortes delimitados; a coordenação integrou, corrigiu e validou. Parecer de worker não foi tratado como aprovação humana ou teste executado.
 
-Identidades de web, backend, APK assinado, migrações e recibo final serão acrescentadas após os respectivos gates. Preparar artefatos, passar CI e publicar são etapas distintas.
+| Componente | Identidade efetivamente conferida |
+| --- | --- |
+| Web e APK 0.6.0 | `b2b52427460de5653ef19f04fdbf6df959e58232`, PRs 25 e 26 integradas; Pages `47542137580` concluído. |
+| Código carregado no navegador | `assets/index-BHlpMEpO.js`; sessão anterior atualizada ao fechar e reabrir, conservando o acesso e apenas um cache do Um. |
+| Backend | `um-api` v19, fonte `95b5d0aff08be7e277d7a3505d1674d6ddafe608`; os ajustes posteriores são de interface. |
+| Migração | `um_concursos_simplicidade_060`, versão remota `20261205160223`; 15 migrações ensaiadas antes da aplicação. |
+| Prompts | Pedagógico e editorial template 8, recuperados no MCP canônico. |
+| APK público | [Um-0.6.0.apk](https://github.com/fabio-ara/Um/releases/download/v0.6.0/Um-0.6.0.apk), 4.057.237 bytes; SHA-256 `86ee18a351190d057e6b6396a21598556b14113a9a546af57a4a2a706eabd0f2`. |
+| Assinatura Android | Certificado original SHA-256 `c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e`; versão 16 instalada por atualização em Android 15/API 35 em emulador. |
+
+A confirmação de exclusão foi conferida no APK instalado: cancelar preservou o registro. A prova de interrupção da conexão antes do commit da limpeza também passou: o banco desfez a manutenção e retomou o mesmo manifesto. O Auth permaneceu com as mesmas seis contas, e os hashes das estruturas, funções e permissões dos outros produtos compartilhados permaneceram iguais após a migração. O recibo final da limpeza será acrescentado quando a operação for concluída.
 
 ## 6. Minha avaliação geral
 
