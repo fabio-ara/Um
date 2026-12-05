@@ -1,0 +1,113 @@
+import {test,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID as uuid,createHash} from 'node:crypto';
+import {localContext} from './local-context.ts';
+import {execute} from '../src/service.ts';
+import {transaction} from '../src/db.ts';
+import {sealSyntheticReset} from './reset-fixture.ts';
+import {courseFixture} from './course-fixture.ts';
+const ctx=await localContext();after(ctx.close);
+const proof={candidateSha:'a'.repeat(40),web:'isolated-test',backend:'isolated-test',android:'synthetic gate fixture; not APK proof',acceptance:'transactional erasure test only'};
+test('campanha congelada apaga curso pessoal completo, conserva Auth/fontes e bloqueia fila antiga com outro ID',async()=>{
+ const owner=await ctx.account(),f=await courseFixture(owner);await f.publish();
+ const campaign=await sealSyntheticReset(ctx,owner.id,f.profileId),beforeAuth=(await ctx.admin.query('select id from auth.users where id=$1',[owner.id])).rows;
+ await assert.rejects(ctx.admin.query('select um.run_reset_campaign($1,$2,$3)',[campaign.id,campaign.hash,{}]),/RESET_RELEASE/);
+ const outcome=await campaign.run();assert.equal(outcome.state,'awaiting_files');assert.equal(outcome.receipt.counts.protected,undefined);
+ assert.equal((await ctx.admin.query('select count(*) from um.courses where id=$1',[f.courseId])).rows[0].count,'0');
+ assert.equal((await ctx.admin.query('select count(*) from um.course_items where draft_id=$1',[f.draftId])).rows[0].count,'0');
+ assert.deepEqual((await ctx.admin.query('select fields from um.profiles where id=$1',[f.profileId])).rows[0].fields,{});
+ assert.deepEqual((await ctx.admin.query('select id from auth.users where id=$1',[owner.id])).rows,beforeAuth);
+ assert.equal((await ctx.admin.query('select count(*) from um.sources where id=$1',[f.sourceId])).rows[0].count,'1');
+ const receipt=(await ctx.admin.query('select um.complete_reset_campaign($1,$2) r',[campaign.id,campaign.hash])).rows[0].r;
+ assert.deepEqual((await campaign.run()).receipt,receipt,'campanha concluída retorna recibo e nunca recalcula o corte');
+ const request={operationId:uuid(),profileId:f.profileId,objective:{purpose:'contest',contest:'Concurso sintético',role:'Analista',discipline:'Informática',noticeUrl:'',goal:''}};
+ await assert.rejects(execute('preparation_request',request,owner),(e:any)=>e.code==='DATA_EPOCH_CHANGED');
+ await assert.rejects(execute('preparation_request',{...request,operationId:uuid()},owner),(e:any)=>e.code==='DATA_EPOCH_CHANGED');
+ await assert.rejects(transaction(owner,db=>db.query("update um.profiles set fields='{}',revision=revision+1 where id=$1",[f.profileId])),/DATA_EPOCH_CHANGED/,'guarda também existe no banco');
+ const epochs=await execute('data_epoch_get',{},owner) as any;
+ assert.equal(epochs.account,1);assert.equal(epochs.profiles[f.profileId],1);
+ const fresh=await execute('preparation_request',{...request,operationId:uuid(),dataEpochs:epochs},owner) as any;assert.equal(fresh.status,'confirmed');
+ await campaign.run();assert.equal((await ctx.admin.query('select count(*) from um.preparations where id=$1',[fresh.result.preparationId])).rows[0].count,'1');
+ await assert.rejects(ctx.admin.query('select um.seal_reset_campaign($1,$2,$3)',[campaign.serialized.replace('Concurso inexistente','x')+' ',campaign.hash,JSON.stringify(campaign.columns)]),/RESET_HASH/);
+ await assert.rejects(transaction(owner,db=>db.query('select um.run_reset_campaign($1,$2,$3)',[campaign.id,campaign.hash,proof])),/permission denied/);
+});
+
+test('cascata com descendente pós-T0 preserva a preparação inteira; alterações e pessoas alheias sobrevivem',async()=>{
+ const owner=await ctx.account(),other=await ctx.account();
+ const profileId=(await execute('profile_create',{operationId:uuid(),self:true,fields:{name:'Pessoa fictícia'}},owner) as any).result.profileId;
+ const prep=(await execute('preparation_request',{operationId:uuid(),profileId,objective:{purpose:'contest',contest:'Concurso',role:'Cargo',discipline:'Informática',noticeUrl:'',goal:''}},owner) as any).result.preparationId;
+ await execute('preparation_authorize',{operationId:uuid(),preparationId:prep,expectedRevision:1,authorAllowed:true,items:[],recipient:'chatgpt',understandsDisclosure:true},owner);
+ const unrelated=(await execute('profile_create',{operationId:uuid(),self:true,fields:{name:'Outra pessoa fictícia'}},other) as any).result.profileId;
+ await execute('preparation_define',{operationId:uuid(),preparationId:prep,expectedRevision:2,objective:{purpose:'contest',contest:'Concurso sintético',role:'Analista de Sistemas',discipline:'Banco de Dados',notice:'Edital sintético',noticeVersion:'1',sourceUrls:[]},nextStep:'Preparar curso.'},owner);
+ const campaign=await sealSyntheticReset(ctx,owner.id,profileId);
+ // New course is not in the immutable list. ON DELETE SET NULL must be guarded.
+ const f=await courseFixture(owner,true,{profileId,preparationId:prep,contextIds:[]});
+ await execute('profile_update',{operationId:uuid(),profileId,expectedRevision:2,fields:{repertoire:'Relato novo após T0.'}},owner);
+ const before=(await ctx.admin.query('select to_jsonb(t) r from um.profiles t where id=$1',[unrelated])).rows;
+ const outcome=await campaign.run();assert.ok(outcome.receipt.counts.protected>=2);
+ assert.equal((await ctx.admin.query('select preparation_id from um.courses where id=$1',[f.courseId])).rows[0].preparation_id,prep);
+ assert.equal((await ctx.admin.query('select fields from um.profiles where id=$1',[profileId])).rows[0].fields.repertoire,'Relato novo após T0.');
+ assert.deepEqual((await ctx.admin.query('select to_jsonb(t) r from um.profiles t where id=$1',[unrelated])).rows,before);
+ const stored=(await ctx.admin.query('select canonical_payload,manifest_hash from um.reset_campaigns where id=$1',[campaign.id])).rows[0];
+ assert.equal(stored.canonical_payload,campaign.serialized);assert.equal(stored.manifest_hash,campaign.hash);
+ await campaign.run();assert.equal((await ctx.admin.query('select count(*) from um.courses where id=$1',[f.courseId])).rows[0].count,'1');
+});
+
+test('escrita concorrente que aguardou a transação da limpeza não atravessa a geração antiga',async()=>{
+ const owner=await ctx.account();
+ const profileId=(await execute('profile_create',{operationId:uuid(),self:true,fields:{}},owner) as any).result.profileId;
+ const campaign=await sealSyntheticReset(ctx,owner.id,profileId);
+ await ctx.admin.query('begin');let committed=false;
+ try{
+  await campaign.run();
+  const pending=execute('preparation_request',{operationId:uuid(),profileId,objective:{purpose:'contest',contest:'Concurso',role:'Cargo',discipline:'Informática',noticeUrl:'',goal:''}},owner);
+  const observed=pending.then(()=>({accepted:true}),error=>({accepted:false,code:error.code}));
+  let waiting=false;
+  for(let n=0;n<100&&!waiting;n++){
+   waiting=(await ctx.admin.query("select exists(select 1 from pg_stat_activity where application_name='um' and wait_event_type='Lock') waiting")).rows[0].waiting;
+   if(!waiting)await new Promise(resolve=>setTimeout(resolve,20));
+  }
+  assert.equal(waiting,true,'a escrita alcançou o banco durante a manutenção transacional');
+  await ctx.admin.query('commit');committed=true;
+  assert.deepEqual(await observed,{accepted:false,code:'DATA_EPOCH_CHANGED'});
+  assert.equal((await ctx.admin.query('select count(*) from um.preparations where profile_id=$1',[profileId])).rows[0].count,'0');
+ }finally{if(!committed)await ctx.admin.query('rollback');}
+});
+
+test('ledger externo reaplica exclusões em backup anterior sem reabrir conteúdo nem aceitar fila antiga',async()=>{
+ const owner=await ctx.account();
+ const profileId=(await execute('profile_create',{operationId:uuid(),self:true,fields:{name:'Backup sintético'}},owner) as any).result.profileId,itemId=uuid();
+ const args={operationId:uuid(),profileId,itemId,expectedRevision:0,expectedEpoch:0,questionKey:'QFP-12',kind:'repertoire',state:'answered',value:'Conteúdo sintético que será retirado',privateOnly:true};
+ await execute('memory_save',args,owner);
+ const oldProfile=(await ctx.admin.query('select to_jsonb(t) r from um.profiles t where id=$1',[profileId])).rows[0].r;
+ const oldMemory=(await ctx.admin.query('select to_jsonb(t) r from um.memory_items t where id=$1',[itemId])).rows[0].r;
+ const campaign=await sealSyntheticReset(ctx,owner.id,profileId);await campaign.run();
+ await ctx.admin.query('select um.complete_reset_campaign($1,$2)',[campaign.id,campaign.hash]);
+ const ledger=(await ctx.admin.query('select um.export_reset_ledger($1) ledger',[campaign.id])).rows[0].ledger;
+ assert.ok(!JSON.stringify(ledger).includes(args.value),'ledger não contém corpos biográficos');
+ // Model a restore of the exact old row images, like pg_restore with triggers
+ // suspended by its privileged operator. LocalContext guards the isolated DB;
+ // only these two synthetic rows and their own campaign metadata are touched.
+ await ctx.admin.query('begin');
+ try{
+  await ctx.admin.query('set local session_replication_role=replica');
+  await ctx.admin.query('delete from um.profiles where id=$1',[profileId]);
+  await ctx.admin.query('insert into um.profiles select * from jsonb_populate_record(null::um.profiles,$1)',[oldProfile]);
+  await ctx.admin.query('insert into um.memory_items select * from jsonb_populate_record(null::um.memory_items,$1)',[oldMemory]);
+  await ctx.admin.query('delete from um.reset_epochs where campaign_id=$1',[campaign.id]);
+  await ctx.admin.query('delete from um.reset_targets where campaign_id=$1',[campaign.id]);
+  await ctx.admin.query('delete from um.reset_campaigns where id=$1',[campaign.id]);
+  await ctx.admin.query('commit');
+ }catch(error){await ctx.admin.query('rollback');throw error;}
+ assert.equal((await ctx.admin.query('select value from um.memory_items where id=$1',[itemId])).rows[0].value,args.value);
+ const replay=(await ctx.admin.query('select um.restore_reset_ledger($1) r',[ledger])).rows[0].r;assert.equal(replay.state,'awaiting_files');
+ assert.equal((await ctx.admin.query('select count(*) from um.memory_items where id=$1',[itemId])).rows[0].count,'0');
+ assert.deepEqual((await ctx.admin.query('select fields from um.profiles where id=$1',[profileId])).rows[0].fields,{});
+ await ctx.admin.query('select um.complete_reset_campaign($1,$2)',[campaign.id,campaign.hash]);
+ await assert.rejects(execute('memory_save',{...args,operationId:uuid(),expectedEpoch:1},owner),(e:any)=>['DATA_EPOCH_CHANGED','MEMORY_EPOCH'].includes(e.code));
+ const epochs=await execute('data_epoch_get',{},owner) as any;assert.ok(epochs.account>=1);assert.ok(epochs.profiles[profileId]>=1);
+ const freshEpoch=(await execute('memory_epoch_get',{profileId},owner) as any).epoch;
+ await execute('memory_save',{...args,operationId:uuid(),itemId:uuid(),value:'Dado novo após restauração',expectedEpoch:freshEpoch,dataEpochs:epochs},owner);
+ const again=(await ctx.admin.query('select um.restore_reset_ledger($1) r',[ledger])).rows[0].r;assert.equal(again.state,'completed');
+ assert.equal((await ctx.admin.query('select value from um.memory_items where profile_id=$1',[profileId])).rows[0].value,'Dado novo após restauração');
+});

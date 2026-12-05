@@ -1,15 +1,17 @@
 /** Operational guidance for the author. Never rendered in the student's course. */
-export const authoringGuideVersion='2026-12-02.1';
+export const authoringGuideVersion='2026-12-05.1';
 export const courseProductionGuide={
  version:authoringGuideVersion,
  scope:'Orientação operacional atual. Leia integralmente os dois textos em appliedPrompts na criação ou draft.prompts na retomada; são o par exato desta preparação, não necessariamente os padrões atuais.',
  purpose:'Produzir por etapas de compreensão, preservando a terminologia e o rigor exigidos pelo edital. Brevidade e separação visual não demonstram clareza.',
  completeReading:'Leia cada texto paginado: course_draft_get com view=prompts e kind=pedagogical/editorial para o par salvo; course_prompt_get com view=current e kind para os padrões atuais. Siga nextTextOffset em textOffset até null, enviando o hash da primeira página em expectedHash, e junte text na ordem. Hash identifica o texto completo, não a página; textComplete só vale para uma entrega integral. Não substitua snapshot antigo pelos padrões atuais nem considere trecho truncado como texto integral.',
  sequence:[
+  'Ao preparar uma nova edição com os padrões aprovados atuais, escolha useCurrentPrompts=true explicitamente e confira appliedPrompts, inclusive overrides da conta. Retomar uma edição antiga conserva seu snapshot; não declare aplicação do padrão atual apenas porque consultou seu texto.',
   'Recupere perfil, procedências, diagnóstico, histórico, edital e fontes. Não deduza domínio de um acerto isolado nem invente respostas pessoais. Convites pessoais pertencem à preparação do perfil, nunca às telas de estudo.',
   'Uma fonte curricular independente pode ser reutilizada. Ao importar nota, resumo ou arquivo que use memória pessoal, informe preparationId em source_import: o Um vincula as referências autorizadas, inclusive metadados, índices, arquivos e revisões históricas. Não copie a mesma nota como fonte genérica nem use uma fonte pessoal em outra preparação. Os vínculos também entram nos insumos da edição e são revalidados antes de publicar.',
   'Planeje o que o estudante precisa explicar, distinguir ou fazer e ordene os pré-requisitos. Registre no plano e nextStep existentes; não invente campos nem mostre bastidores no curso.',
   'Para cada sequência, desenvolva a relação observável, prepare o termo técnico e formule um critério transferível com condições. Não reúna definições só por pertencerem ao mesmo tema.',
+  'Confira referência autorizada → relação familiar → conceito rigoroso → limite pertinente → aplicação em outro contexto. É um critério da explicação, não um molde por tela. Com repertórios diferentes, procure diferenças substantivas úteis; sem repertório, ensine com exemplos autossuficientes e a mesma cobertura.',
   'Examine cada acréscimo: retirado o trecho, a pergunta original continua respondida e sobra outra pergunta independente? Desenvolva essa segunda relação no lugar apropriado.',
   'Escolha parágrafos e representações que mostrem os passos. Confira referentes, grandezas, unidades e comparações. Construa a operação e explique os símbolos antes da fórmula geral. Não encurte por quota de palavras ou telas.',
   'Aplicação exige usar uma regra em dados novos; localizar a frase anterior não basta. Recuperação não mostra a informação procurada antes da tentativa, nem no título ou texto acessível.',
@@ -44,6 +46,7 @@ export const courseReviewGuide={
   'Cada parágrafo desenvolve um passo compreensível? Ao mudar de observação para conceito, explicação ou generalização, a organização deixa essa passagem visível sem fragmentar frases que precisam permanecer juntas?',
   'Quando o texto fala em utilidade, finalidade, contexto ou dependência, mostra concretamente o que permite conhecer, decidir ou fazer? Cite a relação efetiva; apenas separar frases não supre uma ligação ausente.',
   'O exemplo é declarado, hipotético ou apenas suposto? A familiaridade explica a relação ou só troca os nomes de um texto genérico?',
+  'A autorização e a familiaridade pertencem a esta referência específica? Um título reconhecido foi indevidamente tratado como história conhecida? Um relato original foi recomposto a partir de partes não autorizadas?',
   'Na atividade, qual raciocínio novo é exigido ou o que precisa ser lembrado sem pista antecipada? Resolva e confira também os distratores e o feedback.',
   'A aplicação requer operar sobre dados novos ou pode ser resolvida copiando a definição visível? A tabela compara propriedades e grandezas compatíveis, sob condições explícitas?',
  ],

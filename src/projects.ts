@@ -114,7 +114,7 @@ export async function projectTask(identity:Identity,task:keyof typeof projectSch
      const provenance={origin:'holder_legacy_form',legacyFormId:f.id,formRevision:f.revision,submissionId:r.rows[0].id,questionId:question.id,questionPrompt:question.prompt,questionOptions:question.options??[],meaning:'recorded_response_not_mastery'};
      await db.query("insert into um.memory_items(id,profile_id,question_key,bank_version,kind,semantic_state,value,provenance) values($1,$2,$3,$4,'diagnostic',$5,$6,$7) on conflict(id) do update set value=excluded.value,semantic_state=excluded.semantic_state,provenance=excluded.provenance,revision=um.memory_items.revision+1",[old?.id??randomUUID(),f.profile_id,key,'legacy/form/'+f.revision,answer===undefined?'skipped':'answered',answer===undefined?null:JSON.stringify(answer),JSON.stringify(provenance)]);
     }
-    await db.query("delete from um.reader_records where id=$1 and kind='draft'",[f.id]);return {submissionId:r.rows[0].id,revision:r.rows[0].revision,visibleQuestions:visibleQuestions(f.definition,normalized).map(q=>q.id)};
+    await db.query("delete from um.reader_records where id=$1 and kind='draft'",[f.id]);return {submissionId:r.rows[0].id,revision:r.rows[0].revision,formId:f.id,profileId:f.profile_id,epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[f.profile_id])).rows[0].epoch),visibleQuestions:visibleQuestions(f.definition,normalized).map(q=>q.id)};
    }
    throw Error('Tarefa de projeto não implementada.');
   });

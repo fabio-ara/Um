@@ -18,6 +18,10 @@ A [revisão de literatura](revisao-de-literatura.md) explica a fundamentação; 
 | Reelaborar individualmente, inclusive em estudo conjunto | Comparação e transferência em [P06](referencias.md#ref-p06) e [P12](referencias.md#ref-p12) orientam perguntas de desenho, sem comprovar o fluxo | Estratégia responde à dificuldade, sem mera paráfrase; colegas não recebem biografia, respostas ou mapa de erros; associação não concede autoria | F18, F25, F42–F43 |
 | Atualizar documentação junto com a implementação | [ALLEA](referencias.md#ref-allea2023integrity) orienta integridade; atualização do manual é obrigação do projeto | Duas pesquisas consultadas, bibliografia pública, fontes rastreáveis, limites explícitos, guias correspondentes à identidade publicada | F53–F56 |
 
+## Síntese da decisão de 05/12/2026
+
+A demonstração principal de personalização passa a usar os cenários sintéticos A (culinária) e B (teatro), com C sem repertório recebendo exemplo autossuficiente. A revisão deve mostrar relação conhecida → conceito rigoroso → limite → transferência em outro contexto, sem tratar título reconhecido como história conhecida nem nome decorativo como explicação. A sequência é critério de revisão, não molde obrigatório por tela. A síntese conserva as decisões já fundamentadas em [P06](referencias.md#ref-p06), [P07](referencias.md#ref-p07) e [P12](referencias.md#ref-p12); não é resultado observado, aprovação de piloto ou eficácia comprovada.
+
 ## Como interpretar a evidência
 
 Testes de contrato e persistência demonstram operações nas condições ensaiadas. Inspeção visual e interação demonstram comportamento da interface. Um parecer autoral examina o conteúdo salvo, mas não substitui estudo real pelo estudante. Uma revisão humana só pode ser registrada quando alguém efetivamente a realizou.

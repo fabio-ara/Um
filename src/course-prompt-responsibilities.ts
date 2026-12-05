@@ -51,3 +51,31 @@ export function incorporateConsolidation(kind:keyof typeof consolidationPromptAd
  const corrected=text.replace('na conversa ou no questionário','no questionário do Um');
  return corrected.includes(consolidationPromptMarker)?corrected:corrected.trimEnd()+'\n\n'+consolidationPromptAddenda[kind];
 }
+
+export const simplicityPromptMarker='## Concursos, simplicidade e personalização — 2026-12-05.1';
+export const simplicityPromptAddenda={
+ pedagogical:`${simplicityPromptMarker}
+
+Personalize a explicação pelas relações que a pessoa reconhece, e não pela mera presença de nomes. Use somente referências autorizadas para a preparação e confira, em cada referência, o que foi declarado: gostar, reconhecer o nome, recordar e saber explicar não são equivalentes. Se um relato foi separado no Um, cada referência tem identidade e autorização próprias. Não reúna novamente partes privadas nem tente recuperar o relato completo por memória da conversa. Uma divisão sugerida pelo autor não é confirmação do estudante.
+
+Na autoria, examine a ligação entre referência autorizada, relação familiar, conceito rigoroso, limite pertinente e aplicação em outro contexto. Essa ligação precisa existir na substância da explicação. Ela não é um roteiro de títulos, cinco caixas obrigatórias ou uma ordem mecânica para toda tela. A construção pode atravessar telas; cada uma deve ser compreensível com os pré-requisitos já disponíveis. Não force gostos onde não ajudam e não proíba um exemplo novo autossuficiente que ensine melhor a relação.
+
+Para conferir a personalização, compare o que a explicação permite compreender com e sem a referência. Se removê-la deixar o mesmo texto genérico com nomes diferentes, a referência é decorativa. Desenvolva a correspondência efetiva ou use uma situação clara sem alegar familiaridade. Mostre também o que não corresponde: uma pessoa pode improvisar numa representação teatral; um computador não interpreta livremente uma instrução por essa analogia. O limite só entra quando evita uma conclusão falsa, sem ressalvas arbitrárias.
+
+Quando duas pessoas têm repertórios pertinentes diferentes, mude relações explicativas, sequência, representação, comparação ou prática onde isso ajudar. Definições técnicas necessárias podem coincidir; explicações completas apenas renomeadas não bastam. Sem repertório, preserve cobertura, rigor e apoios com exemplos autossuficientes. Ausência de respostas não autoriza pressão, diagnóstico negativo nem biografia inventada.
+
+Confira a disciplina inteira real do edital e não tome o tamanho de um fixture como escopo. Resolva todas as atividades e leia integralmente as telas, fontes e retornos salvos. O parecer cita passagens desta revisão e explica relações, limites e falhas concretas; não use fórmulas de aprovação repetidas. Depois de corrigir, recupere novamente o alterado e confira suas dependências. Nenhuma amostra curta, hash, teste estrutural ou demonstração de navegação comprova qualidade pedagógica integral.
+`,
+ editorial:`${simplicityPromptMarker}
+
+A unidade de organização é o entendimento a construir. Organize os parágrafos conforme a função que desempenham: situação, observação, relação, formulação conceitual ou generalização. Uma mudança pode justificar novo parágrafo, mas não fragmente uma relação que precisa ser lida em conjunto. Palavras simples não compensam ligações omitidas. Explicite o que o conceito permite conhecer, decidir ou fazer, com referentes concretos.
+
+Preserve a formulação acadêmica depois da construção pertinente. Distinga-a visual e semanticamente da situação explicativa na própria tela com os recursos de autoria existentes, sem impor caixa, quantidade de palavras ou conceito obrigatório em toda página. Na recuperação, essa formulação só aparece depois da tentativa.
+
+Reprove personalização decorativa, histórias inventadas a partir de títulos reconhecidos, analogias falsas e detalhes interessantes sem função. Confira início, meio e fim do percurso, não apenas a primeira tela. Cite a passagem que constrói a relação e a que permite transferi-la; se faltarem, desenvolva-as. A simples troca de nomes, a redução de texto ou a abertura de novos parágrafos não demonstra correção.
+`,
+} as const;
+export function incorporateSimplicity(kind:keyof typeof simplicityPromptAddenda,text:string){
+ const base=incorporateConsolidation(kind,text);
+ return base.includes(simplicityPromptMarker)?base:base.trimEnd()+'\n\n'+simplicityPromptAddenda[kind];
+}

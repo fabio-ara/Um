@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mcpHandler} from '../src/mcp.ts';
 import {configurationSchema} from '../src/parameters.ts';
+import {guidance} from '../src/guidance.ts';
 
 test('o catálogo MCP não exporta padrões dependentes de flags Unicode ausentes no JSON Schema',async()=>{
  const response=await mcpHandler.fetch(new Request('http://127.0.0.1:4417/mcp',{
@@ -20,6 +21,10 @@ test('o catálogo MCP não exporta padrões dependentes de flags Unicode ausente
  for(const tool of tools)visit(tool.inputSchema,tool.name);
  for(const name of ['project_create','project_update','bundle_publish','authoring_save','parameter_save','course_create','course_draft_save','course_inspect','course_publish','questionnaire_save','preparation_context','discourse_batch','study_code_create','transfer_request'])assert.ok(tools.some((t:any)=>t.name===name),name);
  assert.ok(!tools.some((t:any)=>['form_draft','form_submit','questionnaire_draft','questionnaire_submit','memory_save','preparation_authorize','discourse_save','account_grant_set','transfer_accept','study_session_get'].includes(t.name)));
+ assert.ok(tools.some((t:any)=>t.name==='data_epoch_get'));
+ for(const tool of tools.filter((t:any)=>!t.annotations.readOnlyHint))assert.ok(tool.inputSchema.properties.dataEpochs,tool.name+' must preserve the original write generation');
+ assert.match(guidance,/questionnaire_submit, memory_save e\npreparation_authorize são exclusivos do app/);
+ assert.match(guidance,/não atualize a geração de um corpo\nantigo/);
 });
 
 test('parâmetros conservam nomes Unicode, JSON arbitrário e rejeitam nomes reservados ou inválidos',()=>{

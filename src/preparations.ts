@@ -10,9 +10,9 @@ const objective=z.discriminatedUnion('purpose',[
  z.strictObject({purpose:z.literal('personal_integration'),goal:text}),
 ]);
 const reference=z.strictObject({name:z.string().trim().min(1).max(500),description:z.string().max(4000).default('')});
-const value=z.union([z.string().max(20000),z.array(z.string().max(2000)).max(100),z.array(reference).max(100),z.strictObject({referenceId:id,referenceIndex:z.number().int().min(0).max(99).optional(),level:z.enum(['apenas_nome','alguns_detalhes','consigo_explicar','nao_lembro'])})]);
+const value=z.union([z.string().max(20000),z.array(z.string().max(2000)).max(100),z.array(reference).max(100),reference,z.strictObject({referenceId:id,referenceIndex:z.number().int().min(0).max(99).optional(),level:z.enum(['apenas_nome','alguns_detalhes','consigo_explicar','nao_lembro'])})]);
 export const preparationSchemas={
- preparation_request:z.strictObject({operationId:id,profileId:id,title,objective:z.discriminatedUnion('purpose',[z.strictObject({purpose:z.literal('contest'),contest:z.string().max(500),role:z.string().max(500),discipline:z.string().max(500),noticeUrl:z.url().max(2000).or(z.literal('')),goal:z.string().max(12000)}),z.strictObject({purpose:z.literal('personal_integration'),goal:text})])}),
+ preparation_request:z.strictObject({operationId:id,profileId:id,title:title.optional(),objective:z.discriminatedUnion('purpose',[z.strictObject({purpose:z.literal('contest'),contest:z.string().trim().max(500),role:z.string().trim().max(500),discipline:z.string().trim().max(500),noticeUrl:z.url().max(2000).or(z.literal('')),goal:z.string().trim().max(12000)}),z.strictObject({purpose:z.literal('personal_integration'),goal:text})])}),
  preparation_define:z.strictObject({operationId:id,preparationId:id,expectedRevision:revision,objective,nextStep:text}),
  preparation_create:z.strictObject({operationId:id,profileId:id,title,objective,nextStep:text}),
  preparation_list:z.strictObject({profileId:id,...page}),
@@ -24,9 +24,10 @@ export const preparationSchemas={
  memory_list:z.strictObject({profileId:id,...page}),
  memory_save:z.strictObject({operationId:id,profileId:id,itemId:id,expectedRevision:z.number().int().nonnegative(),expectedEpoch:z.number().int().nonnegative(),questionKey:z.string().min(1).max(200),kind:z.enum(['context','repertoire','declared_knowledge','diagnostic']),state:z.enum(['draft','answered','skipped','dont_know','dont_remember','refused','deleted']),value:value.nullable(),privateOnly:z.boolean().default(false)}),
  memory_epoch_get:z.strictObject({profileId:id}),
+ memory_reference_confirm:z.strictObject({operationId:id,profileId:id,parentId:id,parentRevision:revision,expectedEpoch:z.number().int().nonnegative(),references:z.array(z.strictObject({itemId:id,name:reference.shape.name,description:reference.shape.description})).min(1).max(100),confirmed:z.literal(true)}),
 };
 export const preparationReadTasks=new Set(['preparation_list','preparation_get','preparation_context','repertoire_bank','memory_list','memory_epoch_get']);
-export const preparationAppOnly=['preparation_request','preparation_authorize','memory_list','memory_save','memory_epoch_get'] as const;
+export const preparationAppOnly=['preparation_request','preparation_authorize','memory_list','memory_save','memory_epoch_get','memory_reference_confirm'] as const;
 async function student(db:Transaction,profileId:string){ensure((await db.query('select um.student_memory_access($1) as allowed',[profileId])).rows[0].allowed,'FORBIDDEN','Este controle pertence ao estudante no aplicativo.',403);}
 async function preparation(db:Transaction,id:string){const row=(await db.query('select * from um.preparations where id=$1',[id])).rows[0];ensure(row,'NOT_FOUND','Preparação indisponível.',404);return row;}
 export async function selectedMemoryContext(db:Transaction,preparationId:string,ids?:string[]){
@@ -47,21 +48,45 @@ function validateBankAnswer(key:string,state:string,v:unknown){
  if(question.type==='reference_list')ensure(Array.isArray(v)&&v.every(x=>reference.safeParse(x).success),'ANSWER','Informe cada interesse com nome e, se quiser, descrição.');
  if(question.type==='single')ensure(typeof v==='object'&&!Array.isArray(v)&&v!==null&&'referenceId' in v&&'level' in v,'ANSWER','Escolha uma referência e um único nível de lembrança.');
 }
+function sameMemoryValue(questionKey:string,left:unknown,right:unknown){
+ // Multiple choices are a set; references and other lists preserve their order.
+ const question=profileBank.questions.find(q=>q.id===questionKey);
+ const canonical=(v:unknown)=>contentHash(question?.type==='multiple'&&Array.isArray(v)?[...v].sort():v);
+ return canonical(left)===canonical(right);
+}
 export async function preparationTask(identity:Identity,task:keyof typeof preparationSchemas,input:unknown):Promise<unknown>{
  const a=preparationSchemas[task].parse(input) as any;
  if(task==='repertoire_bank')return profileBank;
  return transaction(identity,async db=>{
   if(task==='memory_epoch_get')return {profileId:a.profileId,epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[a.profileId])).rows[0].epoch)};
   if(task==='memory_list'){
-   await student(db,a.profileId);await db.query('select um.recover_prior_memory($1)',[a.profileId]);return {items:(await db.query('select * from um.memory_items where profile_id=$1 order by question_key,id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[a.profileId])).rows[0].epoch),offset:a.offset,limit:a.limit};
+   await student(db,a.profileId);await db.query('select um.recover_prior_memory($1)',[a.profileId]);return {items:(await db.query('select m.*,exists(select 1 from um.memory_references r where r.parent_id=m.id) as has_individual_references,(select max(r.parent_revision) from um.memory_references r where r.parent_id=m.id) as separated_revision from um.memory_items m where profile_id=$1 order by question_key,id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[a.profileId])).rows[0].epoch),offset:a.offset,limit:a.limit};
   }
   if(task==='preparation_list')return {items:(await db.query('select * from um.preparations where profile_id=$1 order by updated_at desc,id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,offset:a.offset,limit:a.limit};
   const p=a.preparationId?await preparation(db,a.preparationId):null;
-  if(task==='preparation_get')return {preparation:p,questionnaires:(await db.query('select id,revision,published from um.questionnaires where preparation_id=$1',[p.id])).rows,grants:(await db.query('select item_id,item_revision,active,recipient from um.memory_grants where preparation_id=$1',[p.id])).rows};
+  if(task==='preparation_get')return {preparation:p,authorIdentity:identity.channel==='app'?(await db.query('select um.preparation_author_identity($1) as identity',[p.id])).rows[0].identity:null,questionnaires:(await db.query('select id,revision,published from um.questionnaires where preparation_id=$1',[p.id])).rows,grants:(await db.query('select item_id,item_revision,active,recipient from um.memory_grants where preparation_id=$1',[p.id])).rows};
   if(task==='preparation_context')return {preparationId:p.id,purpose:p.purpose,authorId:p.author_id,recipient:'chatgpt',items:await selectedMemoryContext(db,p.id),disclosure:'Somente referências autorizadas nesta finalidade. O operador desta conversa pode ver este contexto. Não inferir domínio nem completar lacunas biográficas.'};
-  if(task==='memory_save')await student(db,a.profileId);
+  if(task==='memory_save'||task==='memory_reference_confirm')await student(db,a.profileId);
   return operation(db,identity,a.operationId,task,a,async()=>{
-   if(task==='preparation_request')return (await db.query('select um.request_preparation($1,$2,$3) as result',[a.profileId,a.title,JSON.stringify(a.objective)])).rows[0].result;
+   if(task==='memory_reference_confirm'){
+    const epoch=Number((await db.query('select um.memory_epoch($1,true) as epoch',[a.profileId])).rows[0].epoch);
+    ensure(epoch===a.expectedEpoch,'MEMORY_EPOCH','As referências mudaram. Reabra o relato antes de confirmar.',409);
+    const parent=(await db.query('select * from um.memory_items where id=$1 and profile_id=$2 for update',[a.parentId,a.profileId])).rows[0];
+    ensure(parent&&parent.revision===a.parentRevision,'CONFLICT','O relato mudou. Confira a versão atual antes de separar as referências.',409);
+    ensure(parent.semantic_state==='answered'&&parent.kind==='repertoire'&&/^QFP-\d\d$/.test(parent.question_key)&&!['QFP-00','QFP-14','QFP-15'].includes(parent.question_key),'REFERENCE','Escolha um relato de repertório já confirmado.');
+    ensure(!(await db.query('select 1 from um.memory_references where parent_id=$1 and parent_revision=$2',[parent.id,parent.revision])).rowCount,'REFERENCE_ALREADY_SPLIT','Este relato já foi separado. Consulte ou edite as referências existentes.',409);
+    ensure(new Set(a.references.map((r:any)=>r.itemId)).size===a.references.length,'REFERENCE','Cada referência precisa de uma identidade própria.');
+    for(const ref of a.references){
+     const provenance={origin:identity.study?'holder_code':'holder_app',parentId:parent.id,parentRevision:parent.revision,confirmedByStudent:true,meaning:'declared_not_mastery'};
+     await db.query("insert into um.memory_items(id,profile_id,question_key,bank_version,kind,semantic_state,value,provenance,private_only) values($1,$2,$3,$4,'repertoire','answered',$5,$6,false)",[ref.itemId,a.profileId,'reference:'+ref.itemId,parent.bank_version,JSON.stringify({name:ref.name,description:ref.description}),JSON.stringify(provenance)]);
+     await db.query('insert into um.memory_references(item_id,parent_id,profile_id,parent_revision) values($1,$2,$3,$4)',[ref.itemId,parent.id,a.profileId,parent.revision]);
+    }
+    return {profileId:a.profileId,parentId:parent.id,itemIds:a.references.map((r:any)=>r.itemId),epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[a.profileId])).rows[0].epoch)};
+   }
+   if(task==='preparation_request'){
+    const requestTitle=a.title??(a.objective.purpose==='contest'?(a.objective.discipline||'Disciplina a definir'):'Integração pessoal');
+    return (await db.query('select um.request_preparation($1,$2,$3) as result',[a.profileId,requestTitle,JSON.stringify(a.objective)])).rows[0].result;
+   }
    if(task==='preparation_define'){ensure(a.objective.purpose===p.purpose,'SCOPE','A finalidade original deve ser preservada.');const row=(await db.query('update um.preparations set objective=$3,next_step=$4,revision=revision+1,updated_at=now() where id=$1 and revision=$2 returning revision',[p.id,a.expectedRevision,JSON.stringify(a.objective),a.nextStep])).rows[0];ensure(row,'CONFLICT','A preparação mudou.',409);return {preparationId:p.id,profileId:p.profile_id,revision:row.revision};}
    if(task==='preparation_create'){
     ensure((await db.query('select um.profile_admin($1) as allowed',[a.profileId])).rows[0].allowed,'FORBIDDEN','Perfil indisponível.',403);
@@ -75,17 +100,26 @@ export async function preparationTask(identity:Identity,task:keyof typeof prepar
    if(task==='preparation_authorize'){
     ensure(a.authorAllowed||!a.discourseAllowed&&!a.studyEvidenceAllowed,'CONSENT','O uso de respostas e registros exige a autorização deste autor.');
     await student(db,p.profile_id);await db.query('select um.memory_epoch($1,true)',[p.profile_id]);
-    const r=await db.query('update um.preparations set author_allowed=$3,discourse_allowed=$4,study_evidence_allowed=$5,revision=revision+1,updated_at=now() where id=$1 and revision=$2 returning revision',[p.id,a.expectedRevision,a.authorAllowed,a.discourseAllowed,a.studyEvidenceAllowed]);ensure(r.rowCount,'CONFLICT','A preparação mudou.',409);
+    // Lock in the same order as memory edits and reread after waiting for the lock.
+    const current=(await db.query('select * from um.preparations where id=$1 for update',[p.id])).rows[0];
+    ensure(current&&current.revision===a.expectedRevision,'CONFLICT','A preparação mudou.',409);
     ensure(a.authorAllowed||a.items.length===0,'CONSENT','Uma autorização de autoria revogada não pode incluir referências.');
-    const previous=(await db.query('select item_id from um.memory_grants where preparation_id=$1 and active',[p.id])).rows;
+    ensure(new Set(a.items.map((i:any)=>i.itemId)).size===a.items.length,'CONSENT','Selecione cada referência uma única vez.');
+    for(const selected of a.items){
+     ensure(!(await db.query('select 1 from um.memory_references where parent_id=$1',[selected.itemId])).rowCount,'CONSENT','Este relato tem referências separadas. Autorize cada referência em vez do texto inteiro.');
+     const item=(await db.query('select * from um.memory_items where id=$1 and profile_id=$2 for share',[selected.itemId,p.profile_id])).rows[0];ensure(item&&item.revision===selected.revision&&item.semantic_state==='answered'&&!item.private_only&&item.question_key!=='QFP-15','CONSENT','Referência indisponível ou alterada. Confira sua seleção.',409);
+     ensure(!item.question_key.startsWith('QFP-14:')||a.items.some((x:any)=>x.itemId===item.value?.referenceId),'CONSENT','A declaração de familiaridade exige a autorização da referência correspondente.');
+    }
+    const previous=(await db.query('select item_id,item_revision from um.memory_grants where preparation_id=$1 and active',[p.id])).rows;
+    if(current.author_allowed===a.authorAllowed&&current.discourse_allowed===a.discourseAllowed&&current.study_evidence_allowed===a.studyEvidenceAllowed&&previous.length===a.items.length&&previous.every(old=>a.items.some((i:any)=>i.itemId===old.item_id&&i.revision===old.item_revision)))
+     return {preparationId:p.id,profileId:p.profile_id,revision:current.revision,authorized:a.authorAllowed,unchanged:true};
+    const r=await db.query('update um.preparations set author_allowed=$3,discourse_allowed=$4,study_evidence_allowed=$5,revision=revision+1,updated_at=now() where id=$1 and revision=$2 returning revision',[p.id,a.expectedRevision,a.authorAllowed,a.discourseAllowed,a.studyEvidenceAllowed]);ensure(r.rowCount,'CONFLICT','A preparação mudou.',409);
     for(const old of previous)if(!a.items.some((x:any)=>x.itemId===old.item_id))await db.query('select um.withdraw_memory_derivatives($1,$2)',[old.item_id,p.id]);
     await db.query('update um.memory_grants set active=false where preparation_id=$1',[p.id]);
     for(const selected of a.items){
-     const item=(await db.query('select * from um.memory_items where id=$1 and profile_id=$2 for share',[selected.itemId,p.profile_id])).rows[0];ensure(item&&item.revision===selected.revision&&item.semantic_state==='answered'&&!item.private_only&&item.question_key!=='QFP-15','CONSENT','Referência indisponível ou alterada. Confira sua seleção.',409);
-     ensure(!item.question_key.startsWith('QFP-14:')||a.items.some((x:any)=>x.itemId===item.value?.referenceId),'CONSENT','A declaração de familiaridade exige a autorização da referência correspondente.');
-     await db.query("insert into um.memory_grants(preparation_id,item_id,item_revision,profile_id,author_id,purpose,recipient,active) values($1,$2,$3,$4,$5,$6,'chatgpt',true) on conflict(preparation_id,item_id) do update set item_revision=excluded.item_revision,active=true,granted_at=now()",[p.id,item.id,item.revision,p.profile_id,p.author_id,p.purpose]);
+     await db.query("insert into um.memory_grants(preparation_id,item_id,item_revision,profile_id,author_id,purpose,recipient,active) values($1,$2,$3,$4,$5,$6,'chatgpt',true) on conflict(preparation_id,item_id) do update set item_revision=excluded.item_revision,active=true,granted_at=now()",[p.id,selected.itemId,selected.revision,p.profile_id,current.author_id,current.purpose]);
     }
-    if(a.authorAllowed&&a.discourseAllowed&&!p.discourse_allowed){
+    if(a.authorAllowed&&a.discourseAllowed&&!current.discourse_allowed){
      const {syncDiscourseMemory}=await import('./discourse.ts');
      for(const response of (await db.query("select r.* from um.discourse_responses r join um.courses c on c.id=r.course_id where c.preparation_id=$1 and r.state='submitted' and r.status<>'withdrawn' and r.activity->>'kind'='evaluation'",[p.id])).rows)await syncDiscourseMemory(db,response);
     }
@@ -98,7 +132,10 @@ export async function preparationTask(identity:Identity,task:keyof typeof prepar
    ensure(old?old.id===a.itemId&&old.profile_id===a.profileId&&old.question_key===a.questionKey&&old.revision===a.expectedRevision:a.expectedRevision===0,'CONFLICT','A referência mudou. Reabra sua resposta.',409);
    const derived=['questionnaire:','discourse:','profile_field:','legacy_form:'].some(prefix=>a.questionKey.startsWith(prefix));
    if(derived){ensure(old&&old.kind===a.kind&&(a.state==='deleted'&&a.value===null||a.state===old.semantic_state&&contentHash(a.value)===contentHash(old.value)),'ANSWER','Edite a resposta no questionário ou na atividade de origem. Aqui você pode restringir seu uso ou excluí-la.');}
-   else validateBankAnswer(a.questionKey,a.state,a.value);
+   else if(a.questionKey.startsWith('reference:')){
+    ensure(old&&old.question_key==='reference:'+old.id&&(await db.query('select 1 from um.memory_references where item_id=$1',[old.id])).rowCount,'REFERENCE','Confirme a separação a partir do relato original.');
+    ensure(['answered','draft'].includes(a.state)?reference.safeParse(a.value).success:a.value===null,'ANSWER','Informe o nome e a descrição desta referência, ou um estado sem resposta.');
+   }else validateBankAnswer(a.questionKey,a.state,a.value);
    if((a.questionKey==='QFP-14'||a.questionKey.startsWith('QFP-14:'))&&a.value){
     const index=a.value.referenceIndex;
     ensure(a.questionKey===`QFP-14:${a.value.referenceId}${index===undefined?'':':'+index}`,'REFERENCE','A familiaridade deve ser registrada separadamente para cada referência.');
@@ -106,6 +143,9 @@ export async function preparationTask(identity:Identity,task:keyof typeof prepar
     const list=Array.isArray(reference.value)&&reference.value.every((x:any)=>x&&typeof x==='object'&&typeof x.name==='string');
     ensure(list?index!==undefined&&index<reference.value.length||old&&contentHash(old.value)===contentHash(a.value):index===undefined,'REFERENCE','Selecione separadamente o interesse desta lista. Uma resposta sobre o conjunto não descreve cada referência.');
    }
+   // Authorize and validate first: a coincident value cannot make stale input valid.
+   if(old&&old.kind===a.kind&&old.semantic_state===a.state&&old.private_only===a.privateOnly&&sameMemoryValue(a.questionKey,a.value,old.value))
+    return {profileId:a.profileId,itemId:old.id,revision:old.revision,epoch,unchanged:true};
    if(old)await db.query('select um.withdraw_memory_derivatives($1)',[old.id]);
    if(derived&&a.state==='deleted'){
     // Write the tombstone first: an origin trigger must not resurrect or revise it.
@@ -113,7 +153,7 @@ export async function preparationTask(identity:Identity,task:keyof typeof prepar
     await db.query('select um.erase_memory_origin($1)',[old.id]);
     return {profileId:a.profileId,itemId:old.id,revision:row.revision,epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[a.profileId])).rows[0].epoch)};
    }
-   const provenance=derived?old.provenance:{origin:identity.study?'holder_code':'holder_app',bankVersion:profileBank.version,questionId:a.questionKey,recordedAt:new Date().toISOString(),meaning:'declared_not_mastery'};
+   const provenance=derived||a.questionKey.startsWith('reference:')?old.provenance:{origin:identity.study?'holder_code':'holder_app',bankVersion:profileBank.version,questionId:a.questionKey,recordedAt:new Date().toISOString(),meaning:'declared_not_mastery'};
    const row=(await db.query('insert into um.memory_items(id,profile_id,question_key,bank_version,kind,semantic_state,value,provenance,private_only) values($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict(id) do update set semantic_state=excluded.semantic_state,value=excluded.value,provenance=excluded.provenance,private_only=excluded.private_only,revision=um.memory_items.revision+1,updated_at=now() returning revision',[a.itemId,a.profileId,a.questionKey,old?.bank_version??profileBank.version,a.kind,a.state,a.value===null?null:JSON.stringify(a.value),JSON.stringify(provenance),a.privateOnly])).rows[0];
    return {profileId:a.profileId,itemId:a.itemId,revision:row.revision,epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[a.profileId])).rows[0].epoch)};
   });

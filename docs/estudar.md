@@ -1,12 +1,12 @@
 # Estudar no Um
 
-Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
+Este guia inclui a revisão de navegação e repertório de **5 de dezembro de 2026**, ainda em validação. A versão publicada, suas provas e seus limites estão em [Estado atual](estado-atual.md). O [relatório da consolidação 0.5](consolidacao-0.5.0.md) registra a entrega anterior.
 
 O leitor apresenta um curso já preparado. Você pode acompanhar explicações, responder às atividades, consultar fontes e retomar o estudo sem manter uma conversa de IA aberta.
 
 ## Encontrar o curso
 
-Entre com sua conta ou com o código de acesso recebido. Quando houver mais de um perfil, confira qual está selecionado. Siga por **Concursos → concurso e cargo → disciplina**.
+Entre com sua conta ou com o código de acesso recebido. Quando houver mais de um perfil, confira a seleção em **Perfil**. Siga por **Início → Concursos → concurso e cargo → disciplina**, escolha o cartão da edição e abra o índice. As perguntas e a preparação ficam nessa mesma disciplina.
 
 O curso abre pelo índice. Os assuntos mostram o percentual percorrido, e cada um abre na posição registrada para a retomada, quando existente. O índice permite escolher por onde continuar sem marcar automaticamente os assuntos não percorridos. As telas de um assunto são percorridas em sequência; blocos curriculares, quando existirem, são usados para verificar compatibilidade no estudo conjunto e não formam um nível separado do índice. O percentual do assunto não equivale a domínio de todos os conceitos.
 
@@ -42,7 +42,7 @@ Use **Marcar tela** para registrar voluntariamente um ponto de interesse. O mesm
 
 ## Atividades discursivas
 
-As atividades discursivas do curso começam **desligadas por padrão**. No índice, abra **Atividades discursivas opcionais** para mostrar ou ocultar reflexões e avaliações discursivas e use **Salvar preferências**. A reflexão não recebe gabarito. A avaliação discursiva é feita depois pelo autor, quando você autoriza o envio no Um; essa autorização pode ser dada em lote para as respostas avaliativas daquele estudo, inclusive as enviadas posteriormente, e não bloqueia o estudo. Você pode salvar rascunho, enviar depois ou continuar sem escrever.
+As atividades discursivas do curso começam **desligadas por padrão**. No índice, abra **Atividades discursivas opcionais** para mostrar ou ocultar reflexões e avaliações discursivas e use **Salvar preferências**. A reflexão não recebe gabarito. A avaliação discursiva é feita depois pelo autor, quando você autoriza o envio no Um; essa autorização pode ser dada em lote para as respostas avaliativas daquele estudo, inclusive as enviadas posteriormente, e não bloqueia o estudo. Você pode salvar rascunho, enviar depois ou continuar sem escrever. Relatos livres no repertório são outra coisa e continuam permitidos.
 
 ## Consultar fontes
 
@@ -65,6 +65,6 @@ Se apagar os dados do navegador, desinstalar o aplicativo ou sair da conta antes
 
 ## Quando uma explicação estiver confusa
 
-Leve à conversa de preparação o curso, o assunto e a tela em que a dificuldade apareceu. Dizer “não entendi como essa conclusão sai do exemplo” ou “este termo aparece antes de ser explicado” ajuda a localizar o problema. Peça que o assistente consulte o conteúdo salvo e examine o restante da sequência, especialmente quando a dificuldade se repete. Uma edição revisada deve manter o rigor e corrigir o desenvolvimento da explicação, sem apenas encurtá-la.
+Leve à preparação da disciplina o curso, o assunto e a tela em que a dificuldade apareceu. Dizer “não entendi como essa conclusão sai do exemplo” ou “este termo aparece antes de ser explicado” ajuda a localizar o problema. Peça que o assistente consulte o conteúdo salvo e examine o restante da sequência, especialmente quando a dificuldade se repete. A autoria ocorre na conversa conectada e exige autorização explícita; a retomada do estudo permanece no Um. Não há geração automática em segundo plano. Uma edição revisada deve manter o rigor e corrigir o desenvolvimento da explicação, sem apenas encurtá-la.
 
 Veja também [pedagogia](pedagogia-compreensao.md), [preparação e revisão](preparar-cursos.md), [manual](manual.md) e [relatório da consolidação](consolidacao-0.5.0.md).

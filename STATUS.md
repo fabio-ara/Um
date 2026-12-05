@@ -1,5 +1,9 @@
 # Status da entrega do Um
 
+**5 de dezembro de 2026 — candidata 0.6.0 em validação.** A revisão de concursos, simplicidade e personalização está implementada localmente. O [registro corrente](docs/concursos-simplicidade-0.6.0.md) distingue os testes concluídos dos gates de publicação e limpeza ainda pendentes. A identidade abaixo permanece como histórico da última versão publicada e não homologa a candidata nova.
+
+## Publicação anterior — 2 de dezembro de 2026
+
 **Um 0.5.3 publicado e verificado na web e no Android. Marco A concluído em 2 de dezembro de 2026.**
 
 [Aplicativo web](https://fabio-ara.github.io/Um/) · [APK 0.5.3](https://github.com/fabio-ara/Um/releases/tag/v0.5.3) · [Manual](docs/manual.md) · [Relatório](docs/consolidacao-0.5.0.md) · [Matriz de 94 cenários](docs/aceite-consolidacao.md)

@@ -1,0 +1,65 @@
+import {test,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID as uuid} from 'node:crypto';
+import {localContext} from './local-context.ts';
+import {execute} from '../src/service.ts';
+import {courseFixture} from './course-fixture.ts';
+const ctx=await localContext();after(ctx.close);
+test('memory_save no-op de valor e privacidade preserva revisão, epoch, grants e publicação',async()=>{
+ const owner=await ctx.account(),call=(task:any,args:any,channel:'app'|'mcp'='app')=>execute(task,args,owner,channel) as Promise<any>;
+ const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'No-op sintético'}})).result.profileId;
+ const preparationId=(await call('preparation_create',{operationId:uuid(),profileId,title:'Preparação no-op',objective:{purpose:'contest',contest:'Concurso sintético',role:'Analista de Sistemas',discipline:'Banco de Dados',notice:'Edital sintético',noticeVersion:'1',sourceUrls:[]},nextStep:'Selecionar contexto.'})).result.preparationId;
+ const itemId=uuid(),first={operationId:uuid(),profileId,itemId,expectedRevision:0,expectedEpoch:0,questionKey:'QFP-00',kind:'repertoire',state:'answered',value:['cozinha','musica'],privateOnly:false};
+ const saved=await call('memory_save',first);assert.equal(saved.result.revision,1);
+ await call('preparation_authorize',{operationId:uuid(),preparationId,expectedRevision:1,authorAllowed:true,items:[{itemId,revision:1}],recipient:'chatgpt',understandsDisclosure:true});
+ const f=await courseFixture(owner,true,{profileId,preparationId,contextIds:[itemId]});await f.publish();
+ const snapshot=async()=>{
+  const tables=['memory_items','memory_grants','preparations','course_drafts','course_publications','course_editions'];
+  return Promise.all(tables.map(async table=>{
+   const column=table.startsWith('course_')?'course_id':'profile_id',id=table.startsWith('course_')?f.courseId:profileId;
+   return (await ctx.admin.query(`select to_jsonb(t) as row from um.${table} t where ${column}=$1 order by to_jsonb(t)::text`,[id])).rows;
+  }));
+ };
+ const before=await snapshot();
+ const epochBefore=(await call('memory_epoch_get',{profileId})).epoch;
+ const noop={...first,operationId:uuid(),expectedRevision:1,expectedEpoch:epochBefore,value:['musica','cozinha'],privateOnly:false};
+ const unchanged=await call('memory_save',noop);
+ assert.equal(unchanged.result.itemId,itemId);assert.equal(unchanged.result.revision,1);assert.equal(unchanged.result.epoch,epochBefore);assert.equal(unchanged.result.unchanged,true);
+ const afterNoop=await call('memory_list',{profileId});
+ assert.equal(afterNoop.epoch,epochBefore);assert.equal(afterNoop.items.find((i:any)=>i.id===itemId).revision,1);
+ const grants=(await call('preparation_get',{preparationId})).grants;
+ assert.equal(grants.length,1);assert.equal(grants[0].item_id,itemId);assert.equal(grants[0].item_revision,1);assert.equal(grants[0].active,true);
+ assert.equal((await call('preparation_context',{preparationId},'mcp')).items[0].id,itemId);
+ const published=await call('course_get',{courseId:f.courseId,publicationRevision:1});assert.equal(published.package.contextManifest[0].id,itemId);
+ assert.deepEqual(await snapshot(),before,'nenhuma derivação ou data de autorização é regravada');
+ const preparationRevision=(await call('preparation_get',{preparationId})).preparation.revision;
+ const permission={operationId:uuid(),preparationId,expectedRevision:preparationRevision,authorAllowed:true,items:[{itemId,revision:1}],recipient:'chatgpt',understandsDisclosure:true};
+ const permissionNoop=await call('preparation_authorize',permission);
+ assert.equal(permissionNoop.result.revision,preparationRevision);assert.equal(permissionNoop.result.unchanged,true);
+ assert.deepEqual(await snapshot(),before,'salvar privacidade sem mudança não regrava concessões ou conteúdo');
+ assert.deepEqual(await call('preparation_authorize',permission),permissionNoop);
+ await assert.rejects(call('preparation_authorize',{...permission,operationId:uuid(),expectedRevision:1}),(e:any)=>e.code==='CONFLICT');
+ await assert.rejects(call('preparation_authorize',{...permission,operationId:uuid(),items:[{itemId,revision:1},{itemId,revision:1}]}),(e:any)=>e.code==='CONSENT');
+ const replay=await call('memory_save',noop);assert.deepEqual(replay,unchanged);
+ await assert.rejects(call('memory_save',{...noop,operationId:uuid(),expectedRevision:0}),(e:any)=>e.code==='CONFLICT');
+ const stranger=await ctx.account();
+ await assert.rejects(execute('memory_save',{...noop,operationId:uuid()},stranger,'app'));
+ await assert.rejects(call('memory_save',{...noop,operationId:uuid()},'mcp'),(e:any)=>e.code==='FORBIDDEN');
+ const changed=await call('memory_save',{...noop,operationId:uuid(),privateOnly:true});
+ assert.equal(changed.result.revision,2);assert.ok(changed.result.epoch>epochBefore);
+ await assert.rejects(call('course_get',{courseId:f.courseId,publicationRevision:1}),(e:any)=>e.code==='CONTEXT_REVOKED');
+ await assert.rejects(call('memory_save',{...noop,operationId:uuid(),expectedRevision:2,privateOnly:true}),(e:any)=>e.code==='MEMORY_EPOCH','igualdade não aceita fila de uma época anterior');
+});
+
+test('memória concorrente aceita uma mudança real e rejeita a cópia obsoleta',async()=>{
+ const owner=await ctx.account(),call=(task:any,args:any)=>execute(task,args,owner,'app') as Promise<any>;
+ const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Concorrência sintética'}})).result.profileId,itemId=uuid();
+ const base={profileId,itemId,expectedRevision:0,expectedEpoch:0,questionKey:'QFP-03',kind:'repertoire',state:'answered',value:'Relato original sintético',privateOnly:true};
+ await call('memory_save',{...base,operationId:uuid()});
+ const results=await Promise.allSettled(['Relato novo A','Relato novo B'].map(value=>call('memory_save',{...base,value,expectedRevision:1,operationId:uuid()})));
+ assert.equal(results.filter(r=>r.status==='fulfilled').length,1);
+ const failure=results.find(r=>r.status==='rejected') as PromiseRejectedResult;
+ assert.ok(['MEMORY_EPOCH','CONFLICT'].includes(failure.reason.code));
+ const saved=(await call('memory_list',{profileId})).items.find((i:any)=>i.id===itemId);
+ assert.equal(saved.revision,2);assert.ok(['Relato novo A','Relato novo B'].includes(saved.value));
+});

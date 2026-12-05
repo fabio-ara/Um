@@ -1,6 +1,7 @@
 import {openOffline,type OfflineStore} from './offline.ts';
 import {remote as sessionRemote,fetchFile as sessionFile,requireAccount} from './api.ts';
 import {AppError} from '../errors.ts';
+import type {DataEpochs} from './data-epochs.ts';
 import {makeAttempt,repeatChoices} from '../editorial.ts';
 import {effectiveAnswers,validateSubmission} from '../forms.ts';
 import type {QueuedOperation,Receipt,Choice} from '../contracts.ts';
@@ -160,6 +161,10 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
  async function sync(){
   await active();if(!navigator.onLine)return;if(syncing)return syncing;
   syncing=(async()=>{
+   const epochs=await remote('data_epoch_get',{}) as DataEpochs,prior=await store.record('data-epochs') as DataEpochs|null;
+   const reset=profileId==='account'?epochs.account!==(prior?.account??0):Number(epochs.profiles[profileId]??0)!==Number(prior?.profiles[profileId]??0);
+   if(reset){await store.applyReset(epochs);if(profileId!=='account')window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId,reason:'reset'}}));}
+   await store.putRecord('data-epochs',epochs);
    let authFailure:AppError|null=null;
    if(profileId!=='account')try{await remote('profile_get',{profileId});}catch(e){if(isAuth(e)||(e instanceof AppError&&e.status===404)){await clearStore();throw e;}throw e;}
    if(profileId!=='account'){const current=await remote('memory_epoch_get',{profileId}) as any,prior=await store.record('memory-epoch');if(prior!==current.epoch){await store.invalidateMemory(current.epoch);if(prior!==null)window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId}}));}}
@@ -172,7 +177,7 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
     }catch(e){if(e instanceof AppError&&e.status===404)await store.evictPackage(projectId,personal);else throw e;}
    }
    const receipts:Receipt[]=[];
-   const send=async(op:QueuedOperation)=>{try{const receipt=await remote(op.task,op.arguments) as Receipt;receipts.push(receipt);return receipt;}catch(e){if(isAuth(e)&&!authFailure)authFailure=e as AppError;throw e;}};
+   const send=async(op:QueuedOperation)=>{try{const receipt=await remote(op.task,{...op.arguments,dataEpochs:op.arguments.dataEpochs??{account:0,profiles:{}}}) as Receipt;receipts.push(receipt);return receipt;}catch(e){if(isAuth(e)&&!authFailure)authFailure=e as AppError;throw e;}};
    const recover=async(id:string)=>{try{const receipt=await remote('operation_get',{operationId:id}) as Receipt|null;if(receipt)receipts.push(receipt);return receipt;}catch(e){if(isAuth(e)&&!authFailure)authFailure=e as AppError;throw e;}};
    try{await store.sync(send,recover);}catch(e){if(isAuth(e))authFailure=e as AppError;else throw e;}
    if(authFailure){await clearStore();throw authFailure;}
@@ -185,6 +190,21 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
     await store.putRecord('receipt:'+receipt.operationId,receipt);
     const op=byId.get(receipt.operationId);
     if(op&&op.state==='confirmed')await reconcileConfirmed(op,receipt,ops);
+   }
+   // A corrected legacy response can withdraw derived material. Keep that
+   // invalidation, then re-open only the form confirmed by the server. Never
+   // restore the previous cache or rebase an old queued answer.
+   const forms=receipts.filter(r=>r.status==='confirmed'&&byId.get(r.operationId)?.task==='form_submit');
+   for(const receipt of forms){
+    const result=receipt.result as any,op=byId.get(receipt.operationId)!;
+    if(typeof result.epoch!=='number'||await store.record('memory-epoch')===result.epoch)continue;
+    const observed=Number((await remote('memory_epoch_get',{profileId})).epoch);
+    await store.invalidateMemory(observed);
+    const formId=String(result.formId??op.arguments.formId),fresh=await remote('form_get',{formId});
+    const after=Number((await remote('memory_epoch_get',{profileId})).epoch);
+    const saved=after===observed&&await store.putRecordAtMemoryEpoch(cacheKey('form_get',{formId}),fresh,observed);
+    if(after!==observed)await store.invalidateMemory(after);
+    window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId,reason:saved&&observed===result.epoch?'local-form-change':'revocation'}}));
    }
   })().finally(()=>{syncing=null;});return syncing;
  }
@@ -205,6 +225,7 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
   await active();
   if((task==='form_draft'||task==='form_submit')&&args.expectedEpoch===undefined)args={...args,expectedEpoch:Number(await store.record('memory-epoch')??0)};
   if(writable.has(task)&&projectId){
+   if(args.dataEpochs===undefined)args={...args,dataEpochs:await store.record('data-epochs')??(navigator.onLine?await remote('data_epoch_get',{}):{account:0,profiles:{}})};
    const op=args.operationId as string,existing=(await store.operations()).find(x=>x.id===op);
    const same=Boolean(existing&&existing.task===task&&stable(existing.arguments)===stable(args));
    if(existing&&!same){
@@ -226,12 +247,16 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
    }
    if(navigator.onLine)try{await sync();}catch(e){if(isAuth(e))throw e;}
    await active();
-   const state=(await store.operations()).find(x=>x.id===op)!;
+   const state=(await store.operations()).find(x=>x.id===op);
+   if(!state)throw new AppError('DATA_EPOCH_CHANGED','Os dados foram reiniciados. Reabra o estudo; a alteração antiga foi descartada.',409);
    if(state.state==='confirmed'){const receipt=await store.record('receipt:'+op);if(receipt)return receipt;return remote('operation_get',{operationId:op});}
    if(state.state==='conflict'||state.state==='error')throw new AppError(state.state==='conflict'?'CONFLICT':'REJECTED',state.error||'Operação não confirmada.',state.state==='conflict'?409:400);
    return {operationId:op,status:state.state,result:projected};
   }
   if(navigator.onLine)try{
+   // Establish the revocation/reset generation before caching this form. The
+   // first draft sync must not discard a form that was just opened online.
+   if(task==='form_get')await sync();
    const confirmedAtStart=new Set((await store.operations()).filter(o=>o.state==='confirmed').map(o=>o.id));
    const result=await remote(task,args),merged=await reconcileRead(task,args,result,confirmedAtStart);
    if(task!=='reader_records'&&task!=='form_get'&&!preparedReads.has(task))await store.putRecord(cacheKey(task,args),merged);

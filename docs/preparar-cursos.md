@@ -1,20 +1,20 @@
 # Preparar e revisar um curso pelo ChatGPT
 
-Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
+Este guia inclui a revisão de navegação e repertório de **5 de dezembro de 2026**, ainda em validação. A versão publicada, suas provas e seus limites estão em [Estado atual](estado-atual.md). O [relatório da consolidação 0.5](consolidacao-0.5.0.md) registra a entrega anterior.
 
 A preparação reúne informações sobre o estudante e a disciplina para produzir um curso integral. Ela acontece na conversa com o ChatGPT conectado ao Um. O aplicativo apresenta o material preparado e recebe os registros do estudo.
 
 ## Preparação persistente antes do curso
 
-A preparação é registrada no Um antes de existir um curso publicado. Ela tem perfil, título, finalidade, próximo passo, estado e revisão. Pode ficar em estados como perguntas, pronta, escrita, revisão, pausada ou publicada; o estado publicado só deve ser usado depois da revisão e integração previstas. O trabalho salvo pode ser retomado em outra conversa conectada à mesma conta.
+A preparação é registrada no Um antes de existir um curso publicado. Ela tem perfil, título, finalidade, próximo passo, estado e revisão. Pode ficar em estados como perguntas, pronta, escrita, revisão, pausada ou publicada; o estado publicado só deve ser usado depois da revisão e integração previstas. O trabalho salvo pode ser retomado em outra conversa conectada à mesma conta. A retomada do estudo e das respostas é feita no Um; a autoria acontece na conversa conectada e exige autorização explícita do titular em **Uso das minhas referências**. É possível autorizar a autoria sem compartilhar repertório.
 
-Comece pela finalidade. Um curso de concurso exige concurso, cargo, disciplina, edital e versão confirmados, com fontes pertinentes. Um curso de integração pessoal exige finalidade própria e não deve receber edital, cargo ou banca fictícios. Em ambos os casos, o perfil correto precisa ser escolhido.
+Comece pela finalidade. Para um pedido novo, use **Preparar uma disciplina** em **Concursos**. Para retomar, entre no concurso e cargo e abra a preparação da disciplina. O curso completo exige cargo, disciplina, edital e versão confirmados pelo autor, com fontes pertinentes; a solicitação inicial pode anteceder essa investigação. A integração pessoal é facultativa, continua acessível na área de estudos anteriores e não recebe edital ou cargo fictícios. Confira o perfil correto em ambos os casos.
 
 ## Definir a disciplina e o perfil
 
 Comece pelo concurso, cargo, edital e retificações. Confira qual é a disciplina real e quais conteúdos a compõem. Um tópico como Banco de Dados pode integrar uma disciplina mais ampla; seu nome isolado não autoriza tratá-lo como toda a cobertura exigida.
 
-Selecione o perfil correto e recupere as informações já existentes e autorizadas para essa preparação. Considere contexto pessoal, conhecimentos declarados, respostas de diagnóstico e histórico como evidências diferentes. Não peça novamente o que já está respondido e não deduza domínio de profissão, formação ou percentual percorrido.
+Selecione o perfil correto e recupere as informações já existentes e autorizadas para essa preparação. Considere contexto pessoal, conhecimentos declarados, respostas de diagnóstico e histórico como evidências diferentes. Não peça novamente o que já está respondido e não deduza domínio de profissão, formação ou percentual percorrido. Se uma resposta antiga contiver vários nomes, a divisão é apenas uma proposta até que o titular confirme explicitamente; o relato original é preservado e a autorização é por referência.
 
 Quando fizer falta uma informação que muda a preparação, formule uma pergunta pertinente. O repertório geral pode ser conhecido antes de existir um curso. O diagnóstico de conhecimentos pertence à disciplina correspondente. Veja [perfis e questionários](perfis-questionarios.md).
 
@@ -64,7 +64,7 @@ Atividades discursivas de curso são opcionais e começam desligadas por padrão
 
 ## Publicar, atualizar e distinguir edições
 
-A publicação deve disponibilizar a edição completa, com suas fontes, cobertura e revisão. Não publique uma sequência incompleta como se o restante estivesse sendo produzido durante o estudo. A consolidação 0.5 está disponível na web e no Android; a identidade de cada canal e as correções estão no [estado atual](estado-atual.md).
+A publicação disponibiliza a edição completa, com fontes, cobertura e revisão. Não publique uma sequência incompleta como se o restante fosse produzido durante o estudo. Consulte as identidades verificadas de web e Android no [estado atual](estado-atual.md).
 
 Uma atualização preserva o acesso à edição anterior enquanto é preparada. O histórico de estudo não deve ser apagado para introduzir a nova edição. Quando uma tela ou atividade muda ou deixa de existir, o aplicativo conserva o histórico e pode indicar que um vínculo antigo está indisponível.
 
@@ -75,6 +75,8 @@ Uma correção editorial ajusta texto, representação ou legibilidade sem mudar
 Se o trabalho for longo, salve o que foi produzido e registre a próxima etapa. Em outra conversa conectada à mesma conta, peça a recuperação da preparação existente. A retomada deve usar o conteúdo salvo, os achados e o par de orientações daquela edição.
 
 Depois de o estudante enviar um questionário, é preciso voltar à conversa e solicitar continuação. O Um não mantém um agente de fundo que complete a autoria automaticamente.
+
+Ao retomar, identifique a preparação e peça que o assistente consulte o objetivo e somente o contexto autorizado. O nome do curso, o edital e o objetivo não são repetidos na solicitação. A autoria exige autorização explícita e não é retomada automaticamente em segundo plano.
 
 Pedidos úteis:
 

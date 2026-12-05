@@ -1,13 +1,14 @@
 import {profileBank} from '../profile-bank.ts';
-type Item={question_key:string;value:unknown;provenance?:Record<string,any>;bank_version?:string;revision:number};
+type Item={id?:string;question_key:string;value:unknown;provenance?:Record<string,any>;bank_version?:string;revision:number};
 const fields:Record<string,string>={repertoire:'Repertório registrado anteriormente',context:'Contexto pessoal',knowledge:'Conhecimentos declarados',experience:'Experiência',education:'Formação',interests:'Interesses'};
 const origins:Record<string,string>={holder_app:'Resposta do estudante no Um',holder_code:'Resposta do estudante pelo acesso de estudo',holder_declaration:'Declaração do titular',administrator_report:'Relato do administrador',inference:'Inferência registrada',legacy_unknown:'Registro anterior de origem não identificada',holder_legacy_form:'Resposta de formulário anterior',account_app:'Resposta no aplicativo',study_session:'Resposta pelo acesso de estudo',course_evaluation_response:'Resposta a uma atividade avaliativa'};
-export function memoryLabel(item:Item){if(item.question_key.startsWith('QFP-14:'))return 'Declaração anterior de familiaridade';const field=item.provenance?.profileField;return profileBank.questions.find(q=>q.id===item.question_key)?.prompt??(field?fields[field]??field:item.provenance?.questionPrompt)??'Registro anterior';}
+export function memoryLabel(item:Item,references:readonly Item[]=[]):string{if(item.question_key.startsWith('reference:'))return (item.value as any)?.name??'Referência separada';if(item.question_key.startsWith('QFP-14:')){const value=item.value as any,ref=references.find(r=>r.id===(value?.referenceId??item.question_key.split(':')[1]));const name=ref?(value?.referenceIndex!==undefined&&Array.isArray(ref.value)?(ref.value[value.referenceIndex] as any)?.name:(ref.question_key.startsWith('QFP-14:')?'Referência':memoryLabel(ref))):undefined;return name?'Familiaridade — '+name:'Declaração de familiaridade';}const field=item.provenance?.profileField;return profileBank.questions.find(q=>q.id===item.question_key)?.prompt??(field?fields[field]??field:item.provenance?.questionPrompt)??'Registro anterior';}
 export function memoryValue(item:Item):string{
- const options=item.provenance?.questionOptions??[],label=(v:unknown)=>options.find((o:any)=>o.id===v)?.label??String(v);
+ const question=profileBank.questions.find(q=>q.id===item.question_key);
+ const options=item.provenance?.questionOptions?.length?item.provenance.questionOptions:(question&&'options' in question?question.options:[]),label=(v:unknown)=>options.find((o:any)=>o.id===v)?.label??String(v);
  if(item.value==null)return '';
  if(Array.isArray(item.value))return item.value.map(v=>v&&typeof v==='object'?`${(v as any).name??''}${(v as any).description?' — '+(v as any).description:''}`:label(v)).join('; ');
- if(typeof item.value==='object'){const v=item.value as any;if(typeof v.referenceId==='string'&&typeof v.level==='string')return profileBank.questions.find(q=>q.id==='QFP-14')?.options?.find((o:any)=>o.id===v.level)?.label??'Declaração de familiaridade registrada';return JSON.stringify(item.value);}
+ if(typeof item.value==='object'){const v=item.value as any;if(typeof v.name==='string')return v.name+(v.description?' — '+v.description:'');if(typeof v.referenceId==='string'&&typeof v.level==='string')return profileBank.questions.find(q=>q.id==='QFP-14')?.options?.find((o:any)=>o.id===v.level)?.label??'Declaração de familiaridade registrada';return 'Registro disponível para consulta';}
  return label(item.value);
 }
-export function memoryOrigin(item:Item){return `${origins[item.provenance?.origin??'']??'Origem registrada: '+(item.provenance?.origin??'não identificada')} · revisão ${item.revision}${item.bank_version?' · formulário '+item.bank_version:''}`;}
+export function memoryOrigin(item:Item){return origins[item.provenance?.origin??'']??'Origem não identificada';}

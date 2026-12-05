@@ -2,6 +2,7 @@ import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
 import {courseFixture} from './course-fixture.ts';
+import {openStudies,openContestEditions} from './navigation-helpers.ts';
 
 test('biblioteca por código conserva cursos e repertório durante falha de rede com indicador online',async({page})=>{
  const ctx=await localContext({closePool:false}),owner=await ctx.account(),f=await courseFixture(owner,false);
@@ -10,13 +11,14 @@ test('biblioteca por código conserva cursos e repertório durante falha de rede
   const issued=await f.call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId],questionnaireIds:[],repertoireAccess:true});
   await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(issued.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();
+  await openStudies(page);await expect(page.getByRole('button',{name:'Seu repertório e privacidade',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Início',exact:true}).click();await openContestEditions(page);
   const open=()=>page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true});
-  await expect(open()).toBeVisible();await expect(page.getByRole('button',{name:'Seu repertório e privacidade',exact:true})).toBeVisible();
+  await expect(open()).toBeVisible();
   await open().click();await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
   await page.route('**/api/**',route=>route.abort('failed'));await page.reload();
   expect(await page.evaluate(()=>navigator.onLine)).toBe(true);
-  await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();
+  await openContestEditions(page);
   await expect(open()).toBeVisible();await expect(page.getByRole('alert')).toHaveCount(0);
   await open().click();await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
   await page.unroute('**/api/**');
@@ -36,20 +38,25 @@ test('edição não carregada e questionários sem cache não escondem cursos di
   await page.getByLabel('Código de acesso',{exact:true}).fill(issued.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
   await page.getByRole('button',{name:'Concursos',exact:true}).click();
   await page.getByRole('button',{name:'Concurso sintético Analista de Sistemas',exact:true}).click();
+  await page.locator('[data-action=discipline][data-discipline="Banco de Dados"]').click();
   await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
   await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
   await page.route('**/api/**',route=>route.abort('failed'));await page.reload();
-  await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true})).toBeVisible();
+  await openContestEditions(page,'Outro concurso sintético Analista de Sistemas');
   await expect(page.getByText('Esta edição ainda precisa ser carregada com conexão neste dispositivo.',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Início',exact:true}).click();await openStudies(page);
   await expect(page.getByText('Conecte-se para conferir os questionários ainda não carregados neste dispositivo.',{exact:true})).toBeVisible();
   await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.getByRole('button',{name:'Início',exact:true}).click();await openContestEditions(page);
+  await expect(page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
   await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
   await page.unroute('**/api/**');await page.getByRole('button',{name:'Início',exact:true}).click();
-  await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true})).toHaveCount(2);
+  await openContestEditions(page,'Outro concurso sintético Analista de Sistemas');
+  await expect(page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true})).toBeVisible();
   await expect(page.getByText('Esta edição ainda precisa ser carregada com conexão neste dispositivo.',{exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Início',exact:true}).click();await openContestEditions(page);
+  await expect(page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true})).toBeVisible();
  }finally{await ctx.close();}
 });
 
@@ -60,13 +67,15 @@ test('conta abre curso salvo sem exigir cache prévio de projetos anteriores',as
   await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
   await page.getByRole('button',{name:'Concursos',exact:true}).click();
   await page.getByRole('button',{name:'Concurso sintético Analista de Sistemas',exact:true}).click();
+  await page.locator('[data-action=discipline][data-discipline="Banco de Dados"]').click();
   await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
   await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
   await page.route('**/api/**',route=>route.abort('failed'));await page.reload();
-  await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true})).toBeVisible();
+  await openStudies(page);
   await expect(page.getByText('Conecte-se para conferir outros estudos ainda não carregados neste dispositivo.',{exact:true})).toBeVisible();
   await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.getByRole('button',{name:'Início',exact:true}).click();await openContestEditions(page);
+  await expect(page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
   await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
  }finally{await ctx.close();}

@@ -18,6 +18,15 @@ npx tsx --env-file-if-exists=.env node_modules/@playwright/test/cli.js test test
 
 ## Gate local da consolidação
 
+A revisão de simplicidade de 5/12/2026 acrescenta os recortes abaixo. A matriz de aceite continua exigindo também conteúdo integral A/B/C, cliente ChatGPT real, APK release instalado e conferência da publicação; os comandos não certificam essas camadas.
+
+```sh
+node --env-file=.env --import tsx --test tests/memory-noop.integration.test.ts tests/individual-references.integration.test.ts tests/reset-campaign.integration.test.ts
+node --env-file=.env node_modules/@playwright/test/cli.js test tests/simplicity.browser.ts tests/reset-sync.browser.ts tests/frame.browser.ts tests/layout.browser.ts tests/navigation.browser.ts --workers=1
+```
+
+O ensaio de limpeza congela alvos sintéticos e prova preservação de mudanças posteriores, cascatas, escrita concorrente, repetição idempotente e reaplicação do registro de exclusões após restaurar um backup antigo. A prova de navegador conserva um rascunho offline posterior ao corte para consulta e descarte explícito, impede seu reenvio automático e verifica que outra partição não é apagada. Horário do cliente não concede autorização no servidor. A falha 429 injetada na prova do rodapé verifica a recuperação da interface; ela é identificada como injeção, distinta de prova hospedada.
+
 No ambiente local descartável, execute os comandos a partir da raiz do repositório.
 Os comandos abaixo são os gates atuais para a consolidação; não substituem a
 verificação de uma candidata publicada.

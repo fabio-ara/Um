@@ -1,3 +1,4 @@
+import {openStudies,editRepertoire,exitRepertoire} from './navigation-helpers.ts';
 import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
@@ -16,14 +17,14 @@ test('F02: duas pessoas escolhem temas distintos, retomam respostas curtas e lon
    const profileId=(await call('profile_create',{operationId:uuid(),self:false,fields:{name:'Pessoa sintética F02 '+index}})).result.profileId;profiles.push(profileId);
    const code=await call('study_code_create',{operationId:uuid(),profileId,courseIds:[],questionnaireIds:[],repertoireAccess:true});
    const context=await browser.newContext();contexts.push(context);const page=await context.newPage();
-   await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-   await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
+   await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();
+   await openStudies(page);await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
    const themes=page.locator('#q-QFP-00');await expect(themes.locator('input:checked')).toHaveCount(0);
-   await themes.getByRole('checkbox',{name:sample.theme,exact:true}).check();await themes.getByRole('button',{name:'Confirmar resposta',exact:true}).click();await expect(themes).toContainText('Respondido');
-   const question=page.locator('#q-'+sample.key);await question.getByRole('textbox').fill(sample.value);await question.getByRole('button',{name:'Confirmar resposta',exact:true}).click();await expect(question).toContainText('Respondido');
-   await page.locator('.repertoire-view').getByRole('button',{name:'Voltar',exact:true}).click();await page.reload();
-   await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
-   await expect(question.getByRole('textbox')).toHaveValue(sample.value);await expect(themes.locator('input:checked')).toHaveCount(1);await expect(themes.getByRole('checkbox',{name:sample.theme,exact:true})).toBeChecked();
+   await themes.getByRole('checkbox',{name:sample.theme,exact:true}).check();await themes.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(themes).toHaveCount(0);
+   const question=page.locator('#q-'+sample.key);await question.getByRole('textbox').fill(sample.value);await question.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(question).toHaveCount(0);
+   await exitRepertoire(page);await page.reload();await expect(page.locator('.study-areas')).toBeVisible();
+   await openStudies(page);await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
+   await editRepertoire(page,sample.key);await expect(question.getByRole('textbox')).toHaveValue(sample.value);await editRepertoire(page,'QFP-00');await expect(themes.locator('input:checked')).toHaveCount(1);await expect(themes.getByRole('checkbox',{name:sample.theme,exact:true})).toBeChecked();
    const items=(await ctx.admin.query('select * from um.memory_items where profile_id=$1',[profileId])).rows;
    expect(items.filter((item:any)=>item.semantic_state==='answered')).toHaveLength(2);
    expect(items.find((item:any)=>item.question_key===sample.key)).toMatchObject({value:sample.value,bank_version:profileBank.version});
@@ -41,26 +42,26 @@ test('F05: três temas permanecem independentes após estudo e correção direta
   await f.publish();const before=(await f.call('course_get',{courseId:f.courseId})).package;
   const code=await f.call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId],questionnaireIds:[],repertoireAccess:true});
   await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
-  await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();
+  await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();
+  await openStudies(page);
   await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
   const themes=page.locator('#q-QFP-00');
   for(const name of ['Cozinha e comida','Música','Livros e histórias'])await themes.getByRole('checkbox',{name,exact:true}).check();
-  await themes.getByRole('button',{name:'Confirmar resposta',exact:true}).click();await expect(themes).toContainText('Respondido');
+  await themes.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(themes).toHaveCount(0);
   const values=['Preparo arroz: lembro a sequência de etapas.','Reconheço o título da música fictícia Aurora.','Lembro uma história fictícia sobre uma biblioteca.'];
-  for(let i=0;i<3;i++){const question=page.locator('#q-QFP-0'+(i+1));await question.getByRole('textbox').fill(values[i]);await question.getByRole('button',{name:'Confirmar resposta',exact:true}).click();await expect(question).toContainText('Respondido');}
+  for(let i=0;i<3;i++){const question=page.locator('#q-QFP-0'+(i+1));await question.getByRole('textbox').fill(values[i]);await question.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(question).toHaveCount(0);}
   const prior=(await f.call('memory_list',{profileId:f.profileId})).items;
-  await page.locator('.repertoire-view').getByRole('button',{name:'Voltar',exact:true}).click();
-  await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
+  await exitRepertoire(page);
+  await page.getByRole('button',{name:'Início',exact:true}).click();await page.getByRole('button',{name:'Concursos',exact:true}).click();await page.getByRole('button',{name:/Concurso sintético/}).click();await page.locator('[data-action=discipline]').click();await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
   await page.getByRole('button',{name:'Consultas SQL 0%',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Escolher cursos por instituição',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Início',exact:true}).click();
-  await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();
+  await page.getByRole('button',{name:'Início',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();
+  await openStudies(page);
   await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
   const changed='Correção: da música fictícia Aurora reconheço apenas o nome, não lembro a melodia.';
-  const second=page.locator('#q-QFP-02');await second.getByRole('textbox').fill(changed);await second.getByRole('button',{name:'Confirmar resposta',exact:true}).click();await expect(second).toContainText('Respondido');
-  await page.reload();await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
-  for(let i=0;i<3;i++)await expect(page.locator('#q-QFP-0'+(i+1)).getByRole('textbox')).toHaveValue(i===1?changed:values[i]);
+  const second=await editRepertoire(page,'QFP-02');await second.getByRole('textbox').fill(changed);await second.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(page.getByRole('heading',{name:'Minhas respostas',exact:true})).toBeVisible();
+  await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
+  for(let i=0;i<3;i++){const question=await editRepertoire(page,'QFP-0'+(i+1));await expect(question.getByRole('textbox')).toHaveValue(i===1?changed:values[i]);}
   const after=(await f.call('memory_list',{profileId:f.profileId})).items;
   for(const key of ['QFP-01','QFP-03'])expect(after.find((x:any)=>x.question_key===key)).toEqual(prior.find((x:any)=>x.question_key===key));
   const old=prior.find((x:any)=>x.question_key==='QFP-02'),current=after.find((x:any)=>x.question_key==='QFP-02');

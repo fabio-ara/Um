@@ -1,4 +1,4 @@
-import {incorporateConsolidation} from './course-prompt-responsibilities.ts';
+import {incorporateSimplicity} from './course-prompt-responsibilities.ts';
 import {validateActivityAnswerKey} from './activity-answer.ts';
 import {z} from 'zod';
 import {id,revision,type Identity} from './contracts.ts';
@@ -174,7 +174,7 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
    if(task==='course_prompt_save'){
     await db.query('select pg_advisory_xact_lock(hashtextextended($1,0))',[`${identity.id}:prompt:${a.kind}`]);const current=(await currentPrompts(db,identity.id))[a.kind];ensure(current.revision===a.expectedRevision,'CONFLICT','Orientação mudou.',409);ensure(a.restoreDefault||a.text,'VALIDATION','Informe o texto ou restaure o padrão.');
     const template=a.restoreDefault?(await db.query('select body from um.course_prompt_templates where kind=$1 and revision=$2',[a.kind,coursePromptTemplateRevision])).rows[0]:null;
-    await db.query('insert into um.course_prompts values($1,$2,$3,$4)',[identity.id,a.kind,current.revision+1,template?.body??incorporateConsolidation(a.kind,a.text)]);return {kind:a.kind,revision:current.revision+1};
+    await db.query('insert into um.course_prompts values($1,$2,$3,$4)',[identity.id,a.kind,current.revision+1,template?.body??incorporateSimplicity(a.kind,a.text)]);return {kind:a.kind,revision:current.revision+1};
    }
    if(task==='course_create'||task==='course_update'){
     if(c)ensure(c.revision===a.expectedRevision,'CONFLICT','Curso mudou.',409);

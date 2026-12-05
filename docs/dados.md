@@ -1,6 +1,6 @@
 # Perfis, dados e acesso
 
-Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
+Este guia acompanha a **revisão do Um de 5 de dezembro de 2026**, destinada à web e ao Android e ainda em validação. A revisão efetivamente distribuída, as provas e os limites devem ser conferidos em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md); este texto não anuncia implantação nem teste humano que não tenham sido realizados.
 
 O Um relaciona cursos e registros de estudo a perfis. Uma conta pode administrar mais de um perfil, mas isso não mistura automaticamente conhecimentos, respostas ou progresso.
 
@@ -22,11 +22,13 @@ O uso de tentativas, apoios e percurso na autoria de uma nova edição depende d
 
 O **repertório é facultativo**. Respostas privadas salvas no Um não autorizam automaticamente o envio ao ChatGPT. A autorização é dada por preparação, finalidade e autor, e o operador da conversa poderá ler os dados enviados. A revogação alcança os derivados controlados pelo Um e os caches quando reconectam, mas não apaga magicamente cópias externas, aparelhos desconectados ou material já levado a outro sistema.
 
-Se a preparação for conduzida por outra pessoa, confira o acesso concedido e o que foi registrado no perfil. Dados pessoais não devem aparecer em demonstrações públicas ou em exemplos de outros estudantes. Quando o estudo é preparado para outra pessoa, o relato do administrador conserva essa identificação; o destinatário responde pelo aplicativo, com conta ou acesso de estudo permitido. Não há geração automática depois do envio do questionário: é preciso pedir na conversa que o assistente recupere as respostas autorizadas e continue.
+Se a preparação for conduzida por outra pessoa, confira o acesso concedido e o que foi registrado no perfil. Dados pessoais não devem aparecer em demonstrações públicas ou em exemplos de outros estudantes. Quando o estudo é preparado para outra pessoa, o relato do administrador conserva essa identificação; o destinatário responde pelo aplicativo, com conta ou acesso de estudo permitido. Não há geração automática depois do envio do questionário: é preciso pedir na conversa que o assistente recupere as respostas autorizadas e continue. Documentação, capturas e relatórios públicos não devem publicar identificadores pessoais, registros privados de limpeza ou biografias de estudantes; use cenários sintéticos e dados removidos.
 
 ## Editar, revogar ou excluir informações
 
 Na Conta, as ações disponíveis sobre um perfil dependem dos direitos de quem está autenticado. As respostas e seu controle de uso são alterados pelo estudante no Um; a conversa pode preparar uma nova edição com o contexto que continuar autorizado. Antes de confirmar uma exclusão, confira qual perfil e quais dados serão afetados.
+
+Salvar uma resposta com o mesmo conteúdo, as mesmas referências, o mesmo estado e a mesma privacidade é uma operação **sem alteração efetiva**: não revoga autorizações, não retira derivados e não muda a revisão da resposta. Pode haver um recibo de “sem alteração”, mas registrar o clique não equivale a editar. **Alteração real** é mudança de conteúdo, de referência, de estado ou de privacidade que modifique o significado da resposta; nesse caso, as autorizações e os derivados vinculados à versão anterior são retirados conforme o alcance indicado, e os materiais dependentes deixam de ser usados até nova preparação. A comparação respeita o tipo de resposta e a ordem significativa de listas, sem tratar diferença de serialização como mudança real.
 
 Ao corrigir um campo de perfil já recuperado na memória, o Um atualiza sua origem e retira os conteúdos vinculados à versão anterior. Editar uma referência do repertório também retira as autorizações anteriores e os conteúdos que dependem dela; não reescreve automaticamente uma aula já publicada. Os materiais que usaram a referência ficam indisponíveis; uma rodada de autoria pode preparar outra edição sem ela. Excluir uma resposta remove também seus derivados controlados. A exclusão definitiva de um perfil interrompe seu acesso no serviço e não pode ser desfeita pela interface. Ela não equivale a excluir a identidade de autenticação compartilhada nem dados de outros produtos; uma exportação guardada fora do Um também não é recolhida por essa ação.
 
@@ -47,6 +49,16 @@ Arquivos e fontes têm seus próprios direitos. Um material autorizado apenas pa
 O aplicativo separa os dados por conta e perfil. Ao confirmar pela conexão que um acesso foi perdido, ele limpa a cópia local correspondente. Um dispositivo ainda desconectado ou um arquivo já exportado não pode ser recolhido à distância.
 
 Antes de sair da conta ou trocar de dispositivo, confira a sincronização. Sair da conta limpa seus dados locais naquele dispositivo; registros ainda não enviados podem se perder. Limpar o navegador ou desinstalar o aplicativo tem consequências semelhantes para o que só estava salvo localmente. Para recuperar o acesso à conta, use a opção de recuperação oferecida na entrada e siga o link enviado por e-mail, quando essa opção estiver disponível.
+
+## Limpeza excepcional e dados novos
+
+Uma limpeza excepcional previamente autorizada usa uma lista de registros e uma data de corte fixadas antes da exclusão. Ela não é um botão comum do aplicativo. Dados criados ou alterados depois do corte são preservados; se apagar um registro antigo também apagaria um desses dados novos, o conjunto necessário fica protegido.
+
+Ao reconectar, o Um retira as cópias locais atingidas. Envios feitos no contexto anterior são rejeitados pelo servidor, inclusive quando chegam novamente com outro identificador. A mesma limpeza concluída não é repetida nem ampliada numa conversa posterior.
+
+Uma resposta ainda só local e registrada depois do corte fica separada, sem reenvio automático. Em **Conexão e dados locais**, você pode consultar seu conteúdo, copiá-lo para avaliar uma nova resposta ou excluir essa cópia. O relógio do aparelho serve apenas para conservar o rascunho por precaução; não autoriza o servidor a aceitar uma resposta antiga. Conservar o texto localmente também não restaura um curso nem equivale a enviar a resposta.
+
+Aparelhos que nunca reconectam e cópias já exportadas continuam fora do alcance da limpeza. Consulte e copie o que precisar antes de sair da conta ou apagar o armazenamento do dispositivo.
 
 ## Estudo conjunto e dados de colegas
 

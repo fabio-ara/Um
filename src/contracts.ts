@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const id = z.uuid();
 export const revision = z.number().int().positive();
 export const label = z.string().trim().min(1).max(500);
-export type Identity = { id: string; sessionId: string; clientId?: string; permission: 'read' | 'write'; accessToken?: string; channel?:'app'|'mcp'; study?:{hash:string;profileId?:string} };
+export type Identity = { id: string; sessionId: string; clientId?: string; permission: 'read' | 'write'; accessToken?: string; channel?:'app'|'mcp'; study?:{hash:string;profileId?:string}; dataEpochs?:{account:number;profiles:Record<string,number>} };
 export type Provenance = { kind: 'source' | 'translation' | 'interpretation' | 'controversy' | 'example' | 'reflection'; references: string[]; limitations: string[] };
 export type Profile = { id: string; creatorId: string; holderId: string | null; creatorAccess: boolean; visibility: 'private' | 'public'; fields: Record<string, string>; fieldEvidence?: Record<string,{kind:'context'|'declared_knowledge';origin:'holder_declaration'|'administrator_report'|'inference'|'legacy_unknown';authorId:string|null;recordedAt:string|null;reference?:string}>; revision: number };
 export type SourceBlock = { id: string; kind: 'heading' | 'paragraph' | 'quote' | 'verse' | 'list' | 'table' | 'figure' | 'code' | 'equation' | 'note' | 'unknown' | 'navigation'; text: string; locator?: string; meta: Record<string, unknown> };
@@ -43,7 +43,7 @@ export type ReaderTab = {id: string; kind: 'unit' | 'resource' | 'sources' | 'so
 export type ReaderState = {projectId: string; profileId: string; unitId: string; tabs: ReaderTab[]; activeTabId: string; revision: number};
 export type OperationState = 'local' | 'pending' | 'confirmed' | 'error' | 'conflict' | 'uncertain';
 export type Receipt<T = unknown> = {operationId: string; status: 'confirmed'; result: T; committedAt: string};
-export type QueuedOperation = {id: string; accountId: string; profileId: string; task: string; arguments: Record<string, unknown>; state: OperationState; createdAt: string; error?: string};
+export type QueuedOperation = {id: string; accountId: string; profileId: string; task: string; arguments: Record<string, unknown>; state: OperationState; createdAt: string; error?: string; retainedAfterReset?:boolean};
 export type CatalogEntry = {id: string; kind: 'method' | 'resource'; name: string; purpose: string; conditions: string[]; limits: string[]; instructions: string; references: string[]; type: string; revision: number; disabled?: boolean};
 export type LibraryEntity = {id: string; kind: 'author' | 'work' | 'edition' | 'concept' | 'place' | 'period' | 'tradition' | 'discipline' | 'art'; labels: Record<string, string>; aliases: string[]; authorIds: string[]; authorship?: 'individual' | 'multiple' | 'collective' | 'attributed' | 'unknown'; regions: string[]; traditions: string[]; disciplines: string[]; periods: string[]; dates: {start: number | null; end: number | null; approximate: boolean; original?: string; evidence?: string}; locations: {lat: number; lon: number; role: 'birth' | 'activity' | 'composition' | 'conservation'; evidence: string; dates?: string}[]; metadata: Record<string, unknown>};
 export type LibraryRelation = {id: string; from: string; to: string; type: 'influence' | 'reception' | 'criticism' | 'opposition' | 'continuity' | 'affinity' | 'broader' | 'exactMatch' | 'closeMatch'; evidence: string[]};

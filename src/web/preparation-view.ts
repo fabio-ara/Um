@@ -1,24 +1,58 @@
-import {escapeHtml as esc,announce,type StudyApi} from './dom.ts';
-import {memoryLabel,memoryValue,memoryOrigin} from './memory-display.ts';
+import {escapeHtml as esc,iconButton,announce,type StudyApi} from './dom.ts';
+import {memoryLabel,memoryValue} from './memory-display.ts';
 export function preparationStatus(status:string){return ({questions:'Perguntas em preparação',ready:'Respostas disponíveis para preparar o estudo',writing:'Conteúdo em preparação',reviewing:'Conteúdo em revisão',published:'Edição publicada',paused:'Preparação pausada'} as Record<string,string>)[status]??'Preparação disponível';}
-export async function mountPreparation(root:HTMLElement,options:{preparationId:string;profileId:string;api:StudyApi;onExit:()=>void;onQuestionnaire:(id:string)=>void}){
+export async function mountPreparation(root:HTMLElement,options:{preparationId:string;profileId:string;api:StudyApi;onExit:()=>void;onQuestionnaire:(id:string)=>void;onRepertoire?:()=>void;onBackChange?:(back:()=>void)=>void}){
  const controller=new AbortController();let disposed=false,busy=false;
  const loaded=await options.api('preparation_get',{preparationId:options.preparationId}),p=loaded.preparation;
- const items:any[]=[];let offset=0;
- for(;;){const page=await options.api('memory_list',{profileId:options.profileId,offset,limit:50});items.push(...page.items);if(page.items.length<50)break;offset+=50;}
- const available=items.filter(i=>i.semantic_state==='answered'&&!i.private_only),active=loaded.grants.filter((g:any)=>g.active);
- root.innerHTML=`<section class="preparation-view"><h1>${esc(p.title)}</h1><p>${esc(preparationStatus(p.status))}</p><section class="card"><h2>Perguntas e respostas</h2>${loaded.questionnaires.length?loaded.questionnaires.map((q:any)=>`<button type="button" data-form-id="${esc(q.id)}" ${q.published?'':'disabled'}>${q.published?'Consultar ou responder perguntas':'Perguntas em preparação'}</button>`).join(''):'<p>As perguntas específicas ainda não foram disponibilizadas. Seu repertório é facultativo e pode ser preenchido independentemente.</p>'}</section><section class="card"><h2>Uso das suas referências</h2><p>O autor desta preparação pode receber no ChatGPT somente as referências que você selecionar abaixo. Quem opera essa conversa poderá lê-las. Guardar uma resposta no Um não a envia ao ChatGPT.</p><details><summary>Identificação do autor responsável</summary><code>${esc(p.author_id)}</code></details><p>Finalidade: ${p.purpose==='contest'?'preparar este estudo para concurso':'preparar esta integração pessoal'}.</p><label class="option"><input type="checkbox" id="allow-author" ${p.author_allowed?'checked':''}>Permitir que este autor prepare o estudo</label><label class="option"><input type="checkbox" id="allow-discourse" ${p.discourse_allowed?'checked':''}>Autorizar a avaliação posterior das respostas discursivas avaliativas deste estudo no ChatGPT, incluindo as que eu enviar depois</label><label class="option"><input type="checkbox" id="allow-evidence" ${p.study_evidence_allowed?'checked':''}>Autorizar o uso de tentativas, apoios e percurso deste estudo no ChatGPT para preparar novas explicações e atividades</label><fieldset><legend>Referências autorizadas para esta preparação</legend>${available.length?available.map(i=>{return `<label class="option"><input type="checkbox" name="reference" value="${esc(i.id)}" ${active.some((g:any)=>g.item_id===i.id&&g.item_revision===i.revision)?'checked':''}><span>${esc(memoryLabel(i))}<br>${esc(memoryValue(i))}<br><small>${esc(memoryOrigin(i))}</small></span></label>`;}).join(''):'<p>Nenhuma resposta disponível para autorizar. Você pode prosseguir sem repertório pessoal.</p>'}</fieldset><p>Retirar uma referência suspende os conteúdos que dependem dela. Cópias já recebidas fora do Um não podem ser apagadas pelo aplicativo.</p><button type="button" data-local-action="authorize">Salvar autorização</button><p role="status" id="preparation-status"></p></section><button type="button" data-local-action="back">Voltar</button></section>`;
- root.querySelector('#allow-author')!.addEventListener('change',()=>{const allowed=root.querySelector<HTMLInputElement>('#allow-author')!.checked;if(!allowed){root.querySelector<HTMLInputElement>('#allow-discourse')!.checked=false;root.querySelector<HTMLInputElement>('#allow-evidence')!.checked=false;root.querySelectorAll<HTMLInputElement>('input[name=reference]').forEach(i=>{i.checked=false;});}root.querySelector<HTMLInputElement>('#allow-discourse')!.disabled=!allowed;root.querySelector<HTMLInputElement>('#allow-evidence')!.disabled=!allowed;},{signal:controller.signal});
- root.querySelector<HTMLInputElement>('#allow-discourse')!.disabled=!p.author_allowed;root.querySelector<HTMLInputElement>('#allow-evidence')!.disabled=!p.author_allowed;
- root.addEventListener('click',async event=>{const button=(event.target as Element).closest<HTMLButtonElement>('button');if(!button||busy)return;
+ if(!root.isConnected)return()=>{};
+ let available:any[]=[],page=0,query='';const selected=new Map<string,number>(loaded.grants.filter((g:any)=>g.active).map((g:any)=>[g.item_id,g.item_revision]));
+ const author=loaded.authorIdentity;
+ const excerpt=(item:any)=>{const value=memoryValue(item);return [...value].length>160?[...value].slice(0,160).join('')+'…':value;};
+ let authorAllowed=p.author_allowed,discourseAllowed=p.discourse_allowed,studyEvidenceAllowed=p.study_evidence_allowed;
+ const overview=()=>{
+  options.onBackChange?.(options.onExit);
+  root.innerHTML=`<section class="preparation-view"><h1>${esc(p.title)}</h1><p>${esc(preparationStatus(p.status))}</p><section><h2>Perguntas e respostas</h2>${loaded.questionnaires.length?loaded.questionnaires.map((q:any)=>`<article class="card study-card"><p>${q.published?'Suas perguntas e respostas':'Perguntas em preparação'}</p>${q.published?iconButton('edit','Consultar ou responder perguntas','prep-form',`data-form-id="${esc(q.id)}"`):''}</article>`).join(''):`<p>${['writing','reviewing','published'].includes(p.status)?'Nenhuma pergunta específica pendente nesta preparação.':'Quando as perguntas específicas estiverem prontas, você poderá respondê-las aqui.'}</p>`}</section><p>Você pode estudar sem informar referências pessoais.</p>${!authorAllowed?'<p>Antes de iniciar a preparação, autorize o acesso do autor em Uso das minhas referências. Você pode autorizar sem compartilhar repertório.</p>':''}<div class="toolbar">${options.onRepertoire?iconButton('account','Meu repertório (opcional)','prep-repertoire'):''}${iconButton('key','Uso das minhas referências','prep-permissions')}</div><details><summary>Preparar este estudo pelo ChatGPT</summary><p>O autor prepara perguntas e conteúdo com o Um conectado ao ChatGPT. Depois, você responde e estuda aqui. Fechar a conversa não deixa uma geração em andamento.</p><p>A orientação abaixo identifica somente a preparação, sem copiar suas respostas.</p>${iconButton('copy','Copiar orientação para o autor','prep-copy')}</details><p role="status" class="preparation-status"></p></section>`;
+ };
+ const permissions=()=>{
+  if(disposed)return;options.onBackChange?.(overview);
+  const filtered=available.filter(i=>(memoryLabel(i,available)+' '+memoryValue(i)).toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))),pages=Math.max(1,Math.ceil(filtered.length/10));page=Math.min(page,pages-1);
+  root.innerHTML=`<section class="preparation-view"><h1>Uso das minhas referências</h1><p>Autorize somente o que deseja compartilhar para preparar ${esc(p.title)}. Quem opera a conversa no ChatGPT poderá ler as referências selecionadas. Guardar no Um não significa enviar.</p><p class="preparation-author">${author?.label?`Autoria: ${esc(author.label)}${author.email&&author.email!==author.label?` (${esc(author.email)})`:""}.`:'Conecte-se para conferir a identidade do autor antes de autorizar.'}</p><label class="option"><input type="checkbox" data-permission="author" ${authorAllowed?'checked':''}>Permitir que este autor prepare o estudo</label><details><summary>Respostas de atividades e percurso de estudo</summary><label class="option"><input type="checkbox" data-permission="discourse" ${discourseAllowed?'checked':''} ${authorAllowed?'':'disabled'}>Autorizar a avaliação posterior das minhas respostas discursivas avaliativas, incluindo as que eu enviar depois</label><label class="option"><input type="checkbox" data-permission="evidence" ${studyEvidenceAllowed?'checked':''} ${authorAllowed?'':'disabled'}>Autorizar o uso de tentativas, apoios e percurso para preparar novas explicações e atividades</label></details><label class="field">Buscar referência<input type="search" data-reference-search value="${esc(query)}"></label><fieldset><legend>Referências que este autor pode receber</legend>${filtered.slice(page*10,page*10+10).map(i=>`<div class="reference-choice"><label class="option"><input type="checkbox" data-reference="${esc(i.id)}" ${selected.get(i.id)===i.revision?'checked':''} ${authorAllowed?'':'disabled'}><span>${esc(memoryLabel(i,available))}<br>${esc(excerpt(i))}</span></label><details><summary>Ler referência completa — ${esc(memoryLabel(i,available))}</summary><p class="memory-answer">${esc(memoryValue(i))}</p></details></div>`).join('')||'<p>Nenhuma referência disponível nesta busca. Você pode prosseguir sem repertório.</p>'}</fieldset>${pages>1?`<div class="toolbar">${iconButton('arrow-left','Referências anteriores','prep-previous',page?'':'disabled')}<span>${page+1} / ${pages}</span>${iconButton('arrow-right','Próximas referências','prep-next',page+1<pages?'':'disabled')}</div>`:''}<p>Retirar uma referência suspende conteúdos que dependem dela. Cópias já recebidas fora do Um não podem ser apagadas pelo aplicativo.</p><div class="submit-row">${iconButton('arrow-left','Voltar à preparação','prep-overview')}${iconButton('ready-state','Salvar autorização','prep-save')}</div><p role="status" class="preparation-status"></p></section>`;
+ };
+ overview();
+ root.addEventListener('change',event=>{
+  const input=event.target as HTMLInputElement;
+  if(input.dataset.reference){if(input.checked)selected.set(input.dataset.reference,available.find(i=>i.id===input.dataset.reference).revision);else selected.delete(input.dataset.reference);}
+  if(input.dataset.permission==='author'){authorAllowed=input.checked;if(!authorAllowed){discourseAllowed=false;studyEvidenceAllowed=false;selected.clear();}permissions();}
+  if(input.dataset.permission==='discourse')discourseAllowed=input.checked;
+  if(input.dataset.permission==='evidence')studyEvidenceAllowed=input.checked;
+ },{signal:controller.signal});
+ root.addEventListener('input',event=>{
+  const input=event.target as HTMLInputElement;if(!input.matches('[data-reference-search]'))return;
+  query=input.value;page=0;const start=input.selectionStart;permissions();const next=root.querySelector<HTMLInputElement>('[data-reference-search]')!;next.focus();try{next.setSelectionRange(start,start);}catch{}
+ },{signal:controller.signal});
+ root.addEventListener('click',async event=>{
+  const button=(event.target as Element).closest<HTMLButtonElement>('button');if(!button||busy)return;const action=button.dataset.action;
   if(button.dataset.formId){options.onQuestionnaire(button.dataset.formId);return;}
-  if(button.dataset.localAction==='back'){options.onExit();return;}
-  if(button.dataset.localAction!=='authorize')return;
-  const authorAllowed=root.querySelector<HTMLInputElement>('#allow-author')!.checked,selected=[...root.querySelectorAll<HTMLInputElement>('input[name=reference]:checked')].map(i=>({itemId:i.value,revision:available.find(a=>a.id===i.value).revision}));
-  if(!authorAllowed&&selected.length){announce('Desmarque as referências para retirar a autorização de autoria.');return;}
+  if(action==='prep-repertoire'){options.onRepertoire?.();return;}
+  if(action==='prep-overview'){overview();return;}
+  if(action==='prep-previous'||action==='prep-next'){page+=action==='prep-next'?1:-1;permissions();return;}
   busy=true;button.disabled=true;
-  try{const result=await options.api('preparation_authorize',{operationId:crypto.randomUUID(),preparationId:p.id,expectedRevision:p.revision,authorAllowed,discourseAllowed:root.querySelector<HTMLInputElement>('#allow-discourse')!.checked,studyEvidenceAllowed:root.querySelector<HTMLInputElement>('#allow-evidence')!.checked,items:selected,recipient:'chatgpt',understandsDisclosure:true});if(result.status!=='confirmed')throw Error('Conecte-se para confirmar esta autorização.');p.revision=result.result.revision;if(!disposed)root.querySelector('#preparation-status')!.textContent='Autorização salva para esta preparação.';}
-  catch(e){if(!disposed)root.querySelector('#preparation-status')!.textContent=(e as Error).message;}
+  try{
+   if(action==='prep-copy'){await navigator.clipboard.writeText(`No Um conectado, retome a preparação ${p.id}. Consulte o objetivo e somente o contexto autorizado; prepare as perguntas pertinentes no aplicativo antes de produzir o curso.`);announce('Orientação copiada, sem respostas pessoais.');}
+   if(action==='prep-permissions'){
+    available=[];for(let offset=0;;offset+=50){const result=await options.api('memory_list',{profileId:options.profileId,offset,limit:50});available.push(...result.items.filter((i:any)=>i.semantic_state==='answered'&&!i.private_only&&!i.has_individual_references));if(result.items.length<50)break;}
+    for(const [id,revision] of selected)if(!available.some(i=>i.id===id&&i.revision===revision))selected.delete(id);
+    for(const i of available)if(i.question_key.startsWith('QFP-14:')&&!selected.has(i.value?.referenceId))selected.delete(i.id);
+    if(!disposed)permissions();
+   }
+   if(action==='prep-save'){
+    if(authorAllowed&&!author?.label)throw Error('Conecte-se e reabra a preparação para conferir quem receberá suas referências.');
+    const result=await options.api('preparation_authorize',{operationId:crypto.randomUUID(),preparationId:p.id,expectedRevision:p.revision,authorAllowed,discourseAllowed,studyEvidenceAllowed,items:[...selected].map(([itemId,revision])=>({itemId,revision})),recipient:'chatgpt',understandsDisclosure:true});
+    if(result.status!=='confirmed')throw Error('Conecte-se para confirmar esta autorização.');p.revision=result.result.revision;
+    if(!disposed)root.querySelector('.preparation-status')!.textContent=result.result.unchanged?'Suas autorizações já estão salvas.':'Autorização salva para esta preparação.';
+   }
+  }catch(e){if(!disposed)root.querySelector('.preparation-status')!.textContent=(e as Error).message;}
   finally{busy=false;if(!disposed)button.disabled=false;}
- },{signal:controller.signal});return()=>{disposed=true;controller.abort();};
+ },{signal:controller.signal});
+ return()=>{disposed=true;controller.abort();};
 }
