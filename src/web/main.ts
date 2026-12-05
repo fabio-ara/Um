@@ -100,8 +100,8 @@ async function navigation(root:HTMLElement,name:string){
   }else html+=group?.disciplines.map(contestDisciplineCard).join('')||'<p>Nenhuma disciplina preparada ainda.</p>';
  }else{html='<h1>Concursos</h1>'+(groups.length?groups.map(contestCard).join(''):'<p>Nenhum concurso publicado.</p>');}
  if(name!=='discipline'&&(!getCodeSession()||getCodeSession()?.repertoireAccess))html+=`<div class="submit-row">${iconButton('plus',name==='contest'?'Preparar outra disciplina':'Preparar uma disciplina','preparation-request')}</div>`;
- // Publish one complete destination: older Android WebViews can omit cards
- // from their accessibility tree when they arrive after the headings.
+ // Expose the complete destination together, so its headings and controls
+ // are available in the same visual and accessibility update.
  if(target.isConnected)target.innerHTML=html+warning;
  }finally{
   target.setAttribute('aria-busy','false');
