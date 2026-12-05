@@ -1,6 +1,6 @@
 # Manual do Um
 
-Este guia acompanha a **revisão do Um de 5 de dezembro de 2026**, destinada à web e ao Android e ainda em validação. A revisão efetivamente distribuída, as provas e os limites devem ser conferidos em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md); este texto não anuncia implantação nem teste humano que não tenham sido realizados.
+Este guia acompanha o **Um 0.6.0, publicado em 5 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](concursos-simplicidade-0.6.0.md).
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 

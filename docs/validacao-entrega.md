@@ -100,8 +100,18 @@ Use `:app:assembleRelease`, confira a assinatura com `apksigner verify --print-c
 e instale o APK resultante para a prova real. A tarefa refaz o gate mesmo com cache
 Gradle. Nunca reutilize a chave de outro produto nem publique chaves/senhas no Git.
 
-## Fechamento da consolidação 2.1.0
+## Fechamento de concursos e simplicidade 0.6.0
 
-A [matriz vigente](aceite-consolidacao.md) e o [registro de evidências](evidencias-consolidacao.md) delimitam o gate desta entrega. F48 foi executado no Chat real e conferido separadamente no Work. A prova específica de importação de anexo prevista no gate anterior não foi repetida por restrição de caminhos do host; não se usa a fonte textual para certificar essa importação. As evidências anteriores só são reutilizadas quando a mudança não invalida o risco examinado.
+A [matriz desta entrega](aceite-concursos-simplicidade.md) registra 78 casos e o [relatório](concursos-simplicidade-0.6.0.md) identifica cada componente publicado. A versão web/APK permaneceu em `b2b5242`; o portão de direitos de fontes foi corrigido no backend `7221014`, e a resolução estrita de chave composta do manifesto foi integrada em `d6627c4`. Mudanças posteriores só de documentação não exigem reconstruir bytes já examinados.
+
+O contrato de fontes foi testado com destinatário por código, fonte privada do autor e código criado depois da publicação. O servidor verifica direitos ao concluir a produção e ao publicar; o acesso continua sendo verificado na leitura. No reset, a resolução de uma chave antiga incompleta exige identidade única e fingerprint completo do objeto congelado. Uma versão concorrente de outra hash protege a árvore; não se amplia o manifesto. Os sete testes do recorte final passaram, incluindo rollback por desconexão e reaplicação do ledger externo após restauração isolada.
+
+O ciclo ChatGPT real incluiu respostas sintéticas na interface, contexto autorizado, produção, releitura integral, correção de fontes, nova publicação, estudo web, APK offline e retomada em outra conversa. Uma tentativa de importação direta do PDF foi bloqueada pelo host; foram usados trechos textuais com fontes recuperáveis. Isso não certifica importação oficial de anexo nesta rodada. As três disciplinas completas A/B/C foram produzidas e revisadas no ambiente isolado; o ensaio hospedado de dez telas é focal e não substitui os cursos completos.
+
+A limpeza do servidor foi concluída uma vez. O descarte do backup temporário local foi rejeitado antes da execução pelo controle automático; TO13 e o fechamento dependente TO22 permanecem bloqueados. O recibo concluído do servidor não deve ser repetido para resolver uma pendência local de descarte.
+
+## Histórico — fechamento da consolidação 2.1.0
+
+A [matriz daquela consolidação](aceite-consolidacao.md) e o [registro de evidências](evidencias-consolidacao.md) delimitam o gate desta entrega. F48 foi executado no Chat real e conferido separadamente no Work. A prova específica de importação de anexo prevista no gate anterior não foi repetida por restrição de caminhos do host; não se usa a fonte textual para certificar essa importação. As evidências anteriores só são reutilizadas quando a mudança não invalida o risco examinado.
 
 As regressões finais incluem `tests/questionnaire-resume.browser.ts`, `tests/code-session-recovery.browser.ts`, `tests/study-groups.browser.ts` e `tests/offline.browser.ts`. Um teste de questionário antigo esperava acesso do administrador ao rascunho/resposta privada do estudante. Ele foi atualizado para exigir a negativa de acesso, conservando a verificação da persistência sintética e da retomada pela interface do respondente. Nenhuma política foi removida para fazer o teste passar.

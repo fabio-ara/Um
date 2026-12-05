@@ -6,7 +6,7 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Um 0.6.0 está publicado para a verificação final**, com a nova navegação de concursos, repertório por etapas e referências individuais. Web, backend e APK assinado foram conferidos; o ciclo de autoria no ChatGPT e a limpeza delimitada ainda estão sendo concluídos. [Resultado, identidade e 12 dimensões](docs/concursos-simplicidade-0.6.0.md) · [APK 0.6.0](https://github.com/fabio-ara/Um/releases/tag/v0.6.0). O [relatório 0.5.3](docs/consolidacao-0.5.0.md) permanece como histórico.
+**Um 0.6.0 publicado e funcional na web e no Android.** A navegação de concursos, o repertório por etapas, a autoria real pelo ChatGPT/MCP e o estudo com o APK assinado foram conferidos. O espaço pessoal anterior foi limpo por campanha única. O descarte de uma cópia temporária local foi bloqueado pelo controle de execução; por isso, a homologação integral permanece pendente. [Resultados e 12 dimensões](docs/concursos-simplicidade-0.6.0.md) · [Matriz de aceite](docs/aceite-concursos-simplicidade.md) · [APK 0.6.0](https://github.com/fabio-ara/Um/releases/tag/v0.6.0). O [relatório 0.5.3](docs/consolidacao-0.5.0.md) permanece como histórico.
 
 ## Como o Um procura ensinar
 
@@ -52,9 +52,9 @@ O [guia de preparação](docs/preparar-cursos.md) acompanha a produção, a revi
 
 ## O que está disponível
 
-A web publica a versão **0.5.3**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
+A web publica a versão **0.6.0**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
 
-O APK público 0.5.3 foi instalado sobre a versão anterior no emulador Android 15. A consolidação inclui recuperação offline, questionários retomáveis, exportação das discursivas e posições de estudo conjunto calibradas com o banco. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
+O APK público 0.6.0 foi instalado sobre a versão anterior no emulador Android 15. A consolidação inclui recuperação offline, questionários retomáveis, exportação das discursivas e posições de estudo conjunto calibradas com o banco. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
 
 O [estado atual](docs/estado-atual.md) identifica a versão web publicada, o backend, o APK público, as condições de uso e os limites. A documentação não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
 
@@ -63,7 +63,8 @@ O [estado atual](docs/estado-atual.md) identifica a versão web publicada, o bac
 
 - [Manual do Um](docs/manual.md): visão completa do funcionamento e regra de atualização da documentação.
 - [Estado atual](docs/estado-atual.md): versão web e backend publicados, situação do APK e limites atuais.
-- [Relatório da consolidação 0.5](docs/consolidacao-0.5.0.md): fechamento da entrega e evidências reunidas pela coordenação.
+- [Relatório 0.6.0](docs/concursos-simplicidade-0.6.0.md) e [matriz de aceite](docs/aceite-concursos-simplicidade.md): resultados, publicação e limitação externa.
+- [Relatório da consolidação 0.5](docs/consolidacao-0.5.0.md): evidências históricas daquela entrega.
 - [Primeiros passos](docs/primeiros-passos.md): começar a preparar ou a estudar.
 - [Pedagogia](docs/pedagogia-compreensao.md): compreensão, rigor, exemplos e atividades.
 - [Revisão de literatura](docs/revisao-de-literatura.md): fundamentos, decisões de desenho e limites das alegações.

@@ -1,6 +1,6 @@
 # Documentação do Um
 
-Este índice reúne os guias do Um. A revisão de simplicidade e personalização **0.6.0 está publicada para verificação final em 5/12/2026**. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](concursos-simplicidade-0.6.0.md). A documentação acompanha a implementação; os relatórios datados anteriores permanecem como histórico.
+Este índice reúne os guias do Um. A revisão de simplicidade e personalização **0.6.0 está publicada e funcional desde 5/12/2026**. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](concursos-simplicidade-0.6.0.md). A documentação acompanha a implementação; os relatórios datados anteriores permanecem como histórico.
 
 
 ## Para começar
@@ -26,6 +26,7 @@ O [manual](manual.md#documentação-e-implementação-devem-caminhar-juntas) est
 
 As referências abaixo são voltadas à manutenção ou ao registro das entregas. Elas não substituem os guias de uso e não devem ser lidas como promessa de funções futuras.
 
+- [Relatório 0.6.0](concursos-simplicidade-0.6.0.md) e [matriz de 78 casos](aceite-concursos-simplicidade.md): provas atuais e descarte temporário bloqueado.
 - [Contrato de cursos](cursos-mcp.md), [backend](backend.md), [arquitetura](arquitetura.md) e [validação](validacao-entrega.md).
 - [Autoria do leitor anterior](autoria-mcp.md) e [demonstração antiga de Humanidades](demonstracao.md): caminhos preservados, distintos do curso integral atual.
 - [Evolução inicial de concursos](evolucao-concursos.md): registro histórico da preparação da versão 0.2.0.

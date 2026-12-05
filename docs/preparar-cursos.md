@@ -1,6 +1,6 @@
 # Preparar e revisar um curso pelo ChatGPT
 
-Este guia inclui a revisão de navegação e repertório de **5 de dezembro de 2026**, ainda em validação. A versão publicada, suas provas e seus limites estão em [Estado atual](estado-atual.md). O [relatório da consolidação 0.5](consolidacao-0.5.0.md) registra a entrega anterior.
+Este guia acompanha o **Um 0.6.0, publicado em 5 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](concursos-simplicidade-0.6.0.md).
 
 A preparação reúne informações sobre o estudante e a disciplina para produzir um curso integral. Ela acontece na conversa com o ChatGPT conectado ao Um. O aplicativo apresenta o material preparado e recebe os registros do estudo.
 
