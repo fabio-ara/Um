@@ -1,0 +1,975 @@
+{
+  "version": "0.6.0",
+  "date": "2026-12-05",
+  "counts": {
+    "passed": 76,
+    "blocked": 2
+  },
+  "scope": "Testes sintéticos e inspeção pelo agente; não aprovação humana. Evidências completas privadas preservadas por caso.",
+  "webApkSha": "b2b52427460de5653ef19f04fdbf6df959e58232",
+  "backendSha": "72210145d99e6afe563d596896eab5cac7f0ba39",
+  "migrationSha": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+  "cases": [
+    {
+      "id": "UX-01",
+      "title": "Início mantém as seis áreas aprovadas",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome real: seis legendas e cinco áreas desabilitadas; hierarquia concurso/cargo/disciplina; cartões de edição e progresso textual; duas instâncias conservaram p.3/p.5; fechamento ativo voltou ao índice, inativo conservou a posição; só 1/3/5/13 visitadas no salto. Layout medido em 320/360/390/480/1280/1920, texto 200% e oito abas.",
+      "dimension_ids": [
+        "D01"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-02",
+      "title": "Somente Concursos está ativo",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome real: seis legendas e cinco áreas desabilitadas; hierarquia concurso/cargo/disciplina; cartões de edição e progresso textual; duas instâncias conservaram p.3/p.5; fechamento ativo voltou ao índice, inativo conservou a posição; só 1/3/5/13 visitadas no salto. Layout medido em 320/360/390/480/1280/1920, texto 200% e oito abas.",
+      "dimension_ids": [
+        "D01"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-03",
+      "title": "Estado vazio não contém demonstrações no perfil",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D12"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-04",
+      "title": "Existe uma hierarquia única até o curso",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome real: seis legendas e cinco áreas desabilitadas; hierarquia concurso/cargo/disciplina; cartões de edição e progresso textual; duas instâncias conservaram p.3/p.5; fechamento ativo voltou ao índice, inativo conservou a posição; só 1/3/5/13 visitadas no salto. Layout medido em 320/360/390/480/1280/1920, texto 200% e oito abas.",
+      "dimension_ids": [
+        "D02"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-05",
+      "title": "Curso publicado privilegia estudar",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome real: seis legendas e cinco áreas desabilitadas; hierarquia concurso/cargo/disciplina; cartões de edição e progresso textual; duas instâncias conservaram p.3/p.5; fechamento ativo voltou ao índice, inativo conservou a posição; só 1/3/5/13 visitadas no salto. Layout medido em 320/360/390/480/1280/1920, texto 200% e oito abas.",
+      "dimension_ids": [
+        "D02"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-06",
+      "title": "Pedido reutiliza o contexto conhecido",
+      "priority": "P1",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D02"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-07",
+      "title": "Voltar conserva a origem nas entradas suportadas",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D02",
+        "D03"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-08",
+      "title": "Repertório apresenta somente a tarefa corrente",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D02"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-09",
+      "title": "Repertório é facultativo",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D08"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-10",
+      "title": "Rascunho retoma sem falsa sincronização",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Rascunho real offline permaneceu pendente, reabertura e reconexão recuperaram a mesma operação; perda de recibo não duplicou respostas. Conflito não recebeu falsa indicação de sincronizado.",
+      "dimension_ids": [
+        "D02",
+        "D08"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-11",
+      "title": "Histórico extenso não incha a entrevista",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "200 registros sintéticos não ampliaram a etapa inicial; histórico paginado/busca localizaram registro antigo. Exclusão exigiu diálogo: cancelar conservou registro e foco; confirmar produziu estado excluído no banco.",
+      "dimension_ids": [
+        "D02",
+        "D08"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": "O log conjunto conserva duas falhas de fixture corrigidas; seus recortes passaram nos logs final-delete-focus e final-focus-regression. O caso reset-sync passou no log conjunto."
+    },
+    {
+      "id": "UX-12",
+      "title": "Seleção única e múltipla têm semântica correta",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D04"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-13",
+      "title": "Omissão e desconhecimento não viram respostas inventadas",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D08"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-14",
+      "title": "Referências diferentes mantêm familiaridade e uso diferentes",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D08"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-15",
+      "title": "Integração pessoal permanece opcional",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Finalidade personal_integration permaneceu distinta de concurso e facultativa; criação de pedido de concurso sem integração/repertório foi exercitada. A UI restringe áreas futuras e deixa estudos anteriores na Conta.",
+      "dimension_ids": [
+        "D08"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-16",
+      "title": "Estados de preparação têm ação verdadeira",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Estados de preparação exercitados com pedido, perguntas pendentes/respondidas, autoria, edição publicada e nova edição. Destino pronto abre edição, pendência identifica ação disponível, sem promessa de agente em segundo plano.",
+      "dimension_ids": [
+        "D02"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-17",
+      "title": "Estudante sem ChatGPT responde no Um",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Estudante sintético respondeu e autorizou QFP01 na interface Um hospedada por código, sem conta ChatGPT do estudante. Autor no Chat recuperou apenas o contexto autorizado, publicou após revisão e o estudante abriu o curso pelo app.",
+      "dimension_ids": [
+        "D10"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": null
+    },
+    {
+      "id": "UX-18",
+      "title": "Pedido sem autor não transmite repertório",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-19",
+      "title": "Autor e finalidade são conhecidos antes de autorizar",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-20",
+      "title": "Consentimento usa resumos com íntegra conferível",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-21",
+      "title": "Permissões facultativas aparecem no contexto pertinente",
+      "priority": "P1",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-22",
+      "title": "Metadados internos não ocupam a leitura cotidiana",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D02"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-23",
+      "title": "Edições têm progresso independente",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome real: seis legendas e cinco áreas desabilitadas; hierarquia concurso/cargo/disciplina; cartões de edição e progresso textual; duas instâncias conservaram p.3/p.5; fechamento ativo voltou ao índice, inativo conservou a posição; só 1/3/5/13 visitadas no salto. Layout medido em 320/360/390/480/1280/1920, texto 200% e oito abas.",
+      "dimension_ids": [
+        "D07"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-24",
+      "title": "Índice fixo e abas duplicadas",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome real: seis legendas e cinco áreas desabilitadas; hierarquia concurso/cargo/disciplina; cartões de edição e progresso textual; duas instâncias conservaram p.3/p.5; fechamento ativo voltou ao índice, inativo conservou a posição; só 1/3/5/13 visitadas no salto. Layout medido em 320/360/390/480/1280/1920, texto 200% e oito abas.",
+      "dimension_ids": [
+        "D03",
+        "D07"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-25",
+      "title": "Fechamento de abas segue o acordo",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome real: seis legendas e cinco áreas desabilitadas; hierarquia concurso/cargo/disciplina; cartões de edição e progresso textual; duas instâncias conservaram p.3/p.5; fechamento ativo voltou ao índice, inativo conservou a posição; só 1/3/5/13 visitadas no salto. Layout medido em 320/360/390/480/1280/1920, texto 200% e oito abas.",
+      "dimension_ids": [
+        "D03"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-26",
+      "title": "Salto de página só ocorre na confirmação",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome real: seis legendas e cinco áreas desabilitadas; hierarquia concurso/cargo/disciplina; cartões de edição e progresso textual; duas instâncias conservaram p.3/p.5; fechamento ativo voltou ao índice, inativo conservou a posição; só 1/3/5/13 visitadas no salto. Layout medido em 320/360/390/480/1280/1920, texto 200% e oito abas.",
+      "dimension_ids": [
+        "D03",
+        "D07"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-27",
+      "title": "Conceitos têm separação visual na mesma aula",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Conceitos renderizados na mesma tela em estrutura própria, tabelas/listas/código/fórmulas/imagem HTTPS sem execução de scripts. Conteúdo longo percorre região de leitura; cabeçalho/abas/rodapé preservam geometria, inclusive fonte ampliada. Pilotos não seguem quota por tela.",
+      "dimension_ids": [
+        "D04"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-28",
+      "title": "Rigor não é substituído por quota ou fonte pequena",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Conceitos renderizados na mesma tela em estrutura própria, tabelas/listas/código/fórmulas/imagem HTTPS sem execução de scripts. Conteúdo longo percorre região de leitura; cabeçalho/abas/rodapé preservam geometria, inclusive fonte ampliada. Pilotos não seguem quota por tela.",
+      "dimension_ids": [
+        "D04"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-29",
+      "title": "Icon-only preserva informação necessária",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "200 registros sintéticos não ampliaram a etapa inicial; histórico paginado/busca localizaram registro antigo. Exclusão exigiu diálogo: cancelar conservou registro e foco; confirmar produziu estado excluído no banco.",
+      "dimension_ids": [
+        "D02",
+        "D04"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": "O log conjunto conserva duas falhas de fixture corrigidas; seus recortes passaram nos logs final-delete-focus e final-focus-regression. O caso reset-sync passou no log conjunto."
+    },
+    {
+      "id": "UX-30",
+      "title": "Orçamento de ações reduz decisões simultâneas",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome/API reais: pedido sem edital e sem respostas, somente pergunta corrente; temas múltiplos, familiaridade exclusiva sem seleção prévia, relato preservado após separação confirmada, autorização individual com autor humano e finalidade. Detalhes abrem/fecham por teclado. Voltar retorna preparação e disciplina de origem; manutenção fora da etapa. Salvamento repetido de permissão conservou linha completa.",
+      "dimension_ids": [
+        "D02"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-31",
+      "title": "Layout móvel e desktop preserva tarefas",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Chrome real: seis legendas e cinco áreas desabilitadas; hierarquia concurso/cargo/disciplina; cartões de edição e progresso textual; duas instâncias conservaram p.3/p.5; fechamento ativo voltou ao índice, inativo conservou a posição; só 1/3/5/13 visitadas no salto. Layout medido em 320/360/390/480/1280/1920, texto 200% e oito abas.",
+      "dimension_ids": [
+        "D03",
+        "D04"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-32",
+      "title": "Teclado, foco e estados acessíveis",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Teclado e árvore acessível conferidos: nomes específicos, abas Home/Enter, detalhes mantêm foco, transições repertório e autorização reposicionam foco; cancelamento do diálogo restaura acionador. Feedback/status e progresso têm texto.",
+      "dimension_ids": [
+        "D04"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": "Automação de teclado/árvore e inspeção visual; sem alegar acessibilidade universal ou avaliação humana."
+    },
+    {
+      "id": "UX-33",
+      "title": "Estudo conjunto não bloqueia nem iguala páginas",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Três pessoas sintéticas avançaram independentemente por blocos compatíveis de extensões diferentes; entrada tardia e eventos antigos foram exercitados. Posição offline conservou data original; edição sem blocos não habilitou sincronização. Reelaboração dependeu de permissão específica e não expôs contexto privado dos colegas.",
+      "dimension_ids": [
+        "D07"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-34",
+      "title": "Offline não simula presença de colega",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Três pessoas sintéticas avançaram independentemente por blocos compatíveis de extensões diferentes; entrada tardia e eventos antigos foram exercitados. Posição offline conservou data original; edição sem blocos não habilitou sincronização. Reelaboração dependeu de permissão específica e não expôs contexto privado dos colegas.",
+      "dimension_ids": [
+        "D07"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-35",
+      "title": "Curso sem blocos não anuncia sincronização pronta",
+      "priority": "P1",
+      "status": "passed",
+      "actual": "Três pessoas sintéticas avançaram independentemente por blocos compatíveis de extensões diferentes; entrada tardia e eventos antigos foram exercitados. Posição offline conservou data original; edição sem blocos não habilitou sincronização. Reelaboração dependeu de permissão específica e não expôs contexto privado dos colegas.",
+      "dimension_ids": [
+        "D07"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "UX-36",
+      "title": "Percursos completos são demonstrados sem alegar teste humano",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Percurso completo observado nos controles reais: piloto A90telas/28atividades em ambiente isolado; curso focal hospedado10telas/3atividades até100%; APKoffline/reinício/reconexão. Fixture hospedada removida separadamente; espaço real vazio conferido sem responder pelo titular.",
+      "dimension_ids": [
+        "D02",
+        "D12"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": "Automação/inspeção pelo agente; não teste humano de satisfação ou eficácia."
+    },
+    {
+      "id": "PED-01",
+      "title": "Preservar prompts maduros e aplicar deliberadamente a versão atual",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Prompts maduros template7 preservados integralmente e acrescidos de orientação versionada template8; diff e hashes conferidos. Três edições selecionaram useCurrentPrompts=true e snapshots iguais aos textos recuperados. Template8 também confirmado no MCP hospedado.",
+      "dimension_ids": [
+        "D10"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "PED-02",
+      "title": "Repertório concreto, facultativo e sem correção discursiva obrigatória",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Relato livre facultativo, separação somente após confirmação, familiaridade individual e autorização seletiva testadas em app/banco/MCP. Alteração de uma referência invalidou familiaridade dependente; relato original permaneceu.",
+      "dimension_ids": [
+        "D08"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "PED-03",
+      "title": "Familiaridade e controle distinguem cada referência",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Relato livre facultativo, separação somente após confirmação, familiaridade individual e autorização seletiva testadas em app/banco/MCP. Alteração de uma referência invalidou familiaridade dependente; relato original permaneceu.",
+      "dimension_ids": [
+        "D05",
+        "D08"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "PED-04",
+      "title": "Perguntas complementares têm finalidade e término",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Dois ramos preparados e finitos do questionário, propósito por pergunta, recusa explícita, cardinalidade e orçamento conferidos; rascunho/envio e retomada no app. Nenhuma geração por resposta.",
+      "dimension_ids": [
+        "D10"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "PED-05",
+      "title": "Confirmar edital, fontes e cobertura integral comum",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "FCC: cargo Sistemas(Q), Informática em Conhecimentos Básicos/AnexoIII p40, edital e retificação conferidos. Três pilotos completos de 90 telas/28 atividades cada nos nove assuntos, sem substituir disciplina por Banco de Dados.",
+      "dimension_ids": [
+        "D05",
+        "D11"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "PED-06",
+      "title": "Personalização substantiva entre A e B",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Raiz examinou 270 telas e resolveu 84 atividades salvas; A usa relações de preparos, B de espetáculo, C exemplos autossuficientes sem biografia. 37 falhas materiais iniciais foram corrigidas, novas versões relidas integralmente e inspecionadas com passagens específicas; fontes auditadas. A percorrido integralmente no leitor real com 28 atividades e nove assuntos 100%.",
+      "dimension_ids": [
+        "D05"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": "Revisão de conteúdo por coordenação/worker e execução sintética, sem evidência de aprendizagem humana."
+    },
+    {
+      "id": "PED-07",
+      "title": "Reduzir contexto arbitrário sem proibir dados necessários",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Raiz examinou 270 telas e resolveu 84 atividades salvas; A usa relações de preparos, B de espetáculo, C exemplos autossuficientes sem biografia. 37 falhas materiais iniciais foram corrigidas, novas versões relidas integralmente e inspecionadas com passagens específicas; fontes auditadas. A percorrido integralmente no leitor real com 28 atividades e nove assuntos 100%.",
+      "dimension_ids": [
+        "D05"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": "Revisão de conteúdo por coordenação/worker e execução sintética, sem evidência de aprendizagem humana."
+    },
+    {
+      "id": "PED-08",
+      "title": "Não inventar fatos, domínio ou interpretações",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Raiz examinou 270 telas e resolveu 84 atividades salvas; A usa relações de preparos, B de espetáculo, C exemplos autossuficientes sem biografia. 37 falhas materiais iniciais foram corrigidas, novas versões relidas integralmente e inspecionadas com passagens específicas; fontes auditadas. A percorrido integralmente no leitor real com 28 atividades e nove assuntos 100%.",
+      "dimension_ids": [
+        "D05"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": "Revisão de conteúdo por coordenação/worker e execução sintética, sem evidência de aprendizagem humana."
+    },
+    {
+      "id": "PED-09",
+      "title": "Não forçar analogias e conservar seus limites",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Raiz examinou 270 telas e resolveu 84 atividades salvas; A usa relações de preparos, B de espetáculo, C exemplos autossuficientes sem biografia. 37 falhas materiais iniciais foram corrigidas, novas versões relidas integralmente e inspecionadas com passagens específicas; fontes auditadas. A percorrido integralmente no leitor real com 28 atividades e nove assuntos 100%.",
+      "dimension_ids": [
+        "D05"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": "Revisão de conteúdo por coordenação/worker e execução sintética, sem evidência de aprendizagem humana."
+    },
+    {
+      "id": "PED-10",
+      "title": "Curso completo válido para quem não responde",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Raiz examinou 270 telas e resolveu 84 atividades salvas; A usa relações de preparos, B de espetáculo, C exemplos autossuficientes sem biografia. 37 falhas materiais iniciais foram corrigidas, novas versões relidas integralmente e inspecionadas com passagens específicas; fontes auditadas. A percorrido integralmente no leitor real com 28 atividades e nove assuntos 100%.",
+      "dimension_ids": [
+        "D05"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": "Revisão de conteúdo por coordenação/worker e execução sintética, sem evidência de aprendizagem humana."
+    },
+    {
+      "id": "PED-11",
+      "title": "Diagnóstico e evidência ajustam apoio, não retiram currículo",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Raiz examinou 270 telas e resolveu 84 atividades salvas; A usa relações de preparos, B de espetáculo, C exemplos autossuficientes sem biografia. 37 falhas materiais iniciais foram corrigidas, novas versões relidas integralmente e inspecionadas com passagens específicas; fontes auditadas. A percorrido integralmente no leitor real com 28 atividades e nove assuntos 100%.",
+      "dimension_ids": [
+        "D05"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": "Revisão de conteúdo por coordenação/worker e execução sintética, sem evidência de aprendizagem humana."
+    },
+    {
+      "id": "PED-12",
+      "title": "Revisão semântica integral da revisão publicada",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Raiz examinou 270 telas e resolveu 84 atividades salvas; A usa relações de preparos, B de espetáculo, C exemplos autossuficientes sem biografia. 37 falhas materiais iniciais foram corrigidas, novas versões relidas integralmente e inspecionadas com passagens específicas; fontes auditadas. A percorrido integralmente no leitor real com 28 atividades e nove assuntos 100%.",
+      "dimension_ids": [
+        "D05",
+        "D11"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": "Revisão de conteúdo por coordenação/worker e execução sintética, sem evidência de aprendizagem humana."
+    },
+    {
+      "id": "PED-13",
+      "title": "Atividades, gabaritos, retorno e recuperação",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Raiz examinou 270 telas e resolveu 84 atividades salvas; A usa relações de preparos, B de espetáculo, C exemplos autossuficientes sem biografia. 37 falhas materiais iniciais foram corrigidas, novas versões relidas integralmente e inspecionadas com passagens específicas; fontes auditadas. A percorrido integralmente no leitor real com 28 atividades e nove assuntos 100%.",
+      "dimension_ids": [
+        "D04",
+        "D06",
+        "D11"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": "Revisão de conteúdo por coordenação/worker e execução sintética, sem evidência de aprendizagem humana."
+    },
+    {
+      "id": "PED-14",
+      "title": "Conceito claro na própria tela, sem bastidores",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Conceitos renderizados na mesma tela em estrutura própria, tabelas/listas/código/fórmulas/imagem HTTPS sem execução de scripts. Conteúdo longo percorre região de leitura; cabeçalho/abas/rodapé preservam geometria, inclusive fonte ampliada. Pilotos não seguem quota por tela.",
+      "dimension_ids": [
+        "D04"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "PED-15",
+      "title": "Atualização seletiva e nova edição com estratégia",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Dependência por referência preservou cursos independentes; nova edição conservou anterior e criou progresso próprio. Discursivas desligadas por padrão; reflexão sem gabarito e avaliação por rubrica/evidências em lote, incluindo informal correto/elegante incorreto, sem bloquear avanço.",
+      "dimension_ids": [
+        "D06"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "PED-16",
+      "title": "Evidência de entrega honesta e retomada real",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "A/B/C completos foram revisados; avaliações favoráveis de workers foram contestadas e37achados materiais corrigidos. Chat novo retomou o estado real. Nenhum piloto é curso pessoal ou aprovação humana; TO13/TO22 e D09/D12 permanecem bloqueados.",
+      "dimension_ids": [
+        "D10",
+        "D12"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": null
+    },
+    {
+      "id": "TO01",
+      "title": "Modelos exigidos e aliases efetivamente resolvidos",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Configuração real do host gpt-6-astra/ultra e catálogo de workers confirmados; rota deepseek/deepseek-flash retornou deepseek-flash. IDs, escopos e esforço de cada tarefa registrados; revisões críticas verificadas pela raiz.",
+      "dimension_ids": [
+        "D10"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": null
+    },
+    {
+      "id": "TO02",
+      "title": "Salvar conteúdo ou privacidade sem alteração preserva derivados",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Reprodução e correção server-side: salvar mesmo conteúdo ou privacidade conserva revisão/autorização/publicação. Mudança real retira derivados pertinentes. CAS/época rejeitam versão antiga mesmo com valor igual. App sem consentimento pode consultar; MCP não recebe referência não autorizada; granularidade conservada após edição/separação.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "TO03",
+      "title": "Mudança real retira somente os derivados afetados",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Reprodução e correção server-side: salvar mesmo conteúdo ou privacidade conserva revisão/autorização/publicação. Mudança real retira derivados pertinentes. CAS/época rejeitam versão antiga mesmo com valor igual. App sem consentimento pode consultar; MCP não recebe referência não autorizada; granularidade conservada após edição/separação.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "TO04",
+      "title": "Referências independentes conservam familiaridade e permissão próprias",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Reprodução e correção server-side: salvar mesmo conteúdo ou privacidade conserva revisão/autorização/publicação. Mudança real retira derivados pertinentes. CAS/época rejeitam versão antiga mesmo com valor igual. App sem consentimento pode consultar; MCP não recebe referência não autorizada; granularidade conservada após edição/separação.",
+      "dimension_ids": [
+        "D08",
+        "D09"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "TO05",
+      "title": "Visibilidade no aplicativo e autorização para MCP permanecem distintas",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Reprodução e correção server-side: salvar mesmo conteúdo ou privacidade conserva revisão/autorização/publicação. Mudança real retira derivados pertinentes. CAS/época rejeitam versão antiga mesmo com valor igual. App sem consentimento pode consultar; MCP não recebe referência não autorizada; granularidade conservada após edição/separação.",
+      "dimension_ids": [
+        "D09",
+        "D10"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "TO06",
+      "title": "Manifesto de limpeza contém somente o conjunto anterior do titular",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Titularidade verificada por Auth e vínculo holder, sem selecionar primeiro perfil. T0 e 1956 alvos/revisões congelados uma vez; 411 registros preservados, hash do payload estável. Campanha real ainda não executada. Reexecução pertinente final:7pass/0skip; chave composta antiga resolvida somente por identidade+fingerprint únicos, conflito de nova hash preserva árvore.",
+      "dimension_ids": [
+        "D01",
+        "D09"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": null
+    },
+    {
+      "id": "TO07",
+      "title": "Dados novos e revisões posteriores a T0 são protegidos",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Banco isolado: descendente pós-T0 preservou preparação inteira, novo/alterado/terceiro sobreviveram; escrita concorrente que aguardou transação foi rejeitada pela geração; repetição retornou recibo sem novo corte. Ledger externo reaplicou exclusão sobre restauração de linhas anteriores; fila antiga com novo operationId rejeitada. Cliente preservou operação nova em conflito e dados de outro escopo. Reexecução pertinente final:7pass/0skip; chave composta antiga resolvida somente por identidade+fingerprint únicos, conflito de nova hash preserva árvore.",
+      "dimension_ids": [
+        "D01",
+        "D09"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": "Proteções executadas isoladamente; descarte do backup temporário real fica condicionado à conferência da limpeza final."
+    },
+    {
+      "id": "TO08",
+      "title": "Guarda transacional impede escritas concorrentes no escopo em limpeza",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Banco isolado: descendente pós-T0 preservou preparação inteira, novo/alterado/terceiro sobreviveram; escrita concorrente que aguardou transação foi rejeitada pela geração; repetição retornou recibo sem novo corte. Ledger externo reaplicou exclusão sobre restauração de linhas anteriores; fila antiga com novo operationId rejeitada. Cliente preservou operação nova em conflito e dados de outro escopo. Conexão encerrada antes do commit desfez manutenção e época; campanha continuou sealed e mesma identidade retomou/concluiu (1pass0skip). Reexecução pertinente final:7pass/0skip; chave composta antiga resolvida somente por identidade+fingerprint únicos, conflito de nova hash preserva árvore.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": "Proteções executadas isoladamente; descarte do backup temporário real fica condicionado à conferência da limpeza final."
+    },
+    {
+      "id": "TO09",
+      "title": "Perda de resposta, interrupção e nova conversa não repetem a limpeza",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Banco isolado: descendente pós-T0 preservou preparação inteira, novo/alterado/terceiro sobreviveram; escrita concorrente que aguardou transação foi rejeitada pela geração; repetição retornou recibo sem novo corte. Ledger externo reaplicou exclusão sobre restauração de linhas anteriores; fila antiga com novo operationId rejeitada. Cliente preservou operação nova em conflito e dados de outro escopo. Reexecução pertinente final:7pass/0skip; chave composta antiga resolvida somente por identidade+fingerprint únicos, conflito de nova hash preserva árvore.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": "Proteções executadas isoladamente; descarte do backup temporário real fica condicionado à conferência da limpeza final."
+    },
+    {
+      "id": "TO10",
+      "title": "Fila offline antiga não ressuscita dados, mesmo com novo ID de envio",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Banco isolado: descendente pós-T0 preservou preparação inteira, novo/alterado/terceiro sobreviveram; escrita concorrente que aguardou transação foi rejeitada pela geração; repetição retornou recibo sem novo corte. Ledger externo reaplicou exclusão sobre restauração de linhas anteriores; fila antiga com novo operationId rejeitada. Cliente preservou operação nova em conflito e dados de outro escopo. Reexecução pertinente final:7pass/0skip; chave composta antiga resolvida somente por identidade+fingerprint únicos, conflito de nova hash preserva árvore.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": "Proteções executadas isoladamente; descarte do backup temporário real fica condicionado à conferência da limpeza final."
+    },
+    {
+      "id": "TO11",
+      "title": "Exclusão alcança derivados pessoais sem apagar fontes ou terceiros",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Manifesto fixo removeu1949registros e esvaziou1perfil;6arquivos Storage excluídos fisicamente. Verificação de chaves em18tabelas não encontrou alvos remanescentes. Auth6,2fontes compartilhadas/12arquivos e outros produtos preservados.",
+      "dimension_ids": [
+        "D01",
+        "D09"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": "Cópia temporária local retida pelo bloqueio de descarte é tratada como falha impeditiva em TO13, sem promessa de apagamento físico global."
+    },
+    {
+      "id": "TO12",
+      "title": "Limpeza local respeita conta, aplicativo e origem compartilhada",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Banco isolado: descendente pós-T0 preservou preparação inteira, novo/alterado/terceiro sobreviveram; escrita concorrente que aguardou transação foi rejeitada pela geração; repetição retornou recibo sem novo corte. Ledger externo reaplicou exclusão sobre restauração de linhas anteriores; fila antiga com novo operationId rejeitada. Cliente preservou operação nova em conflito e dados de outro escopo. Reexecução pertinente final:7pass/0skip; chave composta antiga resolvida somente por identidade+fingerprint únicos, conflito de nova hash preserva árvore.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": "Proteções executadas isoladamente; descarte do backup temporário real fica condicionado à conferência da limpeza final."
+    },
+    {
+      "id": "TO13",
+      "title": "Restauração não reabre acesso a dados já excluídos",
+      "priority": "P0",
+      "status": "blocked",
+      "actual": "Restauração isolada reaplicou ledger externo e rejeitou fila antiga; concorrência, cascatas e rollback passaram nos7testes finais. Após reset real, descarte do backup privado temporário e do banco isolado foi rejeitado pelo controle automático CreateProcess: blocked by policy. Processo não iniciou; cópias permanecem; nenhuma tentativa por outra via.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": "Descarte manual necessário no ambiente. Não repetir a campanha concluída no servidor."
+    },
+    {
+      "id": "TO14",
+      "title": "Estado limpo preserva Auth e não fabrica novo perfil biográfico",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Conta Auth e login preservados; perfil técnico fields/fieldEvidence vazios. Servidor confirmou zero cursos/preparações/memória/respostas/overrides atingidos; interface Concursos e Minhas respostas vazias, preferências desmarcadas. Código técnico pós-reset criado no MCP real na época1, usado só para leitura e eliminado com sua sessão.",
+      "dimension_ids": [
+        "D09"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": null
+    },
+    {
+      "id": "TO15",
+      "title": "Autoria real pelo ChatGPT retoma contexto e publica a mesma versão revisada",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "App hospedado coletou resposta/consentimento sintéticos reais. ChatGPT via MCP recuperou prompts8/contexto, salvou e releu10telas, corrigiu direitos das5fontes, produziu nova revisão2 e publicou a mesma versão integral conferida. Nova conversa recuperou preparação/publicação; webpercorreu100%,3atividades e fontes; APK público estudou offline e reconectou.",
+      "dimension_ids": [
+        "D10",
+        "D11"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": "Focal hospedado não substitui3disciplinas completas isoladas. Importação direta do PDF pelo host foi bloqueada; fonte textual não certifica anexo oficial."
+    },
+    {
+      "id": "TO16",
+      "title": "Recursos aprovados permanecem após as mudanças afetadas",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Regressões de abas, salto, última tela, erros Q1/Q2 distintos, acerto só Q1, reabertura de erro e marcas independentes passaram. Retomada conta telas lógicas distintas na mesma edição; revisita/aba/replay não infla distância. Edições/grupos conservam independência.",
+      "dimension_ids": [
+        "D01",
+        "D07"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "TO17",
+      "title": "Backend e migrações publicados correspondem à candidata verificada",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Backend um-api v20 implantado, fonte7221014 recuperada e comparada; migrações20261205160223 e20261205173840 aplicadas após ensaio. Manifesto original ensaiado integralmente; Auth/estruturas de outros produtos preservados. Fluxo hospedado real passou no contrato final.",
+      "dimension_ids": [
+        "D01",
+        "D11"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": null
+    },
+    {
+      "id": "TO18",
+      "title": "Pages e Service Worker servem o código publicado em sessões novas e antigas",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Pages47542137580 publicou b2b5242; Chrome carregou index-BHlpMEpO.js. Sessão95b5 atualizou ao fechar/reabrir, manteve código e um cache. Backendv20 fonte7221014 foi conferido. Alterações seguintes são migração/testes/documentação e não trocam bytes web/APK.",
+      "dimension_ids": [
+        "D11"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "TO19",
+      "title": "APK release preserva assinatura, atualiza e executa os fluxos pertinentes",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "APK público release0.6.0,code16,SHA86ee18a351190d057e6b6396a21598556b14113a9a546af57a4a2a706eabd0f2,mesmo certificado,obtido por HTTP e instalado-r. Repertório/preparação/foco/cancelamento conferidos; estudo hospedado manteve página3 depois de reiniciar offline e sincronizou com0pendências. Revogação retirou acesso sintético.",
+      "dimension_ids": [
+        "D03",
+        "D11"
+      ],
+      "tested_revision": "b2b52427460de5653ef19f04fdbf6df959e58232",
+      "limits": "EmuladorAndroid15/API35; nenhum aparelho físico ou teste humano alegado."
+    },
+    {
+      "id": "TO20",
+      "title": "Prompts e documentação preservam regras aprovadas sem conservar biografia antiga",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Prompts7 preservados e ampliados no template8; snapshots de cada edição conferidos. Overrides pessoais e snapshots do conjunto congelado removidos; perfil não repovoado. Guias públicos foram confrontados com o fluxo real e atualizados com resultado final; bibliografia AraLearn/Um e exemplos sintéticos preservados. Nenhum backup/dump/credencial versionado no Um; Um_private não é repositório Git.",
+      "dimension_ids": [
+        "D10",
+        "D12"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": "Backup temporário fora de Git ainda aguarda descarte bloqueado, tratado em TO13."
+    },
+    {
+      "id": "TO21",
+      "title": "Fixtures e relatórios têm escopo próprio, sem contaminar o titular",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Fixture hospedada usou manifesto próprio: perfil/curso/5fontes removidos e23arquivos excluídos;0registros em46relações do escopo. Campanha do titular teve recibo separado e nunca recebeu dados de demonstração. Relatório registra dez dimensões Boa base e duas bloqueadas, sem aprovação humana inventada.",
+      "dimension_ids": [
+        "D12"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": null
+    },
+    {
+      "id": "TO22",
+      "title": "Entrega final limpa e retomável não repete reset após novos dados",
+      "priority": "P0",
+      "status": "blocked",
+      "actual": "Servidor concluiu a campanha única às17:44:21UTC com mesmoT0/hash:1949removidos,1perfil vazio,6arquivos;conta utilizável e interface vazia. Repetição segura/novosdados protegidos comprovados em fixture;nenhum novo corte. Fechamento integral depende do descarte local obrigatório bloqueado emTO13.",
+      "dimension_ids": [
+        "D09",
+        "D12"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": "Não repetir reset. Somente descarte manual e conferência de seu recibo permitem encerrar o gate."
+    },
+    {
+      "id": "REG-01",
+      "title": "Retomada por telas percorre conceitos sem inflar distância",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Regressões de abas, salto, última tela, erros Q1/Q2 distintos, acerto só Q1, reabertura de erro e marcas independentes passaram. Retomada conta telas lógicas distintas na mesma edição; revisita/aba/replay não infla distância. Edições/grupos conservam independência.",
+      "dimension_ids": [
+        "D06"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "REG-02",
+      "title": "Discursivas facultativas não confundem repertório e avaliação",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Dependência por referência preservou cursos independentes; nova edição conservou anterior e criou progresso próprio. Discursivas desligadas por padrão; reflexão sem gabarito e avaliação por rubrica/evidências em lote, incluindo informal correto/elegante incorreto, sem bloquear avanço.",
+      "dimension_ids": [
+        "D06"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "REG-03",
+      "title": "Reelaboração conjunta é facultativa e não revela dificuldades dos colegas",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Três pessoas sintéticas avançaram independentemente por blocos compatíveis de extensões diferentes; entrada tardia e eventos antigos foram exercitados. Posição offline conservou data original; edição sem blocos não habilitou sincronização. Reelaboração dependeu de permissão específica e não expôs contexto privado dos colegas.",
+      "dimension_ids": [
+        "D07"
+      ],
+      "tested_revision": "6d20c8525bf054032d696e9dcfd8667dbeb299c1",
+      "limits": null
+    },
+    {
+      "id": "DOC-01",
+      "title": "Guias públicos e fundamentação descrevem a versão efetivamente entregue",
+      "priority": "P0",
+      "status": "passed",
+      "actual": "Guias e bibliografia do Um/AraLearn confrontados com a interface real. O fechamento atualiza entrada, versões, recibos e 12 dimensões; exemplos são sintéticos e limites de pesquisa explícitos. A conferência dos documentos públicos integra o fechamento e seu recibo identifica a revisão do GitHub.",
+      "dimension_ids": [
+        "D12"
+      ],
+      "tested_revision": "d6627c463985a1f3a73561729a1ba030de87eb6b",
+      "limits": null
+    }
+  ]
+}

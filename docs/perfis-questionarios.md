@@ -1,6 +1,6 @@
 # Perfis, experiências e questionários
 
-Este guia inclui a revisão de navegação e repertório de **5 de dezembro de 2026**, ainda em validação. A versão publicada, suas provas e seus limites estão em [Estado atual](estado-atual.md). O [relatório da consolidação 0.5](consolidacao-0.5.0.md) registra a entrega anterior.
+Este guia acompanha o **Um 0.6.0, publicado em 5 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](concursos-simplicidade-0.6.0.md).
 
 O perfil reúne informações sobre uma pessoa para que seus cursos possam ser preparados e retomados ao longo do tempo. Ele existe independentemente de um curso e pode ser usado na preparação de diferentes disciplinas.
 

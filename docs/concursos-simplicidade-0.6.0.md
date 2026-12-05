@@ -1,6 +1,8 @@
 # Concursos, simplicidade e personalização — 0.6.0
 
-Registro da revisão iniciada em 5 de dezembro de 2026. **A versão 0.6.0 está publicada para verificação final.** Web, backend e APK foram conferidos. Autoria real no ChatGPT, retomada em nova conversa e limpeza delimitada permanecem em execução; a publicação técnica não encerra esses critérios. Consulte também o [Estado atual](estado-atual.md).
+**Um 0.6.0 publicado e funcional em 5 de dezembro de 2026.** A implementação, os três pilotos completos, a autoria real no ChatGPT, a web e o APK assinado foram verificados. A limpeza delimitada no servidor foi concluída uma vez e a interface confirmou o espaço pessoal vazio. A homologação integral continua bloqueada pelo descarte da cópia temporária local, rejeitado pelo controle automático do ambiente. A [matriz de 78 casos](aceite-concursos-simplicidade.md) distingue as provas concluídas dessa pendência.
+
+[Abrir o Um](https://fabio-ara.github.io/Um/) · [APK 0.6.0](https://github.com/fabio-ara/Um/releases/download/v0.6.0/Um-0.6.0.apk) · [Primeiros passos](primeiros-passos.md). Entre com a conta existente, abra **Concursos → Preparar uma disciplina** e responda somente o que desejar. Não foi criado curso pessoal nem foram preenchidas respostas em nome do titular.
 
 ## 1. O que muda
 
@@ -30,45 +32,57 @@ O gate de domínio executou 170 casos: 167 passaram de imediato, uma falha de ex
 
 No navegador foram conferidos o percurso novo, repertório por etapas, rascunhos offline, correção de respostas, acesso por código, revogação, transferência, fontes, imagens reais, listas, tabelas, código, fórmulas acessíveis, zoom/fonte ampliada e larguras de 320, 360, 390, 480 e desktop. Os testes antigos foram adaptados à nova hierarquia, preservando as asserções sobre direitos, progresso, leitura e continuidade.
 
+O ciclo hospedado usou outro perfil sintético, respondido nos controles reais do Um. O ChatGPT recuperou apenas o contexto autorizado, produziu dez telas, releu o conteúdo salvo e corrigiu achados. A leitura por código revelou uma classificação de direitos incompatível com o destinatário. O servidor recebeu um portão adicional, e o autor corrigiu as cinco fontes com justificativas e avisos pertinentes. A revisão final recuperou todas as telas e fontes na revisão exata; a publicação 2 correspondeu ao material conferido. Uma nova conversa recuperou preparação, prompts e publicação pelo MCP.
+
+O curso focal hospedado foi percorrido até 100% na web, com três atividades, abertura de fonte e rodapé estável em 1440 × 944 CSS px. No APK público, a página foi mantida após reinício offline; a reconexão terminou com zero operações pendentes. O ensaio é complementar aos três cursos completos; não transforma dez telas em uma disciplina inteira. Chrome DevTools MCP operou o navegador. A interface do ChatGPT identificou o autor como GPT-6 Pro, potência 5/5, separado do orquestrador da implementação.
+
 ## 4. Preservação e limpeza
 
-A campanha autorizada tem corte e manifesto fixados antes da implementação. O mecanismo foi testado com dados sintéticos: proteção transacional, preservação de revisões posteriores ao corte, rejeição de filas antigas, retomada por recibo, conservação de Auth e fontes compartilhadas. **A limpeza do titular ainda não foi executada**: depende da conferência da publicação e dos clientes.
+O corte e o manifesto foram fixados no começo do trabalho e não foram ampliados. A campanha terminou em **5/12/2026, às 14h44 de Brasília**, depois das verificações de publicação. Foram removidos **1.949 registros** do conjunto pessoal anterior, esvaziado **um perfil técnico** e excluídos **seis arquivos** de Storage. Nenhuma exceção por dado novo foi necessária. O hash do manifesto permaneceu igual. Auth conservou as seis contas; duas fontes compartilhadas e seus 12 arquivos foram preservados. Estruturas, funções e permissões dos outros produtos conservaram os hashes anteriores.
 
-Sem conexão, um aparelho não conhece revogações posteriores. Ao reconectar, o Um confere a autorização e retira cópias controladas. Intenções locais posteriores ao corte podem ser conservadas em conflito para consulta; não são reenviadas automaticamente com uma autorização nova. Cópias exportadas e aparelhos permanentemente desconectados não são declarados apagados.
+As consultas autorizadas encontraram zero cursos, preparações, respostas, memória e overrides pessoais atingidos. Os alvos removidos foram conferidos por suas chaves, incluindo derivados. Na interface, Concursos mostrou nenhum concurso e Minhas respostas mostrou nenhum registro, com todas as preferências desmarcadas. Um código técnico temporário permitiu essa inspeção sem criar conteúdo; ele e sua única sessão foram removidos separadamente. O navegador retornou à entrada e zerou os quatro conjuntos de armazenamento offline do Um. Dados de outros aplicativos na mesma origem não foram apagados.
+
+O perfil sintético hospedado, seu curso, cinco fontes e 23 arquivos tiveram manifesto e recibos próprios de exclusão. A conferência encontrou zero vínculos em 46 relações do seu escopo. Os três pilotos completos permanecem como evidência sintética no ambiente isolado, fora da conta real.
+
+**Pendência externa:** o controle automático de execução rejeitou o descarte da pasta privada de backup temporário e do banco isolado de ensaio com a mensagem `blocked by policy`, antes de iniciar o processo. A cópia continua privada, fora do Git; seu descarte exige intervenção no ambiente. Não houve tentativa por outro mecanismo. A restauração protegida por ledger externo passou nos testes, mas isso não substitui o descarte efetivo. TO13 e o fechamento dependente TO22 permanecem bloqueados; o reset concluído no servidor não deve ser repetido.
+
+Sem conexão, um aparelho não conhece revogações posteriores. Ao reconectar, o Um confere a época e a autorização, retira cópias controladas e rejeita operações antigas, mesmo com outro identificador de envio. Intenções locais posteriores ao corte podem permanecer em conflito para consulta; não são reenviadas automaticamente. Cópias exportadas, acervos históricos externos ao manifesto, backups do fornecedor e aparelhos permanentemente desconectados não recebem declaração de apagamento físico.
 
 ## 5. Documentação, modelos e identidade
 
-Os [guias](README.md), o [manual](manual.md), a [revisão de literatura](revisao-de-literatura.md) e a [bibliografia](referencias.md) integram esta revisão. Pesquisa publicada, decisão de produto e hipótese a validar permanecem distintas. Consulte os [exemplos relacionais sintéticos](exemplo-de-percurso.md) e as orientações de [preparação](preparar-cursos.md), [repertório](perfis-questionarios.md) e [dados](dados.md).
+Os [guias](README.md), o [manual](manual.md), a [revisão de literatura](revisao-de-literatura.md) e a [bibliografia](referencias.md) foram evoluídos no próprio Um. A consulta ao AraLearn foi somente leitura, na revisão `1c6c1c9f7d88308d0043c364d5ffa11e1011a609`; as fontes e as decisões estão na [rastreabilidade pedagógica](rastreabilidade-pedagogica.md). Pesquisa publicada, decisão de produto e hipótese a validar permanecem distintas. Consulte os [exemplos relacionais sintéticos](exemplo-de-percurso.md) e as orientações de [preparação](preparar-cursos.md), [repertório](perfis-questionarios.md) e [dados](dados.md). Documentação acompanha a implementação e é conferida também no GitHub após a integração.
 
-O host resolveu a coordenação como `gpt-6-astra`, esforço `ultra`, e os workers pela rota `deepseek/deepseek-flash`, retornando `deepseek-flash`. Workers propuseram e revisaram recortes delimitados; a coordenação integrou, corrigiu e validou. Parecer de worker não foi tratado como aprovação humana ou teste executado.
+O host resolveu a coordenação como `gpt-6-astra`, esforço `ultra`, e os workers pela rota `deepseek/deepseek-flash`, retornando `deepseek-flash`. Os recibos registram esforço `low` nas frentes concluídas e uma tentativa inicial `high` interrompida por limite de saída. Workers contribuíram com dados/no-op, repertório, pesquisa e guias, propostas de conteúdo, fontes e revisão adversarial. A coordenação integrou, corrigiu e verificou as propostas. Trabalho implementado pela coordenação não foi atribuído aos workers; parecer de IA não foi apresentado como aprovação humana.
 
 | Componente | Identidade efetivamente conferida |
 | --- | --- |
-| Web e APK 0.6.0 | `b2b52427460de5653ef19f04fdbf6df959e58232`, PRs 25 e 26 integradas; Pages `47542137580` concluído. |
-| Código carregado no navegador | `assets/index-BHlpMEpO.js`; sessão anterior atualizada ao fechar e reabrir, conservando o acesso e apenas um cache do Um. |
-| Backend | `um-api` v19, fonte `95b5d0aff08be7e277d7a3505d1674d6ddafe608`; os ajustes posteriores são de interface. |
-| Migração | `um_concursos_simplicidade_060`, versão remota `20261205160223`; 15 migrações ensaiadas antes da aplicação. |
-| Prompts | Pedagógico e editorial template 8, recuperados no MCP canônico. |
+| Web e APK 0.6.0 | `b2b52427460de5653ef19f04fdbf6df959e58232`, PRs 25 e 26 integradas; [Pages 47542137580](https://github.com/fabio-ara/Um/actions/runs/47542137580) concluído. |
+| Código carregado no navegador | `assets/index-BHlpMEpO.js`; atualização normal conservou acesso e apenas um cache do Um. |
+| Backend | `um-api` v20, fonte `72210145d99e6afe563d596896eab5cac7f0ba39`; código recuperado e comparado. |
+| Migrações | `um_concursos_simplicidade_060`, remota `20261205160223`; `um_reset_frozen_read_keys`, remota `20261205173840`, fonte `d6627c463985a1f3a73561729a1ba030de87eb6b`. |
+| Última correção funcional integrada | [PR 29](https://github.com/fabio-ara/Um/pull/29), `d6627c4`; [CI 47548804696](https://github.com/fabio-ara/Um/actions/runs/47548804696) passou. Não altera bytes web/APK. |
+| MCP | Uma integração Um canônica, contrato redescoberto com 128 tarefas, `data_epoch_get` e `dataEpochs`; criação técnica posterior ao reset funcionou na época nova. |
+| Prompts | Pedagógico e editorial template 8, recuperados pelo MCP, preservando o desenvolvimento da versão 7. |
 | APK público | [Um-0.6.0.apk](https://github.com/fabio-ara/Um/releases/download/v0.6.0/Um-0.6.0.apk), 4.057.237 bytes; SHA-256 `86ee18a351190d057e6b6396a21598556b14113a9a546af57a4a2a706eabd0f2`. |
-| Assinatura Android | Certificado original SHA-256 `c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e`; versão 16 instalada por atualização em Android 15/API 35 em emulador. |
+| Assinatura Android | Certificado original SHA-256 `c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e`; versionCode 16 instalado por atualização em Android 15/API 35 em emulador. |
 
-A confirmação de exclusão foi conferida no APK instalado: cancelar preservou o registro. A prova de interrupção da conexão antes do commit da limpeza também passou: o banco desfez a manutenção e retomou o mesmo manifesto. O Auth permaneceu com as mesmas seis contas, e os hashes das estruturas, funções e permissões dos outros produtos compartilhados permaneceram iguais após a migração. O recibo final da limpeza será acrescentado quando a operação for concluída.
+Implementado, testado e publicado não significam homologação irrestrita: a matriz mantém o bloqueio real de descarte. Não se afirma teste em aparelho físico, validação humana de usabilidade, eficácia de memorização ou conformidade jurídica garantida. Uma tentativa de importar o PDF pelo host foi bloqueada; trechos textuais com referências recuperáveis foram utilizados, sem certificar a importação oficial de anexo nesta rodada.
 
 ## 6. Minha avaliação geral
 
-As notas finais ainda dependem da publicação, do APK, da autoria no ChatGPT e da limpeza conferida. A tabela registra o estado real desta candidata, sem atribuir “Boa base” por antecipação.
+As notas seguem as provas por dimensão, sem média. A pendência externa impede concluir as dimensões D09 e D12. “Boa base” nas demais descreve o alcance verificado, não aprovação pessoal do titular.
 
-| Dimensão | Avaliação atual | Fundamento e limite |
+| Dimensão | Avaliação | Fundamento observável e limite |
 | --- | --- | --- |
-| D01 — Base existente, escopo e compatibilidade | Em validação | Evolução do Um existente; migrações isoladas testadas; promoção ainda pendente. |
-| D02 — Simplicidade e clareza da interface | Em validação | Hierarquia única e questionários por etapas exercitados; falta conferir o cliente publicado. |
-| D03 — Navegação, abas e geometria | Em validação | Regressões reais no Chrome aprovadas; APK desta candidata ainda pendente. |
-| D04 — Conteúdo renderizado e acessibilidade | Em validação | Representações, foco, nomes e fonte ampliada conferidos; não equivale a acessibilidade universal. |
-| D05 — Personalização e qualidade das explicações | Em validação | Três pilotos completos inspecionados; não se afirma aprendizagem humana. |
-| D06 — Atividades, memorização e feedback | Em validação | 84 atividades revisadas nos três cursos; retomadas e discursivas exercitadas em testes. |
-| D07 — Progresso, edições e estudo conjunto | Em validação | Edições independentes e grupo de três pessoas sintéticas testados. |
-| D08 — Perfil, integração e memória | Em validação | Referências facultativas, relato preservado e retomada exercitados. |
-| D09 — Acesso, privacidade e governança | Em validação | Isolamento/no-op/revogação testados; limpeza real ainda não realizada. |
-| D10 — MCP, prompts e continuidade | Em validação | MCP local e snapshots conferidos; novo ciclo ChatGPT da candidata ainda pendente. |
-| D11 — Produção integral, inspeção e publicação | Em validação | Publicações integrais isoladas feitas após revisão; promoção hospedada pendente. |
-| D12 — Verificação integrada e entrega identificável | Em validação | Evidências locais preservadas; faltam identidades e recibos finais. |
+| D01 — Base existente, escopo e compatibilidade | Boa base | Um existente evoluído; só Concursos ativo; migrações ensaiadas e aplicadas, Auth/recursos compartilhados e outros produtos preservados. A nota não abrange descarte externo, registrado em D09. |
+| D02 — Simplicidade e clareza da interface | Boa base | Percurso único, etapas facultativas, estados vazio/extenso/pronto e retornos exercitados na interface real. Não houve teste humano de satisfação. |
+| D03 — Navegação, abas e geometria | Boa base | Abas duplicadas, posição própria, índice fixo, salto confirmado, fonte ampliada e larguras 320–1920 exercitados; APK assinado atualizado e usado. Android foi emulador, não aparelho físico. |
+| D04 — Conteúdo renderizado e acessibilidade | Boa base | Conceito separado na própria tela, representações, nomes acessíveis, foco, estados e recuperação sem gabarito antecipado conferidos. Não é certificação de acessibilidade universal. |
+| D05 — Personalização e qualidade das explicações | Boa base | Três cursos completos, 270 telas relidas, A/B com relações distintas e C sem repertório; achados materiais corrigidos e revisão exata recuperada. Sem medida de aprendizagem do titular. |
+| D06 — Atividades, memorização e feedback | Boa base | 84 atividades conferidas; recuperação, retornos, retomadas por telas e discursivas opcionais testados. Distância em telas é decisão de produto, não intervalo cientificamente ótimo. |
+| D07 — Progresso, edições e estudo conjunto | Boa base | Progresso independente, saltos sem inflação, Q1/Q2 distintos, grupos de três pessoas e blocos compatíveis/offline exercitados. Progresso não prova domínio. |
+| D08 — Perfil, integração e memória | Boa base | Relatos facultativos, referências confirmadas, familiaridade/autorização individuais, no-op e retomada testados. Nenhuma biografia nova foi inferida. |
+| D09 — Acesso, privacidade e governança | Bloqueada | Isolamento, revogação, limpeza única, servidor e interface vazios comprovados; backup temporário local ainda existe porque seu descarte foi rejeitado. TO13 impede “Boa base”. |
+| D10 — MCP, prompts e continuidade | Boa base | Prompts maduros 8 aplicados e recuperados; autoria real e nova conversa retomaram o estado pelo único conector canônico. Importação oficial de anexo não foi rehomologada nesta rodada. |
+| D11 — Produção integral, inspeção e publicação | Boa base | Cobertura oficial dos três pilotos, inspeção integral, publicação atômica e candidata web/backend/APK efetivamente servida e estudada. Pilotos sintéticos não são curso pessoal aprovado pelo titular. |
+| D12 — Verificação integrada e entrega identificável | Bloqueada | Matriz, guias públicos, bibliografia, componentes e recibos identificados; TO22 depende do descarte pendente de TO13. Não se declara a entrega integral concluída. |

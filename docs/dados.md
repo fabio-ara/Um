@@ -1,6 +1,6 @@
 # Perfis, dados e acesso
 
-Este guia acompanha a **revisão do Um de 5 de dezembro de 2026**, destinada à web e ao Android e ainda em validação. A revisão efetivamente distribuída, as provas e os limites devem ser conferidos em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md); este texto não anuncia implantação nem teste humano que não tenham sido realizados.
+Este guia acompanha o **Um 0.6.0, publicado em 5 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](concursos-simplicidade-0.6.0.md).
 
 O Um relaciona cursos e registros de estudo a perfis. Uma conta pode administrar mais de um perfil, mas isso não mistura automaticamente conhecimentos, respostas ou progresso.
 

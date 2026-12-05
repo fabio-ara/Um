@@ -1,6 +1,6 @@
 # Estudar no Um
 
-Este guia inclui a revisão de navegação e repertório de **5 de dezembro de 2026**, ainda em validação. A versão publicada, suas provas e seus limites estão em [Estado atual](estado-atual.md). O [relatório da consolidação 0.5](consolidacao-0.5.0.md) registra a entrega anterior.
+Este guia acompanha o **Um 0.6.0, publicado em 5 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](concursos-simplicidade-0.6.0.md).
 
 O leitor apresenta um curso já preparado. Você pode acompanhar explicações, responder às atividades, consultar fontes e retomar o estudo sem manter uma conversa de IA aberta.
 

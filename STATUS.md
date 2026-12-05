@@ -1,6 +1,10 @@
 # Status da entrega do Um
 
-**5 de dezembro de 2026 — Um 0.6.0 publicado para verificação final.** Web/APK `b2b52427460de5653ef19f04fdbf6df959e58232`, Pages `47542137580`, backend `um-api` v19 e migração `20261205160223` conferidos. O [registro corrente](docs/concursos-simplicidade-0.6.0.md) distingue os testes concluídos da autoria ChatGPT e da limpeza delimitada ainda em execução. O APK público conserva a assinatura existente e foi instalado no emulador Android 15. A versão abaixo permanece como histórico.
+**5 de dezembro de 2026 — Um 0.6.0 publicado e funcional.** Web e APK: `b2b52427460de5653ef19f04fdbf6df959e58232`; backend `um-api` v20: `72210145d99e6afe563d596896eab5cac7f0ba39`; migrações remotas `20261205160223` e `20261205173840`; prompts template 8. O APK público conserva a assinatura original e foi atualizado, reiniciado offline e reconectado no emulador Android 15/API 35. A autoria real no ChatGPT publicou conteúdo revisto e uma conversa nova recuperou o estado pelo único MCP canônico.
+
+A campanha única removeu o conjunto pessoal anterior e seus seis arquivos; o perfil técnico ficou vazio, preservando Auth e recursos compartilhados. A interface confirmou concursos e respostas vazios. Nenhuma resposta nova foi inventada. O descarte da cópia temporária local e do banco isolado de ensaio foi rejeitado pelo controle automático do ambiente; o aceite integral permanece bloqueado nesse ponto. [Relatório e 12 dimensões](docs/concursos-simplicidade-0.6.0.md) · [78 casos de aceite](docs/aceite-concursos-simplicidade.md) · [APK](https://github.com/fabio-ara/Um/releases/tag/v0.6.0).
+
+Para começar, entre com a conta existente e abra **Concursos → Preparar uma disciplina**. O repertório é facultativo. Após responder e autorizar a preparação no Um, solicite sua continuação na conversa conectada. O curso pessoal será produzido a partir dessas respostas novas. A versão 0.5.3 abaixo permanece como histórico.
 
 ## Publicação anterior — 2 de dezembro de 2026
 

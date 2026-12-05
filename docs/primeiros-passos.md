@@ -1,13 +1,13 @@
 # Primeiros passos no Um
 
-Este guia inclui a revisão de navegação e repertório de **5 de dezembro de 2026**, ainda em validação. A versão publicada, suas provas e seus limites estão em [Estado atual](estado-atual.md). O [relatório da consolidação 0.5](consolidacao-0.5.0.md) registra a entrega anterior.
+Este guia acompanha o **Um 0.6.0, publicado em 5 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](concursos-simplicidade-0.6.0.md).
 
 O Um prepara cursos pelo ChatGPT conectado e oferece o estudo no aplicativo. O caminho depende de você já ter recebido material ou estar começando a prepará-lo. A navegação principal usa **Início**, **Concursos**, concurso e cargo, disciplina, edições e índice. A preparação de uma disciplina fica dentro dela; a retomada do estudo acontece no Um, e a autoria, na conversa conectada.
 
 ## Recebi um código para estudar
 
 1. Abra o [Um](https://fabio-ara.github.io/Um/) no navegador ou o aplicativo Android.
-2. Na tela **Início**, escolha **Usar código de acesso**, informe o código recebido e use **Abrir meu estudo**.
+2. Na tela **Entrar no Um**, escolha **Usar código de acesso**, informe o código recebido e use **Abrir meu estudo**.
 3. Se houver questionário a responder, abra **Concursos**, escolha concurso e cargo e a disciplina. Abra **Perguntas e preparação** e escolha o questionário. As perguntas e as respostas já enviadas permanecem nesse contexto.
 4. Para estudar um curso publicado, abra **Concursos**, escolha concurso e cargo, depois a disciplina e **edições**. Escolha a edição e abra o **índice**.
 5. No índice, escolha um assunto. A leitura abre em uma aba e retoma a posição registrada quando houver estudo anterior.
