@@ -7,7 +7,8 @@ import {coursePackage} from './courses.ts';
 
 const sections={
  preparations:'select * from um.preparations where profile_id=$1',
- memory:'select * from um.memory_items where profile_id=$1',
+ memory:'select m.*,exists(select 1 from um.memory_references r where r.parent_id=m.id) as has_individual_references,(select max(r.parent_revision) from um.memory_references r where r.parent_id=m.id) as separated_revision from um.memory_items m where profile_id=$1',
+ memoryReferences:'select item_id as id,* from um.memory_references where profile_id=$1',
  memoryGrants:"select preparation_id::text||':'||item_id::text as id,* from um.memory_grants where profile_id=$1",
  discourseResponses:'select * from um.discourse_responses where profile_id=$1',
  discourseEvaluations:'select e.id,e.response_id,e.response_revision,e.report,e.created_at from um.discourse_evaluations e join um.discourse_responses r on r.id=e.response_id where r.profile_id=$1',

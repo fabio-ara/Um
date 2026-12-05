@@ -19,7 +19,7 @@ async function shiftHostClock(context:BrowserContext,offsetMs:number){
 
 async function openSavedCourse(page:Page,courseId:string){
  await page.getByRole('button',{name:'Concursos',exact:true}).click();
- await page.locator('[data-action="contest"]').click();await page.locator(`[data-action="open-course"][data-course="${courseId}"]`).click();
+ await page.locator('[data-action="contest"]').click();await page.locator('[data-action=discipline][data-discipline="Banco de Dados"]').click();await page.locator(`[data-action="open-course"][data-course="${courseId}"]`).click();
  await expect(page.locator('.course-index')).toBeVisible();
 }
 async function login(page:Page,credentials:{email:string;password:string},courseId:string){

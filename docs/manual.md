@@ -1,6 +1,6 @@
 # Manual do Um
 
-Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
+Este guia acompanha a **revisão do Um de 5 de dezembro de 2026**, destinada à web e ao Android e ainda em validação. A revisão efetivamente distribuída, as provas e os limites devem ser conferidos em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md); este texto não anuncia implantação nem teste humano que não tenham sido realizados.
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 
@@ -32,6 +32,8 @@ O estudante pode indicar pessoas, lugares ou episódios de sua vida que gostaria
 
 O **repertório é facultativo**. Respostas privadas guardadas no Um não autorizam, por si só, o envio ao ChatGPT. A autorização é dada por preparação, finalidade e autor. Quem opera a conversa poderá ler os dados que forem enviados. A revogação alcança os derivados controlados pelo Um e os caches quando reconectam, mas não apaga magicamente cópias externas, aparelhos desconectados ou material já levado a outro sistema.
 
+A autorização é por referência confirmada: escolher um tema não autoriza todos os itens, e guardar uma resposta no Um não a envia ao ChatGPT. Cada referência pode ser autorizada ou mantida apenas para si; familiaridade declarada não equivale a domínio. Perguntas facultativas podem ser puladas, respondidas como “não sei ou não lembro”, deixadas sem informação por escolha da pessoa ou excluídas, e nenhuma opção vem pré-selecionada. Uma resposta antiga com vários nomes só se divide em referências após confirmação explícita do titular.
+
 O [guia de perfis e questionários](perfis-questionarios.md) explica como distinguir declaração, diagnóstico, relato de terceiro e inferência.
 
 ## O que esperar das explicações
@@ -45,6 +47,8 @@ O [guia pedagógico](pedagogia-compreensao.md) apresenta exemplos de desenvolvim
 ## Percorrer o curso
 
 Na tela inicial, siga por **Concursos**, escolha o concurso e cargo e abra a disciplina. O curso abre pelo **índice**. Escolha um assunto para começar ou retomar a posição registrada.
+
+O caminho de estudo é: **Início**, **Concursos**, concurso e cargo, disciplina, edições e índice. A preparação da disciplina fica dentro dela; a retomada do estudo acontece no Um, e a autoria, na conversa conectada. O cartão de uma edição publicada abre o estudo; os controles de preparação e autorização ficam no contexto da disciplina.
 
 O assunto aparece em uma aba. A mesma área pode manter assuntos de cursos diferentes do perfil selecionado e fontes abertas para consulta. O título, a página e a identificação do curso ajudam a distinguir as abas. Cada clique em um assunto pelo índice abre outra aba; selecionar uma aba existente volta àquela instância.
 
@@ -87,11 +91,11 @@ Se a dificuldade se repetir, peça a revisão das orientações de produção e 
 
 ## Documentação e implementação devem caminhar juntas
 
-**Toda mudança de funcionamento ou de orientação pedagógica deve atualizar, na mesma entrega, a documentação afetada, tanto no repositório local quanto no GitHub.** Isso inclui manual, primeiros passos, guias de estudo, preparação, estado atual e exemplos pertinentes.
+**Toda mudança de funcionamento ou de orientação pedagógica deve atualizar, na mesma entrega, a documentação afetada, tanto no repositório local quanto no GitHub, antes da publicação.** Isso inclui manual, primeiros passos, guias de estudo, preparação, estado atual e exemplos pertinentes. Depois de publicar, a documentação deve ser conferida contra a versão efetivamente distribuída e corrigida se nomes de controles, caminhos, condições de acesso, efeitos sobre dados ou explicação pedagógica tiverem deixado de corresponder. A regra vale para toda mudança de implementação, não apenas para grandes lançamentos.
 
 Quem mantém o Um deve conferir se nomes de controles, caminhos de navegação, condições de acesso, efeitos sobre dados e explicação pedagógica continuam correspondendo ao produto. A documentação deve distinguir função disponível, condição de uso, limitação e proposta futura. Uma funcionalidade planejada não deve ser anunciada como pronta.
 
-Exemplos precisam ser hipotéticos ou autorizados e não devem expor perfis reais. Registros históricos conservam sua data e passam a ser identificados como histórico. Corrigir a documentação não autoriza mudar cursos, respostas, prompts ativos ou dados de estudantes.
+Exemplos precisam ser hipotéticos ou autorizados e não devem expor perfis reais. Registros históricos conservam sua data e passam a ser identificados como histórico. Corrigir a documentação não autoriza mudar cursos, respostas, prompts ativos ou dados de estudantes. A documentação pública não deve publicar identificadores pessoais, registros privados de limpeza ou biografias de estudantes; use cenários sintéticos e remova esses dados.
 
 Para continuar, veja [primeiros passos](primeiros-passos.md), [estudo](estudar.md), [dados e acesso](dados.md) e [preparação e revisão](preparar-cursos.md).
 

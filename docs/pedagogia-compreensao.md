@@ -1,6 +1,6 @@
 # A pedagogia do Um
 
-**Guia pedagógico da consolidação 0.5, publicada na versão 0.5.3 na web e no Android.** Consulte as evidências e os limites em [Estado atual](estado-atual.md).
+**Guia pedagógico atualizado para a revisão de 5 de dezembro de 2026, em validação.** Consulte as evidências e os limites em [Estado atual](estado-atual.md).
 
 O Um procura preparar o estudante para compreender, distinguir e usar os conhecimentos exigidos em uma disciplina de concurso público. O material deve tornar o raciocínio acompanhável e conservar o rigor conceitual e acadêmico. Isso orienta a preparação inteira, desde a escolha dos pontos de partida até a revisão das atividades.
 
@@ -28,24 +28,43 @@ O critério é retirar o dispensável e desenvolver o necessário. Se uma explic
 
 ## Do caso concreto ao conceito geral
 
-Um exemplo útil mostra uma relação que a pessoa pode acompanhar. Depois, a explicação precisa chegar a um critério que funcione também fora daquele exemplo.
+Um exemplo útil mostra uma relação que a pessoa pode acompanhar e, depois, chega a um critério que funcione fora daquele caso. A sequência abaixo é um critério de revisão — relação conhecida, conceito rigoroso, limite e transferência —, não um molde obrigatório para toda tela. Uma mesma relação pode ocupar uma tela ou várias, conforme o que precisa ser compreendido.
 
-Considere uma situação hipotética: hoje é dia 10, e dois livros emprestados ainda não foram devolvidos.
+### A: organizar sem apagar
 
-| Livro | Data prevista de devolução |
+Na declaração sintética A, a pessoa explica que usa um caderno de preparos. Quando procura um prato com tomate, olha essa informação e deixa de lado os que não o usam, sem arrancar as receitas do caderno. Quando coloca as receitas em ordem pelo nome, todas continuam presentes. Em outro relato, o preparo chamado Macarrão da Varanda é pensado em partes: separar o que vai usar, fazer o molho, deixar a massa pronta e juntar as duas partes.
+
+| Preparo no caderno | Informação disponível |
 | --- | --- |
-| Livro A | Dia 8 |
-| Livro B | Dia 15 |
+| Macarrão da Varanda | preparo pensado em partes: separar itens, fazer o molho, deixar a massa pronta e juntar as duas partes |
+| Torta da Janela | apenas o nome reconhecido; ingredientes e preparo não informados |
 
-As datas da tabela são registros disponíveis: **dados**.
+A relação conhecida é: separar para consultar não é apagar; ordenar para encontrar não é eliminar. A formulação rigorosa pode dizer que, em uma lista, **filtrar** seleciona registros que satisfazem uma condição para uma consulta ou visão; **ordenar** muda a ordem de apresentação; **excluir** remove o registro do conjunto. Filtrar e ordenar podem manter todos os registros, enquanto excluir altera o conjunto.
 
-Ao compará-las com a data de hoje, você identifica que o prazo do Livro A já passou, enquanto o do Livro B ainda não chegou.
+O limite precisa aparecer: “deixar de lado” no caderno não é automaticamente a operação técnica de filtro em uma planilha ou banco de dados; reconhecer o nome “Torta da Janela” não fornece ingredientes, etapas ou experiência de preparo. A transferência pede outra lista: separar os objetos da cena da carta sem apagar os das demais cenas e ordenar por nome sem alterar o roteiro.
 
-Saber que o Livro A está atrasado é uma **informação** obtida pela interpretação dos dados naquele contexto.
+### B: sequência, sinal e lista
 
-Essa informação permite decidir a quem enviar um lembrete.
+Na peça sintética B, Dora guarda um roteiro. Ícaro só abre a cortina quando recebe o sinal de Dora; em seguida, Bia entra em cena e lê a carta. O sinal permite iniciar essa sequência, mas abrir a cortina não garante que Bia tenha entrado. O grupo distingue o roteiro, que descreve ações, de uma apresentação, em que pessoas realizam essas ações e podem se atrasar ou improvisar. Há uma lista de objetos com o nome do objeto e a cena em que aparece: separar os objetos da cena da carta permite preparar essa cena sem apagar os das demais; ordenar por nome muda a apresentação da lista e não altera o roteiro.
 
-A distinção pode ser formulada para outros casos: dados são registros que podem ser organizados e interpretados; a informação expressa o que se compreende deles em um contexto, como a resposta a uma pergunta. A mesma tabela pode servir a perguntas diferentes. Saber quais livros estão atrasados é diferente de descobrir quantos empréstimos foram feitos. Essa formulação geral impede que o estudante aprenda apenas a história do Livro A.
+Aqui a relação conhecida é a dependência entre sinal, ação e sequência, além da diferença entre uma lista de objetos e o roteiro. O conceito rigoroso deve nomear a condição e o limite: uma etapa pode depender de outra; satisfazer uma condição de início não garante que todas as etapas seguintes já tenham ocorrido. A comparação não autoriza dizer que executar um programa tem a mesma liberdade interpretativa de representar uma peça, nem que um sinal equivale a qualquer mecanismo técnico de sincronização. A transferência pode voltar ao caderno de preparos: buscar por ingrediente sem excluir receitas e ordenar por nome mantendo todos os registros.
+
+Tanto em A quanto em B, “Torta da Janela” e “O Último Banco da Praça” são apenas títulos reconhecidos. Não viram enredo, personagem, ingrediente ou cena conhecida. Também não se usa o nome de uma pessoa ou de uma obra como enfeite: a explicação precisa mostrar a relação que está sendo ensinada.
+
+### C: exemplo autossuficiente
+
+Quem não forneceu repertório recebe um exemplo claro, sem biografia inventada e sem pergunta obrigatória. Considere esta lista de tarefas de uma oficina escolar, apresentada apenas para o exercício:
+
+| Tarefa | Depende de | Concluída? |
+| --- | --- | --- |
+| Separar materiais | — | Sim |
+| Montar painel | Separar materiais | Não |
+| Conferir painel | Montar painel | Não |
+| Guardar sobras | Conferir painel | Não |
+
+Filtrar por “não concluída” mostra três tarefas para acompanhamento sem apagar as demais. Ordenar por nome muda a ordem de apresentação sem remover registros. Excluir “Guardar sobras” altera o conjunto. A dependência “Montar painel” depende de “Separar materiais” não significa que, ao separar os materiais, o painel já esteja montado. A tabela é autossuficiente: não atribui gosto, história pessoal ou conhecimento prévio. A mesma cobertura pode ser transferida para outra lista explícita, como os objetos por cena da peça sintética, sem transformar essa lista em repertório de C.
+
+Essa formulação geral impede que o estudante aprenda apenas a história de um exemplo. Dados são registros que podem ser organizados e interpretados; informação é o que se compreende deles em um contexto; filtrar, ordenar e excluir são operações distintas. A revisão deve conferir se o curso chega ao critério, explicita o limite pertinente e pede aplicação em situação diferente.
 
 ## Pré-requisitos e terminologia
 
@@ -59,7 +78,7 @@ Também é preciso distinguir propriedades e consequências. Dizer que uma memó
 
 A personalização começa antes da primeira tela. Dois perfis podem precisar de pontos de partida, retomadas, exemplos e ritmos de desenvolvimento diferentes para estudar a mesma disciplina, conservando a cobertura exigida pelo edital.
 
-Uma experiência familiar pode tornar uma operação reconhecível. Quem já organizou uma lista de empréstimos pode compreender uma comparação por datas nesse contexto. Outra pessoa pode preferir um exemplo de compromissos domésticos, desde que seja uma referência verdadeira ou uma hipótese claramente apresentada. A experiência não comprova domínio técnico. Gostar, reconhecer, lembrar ou conseguir explicar uma situação não equivalem a dominar a disciplina. Trabalhar com uma lista não demonstra, por si só, saber distinguir classificação, filtro e exclusão.
+Uma experiência familiar pode tornar uma operação reconhecível. Quem já organizou uma lista de receitas ou de objetos de uma cena pode compreender uma seleção ou ordenação nesse contexto. Outra pessoa pode preferir um exemplo autossuficiente, desde que seja uma referência verdadeira ou uma hipótese claramente apresentada. A experiência não comprova domínio técnico. Gostar, reconhecer, lembrar ou conseguir explicar uma situação não equivalem a dominar a disciplina. Trabalhar com uma lista não demonstra, por si só, saber distinguir classificação, filtro e exclusão.
 
 Pessoas significativas podem participar dos exemplos se o estudante desejar e se isso ajudar a explicar a relação. Não é necessário conhecer detalhes íntimos nem atribuir profissões, falas ou experiências a essas pessoas. Uma analogia tem limites: usar a mesma história para explicar todos os assuntos pode produzir confusão. O Um não classifica o estudante em um “estilo de aprendizagem” fixo. Ele reúne pontos de apoio e evidências situadas, que podem ser revistos.
 

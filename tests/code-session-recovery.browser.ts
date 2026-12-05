@@ -1,3 +1,4 @@
+import {openContestEditions} from './navigation-helpers.ts';
 import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
@@ -16,15 +17,16 @@ async function setupCachedCodeStudy(page:import('@playwright/test').Page){
   await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(issued.code);
   await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Verificando acesso ao código',exact:true})).toHaveCount(0);
   await expect(page.locator('main')).not.toBeEmpty();
-  await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();
+  await openContestEditions(page);
   const open=page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true});
   await expect(open).toBeVisible();
   await open.click();
   await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Início',exact:true}).click();
+  await expect(page.locator('.study-areas')).toBeVisible();
   return {ctx,fixture,issued};
  }catch(error){
   await ctx.close();
@@ -37,7 +39,10 @@ test('código com validação pendente mostra carregamento e preserva conteúdo 
  const setup=await setupCachedCodeStudy(page);
  try{
   const {ctx,fixture,issued}=setup;
-  await page.route('**/api/study_session_get',()=>new Promise<void>(()=>{}));
+  // Both checks can discover revocation. Delay both, so this scenario really
+  // represents an unanswered validation rather than a confirmed denial.
+  const validation=/\/api\/(study_session_get|data_epoch_get)$/;
+  await page.route(validation,()=>new Promise<void>(()=>{}));
   await fixture.call('study_code_update',{
    operationId:uuid(),profileId:fixture.profileId,codeId:issued.result.codeId,
    expectedRevision:1,courseIds:[fixture.courseId],questionnaireIds:[],repertoireAccess:true,revoked:true,
@@ -47,7 +52,7 @@ test('código com validação pendente mostra carregamento e preserva conteúdo 
   await expect(page.getByText('Não foi possível confirmar o acesso a tempo. O conteúdo salvo neste dispositivo continua disponível.',{exact:true})).toBeVisible({timeout:12000});
   await expect(page.locator('main')).not.toBeEmpty();
   expect(await page.evaluate(()=>localStorage.getItem('um-study-session-v2'))).not.toBeNull();
-  await page.unroute('**/api/study_session_get');
+  await page.unroute(validation);
   await page.evaluate(()=>window.dispatchEvent(new Event('online')));
   await expect(page.getByRole('button',{name:'Usar código de acesso',exact:true})).toBeVisible({timeout:5000});
   await expect(page.getByText('O acesso por código não está mais disponível.',{exact:false})).toBeVisible();
@@ -86,7 +91,7 @@ test('falha de API com conteúdo salvo abre a biblioteca e o curso sem limpar a 
   await page.reload();
   await expect(page.getByText('Sem conexão. O conteúdo salvo neste dispositivo continua disponível.',{exact:true})).toBeVisible({timeout:10000});
   await expect(page.locator('main')).not.toBeEmpty();
-  await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();
+  await openContestEditions(page);
   const open=page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true});
   await expect(open).toBeVisible();
   await open.click();
@@ -119,7 +124,7 @@ test('resposta tardia do código anterior não encerra o novo acesso',async({pag
   await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(second.code);
   await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();
   const current=await page.evaluate(()=>JSON.parse(localStorage.getItem('um-study-session-v2')||'null')?.sessionId);
   expect(current).toBeTruthy();
   release();
@@ -153,7 +158,7 @@ test('revogação atrasada disparada por online não encerra o novo acesso',asyn
   await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(second.code);
   await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();
   const current=await page.evaluate(()=>JSON.parse(localStorage.getItem('um-study-session-v2')||'null')?.sessionId);
   release();
   await page.waitForTimeout(1000);
@@ -167,7 +172,7 @@ test('timeout após commit recupera o recibo da escrita sem repetir a mutação'
  const setup=await setupCachedCodeStudy(page);
  try{
   const {ctx}=setup;
-  await page.getByRole('button',{name:'Meus estudos, repertório e preparações',exact:true}).click();
+  await openContestEditions(page);
   await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
   await page.locator('[data-action="c-topic"]').first().click();
   await expect(page.getByLabel('Página',{exact:true})).toBeVisible();

@@ -1,11 +1,12 @@
 import {apiOrigin} from './api.ts';
 import {AppError} from '../errors.ts';
+import {epochRequest} from './data-epochs.ts';
 export type CodeSession={token:string;profileId:string;sessionId:string;repertoireAccess?:boolean};
 const key='um-study-session-v2';
 const requestTimeoutMs=8000;
 export function getCodeSession():CodeSession|null{try{return JSON.parse(localStorage.getItem(key)||'null');}catch{return null;}}
 export function clearCodeSession(){localStorage.removeItem(key);}
-export async function codeRemote(task:string,args:Record<string,unknown>){
+async function rawCodeRemote(task:string,args:Record<string,unknown>){
  const session=getCodeSession();if(!session)throw new AppError('UNAUTHENTICATED','Use seu código de acesso.',401);
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),requestTimeoutMs);
  try{
@@ -18,6 +19,10 @@ export async function codeRemote(task:string,args:Record<string,unknown>){
   if(controller.signal.aborted)throw new AppError('TRANSPORT','Não foi possível confirmar a resposta com o serviço.',503);
   throw error;
  }finally{clearTimeout(timer);}
+}
+export async function codeRemote(task:string,args:Record<string,unknown>){
+ const session=getCodeSession();if(!session)throw new AppError('UNAUTHENTICATED','Use seu código de acesso.',401);
+ return epochRequest('code:'+session.sessionId,task,args,rawCodeRemote);
 }
 export async function enterCode(code:string){
  const r=await fetch(`${apiOrigin}/api/study_code_exchange`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code})}),out=await r.json();if(!r.ok||!out.ok)throw new AppError(out.error?.code||'UNAUTHENTICATED',out.error?.message||'Código inválido.',r.status);

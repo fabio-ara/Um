@@ -1,3 +1,4 @@
+import {mountResetRecovery} from './reset-recovery-view.ts';
 import {mountPreparationRequest} from './preparation-request-view.ts';
 import './style.css';
 import {auth,remote,mcpUrl,recoveryLink,requireAccount} from './api.ts';
@@ -15,15 +16,16 @@ import {clearAccount} from './offline.ts';
 import {courseClient} from './course-client.ts';
 import {mountCourseWorkspace} from './course-view.ts';
 import {getCodeSession,clearCodeSession,enterCode,codeRemote} from './code-session.ts';
-import {areaGrid,contestGroups,contestCard,editionCard} from './navigation-view.ts';
+import {areaGrid,contestTree,contestDisciplineCard,contestCard,editionCard} from './navigation-view.ts';
 import {installIconHints} from './icon-hints.ts';
 import type {Session} from '@supabase/supabase-js';
 installIconHints();
 const app=document.getElementById('app')!;let session:Session|null=null,profileId:string|null=null,dispose:((discard?:boolean)=>void)|undefined,screen='home';
 const clients=new Map<string,Awaited<ReturnType<typeof studyClient>>>();let activeClient:Awaited<ReturnType<typeof studyClient>>|null=null;
-let activeCourseClient:Awaited<ReturnType<typeof courseClient>>|null=null,selectedContest:string|null=null;
+let activeCourseClient:Awaited<ReturnType<typeof courseClient>>|null=null,selectedContest:string|null=null,selectedDiscipline:string|null=null;
+let subviewBack:(()=>void)|null=null;
 const courseClients=new Map<string,Awaited<ReturnType<typeof courseClient>>>();
-window.addEventListener('um-memory-invalidated',event=>{const detail=(event as CustomEvent).detail;if(detail.profileId!==profileId)return;if(detail.reason==='local-memory-change'&&app.querySelector('.repertoire-view'))return;dispose?.(true);dispose=undefined;void show('studies').then(()=>announce('As referências ou autorizações mudaram. As cópias antigas foram retiradas deste dispositivo.'));});
+window.addEventListener('um-memory-invalidated',event=>{const detail=(event as CustomEvent).detail;if(detail.profileId!==profileId)return;if(detail.reason==='local-memory-change'&&app.querySelector('.repertoire-view')||detail.reason==='local-form-change'&&app.querySelector('#preparation'))return;dispose?.(true);dispose=undefined;void show('studies').then(()=>announce('As referências ou autorizações mudaram. As cópias antigas foram retiradas deste dispositivo.'));});
 async function coursesClient(profile:string){const guest=getCodeSession(),account=guest?.sessionId||session?.user.id;if(!account)throw Error('Entre na conta ou use seu código.');const key=account+':'+profile;let c=courseClients.get(key);if(!c){c=await courseClient(account,profile,(task,args)=>guest?codeRemote(task,args):remote(task,args,account));courseClients.set(key,c);}return c;}
 let accountEpoch=0,accountCleanup:Promise<void>=Promise.resolve(),recoveryPending=recoveryLink,creatingProfile=false;
 async function client(profile='account',projectId?:string){const accountId=session?.user.id,epoch=accountEpoch;if(!accountId)throw Error('Entre na conta.');await accountCleanup;if(epoch!==accountEpoch)throw Error('A conta mudou. Reabra o estudo.');const key=[accountId,profile,projectId||''].join(':');let value=clients.get(key);if(!value){value=await studyClient(accountId,profile,projectId);if(epoch!==accountEpoch){value.close();throw Error('A conta mudou. Reabra o estudo.');}clients.set(key,value);}return value;}
@@ -33,7 +35,7 @@ function shell(){dispose?.();dispose=undefined;app.innerHTML=`<div class="shell"
 
 function connectionUnavailable(e:unknown){const problem=e as any;return ['OFFLINE','OFFLINE_MISSING'].includes(problem?.code)||problem?.status>=500||e instanceof TypeError&&/fetch|network|load failed/i.test(e.message);}
 function error(root:HTMLElement,e:unknown){root.insertAdjacentHTML('beforeend',`<p class="error" role="alert">${esc(connectionUnavailable(e)?'Não foi possível conectar. Reabra este conteúdo quando a conexão voltar.':(e as Error).message)}</p>`);}
-async function show(name:string){screen=name;activeClient=null;activeCourseClient=null;const root=shell();try{if(name==='course'){if(!session&&!getCodeSession()){await account(root);root.insertAdjacentHTML('afterbegin','<p>Entre para abrir o curso recebido, ou use seu código de acesso.</p><button data-action=use-code>Usar código de acesso</button>');}else{const target=new URLSearchParams(location.hash.slice(1)).get('course')!;const loaded=getCodeSession()?await codeRemote('course_get',{courseId:target,editionId:new URLSearchParams(location.hash.slice(1)).get('edition')??undefined}):await remote('course_get',{courseId:target,editionId:new URLSearchParams(location.hash.slice(1)).get('edition')??undefined},session!.user.id);profileId=loaded.course.profile_id;const c=await coursesClient(profileId!);dispose=await mountCourseWorkspace(root,{courseId:target,editionId:new URLSearchParams(location.hash.slice(1)).get('edition')??undefined,profileId:profileId!,api:c.api,store:c.store,onExit:returnToContest,onHome:returnHome,onAccount:()=>void show('account'),onSync:courseConnection});activeCourseClient=c;}}else if(name==='signup'){root.innerHTML='<h1>Criar conta</h1>';dispose=mountAuth(root,'signup',()=>void show('home'));root.querySelector<HTMLInputElement>('input[name=email]')?.focus();}else if(name==='code')codeEntry(root);else if(getCodeSession()&&name!=='account')await codeHome(root,name);else if(name==='authorize')dispose=await mountConsent(root,new URLSearchParams(location.hash.slice(1)).get('authorize')||'');else if(name==='recover'||name==='password'){root.innerHTML='<h1>Conta</h1>';dispose=mountAuth(root,name,()=>{recoveryPending=false;const url=new URL(location.href);url.searchParams.delete('recovery');url.hash='';history.replaceState(null,'',url);void show('account');},session?.user.id);}else if(name==='account')await account(root);else if(name==='form'){if(!session){await account(root);root.querySelector('h1')!.insertAdjacentHTML('afterend','<p>Entre na conta que recebeu esta preparação. O formulário será aberto após o login.</p>');}else await openForm(root,new URLSearchParams(location.hash.slice(1)).get('form')||'');}else if(!session)welcome(root);else if(name==='explore')await explore(root);else if(name==='studies')await studies(root);else await home(root,name);}catch(e){error(root,e);}}
+async function show(name:string){if(name==='studies')name='contests';subviewBack=null;screen=name;activeClient=null;activeCourseClient=null;const root=shell();try{if(name==='course'){if(!session&&!getCodeSession()){await account(root);root.insertAdjacentHTML('afterbegin','<p>Entre para abrir o curso recebido, ou use seu código de acesso.</p><button data-action=use-code>Usar código de acesso</button>');}else{const target=new URLSearchParams(location.hash.slice(1)).get('course')!;const loaded=getCodeSession()?await codeRemote('course_get',{courseId:target,editionId:new URLSearchParams(location.hash.slice(1)).get('edition')??undefined}):await remote('course_get',{courseId:target,editionId:new URLSearchParams(location.hash.slice(1)).get('edition')??undefined},session!.user.id);profileId=loaded.course.profile_id;const c=await coursesClient(profileId!);dispose=await mountCourseWorkspace(root,{courseId:target,editionId:new URLSearchParams(location.hash.slice(1)).get('edition')??undefined,profileId:profileId!,api:c.api,store:c.store,onExit:returnToContest,onHome:returnHome,onAccount:()=>void show('account'),onSync:courseConnection});activeCourseClient=c;}}else if(name==='signup'){root.innerHTML='<h1>Criar conta</h1>';dispose=mountAuth(root,'signup',()=>void show('home'));root.querySelector<HTMLInputElement>('input[name=email]')?.focus();}else if(name==='code')codeEntry(root);else if(getCodeSession()&&name!=='account')await codeHome(root,name);else if(name==='authorize')dispose=await mountConsent(root,new URLSearchParams(location.hash.slice(1)).get('authorize')||'');else if(name==='recover'||name==='password'){root.innerHTML='<h1>Conta</h1>';dispose=mountAuth(root,name,()=>{recoveryPending=false;const url=new URL(location.href);url.searchParams.delete('recovery');url.hash='';history.replaceState(null,'',url);void show('account');},session?.user.id);}else if(name==='account')await account(root);else if(name==='form'){if(!session){await account(root);root.querySelector('h1')!.insertAdjacentHTML('afterend','<p>Entre na conta que recebeu esta preparação. O formulário será aberto após o login.</p>');}else await openForm(root,new URLSearchParams(location.hash.slice(1)).get('form')||'');}else if(!session)welcome(root);else if(name==='explore')await explore(root);else if(name==='legacy')await studies(root);else await home(root,name);}catch(e){error(root,e);}}
 function welcome(root:HTMLElement){root.innerHTML=`<section class="card"><h1>Entrar no Um</h1><p>Use sua conta ou um código de acesso para continuar.</p><div class="entry-paths"><button type="button" data-action="account">Entrar na conta</button><button type="button" data-action="create-account">Criar conta</button><button type="button" data-action="use-code">Usar código de acesso</button></div></section>`;}
 function codeEntry(root:HTMLElement){root.innerHTML=`<section class="card"><h1>Usar código de acesso</h1><p>Cole o código recebido de quem preparou seu estudo.</p><label class="field">Código de acesso<input id="study-code" autocomplete="off" autocapitalize="none" spellcheck="false" required></label><div class="submit-row">${iconButton('sign-in','Abrir meu estudo','code-submit')}</div></section>`;}
 async function codeHome(root:HTMLElement,name='home'){
@@ -66,8 +68,8 @@ async function codeHome(root:HTMLElement,name='home'){
   }
  }else warning='Sem conexão. O conteúdo salvo neste dispositivo continua disponível.';
  if(!current())return;
- if(name==='studies'){
-  root.innerHTML='<h1>Estudos e repertório</h1>'+(warning?`<p class="muted code-session-warning" role="status">${esc(warning)}</p>`:'')+'<div id="studies"></div>';
+ if(name==='legacy'){
+  root.innerHTML='<h1>Estudos anteriores e integração pessoal</h1>'+(warning?`<p class="muted code-session-warning" role="status">${esc(warning)}</p>`:'')+'<div id="studies"></div>';
   await renderCourses(root.querySelector<HTMLElement>('#studies')!,profileId);
  }else{
   root.querySelector('.code-session-check')?.remove();
@@ -76,21 +78,40 @@ async function codeHome(root:HTMLElement,name='home'){
  }
 }
 async function navigation(root:HTMLElement,name:string){
- if(name==='home'){root.insertAdjacentHTML('beforeend',areaGrid()+`<button type="button" data-action="studies">Meus estudos, repertório e preparações</button>`);return;}
+ if(name==='home'){root.insertAdjacentHTML('beforeend',areaGrid());return;}
  root.insertAdjacentHTML('beforeend','<div class="navigation-list"></div>');const target=root.querySelector<HTMLElement>('.navigation-list')!;
+ target.setAttribute('aria-busy','true');
+ try{
  if(!profileId){target.innerHTML='<h1>Concursos</h1><p>Nenhum concurso.</p>'+gettingStarted(true);return;}
- const c=await coursesClient(profileId),courses=await allPages(c.api,'course_list',{profileId}),groups=contestGroups(courses.filter((c:any)=>c.metadata.purpose!=='personal_integration'));
+ const c=await coursesClient(profileId),courses=await allPages(c.api,'course_list',{profileId});
+ let preparations:any[]=[],html='',warning='';
+ try{preparations=await allPages(c.api,'preparation_list',{profileId});}catch(e){if(!connectionUnavailable(e))throw e;warning='<p>Conecte-se para consultar preparações ainda não salvas neste dispositivo.</p>';}
+ const groups=contestTree(courses.filter((c:any)=>c.metadata.purpose!=='personal_integration'),preparations);
  if(!root.isConnected)return;
- if(name==='contest'){
-  const group=groups.find(g=>g.key===selectedContest);target.innerHTML=group?`<h1>${esc(group.title)}</h1>${group.role?`<p>${esc(group.role)}</p>`:''}`:'<h1>Concurso</h1>';
-  const published=group?.courses.filter(c=>c.active_revision)??[];
-  if(!published.length)target.insertAdjacentHTML('beforeend','<p>Nenhum curso publicado.</p>');
-  for(const course of published){target.insertAdjacentHTML('beforeend',`<section class="course-editions" aria-label="${esc(course.title)}"><h2>${esc(course.metadata.discipline||course.title)}</h2>${await editionCards(c,course)}</section>`);if(!root.isConnected)return;}
- }else{target.innerHTML='<h1>Concursos</h1>'+(groups.length?groups.map(contestCard).join(''):'<p>Nenhum concurso publicado.</p>');}
- await renderPreparations(target,profileId,name==='contest'?selectedContest:undefined,true);
+ if(name==='contest'||name==='discipline'){
+  const group=groups.find(g=>g.key===selectedContest);html=group?`<h1>${esc(group.title)}</h1>${group.role?`<p>${esc(group.role)}</p>`:''}`:'<h1>Concurso</h1>';
+  if(name==='discipline'){
+   const discipline=group?.disciplines.find(d=>d.key===selectedDiscipline);
+   if(!discipline){target.innerHTML=html+'<p>Esta disciplina não está disponível neste perfil.</p>';return;}
+   html+=`<h2>${esc(discipline.title)}</h2>`;
+   for(const course of discipline.courses.filter(c=>c.active_revision)){html+=`<section class="course-editions" aria-label="${esc(course.title)}">${await editionCards(c,course)}</section>`;if(!target.isConnected)return;}
+   for(const p of discipline.preparations)html+=`<article class="card study-card"><div><h3>${p.course_id?'Perguntas e referências':'Preparação'}</h3><p>${esc(preparationStatus(p.status))}</p></div>${iconButton('edit','Abrir perguntas e preparação de '+discipline.title,'preparation',`data-preparation="${esc(p.id)}"`)}</article>`;
+   if(!discipline.preparations.length&&!discipline.courses.some(c=>c.active_revision))html+='<p>Nenhum curso publicado ainda. A edição completa ficará disponível aqui.</p>';
+  }else html+=group?.disciplines.map(contestDisciplineCard).join('')||'<p>Nenhuma disciplina preparada ainda.</p>';
+ }else{html='<h1>Concursos</h1>'+(groups.length?groups.map(contestCard).join(''):'<p>Nenhum concurso publicado.</p>');}
+ if(name!=='discipline'&&(!getCodeSession()||getCodeSession()?.repertoireAccess))html+=`<div class="submit-row">${iconButton('plus',name==='contest'?'Preparar outra disciplina':'Preparar uma disciplina','preparation-request')}</div>`;
+ // Expose the complete destination together, so its headings and controls
+ // are available in the same visual and accessibility update.
+ if(target.isConnected)target.innerHTML=html+warning;
+ }finally{
+  target.setAttribute('aria-busy','false');
+  // Announce the completed destination, including cards inserted after reads.
+  // Do not leave keyboard/accessibility focus on a removed navigation button.
+  if(target.isConnected)root.focus({preventScroll:true});
+ }
 }
-function returnToContest(metadata?:{contest:string;role:string}){if(metadata)selectedContest=JSON.stringify([metadata.contest,metadata.role]);history.replaceState(null,'',location.pathname+location.search);void show(selectedContest?'contest':'contests');}
-async function courseConnection(){if(!activeCourseClient)return 'Nenhum estudo aberto.';await activeCourseClient.sync();const ops=await activeCourseClient.store.operations();return `${navigator.onLine?'Conectado':'Sem conexão'}. ${ops.filter(o=>o.state!=='confirmed').length} operações aguardam confirmação ou revisão.`;}
+function returnToContest(metadata?:{contest:string;role:string}){if(metadata){const key=JSON.stringify([metadata.contest,metadata.role]);if(key!==selectedContest)selectedDiscipline=null;selectedContest=key;}history.replaceState(null,'',location.pathname+location.search);void show(selectedDiscipline!==null?'discipline':selectedContest?'contest':'contests');}
+async function courseConnection(){const current=activeCourseClient;if(!current)return 'Nenhum estudo aberto.';let failure='';try{await current.sync();}catch(e){failure=` Não foi possível confirmar a sincronização. ${(e as Error).message} Feche esta janela e tente sincronizar novamente.`;}const ops=await current.store.operations();return `${navigator.onLine?'Conectado':'Sem conexão'}. ${ops.filter(o=>o.state!=='confirmed').length} operações aguardam confirmação ou revisão.${failure}`;}
 
 async function editionCards(client:Awaited<ReturnType<typeof courseClient>>,course:any){
  let html='';for(const edition of course.editions??[]){
@@ -114,18 +135,31 @@ async function renderPreparations(target:HTMLElement,profile:string,contest?:str
  // the network is unavailable despite navigator.onLine reporting true.
  const guest=getCodeSession(),allowed=!guest||guest.repertoireAccess===true;
  let count=0;if(allowed){target.insertAdjacentHTML('beforeend','<div class="actions"><button type="button" data-action="repertoire">Seu repertório e privacidade</button><button type="button" data-action="preparation-request">Preparar um estudo</button></div>');count++;}
- for(const p of preparations){if(contestOnly&&p.purpose!=='contest'||contest&&JSON.stringify([p.objective.contest,p.objective.role])!==contest)continue;
+ for(const p of preparations){if(!contestOnly&&p.purpose==='contest')continue;if(contestOnly&&p.purpose!=='contest'||contest&&JSON.stringify([p.objective.contest,p.objective.role])!==contest)continue;
  target.insertAdjacentHTML('beforeend',`<article class="card"><h2>${esc(p.title)}</h2><p>${esc(preparationStatus(p.status))}</p><button type="button" data-action="preparation" data-preparation="${esc(p.id)}">Abrir preparação e respostas</button></article>`);count++;}
  return count;
 }
-async function openCourseQuestionnaire(root:HTMLElement,id:string){
- dispose?.();const c=await coursesClient(profileId!),guest=getCodeSession();const adapter=async(task:string,args:Record<string,any>)=>{const {formId,...rest}=args;const name=task.replace('form_','questionnaire_');const result=await c.api(name,{...rest,questionnaireId:formId,...(task==='form_submit'?{origin:guest?'study_session':'account_app'}:{})});if(task==='form_get'&&result.pendingSubmission)result.pendingSubmission={...result.pendingSubmission,formId:result.pendingSubmission.questionnaireId};return result;};dispose=await mountForm(root,id,adapter,()=>void show('studies'),true);
+async function openCourseQuestionnaire(root:HTMLElement,id:string,onExit=()=>void show('contests')){
+ subviewBack=onExit;
+ dispose?.();const c=await coursesClient(profileId!),guest=getCodeSession();const adapter=async(task:string,args:Record<string,any>)=>{const {formId,...rest}=args;const name=task.replace('form_','questionnaire_');const result=await c.api(name,{...rest,questionnaireId:formId,...(task==='form_submit'?{origin:guest?'study_session':'account_app'}:{})});if(task==='form_get'&&result.pendingSubmission)result.pendingSubmission={...result.pendingSubmission,formId:result.pendingSubmission.questionnaireId};return result;};dispose=await mountForm(root,id,adapter,onExit,true,back=>{subviewBack=back;});
 }
+
+async function openRepertoire(root:HTMLElement,onExit:()=>void){
+ if(!profileId){await show('contests');return;}
+ dispose?.();subviewBack=onExit;const c=await coursesClient(profileId);
+ dispose=await mountRepertoire(root,{profileId,api:c.api,onExit});
+}
+async function openPreparation(root:HTMLElement,id:string,onExit:()=>void){
+ dispose?.();subviewBack=onExit;const c=await coursesClient(profileId!);
+ const reopen=()=>void openPreparation(root,id,onExit).catch(e=>error(root,e));
+ dispose=await mountPreparation(root,{preparationId:id,profileId:profileId!,api:c.api,onExit,onBackChange:back=>{subviewBack=back;},onRepertoire:()=>void openRepertoire(root,reopen).catch(e=>error(root,e)),onQuestionnaire:qid=>void openCourseQuestionnaire(root,qid,reopen).catch(e=>error(root,e))});
+}
+
 async function renderCourses(target:HTMLElement,profile:string){
  const c=await coursesClient(profile),courses=await allPages(c.api,'course_list',{profileId:profile});let count=await renderPreparations(target,profile),group='';
- for(const course of courses.filter((c:any)=>c.active_revision).sort((a:any,b:any)=>(a.metadata.contest+a.metadata.role+a.title).localeCompare(b.metadata.contest+b.metadata.role+b.title))){const title=course.metadata.purpose==='personal_integration'?'Integração pessoal':course.metadata.contest+' — '+course.metadata.role;if(group!==title){target.insertAdjacentHTML('beforeend',`<h2>${esc(title)}</h2>`);group=title;}target.insertAdjacentHTML('beforeend',`<section class="course-editions" aria-label="${esc(course.title)}"><h2>${esc(course.title)}</h2>${await editionCards(c,course)}</section>`);count++;}
+ for(const course of courses.filter((c:any)=>c.active_revision&&c.metadata.purpose==='personal_integration').sort((a:any,b:any)=>(a.metadata.contest+a.metadata.role+a.title).localeCompare(b.metadata.contest+b.metadata.role+b.title))){const title=course.metadata.purpose==='personal_integration'?'Integração pessoal':course.metadata.contest+' — '+course.metadata.role;if(group!==title){target.insertAdjacentHTML('beforeend',`<h2>${esc(title)}</h2>`);group=title;}target.insertAdjacentHTML('beforeend',`<section class="course-editions" aria-label="${esc(course.title)}"><h2>${esc(course.title)}</h2>${await editionCards(c,course)}</section>`);count++;}
  let forms:any[];try{forms=await allPages(c.api,'questionnaire_list',{profileId:profile});}catch(e){if(!connectionUnavailable(e))throw e;target.insertAdjacentHTML('beforeend','<p>Conecte-se para conferir os questionários ainda não carregados neste dispositivo.</p>');forms=[];count++;}
- for(const form of forms.filter((f:any)=>f.published)){
+ for(const form of forms.filter((f:any)=>f.published&&!f.preparation_id&&!f.course_id)){
   try{const loaded=await c.api('questionnaire_get',{questionnaireId:form.id}),answered=loaded.submission?.formRevision===form.revision;target.insertAdjacentHTML('beforeend',`<article class="card study-card"><div><h3>${form.course_id?'Conhecimentos prévios':'Seu repertório'}</h3><p class="muted">${loaded.definition.questions.length} perguntas${answered?' · respostas enviadas':''}</p></div>${iconButton('edit',answered?'Consultar ou corrigir respostas':'Responder questionário','course-questionnaire',`data-form="${form.id}"`)}</article>`);}
   catch(e){if(!connectionUnavailable(e))throw e;target.insertAdjacentHTML('beforeend',`<article class="card"><h3>${form.course_id?'Conhecimentos prévios':'Seu repertório'}</h3><p>Este questionário ainda precisa ser carregado com conexão neste dispositivo.</p>${iconButton('edit','Carregar questionário com conexão','course-questionnaire',`data-form="${form.id}"`)}</article>`);}count++;
  }
@@ -139,20 +173,20 @@ async function openForm(root:HTMLElement,formId:string){
  if(profile.holderId!==accountId)throw Error('Esta preparação deve ser respondida pela conta titular do perfil. Entre na conta que recebeu o convite.');
  await requireAccount(accountId);if(!root.isConnected)return;
  const formClient=await client(profile.id,definition.projectId);await requireAccount(accountId);if(!root.isConnected)return;
- profileId=profile.id;activeClient=formClient;const close=await mountForm(root,formId,formClient.api,returnHome);if(!root.isConnected||session?.user.id!==accountId){close();return;}dispose=close;
+ profileId=profile.id;activeClient=formClient;const close=await mountForm(root,formId,formClient.api,returnHome,false,back=>{subviewBack=back;});if(!root.isConnected||session?.user.id!==accountId){close();return;}dispose=close;
 }
 async function home(root:HTMLElement,name='home'){
  const accountId=session!.user.id,profiles=(await allPages(api,'profile_list')).filter((p:any)=>p.holderId===accountId||!p.holderId&&p.creatorId===accountId);
  if(!profileId||!profiles.some((p:any)=>p.id===profileId))profileId=profiles[0]?.id||null;
  root.innerHTML=profiles.length>1?`<div class="field profile-choice"><label for="profile">Perfil</label><select id="profile">${profiles.map((p:any)=>`<option value="${p.id}" ${p.id===profileId?'selected':''}>${esc(p.fields.name||'Meu perfil')}</option>`).join('')}</select></div>`:'';
- root.querySelector('#profile')?.addEventListener('change',e=>{profileId=(e.target as HTMLSelectElement).value;selectedContest=null;void show(name==='contest'?'contests':name);});
+ root.querySelector('#profile')?.addEventListener('change',e=>{profileId=(e.target as HTMLSelectElement).value;selectedContest=null;selectedDiscipline=null;void show(['contest','discipline'].includes(name)?'contests':name);});
  await navigation(root,name);
 }
 async function studies(root:HTMLElement){
  const accountId=session!.user.id,profiles=(await allPages(api,'profile_list')).filter((p:any)=>p.holderId===accountId||!p.holderId&&p.creatorId===accountId);
  if(!profileId||!profiles.some((p:any)=>p.id===profileId))profileId=profiles[0]?.id||null;
- root.innerHTML=`<h1>Meus estudos</h1>${profiles.length>1?`<div class="field"><label for="profile">Perfil</label><select id="profile">${profiles.map((p:any)=>`<option value="${p.id}" ${p.id===profileId?'selected':''}>${esc(p.fields.name||'Meu perfil')}</option>`).join('')}</select></div>`:''}<div id="studies"></div>`;
- root.querySelector('#profile')?.addEventListener('change',e=>{profileId=(e.target as HTMLSelectElement).value;void show('studies');});
+ root.innerHTML=`<h1>Estudos anteriores e integração pessoal</h1>${profiles.length>1?`<div class="field"><label for="profile">Perfil</label><select id="profile">${profiles.map((p:any)=>`<option value="${p.id}" ${p.id===profileId?'selected':''}>${esc(p.fields.name||'Meu perfil')}</option>`).join('')}</select></div>`:''}<div id="studies"></div>`;
+ root.querySelector('#profile')?.addEventListener('change',e=>{profileId=(e.target as HTMLSelectElement).value;void show('legacy');});
  if(!profileId){root.querySelector('#studies')!.innerHTML=gettingStarted(true);return;}
  let count=await renderCourses(root.querySelector<HTMLElement>('#studies')!,profileId),projects:any[];
  try{projects=await allPages(api,'project_list');}catch(e){if(!connectionUnavailable(e))throw e;root.querySelector('#studies')!.insertAdjacentHTML('beforeend','<p>Conecte-se para conferir outros estudos ainda não carregados neste dispositivo.</p>');projects=[];count++;}
@@ -163,9 +197,9 @@ async function account(root:HTMLElement){
  const accountId=session?.user.id;
  root.innerHTML=`<div class="section-title"><h1>Conta</h1>${iconButton('theme-'+theme,'Tema: '+({system:'sistema',light:'claro',dark:'escuro'}[theme]||'sistema'),'theme')}</div>`;
  root.insertAdjacentHTML('beforeend','<p><a href="https://github.com/fabio-ara/Um/blob/main/docs/privacidade.md" target="_blank" rel="noopener">Privacidade e pedidos sobre dados</a></p>');
- if(getCodeSession()){root.insertAdjacentHTML('beforeend',`<div class="toolbar">${iconButton('study','Estudos e repertório','studies')}${iconButton('sign-out','Sair do acesso por código','code-logout')}</div>`);return;}
+ if(getCodeSession()){root.insertAdjacentHTML('beforeend',`<div class="toolbar">${iconButton('clipboard-list','Concursos','contests')}${iconButton('account','Meu repertório e privacidade','repertoire')}${iconButton('book-open','Estudos anteriores e integração pessoal','legacy')}${iconButton('sign-out','Sair do acesso por código','code-logout')}</div>`);return;}
  if(!session){dispose=mountAuth(root,'login',()=>void show('home'));return;}
- root.insertAdjacentHTML('beforeend',`<div class="toolbar">${iconButton('study','Estudos e repertório','studies')}${iconButton('graph','Acervo','explore')}</div>`);
+ root.insertAdjacentHTML('beforeend',`<div class="toolbar">${iconButton('clipboard-list','Concursos','contests')}${iconButton('account','Meu repertório e privacidade','repertoire')}${iconButton('book-open','Estudos anteriores e integração pessoal','legacy')}${iconButton('graph','Acervo','explore')}</div>`);
  root.insertAdjacentHTML('beforeend',`<p>${esc(session.user.email||'Conta autenticada')}</p><section class="card"><h2>Aceitar convite</h2><label class="field">Código do convite<input id="invite" autocomplete="off" value="${esc(new URLSearchParams(location.hash.slice(1)).get('invite')||'')}"></label><div class="submit-row">${iconButton('ready-state','Aceitar convite nesta conta','accept-invite')}</div></section><section class="card"><h2>Autorizações</h2><div id="grants"></div></section><div class="submit-row">${iconButton('sign-out','Sair e limpar dados locais da conta','logout')}</div>`);
  const transfers=await remote('transfer_list',{},accountId);const pending=transfers.items.filter((t:any)=>t.to_id===accountId&&t.status==='pending');if(pending.length){root.insertAdjacentHTML('beforeend',`<section class="card"><h2>Transferências de perfil</h2><p>Ao aceitar, você assume a administração do perfil existente. Cursos e histórico serão preservados; o administrador anterior perderá acesso.</p>${pending.map((t:any)=>`<p>${esc(t.profile_label)}</p><div class="submit-row"><button data-action="transfer-decline" data-transfer="${t.id}">Recusar</button><button data-action="transfer-accept" data-transfer="${t.id}">Aceitar transferência</button></div>`).join('')}</section>`);}
  root.insertAdjacentHTML('beforeend','<div id=first-access></div>');
@@ -212,13 +246,22 @@ app.addEventListener('click',async e=>{const button=(e.target as Element).closes
  if(action==='code-logout'){const guest=getCodeSession();clearCodeSession();dispose?.(true);dispose=undefined;for(const c of courseClients.values())c.close();courseClients.clear();if(guest)await clearAccount(guest.sessionId);await show('home');return;}
  if(action==='open-course'){dispose?.();screen='course';const c=await coursesClient(profileId!);activeCourseClient=c;dispose=await mountCourseWorkspace(root,{courseId:button.dataset.course!,editionId:button.dataset.edition,profileId:profileId!,api:c.api,store:c.store,onExit:returnToContest,onHome:returnHome,onAccount:()=>void show('account'),onSync:courseConnection});return;}
  if(action==='course-questionnaire'){await openCourseQuestionnaire(root,button.dataset.form!);return;}
- if(action==='repertoire'){dispose?.();const c=await coursesClient(profileId!);dispose=await mountRepertoire(root,{profileId:profileId!,api:c.api,onExit:()=>void show('studies')});return;}
- if(action==='preparation-request'){dispose?.();const c=await coursesClient(profileId!);dispose=await mountPreparationRequest(root,{profileId:profileId!,api:c.api,onExit:()=>void show('studies'),onCreated:id=>{void (async()=>{dispose?.();dispose=await mountPreparation(root,{preparationId:id,profileId:profileId!,api:c.api,onExit:()=>void show('studies'),onQuestionnaire:qid=>void openCourseQuestionnaire(root,qid)});})();}});return;}
- if(action==='preparation'){dispose?.();const c=await coursesClient(profileId!);dispose=await mountPreparation(root,{preparationId:button.dataset.preparation!,profileId:profileId!,api:c.api,onExit:()=>void show('studies'),onQuestionnaire:id=>void openCourseQuestionnaire(root,id)});return;}
+ if(action==='repertoire'){const origin=screen;await openRepertoire(root,()=>void show(origin));return;}
+ if(action==='preparation-request'){
+  const origin=screen,onExit=()=>void show(origin);dispose?.();subviewBack=onExit;const c=await coursesClient(profileId!);
+  const [contest,role]=selectedContest&&origin==='contest'?JSON.parse(selectedContest):['',''];
+  dispose=await mountPreparationRequest(root,{profileId:profileId!,api:c.api,onExit,context:{contest,role},purpose:origin==='legacy'?'personal_integration':'contest',onCreated:id=>{void(async()=>{
+   const p=(await c.api('preparation_get',{preparationId:id})).preparation;
+   if(p.purpose==='contest'){selectedContest=JSON.stringify([p.objective.contest??'',p.objective.role??'']);selectedDiscipline=p.objective.discipline??'';screen='discipline';}
+   await openPreparation(root,id,()=>void show(p.purpose==='contest'?'discipline':origin));
+  })().catch(e=>error(root,e));}});return;
+ }
+ if(action==='preparation'){const origin=screen;await openPreparation(root,button.dataset.preparation!,()=>void show(origin));return;}
  if(action==='transfer-accept'||action==='transfer-decline'){await remote('transfer_accept',{operationId:crypto.randomUUID(),transferId:button.dataset.transfer,accept:action==='transfer-accept'},accountId);await show('account');return;}
- if(action==='back'){await show(screen==='contest'?'contests':screen==='contests'?'home':screen==='course'?(selectedContest?'contest':'contests'):'home');return;}
- if(action==='contest'){selectedContest=button.dataset.group!;await show('contest');return;}
- if(['home','contests','studies','account','explore','recover'].includes(action!)){if(action==='home'||action==='explore')history.replaceState(null,'',location.pathname+location.search);await show(action!);}
+ if(action==='back'){if(subviewBack){subviewBack();return;}await show(screen==='discipline'?'contest':screen==='contest'?'contests':screen==='contests'?'home':screen==='course'?(selectedContest?'contest':'contests'):'home');return;}
+ if(action==='contest'){selectedContest=button.dataset.group!;selectedDiscipline=null;await show('contest');return;}
+ if(action==='discipline'){selectedDiscipline=button.dataset.discipline!;await show('discipline');return;}
+ if(['home','contests','studies','legacy','account','explore','recover'].includes(action!)){if(action==='home'||action==='explore')history.replaceState(null,'',location.pathname+location.search);await show(action!);}
  if(action==='copy-mcp'){await navigator.clipboard.writeText(mcpUrl);announce('Endereço do Um copiado.');}
  if(action==='create-self'){if(creatingProfile)return;creatingProfile=true;button.disabled=true;try{await createSelfProfile(accountId!);returnHome();}finally{creatingProfile=false;button.disabled=false;}}
  if(action==='theme'){theme=theme==='system'?'light':theme==='light'?'dark':'system';localStorage.setItem('um-theme',theme);setTheme();await show('account');}
@@ -226,7 +269,7 @@ app.addEventListener('click',async e=>{const button=(e.target as Element).closes
  if(action==='data-cleanup'){button.disabled=true;try{await cleanupData();await refreshDeletionStatus(root);}finally{button.disabled=false;}}
  if(action==='revoke'){await remote('account_grant_set',{operationId:crypto.randomUUID(),clientId:button.dataset.client,permission:'revoke'},accountId);await show('account');}
  if(action==='logout'){dispose?.(true);dispose=undefined;for(const c of courseClients.values())c.close();courseClients.clear();const accountId=session!.user.id;profileId=null;for(const c of clients.values())c.close();clients.clear();activeClient=null;const signedOut=await auth.signOut({scope:'local'});session=null;await accountCleanup;await clearAccount(accountId);await show('account');if(signedOut.error)announce('Dados locais removidos. A revogação da sessão no serviço ainda não foi confirmada.');}
- if(action==='sync'){const region=app.querySelector<HTMLElement>('#connection-status')!;if(region.hasChildNodes()){region.replaceChildren();button.setAttribute('aria-expanded','false');return;}if(activeClient)try{await activeClient.sync();}catch(e){announce((e as Error).message);}const operations=activeClient?await activeClient.store.operations():[];button.setAttribute('aria-expanded','true');region.innerHTML=`<section class="card" id="sync-status"><h2>Conexão e dados locais</h2><p>${navigator.onLine?'Conectado':'Sem conexão'}</p><p class="muted">${operations.filter(o=>o.state!=='confirmed').length} operações aguardam confirmação ou revisão.</p>${activeClient?iconButton('offline','Preparar este estudo para uso offline','prepare-offline'):''}${operations.filter(o=>o.state!=='confirmed').map(o=>`<p>${esc(o.state==='conflict'?'Confira a alteração antes de reenviar':o.state==='error'?'Não foi possível salvar':o.state==='pending'?'Enviando alteração':'Aguardando confirmação')} · ${esc(o.error||'Aguardando conexão')}</p>`).join('')}</section>`;}
+ if(action==='sync'){const syncClient=activeClient??activeCourseClient??(profileId?await coursesClient(profileId):null);const region=app.querySelector<HTMLElement>('#connection-status')!;if(region.hasChildNodes()){region.replaceChildren();button.setAttribute('aria-expanded','false');return;}if(syncClient)try{await syncClient.sync();}catch(e){announce((e as Error).message);}const operations=syncClient?await syncClient.store.operations():[];button.setAttribute('aria-expanded','true');region.innerHTML=`<section class="card" id="sync-status"><h2>Conexão e dados locais</h2><p>${navigator.onLine?'Conectado':'Sem conexão'}</p><p class="muted">${operations.filter(o=>o.state!=='confirmed').length} operações aguardam confirmação ou revisão.</p>${activeClient?iconButton('offline','Preparar este estudo para uso offline','prepare-offline'):''}${operations.filter(o=>o.state!=='confirmed'&&!o.retainedAfterReset).map(o=>`<p>${esc(o.state==='conflict'?'Confira a alteração antes de reenviar':o.state==='error'?'Não foi possível salvar':o.state==='pending'?'Enviando alteração':'Aguardando confirmação')} · ${esc(o.error||'Aguardando conexão')}</p>`).join('')}</section>`;if(syncClient){const recovery=document.createElement('div');region.append(recovery);await mountResetRecovery(recovery,syncClient.store);}}
  if(action==='prepare-offline'&&activeClient){button.disabled=true;try{const result=await activeClient.download();announce(result.downloaded?'Estudo preparado neste dispositivo.':'Os direitos registrados permitem apenas a consulta online deste estudo.');}finally{button.disabled=false;}}
  if(action==='form'){location.hash=new URLSearchParams({form:button.dataset.form!}).toString();}
  if(action==='reader'){const {mountReader}=await import('./reader-view.ts');dispose?.();activeClient=await client(profileId!,button.dataset.project!);const readerClient=activeClient;if(navigator.onLine)try{await readerClient.sync();}catch(e){if((e as any)?.status&&((e as any).status<500))throw e;announce('Sem confirmação do serviço. Abrindo o conteúdo disponível neste dispositivo.');}const options={projectId:button.dataset.project!,profileId:profileId!,api:readerClient.api,onExit:()=>void show('home'),onUpdate:async()=>{const result=await readerClient.update();dispose?.();dispose=await mountReader(root,options);announce(result.needsReview?`Estudo atualizado. ${result.needsReview} passagem(ns) precisam de conferência; citações anteriores preservadas.`:'Estudo atualizado; suas respostas, notas e abas foram preservadas.');}};dispose=await mountReader(root,options);}
@@ -236,7 +279,7 @@ auth.onAuthStateChange((event,next)=>{
  const previous=session?.user.id,changed=previous!==next?.user.id;session=next;if(next?.user.id&&getCodeSession()){const guest=getCodeSession()!;clearCodeSession();void clearAccount(guest.sessionId);}
  if(event==='PASSWORD_RECOVERY')recoveryPending=true;if(event==='SIGNED_OUT')recoveryPending=false;
  if(changed||event==='SIGNED_OUT'||event==='PASSWORD_RECOVERY'){
-  accountEpoch++;const epoch=accountEpoch;dispose?.(changed||event==='SIGNED_OUT');dispose=undefined;if(changed){for(const c of courseClients.values())c.close();courseClients.clear();}profileId=null;selectedContest=null;activeCourseClient=null;activeClient=null;for(const c of clients.values())c.close();clients.clear();
+  accountEpoch++;const epoch=accountEpoch;dispose?.(changed||event==='SIGNED_OUT');dispose=undefined;if(changed){for(const c of courseClients.values())c.close();courseClients.clear();}profileId=null;selectedContest=null;selectedDiscipline=null;subviewBack=null;activeCourseClient=null;activeClient=null;for(const c of clients.values())c.close();clients.clear();
   app.innerHTML='<main><p role="status">Conferindo a conta e os dados deste dispositivo…</p></main>';
   if(previous&&(changed||event==='SIGNED_OUT')){cleanupCursor.delete(previous);accountCleanup=accountCleanup.catch(()=>{}).then(()=>clearAccount(previous));}
   if(event!=='INITIAL_SESSION')setTimeout(()=>{void accountCleanup.then(()=>{if(epoch===accountEpoch)return show(initialScreen());}).catch(()=>{if(epoch===accountEpoch)app.innerHTML='<main><p role="alert">Não foi possível concluir a limpeza local. Reabra o aplicativo.</p></main>';});},0);
@@ -267,4 +310,4 @@ window.addEventListener('online',()=>{
  if(session)void cleanupData().catch(()=>{});
  for(const c of clients.values())void c.sync().catch(()=>{});
 });
-(window as any).UmAndroid={flush:()=>{window.dispatchEvent(new Event('um-flush'));},back:()=>{if(screen==='course'){app.querySelector<HTMLButtonElement>('[data-action=c-back]')?.click();return true;}if(screen!=='home'||activeClient){void show(screen==='contest'?'contests':'home');return true;}return false;}};
+(window as any).UmAndroid={flush:()=>{window.dispatchEvent(new Event('um-flush'));},back:()=>{if(subviewBack){subviewBack();return true;}if(screen==='course'){app.querySelector<HTMLButtonElement>('[data-action=c-back]')?.click();return true;}if(screen!=='home'||activeClient){void show(screen==='discipline'?'contest':screen==='contest'?'contests':screen==='contests'?'home':'home');return true;}return false;}};

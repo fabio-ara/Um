@@ -1,5 +1,9 @@
 # Estado atual
 
+**5 de dezembro de 2026 — revisão 0.6.0 em validação.** A nova hierarquia de concursos, o repertório por etapas e as referências individuais estão implementados e sendo conferidos. [Resultados e gates correntes](concursos-simplicidade-0.6.0.md). A publicação 0.5.3 descrita abaixo é o estado público anterior, não a identidade da candidata nova.
+
+## Publicação anterior — 2 de dezembro de 2026
+
 **Um 0.5.3 publicado na web, no backend e no Android — 2 de dezembro de 2026. Marco A concluído.**
 
 A fonte publicada é `1addf2d11a31e735ab7dbf4a3672d95cbe8ab39d`. Pages 46846331160 e CI 46846231676 concluídos; backend `um-api` v18, 34 migrações e MCP canônico com 127 tarefas. O APK público assinado foi baixado por HTTP, conferido e instalado no emulador Android 15. Consulte [artefatos e limites](consolidacao-0.5.0.md#5-identidade-publicada-modelos-e-limites).
@@ -65,7 +69,7 @@ O Um não garante memorização ou aprovação em concurso. Sua proposta é prep
 
 ## Estudos anteriores
 
-O aplicativo preserva caminhos e dados do leitor anterior, acessíveis pela Conta, como **Estudos e repertório** e **Acervo**, conforme os materiais e direitos existentes. Esses caminhos podem apresentar recursos e uma organização diferentes, como notas e apoios de estudos antigos.
+O aplicativo preserva caminhos e dados do leitor anterior, acessíveis pela Conta, como **Estudos anteriores e integração pessoal** e **Acervo**, conforme os materiais e direitos existentes. Esses caminhos podem apresentar recursos e uma organização diferentes, como notas e apoios de estudos antigos.
 
 A documentação antiga de base comum e complementos pessoais descreve esse contexto anterior. Ela não define o modelo atual de cursos de concursos, que são inteiramente personalizados por perfil. Demonstrações antigas não devem ser recriadas automaticamente na conta de quem começa a usar o Um.
 

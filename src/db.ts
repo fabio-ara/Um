@@ -18,7 +18,7 @@ export async function transaction<T>(identity: Identity, fn: (db: Transaction) =
   try {
     await db.query('begin');
     await db.query('set local role authenticated');
-    await db.query("select set_config('request.jwt.claims',$1,true),set_config('request.jwt.claim.sub',$2,true),set_config('statement_timeout','12000',true)", [JSON.stringify({...(identity.study?{study_session_id:identity.sessionId,study_hash:identity.study.hash}:{sub: identity.id, session_id: identity.sessionId, client_id: identity.clientId}),um_channel:identity.clientId?'mcp':identity.channel??'app'}),identity.study?'':identity.id]);
+    await db.query("select set_config('request.jwt.claims',$1,true),set_config('request.jwt.claim.sub',$2,true),set_config('statement_timeout','12000',true)", [JSON.stringify({...(identity.study?{study_session_id:identity.sessionId,study_hash:identity.study.hash}:{sub: identity.id, session_id: identity.sessionId, client_id: identity.clientId}),um_channel:identity.clientId?'mcp':identity.channel??'app',um_data_epochs:identity.dataEpochs}),identity.study?'':identity.id]);
     const valid = await db.query(identity.study?'select um.study_profile() as valid':'select um.session_valid() as valid');
     ensure(valid.rows[0]?.valid, 'UNAUTHENTICATED', 'Sessão revogada.', 401);
     if(identity.study)identity.study.profileId=valid.rows[0].valid;

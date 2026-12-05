@@ -11,8 +11,21 @@ test('preparação solicitada no Um existe antes do curso, sem respostas inventa
  const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Solicitação sintética'}})).result.profileId;
  const requested=await call('preparation_request',{operationId:uuid(),profileId,title:'Relacionar referências conhecidas',objective:{purpose:'personal_integration',goal:'Recuperar lembranças escolhidas antes de relacioná-las.'}});
  const p=(await call('preparation_get',{preparationId:requested.result.preparationId})).preparation;assert.equal(p.purpose,'personal_integration');assert.equal(p.objective.contest,undefined);assert.equal(p.course_id,null);
- assert.equal((await call('preparation_list',{profileId},'mcp')).items.length,1);assert.deepEqual((await call('memory_list',{profileId})).items,[]);assert.deepEqual((await call('preparation_context',{preparationId:p.id},'mcp')).items,[]);
+ assert.equal(p.author_allowed,false,'pedir um estudo não concede autorização de autoria');
+ assert.equal((await call('preparation_list',{profileId},'mcp')).items.length,0,'o pedido ainda não concede acesso ao autor pelo MCP');
+ assert.deepEqual((await call('memory_list',{profileId})).items,[]);
+ await call('preparation_authorize',{operationId:uuid(),preparationId:p.id,expectedRevision:1,authorAllowed:true,items:[],recipient:'chatgpt',understandsDisclosure:true});
+ assert.equal((await call('preparation_list',{profileId},'mcp')).items.length,1);assert.deepEqual((await call('preparation_context',{preparationId:p.id},'mcp')).items,[]);
  await assert.rejects(call('preparation_request',{operationId:uuid(),profileId,title:'Resposta alheia',objective:{purpose:'personal_integration',goal:'Objetivo sintético'}},'mcp'),(e:any)=>e.code==='FORBIDDEN');
+});
+
+test('pedido de disciplina dispensa título repetido e edital, conservando campos ainda desconhecidos',async()=>{
+ const owner=await ctx.account(),call=(name:any,args:any)=>execute(name,args,owner,'app') as Promise<any>;
+ const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Pedido sintético'}})).result.profileId;
+ const objective={purpose:'contest',contest:'Concurso sintético',role:'',discipline:'Informática',noticeUrl:'',goal:''};
+ const result=await call('preparation_request',{operationId:uuid(),profileId,objective});
+ const p=(await call('preparation_get',{preparationId:result.result.preparationId})).preparation;
+ assert.equal(p.title,'Informática');assert.equal(p.author_allowed,false);assert.equal(p.objective.role,'');assert.equal(p.objective.noticeUrl,'');assert.equal(p.course_id,null);
 });
 test('repertório privado, autorização por preparação e tombstone rejeitam reenvio antigo',async()=>{
  const owner=await ctx.account(),call=(task:any,args:any,channel:'app'|'mcp'='app')=>execute(task,args,owner,channel) as Promise<any>;

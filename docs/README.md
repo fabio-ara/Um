@@ -1,6 +1,6 @@
 # Documentação do Um
 
-Este guia descreve a consolidação **0.5 do Um**, disponível na web e no Android. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
+Este índice reúne os guias do Um. A revisão de simplicidade e personalização de **5/12/2026 está em validação**; a publicação anterior é a 0.5.3. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório da consolidação](consolidacao-0.5.0.md).
 
 
 ## Para começar
@@ -30,7 +30,7 @@ As referências abaixo são voltadas à manutenção ou ao registro das entregas
 - [Autoria do leitor anterior](autoria-mcp.md) e [demonstração antiga de Humanidades](demonstracao.md): caminhos preservados, distintos do curso integral atual.
 - [Evolução inicial de concursos](evolucao-concursos.md): registro histórico da preparação da versão 0.2.0.
 - [Relatório de aceite v3](aceite-v3/RELATORIO_FINAL_MODELO.md): evidências e avaliações da entrega então examinada.
-- [Relatório da consolidação 0.5](consolidacao-0.5.0.md): fechamento e evidências da entrega atual.
+- [Relatório da consolidação 0.5](consolidacao-0.5.0.md): fechamento e evidências históricas daquela entrega.
 - [Histórico das orientações pedagógicas](historico/pedagogia-20261129.md) e [estado registrado até 0.3.0](historico/estado-ate-0.3.0.md).
 - [Matriz de 94 critérios](aceite-consolidacao.md), [evidências por camada](evidencias-consolidacao.md) e [inventário de artefatos](artefatos-consolidacao.json).
 - [Versão publicada e canais de distribuição](../STATUS.md).

@@ -3,10 +3,11 @@ import {openOffline,type OfflineStore} from './offline.ts';
 import type {CoursePackage} from '../course-contracts.ts';
 import type {StudyApi} from './dom.ts';
 import {AppError} from '../errors.ts';
+import type {DataEpochs} from './data-epochs.ts';
 import {applyRetrieval,retrievalVariants,studyActivity} from '../course-retrieval.ts';
 type SyncResult={refreshed:Set<string>;invalidated:boolean};
 const reads=new Set(['course_list','course_context_get','course_get','course_source_get','course_study_get','course_attempts','questionnaire_list','questionnaire_get','preparation_list','preparation_get','repertoire_bank','memory_list','memory_epoch_get','discourse_settings_get','discourse_responses','group_list','group_get']);
-const writes=new Set(['course_study_event','questionnaire_draft','questionnaire_submit','memory_save','discourse_save']);
+const writes=new Set(['course_study_event','questionnaire_draft','questionnaire_submit','memory_save','memory_reference_confirm','discourse_save']);
 export async function courseClient(accountId:string,profileId:string,send:StudyApi){
  const store=await openOffline(accountId,profileId);let closed=false;
  const key=(task:string,args:Record<string,unknown>)=>'course-cache:'+task+':'+JSON.stringify(args);
@@ -31,19 +32,24 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
  let syncing:Promise<SyncResult>|null=null;
  async function withPendingMemory(task:string,result:any){
   if(task!=='memory_list')return result;
-  const pendingSaves=(await store.operations()).filter(o=>o.task==='memory_save'&&['local','pending','uncertain'].includes(o.state)&&o.arguments.profileId===profileId).map(o=>o.arguments);
-  return {...result,pendingSaves};
+  const pending=(await store.operations()).filter(o=>['local','pending','uncertain'].includes(o.state)&&o.arguments.profileId===profileId);
+  const pendingSaves=pending.filter(o=>o.task==='memory_save').map(o=>o.arguments),pendingReferenceSplits=pending.filter(o=>o.task==='memory_reference_confirm').map(o=>o.arguments);
+  return {...result,pendingSaves,pendingReferenceSplits};
  }
  async function sync():Promise<SyncResult>{if(closed||!navigator.onLine)return {refreshed:new Set(),invalidated:false};if(syncing)return syncing;syncing=(async()=>{
+   const epochs=await send('data_epoch_get',{}) as DataEpochs,priorEpochs=await store.record('data-epochs') as DataEpochs|null;
+   const reset=Number(epochs.profiles[profileId]??0)!==Number(priorEpochs?.profiles[profileId]??0);
+   if(reset){await store.applyReset(epochs);window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId,reason:'reset'}}));}
+   await store.putRecord('data-epochs',epochs);
    // Resolve lost local receipts before treating an epoch jump as a revocation.
    if(!await store.recoverMemoryReceipts(id=>send('operation_get',{operationId:id})))return {refreshed:new Set<string>(),invalidated:false};
    const current=await send('memory_epoch_get',{profileId}),previous=await store.record('memory-epoch');
-   let invalidated=false;
+   let invalidated=reset;
    if(previous!==current.epoch){await store.invalidateMemory(current.epoch);invalidated=true;if(previous!==null)window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId}}));}
    let committedEpoch=current.epoch;
    const observe=(receipt:any)=>{if(receipt?.status==='confirmed'&&typeof receipt.result?.epoch==='number')committedEpoch=Math.max(committedEpoch,receipt.result.epoch);return receipt;};
    const before=new Map((await store.operations()).filter(o=>o.task==='questionnaire_submit').map(o=>[o.id,o.state]));
-   await store.sync(async op=>observe(await send(op.task,op.arguments)),async id=>observe(await send('operation_get',{operationId:id})));
+   await store.sync(async op=>observe(await send(op.task,{...op.arguments,dataEpochs:op.arguments.dataEpochs??{account:0,profiles:{}}})),async id=>observe(await send('operation_get',{operationId:id})));
    if(committedEpoch>current.epoch){if(await store.record('memory-epoch')!==committedEpoch)await store.invalidateMemory(committedEpoch);invalidated=true;window.dispatchEvent(new CustomEvent('um-memory-invalidated',{detail:{profileId,reason:'local-memory-change'}}));}
    const refreshed=new Set<string>();
    if(!invalidated){
@@ -60,21 +66,25 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
   if(closed)throw Error('Perfil fechado.');
   const cacheKey=key(task,args);
   if(reads.has(task)){
-   try{if(!navigator.onLine)throw new AppError('OFFLINE','Sem conexão.',503);await sync();const result=await send(task,args);if(closed)throw Error('Perfil fechado.');
+   try{if(!navigator.onLine)throw new AppError('OFFLINE','Sem conexão.',503);await sync();const observedMemory=Number(await store.record('memory-epoch'));const result=await send(task,args);if(closed)throw Error('Perfil fechado.');
     if(task==='course_list'){const previous=await store.record(cacheKey) as any;if(previous?.items?.some((p:any)=>!result.items.some((c:any)=>c.id===p.id))){await store.discardCourseReads();}}
     const restricted=task==='course_get'&&result.package&&!result.package.offlineAllowed||task==='course_source_get'&&!result.rights?.offlineAllowed;
     if(restricted)await store.discardCourseReads();else{
-     await store.putRecord(cacheKey,result);
+     if(!await store.putRecordAtMemoryEpoch(cacheKey,result,observedMemory))throw new AppError('DATA_EPOCH_CHANGED','O contexto mudou durante a consulta. Reabra o estudo.',409);
      if(task==='course_get'&&result.package){
       const pkg=result.package as CoursePackage;
-      await store.putRecord(key('course_get',{courseId:pkg.courseId,publicationRevision:pkg.revision}),result);
-      if(pkg.editionId)await store.putRecord(key('course_get',{courseId:pkg.courseId,publicationRevision:pkg.revision,editionId:pkg.editionId}),result);
+      await store.putRecordAtMemoryEpoch(key('course_get',{courseId:pkg.courseId,publicationRevision:pkg.revision}),result,observedMemory);
+      if(pkg.editionId)await store.putRecordAtMemoryEpoch(key('course_get',{courseId:pkg.courseId,publicationRevision:pkg.revision,editionId:pkg.editionId}),result,observedMemory);
      }
     }
     return withPendingMemory(task,result);
    }catch(e){const status=(e as any).status;if([401,403,404].includes(status)){if(status===401)await store.clear();else await store.discardCourseReads();throw e;}if(status&&status<500)throw e;const cached=await store.record(cacheKey);if(cached)return withPendingMemory(task,cached);throw e;}
   }
   if(!writes.has(task))return send(task,args);
+  if(args.dataEpochs===undefined){
+   const epochs=await store.record('data-epochs')??(navigator.onLine?await send('data_epoch_get',{}):{account:0,profiles:{}});
+   args={...args,dataEpochs:epochs};
+  }
   if(['questionnaire_draft','questionnaire_submit'].includes(task)&&args.expectedEpoch===undefined)args={...args,expectedEpoch:Number(await store.record('memory-epoch')??0)};
   const op={id:args.operationId,accountId,profileId,task,arguments:args,state:'pending' as const,createdAt:new Date().toISOString()};
   const records:Record<string,unknown>={};let feedback:any;
@@ -94,12 +104,12 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
   }else if(task==='discourse_save'){
    const cached=await store.record(key('course_get',{courseId:args.courseId,publicationRevision:args.publicationRevision})) as any;
    if(cached?.package){const responseKey=key('discourse_responses',{courseId:args.courseId,editionId:cached.package.editionId}),previous=await store.record(responseKey) as any;records[responseKey]={items:[...(previous?.items??[]).filter((r:any)=>r.id!==args.responseId),{id:args.responseId,screen_id:args.screenId,activity_id:args.activityId,revision:args.expectedRevision+1,body:args.body,state:args.state,status:'pending',pending:true,evaluations:[]}]};}
-  }else if(task!=='memory_save'){
+  }else if(!['memory_save','memory_reference_confirm'].includes(task)){
    const formKey=key('questionnaire_get',{questionnaireId:args.questionnaireId}),cached=await store.record(formKey) as any;
    if(cached)records[formKey]={...cached,...(task==='questionnaire_draft'?{draft:{revision:args.expectedRevision+1,answers:args.answers}}:{pendingSubmission:args})};
   }
   await store.enqueue(op,records);
-  try{if(navigator.onLine){const synced=await sync();const receipt=await send('operation_get',{operationId:op.id});if(receipt){let invalidated=synced.invalidated;if(typeof receipt.result?.epoch==='number'&&await store.record('memory-epoch')!==receipt.result.epoch){await store.invalidateMemory(receipt.result.epoch);invalidated=true;}if(task==='questionnaire_submit'&&!invalidated&&!synced.refreshed.has(args.questionnaireId)){const result=await refreshQuestionnaire(args.questionnaireId,Number((await send('memory_epoch_get',{profileId})).epoch));if(result==='invalidated')invalidated=true;}return {...receipt,...(feedback?{feedback}:{})};}}}catch(e){if([401,403,404].includes((e as any).status)){if((e as any).status===401)await store.clear();else await store.discardCourseReads();throw e;}if((e as any).status&&((e as any).status<500))throw e;}
+  try{if(navigator.onLine){const synced=await sync();const observed=await store.record('data-epochs') as DataEpochs|null;if(Number(observed?.profiles[profileId]??0)!==Number(args.dataEpochs.profiles[profileId]??0))throw new AppError('DATA_EPOCH_CHANGED','Os dados foram reiniciados. Reabra o estudo; a alteração antiga foi descartada.',409);const receipt=await send('operation_get',{operationId:op.id});if(receipt){let invalidated=synced.invalidated;if(typeof receipt.result?.epoch==='number'&&await store.record('memory-epoch')!==receipt.result.epoch){await store.invalidateMemory(receipt.result.epoch);invalidated=true;}if(task==='questionnaire_submit'&&!invalidated&&!synced.refreshed.has(args.questionnaireId)){const result=await refreshQuestionnaire(args.questionnaireId,Number((await send('memory_epoch_get',{profileId})).epoch));if(result==='invalidated')invalidated=true;}return {...receipt,...(feedback?{feedback}:{})};}}}catch(e){if([401,403,404].includes((e as any).status)){if((e as any).status===401)await store.clear();else await store.discardCourseReads();throw e;}if((e as any).status&&((e as any).status<500))throw e;}
   const queued=(await store.operations()).find(o=>o.id===op.id);if(queued&&['conflict','error'].includes(queued.state))throw new AppError('CONFLICT',queued.error||'Confira a alteração pendente.',409);
   return {operationId:op.id,status:'pending',result:{draftRevision:args.expectedRevision+1},feedback};
  }

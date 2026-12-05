@@ -24,11 +24,13 @@ O perfil pode reunir experiências, interesses e referências familiares, além 
 
 Pessoas, lugares e episódios significativos podem servir de apoio às explicações, quando o estudante quiser compartilhá-los. Esse convite é opcional e pertence à preparação do perfil. A personalização deve modificar os pontos de partida, as relações explicadas e os exemplos quando isso for pertinente. Trocar os nomes de personagens de um curso genérico é insuficiente.
 
+O repertório é facultativo e pode ser respondido em pequenas etapas no Um. Autorizar uma referência exige uma escolha explícita para aquela preparação; guardar no aplicativo não equivale a enviar ao ChatGPT. Sem repertório, o curso conserva cobertura e rigor, usando exemplos claros sem alegar familiaridade.
+
 Veja [perfis e questionários](docs/perfis-questionarios.md).
 
 ## Como estudar
 
-Na entrada, escolha seu perfil e siga por **Concursos → concurso e cargo → disciplina**. Abrir um curso mostra seu índice. Um assunto retoma a posição registrada e abre em uma aba; assuntos e fontes podem permanecer abertos para consulta.
+Na entrada, escolha seu perfil e siga por **Início → Concursos → concurso e cargo → disciplina → edições**. A preparação e as perguntas ficam no contexto da disciplina. Abrir o cartão de uma edição pronta mostra seu índice. Um assunto retoma a posição registrada e abre em uma aba; assuntos e fontes podem permanecer abertos para consulta.
 
 Três registros ajudam a organizar o estudo e têm significados diferentes:
 

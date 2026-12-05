@@ -47,7 +47,7 @@
 .course-content{display:flow-root}
 .course-content h1{font-size:1.45rem;line-height:1.35;margin:0 0 1.1em}
 .course-reading-end{height:1px}
-.course-footer-controls{height:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;gap:2px;padding-block:8px;border-top:1px solid var(--border);background:var(--surface);font-variant-numeric:tabular-nums}
+.course-footer-controls{height:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;grid-template-rows:minmax(0,1fr) 1.12rem;align-items:center;gap:2px;padding-block:8px;border-top:1px solid var(--border);background:var(--surface);font-variant-numeric:tabular-nums}
 .course-position{height:100%;min-width:0;min-height:0;display:grid;place-items:center;text-align:center}
 .course-pager{display:flex;align-items:center;justify-content:space-between;gap:2px;width:100%;max-width:180px;min-width:0;margin-inline:auto}
 .course-pager input{width:3.5ch;min-width:36px;min-height:44px;flex-shrink:1;padding:4px 2px;border:1px solid var(--border);border-radius:6px;color:var(--text);background:var(--surface);text-align:center}

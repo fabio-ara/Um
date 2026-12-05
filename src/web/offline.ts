@@ -1,5 +1,6 @@
 import type { FileEntry, Manifest, QueuedOperation, Receipt } from "../contracts.ts";
 import { AppError } from "../errors.ts";
+import type {DataEpochs} from './data-epochs.ts';
 
 const DB_NAME = "um-offline-v1";
 const DB_VERSION = 1;
@@ -62,6 +63,8 @@ export interface OfflineStore {
   putRecordAtMemoryEpoch(id: string, value: unknown, epoch: number): Promise<boolean>;
   record(id: string): Promise<unknown | null>;
   clear(): Promise<void>;
+  applyReset(epochs:DataEpochs): Promise<void>;
+  discardRetained(id:string): Promise<void>;
   discardPreparedReads(): Promise<void>;
   discardCourseReads(): Promise<void>;
   invalidateMemory(epoch:number): Promise<void>;
@@ -184,6 +187,7 @@ function publicOperation(row: OperationRow): QueuedOperation {
     createdAt: row.createdAt,
   };
   if (typeof row.error === "string") operation.error = row.error;
+  if(row.retainedAfterReset)operation.retainedAfterReset=true;
   return operation;
 }
 
@@ -616,21 +620,25 @@ class OfflineStoreImpl implements OfflineStore {
   /** A receipt can explain a local epoch transition. Only independent, never
    * sent bank answers may follow it; dependent/uncertain payloads stay guarded. */
   private acceptMemoryReceipt(row:OperationRow,receipt:Receipt):Promise<void>{
-    const result=receipt.result as {profileId?:string;itemId?:string;epoch?:number};
+    const result=receipt.result as {profileId?:string;itemId?:string;parentId?:string;epoch?:number};
     const before=Number(row.arguments.expectedEpoch),after=result?.epoch;
-    if(row.task!=='memory_save'||row.receiptOnly||!isConfirmedReceipt(receipt,row.id)||result?.profileId!==this.profileId||result.itemId!==row.arguments.itemId||!Number.isSafeInteger(before)||typeof after!=='number'||!Number.isSafeInteger(after)||after<=before)return Promise.resolve();
+    const matches=row.task==='memory_save'?result.itemId===row.arguments.itemId:row.task==='memory_reference_confirm'&&result.parentId===row.arguments.parentId;
+    if(!matches||row.receiptOnly||!isConfirmedReceipt(receipt,row.id)||result?.profileId!==this.profileId||!Number.isSafeInteger(before)||typeof after!=='number'||!Number.isSafeInteger(after)||after<=before)return Promise.resolve();
     return this.transaction([...STORES],'readwrite',tx=>{
       const records=tx.objectStore('records'),read=records.get(this.recordKey('memory-epoch'));
       read.onsuccess=()=>{
         if(read.result?.value!==before)return; // An unexplained/remote change is never rebased.
+        const generation=records.get(this.recordKey('data-epochs'));
+        generation.onsuccess=()=>{if(generation.result)records.put(generation.result);};
         for(const name of ['records','packages','heads'] as const)tx.objectStore(name).delete(rangeForPrefix(this.prefix));
         records.put({key:this.recordKey('memory-epoch'),value:after});
         const cursor=tx.objectStore('operations').openCursor(rangeForPrefix(this.prefix));
         cursor.onsuccess=()=>{const c=cursor.result;if(!c)return;const next=c.value as OperationRow;
+          if(next.retainedAfterReset){c.continue();return;}
           if(next.id===row.id)c.update({...next,state:'confirmed',arguments:{operationId:next.id},receiptOnly:true,claimToken:undefined,claimedAt:undefined,error:undefined});
-          else if(next.task==='memory_save'&&['local','pending'].includes(next.state)&&!next.claimToken&&!next.receiptOnly&&next.arguments.expectedEpoch===before&&next.arguments.itemId!==row.arguments.itemId&&/^QFP-(0[0-9]|1[0-2])$/.test(String(next.arguments.questionKey))){
+          else if(row.task==='memory_save'&&next.task==='memory_save'&&['local','pending'].includes(next.state)&&!next.claimToken&&!next.receiptOnly&&next.arguments.expectedEpoch===before&&next.arguments.itemId!==row.arguments.itemId&&/^QFP-(0[0-9]|1[0-2])$/.test(String(next.arguments.questionKey))){
             c.update({...next,arguments:{...next.arguments,expectedEpoch:after}});
-          }else if(['memory_save','questionnaire_draft','questionnaire_submit','discourse_save','form_draft','form_submit'].includes(next.task)&&Number(next.arguments.expectedEpoch??-1)<after){
+          }else if(['memory_save','memory_reference_confirm','questionnaire_draft','questionnaire_submit','discourse_save','form_draft','form_submit'].includes(next.task)&&Number(next.arguments.expectedEpoch??-1)<after){
             c.update({...next,arguments:{operationId:next.id},state:next.state==='confirmed'?'confirmed':isTerminal(next.state)?'conflict':'uncertain',receiptOnly:true,error:next.state==='confirmed'?undefined:'Uma referência ou autorização mudou. Confira sua resposta antes de reenviar.',claimToken:undefined,claimedAt:undefined});
           }c.continue();
         };
@@ -643,7 +651,7 @@ class OfflineStoreImpl implements OfflineStore {
     return withLock(this.prefix,async()=>{
       const rows=((await this.getAll('operations')) as unknown as OperationRow[]).sort(operationOrder);
       for(const row of rows){
-        if(isTerminal(row.state)||row.task!=='memory_save'||row.receiptOnly)continue;
+        if(isTerminal(row.state)||!['memory_save','memory_reference_confirm'].includes(row.task)||row.receiptOnly)continue;
         if(row.state==='uncertain'||row.claimToken){
           const receipt=await recover(row.id);
           if(receipt&&isConfirmedReceipt(receipt,row.id))await this.acceptMemoryReceipt(row,receipt);
@@ -768,6 +776,32 @@ class OfflineStoreImpl implements OfflineStore {
     );
   };
 
+  /** Retire pre-cutoff copies; hold later local intentions without rebasing or
+   * sending them. Client time is a retention hint, never write authorization. */
+  applyReset=async(epochs:DataEpochs):Promise<void>=>{
+    this.assertOpen();const cutoff=Date.parse(epochs.resetCutoffs?.[this.profileId]??'');
+    await withLock(this.prefix,()=>this.transaction([...STORES],'readwrite',tx=>{
+      const records=tx.objectStore('records'),read=records.get(this.recordKey('data-epochs'));
+      read.onsuccess=()=>{
+        if(Number(read.result?.value?.profiles?.[this.profileId]??0)>Number(epochs.profiles[this.profileId]??0))return;
+        for(const name of ['records','packages','heads'] as const)tx.objectStore(name).delete(rangeForPrefix(this.prefix));
+        records.put({key:this.recordKey('data-epochs'),value:epochs});
+        const cursor=tx.objectStore('operations').openCursor(rangeForPrefix(this.prefix));
+        cursor.onsuccess=()=>{const c=cursor.result;if(!c)return;const row=c.value as OperationRow;
+          const afterCutoff=!Number.isFinite(cutoff)||!Number.isFinite(Date.parse(row.createdAt))||Date.parse(row.createdAt)>cutoff;
+          if(row.state!=='confirmed'&&afterCutoff&&Object.keys(row.arguments).length>1)c.update({...row,state:'conflict',retainedAfterReset:true,claimToken:undefined,claimedAt:undefined,error:'Rascunho posterior ao corte preservado somente neste aparelho. Confira antes de copiar para uma resposta nova.'});
+          else c.delete();c.continue();
+        };
+      };
+    }));
+  };
+  discardRetained=async(id:string):Promise<void>=>{
+    await withLock(this.prefix,()=>this.transaction(['operations'],'readwrite',tx=>{
+      const store=tx.objectStore('operations'),read=store.get(this.operationKey(id));
+      read.onsuccess=()=>{if(read.result?.retainedAfterReset)store.delete(this.operationKey(id));};
+    }));
+  };
+
   /** Only explicitly installed packages may retain prepared textual bodies.
    * This also removes read caches written by earlier client versions. */
   discardPreparedReads = async (): Promise<void> => {
@@ -795,11 +829,16 @@ class OfflineStoreImpl implements OfflineStore {
       prior.onsuccess=()=>{
       // A delayed epoch check from another tab cannot undo a newer revocation.
       if(Number(prior.result?.value??-1)>epoch)return;
+      // This is a minimal anti-replay marker, not personal context. Retain it
+      // when consent changes; only a full scoped reset/logout clears it.
+      const generation=tx.objectStore('records').get(this.recordKey('data-epochs'));
+      generation.onsuccess=()=>{if(generation.result)tx.objectStore('records').put(generation.result);};
       for(const name of ['records','packages','heads'] as const)tx.objectStore(name).delete(rangeForPrefix(this.prefix));
       tx.objectStore('records').put({key:this.recordKey('memory-epoch'),value:epoch});
       const cursor=tx.objectStore('operations').openCursor(rangeForPrefix(this.prefix));
       cursor.onsuccess=()=>{const c=cursor.result;if(!c)return;const row=c.value as OperationRow;
-        if(['memory_save','questionnaire_draft','questionnaire_submit','discourse_save','form_draft','form_submit'].includes(row.task)&&Number(row.arguments.expectedEpoch??-1)<epoch){
+        if(row.retainedAfterReset){c.continue();return;}
+        if(['memory_save','memory_reference_confirm','questionnaire_draft','questionnaire_submit','discourse_save','form_draft','form_submit'].includes(row.task)&&Number(row.arguments.expectedEpoch??-1)<epoch){
           c.update({...row,arguments:{operationId:row.id},state:row.state==='confirmed'?'confirmed':isTerminal(row.state)?'conflict':'uncertain',receiptOnly:true,error:row.state==='confirmed'?undefined:'Uma referência ou autorização mudou. A cópia antiga foi retirada; confira o recibo antes de responder novamente.',claimToken:undefined,claimedAt:undefined});
         }c.continue();
       };

@@ -40,5 +40,8 @@ export async function validateCurriculum(db:Transaction,plan:CoursePlan,metadata
  for(const field of ['contest','role','discipline','notice','noticeVersion'])ensure(row.objective[field]===metadata[field],'CURRICULUM','O objetivo e a versão do edital não correspondem à estrutura curricular.');
  const canonical=row.blocks as z.infer<typeof blockSchema>[];
  ensure(scope==='focused'||plan.learningBlocks!.length===canonical.length,'CURRICULUM','O curso completo deve desenvolver todos os blocos curriculares.');
- for(const block of plan.learningBlocks!){const source=canonical.find(b=>b.id===block.id);ensure(source&&source.topicId===block.topicId&&contentHash(source.knowledgeIds)===contentHash(block.knowledgeIds)&&contentHash(source.prerequisiteBlockIds)===contentHash(block.prerequisiteBlockIds),'CURRICULUM','Identidade ou pré-requisitos do bloco não correspondem à versão curricular.');}
+ // Membership defines knowledge and prerequisite identity. Their array order
+ // is not the learner's screen sequence and may differ between authors.
+ const sameMembers=(a:string[],b:string[])=>a.length===b.length&&new Set(a).size===a.length&&new Set(b).size===b.length&&a.every(id=>b.includes(id));
+ for(const block of plan.learningBlocks!){const source=canonical.find(b=>b.id===block.id);ensure(source&&source.topicId===block.topicId&&sameMembers(source.knowledgeIds,block.knowledgeIds)&&sameMembers(source.prerequisiteBlockIds,block.prerequisiteBlockIds),'CURRICULUM','Identidade ou pré-requisitos do bloco não correspondem à versão curricular.');}
 }

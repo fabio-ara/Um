@@ -10,6 +10,7 @@ const ctx=await localContext();after(ctx.close);
 test('prompts persistidos têm o texto exato e hash dos bytes; snapshot inconsistente impede produção',async()=>{
  const f=await courseFixture(await ctx.account()),current=(await f.call('course_prompt_get',{})).current;
  for(const kind of ['pedagogical','editorial'] as const){assert.equal(current[kind].text,defaultCoursePrompts[kind]);assert.equal(current[kind].templateRevision,coursePromptTemplateRevision);assert.equal(current[kind].hash,promptHash(current[kind].text));}
+ for(const kind of ['pedagogical','editorial'] as const){const previous=(await ctx.admin.query('select body from um.course_prompt_templates where kind=$1 and revision=7',[kind])).rows[0].body;assert.ok(current[kind].text.startsWith(previous),'o desenvolvimento maduro da versão 7 continua inteiro');}
  for(let offset=0;offset<coursePromptTemplateRevision;offset++){const history=(await f.call('course_prompt_get',{kind:'editorial',offset,limit:1})).templateHistory;assert.equal(history.length,1);assert.equal(history[0].kind,'editorial');assert.equal(history[0].revision,coursePromptTemplateRevision-offset);assert.equal(history[0].sha256,promptHash(history[0].body));}
 
  assert.equal((await ctx.admin.query("select count(*)::int n from um.course_prompt_templates where sha256<>encode(sha256(convert_to(body,'UTF8')),'hex')")).rows[0].n,0);

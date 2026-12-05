@@ -2,7 +2,7 @@ import {effectiveAnswers,visibleQuestions,validateSubmission} from '../forms.ts'
 import type {FormDefinition,Answers} from '../contracts.ts';
 import {escapeHtml as esc,iconButton,announce,type StudyApi} from './dom.ts';
 
-export async function mountForm(root:HTMLElement,formId:string,api:StudyApi,onExit:()=>void,personalCourse=false){
+export async function mountForm(root:HTMLElement,formId:string,api:StudyApi,onExit:()=>void,personalCourse=false,onBackChange?:(back:()=>void)=>void){
  const loaded=await api('form_get',{formId}),form=loaded.definition as FormDefinition;
  if(!loaded.published)throw Error('Esta preparação ainda não foi disponibilizada.');
  let pending=loaded.pendingSubmission as Record<string,any>|null;
@@ -23,9 +23,14 @@ export async function mountForm(root:HTMLElement,formId:string,api:StudyApi,onEx
   if(focus)questions.focus();else if(active)questions.querySelector<HTMLElement>(`[data-question="${CSS.escape(active)}"]`)?.focus();
  }
  async function save(){
-  if(!dirty||disposed||pending)return;const snapshot=structuredClone(answers);dirty=false;const op=crypto.randomUUID();
+  if(!dirty||disposed||pending){await chain;return;}const snapshot=structuredClone(answers);dirty=false;const op=crypto.randomUUID();
   chain=chain.then(async()=>{try{status.textContent='Salvando…';const r=await api('form_draft',{operationId:op,formId,formRevision:form.revision,expectedRevision:draftRevision,answers:snapshot});draftRevision=r.result.draftRevision;status.textContent=r.status==='confirmed'?'Rascunho salvo.':'Rascunho neste dispositivo; envio pendente.';}catch(e){dirty=true;status.textContent=(e as Error).message;status.classList.add('error');}});await chain;
  }
+ async function leave(){
+  if(navigating||submitting||disposed)return;navigating=true;
+  try{await save();if(!disposed&&!dirty)onExit();}finally{navigating=false;}
+ }
+ onBackChange?.(()=>void leave());
  function changed(event:Event){
   const input=event.target as HTMLInputElement|HTMLTextAreaElement,q=form.questions.find(q=>q.id===input.dataset.question);if(!q||submitting||confirmed||pending)return;
   if(q.type==='multiple_choice')answers[q.id]=[...questions.querySelectorAll<HTMLInputElement>(`input[data-question="${CSS.escape(q.id)}"]:checked`)].map(e=>e.value);else answers[q.id]=input.value;
@@ -37,8 +42,10 @@ export async function mountForm(root:HTMLElement,formId:string,api:StudyApi,onEx
  root.querySelector('form')!.addEventListener('submit',e=>e.preventDefault(),{signal});
  root.addEventListener('click',async e=>{
   const action=(e.target as Element).closest<HTMLElement>('[data-action]')?.dataset.action;if(!action)return;
-  if(action==='save'){await save();announce(status.textContent||'');}
-  if(action==='back'){await save();onExit();}
+  if(!['save','back','edit-answers','previous','next','submit'].includes(action))return;
+  e.stopPropagation();
+  if(action==='save'){await save();if(!status.textContent)status.textContent=loaded.draft?'Rascunho salvo.':'Nenhuma alteração para salvar.';announce(status.textContent);}
+  if(action==='back')await leave();
   if(action==='edit-answers'&&confirmed&&!submitting){confirmed=false;submitting=false;step=0;status.textContent='Revise as respostas e envie novamente para confirmar a correção.';draw(true);}
   if((action==='previous'||action==='next')&&!submitting&&!confirmed&&!pending&&!navigating){
    const visible=visibleQuestions(form,answers),q=visible[step],answer=answers[q.id];
