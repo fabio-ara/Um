@@ -22,7 +22,7 @@ export async function mountPreparation(root:HTMLElement,options:{preparationId:s
  root.addEventListener('change',event=>{
   const input=event.target as HTMLInputElement;
   if(input.dataset.reference){if(input.checked)selected.set(input.dataset.reference,available.find(i=>i.id===input.dataset.reference).revision);else selected.delete(input.dataset.reference);}
-  if(input.dataset.permission==='author'){authorAllowed=input.checked;if(!authorAllowed){discourseAllowed=false;studyEvidenceAllowed=false;selected.clear();}permissions();}
+  if(input.dataset.permission==='author'){authorAllowed=input.checked;if(!authorAllowed){discourseAllowed=false;studyEvidenceAllowed=false;selected.clear();}permissions();root.querySelector<HTMLInputElement>('[data-permission=author]')?.focus();}
   if(input.dataset.permission==='discourse')discourseAllowed=input.checked;
   if(input.dataset.permission==='evidence')studyEvidenceAllowed=input.checked;
  },{signal:controller.signal});

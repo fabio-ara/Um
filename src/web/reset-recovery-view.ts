@@ -1,6 +1,6 @@
 import type {QueuedOperation} from '../contracts.ts';
 import type {OfflineStore} from './offline.ts';
-import {escapeHtml as esc,iconButton,announce} from './dom.ts';
+import {escapeHtml as esc,iconButton,announce,confirmRemoval} from './dom.ts';
 import {memoryLabel,memoryValue} from './memory-display.ts';
 
 function readable(value:unknown):string{
@@ -35,7 +35,7 @@ export async function mountResetRecovery(root:HTMLElement,store:OfflineStore){
   if(action==='reset-previous'||action==='reset-next'){page+=action==='reset-next'?1:-1;await render();return;}
   const op=(await store.operations()).find(o=>o.id===el.dataset.resetId&&o.retainedAfterReset);if(!op)return;
   if(action==='reset-copy')try{await navigator.clipboard.writeText(description(op).text);announce('Rascunho copiado. Confira onde deseja utilizá-lo.');}catch{announce('Não foi possível copiar automaticamente. O texto continua disponível para selecionar.');}
-  if(action==='reset-discard'&&confirm('Excluir somente esta cópia local? Ela não será enviada ao servidor.')){await store.discardRetained(op.id);await render();}
+  if(action==='reset-discard'&&await confirmRemoval('Excluir somente esta cópia local? Ela não será enviada ao servidor.',el)){await store.discardRetained(op.id);await render();}
  };
  await render();
 }

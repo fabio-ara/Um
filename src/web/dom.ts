@@ -4,3 +4,16 @@ export function iconButton(name:string,label:string,action:string,extra=''){retu
 export function renderBody(text:string){return text.split(/\n\s*\n/).map(p=>`<p dir="auto">${escapeHtml(p).replaceAll('\n','<br>')}</p>`).join('');}
 export function announce(text:string){const live=document.getElementById('live');if(live)live.textContent=text;}
 export type StudyApi=(task:string,args:Record<string,unknown>)=>Promise<any>;
+/** A real HTML dialog also works in the release Android WebView, which does
+ * not install a native JavaScript-confirm handler. No mutation precedes consent. */
+export function confirmRemoval(message:string,trigger:HTMLElement,signal?:AbortSignal):Promise<boolean>{
+ if(signal?.aborted)return Promise.resolve(false);
+ const dialog=document.createElement('dialog'),title='confirm-'+crypto.randomUUID();
+ dialog.className='removal-confirmation';dialog.setAttribute('aria-labelledby',title);
+ dialog.innerHTML=`<h2 id="${title}">Confirmar exclusão</h2><p>${escapeHtml(message)}</p><form method="dialog"><button value="cancel" autofocus>Cancelar</button><button value="remove">Excluir definitivamente</button></form>`;
+ return new Promise(resolve=>{
+  const abort=()=>dialog.close('cancel');
+  dialog.addEventListener('close',()=>{const accepted=dialog.returnValue==='remove';signal?.removeEventListener('abort',abort);dialog.remove();if(trigger.isConnected)trigger.focus();resolve(accepted);},{once:true});
+  signal?.addEventListener('abort',abort,{once:true});document.body.append(dialog);dialog.showModal();
+ });
+}
