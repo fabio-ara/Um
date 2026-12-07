@@ -37,3 +37,9 @@ As referências abaixo são voltadas à manutenção ou ao registro das entregas
 - [Versão publicada e canais de distribuição](../STATUS.md).
 
 Os registros históricos conservam suas datas e seus limites. Uma prova antiga de funcionamento não demonstra, por si só, a qualidade de um curso novo.
+
+## Evolução do repertório em validação — 7/12/2026
+
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da implementação em validação. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.
+
+O [relatório da candidata 0.7.0](repertorio-guiado-0.7.0.md) e a [matriz focal](repertorio-guiado-aceite.md) registram o que foi testado localmente e por que a publicação ainda está bloqueada.

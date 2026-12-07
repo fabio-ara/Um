@@ -78,3 +78,7 @@ O aplicativo preserva caminhos e dados do leitor anterior, acessíveis pela Cont
 A documentação antiga de base comum e complementos pessoais descreve esse contexto anterior. Ela não define o modelo atual de cursos de concursos, que são inteiramente personalizados por perfil. Demonstrações antigas não devem ser recriadas automaticamente na conta de quem começa a usar o Um.
 
 [Manual](manual.md) · [Primeiros passos](primeiros-passos.md) · [Mapa da documentação](README.md) · [Relatório da consolidação](consolidacao-0.5.0.md) · [Versão e canais publicados](../STATUS.md)
+
+## Evolução do repertório em validação — 7/12/2026
+
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da implementação em validação. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.

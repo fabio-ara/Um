@@ -6,7 +6,7 @@ import {courseFixture} from './course-fixture.ts';
 import {execute} from '../src/service.ts';
 import {profileBank} from '../src/profile-bank.ts';
 
-test('F02: duas pessoas escolhem temas distintos, retomam respostas curtas e longas e conservam a versão do banco',async({browser})=>{
+test('F02: duas pessoas conservam temas históricos, respostas curtas e longas sem reinterpretar cartões',async({browser})=>{
  const ctx=await localContext({closePool:false}),owner=await ctx.account();
  const call=(name:any,args:any)=>execute(name,args,owner) as Promise<any>;
  const contexts=[];
@@ -19,9 +19,11 @@ test('F02: duas pessoas escolhem temas distintos, retomam respostas curtas e lon
    const context=await browser.newContext();contexts.push(context);const page=await context.newPage();
    await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();
    await openStudies(page);await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
-   const themes=page.locator('#q-QFP-00');await expect(themes.locator('input:checked')).toHaveCount(0);
-   await themes.getByRole('checkbox',{name:sample.theme,exact:true}).check();await themes.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(themes).toHaveCount(0);
-   const question=page.locator('#q-'+sample.key);await question.getByRole('textbox').fill(sample.value);await question.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(question).toHaveCount(0);
+   const themeId=profileBank.themes.find(t=>t.label===sample.theme)!.id;
+   for(const [key,value] of [['QFP-00',[themeId]],[sample.key,sample.value]] as const)await ctx.admin.query(`insert into um.memory_items(profile_id,question_key,bank_version,kind,semantic_state,value,provenance) values($1,$2,$3,'repertoire','answered',$4,$5)`,[profileId,key,profileBank.version,JSON.stringify(value),JSON.stringify({origin:'synthetic_fixture',questionId:key})]);
+   await expect(page.locator('.guided-themes')).toBeVisible();await expect(page.locator('#q-QFP-00')).toHaveCount(0);
+   await page.getByRole('button',{name:sample.theme,exact:true}).click();await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();await expect(page.locator('.guided-themes')).toBeVisible();
+   const themes=page.locator('#q-QFP-00'),question=page.locator('#q-'+sample.key);
    await exitRepertoire(page);await page.reload();await expect(page.locator('.study-areas')).toBeVisible();
    await openStudies(page);await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
    await editRepertoire(page,sample.key);await expect(question.getByRole('textbox')).toHaveValue(sample.value);await editRepertoire(page,'QFP-00');await expect(themes.locator('input:checked')).toHaveCount(1);await expect(themes.getByRole('checkbox',{name:sample.theme,exact:true})).toBeChecked();
@@ -45,11 +47,8 @@ test('F05: três temas permanecem independentes após estudo e correção direta
   await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();
   await openStudies(page);
   await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
-  const themes=page.locator('#q-QFP-00');
-  for(const name of ['Cozinha e comida','Música','Livros e histórias'])await themes.getByRole('checkbox',{name,exact:true}).check();
-  await themes.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(themes).toHaveCount(0);
   const values=['Preparo arroz: lembro a sequência de etapas.','Reconheço o título da música fictícia Aurora.','Lembro uma história fictícia sobre uma biblioteca.'];
-  for(let i=0;i<3;i++){const question=page.locator('#q-QFP-0'+(i+1));await question.getByRole('textbox').fill(values[i]);await question.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(question).toHaveCount(0);}
+  for(let i=0;i<3;i++)await f.call('memory_save',{operationId:uuid(),profileId:f.profileId,itemId:uuid(),expectedRevision:0,expectedEpoch:(await f.call('memory_epoch_get',{profileId:f.profileId})).epoch,questionKey:'QFP-0'+(i+1),kind:'repertoire',state:'answered',value:values[i]});
   const prior=(await f.call('memory_list',{profileId:f.profileId})).items;
   await exitRepertoire(page);
   await page.getByRole('button',{name:'Início',exact:true}).click();await page.getByRole('button',{name:'Concursos',exact:true}).click();await page.getByRole('button',{name:/Concurso sintético/}).click();await page.locator('[data-action=discipline]').click();await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();

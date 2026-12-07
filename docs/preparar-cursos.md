@@ -88,3 +88,7 @@ Pedidos úteis:
 - “Retome a preparação salva, confira o que falta e releia a edição inteira antes de publicar.”
 
 Para os critérios de escrita, consulte a [pedagogia do Um](pedagogia-compreensao.md). Para o repertório e os questionários, consulte [perfis e questionários](perfis-questionarios.md). Para os limites das alegações, veja a [revisão de literatura](revisao-de-literatura.md), as [referências](referencias.md) e o [relatório da consolidação](consolidacao-0.5.0.md).
+
+## Evolução do repertório em validação — 7/12/2026
+
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da implementação em validação. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.

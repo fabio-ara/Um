@@ -24,6 +24,7 @@ export async function openStudies(page:Page){
 // remain reachable through history; tests do not mount hidden forms directly.
 export async function repertoireHistory(page:Page){
  await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
+ if(await page.locator('.guided-repertoire').isVisible()){await page.getByRole('button',{name:'Respostas anteriores e privacidade',exact:true}).click();await expect(page.getByRole('heading',{name:'Minhas respostas',exact:true})).toBeVisible();}
  const section=page.locator('.repertoire-view'),details=section.locator('details').filter({has:page.getByText('Consultar respostas e controlar o uso',{exact:true})});
  if(!await details.evaluate(e=>e.hasAttribute('open')))await details.locator('summary').click();
  await page.getByRole('button',{name:'Consultar minhas respostas',exact:true}).click();
@@ -33,4 +34,11 @@ export async function editRepertoire(page:Page,key:string){
  const q=page.locator('[id="q-'+key+'"]');if(await q.isVisible())return q;
  await repertoireHistory(page);await page.locator('[data-action=edit-record][data-question="'+key+'"]').click();await expect(q).toBeVisible();return q;
 }
-export async function exitRepertoire(page:Page){await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();}
+export async function exitRepertoire(page:Page){
+ for(let n=0;n<4&&await page.locator('.repertoire-view').isVisible();n++){
+  const before=await page.locator('main').innerText();
+  await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();
+  await expect.poll(()=>page.locator('main').innerText()).not.toBe(before);
+ }
+ await expect(page.locator('.repertoire-view')).toHaveCount(0);
+}

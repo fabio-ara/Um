@@ -1,6 +1,6 @@
 # Bibliografia canônica do Um
 
-Atualizada em 1º de dezembro de 2026. Consulte também a [revisão de literatura](revisao-de-literatura.md), a [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) e o [arquivo BibTeX](referencias.bib).
+Atualizada em 7 de dezembro de 2026; inventário da consolidação de 1º/12 preservado. Consulte também a [revisão de literatura](revisao-de-literatura.md), a [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) e o [arquivo BibTeX](referencias.bib).
 
 A pesquisa reúne o inventário da consolidação Um 2.1.0 e uma seleção pertinente da fundamentação pública do [AraLearn](https://github.com/fabio-ara/AraLearn/tree/1c6c1c9f7d88308d0043c364d5ffa11e1011a609/docs). Atribuir uma fonte não comprova aprendizagem no Um. Normas, padrões técnicos e pesquisa educacional têm funções distintas. O nível de acesso abaixo diferencia reconfirmação do original nesta entrega de consulta documental da pesquisa anterior.
 
@@ -406,3 +406,37 @@ Chave: `sweller1988cognitiveload`. [Fonte original](https://doi.org/10.1207/s155
 ### Guidance for Generative AI in Education and Research
 
 Chave: `unesco2023genai`. [Fonte original](https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research). Metadados e discussão consultados na pesquisa do AraLearn; acesso integral ao original não declarado nesta entrega.
+
+## Fontes do repertório guiado — 7/12/2026
+
+<a id="ref-govuk-question-pages"></a>
+### Question pages
+
+Chave: `govuk-question-pages`. Government Digital Service. [Fonte original](https://design-system.service.gov.uk/patterns/question-pages/). Orientação primária consultada em 7/12/2026, seções de uso, retorno, título e organização. Sem inferência de eficácia educacional.
+
+<a id="ref-wai-multipage"></a>
+### Multi-page Forms
+
+Chave: `wai-multipage`. W3C Web Accessibility Initiative. [Fonte original](https://www.w3.org/WAI/tutorials/forms/multi-page/). Tutorial primário consultado em 7/12/2026. Recomendações de acessibilidade; não validação de uso do Um.
+
+<a id="ref-pew-open-ended-2021"></a>
+### Why do some open-ended survey questions result in higher item nonresponse rates than others?
+
+Chave: `pew-open-ended-2021`. Dorene Asare-Marfo. [Fonte original](https://www.pewresearch.org/decoded/2021/10/14/why-do-some-open-ended-survey-questions-result-in-higher-item-nonresponse-rates-than-others/). Análise metodológica primária de 2021 consultada em 7/12/2026; contexto de survey, não experimento pedagógico no Um.
+
+<a id="ref-uzer2017cues"></a>
+### The effect of cue content on retrieval from autobiographical memory
+
+Chave: `uzer2017cues`. Tugba Uzer and Norman R. Brown. [Fonte original](https://doi.org/10.1016/j.actpsy.2016.11.012). Resumo e metadados no repositório institucional TED University consultados em 7/12/2026; DOI não acessível no instrumento. Texto integral não consultado.
+
+[Resumo institucional efetivamente consultado](https://avesis.tedu.edu.tr/yayin/f1bdd5bc-be0f-4f1a-9d84-b65fcb6c0309/the-effect-of-cue-content-on-retrieval-from-autobiographical-memory). Acta Psychologica 172, 84–91 (2017).
+
+<a id="ref-garry1996imagination"></a>
+### Imagination inflation: Imagining a childhood event inflates confidence that it occurred
+
+Chave: `garry1996imagination`. Maryanne Garry and Charles G. Manning and Elizabeth F. Loftus and Steven J. Sherman. [Fonte original](https://doi.org/10.3758/BF03212420). Resumo e metadados da editora consultados em 7/12/2026; texto integral por assinatura não consultado.
+
+<a id="ref-cdc-cognitive-interviewing"></a>
+### Cognitive Interviewing
+
+Chave: `cdc-cognitive-interviewing`. Centers for Disease Control and Prevention. [Fonte original](https://www.cdc.gov/nchs/ccqder/question-evaluation/cognitive-interviewing.html). Página metodológica do CCQDER, de 16/4/2024, consultada integralmente em 7/12/2026. Não foram realizadas entrevistas cognitivas com participantes no Um.

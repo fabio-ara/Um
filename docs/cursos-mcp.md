@@ -105,3 +105,11 @@ A transferência preserva conteúdo e histórico do estudante, altera o respons�
 ## Relógio das posições de grupo
 
 `group_position_claim` entrega `serverNow` do banco. O cliente ancora esse horário em tempo monotônico e confirma foco/visibilidade antes de compartilhar. O servidor conserva prazo, sequência e lease; evento atrasado não renova presença. Esta calibração corrige diferenças entre dispositivo, Edge e banco, sem prometer presença contínua.
+
+## Repertório guiado em validação — 7/12/2026
+
+O [contrato aditivo](repertorio-guiado-contrato.md) especifica as instâncias, os snapshots de pergunta, o histórico, a fila existente e a fronteira app/MCP. Não substitui os gates de revisão exata nem certifica publicação.
+
+Na nova autoria, consulte `guided_bank` somente para conhecer as perguntas públicas. As respostas são dadas no aplicativo. Retome `preparation_context` para obter as referências confirmadas e autorizadas daquela finalidade: ele preserva pergunta, variante, origem e revisão. Uma resposta à variante “sequência” não deve ser interpretada como resposta à variante “relação”; reconhecer o nome não autoriza inventar detalhes. Não peça novamente algo pertinente que já esteja autorizado.
+
+As edições de validação escolhem `useCurrentPrompts=true` e conferem o snapshot completo. Os templates pedagógico/editorial 8 continuam preservados; acrescentar a orientação operacional do repertório não reescreve os prompts ou cursos históricos. Uma descrição parcial pode sustentar uma explicação rigorosa, e informação omitida ou privada não deve ser completada pela memória de outra conversa.

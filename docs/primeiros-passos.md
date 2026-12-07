@@ -52,3 +52,7 @@ Se esquecer a senha, use **Recuperar acesso** na Conta e siga o link recebido po
 
 
 A retomada usa telas únicas percorridas e a posição registrada; saltos de página não contam como percurso completo. A retomada do estudo é feita no Um; a autoria ocorre na conversa conectada e depende de autorização explícita. Para continuar: [guia de estudo](estudar.md), [preparação de cursos](preparar-cursos.md), [manual completo](manual.md) e [relatório da consolidação](consolidacao-0.5.0.md).
+
+## Evolução do repertório em validação — 7/12/2026
+
+Na versão 0.7.0 em validação, abra **Meu repertório (opcional)** na preparação. Escolha um tema, responda somente o que quiser e confirme para continuar. Você pode pausar e usar **Retomar minha sessão**. Abrir um tema não registra gosto, e uma referência pode ser apenas uma descrição curta. Antes de pedir a autoria, confira a sincronização e selecione o que autoriza em **Uso das minhas referências**. O [guia do repertório guiado](repertorio-guiado.md) explica rascunhos, consulta e privacidade. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.

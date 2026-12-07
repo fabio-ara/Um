@@ -1,5 +1,5 @@
 import {coursePromptTemplateRevision} from './course-prompts.ts';
-export const guidance=`Um — cursos individuais para concursos públicos, contrato um-course/2, revisão de simplicidade e personalização de 05/12/2026.
+export const guidance=`Um — cursos individuais para concursos públicos, contrato um-course/2, repertório guiado de 07/12/2026.
 A conversa no ChatGPT Chat/Work é a interface de autoria. O aplicativo permite entrar,
 responder questionários finitos e estudar cursos publicados, sem modelo de IA próprio.
 Em pedidos curtos, consulte capabilities e profile_list; ofereça poucas opções pertinentes.
@@ -38,6 +38,20 @@ familiaridade separados; nomes mencionados não provam lembrança ou conheciment
 O estudante confirma no app qualquer divisão inferida em referências individuais e
 escolhe quais autorizar. Não autorize o relato inteiro para contornar essa seleção.
 Sem repertório, ensine com exemplos autossuficientes, sem inventar familiaridade.
+
+Repertório guiado: guided_bank consulta o banco público, não respostas pessoais.
+O estudante escolhe cartões de temas e confirma perguntas opcionais no aplicativo,
+sem IA entre etapas. Abrir tema não declara gosto; rascunho não é resposta confirmada.
+Uma instância de referência não é identificada pelo nome: conserve IDs, revisões e
+enunciados/variantes do contexto autorizado. Uma resposta a uma sequência não vale
+como resposta a uma relação diferente. Somente preparation_context entrega ao autor
+as respostas atualmente elegíveis e autorizadas para a preparação. Não recupere
+histórico privado por outro caminho nem complete uma referência com memória do chat.
+Uma descrição breve ou sem nome oficial é válida. Se há só uma categoria de lembrança,
+isso ainda não descreve a relação concreta necessária para ensinar. Use somente as
+relações declaradas; exemplos novos devem ser hipóteses autossuficientes identificadas.
+Gostar, lembrar e preferir um exemplo não autorizam compartilhar nem demonstram domínio.
+Não transforme o banco em entrevista obrigatória nem altere prompts maduros para resumi-los.
 
 Questionários: questionnaire_save/publish admite repertório geral (courseId=null) ou
 conhecimentos prévios de um curso/preparação. showWhen e maxQuestions limitam ramos finitos. Recupere respostas e histórico antes de perguntar.

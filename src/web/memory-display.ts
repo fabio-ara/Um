@@ -8,7 +8,7 @@ export function memoryValue(item:Item):string{
  const options=item.provenance?.questionOptions?.length?item.provenance.questionOptions:(question&&'options' in question?question.options:[]),label=(v:unknown)=>options.find((o:any)=>o.id===v)?.label??String(v);
  if(item.value==null)return '';
  if(Array.isArray(item.value))return item.value.map(v=>v&&typeof v==='object'?`${(v as any).name??''}${(v as any).description?' — '+(v as any).description:''}`:label(v)).join('; ');
- if(typeof item.value==='object'){const v=item.value as any;if(typeof v.name==='string')return v.name+(v.description?' — '+v.description:'');if(typeof v.referenceId==='string'&&typeof v.level==='string')return profileBank.questions.find(q=>q.id==='QFP-14')?.options?.find((o:any)=>o.id===v.level)?.label??'Declaração de familiaridade registrada';return 'Registro disponível para consulta';}
+ if(typeof item.value==='object'){const v=item.value as any;if(Array.isArray(v.choices)&&typeof v.custom==='string')return [...v.choices.map(label),v.custom].join('; ');if(typeof v.name==='string')return v.name+(v.description?' — '+v.description:'');if(typeof v.referenceId==='string'&&typeof v.level==='string')return profileBank.questions.find(q=>q.id==='QFP-14')?.options?.find((o:any)=>o.id===v.level)?.label??'Declaração de familiaridade registrada';return 'Registro disponível para consulta';}
  return label(item.value);
 }
 export function memoryOrigin(item:Item){return origins[item.provenance?.origin??'']??'Origem não identificada';}
