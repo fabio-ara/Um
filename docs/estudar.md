@@ -36,6 +36,8 @@ Uma atividade de aplicação usa o que foi aprendido em uma situação nova. Uma
 
 ## Revisar erros e guardar telas
 
+Na revisão de uma aplicação, a tabela, o trecho de código ou a situação necessários para responder continuam visíveis. Na recuperação de memória, a explicação permanece oculta até a tentativa; o retorno permite conferir depois tanto a resposta quanto a explicação.
+
 Use **Revisar erros** para abrir as pendências do curso. A revisão não é uma lista de todas as respostas incorretas já dadas: representa erros ainda não resolvidos, sem multiplicar a mesma pendência a cada tentativa. Se você erra uma atividade sobre classificação e outra sobre filtragem, acertar a de classificação resolve aquela pendência; a de filtragem continua aberta até ser resolvida. Um novo erro pode reabrir a pendência correspondente. O histórico de tentativas permanece; se uma atividade de edição anterior não estiver disponível na edição atual, o aplicativo pode indicar essa situação em vez de atribuir seu histórico a outro conteúdo.
 
 Use **Marcar tela** para registrar voluntariamente um ponto de interesse. O mesmo controle permite desmarcar. A área **Marcações** reúne essas escolhas. Uma marcação não indica necessariamente dúvida ou erro; você pode marcar uma comparação útil, um exemplo ou uma explicação que deseja reler, e pode resolver um erro sem remover a marcação. São registros independentes.
