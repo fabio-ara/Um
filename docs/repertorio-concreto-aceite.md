@@ -18,7 +18,7 @@ Cliente web/APK: `5923f87385cd7accbfe29d0b5d8c703e56da866e`. Backend: `dd92f1d78
 
 Os logs, capturas, revisões salvas e recibos integrais permanecem no checkpoint privado desta execução. Os hashes abaixo permitem conferir esses artefatos sem publicar respostas, conversas ou credenciais. A publicação de software não é confundida com autoria; testes de navegador não são apresentados como teste humano.
 
-**Situação: 39/41 critérios aprovados com evidência disponível.**
+**Situação: 41/41 critérios aprovados com evidência disponível.**
 
 | Caso | Critério | Resultado observado | Prova |
 | --- | --- | --- | --- |
@@ -61,8 +61,8 @@ Os logs, capturas, revisões salvas e recibos integrais permanecem no checkpoint
 | SEM-07 | Bloco focal completo: gastronomia e conceito de concurso | **Aprovado.** Cozinha: 20 telas, rascunho 7, publicação 1. Disponibilidade e quantidade levam a registros, unidades, classificação e filtros. Três aplicações e duas variantes resolvidas; percurso web completo. | H, B |
 | SEM-08 | Bloco focal completo: obra, personagens e acontecimentos | **Aprovado.** Livro: 21 telas, rascunho 5, publicação 1. Visitas, cronologia e limites inclusivos construídos antes da transferência. Três aplicações e duas variantes resolvidas; estudo web e Android completo. | H, B |
 | SEM-09 | Bloco focal completo: música e experiência pessoal | **Aprovado.** Música: 20 telas, rascunho 4, publicação 1. Duração e voz sustentam condições numéricas e E entre colunas. Companhia privada excluída; três aplicações e duas variantes resolvidas, percurso móvel completo. | H, B |
-| SEM-10 | Feedback sobre familiaridade não mede aprendizagem automaticamente | **Pendente de conferência documental pública.** Relatório distingue julgamento editorial, funcionamento e aprendizagem não demonstrada. Três blocos focais, sem alegar disciplinas completas, participantes humanos ou satisfação do titular. | D |
-| DOC-01 | Documentação, fontes e avaliação descrevem a versão efetiva | **Pendente de conferência documental pública.** Guias, banco, contrato, privacidade, autoria, referências, literatura, README/STATUS e matriz descrevem web/APK 0.8.1 e backend 0.8.0. Publicação dos documentos conferida por HTTP quando registrada como aprovada. | D |
+| SEM-10 | Feedback sobre familiaridade não mede aprendizagem automaticamente | **Aprovado.** Relatório distingue julgamento editorial, funcionamento e aprendizagem não demonstrada. Três blocos focais, sem alegar disciplinas completas, participantes humanos ou satisfação do titular. | D |
+| DOC-01 | Documentação, fontes e avaliação descrevem a versão efetiva | **Aprovado.** Guias, banco, contrato, privacidade, autoria, referências, literatura, README/STATUS e matriz descrevem web/APK 0.8.1 e backend 0.8.0. Publicação dos documentos conferida por HTTP quando registrada como aprovada. | D |
 
 ## Recibo sanitizado de encerramento dos ensaios
 
@@ -87,5 +87,6 @@ Apenas a fixture exclusiva desta execução foi retirada: quatro perfis, quatro 
 | `apk-081-public-proof.json` | `235dc68d16b529f83a6176d6b9a74e0e41e03bcadc9fc96dbfe1297ef49df5f2` |
 | `web-081-http-proof.json` | `413c5ce916067968ed235d097cfcea173a72fa6086e6b865313fd8cae7a38681` |
 | `host-cleanup-receipt.json` | `589282245d886d271410503addabbe86f6fec0ec03887b18e771699d6781f670` |
+| `docs-public-proof.json` | `104ad9d01fbd08b771742437d54f87b5727a53b0a53c51a3184d0ca798aaf381` |
 
 O alcance é técnico e editorial. Não houve participante humano, teste em telefone físico ou demonstração de eficácia de memorização. Os blocos autorais são recortes focais de Informática, não três disciplinas integrais. O descarte histórico recusado permanece fora desta execução.

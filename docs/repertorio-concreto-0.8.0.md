@@ -1,6 +1,6 @@
 # Repertório concreto — Um 0.8.0 e correção 0.8.1
 
-7/12/2026. O Um 0.8.1 está publicado na web e em APK assinado, com backend compatível 0.8.0. A autoria real, a releitura dos três blocos focais e o estudo foram concluídos. Não houve reset dos dados pessoais. A [matriz de aceite](repertorio-concreto-aceite.md) distingue as provas executadas e a conferência final desta documentação no GitHub.
+7/12/2026. O Um 0.8.1 está publicado na web e em APK assinado, com backend compatível 0.8.0. A autoria real, a releitura dos três blocos focais e o estudo foram concluídos. Os 41 critérios da [matriz de aceite](repertorio-concreto-aceite.md) passaram no alcance declarado, incluindo a documentação pública. Não houve reset dos dados pessoais.
 
 ## 1. Resultado e uso
 
@@ -64,6 +64,8 @@ O dump completo remoto não pôde autenticar. Foi preservada a definição exata
 
 A [revisão de literatura](revisao-de-literatura.md) e a [bibliografia](referencias.md), com [BibTeX](referencias.bib), conservam a pesquisa do Um e a consulta ao AraLearn, somente leitura. As orientações de formulários GOV.UK e WAI sustentam decisões de controles e acessibilidade; não comprovam aprendizagem pela personalização. Manual, primeiros passos, perfis, preparação, privacidade, arquitetura, contratos e validação acompanham a alteração.
 
+A conferência pública recuperou 25 documentos por HTTP e comparou seus bytes aos arquivos do commit documental `e6e4503601b4b909fd41571880b41e69d4718dde`. O guia e o relatório também abriram pelas páginas públicas de main no GitHub. O fechamento da matriz é uma alteração documental posterior; não reconstrói nem troca os artefatos publicados já examinados.
+
 O coordenador executou com `gpt-6-astra`, esforço `ultra`, conforme configuração do host. Oito frentes e revisões usaram a rota `deepseek/deepseek-flash`, com retorno `deepseek-flash`, ferramentas desativadas e revisão pelo coordenador. O alias não comprova independentemente a versão upstream 4.1. A interface do ChatGPT na prova autoral exibiu “6 Pro”; não se atribui esse trabalho aos workers DeepSeek.
 
 ## 6. Minha avaliação geral
@@ -83,6 +85,6 @@ A avaliação se refere ao delta de repertório concreto e às regressões perti
 | D09 Acesso e privacidade | Boa base | Permissão por campo/revisão, canário privado excluído do contexto real, isolamento, retirada, concorrência e replay antigo recusado. Dados legítimos preservados. |
 | D10 MCP e prompts | Boa base | Contrato descoberto no ChatGPT real, contexto autorizado, retomada e templates maduros 8 preservados. Conexão principal canônica mantida. |
 | D11 Produção, inspeção e publicação | Boa base | Rascunhos 7/5/4 relidos integralmente, achados corrigidos, pareceres específicos e comparação exata das publicações 1. Web/backend/APK identificados e usados. |
-| D12 Entrega integrada | Parcial | Software, APK, limpeza sintética e documentação local concluídos; falta somente conferir esta documentação final servida pelo GitHub. |
+| D12 Entrega integrada | Boa base | Web e APK publicados e usados, 25 documentos públicos conferidos, matriz com evidências e limpeza exclusiva da fixture concluída. Dados legítimos e conexão principal preservados. |
 
 Implementado e testado: repertório concreto, compatibilidade e regressões descritas. Publicado: web 0.8.1, backend 0.8.0/v22 e APK 0.8.1. Homologado tecnicamente no escopo focal: funcionamento e autoria relatados. Não demonstrado: satisfação, ganho de memorização, aprendizagem do titular ou uso em aparelho Android físico. O curso pessoal depende de respostas novas e autorizadas, sem participação inventada.

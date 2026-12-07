@@ -10,6 +10,8 @@ Para começar, entre na conta existente e abra **Conta → Meu repertório e pri
 
 A correção 0.8.1 impede a mistura visual de categorias quando uma consulta falha e mantém a recuperação sem apagar referências.
 
+Os [41 critérios focais](docs/repertorio-concreto-aceite.md) passaram no alcance documentado. Três blocos autorais foram produzidos e publicados pelo ChatGPT/MCP real, relidos e estudados; os objetos sintéticos foram retirados. A conferência inclui o APK assinado, offline e reconexão, sem alegar pesquisa humana ou eficácia de aprendizagem.
+
 ## Histórico — repertório guiado 0.7.1, em 7 de dezembro de 2026
 
 **7 de dezembro de 2026 — Um 0.7.1 publicado na web e no Android.** Repertório guiado por cartões, perguntas facultativas e finitas, confirmação separada do rascunho, consulta e retomada. Dados, cursos, respostas anteriores, prompts template 8 e autenticação foram preservados. Não houve novo reset.
