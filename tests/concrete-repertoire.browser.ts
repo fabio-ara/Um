@@ -130,3 +130,23 @@ test('exclusão remota durante edição offline retira cache e impede replay ant
   await next(page);await expect(page.getByRole('button',{name:'Retomar uma referência',exact:true})).toHaveCount(0);await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await open(page);await expect(page.locator('main')).not.toContainText('Não ressuscitar');
  }finally{await context.setOffline(false);await f.ctx.close();}
 });
+
+for(const endpoint of ['memory_epoch_get','concrete_reference_list'])test(`falha em ${endpoint} não mostra referências da categoria anterior`,async({page})=>{
+ const f=await fixture(page);
+ try{
+  await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
+  await page.locator('[data-row]').first().fill('Prato da categoria anterior');await next(page);
+  await expect(page.locator('.concrete-list')).toContainText('Prato da categoria anterior');await next(page);
+  await page.getByRole('button',{name:'Música',exact:true}).click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
+  await page.route('**/api/'+endpoint,r=>r.fulfill({status:429,contentType:'application/json',body:JSON.stringify({ok:false,error:{code:'RATE_LIMIT',message:'Aguarde antes de enviar mais operações.'}})}));
+  await page.getByRole('button',{name:'Consultar lista salva',exact:true}).click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
+  await expect(page.getByRole('heading',{name:'Músicas e faixas',exact:true})).toBeVisible();
+  await expect(page.locator('[data-concrete-error]')).toContainText('Aguarde');
+  await expect(page.locator('.concrete-list')).not.toContainText('Prato da categoria anterior');
+  await expect(page.locator('.concrete-list')).toContainText('Não foi possível consultar');
+  await expect(page.getByRole('button',{name:/^Abrir referência/})).toHaveCount(0);
+  await page.unroute('**/api/'+endpoint);await page.getByRole('button',{name:'Consultar lista salva',exact:true}).click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
+  await expect(page.locator('.concrete-list')).toContainText('Nenhuma referência');
+  await next(page);await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await page.getByRole('button',{name:'Consultar lista salva',exact:true}).click();await expect(page.locator('.concrete-list')).toContainText('Prato da categoria anterior');
+ }finally{await f.ctx.close();}
+});

@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 0.8.1 — recuperação de erro ao trocar de categoria
+
+Uma falha temporária de consulta não pode apresentar referências da categoria anterior sob um título novo. A lista agora informa que não pôde ser consultada e permite tentar novamente, sem apagar referências ou rascunhos. A correção também evita reapresentar histórico de outro detalhe durante uma falha. Duas regressões verificam o erro na consulta de versão e na consulta da lista, além da recuperação.
+
 ## 0.8.0 — repertório concreto
 
 A identidade e a disponibilidade da versão distribuída estão em [Estado atual](docs/estado-atual.md). Esta seção descreve a alteração de funcionamento.
