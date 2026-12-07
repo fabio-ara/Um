@@ -2,6 +2,8 @@
 
 Delta em validação em 7/12/2026 sobre a versão 0.6.0. Complementa [cursos e MCP](cursos-mcp.md); não cria outra integração, fila ou sistema de autoria.
 
+Após a reconciliação, a tela relê os recibos antes de sobrepor respostas locais ao resultado do servidor. A mensagem de espera muda para “Respostas sincronizadas” somente quando todas as operações da referência estão confirmadas; conflitos não recebem esse estado. O controle de conexão também avisa a tela ativa da conclusão da sincronização, sem exigir recarregar ou avançar uma pergunta.
+
 ## Identidade e persistência
 
 O banco `UM-REPERTORIO-GUIADO-20261207`, versão 1, conserva 129 perguntas e dez temas. `src/guided-bank-data.ts` contém o acervo editorial do pacote; `src/guided-bank.ts` valida tipos, alternativas, dependências e ausência de ciclos. A mesma função de elegibilidade roda no cliente e no servidor. Versões de pergunta são positivas e começam em 1; o enunciado efetivamente apresentado, incluindo variante, acompanha a resposta.
