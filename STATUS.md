@@ -1,14 +1,14 @@
 # Status da entrega do Um
 
-**7 de dezembro de 2026 — Um 0.7.0 publicado na web e no Android.** Repertório guiado por cartões, perguntas facultativas e finitas, confirmação separada do rascunho, consulta e retomada. Dados, cursos, respostas anteriores, prompts template 8 e autenticação foram preservados. Não houve novo reset.
+**7 de dezembro de 2026 — Um 0.7.1 publicado na web e no Android.** Repertório guiado por cartões, perguntas facultativas e finitas, confirmação separada do rascunho, consulta e retomada. Dados, cursos, respostas anteriores, prompts template 8 e autenticação foram preservados. Não houve novo reset.
 
 Web e APK usam `4c4ef6753baa61a78ba501f2bb62292af8ae44ad`; backend `um-api` v21 usa `e92afca38ae2f3425e67df32dc76baf31ee2cdb5`, com as três migrações aditivas desta entrega. A correção final atualiza os clientes, sem mudar novamente o backend. [Pages 47864247105](https://github.com/fabio-ara/Um/actions/runs/47864247105) e [CI 47863056694](https://github.com/fabio-ara/Um/actions/runs/47863056694) concluídos. A identidade servida e a troca do shell antigo foram conferidas no Chrome; o APK release, código 18, foi atualizado com a assinatura existente e exercitado offline no emulador Android 15/API35.
 
-[Abrir o Um](https://fabio-ara.github.io/Um/) · [APK 0.7.0](https://github.com/fabio-ara/Um/releases/tag/v0.7.0) · [Manual](docs/manual.md) · [Repertório guiado](docs/repertorio-guiado.md) · [Relatório e 12 dimensões](docs/repertorio-guiado-0.7.0.md) · [42 casos](docs/repertorio-guiado-aceite.md).
+[Abrir o Um](https://fabio-ara.github.io/Um/) · [APK 0.7.1](https://github.com/fabio-ara/Um/releases/tag/v0.7.1) · [Manual](docs/manual.md) · [Repertório guiado](docs/repertorio-guiado.md) · [Relatório e 12 dimensões](docs/repertorio-guiado-0.7.1.md) · [42 casos](docs/repertorio-guiado-aceite.md).
 
 Para começar, entre na conta existente e abra **Conta → Meu repertório e privacidade**, ou **Meu repertório (opcional)** na preparação de uma disciplina. Responda somente o que desejar. Para usar respostas na autoria, confira a sincronização e selecione-as em **Uso das minhas referências**. Guardar uma resposta não a envia automaticamente ao ChatGPT.
 
-**Limite de homologação:** o conector canônico real descobriu o banco novo, recuperou contexto sintético autorizado e os prompts atuais. O host ChatGPT interrompeu a atualização da preparação para pronta por considerar suspeito o texto da próxima etapa. Essa confirmação é humana; não houve contorno. Os dois blocos personalizados completos foram produzidos, revistos e estudados em ambiente isolado por MCP HTTP real. A prova integral da nova autoria no ChatGPT continua bloqueada. A conta temporária desse ensaio é separada do titular e permanece identificada no checkpoint somente para retomar a ação pendente; não é conteúdo de demonstração no espaço pessoal.
+**Aceite focal concluído:** 42 casos aprovados no alcance descrito. O conector canônico realizou autoria, releitura, correção e publicação no ChatGPT; outra conversa recuperou o estado salvo e publicou uma revisão editorial na mesma edição. O ensaio foi estudado na web e no APK. Conta e conexão temporárias foram removidas, preservando o titular. Não se afirma avaliação humana ou disciplina integral pelos blocos focais.
 
 ## Histórico — publicação de 5 de dezembro de 2026
 

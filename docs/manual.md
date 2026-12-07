@@ -1,6 +1,6 @@
 # Manual do Um
 
-Este guia acompanha o **Um 0.7.0, publicado em 7 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](repertorio-guiado-0.7.0.md).
+Este guia acompanha o **Um 0.7.1, publicado em 7 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](repertorio-guiado-0.7.1.md).
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 
@@ -105,6 +105,6 @@ A [revisão de literatura](revisao-de-literatura.md) reúne a pesquisa desta con
 
 ## Repertório guiado — 7/12/2026
 
-O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.0.md) distingue publicação, testes e a prova autoral ainda pendente no host ChatGPT.
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.1. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.1.md) distingue publicação, testes e a autoria concluída no ChatGPT e retomada em outra conversa.
 
-O [relatório 0.7.0](repertorio-guiado-0.7.0.md) e a [matriz focal](repertorio-guiado-aceite.md) registram os testes locais e hospedados, as identidades publicadas e a limitação restante da prova autoral no ChatGPT.
+O [relatório 0.7.1](repertorio-guiado-0.7.1.md) e a [matriz focal](repertorio-guiado-aceite.md) registram os testes locais e hospedados, as identidades publicadas e o ciclo autoral concluído no ChatGPT.

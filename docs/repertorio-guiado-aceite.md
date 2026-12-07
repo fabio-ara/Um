@@ -1,8 +1,8 @@
-# Matriz focal — repertório guiado 0.7.0
+# Matriz focal — repertório guiado 0.7.1
 
-7/12/2026. **41 casos com prova focal aprovada; TEC-11 bloqueado pelo controle de segurança do host ChatGPT. Web e APK 0.7.0 publicados e conferidos; não se declara homologação integral.** A aprovação refere-se ao alcance explicitado, não a avaliação humana ou eficácia pedagógica. O [relatório](repertorio-guiado-0.7.0.md) distingue ambientes e limitações.
+7/12/2026. **42 casos com prova focal aprovada. Web e APK0.7.1 publicados e conferidos; autoria real no ChatGPT e retomada concluídas.** A aprovação refere-se ao alcance explicitado, não a avaliação humana ou eficácia pedagógica. O [relatório](repertorio-guiado-0.7.1.md) distingue ambientes e limitações.
 
-Os identificadores E01–E15 apontam para grupos de evidências recuperáveis no manifesto privado da execução. Os arquivos de testes e o ensaio de migração estão no repositório; dados pessoais, credenciais e capturas privadas não são publicados.
+Os identificadores E01–E16 apontam para grupos de evidências recuperáveis no manifesto privado da execução. Os arquivos de testes e o ensaio de migração estão no repositório; dados pessoais, credenciais e capturas privadas não são publicados.
 
 | Grupo | Evidência |
 | --- | --- |
@@ -20,7 +20,8 @@ Os identificadores E01–E15 apontam para grupos de evidências recuperáveis no
 | E12 | CI: contratos e Android |
 | E13 | Migrações, backend e web hospedados; identidade e preservação |
 | E14 | Defeito de sincronização: reprodução, correção, revisão e retestes |
-| E15 | APK release instalado; leitor/offline; prova parcial do host e bloqueio |
+| E15 | APKrelease18 instalado; prova inicial do host, bloqueio histórico e documentação |
+| E16 | Host completo e nova conversa; correção do leitor; web0.7.1, APK19, offline/reconexão e limpeza sintética |
 
 | Caso | Resultado focal | Observação | Evidência |
 | --- | --- | --- | --- |
@@ -33,12 +34,12 @@ Os identificadores E01–E15 apontam para grupos de evidências recuperáveis no
 | UXG-07 | Aprovado no alcance descrito | Ausências tipadas; ramo transitivo inativado sem reaproveitar variante antiga. Histórico conserva enunciado; exclusão apaga conteúdo pertinente. | E01 E02 E04 |
 | UXG-08 | Aprovado no alcance descrito | Plano de sessão fixo, contador de etapas; nova referência abre nova sessão, sem porcentagem global do perfil. | E01 E03 |
 | UXG-09 | Aprovado no alcance descrito | Origem, pausa, histórico, filtro e retorno conferidos. Back nativo fecha teclado sem encerrar a pergunta. | E03 E04 E06 |
-| UXG-10 | Aprovado no alcance descrito | 320/360/390/430/1440 CSS px e fonte 200%; toque >=44 CSS px; rolagem alcança última opção/campo/ação. Android debug instalado, não release. | E03 E06 |
+| UXG-10 | Aprovado no alcance descrito | 320/360/390/430/1440 CSSpx e fonte200%; toque>=44CSSpx; rolagem alcança ações. Android debug e release assinados instalados, offline e leitor final inspecionados; não aparelho físico. | E03 E06 E16 |
 | UXG-11 | Aprovado no alcance descrito | Foco em pergunta nova, checkbox estável, Escape devolve ao menu; grupos/rótulos/estados na árvore Chrome e Android. Sem avaliação humana da fala do TalkBack. | E03 E04 E06 |
 | UXG-12 | Aprovado no alcance descrito | 150 referências, dez por página, busca e tema preservados ao editar, nomes repetidos com IDs distintos. Latência da consulta corrigida sem retirar RLS. | E03 |
 | UXG-13 | Aprovado no alcance descrito | Quota local, 401, falha de transporte, conflito e recibo perdido: sem falso sucesso, rascunho preservado e uma intenção por confirmação. | E03 E04 E09 |
 | UXG-14 | Aprovado no alcance descrito | Interesse passado e preferência atual não se sobrescrevem; correção tem proveniência e retira grants pertinentes. | E02 E04 |
-| TEC-01 | Aprovado no alcance descrito | Web servida e carregada 4c4ef67; shell anterior e92afca permaneceu na aba e foi atualizado ao reabrir, sem limpeza da origem. APK release code18 atualizado sobre code17/code16, mesma assinatura e dados sintéticos preservados. Backend e92afca/v21 compatível, migrações hospedadas conferidas. | E13 E14 E15 |
+| TEC-01 | Aprovado no alcance descrito | Web0.7.1 dc2009f servida/carregada com asset index-CgOfePF6; SW atualizado ao reabrir sem apagar sessão/progresso. APKcode19 instalado sobre18 com assinatura existente. Backend0.7.0/v21 compatível, sem novas migrações. | E06 E09 E13 E14 E15 E16 |
 | TEC-02 | Aprovado no alcance descrito | Condições tipadas e determinísticas; ciclos e IDs/opções inválidos rejeitados. Percurso funciona offline sem geração por IA. | E01 E03 |
 | TEC-03 | Aprovado no alcance descrito | Tipos, cardinalidade, exclusão, referência, versão e perfil validados no servidor; MCP não pode responder e outro usuário não acessa. | E01 E02 |
 | TEC-04 | Aprovado no alcance descrito | Migração aditiva/restauração preservam dados QFP sintéticos e esquema de controle. Consumidores antigos testados; nenhum reset real executado. | E05 E09 |
@@ -48,8 +49,8 @@ Os identificadores E01–E15 apontam para grupos de evidências recuperáveis no
 | TEC-08 | Aprovado no alcance descrito | Dois clientes: sobrescrita recusada, comparação do rascunho e nova intenção explícita. Exclusão remota retira rascunho e impede replay. | E03 E04 |
 | TEC-09 | Aprovado no alcance descrito | Versão divergente de banco na fila gera conflito recuperável, sem reinterpretar opção; confirmação atual cria intenção nova. Versão futura simulada, não lançamento editorial real. | E01 E02 E03 |
 | TEC-10 | Aprovado no alcance descrito | Coleta/navegação/preferência não geram grant. Contexto autorizado, retirada de referência e curso derivado exercitados no banco real. | E02 E04 E07 |
-| TEC-11 | Bloqueado | Dois blocos de sete telas, quatro questões e feedbacks revistos independentemente por DeepSeek; caminhos completos pelo MCP HTTP real e estudo local a 100%. No ChatGPT canônico foram descobertos banco, contexto autorizado, preparação e prompts8; preparation_update aguarda confirmação humana do host por instrução suspeita em nextStep. Ciclo completo no host não certificado nem contornado. | E07 E08 E11 E15 |
-| TEC-12 | Aprovado no alcance descrito | Web/Pages e APK release 0.7.0 code18 publicados e conferidos, atualização assinada com dados preservados, repertório e leitor offline/reconexão exercitados. Guias e bibliografia públicos atualizados; prompts8 preservados e um conector canônico. Nenhum reset nem descarte histórico. A autoria ChatGPT permanece bloqueada separadamente em TEC-11. | E13 E14 E15 |
+| TEC-11 | Aprovado no alcance descrito | Dois blocos locais completos e contrastantes, revisados independentemente, estudados a100%. Após autorização do usuário, ChatGPT canônico produziu/salvou/releu/corrigiu/publicou bloco16telas; nova conversa retomou estado e publicou revisão editorial2 na mesma edição. Leitor web/APK concluído; prompts8 e quatro respostas autorizadas conferidos. Ensaios focais, não disciplina integral. | E07 E08 E13 E14 E15 E16 |
+| TEC-12 | Aprovado no alcance descrito | Web/Pages e APKrelease0.7.1 code19 publicados, hash público igual ao instalado, offline/reconexão conferidos. Guias/bibliografia públicos atualizados; prompts8 preservados. Um conector canônico, conexão temporária removida. Manifesto sintético limpo, Auth removida/token antigo401, sem reset pessoal. | E05 E06 E09 E10 E13 E14 E15 E16 |
 | SEM-01 | Aprovado no alcance descrito | Só o nome não abre complemento relacional; ausência de familiaridade não vira domínio. Conteúdo focal não atribui experiência além do relato. | E01 E03 E07 |
 | SEM-02 | Aprovado no alcance descrito | Três cartões abertos sem confirmação não criam nenhuma resposta nem grant. | E03 E04 |
 | SEM-03 | Aprovado no alcance descrito | Alternativas coexistentes/exclusivas exercitadas na UI e rejeitadas quando incompatíveis no servidor. | E01 E03 |

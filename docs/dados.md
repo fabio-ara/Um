@@ -74,4 +74,4 @@ Ao retirar uma referência, o Um retira as fontes pessoais e as edições que de
 
 ## Repertório guiado — 7/12/2026
 
-O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.0.md) distingue publicação, testes e a prova autoral ainda pendente no host ChatGPT.
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.1.md) distingue publicação, testes e autoria concluída no ChatGPT, com retomada em nova conversa.

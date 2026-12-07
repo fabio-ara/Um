@@ -1,5 +1,7 @@
 # Repertório guiado — publicação 0.7.0
 
+**Registro histórico anterior à autorização do host.** A autoria foi concluída e a correção do leitor publicada em [0.7.1](repertorio-guiado-0.7.1.md). As pendências descritas abaixo retratam aquele momento; consulte o relatório atual para o encerramento.
+
 Registro de 7/12/2026. **Implementado, revisto, testado e publicado na web, no backend e como APK assinado.** A homologação integral permanece bloqueada pela confirmação de segurança solicitada pelo host ChatGPT durante a autoria sintética. O aplicativo publicado pode ser utilizado; a pendência não é indisponibilidade do DeepSeek nem falta de deploy.
 
 ## 1. Resultado para o estudante

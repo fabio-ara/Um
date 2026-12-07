@@ -1,6 +1,6 @@
 # Documentação do Um
 
-Este índice reúne os guias do Um. O **Um 0.7.0 está publicado desde 7/12/2026**, com repertório guiado por temas e perguntas facultativas. Consulte a revisão distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](repertorio-guiado-0.7.0.md). A documentação acompanha a implementação; os relatórios datados anteriores permanecem como histórico.
+Este índice reúne os guias do Um. O **Um 0.7.1 está publicado desde 7/12/2026**, com repertório guiado por temas e perguntas facultativas. Consulte a revisão distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](repertorio-guiado-0.7.1.md). A documentação acompanha a implementação; os relatórios datados anteriores permanecem como histórico.
 
 
 ## Para começar
@@ -27,7 +27,7 @@ O [manual](manual.md#documentação-e-implementação-devem-caminhar-juntas) est
 
 As referências abaixo são voltadas à manutenção ou ao registro das entregas. Elas não substituem os guias de uso e não devem ser lidas como promessa de funções futuras.
 
-- [Relatório 0.7.0](repertorio-guiado-0.7.0.md) e [matriz de 42 casos](repertorio-guiado-aceite.md): provas da atualização e limites de homologação.
+- [Relatório 0.7.1](repertorio-guiado-0.7.1.md) e [matriz de 42 casos](repertorio-guiado-aceite.md): provas da atualização e limites de homologação.
 - [Relatório 0.6.0](concursos-simplicidade-0.6.0.md) e [matriz de 78 casos](aceite-concursos-simplicidade.md): histórico da campanha anterior e do descarte temporário bloqueado, que não foi repetido.
 - [Contrato de cursos](cursos-mcp.md), [backend](backend.md), [arquitetura](arquitetura.md) e [validação](validacao-entrega.md).
 - [Autoria do leitor anterior](autoria-mcp.md) e [demonstração antiga de Humanidades](demonstracao.md): caminhos preservados, distintos do curso integral atual.
@@ -42,6 +42,6 @@ Os registros históricos conservam suas datas e seus limites. Uma prova antiga d
 
 ## Repertório guiado — 7/12/2026
 
-O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.0.md) distingue publicação, testes e a prova autoral ainda pendente no host ChatGPT.
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.1. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.1.md) distingue publicação, testes e a autoria concluída no ChatGPT e retomada em outra conversa.
 
-O [relatório 0.7.0](repertorio-guiado-0.7.0.md) e a [matriz focal](repertorio-guiado-aceite.md) registram os testes locais e hospedados, as identidades publicadas e a limitação restante da prova autoral no ChatGPT.
+O [relatório 0.7.1](repertorio-guiado-0.7.1.md) e a [matriz focal](repertorio-guiado-aceite.md) registram os testes locais e hospedados, as identidades publicadas e o ciclo autoral concluído no ChatGPT.
