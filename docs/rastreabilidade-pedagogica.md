@@ -27,3 +27,15 @@ A demonstração principal de personalização passa a usar os cenários sintét
 Testes de contrato e persistência demonstram operações nas condições ensaiadas. Inspeção visual e interação demonstram comportamento da interface. Um parecer autoral examina o conteúdo salvo, mas não substitui estudo real pelo estudante. Uma revisão humana só pode ser registrada quando alguém efetivamente a realizou.
 
 Aprendizagem, retenção, transferência, familiaridade dos exemplos e utilidade do estudo conjunto exigem avaliação própria com pessoas, tarefas e medidas adequadas. Não são resultados já obtidos porque há testes verdes ou referências bibliográficas. A versão disponibilizada e suas limitações são descritas em [Estado atual](estado-atual.md); manuais e fundamentação devem acompanhar cada alteração, conforme o [Manual](manual.md).
+
+## Repertório guiado — rastreabilidade adicional de 7/12/2026
+
+| Decisão | Base consultada | Limite e prova pertinente |
+| --- | --- | --- |
+| Uma tarefa visível, retorno e rascunho separado | GOV.UK e WAI; distinções de segmentação no AraLearn | Geometria, foco, persistência e retomada; cinco perguntas não é fórmula científica. |
+| Escolhas coexistentes e texto livre facultativo | Pew; revisão semântica do banco | Sem preenchimento automático nem nota de personalidade; participação real ainda deve ser avaliada. |
+| Pistas específicas, sem presumir episódios | Resumos de Uzer/Brown e Garry et al. | Registrar origem e incerteza; não certificar autenticidade da lembrança. |
+| Personalização por relações declaradas | Base Um P06/P07 e análise instrucional AraLearn | Dois blocos focais precisam mostrar relação, conceito, limite e transferência; nomes trocados não bastam. |
+| Testes sintéticos não equivalem a avaliação humana | CDC/CCQDER e validade no AraLearn | Separar teste de implementação, revisão editorial e estudo com participantes. |
+
+As fontes e os níveis de acesso estão na [bibliografia](referencias.md#fontes-do-repertório-guiado--7122026). Resultados de execução pertencem à matriz da entrega; esta tabela não os declara aprovados.

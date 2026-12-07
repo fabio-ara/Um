@@ -8,6 +8,8 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 **Um 0.6.0 publicado e funcional na web e no Android.** A navegação de concursos, o repertório por etapas, a autoria real pelo ChatGPT/MCP e o estudo com o APK assinado foram conferidos. O espaço pessoal anterior foi limpo por campanha única. O descarte de uma cópia temporária local foi bloqueado pelo controle de execução; por isso, a homologação integral permanece pendente. [Resultados e 12 dimensões](docs/concursos-simplicidade-0.6.0.md) · [Matriz de aceite](docs/aceite-concursos-simplicidade.md) · [APK 0.6.0](https://github.com/fabio-ara/Um/releases/tag/v0.6.0). O [relatório 0.5.3](docs/consolidacao-0.5.0.md) permanece como histórico.
 
+A evolução **0.7.0 do repertório guiado está em validação local**, ainda sem atualização da publicação acima. Consulte o [guia](docs/repertorio-guiado.md) e as [provas e limitações](docs/repertorio-guiado-0.7.0.md). Não houve novo reset.
+
 ## Como o Um procura ensinar
 
 O percurso é organizado pelas relações que precisam ser compreendidas. Um exemplo apresenta uma situação; a explicação mostra o que acontece e por quê; a terminologia técnica nomeia o que foi construído; uma formulação mais geral permite reconhecer o conceito em outro contexto. Essa sequência orienta a autoria, sem impor o mesmo molde a todas as telas.
@@ -83,3 +85,7 @@ O [estado atual](docs/estado-atual.md) identifica a versão web publicada, o bac
 ## Licenças
 
 O código é distribuído sob a [licença MIT](LICENSE). Componentes reaproveitados conservam os [avisos de terceiros](THIRD_PARTY_NOTICES.md). Os direitos de cada fonte de estudo são próprios e precisam ser respeitados; a licença do aplicativo não libera automaticamente os materiais utilizados em um curso.
+
+## Evolução do repertório em validação — 7/12/2026
+
+O [guia do repertório guiado](docs/repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da implementação em validação. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.

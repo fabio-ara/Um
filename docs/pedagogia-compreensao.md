@@ -84,6 +84,14 @@ Pessoas significativas podem participar dos exemplos se o estudante desejar e se
 
 Integração pessoal é facultativa, não tem edital e não é pré-requisito para concurso. Ela pode consolidar referências já existentes sem impor currículo de novos interesses, diagnóstico psicológico ou promessa de eficácia. Estudo conjunto pode usar estrutura comum e respostas privadas, mas não há eficácia colaborativa comprovada pelo simples fato de haver participantes. Veja [perfis e questionários](perfis-questionarios.md).
 
+## Referências guiadas: lembrar antes de usar
+
+Na evolução em validação de 7/12/2026, o [repertório guiado](repertorio-guiado.md) oferece pequenas perguntas previamente escritas. Abrir um tema não declara familiaridade. A pessoa identifica uma referência, indica o que recorda e pode descrever uma relação concreta; um nome ou uma preferência isolados não autorizam completar sua história. Uma descrição sem nome oficial também é válida.
+
+A referência só entra na autoria com autorização para a preparação pertinente. O autor deve conferir qual relação foi realmente descrita, construir a explicação rigorosa e explicitar os limites da comparação. Uma sequência familiar de preparo pode apoiar a compreensão de uma transformação; organizar uma playlist pode apoiar a distinção entre selecionar e ordenar registros. Esses apoios não comprovam domínio de informática nem eficácia de memorização. O banco não interpreta texto livre para escolher perguntas, não aplica testes de personalidade e não chama IA entre respostas.
+
+A [fundamentação específica](revisao-de-literatura.md#repertório-guiado-perguntas-e-lembranças) distingue orientações de interface, achados sobre recordação e hipóteses pedagógicas a validar.
+
 ## Escolher a representação pelo que ela permite compreender
 
 Texto conectado desenvolve relações. Uma lista reúne elementos paralelos. Uma tabela pode tornar diferenças comparáveis. Um diagrama pode mostrar direção, estrutura ou sequência. Código e fórmulas apresentam relações próprias, cujos símbolos e operações também precisam ser explicados.

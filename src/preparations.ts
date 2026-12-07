@@ -60,7 +60,7 @@ export async function preparationTask(identity:Identity,task:keyof typeof prepar
  return transaction(identity,async db=>{
   if(task==='memory_epoch_get')return {profileId:a.profileId,epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[a.profileId])).rows[0].epoch)};
   if(task==='memory_list'){
-   await student(db,a.profileId);await db.query('select um.recover_prior_memory($1)',[a.profileId]);return {items:(await db.query('select m.*,exists(select 1 from um.memory_references r where r.parent_id=m.id) as has_individual_references,(select max(r.parent_revision) from um.memory_references r where r.parent_id=m.id) as separated_revision from um.memory_items m where profile_id=$1 order by question_key,id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[a.profileId])).rows[0].epoch),offset:a.offset,limit:a.limit};
+   await student(db,a.profileId);await db.query('select um.recover_prior_memory($1)',[a.profileId]);return {items:(await db.query('select m.*,um.guided_memory_eligible(m.id) as authoring_eligible,exists(select 1 from um.memory_references r where r.parent_id=m.id) as has_individual_references,(select max(r.parent_revision) from um.memory_references r where r.parent_id=m.id) as separated_revision from um.memory_items m where profile_id=$1 order by question_key,id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[a.profileId])).rows[0].epoch),offset:a.offset,limit:a.limit};
   }
   if(task==='preparation_list')return {items:(await db.query('select * from um.preparations where profile_id=$1 order by updated_at desc,id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,offset:a.offset,limit:a.limit};
   const p=a.preparationId?await preparation(db,a.preparationId):null;
@@ -108,6 +108,7 @@ export async function preparationTask(identity:Identity,task:keyof typeof prepar
     for(const selected of a.items){
      ensure(!(await db.query('select 1 from um.memory_references where parent_id=$1',[selected.itemId])).rowCount,'CONSENT','Este relato tem referências separadas. Autorize cada referência em vez do texto inteiro.');
      const item=(await db.query('select * from um.memory_items where id=$1 and profile_id=$2 for share',[selected.itemId,p.profile_id])).rows[0];ensure(item&&item.revision===selected.revision&&item.semantic_state==='answered'&&!item.private_only&&item.question_key!=='QFP-15','CONSENT','Referência indisponível ou alterada. Confira sua seleção.',409);
+     ensure((await db.query('select um.guided_memory_eligible($1) as ok',[item.id])).rows[0].ok,'CONSENT','Esta resposta não está disponível para autoria. Confira o ramo e a preferência de uso.',409);
      ensure(!item.question_key.startsWith('QFP-14:')||a.items.some((x:any)=>x.itemId===item.value?.referenceId),'CONSENT','A declaração de familiaridade exige a autorização da referência correspondente.');
     }
     const previous=(await db.query('select item_id,item_revision from um.memory_grants where preparation_id=$1 and active',[p.id])).rows;
@@ -129,6 +130,7 @@ export async function preparationTask(identity:Identity,task:keyof typeof prepar
    const epoch=Number((await db.query('select um.memory_epoch($1,true) as epoch',[a.profileId])).rows[0].epoch);ensure(epoch===a.expectedEpoch,'MEMORY_EPOCH','As referências ou autorizações mudaram. Reabra antes de reenviar alterações antigas.',409);
 
    const old=(await db.query('select * from um.memory_items where id=$1 or (profile_id=$2 and question_key=$3) for update',[a.itemId,a.profileId,a.questionKey])).rows[0];
+   ensure(!a.questionKey.startsWith('RG:')&&!old?.guided_reference_id,'GUIDED_ANSWER','Edite esta resposta pelo repertório guiado.');
    ensure(old?old.id===a.itemId&&old.profile_id===a.profileId&&old.question_key===a.questionKey&&old.revision===a.expectedRevision:a.expectedRevision===0,'CONFLICT','A referência mudou. Reabra sua resposta.',409);
    const derived=['questionnaire:','discourse:','profile_field:','legacy_form:'].some(prefix=>a.questionKey.startsWith(prefix));
    if(derived){ensure(old&&old.kind===a.kind&&(a.state==='deleted'&&a.value===null||a.state===old.semantic_state&&contentHash(a.value)===contentHash(old.value)),'ANSWER','Edite a resposta no questionário ou na atividade de origem. Aqui você pode restringir seu uso ou excluí-la.');}

@@ -5,7 +5,7 @@ import {auth,remote,mcpUrl,recoveryLink,requireAccount} from './api.ts';
 import {gettingStarted,allPages} from './getting-started.ts';
 import {mountAuth} from './auth-view.ts';
 import {escapeHtml as esc,iconButton,announce} from './dom.ts';
-import {mountRepertoire} from './repertoire-view.ts';
+import {mountRepertoire} from './guided-repertoire-view.ts';
 import {mountPreparation,preparationStatus} from './preparation-view.ts';
 import {mountForm} from './form-view.ts';
 import {mountProfiles} from './profile-view.ts';
@@ -25,7 +25,7 @@ const clients=new Map<string,Awaited<ReturnType<typeof studyClient>>>();let acti
 let activeCourseClient:Awaited<ReturnType<typeof courseClient>>|null=null,selectedContest:string|null=null,selectedDiscipline:string|null=null;
 let subviewBack:(()=>void)|null=null;
 const courseClients=new Map<string,Awaited<ReturnType<typeof courseClient>>>();
-window.addEventListener('um-memory-invalidated',event=>{const detail=(event as CustomEvent).detail;if(detail.profileId!==profileId)return;if(detail.reason==='local-memory-change'&&app.querySelector('.repertoire-view')||detail.reason==='local-form-change'&&app.querySelector('#preparation'))return;dispose?.(true);dispose=undefined;void show('studies').then(()=>announce('As referências ou autorizações mudaram. As cópias antigas foram retiradas deste dispositivo.'));});
+window.addEventListener('um-memory-invalidated',event=>{const detail=(event as CustomEvent).detail;if(detail.profileId!==profileId)return;if(detail.reason!=='reset'&&app.querySelector('.guided-repertoire'))return;if(detail.reason==='local-memory-change'&&app.querySelector('.repertoire-view')||detail.reason==='local-form-change'&&app.querySelector('#preparation'))return;dispose?.(true);dispose=undefined;void show('studies').then(()=>announce('As referências ou autorizações mudaram. As cópias antigas foram retiradas deste dispositivo.'));});
 async function coursesClient(profile:string){const guest=getCodeSession(),account=guest?.sessionId||session?.user.id;if(!account)throw Error('Entre na conta ou use seu código.');const key=account+':'+profile;let c=courseClients.get(key);if(!c){c=await courseClient(account,profile,(task,args)=>guest?codeRemote(task,args):remote(task,args,account));courseClients.set(key,c);}return c;}
 let accountEpoch=0,accountCleanup:Promise<void>=Promise.resolve(),recoveryPending=recoveryLink,creatingProfile=false;
 async function client(profile='account',projectId?:string){const accountId=session?.user.id,epoch=accountEpoch;if(!accountId)throw Error('Entre na conta.');await accountCleanup;if(epoch!==accountEpoch)throw Error('A conta mudou. Reabra o estudo.');const key=[accountId,profile,projectId||''].join(':');let value=clients.get(key);if(!value){value=await studyClient(accountId,profile,projectId);if(epoch!==accountEpoch){value.close();throw Error('A conta mudou. Reabra o estudo.');}clients.set(key,value);}return value;}
@@ -147,7 +147,7 @@ async function openCourseQuestionnaire(root:HTMLElement,id:string,onExit=()=>voi
 async function openRepertoire(root:HTMLElement,onExit:()=>void){
  if(!profileId){await show('contests');return;}
  dispose?.();subviewBack=onExit;const c=await coursesClient(profileId);
- dispose=await mountRepertoire(root,{profileId,api:c.api,onExit});
+ dispose=await mountRepertoire(root,{profileId,api:c.api,store:c.store,onExit,onBackChange:back=>{subviewBack=back;}});
 }
 async function openPreparation(root:HTMLElement,id:string,onExit:()=>void){
  dispose?.();subviewBack=onExit;const c=await coursesClient(profileId!);

@@ -71,3 +71,7 @@ Para preparar sem repetir perguntas pessoais, veja [perfis e questionários](per
 Uma nota autoral baseada na memória do estudante pertence à preparação que autorizou esse uso. Suas versões anteriores, arquivos e índices conservam esse vínculo. Ela não pode ser anexada a outro estudante ou a outro objetivo como se fosse uma fonte curricular comum.
 
 Ao retirar uma referência, o Um retira as fontes pessoais e as edições que dependem dela. Os arquivos deixam de ser acessíveis e entram na fila de exclusão física. Fontes curriculares independentes e edições sem aquele vínculo continuam disponíveis. Uma cópia que o autor tenha exportado para outro serviço não pode ser apagada pelo Um; a documentação de privacidade explica esse limite.
+
+## Evolução do repertório em validação — 7/12/2026
+
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da implementação em validação. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.

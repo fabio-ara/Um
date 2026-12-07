@@ -32,3 +32,14 @@ button[data-action=submit]{background:var(--action-primary);color:var(--text-on-
 @media(max-width:390px){.study-areas{grid-template-columns:repeat(2,minmax(0,1fr))}.study-area>span:last-child{overflow-wrap:normal}}
 
 .removal-confirmation{max-width:min(32rem,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);padding:20px}.removal-confirmation::backdrop{background:#0006}.removal-confirmation form{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}.removal-confirmation button{min-height:44px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)}
+
+/* Guided repertoire: the ordinary shell owns scrolling and its stable width. */
+.guided-repertoire{min-width:0;padding-bottom:env(safe-area-inset-bottom)}
+.guided-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:20px}
+.guided-repertoire button:not(.icon-button){min-height:44px;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);text-align:left;overflow-wrap:anywhere}
+.guided-theme{display:flex;align-items:center;gap:12px}.guided-theme span{min-width:0}
+.guided-options{display:grid;gap:10px;margin-block:16px}.guided-options .card{margin:0}
+.guided-repertoire .field-hint{overflow-wrap:anywhere}.guided-repertoire textarea{min-height:140px}
+.guided-repertoire>button{display:block;width:100%;margin-block:10px}
+.guided-repertoire .toolbar{gap:10px}.guided-repertoire .memory-answer{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:359px){.guided-themes{grid-template-columns:1fr}}

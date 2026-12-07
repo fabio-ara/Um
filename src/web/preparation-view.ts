@@ -40,7 +40,7 @@ export async function mountPreparation(root:HTMLElement,options:{preparationId:s
   try{
    if(action==='prep-copy'){await navigator.clipboard.writeText(`No Um conectado, retome a preparação ${p.id}. Consulte o objetivo e somente o contexto autorizado; prepare as perguntas pertinentes no aplicativo antes de produzir o curso.`);announce('Orientação copiada, sem respostas pessoais.');}
    if(action==='prep-permissions'){
-    available=[];for(let offset=0;;offset+=50){const result=await options.api('memory_list',{profileId:options.profileId,offset,limit:50});available.push(...result.items.filter((i:any)=>i.semantic_state==='answered'&&!i.private_only&&!i.has_individual_references));if(result.items.length<50)break;}
+    available=[];for(let offset=0;;offset+=50){const result=await options.api('memory_list',{profileId:options.profileId,offset,limit:50});available.push(...result.items.filter((i:any)=>i.semantic_state==='answered'&&!i.private_only&&!i.has_individual_references&&i.authoring_eligible!==false));if(result.items.length<50)break;}
     for(const [id,revision] of selected)if(!available.some(i=>i.id===id&&i.revision===revision))selected.delete(id);
     for(const i of available)if(i.question_key.startsWith('QFP-14:')&&!selected.has(i.value?.referenceId))selected.delete(i.id);
     if(!disposed)permissions();

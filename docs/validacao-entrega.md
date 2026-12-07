@@ -115,3 +115,7 @@ A limpeza do servidor foi concluída uma vez. O descarte do backup temporário l
 A [matriz daquela consolidação](aceite-consolidacao.md) e o [registro de evidências](evidencias-consolidacao.md) delimitam o gate desta entrega. F48 foi executado no Chat real e conferido separadamente no Work. A prova específica de importação de anexo prevista no gate anterior não foi repetida por restrição de caminhos do host; não se usa a fonte textual para certificar essa importação. As evidências anteriores só são reutilizadas quando a mudança não invalida o risco examinado.
 
 As regressões finais incluem `tests/questionnaire-resume.browser.ts`, `tests/code-session-recovery.browser.ts`, `tests/study-groups.browser.ts` e `tests/offline.browser.ts`. Um teste de questionário antigo esperava acesso do administrador ao rascunho/resposta privada do estudante. Ele foi atualizado para exigir a negativa de acesso, conservando a verificação da persistência sintética e da retomada pela interface do respondente. Nenhuma política foi removida para fazer o teste passar.
+
+## Repertório guiado em validação — 7/12/2026
+
+O [contrato aditivo](repertorio-guiado-contrato.md) especifica as instâncias, os snapshots de pergunta, o histórico, a fila existente e a fronteira app/MCP. Não substitui os gates de revisão exata nem certifica publicação.

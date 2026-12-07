@@ -1,5 +1,9 @@
 # Status da entrega do Um
 
+**7 de dezembro de 2026 — repertório guiado 0.7.0 em validação, ainda não publicado.** A implementação local acrescenta cartões de temas, perguntas facultativas, referências independentes e rascunhos separados das confirmações. A produção abaixo continua em 0.6.0. Não houve reset nem alteração de dados pessoais nesta evolução. [Guia](docs/repertorio-guiado.md) · [Contrato](docs/repertorio-guiado-contrato.md) · [Provas e limitações da candidata](docs/repertorio-guiado-0.7.0.md).
+
+## Publicação vigente — 5 de dezembro de 2026
+
 **5 de dezembro de 2026 — Um 0.6.0 publicado e funcional.** Web e APK: `b2b52427460de5653ef19f04fdbf6df959e58232`; backend `um-api` v20: `72210145d99e6afe563d596896eab5cac7f0ba39`; migrações remotas `20261205160223` e `20261205173840`; prompts template 8. O APK público conserva a assinatura original e foi atualizado, reiniciado offline e reconectado no emulador Android 15/API 35. A autoria real no ChatGPT publicou conteúdo revisto e uma conversa nova recuperou o estado pelo único MCP canônico.
 
 A campanha única removeu o conjunto pessoal anterior e seus seis arquivos; o perfil técnico ficou vazio, preservando Auth e recursos compartilhados. A interface confirmou concursos e respostas vazios. Nenhuma resposta nova foi inventada. O descarte da cópia temporária local e do banco isolado de ensaio foi rejeitado pelo controle automático do ambiente; o aceite integral permanece bloqueado nesse ponto. [Relatório e 12 dimensões](docs/concursos-simplicidade-0.6.0.md) · [78 casos de aceite](docs/aceite-concursos-simplicidade.md) · [APK](https://github.com/fabio-ara/Um/releases/tag/v0.6.0).

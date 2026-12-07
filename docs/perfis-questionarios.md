@@ -53,3 +53,11 @@ A autorização é revogável. A revogação atinge os derivados controlados pel
 Informações de perfil podem ser corrigidas ou removidas conforme os direitos da conta. Confira o perfil e o alcance da ação antes de confirmar. Editar uma referência do repertório retira as autorizações da versão anterior e os conteúdos que dependem dela; não reescreve automaticamente a aula. Excluir uma resposta remove também seus derivados controlados. Nos campos históricos do perfil, confira o alcance indicado antes da ação.
 
 Veja [preparar e revisar um curso](preparar-cursos.md), [a pedagogia do Um](pedagogia-compreensao.md), a [revisão de literatura](revisao-de-literatura.md) e as [referências](referencias.md).
+
+## Repertório guiado 0.7.0 em validação — 7/12/2026
+
+A versão em validação substitui a seleção global de temas por cartões de navegação. Cada referência tem uma identidade própria; nomes iguais não juntam respostas. O núcleo oferece uma identificação possível, o aspecto lembrado, o significado declarado e a preferência de uso. A abertura temática, quando necessária, completa uma sessão de até cinco perguntas novas. Há convite facultativo para detalhar uma relação concreta, sem exigir relato longo.
+
+Em **Meu repertório (opcional)**, na preparação, ou **Meu repertório**, na Conta, uma tarefa aparece por vez. Marcar não confirma nem avança. O texto digitado fica separado da resposta confirmada. Ao confirmar sem rede, é possível continuar outras perguntas e referências; a mesma resposta aguarda sincronização antes de nova edição. A consulta, o histórico e a privacidade continuam acessíveis em áreas próprias. O [guia do repertório guiado](repertorio-guiado.md) detalha esses controles.
+
+As respostas anteriores continuam consultáveis em **Respostas anteriores e privacidade**, com seus enunciados e significados anteriores. Nenhum reset ou divisão automática de relatos acompanha a atualização. Estas mudanças ainda não foram distribuídas: os trechos anteriores deste guia descrevem a publicação 0.6.0.

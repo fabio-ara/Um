@@ -20,6 +20,7 @@ import {curriculumSchemas,curriculumTask,curriculumReadTasks} from './curriculum
 import {preparationSchemas,preparationTask,preparationReadTasks,preparationAppOnly} from './preparations.ts';
 import {groupSchemas,groupTask,groupReadTasks,groupAppOnly} from './study-groups.ts';
 import {discourseSchemas,discourseTask,discourseReadTasks,discourseAppOnly} from './discourse.ts';
+import {guidedSchemas,guidedTask,guidedReadTasks,guidedAppOnly} from './guided-repertoire.ts';
 
 const systemSchemas={
  data_epoch_get:z.strictObject({}),
@@ -28,13 +29,13 @@ const systemSchemas={
  account_grants:z.strictObject({}),
  account_grant_set:z.strictObject({operationId:id,clientId:id,permission:z.enum(['read','write','revoke'])}),
 };
-const baseSchemas={...systemSchemas,...profileSchemas,...sourceSchemas,...projectSchemas,...publicationSchemas,...readerSchemas,...catalogSchemas,...retentionSchemas,...authoringSchemas,...parameterSchemas,...courseSchemas,...accessSchemas,...questionnaireSchemas,...courseStudySchemas,...curriculumSchemas,...preparationSchemas,...discourseSchemas,...groupSchemas};
+const baseSchemas={...systemSchemas,...profileSchemas,...sourceSchemas,...projectSchemas,...publicationSchemas,...readerSchemas,...catalogSchemas,...retentionSchemas,...authoringSchemas,...parameterSchemas,...courseSchemas,...accessSchemas,...questionnaireSchemas,...courseStudySchemas,...curriculumSchemas,...preparationSchemas,...discourseSchemas,...groupSchemas,...guidedSchemas};
 const dataEpochSchema=z.strictObject({account:z.number().int().nonnegative(),profiles:z.record(z.uuid(),z.number().int().nonnegative()),resetCutoffs:z.record(z.uuid(),z.iso.datetime({offset:true})).optional()}).describe('Resultado de data_epoch_get observado ao criar esta intenção. Conserve nos reenvios; nunca atualize a geração de um corpo antigo depois de uma limpeza.');
 export const schemas=Object.fromEntries(Object.entries(baseSchemas).map(([name,schema])=>[name,schema.extend({dataEpochs:dataEpochSchema.optional()})])) as unknown as typeof baseSchemas;
 export type TaskName=keyof typeof schemas;
-export const appOnlyTasks=new Set<TaskName>(['course_study_event','course_context_get','submission_get','submission_list','reader_records','reasons_get','form_draft','form_submit','questionnaire_draft','questionnaire_submit','profile_export','profile_export_page','profile_export_file','account_grant_set','transfer_accept','study_session_get',...preparationAppOnly,...discourseAppOnly,...groupAppOnly]);
-export const readTasks=new Set(['data_epoch_get','capabilities','operation_get','account_grants',...profileReadTasks,...sourceReadTasks,...projectReadTasks,...publicationReadTasks,...readerReadTasks,...catalogReadTasks,...retentionReadTasks,...authoringReadTasks,...parameterReadTasks,...courseReadTasks,...accessReadTasks,...questionnaireReadTasks,...courseStudyReadTasks,...curriculumReadTasks,...preparationReadTasks,...discourseReadTasks,...groupReadTasks]);
-const studyTasks=new Set(['data_epoch_get','study_session_get','course_list','course_context_get','course_get','course_source_get','course_study_get','course_study_event','course_attempts','questionnaire_list','questionnaire_get','questionnaire_draft','questionnaire_submit','operation_get','preparation_list','preparation_get','preparation_request','preparation_authorize','repertoire_bank','memory_list','memory_save','memory_epoch_get','memory_reference_confirm',...discourseAppOnly,...groupAppOnly]);
+export const appOnlyTasks=new Set<TaskName>(['course_study_event','course_context_get','submission_get','submission_list','reader_records','reasons_get','form_draft','form_submit','questionnaire_draft','questionnaire_submit','profile_export','profile_export_page','profile_export_file','account_grant_set','transfer_accept','study_session_get',...preparationAppOnly,...discourseAppOnly,...groupAppOnly,...guidedAppOnly]);
+export const readTasks=new Set(['data_epoch_get','capabilities','operation_get','account_grants',...profileReadTasks,...sourceReadTasks,...projectReadTasks,...publicationReadTasks,...readerReadTasks,...catalogReadTasks,...retentionReadTasks,...authoringReadTasks,...parameterReadTasks,...courseReadTasks,...accessReadTasks,...questionnaireReadTasks,...courseStudyReadTasks,...curriculumReadTasks,...preparationReadTasks,...discourseReadTasks,...groupReadTasks,...guidedReadTasks]);
+const studyTasks=new Set(['data_epoch_get','study_session_get','course_list','course_context_get','course_get','course_source_get','course_study_get','course_study_event','course_attempts','questionnaire_list','questionnaire_get','questionnaire_draft','questionnaire_submit','operation_get','preparation_list','preparation_get','preparation_request','preparation_authorize','guided_bank','repertoire_bank','memory_list','memory_save','memory_epoch_get','memory_reference_confirm',...discourseAppOnly,...groupAppOnly,...guidedAppOnly]);
 const detailed:Partial<Record<TaskName,string>>={
  data_epoch_get:'Recupera a geração atual dos dados autorizados. Inclua o resultado em dataEpochs ao criar novas escritas; conserve o valor original nos reenvios. DATA_EPOCH_CHANGED exige reabrir o contexto, nunca reaplicar automaticamente um corpo antigo.',
  course_create:'Cria curso individual de uma disciplina real do edital, para um perfil autorizado, sem base comum. Consulte course_list para retomar antes de criar.',
@@ -52,6 +53,7 @@ const detailed:Partial<Record<TaskName,string>>={
  study_code_create:'Emite código de estudo sem conta, somente para cursos/questionários indicados. Segredo é retornado uma vez, fora do recibo.',
  transfer_request:'Solicita transferência de perfil existente à conta com e-mail confirmado. O destinatário aceita no aplicativo; antigo administrador perde autoridade.',
  course_prompt_save:'Edita ou restaura orientação fixa da conta mediante pedido explícito. Preserva histórico e não altera cursos já publicados.',
+ guided_bank:'Consulta somente o banco público versionado de perguntas facultativas, sem respostas de estudantes. O app conduz as perguntas sem IA; o autor recupera apenas respostas confirmadas e autorizadas via preparation_context.',
  capabilities:'Lista tarefas tipadas e a fronteira entre autoria no ChatGPT e estudo no aplicativo. Leia antes de iniciar.',
  parameter_get:'Consulta escolhas fixadas por conta/projeto/unidade, intenção, requisitos herdados e substituições explícitas. Ausência de escolha permite decisão automática do autor.',
  parameter_save:'Grava intenção e parâmetros no alcance autorizado com revisão esperada. Requisitos independentes se acumulam. Uma proposta não autoriza esta escrita; não regenera conteúdo publicado.',
@@ -90,6 +92,7 @@ export async function execute(name:TaskName,input:unknown,identity:Identity,chan
  await transaction(identity,async()=>ensure(readTasks.has(name)||identity.permission==='write','FORBIDDEN','Cliente autorizado somente para leitura.',403));
  try{
   if(Object.hasOwn(groupSchemas,name))return await groupTask(identity,name as keyof typeof groupSchemas,input);
+  if(Object.hasOwn(guidedSchemas,name))return await guidedTask(identity,name as keyof typeof guidedSchemas,input);
   if(Object.hasOwn(discourseSchemas,name))return await discourseTask(identity,name as keyof typeof discourseSchemas,input);
   if(Object.hasOwn(preparationSchemas,name))return await preparationTask(identity,name as keyof typeof preparationSchemas,input);
   if(Object.hasOwn(curriculumSchemas,name))return await curriculumTask(identity,name as keyof typeof curriculumSchemas,input);
@@ -108,7 +111,7 @@ export async function execute(name:TaskName,input:unknown,identity:Identity,chan
   if(Object.hasOwn(parameterSchemas,name))return await parameterTask(identity,name as keyof typeof parameterSchemas,input);
   const a=systemSchemas[name as keyof typeof systemSchemas].parse(input) as any;
   if(name==='data_epoch_get')return transaction(identity,async db=>(await db.query('select um.data_epochs() as epochs')).rows[0].epochs);
-  if(name==='capabilities')return {program:'UM-20261101-v1',evolution:'UM-CONCURSOS-SIMPLICIDADE-20261205-01',authoring:'ChatGPT Chat/Work MCP',study:'Web/Android',tasks:Object.keys(schemas).filter(n=>!(channel==='mcp'||identity.clientId)||!appOnlyTasks.has(n as TaskName)).map(n=>({name:n,readOnly:readTasks.has(n),description:descriptions[n as TaskName]})),contracts:{course:'um-course/2',legacy:'um-package/1',offsets:'unicode-code-points-[start,end)',files:'openai/fileParams',receipts:'stable-operationId',writeGeneration:'data_epoch_get -> dataEpochs captured with original intent; never rebase old writes after reset',personalization:'whole-course-per-profile',review:'exact-revision-read-item-requirement-source-inspect-correct-publish'},hostFileProof:'external-evidence-required; capabilities is not a test execution'};
+  if(name==='capabilities')return {program:'UM-20261101-v1',evolution:'UM-REPERTORIO-GUIADO-20261207-01',authoring:'ChatGPT Chat/Work MCP',study:'Web/Android',tasks:Object.keys(schemas).filter(n=>!(channel==='mcp'||identity.clientId)||!appOnlyTasks.has(n as TaskName)).map(n=>({name:n,readOnly:readTasks.has(n),description:descriptions[n as TaskName]})),contracts:{guidedRepertoire:'um-guided-repertoire-bank/1',guidedBank:'UM-REPERTORIO-GUIADO-20261207:1',course:'um-course/2',legacy:'um-package/1',offsets:'unicode-code-points-[start,end)',files:'openai/fileParams',receipts:'stable-operationId',writeGeneration:'data_epoch_get -> dataEpochs captured with original intent; never rebase old writes after reset',personalization:'whole-course-per-profile',review:'exact-revision-read-item-requirement-source-inspect-correct-publish'},hostFileProof:'external-evidence-required; capabilities is not a test execution'};
   if(name==='account_grants')return accountClients(identity);
   return await transaction(identity,async db=>{
    if(name==='operation_get'){

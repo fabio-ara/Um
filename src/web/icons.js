@@ -2,6 +2,11 @@ export function renderUiIcon(iconName, className = "ui-icon") {
   const classes = `${className}`.trim();
 
   const toolPaths = {
+    more: '<circle cx="3" cy="8" r=".8"/><circle cx="8" cy="8" r=".8"/><circle cx="13" cy="8" r=".8"/>',
+    recipe: '<path d="M3 1v6M1 1v4q0 2 2 2t2-2V1M3 7v8M11 1v14M11 1c5 3 5 7 0 7"/>',
+    film: '<rect x="1" y="2" width="14" height="12" rx="1"/><path d="M5 2v12M11 2v12M1 6h4M1 10h4M11 6h4M11 10h4"/>',
+    game: '<rect x="1" y="4" width="14" height="9" rx="3"/><path d="M3 8h4M5 6v4M10 8h.1M12 10h.1"/>',
+    idea: '<path d="M5 11C0 7 3 1 8 1s8 6 3 10M5 11h6v3H5zM6 16h4"/>',
     'clipboard-list': '<rect x="3" y="2.5" width="10" height="12" rx="1.5"/><rect x="6" y="1" width="4" height="3" rx="1"/><path d="M6 7h4M6 10h4M6 13h3"/>',
     landmark: '<path d="m1 6 7-4 7 4H1zm1 8h12M4 8v4M8 8v4M12 8v4"/>',
     palette: '<path d="M8 1a7 7 0 1 0 0 14h1c2 0 2-2 1-3s1-2 3-2C17 10 14 1 8 1z"/><circle cx="4" cy="7" r=".6"/><circle cx="7" cy="4" r=".6"/><circle cx="11" cy="5" r=".6"/>',

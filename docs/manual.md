@@ -102,3 +102,9 @@ Para continuar, veja [primeiros passos](primeiros-passos.md), [estudo](estudar.m
 ## Fundamentação e limites
 
 A [revisão de literatura](revisao-de-literatura.md) reúne a pesquisa desta consolidação e a base consultada no AraLearn. A [bibliografia](referencias.md) identifica as fontes e os limites de acesso; a [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) liga evidências e decisões. O intervalo em telas, a integração pessoal e o indicador de blocos são decisões do Um a avaliar, não resultados de eficácia demonstrados por essas referências. O [relatório da consolidação 0.5](consolidacao-0.5.0.md) registra o fechamento da entrega.
+
+## Evolução do repertório em validação — 7/12/2026
+
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da implementação em validação. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.
+
+O [relatório da candidata 0.7.0](repertorio-guiado-0.7.0.md) e a [matriz focal](repertorio-guiado-aceite.md) registram o que foi testado localmente e por que a publicação ainda está bloqueada.

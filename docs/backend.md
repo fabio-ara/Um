@@ -55,3 +55,7 @@ A prova também inspeciona o volume do contêiner `um-storage`.
 exercitar o mesmo fluxo no Node e no Deno. Carregue `.env` ao iniciar o executor
 das provas de navegador. Nenhuma dessas provas substitui o host ChatGPT, backend
 hospedado ou APK assinado.
+
+## Repertório guiado em validação — 7/12/2026
+
+O [contrato aditivo](repertorio-guiado-contrato.md) especifica as instâncias, os snapshots de pergunta, o histórico, a fila existente e a fronteira app/MCP. Não substitui os gates de revisão exata nem certifica publicação.

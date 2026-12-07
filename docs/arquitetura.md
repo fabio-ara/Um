@@ -65,3 +65,7 @@ Para fundamentação, decisões e limites, consulte [revisão de literatura](rev
 ### Custódia de fontes pessoais
 
 Fontes que derivam de memória carregam `preparation_id`, `memory_context` versionado e estado de retirada. Políticas restritivas fecham os antigos caminhos de proprietário para leitura e mutação; os índices e arquivos seguem o mesmo alcance. O conteúdo histórico é preservado na transferência, enquanto a permissão autoral externa é encerrada. A revogação explícita de uma referência retira derivados, elimina índices e metadados pessoais e produz recibos de exclusão de arquivos. `tests/personal-sources.integration.test.ts` inclui escrita sem filtro pelo antigo importador, retomada pelo titular e preservação de uma edição independente.
+
+## Repertório guiado em validação — 7/12/2026
+
+O [contrato aditivo](repertorio-guiado-contrato.md) especifica as instâncias, os snapshots de pergunta, o histórico, a fila existente e a fronteira app/MCP. Não substitui os gates de revisão exata nem certifica publicação.
