@@ -66,6 +66,7 @@ test('três respostas offline na mesma referência avançam e sincronizam uma ve
   await page.getByRole('checkbox',{name:'Só o nome',exact:true}).check();await confirm(page,'O que esta referência representa para você?');
   await page.getByRole('checkbox',{name:'Algo de que gosto',exact:true}).check();await confirm(page,'Você gostaria de encontrar esta referência em exemplos de estudo?');expect(await f.rows()).toHaveLength(0);
   await context.setOffline(false);await expect.poll(async()=> (await f.rows()).length).toBe(3);
+  await expect(page.locator('[data-guided-status]')).toHaveText('Respostas sincronizadas.');
   const rows=await f.rows();expect(new Set(rows.map(r=>r.id)).size).toBe(3);expect(rows.every(r=>r.revision===1)).toBe(true);
  }finally{await context.setOffline(false);await f.ctx.close();}
 });
@@ -92,6 +93,9 @@ test('dois clientes conservam rascunho em conflito; gravação local falha sem a
   await page.evaluate(()=>{const prototype=IDBObjectStore.prototype;const original=prototype.put;(window as any).restoreGuidedStorage=()=>prototype.put=original;prototype.put=function(value:any,...args:any[]){if(this.name==='records'&&String(value?.key).includes('guided-workspace'))throw new DOMException('Synthetic quota exhausted','QuotaExceededError');return original.call(this,value,...args);};});
   await page.getByLabel('Sua resposta (opcional)',{exact:true}).fill('Texto preservado apesar da falha');await expect(page.locator('[data-guided-error]')).toContainText('Não foi possível guardar');
   await page.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(page.getByLabel('Sua resposta (opcional)',{exact:true})).toHaveValue('Texto preservado apesar da falha');expect((await f.rows()).filter(r=>r.provenance.questionId==='RGC-001')).toHaveLength(1);
+  // Wait for this failed confirmation to finish before removing the injected
+  // quota failure. The earlier draft error does not acknowledge this operation.
+  await expect(page.locator('[data-guided-error]')).toHaveText('Synthetic quota exhausted');
   await page.evaluate(()=>(window as any).restoreGuidedStorage());await confirm(page,'O que você consegue lembrar desta referência agora?');expect((await f.rows()).filter(r=>r.provenance.questionId==='RGC-001')).toHaveLength(2);
  }finally{await second.close();await f.ctx.close();}
 });
@@ -181,6 +185,7 @@ test('fila de banco incompatível conserva o rascunho para nova confirmação ex
   await context.setOffline(false);
   await expect.poll(()=>page.evaluate(id=>new Promise<string>((resolve,reject)=>{const request=indexedDB.open('um-offline-v1');request.onsuccess=()=>{const db=request.result,r=db.transaction('operations').objectStore('operations').getAll();r.onsuccess=()=>{db.close();resolve(r.result.find(x=>x.id===id)?.state);};r.onerror=()=>reject(r.error);};}),queuedId)).toBe('conflict');
   expect(await f.rows()).toHaveLength(0);
+  await expect(page.locator('[data-guided-status]')).not.toHaveText('Respostas sincronizadas.');
   await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();await expect(page.getByLabel('Sua resposta (opcional)',{exact:true})).toHaveValue('Referência da versão antiga');
   await confirm(page,'O que você consegue lembrar desta referência agora?');expect(await f.rows()).toHaveLength(1);expect((await f.rows())[0].bank_version).toBe('1');
   expect((await f.ctx.admin.query('select id from um.study_operations where id=$1',[queuedId])).rows).toHaveLength(0);
@@ -209,7 +214,10 @@ test('rede inacessível com navigator online mantém criação e confirmação l
   await page.getByRole('button',{name:'Outra referência',exact:true}).click();await expect(page.locator('[data-guided-error]')).toBeEmpty();
   await page.getByLabel('Sua resposta (opcional)',{exact:true}).fill('Referência sem transporte');await confirm(page,'O que você consegue lembrar desta referência agora?');
   await expect(page.locator('[data-guided-status]')).toContainText('aguardando sincronização');expect(await f.rows()).toHaveLength(0);
-  await page.unroute('**/api/**');await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await openStudies(page);await expect.poll(async()=> (await f.rows()).length).toBe(1);
+  await page.unroute('**/api/**');await page.getByRole('button',{name:'Conexão e sincronização',exact:true}).click();
+  await expect.poll(async()=> (await f.rows()).length).toBe(1);
+  await expect(page.locator('[data-guided-status]')).toHaveText('Respostas sincronizadas.');
+  await expect(page.getByRole('heading',{name:'O que você consegue lembrar desta referência agora?',exact:true})).toBeVisible();
  }finally{await f.ctx.close();}
 });
 

@@ -32,7 +32,10 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  const refName=()=>{const label=items.find(i=>i.provenance.questionId==='RGC-001'&&i.semantic_state==='answered');return label?String(label.value):'Referência sem identificação';};
  const scope=()=>({profileId:o.profileId,referenceId:route.referenceId!});
  const isPending=(qid:string)=>pending.some(op=>op.arguments.referenceId===route.referenceId&&op.arguments.questionId===qid);
- const readPending=async()=>{const operations=await o.store.operations();pending=operations.filter(op=>['local','pending','uncertain'].includes(op.state)&&op.task==='guided_answer_save');for(const [key,draft] of Object.entries(workspace.drafts))if(draft.pendingOperationId&&operations.some(op=>op.id===draft.pendingOperationId&&op.state==='confirmed'))delete workspace.drafts[key];};
+ const readPending=async()=>{const operations=await o.store.operations();pending=operations.filter(op=>['local','pending','uncertain'].includes(op.state)&&op.task==='guided_answer_save');for(const [key,draft] of Object.entries(workspace.drafts))if(draft.pendingOperationId&&operations.some(op=>op.id===draft.pendingOperationId&&op.state==='confirmed'))delete workspace.drafts[key];
+  const referenceOperations=operations.filter(op=>op.task==='guided_answer_save'&&op.arguments.referenceId===route.referenceId);
+  if(savedNotice==='Confirmada neste aparelho; aguardando sincronização.'&&referenceOperations.length&&referenceOperations.every(op=>op.state==='confirmed'))status('Respostas sincronizadas.');
+ };
  const overlay=()=>{for(const op of pending){const a=op.arguments,q=presentedQuestion(a.questionId,a.themeId,allAnswers(),a.referenceId);const item={id:a.itemId,profile_id:o.profileId,guided_reference_id:a.referenceId,question_key:`RG:${a.referenceId}:${a.questionId}:${a.questionVersion}`,semantic_state:a.state,value:a.value,private_only:a.privateOnly,revision:a.expectedRevision,pending:true,guided_active:true,provenance:{questionId:a.questionId,questionVersion:a.questionVersion,themeId:a.themeId,variantId:a.variantId,questionPrompt:q.prompt,questionOptions:q.options??[]}};if(a.referenceId===route.referenceId){const index=items.findIndex(i=>i.id===a.itemId);if(index<0)items.push(item);else items[index]=item;}if(q.scope==='theme'){themeItems=themeItems.filter(i=>i.provenance.questionId!==a.questionId);themeItems.push(item);}}};
  async function loadReference(){
   items=[];await readPending();
@@ -40,7 +43,9 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
    for(const item of items)if(item.semantic_state==='deleted')delete workspace.drafts[draftKey(item.provenance.questionId)];
    if(r.reference.deleted_at){forgetReference(route.referenceId!);route={view:'history'};savedNotice='';await saveWorkspace();error='Esta referência foi excluída. Seus rascunhos antigos foram retirados.';}
   }catch(e){const failure=e as any,unavailable=['NOT_FOUND','OFFLINE','TRANSPORT'].includes(failure.code)||[404,503].includes(failure.status)||e instanceof TypeError&&/fetch|network|load failed/i.test(e.message);if(!workspace.localReferences[route.referenceId!]||!unavailable)throw e;}
-  overlay();
+  // The API read can reconcile the queue. Do not overlay its confirmed result
+  // with the stale pending snapshot captured before that reconciliation.
+  await readPending();overlay();
  }
  async function loadList(){
   const res=await o.api('guided_reference_list',{profileId:o.profileId,offset:workspace.page*10,limit:10,search:workspace.search,...(workspace.themeFilter?{themeId:workspace.themeFilter}:{})});refs=res.items;themeItems=res.themeAnswers??[];await readPending();
@@ -171,6 +176,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  root.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu){menu=false;render();root.querySelector<HTMLElement>('[data-action=rg-menu]')?.focus();event.preventDefault();}},{signal:controller.signal});
  window.addEventListener('popstate',event=>{if(disposed)return;if(event.state?.umGuided===tag){routeStack.pop();void navigate(event.state.route,false).catch(draftError);}else void leave().catch(draftError);},{signal:controller.signal});
  window.addEventListener('online',()=>{if(!busy&&!disposed)void (route.referenceId?loadReference():route.view==='history'?loadList():Promise.resolve()).then(()=>render()).catch(()=>status('Conecte-se para sincronizar suas respostas.'));},{signal:controller.signal});
+ window.addEventListener('um-sync-complete',event=>{if((event as CustomEvent).detail?.profileId!==o.profileId||busy||disposed)return;void (route.referenceId?loadReference():route.view==='history'?loadList():readPending()).then(()=>render()).catch(()=>status('Conecte-se para conferir suas respostas.'));},{signal:controller.signal});
  window.addEventListener('um-memory-invalidated',event=>{if((event as CustomEvent).detail?.profileId!==o.profileId||busy||disposed)return;workspace.needsReconciliation=true;void (route.referenceId?loadReference():loadList()).then(()=>saveWorkspace()).then(()=>render()).catch(()=>status('As referências mudaram. Confira seu rascunho antes de confirmar.'));},{signal:controller.signal});
  window.addEventListener('um-flush',()=>void saveWorkspace().catch(draftError),{signal:controller.signal});
  try{epoch=Number((await o.api('memory_epoch_get',{profileId:o.profileId})).epoch);if(route.referenceId)await loadReference();if(route.view==='history'||route.view==='themes')await loadList();render();}catch(e){error=(e as Error).message;render();}
