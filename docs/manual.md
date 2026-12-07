@@ -1,6 +1,6 @@
 # Manual do Um
 
-Este guia acompanha o **Um 0.7.1, publicado em 7 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](repertorio-guiado-0.7.1.md).
+Este guia descreve o **Um 0.8.0**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 
@@ -34,7 +34,7 @@ O **repertório é facultativo**. Respostas privadas guardadas no Um não autori
 
 A autorização é por referência confirmada: escolher um tema não autoriza todos os itens, e guardar uma resposta no Um não a envia ao ChatGPT. Cada referência pode ser autorizada ou mantida apenas para si; familiaridade declarada não equivale a domínio. Perguntas facultativas podem ser puladas, respondidas como “não sei ou não lembro”, deixadas sem informação por escolha da pessoa ou excluídas, e nenhuma opção vem pré-selecionada. Uma resposta antiga com vários nomes só se divide em referências após confirmação explícita do titular.
 
-O [guia de perfis e questionários](perfis-questionarios.md) explica como distinguir declaração, diagnóstico, relato de terceiro e inferência.
+O [guia de perfis e questionários](perfis-questionarios.md) explica como distinguir declaração, diagnóstico, relato de terceiro e inferência. O [repertório concreto](repertorio-concreto.md) descreve a nova entrada em coleção primária, a lista de nomes em linhas e a seleção do que detalhar.
 
 ## O que esperar das explicações
 

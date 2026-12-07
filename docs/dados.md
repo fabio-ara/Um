@@ -1,6 +1,6 @@
 # Perfis, dados e acesso
 
-Este guia acompanha o **Um 0.7.0, publicado em 7 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](repertorio-guiado-0.7.0.md).
+Este guia descreve os controles do **Um 0.8.0**. Consulte a versão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 O Um relaciona cursos e registros de estudo a perfis. Uma conta pode administrar mais de um perfil, mas isso não mistura automaticamente conhecimentos, respostas ou progresso.
 
@@ -21,6 +21,10 @@ O assistente deve preservar a origem da informação. Uma declaração do titula
 O uso de tentativas, apoios e percurso na autoria de uma nova edição depende de autorização própria nessa preparação. Essa autorização não permite que o autor registre respostas em nome do estudante.
 
 O **repertório é facultativo**. Respostas privadas salvas no Um não autorizam automaticamente o envio ao ChatGPT. A autorização é dada por preparação, finalidade e autor, e o operador da conversa poderá ler os dados enviados. A revogação alcança os derivados controlados pelo Um e os caches quando reconectam, mas não apaga magicamente cópias externas, aparelhos desconectados ou material já levado a outro sistema.
+
+No [repertório concreto](repertorio-concreto.md), a identificação, cada aspecto e seus detalhes são informações separadas. Autorizar o nome de um prato não autoriza enviar o relato sobre quem o preparou. A preferência por encontrar uma referência nos exemplos também não autoriza o envio. Marcar um aspecto sem preencher seus campos apenas declara uma lembrança parcial; o autor não recebe um detalhe que você não contou.
+
+Desmarcar um aspecto conserva seu texto como rascunho neste aparelho. Ao continuar, o aspecto e seus detalhes deixam de integrar a resposta ativa. Uma autorização anterior não é transferida silenciosamente para informações novas ou alteradas. As respostas dos questionários anteriores conservam seu enunciado e significado originais.
 
 Se a preparação for conduzida por outra pessoa, confira o acesso concedido e o que foi registrado no perfil. Dados pessoais não devem aparecer em demonstrações públicas ou em exemplos de outros estudantes. Quando o estudo é preparado para outra pessoa, o relato do administrador conserva essa identificação; o destinatário responde pelo aplicativo, com conta ou acesso de estudo permitido. Não há geração automática depois do envio do questionário: é preciso pedir na conversa que o assistente recupere as respostas autorizadas e continue. Documentação, capturas e relatórios públicos não devem publicar identificadores pessoais, registros privados de limpeza ou biografias de estudantes; use cenários sintéticos e dados removidos.
 

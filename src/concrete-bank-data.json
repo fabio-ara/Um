@@ -1,0 +1,4803 @@
+{
+  "schema_version": "um-concrete-repertoire-bank/2",
+  "bank_id": "UM-REPERTORIO-CONCRETO-20261207",
+  "version": 2,
+  "language": "pt-BR",
+  "themes": [
+    {
+      "id": "cozinha",
+      "label": "Cozinha e comida"
+    },
+    {
+      "id": "musica",
+      "label": "Música"
+    },
+    {
+      "id": "livros",
+      "label": "Livros e histórias"
+    },
+    {
+      "id": "filmes",
+      "label": "Filmes e séries"
+    },
+    {
+      "id": "jogos",
+      "label": "Jogos"
+    },
+    {
+      "id": "ideias",
+      "label": "Ideias, filosofia e tradições"
+    },
+    {
+      "id": "atividades",
+      "label": "Atividades e trabalho"
+    },
+    {
+      "id": "lugares",
+      "label": "Lugares"
+    },
+    {
+      "id": "pessoas",
+      "label": "Pessoas e experiências"
+    },
+    {
+      "id": "estudos",
+      "label": "O que já estudei"
+    }
+  ],
+  "collections": [
+    {
+      "id": "coz_pratos",
+      "theme_id": "cozinha",
+      "label": "Pratos e comidas",
+      "entity_kind": "dish",
+      "inventory_prompt": "Quais pratos ou comidas você conhece bem ou gostaria de registrar?",
+      "item_label": "Prato ou comida",
+      "hint": "Pode escrever vários nomes, um por linha. Uma descrição como “o bolo que faço aos domingos” também serve.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Sei quais são os componentes do prato.",
+          "authoring_use": "Registrar partes reconhecidas, sem presumir ingredientes, receita ou domínio de programação.",
+          "fields": [
+            {
+              "prompt": "Quais são os componentes?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "food_component",
+              "relation_kind": "has_components",
+              "id": "coz_pratos.componentes.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_pratos.componentes",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro do sabor ou da textura.",
+          "authoring_use": "Registrar reconhecimento sensorial declarado; não inferir preferência nem condição de saúde.",
+          "fields": [
+            {
+              "prompt": "Como você descreveria o sabor ou a textura?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_pratos.sabor.descricao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_pratos.sabor",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei como é preparado ou já acompanhei o preparo.",
+          "authoring_use": "Obter uma operação conhecida sem concluir que a pessoa cozinha o prato.",
+          "fields": [
+            {
+              "prompt": "Que parte do preparo você conhece?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_pratos.preparo.passos",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Há uma etapa que espera outra terminar? Qual?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_pratos.preparo.ordem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_pratos.preparo",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Conheço lugares que servem esse prato.",
+          "authoring_use": "Localizar estabelecimentos reconhecidos sem inventar endereço, preço ou visita.",
+          "fields": [
+            {
+              "prompt": "Quais lugares?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "place",
+              "relation_kind": "served_at_as_reported",
+              "id": "coz_pratos.lugares.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que você associa ao prato nesses lugares?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_pratos.lugares.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_pratos.lugares",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de pessoas com quem comi ou preparei esse prato.",
+          "authoring_use": "Obter companhia realmente relatada; o nome não autoriza exposição nem invenção de acontecimentos.",
+          "fields": [
+            {
+              "prompt": "Com quem? Pode usar apelidos ou relações.",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "real_person_as_reported",
+              "relation_kind": "shared_food_experience",
+              "id": "coz_pratos.pessoas.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que vocês fizeram ou em que ocasião?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_pratos.pessoas.ocasiao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_pratos.pessoas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma ocasião ou fase da vida ligada a esse prato.",
+          "authoring_use": "Guardar contexto biográfico declarado sem exigir data precisa ou intensidade emocional.",
+          "fields": [
+            {
+              "prompt": "Que ocasião ou fase você associa a ele?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_pratos.ocasiao.relato",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_pratos.ocasiao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "coz_pratos.componentes",
+        "coz_pratos.sabor",
+        "coz_pratos.preparo",
+        "coz_pratos.lugares",
+        "coz_pratos.pessoas",
+        "coz_pratos.ocasiao"
+      ]
+    },
+    {
+      "id": "coz_ingredientes",
+      "theme_id": "cozinha",
+      "label": "Ingredientes e alimentos",
+      "entity_kind": "ingredient",
+      "inventory_prompt": "Quais ingredientes ou alimentos você reconhece e gostaria de registrar?",
+      "item_label": "Ingrediente ou alimento",
+      "hint": "Podem ser nomes conhecidos por comprar, comer, ver ou usar; não precisa saber cozinhar.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Reconheço a aparência, o sabor ou a textura.",
+          "authoring_use": "Capturar características lembradas, não classificação científica presumida.",
+          "fields": [
+            {
+              "prompt": "Que característica você reconhece?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_ingredientes.aparencia.descricao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_ingredientes.aparencia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo esse ingrediente a pratos que conheço.",
+          "authoring_use": "Relacionar ingrediente e prato segundo o relato, sem completar uma receita.",
+          "fields": [
+            {
+              "prompt": "Quais pratos?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "dish",
+              "relation_kind": "used_in_dishes",
+              "id": "coz_ingredientes.pratos.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_ingredientes.pratos",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei algum uso desse ingrediente.",
+          "authoring_use": "Obter um uso concreto para futura comparação, sem atribuir experiência prática não declarada.",
+          "fields": [
+            {
+              "prompt": "Para que ele é usado nesse caso?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_ingredientes.uso.uso",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_ingredientes.uso",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de como ele muda durante algum preparo.",
+          "authoring_use": "Obter transformação observada ou aprendida, sem equiparar transformação material a processamento de dados.",
+          "fields": [
+            {
+              "prompt": "Como ele fica antes e depois?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_ingredientes.mudanca.antes_depois",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Em qual preparo isso acontece?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_ingredientes.mudanca.preparo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_ingredientes.mudanca",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei o que observo ao escolher esse alimento.",
+          "authoring_use": "Conhecer critérios cotidianos de comparação sem pedir informações clínicas ou financeiras.",
+          "fields": [
+            {
+              "prompt": "O que você observa ao escolher?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_ingredientes.escolha.criterios",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_ingredientes.escolha",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo esse alimento a alguém, a um lugar ou a uma ocasião.",
+          "authoring_use": "Permitir contexto pessoal voluntário sem pressupor convívio ou visita.",
+          "fields": [
+            {
+              "prompt": "Qual associação vem à lembrança?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_ingredientes.lembranca.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_ingredientes.lembranca",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "coz_ingredientes.aparencia",
+        "coz_ingredientes.pratos",
+        "coz_ingredientes.uso",
+        "coz_ingredientes.mudanca",
+        "coz_ingredientes.escolha",
+        "coz_ingredientes.lembranca"
+      ]
+    },
+    {
+      "id": "coz_preparos",
+      "theme_id": "cozinha",
+      "label": "Receitas e modos de preparar",
+      "entity_kind": "recipe_or_preparation",
+      "inventory_prompt": "Quais receitas ou modos de preparar você conhece?",
+      "item_label": "Receita ou modo de preparar",
+      "hint": "Pode ser algo que faz, viu fazer ou aprendeu; uma descrição curta basta.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de algumas etapas.",
+          "authoring_use": "Obter sequência relatada; guardar a ordem como parte da declaração.",
+          "fields": [
+            {
+              "prompt": "Quais etapas você lembra, na ordem em que acontecem?",
+              "type": "long_text",
+              "required": false,
+              "id": "coz_preparos.etapas.passos",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_preparos.etapas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma etapa que depende de outra.",
+          "authoring_use": "Obter uma dependência concreta sem inventar tempos ou resultados.",
+          "fields": [
+            {
+              "prompt": "O que precisa acontecer antes de quê?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_preparos.espera.dependencia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_preparos.espera",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Reconheço os utensílios usados.",
+          "authoring_use": "Registrar ferramentas familiares e seus usos, sem lista presumida.",
+          "fields": [
+            {
+              "prompt": "Quais utensílios?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "tool",
+              "relation_kind": "uses_tools",
+              "id": "coz_preparos.utensilios.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Para que serve algum deles nesse preparo?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_preparos.utensilios.uso",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_preparos.utensilios",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei como reconheço que uma etapa chegou ao ponto.",
+          "authoring_use": "Capturar critério observável de decisão, sem prescrever segurança alimentar.",
+          "fields": [
+            {
+              "prompt": "O que você observa para reconhecer esse ponto?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_preparos.ponto.sinal",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_preparos.ponto",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Conheço outro jeito de fazer.",
+          "authoring_use": "Obter contraste conhecido sem declarar uma versão canônica.",
+          "fields": [
+            {
+              "prompt": "O que muda entre os jeitos que você conhece?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_preparos.variacao.diferenca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_preparos.variacao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de onde ou com quem aprendi esse preparo.",
+          "authoring_use": "Guardar proveniência declarada e uma lembrança, sem inferir parentesco ou tradição.",
+          "fields": [
+            {
+              "prompt": "Onde ou com quem?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_preparos.aprendi.origem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Que parte dessa aprendizagem você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "coz_preparos.aprendi.lembranca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "coz_preparos.aprendi",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "coz_preparos.etapas",
+        "coz_preparos.espera",
+        "coz_preparos.utensilios",
+        "coz_preparos.ponto",
+        "coz_preparos.variacao",
+        "coz_preparos.aprendi"
+      ]
+    },
+    {
+      "id": "mus_faixas",
+      "theme_id": "musica",
+      "label": "Músicas e faixas",
+      "entity_kind": "music_track",
+      "inventory_prompt": "Quais músicas ou faixas você lembra e gostaria de registrar?",
+      "item_label": "Música ou faixa",
+      "hint": "Pode usar o título ou uma descrição; não precisa lembrar artista ou álbum agora.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Reconheço a melodia, o ritmo, a voz ou algum instrumento.",
+          "authoring_use": "Registrar características efetivamente reconhecidas, sem atribuir formação musical.",
+          "fields": [
+            {
+              "prompt": "Que som ou parte você reconhece?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_faixas.som.detalhe",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_faixas.som",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma ideia ou passagem da letra.",
+          "authoring_use": "Obter a interpretação pessoal sem tratar a letra como biografia do artista.",
+          "fields": [
+            {
+              "prompt": "Que ideia ou passagem você lembra com suas palavras?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_faixas.letra.ideia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que ela significa para você?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_faixas.letra.sentido",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_faixas.letra",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de quem fala ou de alguma personagem na letra.",
+          "authoring_use": "Distinguir voz da letra, personagem e artista; contexto não informado permanece desconhecido.",
+          "fields": [
+            {
+              "prompt": "Quem fala ou quais personagens você lembra?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "lyric_voice_or_character",
+              "relation_kind": "appears_in_lyrics",
+              "id": "mus_faixas.voz.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Qual voz ou personagem, e o que ela diz ou faz na letra?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_faixas.voz.situacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_faixas.voz",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de quem canta ou toca, ou da versão que conheço.",
+          "authoring_use": "Registrar a versão ou execução conhecida, mesmo sendo só uma; diferença só quando houver versões comparadas. Não atribuir composição ou voz lírica ao intérprete.",
+          "fields": [
+            {
+              "prompt": "Quem canta ou toca, ou qual versão você conhece?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "music_performance",
+              "relation_kind": "known_versions",
+              "id": "mus_faixas.versoes.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Se conhece mais de uma versão, que diferença percebe entre elas?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_faixas.versoes.diferenca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_faixas.versoes",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de situações em que ouvi essa música.",
+          "authoring_use": "Obter contexto de escuta relatado, sem inventar lugar, companhia ou data.",
+          "fields": [
+            {
+              "prompt": "Em que situação você a ouviu ou costuma ouvir?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_faixas.escuta.situacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Se quiser, com quem você associa essa escuta?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_faixas.escuta.companhia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_faixas.escuta",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei cantar, tocar ou acompanhar alguma parte.",
+          "authoring_use": "Registrar uma prática específica sem presumir domínio da obra inteira.",
+          "fields": [
+            {
+              "prompt": "Qual parte e o que você consegue fazer nela?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_faixas.trecho.parte",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_faixas.trecho",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "mus_faixas.som",
+        "mus_faixas.letra",
+        "mus_faixas.voz",
+        "mus_faixas.versoes",
+        "mus_faixas.escuta",
+        "mus_faixas.trecho"
+      ]
+    },
+    {
+      "id": "mus_albuns",
+      "theme_id": "musica",
+      "label": "Álbuns e gravações",
+      "entity_kind": "music_album",
+      "inventory_prompt": "Quais álbuns ou gravações você conhece?",
+      "item_label": "Álbum ou gravação",
+      "hint": "Uma descrição como “o disco que eu ouvia em casa” também identifica uma lembrança.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de músicas dessa gravação.",
+          "authoring_use": "Relacionar faixas lembradas ao álbum sem completar a discografia.",
+          "fields": [
+            {
+              "prompt": "Quais músicas?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "music_track",
+              "relation_kind": "remembered_tracks",
+              "id": "mus_albuns.faixas.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_albuns.faixas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro da ordem de alguma parte do álbum.",
+          "authoring_use": "Capturar ordem conhecida; não pressupor que playlist e álbum têm a mesma organização.",
+          "fields": [
+            {
+              "prompt": "O que vem antes ou depois de quê?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_albuns.ordem.sequencia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_albuns.ordem",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Reconheço a capa ou a apresentação.",
+          "authoring_use": "Obter detalhe visual reconhecível sem usar gosto como prova de conteúdo conhecido.",
+          "fields": [
+            {
+              "prompt": "Que detalhe você reconhece?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_albuns.capa.detalhe",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_albuns.capa",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de artistas ligados a essa gravação.",
+          "authoring_use": "Guardar atribuição lembrada como relato, sujeita a conferência factual na autoria.",
+          "fields": [
+            {
+              "prompt": "Quais artistas?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "real_person_or_group_as_reported",
+              "relation_kind": "credited_as_recalled",
+              "id": "mus_albuns.participantes.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_albuns.participantes",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Percebo diferenças entre músicas dessa gravação.",
+          "authoring_use": "Obter comparação concreta entre partes conhecidas.",
+          "fields": [
+            {
+              "prompt": "Quais músicas você compara?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_albuns.contraste.partes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Que diferença você percebe?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_albuns.contraste.diferenca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_albuns.contraste",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo esse álbum a uma fase ou ocasião da minha vida.",
+          "authoring_use": "Preservar contexto histórico declarado, sem deduzir gosto atual.",
+          "fields": [
+            {
+              "prompt": "Que fase ou ocasião?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_albuns.historia.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_albuns.historia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "mus_albuns.faixas",
+        "mus_albuns.ordem",
+        "mus_albuns.capa",
+        "mus_albuns.participantes",
+        "mus_albuns.contraste",
+        "mus_albuns.historia"
+      ]
+    },
+    {
+      "id": "mus_artistas",
+      "theme_id": "musica",
+      "label": "Artistas e grupos musicais",
+      "entity_kind": "music_artist_or_group",
+      "inventory_prompt": "Quais artistas ou grupos musicais você conhece e gostaria de registrar?",
+      "item_label": "Artista ou grupo",
+      "hint": "Não é necessário lembrar nomes de integrantes nem conhecer a biografia deles.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de músicas ou álbuns desse artista.",
+          "authoring_use": "Conectar artista e obras lembradas; atribuições são conferidas depois, quando necessárias.",
+          "fields": [
+            {
+              "prompt": "Quais músicas ou álbuns?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "music_work",
+              "relation_kind": "works_as_recalled",
+              "id": "mus_artistas.obras.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_artistas.obras",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Reconheço algo no jeito de cantar, tocar ou compor.",
+          "authoring_use": "Capturar característica reconhecida sem inferir personalidade ou intenção.",
+          "fields": [
+            {
+              "prompt": "O que você reconhece nesse jeito?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_artistas.som.detalhe",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_artistas.som",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma apresentação que vi ou ouvi.",
+          "authoring_use": "Obter contexto real do contato, sem presumir presença em show.",
+          "fields": [
+            {
+              "prompt": "Qual apresentação ou onde você a encontrou?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_artistas.apresentacao.apresentacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Que parte você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_artistas.apresentacao.parte",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_artistas.apresentacao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Percebo uma diferença entre fases ou trabalhos.",
+          "authoring_use": "Obter comparação situada sem inventar cronologia.",
+          "fields": [
+            {
+              "prompt": "Quais trabalhos ou fases?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_artistas.mudanca.trabalhos",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Que diferença você percebe?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_artistas.mudanca.diferenca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_artistas.mudanca",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei dizer o que me chama a atenção nesse artista.",
+          "authoring_use": "Guardar preferência declarada sem converter admiração em concordância total.",
+          "fields": [
+            {
+              "prompt": "O que chama sua atenção?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_artistas.interesse.motivo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_artistas.interesse",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de como conheci esse artista ou grupo.",
+          "authoring_use": "Registrar a história do contato conforme a pessoa relata.",
+          "fields": [
+            {
+              "prompt": "Como você teve esse contato?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_artistas.contato.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_artistas.contato",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "mus_artistas.obras",
+        "mus_artistas.som",
+        "mus_artistas.apresentacao",
+        "mus_artistas.mudanca",
+        "mus_artistas.interesse",
+        "mus_artistas.contato"
+      ]
+    },
+    {
+      "id": "mus_playlists",
+      "theme_id": "musica",
+      "label": "Playlists e seleções de músicas",
+      "entity_kind": "music_playlist",
+      "inventory_prompt": "Quais playlists ou seleções de músicas você conhece?",
+      "item_label": "Playlist ou seleção",
+      "hint": "Pode ser uma lista sua, de outra pessoa ou uma seleção que você reconheça pela descrição.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de músicas que fazem parte dela.",
+          "authoring_use": "Obter elementos concretos da lista, sem inventar títulos.",
+          "fields": [
+            {
+              "prompt": "Quais músicas?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "music_track",
+              "relation_kind": "contains_tracks_as_recalled",
+              "id": "mus_playlists.musicas.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_playlists.musicas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei como as músicas entram nessa seleção.",
+          "authoring_use": "Capturar critério conhecido de inclusão, sem transformá-lo automaticamente em regra computacional.",
+          "fields": [
+            {
+              "prompt": "O que orienta a escolha das músicas?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_playlists.escolha.criterio",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_playlists.escolha",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei como as músicas são ordenadas ou agrupadas.",
+          "authoring_use": "Obter agrupamento ou ordenação familiar para eventual comparação autoral.",
+          "fields": [
+            {
+              "prompt": "Como são ordenadas ou agrupadas?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_playlists.ordem.ordem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_playlists.ordem",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de quando uso ou ouço essa seleção.",
+          "authoring_use": "Conhecer finalidade concreta e contexto sem impor rotina.",
+          "fields": [
+            {
+              "prompt": "Em que situação você a usa ou ouve?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_playlists.uso.situacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_playlists.uso",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei como encontro uma música nessa lista.",
+          "authoring_use": "Obter operação real de busca relatada, não habilidade presumida em software.",
+          "fields": [
+            {
+              "prompt": "Como você a encontra?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_playlists.encontro.passos",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_playlists.encontro",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo essa seleção a alguém.",
+          "authoring_use": "Registrar companhia ou autoria relatada sem compartilhar automaticamente.",
+          "fields": [
+            {
+              "prompt": "Quem? Pode usar um apelido ou relação.",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_playlists.pessoas.pessoa",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que essa pessoa tem a ver com a seleção?",
+              "type": "short_text",
+              "required": false,
+              "id": "mus_playlists.pessoas.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "mus_playlists.pessoas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "mus_playlists.musicas",
+        "mus_playlists.escolha",
+        "mus_playlists.ordem",
+        "mus_playlists.uso",
+        "mus_playlists.encontro",
+        "mus_playlists.pessoas"
+      ]
+    },
+    {
+      "id": "liv_obras",
+      "theme_id": "livros",
+      "label": "Livros e histórias",
+      "entity_kind": "written_or_told_work",
+      "inventory_prompt": "Quais livros ou histórias você conhece e gostaria de registrar?",
+      "item_label": "Livro ou história",
+      "hint": "Vale algo lido, ouvido ou contado; uma descrição sem título exato basta.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de personagens dessa história.",
+          "authoring_use": "Obter personagens explicitamente reconhecidas na obra, sem inferir todo o elenco.",
+          "fields": [
+            {
+              "prompt": "Quais personagens?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "fictional_or_narrated_character",
+              "relation_kind": "appears_in_work",
+              "id": "liv_obras.personagens.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Qual personagem, e o que você lembra que ela faz?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_obras.personagens.acao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_obras.personagens",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de um acontecimento ou passagem.",
+          "authoring_use": "Guardar contexto narrativo delimitado, sem exigir reconstrução integral.",
+          "fields": [
+            {
+              "prompt": "Que acontecimento ou passagem?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_obras.cena.passagem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que acontece nessa parte?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_obras.cena.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_obras.cena",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma ideia apresentada na obra.",
+          "authoring_use": "Capturar ideia lembrada sem atribuir concordância ou compreensão integral.",
+          "fields": [
+            {
+              "prompt": "Qual ideia, com suas palavras?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_obras.ideia.ideia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_obras.ideia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de quem conta a história ou de como ela é contada.",
+          "authoring_use": "Distinguir narrador e autor; atribuições incompletas permanecem relato.",
+          "fields": [
+            {
+              "prompt": "Quem conta ou que jeito de contar você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_obras.narracao.voz",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Em que parte isso aparece?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_obras.narracao.parte",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_obras.narracao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de capítulos, trechos ou de como encontro uma parte.",
+          "authoring_use": "Obter organização ou navegação conhecida sem presumir nomes e números de capítulos.",
+          "fields": [
+            {
+              "prompt": "Que parte você reconhece e como a encontra?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_obras.partes.organizacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_obras.partes",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo essa obra a uma pessoa, lugar ou fase da minha vida.",
+          "authoring_use": "Separar experiência real de leitura dos acontecimentos da ficção.",
+          "fields": [
+            {
+              "prompt": "Que pessoa, lugar ou fase você associa à leitura ou escuta?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_obras.leitura.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_obras.leitura",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "liv_obras.personagens",
+        "liv_obras.cena",
+        "liv_obras.ideia",
+        "liv_obras.narracao",
+        "liv_obras.partes",
+        "liv_obras.leitura"
+      ]
+    },
+    {
+      "id": "liv_personagens",
+      "theme_id": "livros",
+      "label": "Personagens de livros e histórias",
+      "entity_kind": "literary_character",
+      "inventory_prompt": "Quais personagens de livros ou histórias você lembra?",
+      "item_label": "Personagem",
+      "hint": "Pode escrever vários nomes. A obra será um detalhe separado; não precisa lembrá-la agora.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "fiction_or_narrated_work_as_reported",
+      "aspects": [
+        {
+          "label": "Lembro da obra em que a personagem aparece.",
+          "authoring_use": "Situar personagem no contexto declarado; homônimos não são fundidos.",
+          "fields": [
+            {
+              "prompt": "Em qual livro ou história?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "written_or_told_work",
+              "relation_kind": "character_work_context",
+              "id": "liv_personagens.obra.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_personagens.obra",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de algo que essa personagem faz.",
+          "authoring_use": "Registrar ação específica em vez de atribuir traço ou biografia inventada.",
+          "fields": [
+            {
+              "prompt": "O que ela faz?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_personagens.acao.acao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Em que cena ou situação?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_personagens.acao.cena",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_personagens.acao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de outras personagens ligadas a ela.",
+          "authoring_use": "Obter relações ficcionais e seu contexto, preservando lacunas.",
+          "fields": [
+            {
+              "prompt": "Quais personagens?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "fictional_or_narrated_character",
+              "relation_kind": "related_characters",
+              "id": "liv_personagens.companhia.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Entre quais personagens, e o que acontece?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_personagens.companhia.relacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_personagens.companhia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma fala ou pensamento da personagem.",
+          "authoring_use": "Obter lembrança ou paráfrase, sem exigir reprodução literal nem atribuir a fala ao autor.",
+          "fields": [
+            {
+              "prompt": "O que você lembra, com suas palavras?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_personagens.fala.fala",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Em que situação isso aparece?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_personagens.fala.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_personagens.fala",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma mudança pela qual a personagem passa.",
+          "authoring_use": "Registrar comparação situada na história, sem completar o enredo.",
+          "fields": [
+            {
+              "prompt": "Como ela está antes e depois?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_personagens.mudanca.antes_depois",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_personagens.mudanca",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei dizer o que me chama a atenção nessa personagem.",
+          "authoring_use": "Guardar leitura pessoal, distinguindo-a dos fatos da narrativa.",
+          "fields": [
+            {
+              "prompt": "O que chama sua atenção ou faz você se lembrar dela?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_personagens.impressao.impressao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_personagens.impressao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "liv_personagens.obra",
+        "liv_personagens.acao",
+        "liv_personagens.companhia",
+        "liv_personagens.fala",
+        "liv_personagens.mudanca",
+        "liv_personagens.impressao"
+      ]
+    },
+    {
+      "id": "liv_passagens",
+      "theme_id": "livros",
+      "label": "Passagens e ideias de livros",
+      "entity_kind": "literary_passage_or_idea",
+      "inventory_prompt": "Quais passagens ou ideias de livros e histórias você gostaria de registrar?",
+      "item_label": "Passagem ou ideia",
+      "hint": "Pode dar um nome seu à passagem; não precisa citar o texto literalmente.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de onde vem essa passagem ou ideia.",
+          "authoring_use": "Preservar fonte declarada; identificação posterior não pode substituir a fala do titular.",
+          "fields": [
+            {
+              "prompt": "Qual obra ou história?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "written_or_told_work",
+              "relation_kind": "work_context",
+              "id": "liv_passagens.obra.origem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_passagens.obra",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro do que é dito ou do que acontece.",
+          "authoring_use": "Obter conteúdo concreto na formulação da pessoa, sem avaliar sua escrita.",
+          "fields": [
+            {
+              "prompt": "O que é dito ou acontece, com suas palavras?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_passagens.conteudo.conteudo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_passagens.conteudo",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de quem aparece ou fala nessa parte.",
+          "authoring_use": "Distinguir personagens, narrador e autor conforme o que foi realmente declarado.",
+          "fields": [
+            {
+              "prompt": "Quem aparece ou fala?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "work_voice_or_character",
+              "relation_kind": "appears_in_passage",
+              "id": "liv_passagens.envolvidos.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Quem, e o que essa pessoa ou personagem faz nessa parte?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_passagens.envolvidos.papel",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_passagens.envolvidos",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro do que vem antes ou depois.",
+          "authoring_use": "Evitar usar frase isolada como se tivesse contexto confirmado.",
+          "fields": [
+            {
+              "prompt": "O que vem antes ou depois dessa parte?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_passagens.contexto.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_passagens.contexto",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Tenho uma interpretação sobre essa passagem.",
+          "authoring_use": "Guardar interpretação como interpretação, sem convertê-la em verdade acadêmica.",
+          "fields": [
+            {
+              "prompt": "Como você a entende?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_passagens.leitura.interpretacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_passagens.leitura",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo essa passagem a algo da minha vida.",
+          "authoring_use": "Permitir associação pessoal sem forçá-la nem equiparar ficção e experiência.",
+          "fields": [
+            {
+              "prompt": "Que associação você faz?",
+              "type": "short_text",
+              "required": false,
+              "id": "liv_passagens.vida.associacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "liv_passagens.vida",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "liv_passagens.obra",
+        "liv_passagens.conteudo",
+        "liv_passagens.envolvidos",
+        "liv_passagens.contexto",
+        "liv_passagens.leitura",
+        "liv_passagens.vida"
+      ]
+    },
+    {
+      "id": "fil_obras",
+      "theme_id": "filmes",
+      "label": "Filmes e séries",
+      "entity_kind": "audiovisual_work",
+      "inventory_prompt": "Quais filmes ou séries você lembra e gostaria de registrar?",
+      "item_label": "Filme ou série",
+      "hint": "Uma descrição do que você reconhece basta se não lembrar o título.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de personagens.",
+          "authoring_use": "Obter personagens reconhecidas sem completar elenco ou relações.",
+          "fields": [
+            {
+              "prompt": "Quais personagens?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "audiovisual_character",
+              "relation_kind": "appears_in_work",
+              "id": "fil_obras.personagens.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Qual personagem, e o que você lembra dela?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_obras.personagens.acao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_obras.personagens",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma cena ou acontecimento.",
+          "authoring_use": "Guardar parte concreta reconhecida, sem reconstruir todo o enredo.",
+          "fields": [
+            {
+              "prompt": "Que cena ou acontecimento?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_obras.cena.cena",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_obras.cena",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de um episódio ou parte da obra.",
+          "authoring_use": "Identificar segmento lembrado sem exigir número ou título exato.",
+          "fields": [
+            {
+              "prompt": "Qual parte? Uma descrição serve.",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_obras.episodio.parte",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que acontece nela?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_obras.episodio.acontecimento",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_obras.episodio",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma música, imagem ou lugar mostrado.",
+          "authoring_use": "Obter característica perceptível sem atribuir local real ou faixa por inferência.",
+          "fields": [
+            {
+              "prompt": "Que música, imagem ou lugar você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_obras.som_imagem.detalhe",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Em que parte aparece?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_obras.som_imagem.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_obras.som_imagem",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei dizer o que essa obra me faz pensar.",
+          "authoring_use": "Separar leitura pessoal de afirmação sobre a intenção da obra.",
+          "fields": [
+            {
+              "prompt": "O que ela faz você pensar?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_obras.interpretacao.ideia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_obras.interpretacao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de quando, onde ou com quem assisti.",
+          "authoring_use": "Separar experiência real de assistir de eventos do enredo.",
+          "fields": [
+            {
+              "prompt": "Que situação de assistir você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_obras.experiencia.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_obras.experiencia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "fil_obras.personagens",
+        "fil_obras.cena",
+        "fil_obras.episodio",
+        "fil_obras.som_imagem",
+        "fil_obras.interpretacao",
+        "fil_obras.experiencia"
+      ]
+    },
+    {
+      "id": "fil_cenas",
+      "theme_id": "filmes",
+      "label": "Cenas e episódios",
+      "entity_kind": "audiovisual_scene_or_episode",
+      "inventory_prompt": "Quais cenas ou episódios você gostaria de registrar?",
+      "item_label": "Cena ou episódio",
+      "hint": "Pode usar uma descrição que faça sentido para você.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro do filme ou série dessa parte.",
+          "authoring_use": "Dar contexto explícito para a cena sem tentar adivinhar a obra.",
+          "fields": [
+            {
+              "prompt": "De qual filme ou série?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "audiovisual_work",
+              "relation_kind": "scene_work_context",
+              "id": "fil_cenas.obra.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_cenas.obra",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro do que acontece nessa parte.",
+          "authoring_use": "Obter ação reconhecida em vez de categoria abstrata de memória.",
+          "fields": [
+            {
+              "prompt": "O que acontece?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_cenas.acontecimento.acontecimento",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_cenas.acontecimento",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de quem participa da cena.",
+          "authoring_use": "Guardar personagens e ações sem confundir ator e papel.",
+          "fields": [
+            {
+              "prompt": "Quais personagens?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "audiovisual_character",
+              "relation_kind": "scene_participants",
+              "id": "fil_cenas.personagens.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Quem faz ou diz o quê nessa cena?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_cenas.personagens.acoes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_cenas.personagens",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro do que acontece antes ou depois.",
+          "authoring_use": "Capturar ordem narrativa declarada, distinguindo-a da ordem de exibição.",
+          "fields": [
+            {
+              "prompt": "O que acontece antes ou depois?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_cenas.antes_depois.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_cenas.antes_depois",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de um detalhe do som, da imagem ou do lugar.",
+          "authoring_use": "Obter detalhe reconhecível sem inventar cenário ou trilha.",
+          "fields": [
+            {
+              "prompt": "Qual detalhe?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_cenas.detalhe.detalhe",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_cenas.detalhe",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei dizer por que essa cena ficou na minha memória.",
+          "authoring_use": "Guardar significado declarado sem pontuar sua intensidade.",
+          "fields": [
+            {
+              "prompt": "O que você gostaria de guardar sobre essa lembrança?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_cenas.sentido.sentido",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_cenas.sentido",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "fil_cenas.obra",
+        "fil_cenas.acontecimento",
+        "fil_cenas.personagens",
+        "fil_cenas.antes_depois",
+        "fil_cenas.detalhe",
+        "fil_cenas.sentido"
+      ]
+    },
+    {
+      "id": "fil_personagens",
+      "theme_id": "filmes",
+      "label": "Personagens de filmes e séries",
+      "entity_kind": "audiovisual_character",
+      "inventory_prompt": "Quais personagens de filmes ou séries você lembra?",
+      "item_label": "Personagem",
+      "hint": "O nome pode ser aproximado ou um apelido que você reconheça.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "fiction_or_narrated_work_as_reported",
+      "aspects": [
+        {
+          "label": "Lembro em qual filme ou série aparece.",
+          "authoring_use": "Vincular personagem a obra somente conforme declaração explícita.",
+          "fields": [
+            {
+              "prompt": "Em qual filme ou série?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "audiovisual_work",
+              "relation_kind": "character_work_context",
+              "id": "fil_personagens.obra.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_personagens.obra",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma ação ou escolha dessa personagem.",
+          "authoring_use": "Obter comportamento situado, sem atribuir traço global.",
+          "fields": [
+            {
+              "prompt": "O que ela faz ou escolhe?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_personagens.acao.acao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Em que cena ou situação?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_personagens.acao.cena",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_personagens.acao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de outras personagens ligadas a ela.",
+          "authoring_use": "Capturar relação narrativa conhecida, sem transferi-la ao mundo real.",
+          "fields": [
+            {
+              "prompt": "Quais personagens?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "audiovisual_character",
+              "relation_kind": "related_characters",
+              "id": "fil_personagens.relacoes.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Entre quais personagens, e o que acontece?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_personagens.relacoes.relacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_personagens.relacoes",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de quem interpreta essa personagem.",
+          "authoring_use": "Distinguir ator e personagem; identificação lembrada será conferida se usada como fato.",
+          "fields": [
+            {
+              "prompt": "Quem interpreta?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "real_performer_as_reported",
+              "relation_kind": "portrayed_by_as_recalled",
+              "id": "fil_personagens.ator.nome",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_personagens.ator",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma fala ou gesto.",
+          "authoring_use": "Capturar parte reconhecível sem exigir citação literal.",
+          "fields": [
+            {
+              "prompt": "Qual fala ou gesto, com suas palavras?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_personagens.fala.detalhe",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Em que situação aparece?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_personagens.fala.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_personagens.fala",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei dizer o que me chama a atenção nela.",
+          "authoring_use": "Preservar impressão pessoal como interpretação.",
+          "fields": [
+            {
+              "prompt": "O que chama sua atenção?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_personagens.impressao.impressao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_personagens.impressao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "fil_personagens.obra",
+        "fil_personagens.acao",
+        "fil_personagens.relacoes",
+        "fil_personagens.ator",
+        "fil_personagens.fala",
+        "fil_personagens.impressao"
+      ]
+    },
+    {
+      "id": "fil_artistas",
+      "theme_id": "filmes",
+      "label": "Atores, diretores e outros artistas",
+      "entity_kind": "audiovisual_artist",
+      "inventory_prompt": "Quais atores, diretores ou outros artistas do audiovisual você acompanha ou reconhece?",
+      "item_label": "Artista",
+      "hint": "Não é necessário conhecer a vida pessoal da pessoa.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de trabalhos dessa pessoa.",
+          "authoring_use": "Relacionar artista e trabalhos lembrados sem completar créditos.",
+          "fields": [
+            {
+              "prompt": "Quais trabalhos?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "audiovisual_work",
+              "relation_kind": "works_as_recalled",
+              "id": "fil_artistas.trabalhos.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_artistas.trabalhos",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro do que essa pessoa fez em um trabalho.",
+          "authoring_use": "Distinguir função artística, papel e personagem.",
+          "fields": [
+            {
+              "prompt": "Em qual trabalho?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_artistas.papel.obra",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que ela fez nesse trabalho?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_artistas.papel.papel",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_artistas.papel",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Reconheço um detalhe da atuação ou da criação.",
+          "authoring_use": "Capturar característica percebida sem psicologizar o artista.",
+          "fields": [
+            {
+              "prompt": "Que detalhe você reconhece?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_artistas.detalhe.detalhe",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_artistas.detalhe",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Percebo diferenças entre trabalhos.",
+          "authoring_use": "Obter comparação de casos identificáveis.",
+          "fields": [
+            {
+              "prompt": "Quais trabalhos você compara?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_artistas.contraste.trabalhos",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Que diferença percebe?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_artistas.contraste.diferenca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_artistas.contraste",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de como conheci o trabalho dessa pessoa.",
+          "authoring_use": "Guardar contexto real de contato com a obra, não encontro pessoal presumido.",
+          "fields": [
+            {
+              "prompt": "Como você conheceu o trabalho?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_artistas.contato.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_artistas.contato",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei dizer o que me interessa no trabalho dessa pessoa.",
+          "authoring_use": "Registrar interesse declarado sem atribuir concordância ou intimidade.",
+          "fields": [
+            {
+              "prompt": "O que desperta seu interesse?",
+              "type": "short_text",
+              "required": false,
+              "id": "fil_artistas.interesse.motivo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "fil_artistas.interesse",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "fil_artistas.trabalhos",
+        "fil_artistas.papel",
+        "fil_artistas.detalhe",
+        "fil_artistas.contraste",
+        "fil_artistas.contato",
+        "fil_artistas.interesse"
+      ]
+    },
+    {
+      "id": "jog_jogos",
+      "theme_id": "jogos",
+      "label": "Jogos e brincadeiras",
+      "entity_kind": "game",
+      "inventory_prompt": "Quais jogos ou brincadeiras você conhece?",
+      "item_label": "Jogo ou brincadeira",
+      "hint": "Podem ser digitais, de tabuleiro, de cartas ou brincadeiras fora de telas.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Sei o que se procura fazer nesse jogo.",
+          "authoring_use": "Capturar objetivo conhecido sem presumir competição ou vitória obrigatória.",
+          "fields": [
+            {
+              "prompt": "O que se procura fazer ou alcançar?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_jogos.objetivo.objetivo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_jogos.objetivo",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma regra.",
+          "authoring_use": "Obter uma regra concreta, preservando suas condições declaradas.",
+          "fields": [
+            {
+              "prompt": "Qual regra você consegue contar?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_jogos.regra.regra",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Quando ela vale?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_jogos.regra.condicao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_jogos.regra",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de como as jogadas ou ações se sucedem.",
+          "authoring_use": "Registrar ordem ou simultaneidade conhecida sem presumir turnos.",
+          "fields": [
+            {
+              "prompt": "Como as ações acontecem: uma depois da outra, juntas ou de outro modo?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_jogos.ordem.ordem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_jogos.ordem",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Reconheço personagens, peças ou recursos.",
+          "authoring_use": "Obter elementos familiares sem inferir funções pelo nome.",
+          "fields": [
+            {
+              "prompt": "Quais?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "game_element",
+              "relation_kind": "contains_elements_as_recalled",
+              "id": "jog_jogos.elementos.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Qual elemento, e o que ele faz ou permite fazer?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_jogos.elementos.funcao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_jogos.elementos",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma jogada ou situação.",
+          "authoring_use": "Capturar caso concreto para exame posterior da relação com um conceito.",
+          "fields": [
+            {
+              "prompt": "O que aconteceu nessa jogada ou situação?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_jogos.jogada.situacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_jogos.jogada",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo esse jogo a pessoas ou fases da minha vida.",
+          "authoring_use": "Separar lembrança de jogar do universo ficcional.",
+          "fields": [
+            {
+              "prompt": "Que pessoas, ocasiões ou fases?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_jogos.pessoas.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_jogos.pessoas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "jog_jogos.objetivo",
+        "jog_jogos.regra",
+        "jog_jogos.ordem",
+        "jog_jogos.elementos",
+        "jog_jogos.jogada",
+        "jog_jogos.pessoas"
+      ]
+    },
+    {
+      "id": "jog_situacoes",
+      "theme_id": "jogos",
+      "label": "Partidas, fases e estratégias",
+      "entity_kind": "game_situation",
+      "inventory_prompt": "Quais partidas, fases ou estratégias você gostaria de registrar?",
+      "item_label": "Partida, fase ou estratégia",
+      "hint": "Pode dar um nome seu a uma situação que reconhece.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de qual jogo é essa situação.",
+          "authoring_use": "Situar a referência no jogo informado, sem identificação automática.",
+          "fields": [
+            {
+              "prompt": "De qual jogo?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "game",
+              "relation_kind": "game_context",
+              "id": "jog_situacoes.jogo.nome",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_situacoes.jogo",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de como a situação começa.",
+          "authoring_use": "Obter estado inicial relatado, sem completar dados do cenário.",
+          "fields": [
+            {
+              "prompt": "O que está acontecendo no começo?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_situacoes.inicio.inicio",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_situacoes.inicio",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei que ação alguém pode tomar ali.",
+          "authoring_use": "Capturar possibilidade ou ação conhecida com seu agente declarado.",
+          "fields": [
+            {
+              "prompt": "Que ação pode ser feita?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_situacoes.acao.acao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Quem pode fazê-la?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_situacoes.acao.quem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_situacoes.acao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de algo que precisa acontecer para uma ação ser possível.",
+          "authoring_use": "Obter dependência ou condição sem impor termos técnicos.",
+          "fields": [
+            {
+              "prompt": "O que precisa acontecer antes de qual ação?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_situacoes.condicao.condicao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_situacoes.condicao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de um resultado ou consequência.",
+          "authoring_use": "Guardar resultado conhecido sem concluir causalidade universal.",
+          "fields": [
+            {
+              "prompt": "O que acontece depois, nesse caso?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_situacoes.resultado.resultado",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_situacoes.resultado",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Conheço outro jeito de agir nessa situação.",
+          "authoring_use": "Obter contraste entre estratégias realmente conhecidas.",
+          "fields": [
+            {
+              "prompt": "Qual outro jeito?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_situacoes.alternativa.alternativa",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que muda entre os dois?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_situacoes.alternativa.diferenca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_situacoes.alternativa",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "jog_situacoes.jogo",
+        "jog_situacoes.inicio",
+        "jog_situacoes.acao",
+        "jog_situacoes.condicao",
+        "jog_situacoes.resultado",
+        "jog_situacoes.alternativa"
+      ]
+    },
+    {
+      "id": "jog_elementos",
+      "theme_id": "jogos",
+      "label": "Personagens, peças e recursos de jogos",
+      "entity_kind": "game_element",
+      "inventory_prompt": "Quais personagens, peças ou recursos de jogos você lembra?",
+      "item_label": "Personagem, peça ou recurso",
+      "hint": "Pode ser algo que você usa ou apenas reconhece no jogo.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "game_world_as_reported",
+      "aspects": [
+        {
+          "label": "Lembro do jogo em que isso aparece.",
+          "authoring_use": "Manter contexto do elemento explícito e separado de nomes iguais.",
+          "fields": [
+            {
+              "prompt": "Em qual jogo?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "game",
+              "relation_kind": "game_context",
+              "id": "jog_elementos.jogo.nome",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_elementos.jogo",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei o que isso faz ou permite fazer.",
+          "authoring_use": "Obter função reconhecida sem presumir regras completas.",
+          "fields": [
+            {
+              "prompt": "O que faz ou permite fazer?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_elementos.funcao.funcao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_elementos.funcao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei quando pode ser usado ou encontrado.",
+          "authoring_use": "Obter condição concreta conhecida.",
+          "fields": [
+            {
+              "prompt": "Quando pode ser usado ou encontrado?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_elementos.condicao.condicao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_elementos.condicao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de outros elementos ligados a ele.",
+          "authoring_use": "Capturar uma ligação dentro do jogo, sem inferir causalidade técnica.",
+          "fields": [
+            {
+              "prompt": "Quais outros elementos?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "game_element",
+              "relation_kind": "related_game_elements",
+              "id": "jog_elementos.outros.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Como aparecem juntos ou o que um faz com o outro?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_elementos.outros.ligacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_elementos.outros",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma cena ou história envolvendo esse elemento.",
+          "authoring_use": "Preservar contexto ficcional ou de partida, sem confundir com vida real.",
+          "fields": [
+            {
+              "prompt": "Que cena ou história você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_elementos.historia.historia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_elementos.historia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei dizer por que costumo escolher ou reconhecer esse elemento.",
+          "authoring_use": "Registrar preferência ou familiaridade declarada.",
+          "fields": [
+            {
+              "prompt": "O que faz você escolhê-lo ou reconhecê-lo?",
+              "type": "short_text",
+              "required": false,
+              "id": "jog_elementos.escolha.motivo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "jog_elementos.escolha",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "jog_elementos.jogo",
+        "jog_elementos.funcao",
+        "jog_elementos.condicao",
+        "jog_elementos.outros",
+        "jog_elementos.historia",
+        "jog_elementos.escolha"
+      ]
+    },
+    {
+      "id": "ide_textos",
+      "theme_id": "ideias",
+      "label": "Obras e textos de ideias ou tradições",
+      "entity_kind": "idea_text",
+      "inventory_prompt": "Quais obras ou textos de ideias, filosofia ou tradições você conhece?",
+      "item_label": "Obra ou texto",
+      "hint": "Pode ser algo que leu, ouviu ou conheceu por comentários. Interesse não significa concordância.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de uma ideia apresentada nesse texto.",
+          "authoring_use": "Capturar a formulação lembrada, sem certificar interpretação acadêmica.",
+          "fields": [
+            {
+              "prompt": "Qual ideia, com suas palavras?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_textos.ideia.ideia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_textos.ideia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Reconheço palavras ou expressões do texto.",
+          "authoring_use": "Obter vocabulário reconhecido e limites da familiaridade.",
+          "fields": [
+            {
+              "prompt": "Quais palavras ou expressões?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "term",
+              "relation_kind": "terms_in_work",
+              "id": "ide_textos.termo.termos",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Qual palavra ou expressão, e o que ela significa para você?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_textos.termo.sentido",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_textos.termo",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma passagem ou exemplo.",
+          "authoring_use": "Obter contexto concreto sem exigir citações.",
+          "fields": [
+            {
+              "prompt": "Que passagem ou exemplo?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_textos.passagem.passagem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_textos.passagem",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de pessoas ou personagens mencionadas no texto.",
+          "authoring_use": "Manter o papel no texto declarado, sem classificar sua historicidade por suposição.",
+          "fields": [
+            {
+              "prompt": "Quais nomes ou personagens?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "person_or_character_in_text",
+              "relation_kind": "mentioned_in_work",
+              "id": "ide_textos.pessoas.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Sobre quem, e o que é dito nessa parte?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_textos.pessoas.papel",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_textos.pessoas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Esse texto me deixa uma pergunta.",
+          "authoring_use": "Guardar dúvida como dúvida, sem tratá-la como crença ou erro.",
+          "fields": [
+            {
+              "prompt": "Que pergunta você gostaria de guardar?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_textos.pergunta.pergunta",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_textos.pergunta",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Faço uma comparação entre o texto e algo que penso ou vivi.",
+          "authoring_use": "Registrar comparação voluntária, sem inferir religião ou convicção.",
+          "fields": [
+            {
+              "prompt": "Que comparação você faz?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_textos.vida.comparacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_textos.vida",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "ide_textos.ideia",
+        "ide_textos.termo",
+        "ide_textos.passagem",
+        "ide_textos.pessoas",
+        "ide_textos.pergunta",
+        "ide_textos.vida"
+      ]
+    },
+    {
+      "id": "ide_autores",
+      "theme_id": "ideias",
+      "label": "Autores e pessoas cujas ideias conheço",
+      "entity_kind": "thinker_or_author",
+      "inventory_prompt": "Quais autores ou pessoas cujas ideias você conhece gostaria de registrar?",
+      "item_label": "Autor ou pessoa",
+      "hint": "Pode conhecer apenas uma ideia ou obra; não precisa conhecer a biografia.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de obras ou falas dessa pessoa.",
+          "authoring_use": "Capturar atribuição lembrada e conferir fatos na autoria quando necessário.",
+          "fields": [
+            {
+              "prompt": "Quais obras ou falas?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "idea_work_or_talk",
+              "relation_kind": "works_as_recalled",
+              "id": "ide_autores.obras.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_autores.obras",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma ideia que associo a essa pessoa.",
+          "authoring_use": "Guardar associação como relato, sem validar atribuição automaticamente.",
+          "fields": [
+            {
+              "prompt": "Qual ideia você associa a ela?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_autores.ideia.ideia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_autores.ideia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma razão ou exemplo usado por essa pessoa.",
+          "authoring_use": "Obter argumento concreto sem pressupor concordância.",
+          "fields": [
+            {
+              "prompt": "Que razão ou exemplo?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_autores.argumento.argumento",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Onde você encontrou isso, se lembrar?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_autores.argumento.origem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_autores.argumento",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Comparo essa pessoa com outro autor ou outra ideia.",
+          "authoring_use": "Obter contraste explícito sem criar classificações filosóficas invisíveis.",
+          "fields": [
+            {
+              "prompt": "Com quem ou com qual ideia?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_autores.contraste.outro",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Que semelhança ou diferença você percebe?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_autores.contraste.diferenca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_autores.contraste",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Tenho uma dúvida sobre o que essa pessoa diz.",
+          "authoring_use": "Guardar pergunta aberta sem medir competência ou filiação.",
+          "fields": [
+            {
+              "prompt": "Qual dúvida?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_autores.duvida.duvida",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_autores.duvida",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de como tive contato com essas ideias.",
+          "authoring_use": "Registrar contexto de estudo ou encontro com a obra.",
+          "fields": [
+            {
+              "prompt": "Como você teve esse contato?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_autores.contato.contato",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_autores.contato",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "ide_autores.obras",
+        "ide_autores.ideia",
+        "ide_autores.argumento",
+        "ide_autores.contraste",
+        "ide_autores.duvida",
+        "ide_autores.contato"
+      ]
+    },
+    {
+      "id": "ide_ideias",
+      "theme_id": "ideias",
+      "label": "Ideias, perguntas e palavras",
+      "entity_kind": "idea_or_question",
+      "inventory_prompt": "Quais ideias, perguntas ou palavras chamam sua atenção?",
+      "item_label": "Ideia, pergunta ou palavra",
+      "hint": "Pode escrever do seu jeito; não precisa usar um termo técnico.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Consigo dizer o que entendo por isso.",
+          "authoring_use": "Preservar expressão pessoal sem corrigir ou classificar por IA durante a coleta.",
+          "fields": [
+            {
+              "prompt": "O que você entende por isso?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_ideias.explicacao.explicacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_ideias.explicacao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de um exemplo.",
+          "authoring_use": "Obter uma situação concreta na qual a ideia é reconhecida.",
+          "fields": [
+            {
+              "prompt": "Qual exemplo?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_ideias.exemplo.exemplo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_ideias.exemplo",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de onde encontrei essa ideia ou pergunta.",
+          "authoring_use": "Registrar fonte declarada sem inferir adesão.",
+          "fields": [
+            {
+              "prompt": "Onde você a encontrou?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_ideias.origem.origem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_ideias.origem",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Comparo isso com outra ideia ou palavra.",
+          "authoring_use": "Capturar contraste efetivamente formulado pelo titular.",
+          "fields": [
+            {
+              "prompt": "Com qual ideia ou palavra?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_ideias.contraste.outro",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que é parecido ou diferente para você?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_ideias.contraste.diferenca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_ideias.contraste",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Há uma parte que ainda não entendo ou não consigo explicar.",
+          "authoring_use": "Manter limite explícito sem converter incerteza em incapacidade geral.",
+          "fields": [
+            {
+              "prompt": "Qual parte você gostaria de esclarecer?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_ideias.limite.limite",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_ideias.limite",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma situação em que pensei nisso.",
+          "authoring_use": "Guardar associação biográfica voluntária sem impor introspecção.",
+          "fields": [
+            {
+              "prompt": "Em que situação?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_ideias.situacao.situacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_ideias.situacao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "ide_ideias.explicacao",
+        "ide_ideias.exemplo",
+        "ide_ideias.origem",
+        "ide_ideias.contraste",
+        "ide_ideias.limite",
+        "ide_ideias.situacao"
+      ]
+    },
+    {
+      "id": "ide_tradicoes",
+      "theme_id": "ideias",
+      "label": "Tradições, práticas e celebrações",
+      "entity_kind": "tradition_or_practice",
+      "inventory_prompt": "Quais tradições, práticas ou celebrações você conhece e gostaria de registrar?",
+      "item_label": "Tradição, prática ou celebração",
+      "hint": "Pode conhecer por participar, observar, ler ou ouvir falar. Isso não declara uma crença.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Sei dizer como tive contato com isso.",
+          "authoring_use": "Distinguir participação, observação e estudo, sem inferir filiação religiosa.",
+          "fields": [
+            {
+              "prompt": "Como você teve esse contato?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_tradicoes.contato.contato",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_tradicoes.contato",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro do que acontece nessa prática ou celebração.",
+          "authoring_use": "Registrar descrição concreta sem preencher ritos por conhecimento externo.",
+          "fields": [
+            {
+              "prompt": "O que você lembra que acontece?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_tradicoes.acontece.acontece",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_tradicoes.acontece",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Reconheço objetos, palavras ou músicas relacionados.",
+          "authoring_use": "Obter elementos explícitos sem presumir significado canônico.",
+          "fields": [
+            {
+              "prompt": "Quais elementos?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "tradition_element",
+              "relation_kind": "elements_as_recalled",
+              "id": "ide_tradicoes.elementos.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Qual elemento, e que uso ou significado você associa a ele?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_tradicoes.elementos.sentido",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_tradicoes.elementos",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de pessoas ou grupos ligados a esse contato.",
+          "authoring_use": "Guardar relação declarada sem inferir pertença ou crença de terceiros.",
+          "fields": [
+            {
+              "prompt": "Quem? Pode usar apelidos ou relações.",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "person_or_group_as_reported",
+              "relation_kind": "associated_contact",
+              "id": "ide_tradicoes.pessoas.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_tradicoes.pessoas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Percebo uma semelhança ou diferença com outra prática.",
+          "authoring_use": "Permitir comparação sem hierarquizar tradições nem presumir concordância.",
+          "fields": [
+            {
+              "prompt": "Com qual prática?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_tradicoes.comparacao.outra",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Que semelhança ou diferença percebe?",
+              "type": "short_text",
+              "required": false,
+              "id": "ide_tradicoes.comparacao.diferenca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_tradicoes.comparacao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Quero registrar o que isso significa para mim.",
+          "authoring_use": "Guardar significado voluntário e revisável, sem produzir perfil de crenças.",
+          "fields": [
+            {
+              "prompt": "O que você gostaria de registrar?",
+              "type": "long_text",
+              "required": false,
+              "id": "ide_tradicoes.sentido.sentido",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ide_tradicoes.sentido",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "ide_tradicoes.contato",
+        "ide_tradicoes.acontece",
+        "ide_tradicoes.elementos",
+        "ide_tradicoes.pessoas",
+        "ide_tradicoes.comparacao",
+        "ide_tradicoes.sentido"
+      ]
+    },
+    {
+      "id": "ati_rotinas",
+      "theme_id": "atividades",
+      "label": "Atividades e rotinas",
+      "entity_kind": "activity",
+      "inventory_prompt": "Quais atividades ou rotinas você conhece por fazer ou acompanhar?",
+      "item_label": "Atividade ou rotina",
+      "hint": "Pode ser em casa, no trabalho, no estudo ou em outro contexto.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Sei o que se procura fazer nessa atividade.",
+          "authoring_use": "Obter finalidade concreta sem exigir terminologia profissional.",
+          "fields": [
+            {
+              "prompt": "O que se procura fazer ou conseguir?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_rotinas.objetivo.objetivo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_rotinas.objetivo",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de etapas dessa atividade.",
+          "authoring_use": "Capturar passos reconhecidos, sem exigir procedimento completo.",
+          "fields": [
+            {
+              "prompt": "Quais etapas você lembra, na ordem em que costumam ocorrer?",
+              "type": "long_text",
+              "required": false,
+              "id": "ati_rotinas.etapas.etapas",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_rotinas.etapas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei que uma parte depende de outra.",
+          "authoring_use": "Obter dependência concreta sem criar prazos arbitrários.",
+          "fields": [
+            {
+              "prompt": "O que precisa acontecer antes de quê?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_rotinas.espera.dependencia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_rotinas.espera",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei quais coisas ou informações são consultadas.",
+          "authoring_use": "Obter insumos conhecidos sem solicitar documentos confidenciais.",
+          "fields": [
+            {
+              "prompt": "Quais coisas ou informações?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "information_or_object",
+              "relation_kind": "consulted_inputs",
+              "id": "ati_rotinas.consulta.itens",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Qual coisa ou informação, e para que ela é usada?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_rotinas.consulta.uso",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_rotinas.consulta",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei como percebo se uma parte ficou pronta ou precisa ser revista.",
+          "authoring_use": "Capturar critério de conferência sem pedir relato de falha pessoal.",
+          "fields": [
+            {
+              "prompt": "O que você observa para conferir?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_rotinas.conferencia.criterio",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_rotinas.conferencia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei como as pessoas dividem essa atividade.",
+          "authoring_use": "Obter papéis e cooperação relatados sem requerer nomes civis.",
+          "fields": [
+            {
+              "prompt": "Quem faz o quê? Pode usar funções ou apelidos.",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_rotinas.pessoas.participacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_rotinas.pessoas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "ati_rotinas.objetivo",
+        "ati_rotinas.etapas",
+        "ati_rotinas.espera",
+        "ati_rotinas.consulta",
+        "ati_rotinas.conferencia",
+        "ati_rotinas.pessoas"
+      ]
+    },
+    {
+      "id": "ati_ferramentas",
+      "theme_id": "atividades",
+      "label": "Ferramentas e aplicativos",
+      "entity_kind": "tool_or_application",
+      "inventory_prompt": "Quais ferramentas ou aplicativos você usa ou reconhece?",
+      "item_label": "Ferramenta ou aplicativo",
+      "hint": "Pode registrar apenas uma função que conhece, mesmo sem dominar a ferramenta.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Sei para que uso essa ferramenta.",
+          "authoring_use": "Identificar uso efetivo sem presumir domínio técnico.",
+          "fields": [
+            {
+              "prompt": "Para que você a usa ou a viu sendo usada?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_ferramentas.uso.uso",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_ferramentas.uso",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Consigo descrever uma ação conhecida.",
+          "authoring_use": "Obter operação concreta no contexto que a pessoa reconhece.",
+          "fields": [
+            {
+              "prompt": "Que ação você sabe fazer ou reconhecer?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_ferramentas.acao.acao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Como ela é feita, se quiser contar?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_ferramentas.acao.passos",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_ferramentas.acao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Reconheço o que se coloca e o que se obtém em uma tarefa.",
+          "authoring_use": "Registrar entrada e resultado conhecidos, sem impor equivalência técnica antes da autoria.",
+          "fields": [
+            {
+              "prompt": "Em qual tarefa?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_ferramentas.entrada_saida.tarefa",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que se coloca ou informa e o que se obtém?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_ferramentas.entrada_saida.elementos",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_ferramentas.entrada_saida",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei como encontro ou organizo coisas nessa ferramenta.",
+          "authoring_use": "Capturar busca ou organização real, sem inferir conceitos de banco de dados.",
+          "fields": [
+            {
+              "prompt": "Como você encontra ou organiza?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_ferramentas.organiza.como",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_ferramentas.organiza",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Conheço outra ferramenta usada para algo parecido.",
+          "authoring_use": "Obter comparação contextual sem ranking de produtos.",
+          "fields": [
+            {
+              "prompt": "Qual outra ferramenta?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_ferramentas.contraste.outra",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que percebe de parecido ou diferente nesse uso?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_ferramentas.contraste.diferenca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_ferramentas.contraste",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo essa ferramenta a uma tarefa ou projeto conhecido.",
+          "authoring_use": "Preservar contexto concreto de uso sem coletar segredo profissional.",
+          "fields": [
+            {
+              "prompt": "Que tarefa ou projeto?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_ferramentas.contexto.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_ferramentas.contexto",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "ati_ferramentas.uso",
+        "ati_ferramentas.acao",
+        "ati_ferramentas.entrada_saida",
+        "ati_ferramentas.organiza",
+        "ati_ferramentas.contraste",
+        "ati_ferramentas.contexto"
+      ]
+    },
+    {
+      "id": "ati_projetos",
+      "theme_id": "atividades",
+      "label": "Projetos e coisas que produzi",
+      "entity_kind": "project_or_creation",
+      "inventory_prompt": "Quais projetos ou coisas que produziu ou acompanhou gostaria de registrar?",
+      "item_label": "Projeto ou criação",
+      "hint": "Pode ser pequeno, inacabado ou feito junto com outras pessoas.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro do que se procurava produzir.",
+          "authoring_use": "Obter propósito e produto reconhecível sem presumir sucesso.",
+          "fields": [
+            {
+              "prompt": "O que se procurava produzir?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_projetos.resultado.resultado",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_projetos.resultado",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Reconheço partes desse projeto ou criação.",
+          "authoring_use": "Capturar composição declarada; não mapear automaticamente partes a estruturas computacionais.",
+          "fields": [
+            {
+              "prompt": "Quais partes?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "project_component",
+              "relation_kind": "project_parts",
+              "id": "ati_projetos.partes.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Quais partes se ligam, e como?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_projetos.partes.ligacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_projetos.partes",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma sequência de trabalho.",
+          "authoring_use": "Obter ordem conhecida de execução.",
+          "fields": [
+            {
+              "prompt": "O que foi feito antes e depois?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_projetos.sequencia.sequencia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_projetos.sequencia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma escolha que foi feita.",
+          "authoring_use": "Capturar decisão situada e seus critérios, sem presumir autoria individual.",
+          "fields": [
+            {
+              "prompt": "Qual escolha?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_projetos.escolha.escolha",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que foi levado em conta, pelo que você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_projetos.escolha.motivo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_projetos.escolha",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de como as pessoas participaram.",
+          "authoring_use": "Distinguir participação relatada de crédito ou identidade inferida.",
+          "fields": [
+            {
+              "prompt": "Quem participou e de que forma? Pode usar funções ou apelidos.",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_projetos.pessoas.participacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_projetos.pessoas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de algo que aprendi ou passei a fazer nesse projeto.",
+          "authoring_use": "Guardar aprendizagem declarada separada de domínio demonstrado.",
+          "fields": [
+            {
+              "prompt": "O que você aprendeu ou passou a fazer?",
+              "type": "short_text",
+              "required": false,
+              "id": "ati_projetos.aprendizado.aprendizado",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "ati_projetos.aprendizado",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "ati_projetos.resultado",
+        "ati_projetos.partes",
+        "ati_projetos.sequencia",
+        "ati_projetos.escolha",
+        "ati_projetos.pessoas",
+        "ati_projetos.aprendizado"
+      ]
+    },
+    {
+      "id": "lug_lugares",
+      "theme_id": "lugares",
+      "label": "Cidades, bairros e outros lugares",
+      "entity_kind": "place",
+      "inventory_prompt": "Quais cidades, bairros ou outros lugares você reconhece e gostaria de registrar?",
+      "item_label": "Lugar",
+      "hint": "Pode conhecer por visitas, imagens, leituras ou relatos. Não é preciso informar endereço.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Reconheço pontos ou características desse lugar.",
+          "authoring_use": "Obter pistas espaciais ou visuais declaradas, sem pressupor visita.",
+          "fields": [
+            {
+              "prompt": "Quais pontos ou características?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "place_feature",
+              "relation_kind": "recognition_cues",
+              "id": "lug_lugares.reconheco.pontos",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_lugares.reconheco",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de ter ido a esse lugar.",
+          "authoring_use": "Registrar experiência presencial somente se explicitamente selecionada.",
+          "fields": [
+            {
+              "prompt": "Que situação de visita você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_lugares.visitei.situacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Se quiser, com quem ou em que fase?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_lugares.visitei.companhia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_lugares.visitei",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Conheço esse lugar por imagens, leituras ou relatos.",
+          "authoring_use": "Distinguir contato mediado de experiência presencial.",
+          "fields": [
+            {
+              "prompt": "Por quais imagens, leituras ou relatos?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_lugares.outras_fontes.origem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que você reconhece a partir deles?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_lugares.outras_fontes.detalhe",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_lugares.outras_fontes",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei onde uma parte fica em relação a outra.",
+          "authoring_use": "Obter relação espacial concreta, sem exigir coordenadas.",
+          "fields": [
+            {
+              "prompt": "Quais duas partes e onde uma fica em relação à outra?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_lugares.partes.partes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_lugares.partes",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo esse lugar a uma atividade conhecida.",
+          "authoring_use": "Obter uso ou associação declarada sem inferir frequência.",
+          "fields": [
+            {
+              "prompt": "Qual atividade e como você a associa a esse lugar?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_lugares.atividade.atividade",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_lugares.atividade",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Esse lugar me lembra uma fase, pessoa ou acontecimento.",
+          "authoring_use": "Guardar contexto biográfico voluntário sem presumir residência.",
+          "fields": [
+            {
+              "prompt": "Que lembrança você associa a ele?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_lugares.historia.lembranca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_lugares.historia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "lug_lugares.reconheco",
+        "lug_lugares.visitei",
+        "lug_lugares.outras_fontes",
+        "lug_lugares.partes",
+        "lug_lugares.atividade",
+        "lug_lugares.historia"
+      ]
+    },
+    {
+      "id": "lug_espacos",
+      "theme_id": "lugares",
+      "label": "Restaurantes, lojas e outros espaços",
+      "entity_kind": "establishment_or_space",
+      "inventory_prompt": "Quais restaurantes, lojas ou outros espaços você reconhece?",
+      "item_label": "Espaço ou estabelecimento",
+      "hint": "Pode usar o nome ou uma descrição reconhecível; não é necessário indicar endereço.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Sei o que encontro nesse lugar.",
+          "authoring_use": "Obter produtos, serviços ou atividades conhecidos sem inventar catálogo ou preço.",
+          "fields": [
+            {
+              "prompt": "O que você encontra ali?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "product_service_or_activity",
+              "relation_kind": "available_as_reported",
+              "id": "lug_espacos.encontro.itens",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_espacos.encontro",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei por que escolho ou lembro desse lugar.",
+          "authoring_use": "Registrar critérios e familiaridade declarados, sem ranking automático.",
+          "fields": [
+            {
+              "prompt": "O que faz você escolhê-lo ou se lembrar dele?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_espacos.escolha.criterio",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_espacos.escolha",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma visita ou atendimento.",
+          "authoring_use": "Obter episódio concreto somente quando a pessoa declara tê-lo vivido.",
+          "fields": [
+            {
+              "prompt": "O que você lembra dessa visita ou atendimento?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_espacos.visita.situacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_espacos.visita",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Reconheço como esse espaço é organizado.",
+          "authoring_use": "Capturar localização ou organização conhecida sem inferir presença física.",
+          "fields": [
+            {
+              "prompt": "Que parte da organização você reconhece?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_espacos.organizacao.organizacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_espacos.organizacao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo esse lugar a alguém.",
+          "authoring_use": "Obter associação pessoal sem exigir identidade completa.",
+          "fields": [
+            {
+              "prompt": "Quem? Pode usar apelido ou relação.",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_espacos.companhia.pessoa",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Em que contexto você associa essa pessoa ao lugar?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_espacos.companhia.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_espacos.companhia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei como conheci esse lugar.",
+          "authoring_use": "Distinguir descoberta mediada e uso efetivo.",
+          "fields": [
+            {
+              "prompt": "Como você ficou sabendo dele ou o conheceu?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_espacos.fonte.origem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_espacos.fonte",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "lug_espacos.encontro",
+        "lug_espacos.escolha",
+        "lug_espacos.visita",
+        "lug_espacos.organizacao",
+        "lug_espacos.companhia",
+        "lug_espacos.fonte"
+      ]
+    },
+    {
+      "id": "lug_trajetos",
+      "theme_id": "lugares",
+      "label": "Caminhos e trajetos",
+      "entity_kind": "route",
+      "inventory_prompt": "Quais caminhos ou trajetos você reconhece com facilidade?",
+      "item_label": "Caminho ou trajeto",
+      "hint": "Uma descrição geral basta. Não precisa informar pontos privados ou endereço exato.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de pontos ao longo do caminho.",
+          "authoring_use": "Obter marcos reconhecidos sem exigir geolocalização.",
+          "fields": [
+            {
+              "prompt": "Quais pontos?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "place",
+              "relation_kind": "route_landmarks",
+              "id": "lug_trajetos.pontos.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_trajetos.pontos",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro da ordem de uma parte do caminho.",
+          "authoring_use": "Capturar sequência espacial conhecida.",
+          "fields": [
+            {
+              "prompt": "O que vem antes ou depois de quê?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_trajetos.ordem.sequencia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_trajetos.ordem",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei onde preciso escolher uma direção ou trocar de transporte.",
+          "authoring_use": "Obter decisão concreta de navegação sem reconstruir localização sensível.",
+          "fields": [
+            {
+              "prompt": "Que decisão ou troca você reconhece?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_trajetos.decisao.decisao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_trajetos.decisao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Conheço outro caminho para algo parecido.",
+          "authoring_use": "Obter comparação de rotas conhecidas.",
+          "fields": [
+            {
+              "prompt": "Qual alternativa, de forma geral?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_trajetos.alternativa.alternativa",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que muda para você entre as duas?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_trajetos.alternativa.diferenca",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_trajetos.alternativa",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo esse trajeto a uma atividade.",
+          "authoring_use": "Registrar contexto funcional sem presumir frequência.",
+          "fields": [
+            {
+              "prompt": "A qual atividade ou situação?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_trajetos.uso.atividade",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_trajetos.uso",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Esse caminho me lembra uma pessoa ou fase da vida.",
+          "authoring_use": "Guardar associação voluntária sem coletar agenda ou movimentos atuais.",
+          "fields": [
+            {
+              "prompt": "Que associação você gostaria de registrar?",
+              "type": "short_text",
+              "required": false,
+              "id": "lug_trajetos.lembranca.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "lug_trajetos.lembranca",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "lug_trajetos.pontos",
+        "lug_trajetos.ordem",
+        "lug_trajetos.decisao",
+        "lug_trajetos.alternativa",
+        "lug_trajetos.uso",
+        "lug_trajetos.lembranca"
+      ]
+    },
+    {
+      "id": "pes_pessoas",
+      "theme_id": "pessoas",
+      "label": "Pessoas e grupos",
+      "entity_kind": "person_or_group_as_reported",
+      "inventory_prompt": "Quais pessoas ou grupos vêm à sua lembrança e você gostaria de registrar?",
+      "item_label": "Pessoa, apelido, relação ou grupo",
+      "hint": "Pode ser alguém do seu convívio ou alguém cujo trabalho conhece. Apelidos e relações bastam.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Sei dizer em que contexto conheço essa pessoa ou grupo.",
+          "authoring_use": "Distinguir convívio real e conhecimento por obra ou relato, sem supor intimidade.",
+          "fields": [
+            {
+              "prompt": "Em que contexto você conhece essa pessoa ou grupo?",
+              "type": "short_text",
+              "required": false,
+              "id": "pes_pessoas.contato.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_pessoas.contato",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de algo que fizemos juntos.",
+          "authoring_use": "Registrar experiência compartilhada somente quando explicitamente declarada.",
+          "fields": [
+            {
+              "prompt": "O que vocês fizeram?",
+              "type": "short_text",
+              "required": false,
+              "id": "pes_pessoas.atividade.atividade",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Em que ocasião ou contexto, se quiser dizer?",
+              "type": "short_text",
+              "required": false,
+              "id": "pes_pessoas.atividade.ocasiao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_pessoas.atividade",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Conheço algo que essa pessoa ou grupo faz ou produziu.",
+          "authoring_use": "Obter obra ou atividade reconhecida sem inventar biografia.",
+          "fields": [
+            {
+              "prompt": "O que conhece?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "work_or_activity",
+              "relation_kind": "known_work",
+              "id": "pes_pessoas.trabalho.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Que parte você reconhece ou lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "pes_pessoas.trabalho.detalhe",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_pessoas.trabalho",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma conversa ou situação envolvendo essa pessoa.",
+          "authoring_use": "Guardar lembrança relatada sem completar falas ou estados mentais.",
+          "fields": [
+            {
+              "prompt": "Que conversa ou situação você lembra, com suas palavras?",
+              "type": "short_text",
+              "required": false,
+              "id": "pes_pessoas.lembranca.situacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_pessoas.lembranca",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo essa pessoa a algo que aprendi ou passei a fazer.",
+          "authoring_use": "Capturar associação biográfica sem atribuir autoria exclusiva ou causalidade total.",
+          "fields": [
+            {
+              "prompt": "O que você aprendeu ou passou a fazer?",
+              "type": "short_text",
+              "required": false,
+              "id": "pes_pessoas.aprendizado.aprendizado",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_pessoas.aprendizado",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo essa pessoa ou grupo a uma fase da minha vida.",
+          "authoring_use": "Registrar contexto histórico voluntário sem exigir datas ou vínculos civis.",
+          "fields": [
+            {
+              "prompt": "Que fase você gostaria de registrar?",
+              "type": "short_text",
+              "required": false,
+              "id": "pes_pessoas.fase.fase",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_pessoas.fase",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "pes_pessoas.contato",
+        "pes_pessoas.atividade",
+        "pes_pessoas.trabalho",
+        "pes_pessoas.lembranca",
+        "pes_pessoas.aprendizado",
+        "pes_pessoas.fase"
+      ]
+    },
+    {
+      "id": "pes_experiencias",
+      "theme_id": "pessoas",
+      "label": "Ocasiões e experiências",
+      "entity_kind": "experience_as_reported",
+      "inventory_prompt": "Quais ocasiões ou experiências você gostaria de registrar?",
+      "item_label": "Ocasião ou experiência",
+      "hint": "Pode ser algo cotidiano. Escolha apenas o que quiser contar e dê um nome ou descrição curta.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro do que aconteceu.",
+          "authoring_use": "Obter acontecimento relatado, sem sugerir eventos ou afirmar sua veracidade.",
+          "fields": [
+            {
+              "prompt": "O que você lembra que aconteceu?",
+              "type": "short_text",
+              "required": false,
+              "id": "pes_experiencias.acontecimento.acontecimento",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_experiencias.acontecimento",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de quem estava envolvido.",
+          "authoring_use": "Capturar participantes declarados sem deduzir identificação civil.",
+          "fields": [
+            {
+              "prompt": "Quem estava envolvido? Pode usar apelidos ou relações.",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "person_as_reported",
+              "relation_kind": "experience_participants",
+              "id": "pes_experiencias.participantes.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Quem, e o que essa pessoa fez nessa situação?",
+              "type": "short_text",
+              "required": false,
+              "id": "pes_experiencias.participantes.participacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_experiencias.participantes",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro do lugar ou de um detalhe do ambiente.",
+          "authoring_use": "Situar a lembrança sem pedir endereço exato.",
+          "fields": [
+            {
+              "prompt": "Que lugar ou detalhe do ambiente você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "pes_experiencias.lugar.lugar",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_experiencias.lugar",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma parte da ordem dos acontecimentos.",
+          "authoring_use": "Obter sequência parcial, sem preencher lacunas cronológicas.",
+          "fields": [
+            {
+              "prompt": "O que aconteceu antes ou depois de quê?",
+              "type": "short_text",
+              "required": false,
+              "id": "pes_experiencias.ordem.ordem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_experiencias.ordem",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Quero registrar como conheço essa história.",
+          "authoring_use": "Separar vivência, observação e relato de terceiros sem exigir precisão impossível.",
+          "fields": [
+            {
+              "prompt": "Como você conhece o que está contando?",
+              "type": "multi",
+              "required": false,
+              "options": [
+                {
+                  "id": "vivi",
+                  "label": "Eu vivi ou participei"
+                },
+                {
+                  "id": "observei",
+                  "label": "Eu observei"
+                },
+                {
+                  "id": "contaram",
+                  "label": "Alguém me contou"
+                },
+                {
+                  "id": "registros",
+                  "label": "Consultei registros, imagens ou mensagens"
+                },
+                {
+                  "id": "incerto",
+                  "label": "Há partes de que não tenho certeza"
+                }
+              ],
+              "id": "pes_experiencias.fonte.origem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_experiencias.fonte",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Quero guardar o que essa experiência significa para mim.",
+          "authoring_use": "Preservar interpretação pessoal revisável sem fazer avaliação psicológica.",
+          "fields": [
+            {
+              "prompt": "O que você gostaria de guardar sobre ela?",
+              "type": "long_text",
+              "required": false,
+              "id": "pes_experiencias.sentido.sentido",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "pes_experiencias.sentido",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "pes_experiencias.acontecimento",
+        "pes_experiencias.participantes",
+        "pes_experiencias.lugar",
+        "pes_experiencias.ordem",
+        "pes_experiencias.fonte",
+        "pes_experiencias.sentido"
+      ]
+    },
+    {
+      "id": "est_assuntos",
+      "theme_id": "estudos",
+      "label": "Assuntos, conceitos e palavras",
+      "entity_kind": "studied_subject_or_concept",
+      "inventory_prompt": "Quais assuntos, conceitos ou palavras de estudo você lembra?",
+      "item_label": "Assunto, conceito ou palavra",
+      "hint": "Pode reconhecer só o nome. Não é uma prova e isso não declara domínio do assunto.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Consigo explicar alguma parte com minhas palavras.",
+          "authoring_use": "Capturar explicação declarada sem corrigir ou pontuar durante a coleta.",
+          "fields": [
+            {
+              "prompt": "Que parte você consegue explicar?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_assuntos.explicacao.explicacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_assuntos.explicacao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de um exemplo desse assunto.",
+          "authoring_use": "Obter caso concreto conhecido, sem presumir que está correto.",
+          "fields": [
+            {
+              "prompt": "Qual exemplo você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_assuntos.exemplo.exemplo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_assuntos.exemplo",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Reconheço palavras ou símbolos ligados ao assunto.",
+          "authoring_use": "Registrar familiaridade delimitada sem inferir compreensão.",
+          "fields": [
+            {
+              "prompt": "Quais palavras ou símbolos?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "term_or_symbol",
+              "relation_kind": "recognized_terms",
+              "id": "est_assuntos.palavras.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Qual palavra ou símbolo, e o que ele significa para você?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_assuntos.palavras.significado",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_assuntos.palavras",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma situação em que usei algo desse assunto.",
+          "authoring_use": "Obter aplicação relatada, separada de domínio demonstrado.",
+          "fields": [
+            {
+              "prompt": "Em que situação e o que você usou?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_assuntos.uso.situacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_assuntos.uso",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de onde estudei ou encontrei esse assunto.",
+          "authoring_use": "Guardar contexto de contato sem exigir instituição ou diploma.",
+          "fields": [
+            {
+              "prompt": "Onde você o encontrou ou estudou?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_assuntos.origem.origem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_assuntos.origem",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei dizer uma parte que gostaria de entender melhor.",
+          "authoring_use": "Preservar limite ou dúvida, sem diagnóstico de capacidade.",
+          "fields": [
+            {
+              "prompt": "Qual parte?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_assuntos.duvida.duvida",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_assuntos.duvida",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "est_assuntos.explicacao",
+        "est_assuntos.exemplo",
+        "est_assuntos.palavras",
+        "est_assuntos.uso",
+        "est_assuntos.origem",
+        "est_assuntos.duvida"
+      ]
+    },
+    {
+      "id": "est_procedimentos",
+      "theme_id": "estudos",
+      "label": "Procedimentos e técnicas aprendidos",
+      "entity_kind": "learned_procedure",
+      "inventory_prompt": "Quais procedimentos ou técnicas você aprendeu ou reconhece?",
+      "item_label": "Procedimento ou técnica",
+      "hint": "Pode saber apenas uma etapa ou reconhecer o nome.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Sei para que esse procedimento é usado.",
+          "authoring_use": "Capturar finalidade conhecida sem presumir execução autônoma.",
+          "fields": [
+            {
+              "prompt": "Para que ele é usado, pelo que você conhece?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_procedimentos.finalidade.uso",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_procedimentos.finalidade",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de alguns passos.",
+          "authoring_use": "Guardar sequência parcial sem completar o algoritmo pela pessoa.",
+          "fields": [
+            {
+              "prompt": "Quais passos você lembra, na ordem em que acontecem?",
+              "type": "long_text",
+              "required": false,
+              "id": "est_procedimentos.passos.passos",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_procedimentos.passos",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma condição para escolher um passo.",
+          "authoring_use": "Obter uma decisão específica sem impor linguagem técnica.",
+          "fields": [
+            {
+              "prompt": "Em que situação você escolhe qual passo?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_procedimentos.condicao.condicao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_procedimentos.condicao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei como confiro um resultado.",
+          "authoring_use": "Capturar critério de verificação, não uma prova de domínio.",
+          "fields": [
+            {
+              "prompt": "Como você confere, nesse caso?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_procedimentos.conferencia.conferencia",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_procedimentos.conferencia",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de um exemplo resolvido ou realizado.",
+          "authoring_use": "Obter exemplo reconhecido para posterior conferência conceitual.",
+          "fields": [
+            {
+              "prompt": "Que exemplo você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_procedimentos.exemplo.exemplo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_procedimentos.exemplo",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma parte em que ainda preciso de ajuda.",
+          "authoring_use": "Guardar limite declarado sem reduzir perfil a erro.",
+          "fields": [
+            {
+              "prompt": "Em qual parte?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_procedimentos.limite.limite",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_procedimentos.limite",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "est_procedimentos.finalidade",
+        "est_procedimentos.passos",
+        "est_procedimentos.condicao",
+        "est_procedimentos.conferencia",
+        "est_procedimentos.exemplo",
+        "est_procedimentos.limite"
+      ]
+    },
+    {
+      "id": "est_materiais",
+      "theme_id": "estudos",
+      "label": "Cursos e materiais de estudo",
+      "entity_kind": "study_resource",
+      "inventory_prompt": "Quais cursos ou materiais de estudo você conhece e gostaria de registrar?",
+      "item_label": "Curso ou material",
+      "hint": "Pode ser livro, aula, vídeo, apostila ou outro material. Não precisa ter concluído.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de assuntos apresentados nesse material.",
+          "authoring_use": "Relacionar recurso e conteúdo lembrado sem presumir cobertura integral.",
+          "fields": [
+            {
+              "prompt": "Quais assuntos?",
+              "type": "name_list",
+              "required": false,
+              "target_kind": "studied_subject_or_concept",
+              "relation_kind": "remembered_topics",
+              "id": "est_materiais.assuntos.nomes",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_materiais.assuntos",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de um exemplo ou explicação.",
+          "authoring_use": "Capturar caso concreto que a pessoa reconhece.",
+          "fields": [
+            {
+              "prompt": "Que exemplo ou explicação?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_materiais.exemplo.exemplo",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_materiais.exemplo",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei como encontro uma parte desse material.",
+          "authoring_use": "Obter navegação ou organização conhecida.",
+          "fields": [
+            {
+              "prompt": "Como você encontra essa parte?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_materiais.organizacao.como",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_materiais.organizacao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma atividade que fiz ou acompanhei.",
+          "authoring_use": "Distinguir contato com atividade de resultado avaliado.",
+          "fields": [
+            {
+              "prompt": "Qual atividade?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_materiais.atividade.atividade",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "O que você fez ou acompanhou nela?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_materiais.atividade.parte",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_materiais.atividade",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei dizer o que facilita ou dificulta acompanhar esse material.",
+          "authoring_use": "Registrar condições observadas de uso, sem classificar estilo fixo de aprendizagem.",
+          "fields": [
+            {
+              "prompt": "O que facilita ou dificulta para você?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_materiais.jeito.observacao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_materiais.jeito",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo esse estudo a uma situação da minha vida.",
+          "authoring_use": "Guardar contexto voluntário sem exigir trajetória escolar inteira.",
+          "fields": [
+            {
+              "prompt": "Que situação você associa a ele?",
+              "type": "short_text",
+              "required": false,
+              "id": "est_materiais.contexto.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "est_materiais.contexto",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "est_materiais.assuntos",
+        "est_materiais.exemplo",
+        "est_materiais.organizacao",
+        "est_materiais.atividade",
+        "est_materiais.jeito",
+        "est_materiais.contexto"
+      ]
+    },
+    {
+      "id": "livre_referencias",
+      "theme_id": "common",
+      "label": "Outra referência",
+      "entity_kind": "unspecified_reference",
+      "inventory_prompt": "O que mais você gostaria de registrar?",
+      "item_label": "Nome, apelido ou descrição",
+      "hint": "Pode listar várias coisas sem encaixá-las em um tema. O aplicativo não vai adivinhar o que cada uma é.",
+      "detail_prompt": "O que você lembra sobre {name}?",
+      "world_context": "as_reported",
+      "aspects": [
+        {
+          "label": "Lembro de onde ou como tive contato com isso.",
+          "authoring_use": "Obter contexto concreto para referência ainda sem tipo, sem classificá-la por IA.",
+          "fields": [
+            {
+              "prompt": "Onde ou como você teve contato?",
+              "type": "short_text",
+              "required": false,
+              "id": "livre_referencias.contato.contato",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "livre_referencias.contato",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Sei dizer algo que faço ou já fiz com isso.",
+          "authoring_use": "Registrar ação declarada sem inventar tipo ou finalidade.",
+          "fields": [
+            {
+              "prompt": "O que você faz ou fez?",
+              "type": "short_text",
+              "required": false,
+              "id": "livre_referencias.uso.acao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "livre_referencias.uso",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo isso a uma obra ou história que conheço.",
+          "authoring_use": "Guardar a associação a uma obra sem identificar automaticamente personagens ou fatos.",
+          "fields": [
+            {
+              "prompt": "Qual obra ou história?",
+              "type": "short_text",
+              "required": false,
+              "id": "livre_referencias.obra.obra",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Em que parte isso aparece, pelo que você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "livre_referencias.obra.parte",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "livre_referencias.obra",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Associo isso a pessoas ou grupos.",
+          "authoring_use": "Obter relação declarada sem inferir convívio ou identificação completa.",
+          "fields": [
+            {
+              "prompt": "Quem? Pode usar apelidos ou relações.",
+              "type": "short_text",
+              "required": false,
+              "id": "livre_referencias.pessoas.quem",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            },
+            {
+              "prompt": "Em que contexto você faz essa associação?",
+              "type": "short_text",
+              "required": false,
+              "id": "livre_referencias.pessoas.contexto",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "livre_referencias.pessoas",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Lembro de uma ocasião ligada a isso.",
+          "authoring_use": "Obter situação voluntária sem pressionar por detalhe desconhecido.",
+          "fields": [
+            {
+              "prompt": "Que ocasião você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "livre_referencias.ocasiao.ocasiao",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "livre_referencias.ocasiao",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        },
+        {
+          "label": "Quero guardar um detalhe que reconheço.",
+          "authoring_use": "Aceitar detalhe livre em um caminho explicitamente genérico, sem tratar a categoria como contexto completo.",
+          "fields": [
+            {
+              "prompt": "Que detalhe você gostaria de guardar?",
+              "type": "short_text",
+              "required": false,
+              "id": "livre_referencias.detalhe.detalhe",
+              "value_origin": "learner_statement",
+              "creates_linked_entity_automatically": false
+            }
+          ],
+          "id": "livre_referencias.detalhe",
+          "selection_type": "checkbox",
+          "selected_without_detail_is_valid": true
+        }
+      ],
+      "initial_aspect_ids": [
+        "livre_referencias.contato",
+        "livre_referencias.uso",
+        "livre_referencias.obra",
+        "livre_referencias.pessoas",
+        "livre_referencias.ocasiao",
+        "livre_referencias.detalhe"
+      ]
+    }
+  ],
+  "primary_collection_by_theme": {
+    "cozinha": "coz_pratos",
+    "musica": "mus_faixas",
+    "livros": "liv_obras",
+    "filmes": "fil_obras",
+    "jogos": "jog_jogos",
+    "ideias": "ide_ideias",
+    "atividades": "ati_rotinas",
+    "lugares": "lug_lugares",
+    "pessoas": "pes_pessoas",
+    "estudos": "est_assuntos"
+  },
+  "other_collection_id": "livre_referencias",
+  "inventory_contract": {
+    "all_topics_optional": true,
+    "identification_required_only_to_create_item": true,
+    "accepted_identification": [
+      "name",
+      "nickname",
+      "short_description"
+    ],
+    "minimum_items": 0,
+    "minimum_words": 0,
+    "manual_rows_only": true,
+    "split_text_by_comma_or_ai": false,
+    "continue_commits_nonempty_last_row": true,
+    "plus_or_enter_required_before_continue": false,
+    "blank_rows_create_records": false,
+    "deduplicate_by_name_automatically": false,
+    "type_source": "explicit_collection_context",
+    "opening_collection_creates_preference": false,
+    "after_save": "Show saved references together; let the person choose one to enrich, add more, change collection or leave. Do not interview every item automatically."
+  },
+  "detail_contract": {
+    "one_reference_context_at_a_time": true,
+    "checkboxes_can_coexist": true,
+    "reveal_fields_next_to_checked_aspect": true,
+    "separate_page_for_each_detail": false,
+    "all_detail_fields_optional": true,
+    "selected_without_detail_state": "selected_without_detail",
+    "without_detail_means_concrete_context_known": false,
+    "deselect_preserves_local_draft": true,
+    "confirmed_deselection_removes_from_active_projection": true,
+    "selection_does_not_confirm_or_navigate": true,
+    "fields_start_empty": true,
+    "examples_are_saved_as_answers": false,
+    "new_children_receive_old_grants": false,
+    "user_text_is_rendered_escaped": true,
+    "identity_key": [
+      "profile_id",
+      "reference_instance_id",
+      "bank_version",
+      "collection_id",
+      "aspect_id",
+      "field_id",
+      "answer_revision"
+    ],
+    "named_links_are_created_only_by_explicit_action": true,
+    "untagged_ambiguity": "Store wording and unknown context; never identify a work, person, character or entity type by inference during the questionnaire."
+  },
+  "common_optional": {
+    "display": "Available from a reference only when the person chooses to review its history or use; not an obligatory core.",
+    "fields": [
+      {
+        "id": "common.use_preference",
+        "prompt": "Gostaria de encontrar {name} em exemplos de estudo?",
+        "type": "single",
+        "required": false,
+        "options": [
+          {
+            "id": "yes",
+            "label": "Sim"
+          },
+          {
+            "id": "no",
+            "label": "Não"
+          },
+          {
+            "id": "unsure",
+            "label": "Ainda não sei"
+          }
+        ],
+        "is_export_authorization": false
+      },
+      {
+        "id": "common.interest",
+        "prompt": "O que gostaria de guardar sobre seu interesse por {name}?",
+        "hint": "Pode ser algo de que gosta, uma lembrança ou o que chama sua atenção.",
+        "type": "short_text",
+        "required": false
+      },
+      {
+        "id": "common.history",
+        "prompt": "Há uma lembrança ou fase da sua vida que você gostaria de guardar junto de {name}?",
+        "type": "long_text",
+        "required": false
+      },
+      {
+        "id": "common.change",
+        "prompt": "Mudou alguma coisa no seu interesse por {name}?",
+        "type": "short_text",
+        "required": false
+      }
+    ]
+  },
+  "policy": {
+    "ai_between_questions": false,
+    "nlp_entity_extraction": false,
+    "external_catalog_lookup": false,
+    "autobiographical_truth_is_verified": false,
+    "preference_is_mastery": false,
+    "durability_score": false,
+    "immutable_memories": false,
+    "authoring_stage": "Later, via MCP, only with confirmed and specifically authorized context.",
+    "academic_limit": "A known food, person or story is not automatically an analogy for a technical concept. The later author checks the relation, its limits and sources.",
+    "story_worlds": "Keep real-life experience, story content, narrator/character, artist/author and later hypothetical exercises distinct. Missing context stays unknown.",
+    "teaching_scope": "Public-service-examination courses. These repertoire themes do not activate new teaching modules."
+  }
+}

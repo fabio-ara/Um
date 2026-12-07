@@ -24,6 +24,7 @@ async function themeAnswers(db:Transaction,profileId:string,themeId?:string|null
 async function items(db:Transaction,ref:string){return (await db.query('select * from um.memory_items where guided_reference_id=$1 order by created_at,id',[ref])).rows;}
 async function student(db:Transaction,profileId:string){ensure((await db.query('select um.student_memory_access($1) as ok',[profileId])).rows[0].ok,'FORBIDDEN','Este controle pertence ao estudante no aplicativo.',403);}
 async function refreshEligibility(db:Transaction,ref:any){
+ if(ref.bank_id&&ref.bank_id!=='UM-REPERTORIO-GUIADO-20261207')return;
  const all=await items(db,ref.id),shared=await themeAnswers(db,ref.profile_id,ref.theme_id),engine=guidedEligibility(ref.id,ref.theme_id,[...all,...shared].map(answerOf));
  for(const item of all){
   const qid=item.provenance.questionId;
@@ -46,7 +47,7 @@ export async function guidedTask(identity:Identity,task:keyof typeof guidedSchem
     select r.*,coalesce(m.value#>>'{}','Referência sem identificação') as label,
     (select count(*)::int from um.memory_items i where i.guided_reference_id=r.id and i.semantic_state='answered' and i.guided_active) as answer_count
     from um.guided_references r left join labels m on m.guided_reference_id=r.id
-    where r.profile_id=$1 and r.deleted_at is null and ($2::text is null or r.theme_id=$2) and ($3='' or strpos(lower(coalesce(m.value#>>'{}','')),lower($3))>0)
+    where r.profile_id=$1 and r.bank_id='UM-REPERTORIO-GUIADO-20261207' and r.deleted_at is null and ($2::text is null or r.theme_id=$2) and ($3='' or strpos(lower(coalesce(m.value#>>'{}','')),lower($3))>0)
     order by r.created_at,r.id limit $4 offset $5`,[a.profileId,a.themeId??null,a.search,a.limit,a.offset]);
    return {items:result.rows,offset:a.offset,limit:a.limit,themeAnswers:await themeAnswers(db,a.profileId),deletedReferenceIds:(await db.query('select id from um.guided_references where profile_id=$1 and deleted_at is not null',[a.profileId])).rows.map(r=>r.id)};
   }

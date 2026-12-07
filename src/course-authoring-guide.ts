@@ -1,5 +1,5 @@
 /** Operational guidance for the author. Never rendered in the student's course. */
-export const authoringGuideVersion='2026-12-05.1';
+export const authoringGuideVersion='2026-12-07.2';
 export const courseProductionGuide={
  version:authoringGuideVersion,
  scope:'Orientação operacional atual. Leia integralmente os dois textos em appliedPrompts na criação ou draft.prompts na retomada; são o par exato desta preparação, não necessariamente os padrões atuais.',
@@ -8,6 +8,7 @@ export const courseProductionGuide={
  sequence:[
   'Ao preparar uma nova edição com os padrões aprovados atuais, escolha useCurrentPrompts=true explicitamente e confira appliedPrompts, inclusive overrides da conta. Retomar uma edição antiga conserva seu snapshot; não declare aplicação do padrão atual apenas porque consultou seu texto.',
   'Recupere perfil, procedências, diagnóstico, histórico, edital e fontes. Não deduza domínio de um acerto isolado nem invente respostas pessoais. Convites pessoais pertencem à preparação do perfil, nunca às telas de estudo.',
+  'No repertório concreto, use os IDs e revisões de preparation_context. Nome, seleção de aspecto, campo e preferência são itens distintos; nenhum libera os demais. selected_without_detail é seleção sem conteúdo informado. Não complete ingrediente, cena, personagem, voz lírica, visita ou experiência pela identificação. Confira separadamente relato, interpretação, fonte factual e hipótese; autor, ator, narrador e personagem não são intercambiáveis.',
   'Uma fonte curricular independente pode ser reutilizada. Ao importar nota, resumo ou arquivo que use memória pessoal, informe preparationId em source_import: o Um vincula as referências autorizadas, inclusive metadados, índices, arquivos e revisões históricas. Não copie a mesma nota como fonte genérica nem use uma fonte pessoal em outra preparação. Os vínculos também entram nos insumos da edição e são revalidados antes de publicar.',
   'Planeje o que o estudante precisa explicar, distinguir ou fazer e ordene os pré-requisitos. Registre no plano e nextStep existentes; não invente campos nem mostre bastidores no curso.',
   'Para cada sequência, desenvolva a relação observável, prepare o termo técnico e formule um critério transferível com condições. Não reúna definições só por pertencerem ao mesmo tema.',
@@ -29,7 +30,8 @@ export const profilePreparationGuide={
   followUp:'Pergunte somente o esclarecimento que muda a explicação. Não peça lista de contatos, detalhes íntimos ou conversas inteiras. Não atribua profissão, setor, vínculo ou experiência a alguém sem declaração.',
   unavailable:'Se a pessoa não estiver disponível, use o repertório já autorizado ou uma hipótese explícita. Deixe a pergunta opcional recuperável; não registre resposta, consentimento ou recusa fictícios.',
  },
- collection:'Publique perguntas no Um, onde o estudante responde. Inclua explicitamente esse convite facultativo no banco de repertório, salvo se já respondido ou recusado. Formação, trabalho e interesses não substituem experiências concretas. Mantenha o questionário finito, com respostas discursivas e possibilidade de pular; não há obrigação de seis perguntas.',
+ collection:'O estudante responde no Um. Use o banco concreto existente: primeiro várias referências em linhas, depois aprofundamento facultativo de uma referência escolhida. Aspectos abrem campos específicos na mesma tela; os quatro campos comuns não são núcleo obrigatório. Não repita o convite pessoal quando já houver resposta ou recusa pertinente e autorizada. Formação, trabalho e interesses não substituem experiências concretas. Perguntas técnicas adicionais pertencem à preparação da disciplina, são finitas e só se justificam quando mudam uma decisão de ensino.',
+ concreteRepertoire:{bank:'concrete_bank',context:'preparation_context',partial:'Identificação e seleção sem detalhe não informam uma relação. Não use rascunhos locais, campos inativos ou contexto não autorizado.',authorization:'Gostar, lembrar, preferir um exemplo e autorizar envio são decisões diferentes. Autorizar o nome não libera pessoa, lugar ou detalhe relacionado; não recomponha dados privados pelos metadados.',legacy:'Perguntas QFP/RG conservam enunciado, versão e significado. Uma resposta abstrata antiga não preenche um campo concreto novo por inferência.'},
  diagnosis:'Para cada resposta, distinga conhecimento demonstrado, erro observado e conhecimento ainda não avaliado. Acertar RAM versus SSD não permite classificar hardware e software inteiros como revisão. Declaração de familiaridade também não prova domínio.',
 };
 export const courseReviewGuide={

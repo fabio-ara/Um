@@ -4,6 +4,10 @@ const fields:Record<string,string>={repertoire:'Repertório registrado anteriorm
 const origins:Record<string,string>={holder_app:'Resposta do estudante no Um',holder_code:'Resposta do estudante pelo acesso de estudo',holder_declaration:'Declaração do titular',administrator_report:'Relato do administrador',inference:'Inferência registrada',legacy_unknown:'Registro anterior de origem não identificada',holder_legacy_form:'Resposta de formulário anterior',account_app:'Resposta no aplicativo',study_session:'Resposta pelo acesso de estudo',course_evaluation_response:'Resposta a uma atividade avaliativa'};
 export function memoryLabel(item:Item,references:readonly Item[]=[]):string{if(item.question_key.startsWith('reference:'))return (item.value as any)?.name??'Referência separada';if(item.question_key.startsWith('QFP-14:')){const value=item.value as any,ref=references.find(r=>r.id===(value?.referenceId??item.question_key.split(':')[1]));const name=ref?(value?.referenceIndex!==undefined&&Array.isArray(ref.value)?(ref.value[value.referenceIndex] as any)?.name:(ref.question_key.startsWith('QFP-14:')?'Referência':memoryLabel(ref))):undefined;return name?'Familiaridade — '+name:'Declaração de familiaridade';}const field=item.provenance?.profileField;return profileBank.questions.find(q=>q.id===item.question_key)?.prompt??(field?fields[field]??field:item.provenance?.questionPrompt)??'Registro anterior';}
 export function memoryValue(item:Item):string{
+ if(item.provenance?.bankId==='UM-REPERTORIO-CONCRETO-20261207'){
+  if(item.value==='selected_without_detail')return 'Aspecto selecionado, sem detalhe informado';
+  if(item.value==='selected')return 'Aspecto selecionado; detalhes registrados separadamente';
+ }
  const question=profileBank.questions.find(q=>q.id===item.question_key);
  const options=item.provenance?.questionOptions?.length?item.provenance.questionOptions:(question&&'options' in question?question.options:[]),label=(v:unknown)=>options.find((o:any)=>o.id===v)?.label??String(v);
  if(item.value==null)return '';

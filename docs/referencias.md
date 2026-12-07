@@ -440,3 +440,15 @@ Chave: `garry1996imagination`. Maryanne Garry and Charles G. Manning and Elizabe
 ### Cognitive Interviewing
 
 Chave: `cdc-cognitive-interviewing`. Centers for Disease Control and Prevention. [Fonte original](https://www.cdc.gov/nchs/ccqder/question-evaluation/cognitive-interviewing.html). Página metodológica do CCQDER, de 16/4/2024, consultada integralmente em 7/12/2026. Não foram realizadas entrevistas cognitivas com participantes no Um.
+
+## Fontes do repertório concreto — 7/12/2026
+
+<a id="ref-govuk-checkboxes"></a>
+### Checkboxes
+
+Chave: `govuk-checkboxes`. Government Digital Service. [Fonte original](https://design-system.service.gov.uk/components/checkboxes/). Consultadas as seções de uso, escolhas, revelação condicional e problemas conhecidos em 7/12/2026. Recomendações de desenho e acessibilidade; não prova de aprendizagem ou homologação do Um.
+
+<a id="ref-wai-notifications"></a>
+### User Notification
+
+Chave: `wai-notifications`. W3C Web Accessibility Initiative. [Fonte original](https://www.w3.org/WAI/tutorials/forms/notifications/). Consultadas orientações de feedback, sucesso e erro em 7/12/2026. Tutorial de acessibilidade, sem inferência de eficácia pedagógica.

@@ -20,10 +20,11 @@ export async function openStudies(page:Page){
  await expect(page.getByRole('heading',{name:/^Estudos anteriores e integração pessoal$/})).toBeVisible();
 }
 
-// The repertoire is finite and displays one question at a time. Prior answers
-// remain reachable through history; tests do not mount hidden forms directly.
+// Historical QFP/RG forms remain reachable from the new concrete repertoire.
+// Tests follow that explicit history entry rather than mounting hidden forms.
 export async function repertoireHistory(page:Page){
  await expect(page.locator('main')).toHaveAttribute('aria-busy','false');
+ if(await page.locator('.concrete-repertoire').isVisible())await page.getByRole('button',{name:'Respostas e rascunhos anteriores',exact:true}).click();
  if(await page.locator('.guided-repertoire').isVisible()){await page.getByRole('button',{name:'Respostas anteriores e privacidade',exact:true}).click();await expect(page.getByRole('heading',{name:'Minhas respostas',exact:true})).toBeVisible();}
  const section=page.locator('.repertoire-view'),details=section.locator('details').filter({has:page.getByText('Consultar respostas e controlar o uso',{exact:true})});
  if(!await details.evaluate(e=>e.hasAttribute('open')))await details.locator('summary').click();
@@ -35,10 +36,10 @@ export async function editRepertoire(page:Page,key:string){
  await repertoireHistory(page);await page.locator('[data-action=edit-record][data-question="'+key+'"]').click();await expect(q).toBeVisible();return q;
 }
 export async function exitRepertoire(page:Page){
- for(let n=0;n<4&&await page.locator('.repertoire-view').isVisible();n++){
+ for(let n=0;n<8&&await page.locator('.repertoire-view,.guided-repertoire').isVisible();n++){
   const before=await page.locator('main').innerText();
   await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();
   await expect.poll(()=>page.locator('main').innerText()).not.toBe(before);
  }
- await expect(page.locator('.repertoire-view')).toHaveCount(0);
+ await expect(page.locator('.repertoire-view,.guided-repertoire')).toHaveCount(0);
 }

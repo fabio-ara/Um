@@ -1,6 +1,6 @@
 # Preparar e revisar um curso pelo ChatGPT
 
-Este guia acompanha o **Um 0.7.0, publicado em 7 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](repertorio-guiado-0.7.0.md).
+Este guia descreve o **Um 0.8.0**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 A preparação reúne informações sobre o estudante e a disciplina para produzir um curso integral. Ela acontece na conversa com o ChatGPT conectado ao Um. O aplicativo apresenta o material preparado e recebe os registros do estudo.
 
@@ -89,6 +89,16 @@ Pedidos úteis:
 
 Para os critérios de escrita, consulte a [pedagogia do Um](pedagogia-compreensao.md). Para o repertório e os questionários, consulte [perfis e questionários](perfis-questionarios.md). Para os limites das alegações, veja a [revisão de literatura](revisao-de-literatura.md), as [referências](referencias.md) e o [relatório da consolidação](consolidacao-0.5.0.md).
 
-## Repertório guiado — 7/12/2026
+## Histórico: repertório guiado — 7/12/2026
 
 O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.1.md) distingue publicação, testes e autoria concluída no ChatGPT, com retomada em nova conversa.
+
+## Usar o repertório concreto na autoria
+
+O [repertório concreto](repertorio-concreto.md) começa pela lista de referências e permite aprofundá-las separadamente. Seus dez temas não ativam áreas curriculares novas: são fontes possíveis de exemplos para o concurso. O estudante escolhe o que contar no Um; o autor recupera somente itens confirmados e autorizados para aquela preparação.
+
+Autorizar o nome não libera pessoas, lugares ou detalhes associados. Um aspecto marcado sem texto informa apenas a seleção: não demonstra que a pessoa explicou uma relação, nem autoriza o assistente a completá-la. Interesse, lembrança e preferência de uso continuam diferentes de domínio e de autorização.
+
+Antes de usar uma referência, confira o relato exato e a informação disponível. Mostre uma relação familiar pertinente, desenvolva o conceito técnico, explicite os limites da comparação e aplique-o em outro contexto. Ingredientes não são automaticamente um algoritmo; um personagem não é automaticamente uma chave de banco de dados. Se a correspondência não ajudar, escolha outra referência autorizada ou um exemplo novo autossuficiente, claramente apresentado como hipótese.
+
+Mudanças de referência retiram a autorização da revisão afetada. Um rascunho antigo precisa ter seus vínculos conferidos novamente antes de publicar. Os prompts pedagógico e editorial maduros continuam aplicados e registrados por edição; esta mudança de formulário não reescreve cursos existentes.

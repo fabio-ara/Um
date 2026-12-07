@@ -69,3 +69,7 @@ Fontes que derivam de memória carregam `preparation_id`, `memory_context` versi
 ## Repertório guiado — 7/12/2026
 
 O [contrato aditivo](repertorio-guiado-contrato.md) especifica as instâncias, os snapshots de pergunta, o histórico, a fila existente e a fronteira app/MCP. Não substitui os gates de revisão exata nem certifica publicação.
+
+## Repertório concreto — 7/12/2026
+
+O [contrato concreto](repertorio-concreto-contrato.md) acrescenta lista plural e detalhes inline, preservando o contrato anterior. Consulte `concrete_bank` para as perguntas públicas e `preparation_context` para itens confirmados e autorizados. Seleção de aspecto sem detalhe não informa uma relação concreta. Nome, campo, preferência e autorização são independentes. Não há extração de entidades nem inferência durante o formulário. A autoria verifica correspondência, limites, conceito e fontes conforme o [guia de preparação](preparar-cursos.md#usar-o-repertório-concreto-na-autoria).

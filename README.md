@@ -10,6 +10,8 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 A autoria real pelo ChatGPT e a retomada em nova conversa foram concluídas após a autorização do usuário. Os 42 casos focais estão aprovados no alcance documentado. A versão 0.7.1 também corrige a revisão de aplicação para preservar tabelas e contexto necessários à resposta. Não houve novo reset pessoal.
 
+O [repertório concreto](docs/repertorio-concreto.md) da revisão 0.8.0 permite listar várias referências e detalhar cada uma por campos facultativos na mesma tela. Consulte [Estado atual](docs/estado-atual.md) para distinguir implementação e versão distribuída.
+
 ## Como o Um procura ensinar
 
 O percurso é organizado pelas relações que precisam ser compreendidas. Um exemplo apresenta uma situação; a explicação mostra o que acontece e por quê; a terminologia técnica nomeia o que foi construído; uma formulação mais geral permite reconhecer o conceito em outro contexto. Essa sequência orienta a autoria, sem impor o mesmo molde a todas as telas.

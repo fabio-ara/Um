@@ -3,6 +3,8 @@
 Este índice reúne os guias do Um. O **Um 0.7.1 está publicado desde 7/12/2026**, com repertório guiado por temas e perguntas facultativas. Consulte a revisão distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](repertorio-guiado-0.7.1.md). A documentação acompanha a implementação; os relatórios datados anteriores permanecem como histórico.
 
 
+A revisão 0.8.0 acrescenta o [repertório concreto](repertorio-concreto.md), seu [banco legível](banco-repertorio-concreto.md) e o [contrato](repertorio-concreto-contrato.md). A identidade da publicação continua sendo registrada em Estado atual.
+
 ## Para começar
 
 | Quero entender | Leia |
@@ -14,7 +16,7 @@ Este índice reúne os guias do Um. O **Um 0.7.1 está publicado desde 7/12/2026
 | Como o material deve ensinar | [Pedagogia orientada à compreensão](pedagogia-compreensao.md) |
 | Quais pesquisas fundamentam as decisões e quais são seus limites | [Revisão de literatura](revisao-de-literatura.md), [bibliografia](referencias.md) e [rastreabilidade](rastreabilidade-pedagogica.md) |
 | Como minhas experiências e respostas entram na preparação | [Perfis e questionários](perfis-questionarios.md) |
-| Como registrar, pausar e consultar minhas referências | [Repertório guiado](repertorio-guiado.md) |
+| Como registrar, pausar e consultar minhas referências | [Repertório concreto](repertorio-concreto.md) e [banco de perguntas](banco-repertorio-concreto.md) |
 | Como compartilhar, transferir ou remover dados | [Dados e acesso](dados.md) e [privacidade](privacidade.md) |
 | Como uma explicação se transforma em percurso | [Exemplo comentado](exemplo-de-percurso.md) |
 | O que está disponível hoje | [Estado atual](estado-atual.md) |

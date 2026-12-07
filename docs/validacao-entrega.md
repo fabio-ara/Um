@@ -2,6 +2,19 @@
 
 # Validação e entrega
 
+## Repertório concreto — 0.8.0
+
+O banco versionado possui 33 coleções em dez temas, com coleção livre. A matriz desta alteração tem 41 critérios; os resultados são registrados por camada, sem tratar arquivos de casos como testes executados. Os comandos focais usam o banco local isolado e não autorizam reset de produção:
+
+```sh
+node --env-file=.env --import tsx --test tests/concrete-bank.test.ts tests/concrete-repertoire.integration.test.ts tests/guided-repertoire.integration.test.ts
+node --env-file=.env node_modules/@playwright/test/cli.js test tests/concrete-repertoire.browser.ts
+python scripts/document-concrete-bank.py --check
+python scripts/prove-concrete-migration.py
+```
+
+O ensaio físico compara registros e permissões antes/depois da migração e depois de restaurar o backup sintético. Os testes de navegador cobrem todos os tipos de campos, os dez temas, lista plural, busca e paginação, retomada, privacidade e fila imutável. A autoria real no ChatGPT, os três blocos focais, o APK assinado instalado e a atualização hospedada são provas separadas. Nenhum desses ensaios demonstra aprovação humana ou eficácia de memorização.
+
 O workflow `Validate Um` verifica contratos, testes determinísticos, build web e
 compilação Android debug. Usa Actions fixadas por SHA, token somente de leitura e
 nenhuma credencial de produção. Push de trabalho não publica site, backend ou APK.

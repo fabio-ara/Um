@@ -43,3 +43,11 @@ button[data-action=submit]{background:var(--action-primary);color:var(--text-on-
 .guided-repertoire>button{display:block;width:100%;margin-block:10px}
 .guided-repertoire .toolbar{gap:10px}.guided-repertoire .memory-answer{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:359px){.guided-themes{grid-template-columns:1fr}}
+.concrete-repertoire :is(h1,h2,p,summary,legend){overflow-wrap:anywhere}
+.concrete-repertoire textarea{min-height:5rem;width:100%;resize:vertical}
+.concrete-repertoire :is(input,textarea,select){max-width:100%;box-sizing:border-box}
+.concrete-aspect{margin-block:16px}.concrete-fields{margin-inline-start:12px;padding-inline-start:12px;border-inline-start:2px solid var(--border)}
+.concrete-fields[hidden]{display:none}.concrete-repertoire details{margin-block:16px}.concrete-repertoire summary{min-height:44px;display:list-item;align-content:center;cursor:pointer}
+.concrete-actions{display:flex;flex-wrap:wrap;gap:10px;margin-block:24px 8px;padding-bottom:env(safe-area-inset-bottom)}
+.concrete-actions button[data-concrete=continue]{display:flex;align-items:center;gap:10px;background:var(--accent);color:var(--text-on-action)}
+.concrete-repertoire .concrete-list{display:grid;gap:12px}.concrete-repertoire :is(button,input,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}

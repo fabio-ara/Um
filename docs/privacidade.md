@@ -1,6 +1,6 @@
 # Privacidade e pedidos sobre dados
 
-Este guia descreve o **Um 0.6.0**, com repertório facultativo e autorização por referência. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](concursos-simplicidade-0.6.0.md).
+Este guia descreve os controles do **Um 0.8.0**, com repertório facultativo e autorização por informação e revisão. Consulte a versão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 ## Responsável e contato
 
@@ -25,6 +25,8 @@ O alcance preparado e testado nesta entrega é o estudo adulto de concursos, ini
 Os controles do aplicativo registram escolhas efetivas, mas uma marcação na interface não resolve sozinha todas as questões jurídicas. Conta e continuidade atendem ao serviço solicitado; repertório, envio externo e associação são usos facultativos delimitados. O enquadramento jurídico de cada operação depende da oferta e das pessoas atendidas. A [LGPD](referencias.md#ref-l01) e o [RGPD](referencias.md#ref-l02) são referências de análise, sem presumir que ambos se apliquem a toda situação.
 
 Não é necessário fornecer endereço, documento, saúde ou intimidade para estudar informática. Pessoas significativas podem ser mencionadas pela relação ou por apelido. Uma referência a religião, obra ou autor não autoriza inferir crença, personalidade ou capacidade. O consentimento de quem responde não substitui os direitos de uma terceira pessoa citada. Consulte e retire detalhes identificáveis antes de autorizar o envio externo.
+
+O repertório concreto separa a identificação da referência, a seleção de cada aspecto e seus campos de detalhe. Em **Identificação, privacidade e histórico**, você pode marcar quais informações devem permanecer somente para você. Continue para guardar essa escolha. Liberar um campo não autoriza seu envio: a seleção para a preparação continua sendo necessária. Campos vazios, rascunhos e aspectos retirados não viram contexto autorizado para a autoria.
 
 O fluxo adulto testado não demonstra adequação para crianças e adolescentes. O acesso por URL e código não comprova idade; não há verificação documental ou biométrica. Atendimento dirigido a menores, perfilamento de vulnerabilidades ou tratamento sistemático de dados sensíveis requerem avaliação própria antes de ampliar a oferta. O lançamento não anuncia esses usos como homologados.
 

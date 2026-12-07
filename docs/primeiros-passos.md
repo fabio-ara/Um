@@ -1,6 +1,6 @@
 # Primeiros passos no Um
 
-Este guia acompanha o **Um 0.7.0, publicado em 7 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](repertorio-guiado-0.7.0.md).
+Este guia descreve o **Um 0.8.0**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 O Um prepara cursos pelo ChatGPT conectado e oferece o estudo no aplicativo. O caminho depende de você já ter recebido material ou estar começando a prepará-lo. A navegação principal usa **Início**, **Concursos**, concurso e cargo, disciplina, edições e índice. A preparação de uma disciplina fica dentro dela; a retomada do estudo acontece no Um, e a autoria, na conversa conectada.
 
@@ -28,7 +28,9 @@ O pedido não repete o nome do curso, o edital ou o objetivo; ele identifica a p
 
 ## Responder às perguntas de preparação
 
-As perguntas podem conhecer seu repertório geral ou diagnosticar conhecimentos de uma disciplina. No repertório, cada etapa mostra uma pergunta facultativa; você pode pular, dizer que não sabe ou não lembra, preferir não informar ou excluir uma resposta. As opções não vêm pré-selecionadas. Relatos livres são permitidos. Familiaridade é declarada por referência: reconhecer o nome de uma obra não autoriza tratar seu enredo como conhecido. Responda com o que sabe e com as experiências que deseja usar como referência.
+As perguntas podem conhecer seu repertório geral ou diagnosticar conhecimentos de uma disciplina. Abra **Seu repertório** na preparação ou o acesso ao repertório na **Conta**. Escolha um dos dez temas e liste nomes, apelidos ou descrições, um por linha. Use **Continuar** mesmo sem responder; a última linha preenchida também é guardada.
+
+Na lista, escolha a referência que deseja detalhar. Cada opção marcada abre perguntas específicas logo abaixo, na mesma tela. Você pode deixar os detalhes vazios, continuar, voltar e retomar depois. As opções não vêm pré-selecionadas. Reconhecer o nome de uma obra não autoriza tratar seu enredo como conhecido; marcar que lembra uma cena sem descrevê-la também não fornece a cena ao autor. O [guia do repertório concreto](repertorio-concreto.md) explica rascunhos, sincronização e privacidade. As respostas antigas continuam em **Respostas e rascunhos anteriores**, sem mudança de significado.
 
 Pessoas, lugares e episódios significativos podem ajudar a construir exemplos. Não é necessário compartilhar contatos ou detalhes íntimos. A preparação deve oferecer essa oportunidade sem repeti-la em cada aula.
 

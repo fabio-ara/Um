@@ -1,5 +1,7 @@
 # Registrar referências da sua vida
 
+> Este guia conserva o fluxo histórico 0.7.x. Para a entrada nova, consulte [repertório concreto](repertorio-concreto.md). As respostas anteriores mantêm seus significados.
+
 Guia do Um 0.7.0, publicado em 7/12/2026. [Estado atual](estado-atual.md) identifica a publicação e os limites da verificação.
 
 O repertório guarda o que você deseja contar para ajudar quem prepara seus estudos. Pode ser uma música, uma receita, um jogo, um lugar, uma pessoa ou uma atividade conhecida. Não é uma prova, um perfil psicológico nem uma etapa obrigatória antes de estudar.

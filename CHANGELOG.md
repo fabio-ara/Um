@@ -1,0 +1,20 @@
+# Histórico de mudanças
+
+## 0.8.0 — repertório concreto
+
+A identidade e a disponibilidade da versão distribuída estão em [Estado atual](docs/estado-atual.md). Esta seção descreve a alteração de funcionamento.
+
+- Dez temas com inventário plural; 33 coleções de perguntas específicas. A última linha preenchida é incluída ao continuar. Vírgulas não dividem nomes e homônimos permanecem referências distintas.
+- Aprofundamento facultativo na mesma tela: marcar um aspecto revela seus campos. Um aspecto sem detalhe permanece uma declaração parcial.
+- **Continuar** navega mesmo sem resposta ou alteração. Rascunho, confirmação e sincronização têm estados distintos; busca, retorno, pausa e retomada conservam o contexto.
+- Autorização por informação e revisão, com retirada de derivados pertinentes. Identificação autorizada não libera outros campos ou nomes em metadados.
+- Migração aditiva preserva QFP, repertório anterior, cursos, progresso, prompts, autenticação e outros produtos. Não há novo reset.
+- Guia de autoria explica o novo contexto sem substituir os dois prompts amadurecidos. Manuais, banco legível, contratos, privacidade e bibliografia acompanham a implementação.
+
+## 0.7.1 — 7 de dezembro de 2026
+
+Correção do leitor: atividades de aplicação conservam tabelas e contexto necessário na revisão; recuperação mantém a explicação oculta até a tentativa. [Relatório e identidade publicados](docs/repertorio-guiado-0.7.1.md).
+
+## Versões anteriores
+
+Consulte [Estado atual e histórico](docs/estado-atual.md) e os relatórios datados. Resultados de campanhas anteriores não equivalem a testes executados nesta revisão.
