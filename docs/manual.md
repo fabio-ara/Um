@@ -1,6 +1,6 @@
 # Manual do Um
 
-Este guia descreve o **Um 0.8.0**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve o **Um 0.8.1**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 
@@ -103,7 +103,7 @@ Para continuar, veja [primeiros passos](primeiros-passos.md), [estudo](estudar.m
 
 A [revisão de literatura](revisao-de-literatura.md) reúne a pesquisa desta consolidação e a base consultada no AraLearn. A [bibliografia](referencias.md) identifica as fontes e os limites de acesso; a [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) liga evidências e decisões. O intervalo em telas, a integração pessoal e o indicador de blocos são decisões do Um a avaliar, não resultados de eficácia demonstrados por essas referências. O [relatório da consolidação 0.5](consolidacao-0.5.0.md) registra o fechamento da entrega.
 
-## Repertório guiado — 7/12/2026
+## Histórico — repertório guiado, 7/12/2026
 
 O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.1. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.1.md) distingue publicação, testes e a autoria concluída no ChatGPT e retomada em outra conversa.
 

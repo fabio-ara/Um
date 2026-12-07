@@ -1,6 +1,6 @@
 # Perfis, experiências e questionários
 
-Este guia descreve o **Um 0.8.0**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve o **Um 0.8.1**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 O perfil reúne informações sobre uma pessoa para que seus cursos possam ser preparados e retomados ao longo do tempo. Ele existe independentemente de um curso e pode ser usado na preparação de diferentes disciplinas.
 

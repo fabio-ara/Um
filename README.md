@@ -6,11 +6,9 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Um 0.7.1 publicado na web e no Android em 7/12/2026.** O repertório agora começa por temas, com perguntas facultativas, rascunhos separados das respostas confirmadas e retomada. A atualização preserva dados, cursos e prompts; não executa novo reset. [Guia do repertório](docs/repertorio-guiado.md) · [Resultados e limites](docs/repertorio-guiado-0.7.1.md) · [Matriz focal](docs/repertorio-guiado-aceite.md) · [APK 0.7.1](https://github.com/fabio-ara/Um/releases/tag/v0.7.1).
+**Um 0.8.1 publicado na web e no Android, com backend compatível 0.8.0 em 7/12/2026.** O [repertório concreto](docs/repertorio-concreto.md) permite listar várias referências e detalhar somente o que desejar, na mesma tela. **Continuar** funciona também com campos vazios, respostas parciais e sem alterações. A atualização preserva cursos, respostas, rascunhos anteriores, autorizações e prompts maduros; não executa reset.
 
-A autoria real pelo ChatGPT e a retomada em nova conversa foram concluídas após a autorização do usuário. Os 42 casos focais estão aprovados no alcance documentado. A versão 0.7.1 também corrige a revisão de aplicação para preservar tabelas e contexto necessários à resposta. Não houve novo reset pessoal.
-
-O [repertório concreto](docs/repertorio-concreto.md) da revisão 0.8.0 permite listar várias referências e detalhar cada uma por campos facultativos na mesma tela. Consulte [Estado atual](docs/estado-atual.md) para distinguir implementação e versão distribuída.
+[Guia do repertório](docs/repertorio-concreto.md) · [Banco de perguntas](docs/banco-repertorio-concreto.md) · [Resultados e limites](docs/repertorio-concreto-0.8.0.md) · [APK 0.8.1](https://github.com/fabio-ara/Um/releases/tag/v0.8.1). Consulte [Estado atual](docs/estado-atual.md) para a identidade efetivamente distribuída e o alcance da verificação. Os [resultados de 0.7.1](docs/repertorio-guiado-0.7.1.md) permanecem como histórico.
 
 ## Como o Um procura ensinar
 

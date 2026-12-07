@@ -1,5 +1,17 @@
 # Status da entrega do Um
 
+**7 de dezembro de 2026 — Um 0.8.1 publicado na web e no Android; backend compatível 0.8.0.** O repertório agora permite listar várias referências e aprofundar somente as desejadas, com detalhes opcionais na mesma tela e **Continuar** disponível também sem alteração. Dez temas abrangem 33 coleções. Respostas e rascunhos antigos permanecem consultáveis; não houve reset.
+
+Web e APK usam `5923f87385cd7accbfe29d0b5d8c703e56da866e`; o backend compatível permanece em `dd92f1d78850b4e7da6f0f4ad6ba797823ec6aa0`. O backend é `um-api` v22; o APK assinado tem código 21. A atualização da web e a instalação sobre o Android anterior preservaram sessão e rascunho. [CI 47914926496](https://github.com/fabio-ara/Um/actions/runs/47914926496) e [Pages 47915710827](https://github.com/fabio-ara/Um/actions/runs/47915710827) concluídos.
+
+[Abrir o Um](https://fabio-ara.github.io/Um/) · [APK 0.8.1](https://github.com/fabio-ara/Um/releases/tag/v0.8.1) · [Repertório concreto](docs/repertorio-concreto.md) · [Relatório e avaliação](docs/repertorio-concreto-0.8.0.md).
+
+Para começar, entre na conta existente e abra **Conta → Meu repertório e privacidade**, ou **Meu repertório (opcional)** na preparação da disciplina. Liste o que quiser, continue e abra uma referência para detalhar. Autorizar seu uso na preparação é uma escolha separada de guardar a resposta.
+
+A correção 0.8.1 impede a mistura visual de categorias quando uma consulta falha e mantém a recuperação sem apagar referências.
+
+## Histórico — repertório guiado 0.7.1, em 7 de dezembro de 2026
+
 **7 de dezembro de 2026 — Um 0.7.1 publicado na web e no Android.** Repertório guiado por cartões, perguntas facultativas e finitas, confirmação separada do rascunho, consulta e retomada. Dados, cursos, respostas anteriores, prompts template 8 e autenticação foram preservados. Não houve novo reset.
 
 Web e APK usam `dc2009fa492abd3ce777b0cb00ad6d8e9a30cbde`; backend `um-api` v21 usa `e92afca38ae2f3425e67df32dc76baf31ee2cdb5`, com as três migrações aditivas desta entrega. A correção final atualiza os clientes, sem mudar novamente o backend. [Pages 47877699641](https://github.com/fabio-ara/Um/actions/runs/47877699641) e [CI 47877660274](https://github.com/fabio-ara/Um/actions/runs/47877660274) concluídos. A identidade servida e a troca do shell antigo foram conferidas no Chrome; o APK release, código 19, foi atualizado com a assinatura existente e exercitado offline no emulador Android 15/API35.

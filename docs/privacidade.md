@@ -1,6 +1,6 @@
 # Privacidade e pedidos sobre dados
 
-Este guia descreve os controles do **Um 0.8.0**, com repertório facultativo e autorização por informação e revisão. Consulte a versão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve os controles do **Um 0.8.1**, com repertório facultativo e autorização por informação e revisão. Consulte a versão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 ## Responsável e contato
 

@@ -1,6 +1,6 @@
 # Perfis, dados e acesso
 
-Este guia descreve os controles do **Um 0.8.0**. Consulte a versão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve os controles do **Um 0.8.1**. Consulte a versão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 O Um relaciona cursos e registros de estudo a perfis. Uma conta pode administrar mais de um perfil, mas isso não mistura automaticamente conhecimentos, respostas ou progresso.
 
@@ -76,6 +76,6 @@ Uma nota autoral baseada na memória do estudante pertence à preparação que a
 
 Ao retirar uma referência, o Um retira as fontes pessoais e as edições que dependem dela. Os arquivos deixam de ser acessíveis e entram na fila de exclusão física. Fontes curriculares independentes e edições sem aquele vínculo continuam disponíveis. Uma cópia que o autor tenha exportado para outro serviço não pode ser apagada pelo Um; a documentação de privacidade explica esse limite.
 
-## Repertório guiado — 7/12/2026
+## Histórico — repertório guiado, 7/12/2026
 
 O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.1.md) distingue publicação, testes e autoria concluída no ChatGPT, com retomada em nova conversa.

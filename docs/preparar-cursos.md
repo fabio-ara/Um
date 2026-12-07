@@ -1,6 +1,6 @@
 # Preparar e revisar um curso pelo ChatGPT
 
-Este guia descreve o **Um 0.8.0**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve o **Um 0.8.1**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 A preparação reúne informações sobre o estudante e a disciplina para produzir um curso integral. Ela acontece na conversa com o ChatGPT conectado ao Um. O aplicativo apresenta o material preparado e recebe os registros do estudo.
 

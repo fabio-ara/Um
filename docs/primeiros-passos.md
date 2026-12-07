@@ -1,6 +1,6 @@
 # Primeiros passos no Um
 
-Este guia descreve o **Um 0.8.0**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve o **Um 0.8.1**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 O Um prepara cursos pelo ChatGPT conectado e oferece o estudo no aplicativo. O caminho depende de você já ter recebido material ou estar começando a prepará-lo. A navegação principal usa **Início**, **Concursos**, concurso e cargo, disciplina, edições e índice. A preparação de uma disciplina fica dentro dela; a retomada do estudo acontece no Um, e a autoria, na conversa conectada.
 

@@ -1,9 +1,8 @@
 # Documentação do Um
 
-Este índice reúne os guias do Um. O **Um 0.7.1 está publicado desde 7/12/2026**, com repertório guiado por temas e perguntas facultativas. Consulte a revisão distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](repertorio-guiado-0.7.1.md). A documentação acompanha a implementação; os relatórios datados anteriores permanecem como histórico.
+Este índice reúne os guias do **Um 0.8.1, publicado em 7/12/2026**. O [repertório concreto](repertorio-concreto.md) começa por listas de referências; cada uma pode ser detalhada por campos facultativos na mesma tela. Consulte a revisão distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](repertorio-concreto-0.8.0.md). A documentação acompanha a implementação; os relatórios datados anteriores permanecem como histórico.
 
-
-A revisão 0.8.0 acrescenta o [repertório concreto](repertorio-concreto.md), seu [banco legível](banco-repertorio-concreto.md) e o [contrato](repertorio-concreto-contrato.md). A identidade da publicação continua sendo registrada em Estado atual.
+O [banco legível](banco-repertorio-concreto.md) apresenta os dez temas e as 33 coleções. O [contrato](repertorio-concreto-contrato.md) explica persistência e autorização. Os temas do repertório não ativam novas áreas de ensino: Concursos permanece como a única área ativa.
 
 ## Para começar
 
@@ -29,7 +28,8 @@ O [manual](manual.md#documentação-e-implementação-devem-caminhar-juntas) est
 
 As referências abaixo são voltadas à manutenção ou ao registro das entregas. Elas não substituem os guias de uso e não devem ser lidas como promessa de funções futuras.
 
-- [Relatório 0.7.1](repertorio-guiado-0.7.1.md) e [matriz de 42 casos](repertorio-guiado-aceite.md): provas da atualização e limites de homologação.
+- [Relatório 0.8.1](repertorio-concreto-0.8.0.md) e [matriz de 41 casos](repertorio-concreto-aceite.md): repertório concreto, autoria real, preservação e publicação.
+- [Relatório 0.7.1](repertorio-guiado-0.7.1.md) e [matriz de 42 casos](repertorio-guiado-aceite.md): histórico da atualização anterior e limites de homologação.
 - [Relatório 0.6.0](concursos-simplicidade-0.6.0.md) e [matriz de 78 casos](aceite-concursos-simplicidade.md): histórico da campanha anterior e do descarte temporário bloqueado, que não foi repetido.
 - [Contrato de cursos](cursos-mcp.md), [backend](backend.md), [arquitetura](arquitetura.md) e [validação](validacao-entrega.md).
 - [Autoria do leitor anterior](autoria-mcp.md) e [demonstração antiga de Humanidades](demonstracao.md): caminhos preservados, distintos do curso integral atual.
@@ -42,7 +42,7 @@ As referências abaixo são voltadas à manutenção ou ao registro das entregas
 
 Os registros históricos conservam suas datas e seus limites. Uma prova antiga de funcionamento não demonstra, por si só, a qualidade de um curso novo.
 
-## Repertório guiado — 7/12/2026
+## Histórico — repertório guiado, 7/12/2026
 
 O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.1. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.1.md) distingue publicação, testes e a autoria concluída no ChatGPT e retomada em outra conversa.
 

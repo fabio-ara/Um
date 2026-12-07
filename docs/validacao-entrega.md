@@ -2,7 +2,9 @@
 
 # Validação e entrega
 
-## Repertório concreto — 0.8.0
+## Repertório concreto — 0.8.0 e correção 0.8.1
+
+O [relatório da entrega](repertorio-concreto-0.8.0.md) e a [matriz de 41 casos](repertorio-concreto-aceite.md) identificam resultados locais, hospedados e no APK assinado. A 0.8.1 corrige a recuperação da lista após falha de consulta; dois cenários injetam a falha e verificam que referências de outro tema não permanecem sob o título novo. Os 18 cenários do Chrome passaram. O backend 0.8.0/v22 permanece compatível.
 
 O banco versionado possui 33 coleções em dez temas, com coleção livre. A matriz desta alteração tem 41 critérios; os resultados são registrados por camada, sem tratar arquivos de casos como testes executados. Os comandos focais usam o banco local isolado e não autorizam reset de produção:
 

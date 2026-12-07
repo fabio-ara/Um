@@ -1,5 +1,17 @@
 # Estado atual
 
+**7 de dezembro de 2026 — Um 0.8.1 publicado na web e no Android; backend compatível 0.8.0.** O repertório concreto permite listar várias referências e aprofundar cada uma com checkboxes e campos opcionais na mesma tela. **Continuar** navega mesmo sem alteração; rascunho, confirmação e sincronização têm estados distintos. Os dez temas não ativam outras áreas curriculares: o escopo de estudo permanece Concursos.
+
+Web e APK usam `5923f87385cd7accbfe29d0b5d8c703e56da866e`; backend `um-api` v22/runtime 0.8.0 conserva `dd92f1d78850b4e7da6f0f4ad6ba797823ec6aa0`; APK release código 21. A migração é aditiva; prompts maduros 8 e dados legítimos foram preservados. A atualização de clientes antigos conservou sessão e rascunhos, com retomada offline conferida no APK assinado.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.8.1](https://github.com/fabio-ara/Um/releases/tag/v0.8.1) · [Como responder](repertorio-concreto.md) · [Banco integral](banco-repertorio-concreto.md) · [Relatório, provas e limites](repertorio-concreto-0.8.0.md).
+
+Abra **Conta → Meu repertório e privacidade**, ou o repertório opcional da preparação. Referências e detalhes são facultativos. Em **Uso das minhas referências**, confira destinatário e finalidade antes de autorizar campos para autoria; uma informação privada guardada no Um não é enviada automaticamente ao ChatGPT. As respostas anteriores estão em **Respostas e rascunhos anteriores**, com o significado original preservado.
+
+A correção 0.8.1 impede a mistura visual de categorias quando uma consulta falha e mantém a recuperação sem apagar referências.
+
+## Histórico — repertório guiado 0.7.1, em 7 de dezembro de 2026
+
 **7 de dezembro de 2026 — Um 0.7.1 publicado na web e no Android.** Repertório guiado por cartões, perguntas facultativas e finitas, confirmação separada do rascunho, consulta e retomada. Dados, cursos, respostas anteriores, prompts template 8 e autenticação foram preservados. Não houve novo reset.
 
 Web e APK usam `dc2009fa492abd3ce777b0cb00ad6d8e9a30cbde`; backend `um-api` v21 usa `e92afca38ae2f3425e67df32dc76baf31ee2cdb5`, com as três migrações aditivas desta entrega. A correção final atualiza os clientes, sem mudar novamente o backend. [Pages 47877699641](https://github.com/fabio-ara/Um/actions/runs/47877699641) e [CI 47877660274](https://github.com/fabio-ara/Um/actions/runs/47877660274) concluídos. A identidade servida e a troca do shell antigo foram conferidas no Chrome; o APK release, código 19, foi atualizado com a assinatura existente e exercitado offline no emulador Android 15/API35.
