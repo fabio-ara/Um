@@ -116,6 +116,8 @@ A [matriz daquela consolidação](aceite-consolidacao.md) e o [registro de evid�
 
 As regressões finais incluem `tests/questionnaire-resume.browser.ts`, `tests/code-session-recovery.browser.ts`, `tests/study-groups.browser.ts` e `tests/offline.browser.ts`. Um teste de questionário antigo esperava acesso do administrador ao rascunho/resposta privada do estudante. Ele foi atualizado para exigir a negativa de acesso, conservando a verificação da persistência sintética e da retomada pela interface do respondente. Nenhuma política foi removida para fazer o teste passar.
 
-## Repertório guiado em validação — 7/12/2026
+## Repertório guiado — 7/12/2026
 
 O [contrato aditivo](repertorio-guiado-contrato.md) especifica as instâncias, os snapshots de pergunta, o histórico, a fila existente e a fronteira app/MCP. Não substitui os gates de revisão exata nem certifica publicação.
+
+A [matriz focal](repertorio-guiado-aceite.md) registra 41 casos aprovados no alcance descrito e TEC-11 bloqueado pelo host ChatGPT. O [relatório 0.7.0](repertorio-guiado-0.7.0.md) reúne identidade servida, APK assinado instalado, preservação hospedada, revisão independente e a correção da mensagem de sincronização. O APK público foi obtido por HTTP e seu hash comparado ao artefato testado; não houve download pela interface. A limitação de autoria no host não é apresentada como falha de deploy nem como prova concluída.

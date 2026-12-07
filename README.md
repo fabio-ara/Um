@@ -6,9 +6,9 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Um 0.6.0 publicado e funcional na web e no Android.** A navegação de concursos, o repertório por etapas, a autoria real pelo ChatGPT/MCP e o estudo com o APK assinado foram conferidos. O espaço pessoal anterior foi limpo por campanha única. O descarte de uma cópia temporária local foi bloqueado pelo controle de execução; por isso, a homologação integral permanece pendente. [Resultados e 12 dimensões](docs/concursos-simplicidade-0.6.0.md) · [Matriz de aceite](docs/aceite-concursos-simplicidade.md) · [APK 0.6.0](https://github.com/fabio-ara/Um/releases/tag/v0.6.0). O [relatório 0.5.3](docs/consolidacao-0.5.0.md) permanece como histórico.
+**Um 0.7.0 publicado na web e no Android em 7/12/2026.** O repertório agora começa por temas, com perguntas facultativas, rascunhos separados das respostas confirmadas e retomada. A atualização preserva dados, cursos e prompts; não executa novo reset. [Guia do repertório](docs/repertorio-guiado.md) · [Resultados e limites](docs/repertorio-guiado-0.7.0.md) · [Matriz focal](docs/repertorio-guiado-aceite.md) · [APK 0.7.0](https://github.com/fabio-ara/Um/releases/tag/v0.7.0).
 
-A evolução **0.7.0 do repertório guiado está em validação local**, ainda sem atualização da publicação acima. Consulte o [guia](docs/repertorio-guiado.md) e as [provas e limitações](docs/repertorio-guiado-0.7.0.md). Não houve novo reset.
+A publicação e os testes do aplicativo estão comprovados. A homologação integral permanece pendente: o controle de segurança do host ChatGPT interrompeu uma ação na preparação sintética e exige confirmação humana. O relatório distingue essa pendência do funcionamento já publicado. As entregas anteriores permanecem como histórico.
 
 ## Como o Um procura ensinar
 
@@ -54,9 +54,9 @@ O [guia de preparação](docs/preparar-cursos.md) acompanha a produção, a revi
 
 ## O que está disponível
 
-A web publica a versão **0.6.0**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
+A web publica a versão **0.7.0**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
 
-O APK público 0.6.0 foi instalado sobre a versão anterior no emulador Android 15. A consolidação inclui recuperação offline, questionários retomáveis, exportação das discursivas e posições de estudo conjunto calibradas com o banco. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
+O APK público 0.7.0 foi instalado por atualização, com a assinatura existente, no emulador Android 15. A consolidação inclui recuperação offline, questionários retomáveis, exportação das discursivas e posições de estudo conjunto calibradas com o banco. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
 
 O [estado atual](docs/estado-atual.md) identifica a versão web publicada, o backend, o APK público, as condições de uso e os limites. A documentação não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
 
@@ -65,7 +65,7 @@ O [estado atual](docs/estado-atual.md) identifica a versão web publicada, o bac
 
 - [Manual do Um](docs/manual.md): visão completa do funcionamento e regra de atualização da documentação.
 - [Estado atual](docs/estado-atual.md): versão web e backend publicados, situação do APK e limites atuais.
-- [Relatório 0.6.0](docs/concursos-simplicidade-0.6.0.md) e [matriz de aceite](docs/aceite-concursos-simplicidade.md): resultados, publicação e limitação externa.
+- [Relatório 0.7.0](docs/repertorio-guiado-0.7.0.md) e [matriz focal](docs/repertorio-guiado-aceite.md): publicação, provas e limitação do host. O [relatório 0.6.0](docs/concursos-simplicidade-0.6.0.md) conserva o histórico anterior.
 - [Relatório da consolidação 0.5](docs/consolidacao-0.5.0.md): evidências históricas daquela entrega.
 - [Primeiros passos](docs/primeiros-passos.md): começar a preparar ou a estudar.
 - [Pedagogia](docs/pedagogia-compreensao.md): compreensão, rigor, exemplos e atividades.
@@ -86,6 +86,6 @@ O [estado atual](docs/estado-atual.md) identifica a versão web publicada, o bac
 
 O código é distribuído sob a [licença MIT](LICENSE). Componentes reaproveitados conservam os [avisos de terceiros](THIRD_PARTY_NOTICES.md). Os direitos de cada fonte de estudo são próprios e precisam ser respeitados; a licença do aplicativo não libera automaticamente os materiais utilizados em um curso.
 
-## Evolução do repertório em validação — 7/12/2026
+## Repertório guiado — 7/12/2026
 
-O [guia do repertório guiado](docs/repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da implementação em validação. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.
+O [guia do repertório guiado](docs/repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](docs/repertorio-guiado-0.7.0.md) distingue publicação, testes e a prova autoral ainda pendente no host ChatGPT.

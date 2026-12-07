@@ -1,4 +1,4 @@
-> **Referência técnica de cursos atualizada para 0.6.0.** Consulte as identidades e os limites de verificação em [Estado atual](estado-atual.md). Para compreender preparação e pedagogia sem nomes de operações, leia [preparar cursos](preparar-cursos.md), [pedagogia](pedagogia-compreensao.md), o [manual](manual.md), [perfis e questionários](perfis-questionarios.md) e [dados e acesso](dados.md).
+> **Referência técnica de cursos atualizada para 0.7.0.** Consulte as identidades e os limites de verificação em [Estado atual](estado-atual.md). Para compreender preparação e pedagogia sem nomes de operações, leia [preparar cursos](preparar-cursos.md), [pedagogia](pedagogia-compreensao.md), o [manual](manual.md), [perfis e questionários](perfis-questionarios.md) e [dados e acesso](dados.md).
 
 # Cursos por perfil: autoria no MCP e estudo no Um
 
@@ -106,7 +106,7 @@ A transferência preserva conteúdo e histórico do estudante, altera o respons�
 
 `group_position_claim` entrega `serverNow` do banco. O cliente ancora esse horário em tempo monotônico e confirma foco/visibilidade antes de compartilhar. O servidor conserva prazo, sequência e lease; evento atrasado não renova presença. Esta calibração corrige diferenças entre dispositivo, Edge e banco, sem prometer presença contínua.
 
-## Repertório guiado em validação — 7/12/2026
+## Repertório guiado — 7/12/2026
 
 O [contrato aditivo](repertorio-guiado-contrato.md) especifica as instâncias, os snapshots de pergunta, o histórico, a fila existente e a fronteira app/MCP. Não substitui os gates de revisão exata nem certifica publicação.
 

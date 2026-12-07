@@ -1,6 +1,6 @@
 # A pedagogia do Um
 
-**Guia pedagógico atualizado para a revisão de 5 de dezembro de 2026, em validação.** Consulte as evidências e os limites em [Estado atual](estado-atual.md).
+**Guia pedagógico atualizado para o Um 0.7.0, em 7 de dezembro de 2026.** Consulte as evidências e os limites em [Estado atual](estado-atual.md).
 
 O Um procura preparar o estudante para compreender, distinguir e usar os conhecimentos exigidos em uma disciplina de concurso público. O material deve tornar o raciocínio acompanhável e conservar o rigor conceitual e acadêmico. Isso orienta a preparação inteira, desde a escolha dos pontos de partida até a revisão das atividades.
 
@@ -86,7 +86,7 @@ Integração pessoal é facultativa, não tem edital e não é pré-requisito pa
 
 ## Referências guiadas: lembrar antes de usar
 
-Na evolução em validação de 7/12/2026, o [repertório guiado](repertorio-guiado.md) oferece pequenas perguntas previamente escritas. Abrir um tema não declara familiaridade. A pessoa identifica uma referência, indica o que recorda e pode descrever uma relação concreta; um nome ou uma preferência isolados não autorizam completar sua história. Uma descrição sem nome oficial também é válida.
+Na atualização de 7/12/2026, o [repertório guiado](repertorio-guiado.md) oferece pequenas perguntas previamente escritas. Abrir um tema não declara familiaridade. A pessoa identifica uma referência, indica o que recorda e pode descrever uma relação concreta; um nome ou uma preferência isolados não autorizam completar sua história. Uma descrição sem nome oficial também é válida.
 
 A referência só entra na autoria com autorização para a preparação pertinente. O autor deve conferir qual relação foi realmente descrita, construir a explicação rigorosa e explicitar os limites da comparação. Uma sequência familiar de preparo pode apoiar a compreensão de uma transformação; organizar uma playlist pode apoiar a distinção entre selecionar e ordenar registros. Esses apoios não comprovam domínio de informática nem eficácia de memorização. O banco não interpreta texto livre para escolher perguntas, não aplica testes de personalidade e não chama IA entre respostas.
 

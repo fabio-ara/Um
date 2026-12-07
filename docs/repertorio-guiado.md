@@ -1,12 +1,12 @@
 # Registrar referências da sua vida
 
-Guia da evolução em validação em 7/12/2026. A publicação continua identificada em [Estado atual](estado-atual.md); este guia não certifica uma atualização já distribuída.
+Guia do Um 0.7.0, publicado em 7/12/2026. [Estado atual](estado-atual.md) identifica a publicação e os limites da verificação.
 
 O repertório guarda o que você deseja contar para ajudar quem prepara seus estudos. Pode ser uma música, uma receita, um jogo, um lugar, uma pessoa ou uma atividade conhecida. Não é uma prova, um perfil psicológico nem uma etapa obrigatória antes de estudar.
 
 ## Começar e parar quando quiser
 
-Na preparação da disciplina, abra **Meu repertório (opcional)**; pela Conta, use **Meu repertório**. Escolha um cartão de tema ou **Outra referência**. Abrir Música, por exemplo, apenas abre perguntas: não registra que você gosta de música.
+Na preparação da disciplina, abra **Meu repertório (opcional)**; pela Conta, use o ícone **Meu repertório e privacidade**. Escolha um cartão de tema ou **Outra referência**. Abrir Música, por exemplo, apenas abre perguntas: não registra que você gosta de música.
 
 Uma sessão inicial apresenta até cinco perguntas novas, uma de cada vez. Quando uma declaração atual sobre o tema já puder ser reaproveitada, a sessão não a repete. O indicador conta somente as etapas daquela sessão; não existe porcentagem de sua personalidade ou meta de completar o banco.
 
@@ -22,7 +22,7 @@ Ao terminar o núcleo, você pode concluir. Se indicou uma relação ou sequênc
 
 O que você digita fica como **rascunho neste aparelho**, separado da resposta confirmada. Corrigir esse rascunho não altera a aula nem as autorizações da resposta anterior. **Retomar minha sessão** recupera uma sessão pausada.
 
-Uma confirmação sem rede pode ficar aguardando sincronização. Ela já permite continuar as perguntas no aparelho, mas quem prepara o curso ainda não a recebeu. A edição daquela mesma resposta aguarda a confirmação do envio; outras perguntas e referências continuam disponíveis. Antes de trocar de dispositivo, confira a sincronização.
+Uma confirmação sem rede pode ficar aguardando sincronização. Ela já permite continuar as perguntas no aparelho, mas quem prepara o curso ainda não a recebeu. A edição daquela mesma resposta aguarda a confirmação do envio; outras perguntas e referências continuam disponíveis. Ao reconectar, o recibo do servidor permite mostrar **Respostas sincronizadas**. O ícone **Conexão e sincronização** permite conferir se há operações pendentes. Antes de trocar de dispositivo, confira essa situação.
 
 Se a resposta ou o enunciado tiver mudado, compare o rascunho com a versão atual antes de confirmar novamente. Não haverá substituição silenciosa. Uma mensagem de falha ao guardar exige manter a tela aberta e tentar novamente; ela não significa que o rascunho foi salvo.
 

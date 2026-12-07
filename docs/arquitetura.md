@@ -1,4 +1,4 @@
-> **Referência de engenharia atualizada para 0.6.0.** As identidades efetivamente publicadas e os limites da verificação ficam no [estado atual](estado-atual.md). Parte dos contratos abaixo descreve o leitor anterior e as APIs legadas preservadas. O modelo pedagógico atual de concursos é de curso integral por perfil; consulte o [manual](manual.md), o [contrato de cursos](cursos-mcp.md), [preparar cursos](preparar-cursos.md) e [dados e acesso](dados.md).
+> **Referência de engenharia atualizada para 0.7.0.** As identidades efetivamente publicadas e os limites da verificação ficam no [estado atual](estado-atual.md). Parte dos contratos abaixo descreve o leitor anterior e as APIs legadas preservadas. O modelo pedagógico atual de concursos é de curso integral por perfil; consulte o [manual](manual.md), o [contrato de cursos](cursos-mcp.md), [preparar cursos](preparar-cursos.md) e [dados e acesso](dados.md).
 
 # Fundação do Um
 
@@ -66,6 +66,6 @@ Para fundamentação, decisões e limites, consulte [revisão de literatura](rev
 
 Fontes que derivam de memória carregam `preparation_id`, `memory_context` versionado e estado de retirada. Políticas restritivas fecham os antigos caminhos de proprietário para leitura e mutação; os índices e arquivos seguem o mesmo alcance. O conteúdo histórico é preservado na transferência, enquanto a permissão autoral externa é encerrada. A revogação explícita de uma referência retira derivados, elimina índices e metadados pessoais e produz recibos de exclusão de arquivos. `tests/personal-sources.integration.test.ts` inclui escrita sem filtro pelo antigo importador, retomada pelo titular e preservação de uma edição independente.
 
-## Repertório guiado em validação — 7/12/2026
+## Repertório guiado — 7/12/2026
 
 O [contrato aditivo](repertorio-guiado-contrato.md) especifica as instâncias, os snapshots de pergunta, o histórico, a fila existente e a fronteira app/MCP. Não substitui os gates de revisão exata nem certifica publicação.

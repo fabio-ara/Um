@@ -56,6 +56,8 @@ exercitar o mesmo fluxo no Node e no Deno. Carregue `.env` ao iniciar o executor
 das provas de navegador. Nenhuma dessas provas substitui o host ChatGPT, backend
 hospedado ou APK assinado.
 
-## Repertório guiado em validação — 7/12/2026
+## Repertório guiado — 7/12/2026
 
 O [contrato aditivo](repertorio-guiado-contrato.md) especifica as instâncias, os snapshots de pergunta, o histórico, a fila existente e a fronteira app/MCP. Não substitui os gates de revisão exata nem certifica publicação.
+
+O backend hospedado desta entrega é `um-api` v21, fonte `e92afca`, versão 0.7.0. As três migrações guiadas foram aplicadas no projeto existente, com RLS e preservação de dados conferidas. A atualização final `4c4ef67` corrige somente clientes. [Identidades, recuperação e limites](repertorio-guiado-0.7.0.md#2-identidade-e-preservação).

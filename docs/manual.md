@@ -1,6 +1,6 @@
 # Manual do Um
 
-Este guia acompanha o **Um 0.6.0, publicado em 5 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](concursos-simplicidade-0.6.0.md).
+Este guia acompanha o **Um 0.7.0, publicado em 7 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](repertorio-guiado-0.7.0.md).
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 
@@ -103,8 +103,8 @@ Para continuar, veja [primeiros passos](primeiros-passos.md), [estudo](estudar.m
 
 A [revisão de literatura](revisao-de-literatura.md) reúne a pesquisa desta consolidação e a base consultada no AraLearn. A [bibliografia](referencias.md) identifica as fontes e os limites de acesso; a [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) liga evidências e decisões. O intervalo em telas, a integração pessoal e o indicador de blocos são decisões do Um a avaliar, não resultados de eficácia demonstrados por essas referências. O [relatório da consolidação 0.5](consolidacao-0.5.0.md) registra o fechamento da entrega.
 
-## Evolução do repertório em validação — 7/12/2026
+## Repertório guiado — 7/12/2026
 
-O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da implementação em validação. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.0.md) distingue publicação, testes e a prova autoral ainda pendente no host ChatGPT.
 
-O [relatório da candidata 0.7.0](repertorio-guiado-0.7.0.md) e a [matriz focal](repertorio-guiado-aceite.md) registram o que foi testado localmente e por que a publicação ainda está bloqueada.
+O [relatório 0.7.0](repertorio-guiado-0.7.0.md) e a [matriz focal](repertorio-guiado-aceite.md) registram os testes locais e hospedados, as identidades publicadas e a limitação restante da prova autoral no ChatGPT.

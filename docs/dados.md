@@ -1,6 +1,6 @@
 # Perfis, dados e acesso
 
-Este guia acompanha o **Um 0.6.0, publicado em 5 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](concursos-simplicidade-0.6.0.md).
+Este guia acompanha o **Um 0.7.0, publicado em 7 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](repertorio-guiado-0.7.0.md).
 
 O Um relaciona cursos e registros de estudo a perfis. Uma conta pode administrar mais de um perfil, mas isso não mistura automaticamente conhecimentos, respostas ou progresso.
 
@@ -72,6 +72,6 @@ Uma nota autoral baseada na memória do estudante pertence à preparação que a
 
 Ao retirar uma referência, o Um retira as fontes pessoais e as edições que dependem dela. Os arquivos deixam de ser acessíveis e entram na fila de exclusão física. Fontes curriculares independentes e edições sem aquele vínculo continuam disponíveis. Uma cópia que o autor tenha exportado para outro serviço não pode ser apagada pelo Um; a documentação de privacidade explica esse limite.
 
-## Evolução do repertório em validação — 7/12/2026
+## Repertório guiado — 7/12/2026
 
-O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da implementação em validação. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.0.md) distingue publicação, testes e a prova autoral ainda pendente no host ChatGPT.

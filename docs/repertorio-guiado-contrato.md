@@ -1,6 +1,6 @@
 # Contrato do repertório guiado
 
-Delta em validação em 7/12/2026 sobre a versão 0.6.0. Complementa [cursos e MCP](cursos-mcp.md); não cria outra integração, fila ou sistema de autoria.
+Contrato publicado no Um 0.7.0 em 7/12/2026, como evolução aditiva da versão 0.6.0. Complementa [cursos e MCP](cursos-mcp.md); não cria outra integração, fila ou sistema de autoria.
 
 Após a reconciliação, a tela relê os recibos antes de sobrepor respostas locais ao resultado do servidor. A mensagem de espera muda para “Respostas sincronizadas” somente quando todas as operações da referência estão confirmadas; conflitos não recebem esse estado. O controle de conexão também avisa a tela ativa da conclusão da sincronização, sem exigir recarregar ou avançar uma pergunta.
 
@@ -42,4 +42,4 @@ As migrações `20261207132657_guided_repertoire.sql`, `20261207133603_guided_re
 
 No Android, uma indicação de rede disponível não garante que a API seja alcançável. Uma referência nova já conhecida localmente pode continuar após falha de transporte; recusa de autorização não é tratada como modo offline. Ao reconectar, época, revisão e permissões são verificadas antes do envio.
 
-O ensaio de migração em `scripts/prove-guided-migration.py` cria bases locais isoladas, aplica as três migrações, compara dados/objetos e restaura um dump sintético. Ele não é um comando de migração de produção. Os gates e o alcance efetivamente verificado estão no [relatório da candidata](repertorio-guiado-0.7.0.md).
+O ensaio de migração em `scripts/prove-guided-migration.py` cria bases locais isoladas, aplica as três migrações, compara dados/objetos e restaura um dump sintético. Ele não é um comando de migração de produção. Os gates e o alcance efetivamente verificado estão no [relatório da entrega](repertorio-guiado-0.7.0.md).

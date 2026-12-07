@@ -1,6 +1,6 @@
 # Perfis, experiências e questionários
 
-Este guia acompanha o **Um 0.6.0, publicado em 5 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](concursos-simplicidade-0.6.0.md).
+Este guia acompanha o **Um 0.7.0, publicado em 7 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](repertorio-guiado-0.7.0.md).
 
 O perfil reúne informações sobre uma pessoa para que seus cursos possam ser preparados e retomados ao longo do tempo. Ele existe independentemente de um curso e pode ser usado na preparação de diferentes disciplinas.
 
@@ -33,11 +33,11 @@ O questionário geral conhece o repertório que pode ajudar em diferentes cursos
 
 ## Quem responde e como
 
-Na lista de interesses, cada referência pode ter uma declaração própria de familiaridade: você pode reconhecer apenas o nome de uma obra e conseguir explicar outra. Isso não transforma a declaração em prova de domínio. Ao alterar o texto original de uma lista, as declarações vinculadas àquela versão precisam ser confirmadas novamente: o Um não transfere familiaridade entre nomes apenas por sua posição na lista. Referências já separadas e confirmadas têm registros próprios; alterar uma delas não muda as demais. Se uma resposta antiga contiver vários nomes, a divisão de referências só é gravada após confirmação explícita do titular; o relato original é preservado e a autorização é por referência. Respostas de diagnóstico continuam separadas; não viram automaticamente interesses pessoais.
+Nos registros anteriores, acessíveis em **Respostas anteriores e privacidade**, cada item de uma lista de interesses pode ter uma declaração própria de familiaridade: você pode reconhecer apenas o nome de uma obra e conseguir explicar outra. Isso não transforma a declaração em prova de domínio. Ao alterar o texto original de uma lista, as declarações vinculadas àquela versão precisam ser confirmadas novamente: o Um não transfere familiaridade entre nomes apenas por sua posição na lista. Referências já separadas e confirmadas têm registros próprios; alterar uma delas não muda as demais. Se uma resposta antiga contiver vários nomes, a divisão de referências só é gravada após confirmação explícita do titular; o relato original é preservado e a autorização é por referência. Respostas de diagnóstico continuam separadas; não viram automaticamente interesses pessoais.
 
 Questionários são respondidos pelo estudante no Um. O assistente não deve completar respostas que o estudante não deu nem inventar respostas como se tivessem sido preenchidas no aplicativo. Quando alguém prepara um estudo para outra pessoa, o relato desse administrador conserva essa identificação; o destinatário responde pelo aplicativo, com conta ou acesso de estudo permitido.
 
-Siga **Início → Concursos → concurso e cargo → disciplina** e abra **Perguntas e preparação**. Escolha o questionário para responder ou consultar o que já enviou. No repertório facultativo, cada etapa apresenta uma pergunta; os questionários específicos seguem a sequência preparada pelo autor. Enviar respostas é diferente de preencher um rascunho: confira a confirmação. Se a conexão interromper o envio, retome e consulte sua situação antes de presumir que o autor já recebeu tudo. No repertório, **Consultar minhas respostas** e **Privacidade das minhas referências** ficam em áreas separadas.
+Siga **Início → Concursos → concurso e cargo → disciplina** e abra **Perguntas e preparação**. Escolha o questionário para responder ou consultar o que já enviou. No repertório facultativo, cada etapa apresenta uma pergunta; os questionários específicos seguem a sequência preparada pelo autor. Enviar respostas é diferente de preencher um rascunho: confira a confirmação. Se a conexão interromper o envio, retome e consulte sua situação antes de presumir que o autor já recebeu tudo. No repertório guiado, **Consultar minhas referências** abre a coleção. As respostas e os controles de uso ficam em **Consultar respostas e outras opções**, dentro da referência; os registros antigos têm acesso separado.
 
 Depois do envio, quem conduz a preparação pede ao ChatGPT que recupere as respostas autorizadas e continue. Não há acompanhamento automático em segundo plano.
 
@@ -54,10 +54,10 @@ Informações de perfil podem ser corrigidas ou removidas conforme os direitos d
 
 Veja [preparar e revisar um curso](preparar-cursos.md), [a pedagogia do Um](pedagogia-compreensao.md), a [revisão de literatura](revisao-de-literatura.md) e as [referências](referencias.md).
 
-## Repertório guiado 0.7.0 em validação — 7/12/2026
+## Repertório guiado 0.7.0 — 7/12/2026
 
-A versão em validação substitui a seleção global de temas por cartões de navegação. Cada referência tem uma identidade própria; nomes iguais não juntam respostas. O núcleo oferece uma identificação possível, o aspecto lembrado, o significado declarado e a preferência de uso. A abertura temática, quando necessária, completa uma sessão de até cinco perguntas novas. Há convite facultativo para detalhar uma relação concreta, sem exigir relato longo.
+A versão 0.7.0 substitui a seleção global de temas por cartões de navegação. Cada referência tem uma identidade própria; nomes iguais não juntam respostas. O núcleo oferece uma identificação possível, o aspecto lembrado, o significado declarado e a preferência de uso. A abertura temática, quando necessária, completa uma sessão de até cinco perguntas novas. Há convite facultativo para detalhar uma relação concreta, sem exigir relato longo.
 
-Em **Meu repertório (opcional)**, na preparação, ou **Meu repertório**, na Conta, uma tarefa aparece por vez. Marcar não confirma nem avança. O texto digitado fica separado da resposta confirmada. Ao confirmar sem rede, é possível continuar outras perguntas e referências; a mesma resposta aguarda sincronização antes de nova edição. A consulta, o histórico e a privacidade continuam acessíveis em áreas próprias. O [guia do repertório guiado](repertorio-guiado.md) detalha esses controles.
+Em **Meu repertório (opcional)**, na preparação, ou **Meu repertório e privacidade**, na Conta, uma tarefa aparece por vez. Marcar não confirma nem avança. O texto digitado fica separado da resposta confirmada. Ao confirmar sem rede, é possível continuar outras perguntas e referências; a mesma resposta aguarda sincronização antes de nova edição. A consulta, o histórico e a privacidade continuam acessíveis em áreas próprias. O [guia do repertório guiado](repertorio-guiado.md) detalha esses controles.
 
-As respostas anteriores continuam consultáveis em **Respostas anteriores e privacidade**, com seus enunciados e significados anteriores. Nenhum reset ou divisão automática de relatos acompanha a atualização. Estas mudanças ainda não foram distribuídas: os trechos anteriores deste guia descrevem a publicação 0.6.0.
+As respostas anteriores continuam consultáveis em **Respostas anteriores e privacidade**, com seus enunciados e significados anteriores. Nenhum reset ou divisão automática de relatos acompanha a atualização. Estas mudanças estão publicadas. O questionário anterior conserva sua versão, seus enunciados e seus valores; a nova interface não transforma respostas antigas em declarações novas.

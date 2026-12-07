@@ -1,5 +1,17 @@
 # Estado atual
 
+**7 de dezembro de 2026 — Um 0.7.0 publicado na web e no Android.** Repertório guiado por cartões, perguntas facultativas e finitas, confirmação separada do rascunho, consulta e retomada. Dados, cursos, respostas anteriores, prompts template 8 e autenticação foram preservados. Não houve novo reset.
+
+Web e APK usam `4c4ef6753baa61a78ba501f2bb62292af8ae44ad`; backend `um-api` v21 usa `e92afca38ae2f3425e67df32dc76baf31ee2cdb5`, com as três migrações aditivas desta entrega. A correção final atualiza os clientes, sem mudar novamente o backend. [Pages 47864247105](https://github.com/fabio-ara/Um/actions/runs/47864247105) e [CI 47863056694](https://github.com/fabio-ara/Um/actions/runs/47863056694) concluídos. A identidade servida e a troca do shell antigo foram conferidas no Chrome; o APK release, código 18, foi atualizado com a assinatura existente e exercitado offline no emulador Android 15/API35.
+
+[Abrir o Um](https://fabio-ara.github.io/Um/) · [APK 0.7.0](https://github.com/fabio-ara/Um/releases/tag/v0.7.0) · [Manual](manual.md) · [Repertório guiado](repertorio-guiado.md) · [Relatório e 12 dimensões](repertorio-guiado-0.7.0.md) · [42 casos](repertorio-guiado-aceite.md).
+
+Para começar, entre na conta existente e abra **Conta → Meu repertório e privacidade**, ou **Meu repertório (opcional)** na preparação de uma disciplina. Responda somente o que desejar. Para usar respostas na autoria, confira a sincronização e selecione-as em **Uso das minhas referências**. Guardar uma resposta não a envia automaticamente ao ChatGPT.
+
+**Limite de homologação:** o conector canônico real descobriu o banco novo, recuperou contexto sintético autorizado e os prompts atuais. O host ChatGPT interrompeu a atualização da preparação para pronta por considerar suspeito o texto da próxima etapa. Essa confirmação é humana; não houve contorno. Os dois blocos personalizados completos foram produzidos, revistos e estudados em ambiente isolado por MCP HTTP real. A prova integral da nova autoria no ChatGPT continua bloqueada. A conta temporária desse ensaio é separada do titular e permanece identificada no checkpoint somente para retomar a ação pendente; não é conteúdo de demonstração no espaço pessoal.
+
+## Histórico — publicação de 5 de dezembro de 2026
+
 **5 de dezembro de 2026 — Um 0.6.0 publicado e funcional.** Web e APK: `b2b52427460de5653ef19f04fdbf6df959e58232`; backend `um-api` v20: `72210145d99e6afe563d596896eab5cac7f0ba39`; migrações remotas `20261205160223` e `20261205173840`; prompts template 8. O APK público conserva a assinatura original e foi atualizado, reiniciado offline e reconectado no emulador Android 15/API 35. A autoria real no ChatGPT publicou conteúdo revisto e uma conversa nova recuperou o estado pelo único MCP canônico.
 
 A campanha única removeu o conjunto pessoal anterior e seus seis arquivos; o perfil técnico ficou vazio, preservando Auth e recursos compartilhados. A interface confirmou concursos e respostas vazios. Nenhuma resposta nova foi inventada. O descarte da cópia temporária local e do banco isolado de ensaio foi rejeitado pelo controle automático do ambiente; o aceite integral permanece bloqueado nesse ponto. [Relatório e 12 dimensões](concursos-simplicidade-0.6.0.md) · [78 casos de aceite](aceite-concursos-simplicidade.md) · [APK](https://github.com/fabio-ara/Um/releases/tag/v0.6.0).
@@ -79,6 +91,6 @@ A documentação antiga de base comum e complementos pessoais descreve esse cont
 
 [Manual](manual.md) · [Primeiros passos](primeiros-passos.md) · [Mapa da documentação](README.md) · [Relatório da consolidação](consolidacao-0.5.0.md) · [Versão e canais publicados](../STATUS.md)
 
-## Evolução do repertório em validação — 7/12/2026
+## Repertório guiado — 7/12/2026
 
-O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da implementação em validação. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.0.md) distingue publicação, testes e a prova autoral ainda pendente no host ChatGPT.

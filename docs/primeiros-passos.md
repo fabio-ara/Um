@@ -1,6 +1,6 @@
 # Primeiros passos no Um
 
-Este guia acompanha o **Um 0.6.0, publicado em 5 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](concursos-simplicidade-0.6.0.md).
+Este guia acompanha o **Um 0.7.0, publicado em 7 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](repertorio-guiado-0.7.0.md).
 
 O Um prepara cursos pelo ChatGPT conectado e oferece o estudo no aplicativo. O caminho depende de você já ter recebido material ou estar começando a prepará-lo. A navegação principal usa **Início**, **Concursos**, concurso e cargo, disciplina, edições e índice. A preparação de uma disciplina fica dentro dela; a retomada do estudo acontece no Um, e a autoria, na conversa conectada.
 
@@ -53,6 +53,6 @@ Se esquecer a senha, use **Recuperar acesso** na Conta e siga o link recebido po
 
 A retomada usa telas únicas percorridas e a posição registrada; saltos de página não contam como percurso completo. A retomada do estudo é feita no Um; a autoria ocorre na conversa conectada e depende de autorização explícita. Para continuar: [guia de estudo](estudar.md), [preparação de cursos](preparar-cursos.md), [manual completo](manual.md) e [relatório da consolidação](consolidacao-0.5.0.md).
 
-## Evolução do repertório em validação — 7/12/2026
+## Repertório guiado — 7/12/2026
 
-Na versão 0.7.0 em validação, abra **Meu repertório (opcional)** na preparação. Escolha um tema, responda somente o que quiser e confirme para continuar. Você pode pausar e usar **Retomar minha sessão**. Abrir um tema não registra gosto, e uma referência pode ser apenas uma descrição curta. Antes de pedir a autoria, confira a sincronização e selecione o que autoriza em **Uso das minhas referências**. O [guia do repertório guiado](repertorio-guiado.md) explica rascunhos, consulta e privacidade. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.
+Na versão 0.7.0, abra **Meu repertório (opcional)** na preparação. Escolha um tema, responda somente o que quiser e confirme para continuar. Você pode pausar e usar **Retomar minha sessão**. Abrir um tema não registra gosto, e uma referência pode ser apenas uma descrição curta. Antes de pedir a autoria, confira a sincronização e selecione o que autoriza em **Uso das minhas referências**. O [guia do repertório guiado](repertorio-guiado.md) explica rascunhos, consulta e privacidade. A versão publicada está identificada no estado atual. Os registros anteriores são preservados, sem novo reset.

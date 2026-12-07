@@ -1,6 +1,6 @@
 # Documentação do Um
 
-Este índice reúne os guias do Um. A revisão de simplicidade e personalização **0.6.0 está publicada e funcional desde 5/12/2026**. Consulte a revisão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](concursos-simplicidade-0.6.0.md). A documentação acompanha a implementação; os relatórios datados anteriores permanecem como histórico.
+Este índice reúne os guias do Um. O **Um 0.7.0 está publicado desde 7/12/2026**, com repertório guiado por temas e perguntas facultativas. Consulte a revisão distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](repertorio-guiado-0.7.0.md). A documentação acompanha a implementação; os relatórios datados anteriores permanecem como histórico.
 
 
 ## Para começar
@@ -14,6 +14,7 @@ Este índice reúne os guias do Um. A revisão de simplicidade e personalizaçã
 | Como o material deve ensinar | [Pedagogia orientada à compreensão](pedagogia-compreensao.md) |
 | Quais pesquisas fundamentam as decisões e quais são seus limites | [Revisão de literatura](revisao-de-literatura.md), [bibliografia](referencias.md) e [rastreabilidade](rastreabilidade-pedagogica.md) |
 | Como minhas experiências e respostas entram na preparação | [Perfis e questionários](perfis-questionarios.md) |
+| Como registrar, pausar e consultar minhas referências | [Repertório guiado](repertorio-guiado.md) |
 | Como compartilhar, transferir ou remover dados | [Dados e acesso](dados.md) e [privacidade](privacidade.md) |
 | Como uma explicação se transforma em percurso | [Exemplo comentado](exemplo-de-percurso.md) |
 | O que está disponível hoje | [Estado atual](estado-atual.md) |
@@ -26,7 +27,8 @@ O [manual](manual.md#documentação-e-implementação-devem-caminhar-juntas) est
 
 As referências abaixo são voltadas à manutenção ou ao registro das entregas. Elas não substituem os guias de uso e não devem ser lidas como promessa de funções futuras.
 
-- [Relatório 0.6.0](concursos-simplicidade-0.6.0.md) e [matriz de 78 casos](aceite-concursos-simplicidade.md): provas atuais e descarte temporário bloqueado.
+- [Relatório 0.7.0](repertorio-guiado-0.7.0.md) e [matriz de 42 casos](repertorio-guiado-aceite.md): provas da atualização e limites de homologação.
+- [Relatório 0.6.0](concursos-simplicidade-0.6.0.md) e [matriz de 78 casos](aceite-concursos-simplicidade.md): histórico da campanha anterior e do descarte temporário bloqueado, que não foi repetido.
 - [Contrato de cursos](cursos-mcp.md), [backend](backend.md), [arquitetura](arquitetura.md) e [validação](validacao-entrega.md).
 - [Autoria do leitor anterior](autoria-mcp.md) e [demonstração antiga de Humanidades](demonstracao.md): caminhos preservados, distintos do curso integral atual.
 - [Evolução inicial de concursos](evolucao-concursos.md): registro histórico da preparação da versão 0.2.0.
@@ -38,8 +40,8 @@ As referências abaixo são voltadas à manutenção ou ao registro das entregas
 
 Os registros históricos conservam suas datas e seus limites. Uma prova antiga de funcionamento não demonstra, por si só, a qualidade de um curso novo.
 
-## Evolução do repertório em validação — 7/12/2026
+## Repertório guiado — 7/12/2026
 
-O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da implementação em validação. A versão publicada continua sendo a identificada no estado atual; a nova entrega ainda não está certificada como distribuída. Os registros anteriores são preservados, sem novo reset.
+O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.0.md) distingue publicação, testes e a prova autoral ainda pendente no host ChatGPT.
 
-O [relatório da candidata 0.7.0](repertorio-guiado-0.7.0.md) e a [matriz focal](repertorio-guiado-aceite.md) registram o que foi testado localmente e por que a publicação ainda está bloqueada.
+O [relatório 0.7.0](repertorio-guiado-0.7.0.md) e a [matriz focal](repertorio-guiado-aceite.md) registram os testes locais e hospedados, as identidades publicadas e a limitação restante da prova autoral no ChatGPT.
