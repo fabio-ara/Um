@@ -18,6 +18,8 @@ test('banco rejeita ciclo, pergunta ausente, tipo e opção incompatíveis',()=>
  invalid(b=>{b.recommended_routes.core_reference.question_ids.push('inexistente');});
  invalid(b=>{b.themes[1].id=b.themes[0].id;});
  invalid(b=>{b.recommended_routes.concrete_follow_up.variant_priority.push('inexistente');});
+ invalid(b=>{b.recommended_routes.optional_blocks[0].reference_kind_id='RMU-002';});
+ invalid(b=>{b.recommended_routes.optional_blocks[0].relation_candidate_ids.push('RMU-005');});
 });
 test('ramo exige confirmação desta referência e propaga inativação transitiva',()=>{
  const all=[answer('RCO-001',['receitas']),answer('RCO-002','receita'),answer('RCO-010',['arquivo'])];

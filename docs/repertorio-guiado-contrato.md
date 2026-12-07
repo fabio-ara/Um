@@ -6,7 +6,7 @@ Delta em validação em 7/12/2026 sobre a versão 0.6.0. Complementa [cursos e M
 
 O banco `UM-REPERTORIO-GUIADO-20261207`, versão 1, conserva 129 perguntas e dez temas. `src/guided-bank-data.ts` contém o acervo editorial do pacote; `src/guided-bank.ts` valida tipos, alternativas, dependências e ausência de ciclos. A mesma função de elegibilidade roda no cliente e no servidor. Versões de pergunta são positivas e começam em 1; o enunciado efetivamente apresentado, incluindo variante, acompanha a resposta.
 
-`um.guided_references` identifica cada instância por UUID e perfil. As respostas continuam em `um.memory_items`, vinculadas por chave `RG:<referência>:<pergunta>:<versão>`. Nome e posição na lista não fazem parte da identidade. `guided_answer_history` guarda revisões anteriores, acessíveis apenas ao estudante; a exclusão apaga os valores e o histórico pertinente. As duas migrações são aditivas: não convertem QFP, não reiniciam dados e não alteram Auth.
+`um.guided_references` identifica cada instância por UUID e perfil. As respostas continuam em `um.memory_items`, vinculadas por chave `RG:<referência>:<pergunta>:<versão>`. Nome e posição na lista não fazem parte da identidade. `guided_answer_history` guarda revisões anteriores, acessíveis apenas ao estudante; a exclusão apaga os valores e o histórico pertinente. As migrações são aditivas: não convertem QFP, não reiniciam dados e não alteram Auth. O banco recusa também transformar por `UPDATE` uma resposta legada em guiada.
 
 Rascunhos ficam no armazenamento local existente, particionado por conta/acesso e perfil, em `guided-workspace`. Não são `memory_save(state=draft)`, não aparecem no contexto autoral e não retiram derivados ao digitar. As confirmações usam a fila e os recibos existentes. Uma referência é criada na transação da primeira confirmação; abrir um cartão não faz escrita semântica no servidor.
 
@@ -36,8 +36,8 @@ Os testes focais estão em `tests/guided-bank.test.ts`, `tests/guided-repertoire
 
 ## Compatibilidade e distribuição
 
-As migrações `20261207132657_guided_repertoire.sql` e `20261207133603_guided_reference_privacy.sql` preservam respostas QFP e seus vínculos. Clientes anteriores continuam com suas operações; o servidor rejeita o uso de `memory_save` para uma chave guiada. Instâncias guiadas usam seu contrato próprio, inclusive quando o rascunho foi iniciado sem rede.
+As migrações `20261207132657_guided_repertoire.sql`, `20261207133603_guided_reference_privacy.sql` e `20261207153108_guided_identity_guard.sql` preservam respostas QFP e seus vínculos. Clientes anteriores continuam com suas operações; o servidor rejeita o uso de `memory_save` para uma chave guiada. Instâncias guiadas usam seu contrato próprio, inclusive quando o rascunho foi iniciado sem rede. Colisão de identificador retorna conflito recuperável, sem revelar ou alterar outra referência.
 
 No Android, uma indicação de rede disponível não garante que a API seja alcançável. Uma referência nova já conhecida localmente pode continuar após falha de transporte; recusa de autorização não é tratada como modo offline. Ao reconectar, época, revisão e permissões são verificadas antes do envio.
 
-O ensaio de migração em `scripts/prove-guided-migration.py` cria bases locais isoladas, aplica as duas migrações, compara dados/objetos e restaura um dump sintético. Ele não é um comando de migração de produção. Os gates e o alcance efetivamente verificado estão no [relatório da candidata](repertorio-guiado-0.7.0.md).
+O ensaio de migração em `scripts/prove-guided-migration.py` cria bases locais isoladas, aplica as três migrações, compara dados/objetos e restaura um dump sintético. Ele não é um comando de migração de produção. Os gates e o alcance efetivamente verificado estão no [relatório da candidata](repertorio-guiado-0.7.0.md).

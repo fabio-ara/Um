@@ -36,6 +36,10 @@ export function validateGuidedBank(data:typeof guidedBankData):GuidedBank {
  const checkId=(id:string)=>{if(!map.has(id))throw Error('Pergunta inexistente em uma rota.');reachable.add(id);};
  const walk=(v:unknown,key='')=>{if(Array.isArray(v)){if(key.endsWith('_ids'))for(const id of v)checkId(String(id));else v.forEach(x=>walk(x));}else if(v&&typeof v==='object')for(const [k,x] of Object.entries(v))walk(x,k);else if(typeof v==='string'&&(key.endsWith('question_id')||['theme_entry_id','reference_kind_id'].includes(key)))checkId(v);};
  walk(routes);for(const [theme,id] of Object.entries(routes.opening_choice.question_by_theme)){if(!themes.has(theme)||!map.has(id)||map.get(id)!.theme_id!==theme)throw Error('Entrada de tema inválida.');checkId(id);}
+ for(const block of routes.optional_blocks){
+  const ids=[block.theme_entry_id,block.reference_kind_id,...block.familiarity_candidate_ids,...block.relation_candidate_ids,...block.detail_candidate_ids].filter((id):id is string=>id!==null);
+  if(!themes.has(block.theme_id)||ids.some(id=>map.get(id)?.theme_id!==block.theme_id))throw Error('Aprofundamento pertence a outro tema.');
+ }
  if(questions.some(q=>!reachable.has(q.id)))throw Error('Pergunta sem percurso disponível.');
  if(routes.core_reference.question_ids.length+1>5||routes.own_reference.question_ids.length>5||new Set(routes.core_reference.question_ids).size!==routes.core_reference.question_ids.length)throw Error('Núcleo inicial inválido.');
  const variants=routes.concrete_follow_up,source=map.get(variants.selection_question_id)!;

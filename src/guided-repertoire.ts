@@ -91,7 +91,7 @@ export async function guidedTask(identity:Identity,task:keyof typeof guidedSchem
    const presented=presentedQuestion(q.id,a.themeId,answers,a.referenceId);
    ensure(a.state==='deleted'||a.variantId===presented.variantId,'QUESTION_VARIANT','O enunciado mudou. Confira seu rascunho antes de confirmar.',409);
    if(old&&old.semantic_state===a.state&&old.private_only===a.privateOnly&&contentHash(old.value)===contentHash(value)&&old.provenance.variantId===a.variantId)return {profileId:a.profileId,itemId:old.id,referenceId:a.referenceId,revision:old.revision,epoch,unchanged:true};
-   if(!currentRef)await db.query('insert into um.guided_references(id,profile_id,theme_id,bank_id,bank_version) values($1,$2,$3,$4,$5)',[a.referenceId,a.profileId,a.themeId,a.bankId,a.bankVersion]);
+   if(!currentRef){const created=await db.query('insert into um.guided_references(id,profile_id,theme_id,bank_id,bank_version) values($1,$2,$3,$4,$5) on conflict(id) do nothing returning id',[a.referenceId,a.profileId,a.themeId,a.bankId,a.bankVersion]);ensure(created.rowCount,'CONFLICT','A identidade da referência está indisponível. Reabra o repertório antes de confirmar.',409);}
    if(old){
     await db.query('select um.withdraw_memory_derivatives($1)',[old.id]);
     if(q.id==='RGC-001')for(const sibling of all.filter(m=>m.id!==old.id))await db.query('select um.withdraw_memory_derivatives($1)',[sibling.id]);

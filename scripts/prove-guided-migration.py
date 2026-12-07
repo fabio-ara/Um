@@ -41,7 +41,7 @@ for p in paths:
     if p.name>='20261207':continue
     body=p.read_text(encoding='utf8')
     # Roles belong to the compose cluster, not a database. Reuse the installed
-    # historical role, without dropping/altering it. The two new migrations run
+    # historical role, without dropping/altering it. The new migrations run
     # byte-for-byte below; this is only fresh-baseline provisioning.
     if p.name=='20261102045500_um_oauth_server_role.sql':
         assert run(['psql','-X','-U','postgres','-d','um','-Atc',"select count(*) from pg_roles where rolname='um_oauth_server'"]).strip()==b'1'

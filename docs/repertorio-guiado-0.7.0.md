@@ -1,6 +1,6 @@
 # Repertório guiado — candidata 0.7.0
 
-Registro de 7/12/2026. **Implementado e testado em ambiente isolado; ainda não publicado nem homologado como entrega completa.** A versão pública continua 0.6.0. O bloqueio de revisão independente está descrito ao fim deste relatório, separado dos resultados locais.
+Registro de 7/12/2026. **Implementado, revisto e testado em ambiente isolado; ainda não publicado nem homologado como entrega completa.** A versão pública continua 0.6.0. A revisão independente e a correção do diagnóstico de modelos estão descritas ao fim deste relatório.
 
 ## 1. Resultado para o estudante
 
@@ -23,7 +23,7 @@ Na candidata, a entrada é **Conta → Meu repertório**, ou **Meu repertório (
 | Certificado release existente | SHA-256 `c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e`. Nenhuma chave substituta. |
 | Backend da candidata | Local, HTTP MCP e API real sobre PostgreSQL isolado. Nenhum deploy hospedado nesta execução. |
 | Banco de perguntas | `UM-REPERTORIO-GUIADO-20261207`, versão 1, 129 perguntas, dez temas. |
-| Migrações | `20261207132657_guided_repertoire.sql` e `20261207133603_guided_reference_privacy.sql`, aplicadas somente localmente. |
+| Migrações | `20261207132657_guided_repertoire.sql`, `20261207133603_guided_reference_privacy.sql` e `20261207153108_guided_identity_guard.sql`, aplicadas somente localmente. |
 | Prompts | Pedagógico/editorial, templates 8, preservados integralmente; snapshots atuais escolhidos e conferidos nos dois blocos. |
 
 As respostas guiadas reutilizam memória, autorização, recibos, retirada de derivados e fila existentes. O novo identificador de referência não depende de nome nem de posição. QFP antigo mantém seus valores e sua versão; a consulta antiga permanece disponível. O [contrato](repertorio-guiado-contrato.md) descreve as fronteiras de acesso e a compatibilidade.
@@ -38,7 +38,7 @@ A [matriz focal](repertorio-guiado-aceite.md) relaciona os 42 casos às observa�
 
 - Verificação estrutural do pacote: 129 perguntas, dez temas, seis percursos, 32 regras e 42 casos; não equivale a teste do app.
 - Domínio e fronteira HTTP: suíte de 78 testes aprovada; o acréscimo posterior de identidade e catálogo MCP passou em três testes focais, incluindo dois já existentes. TypeScript e build web também passaram.
-- Persistência guiada: cinco integrações sobre instâncias, tipos, no-op, histórico, autorização, correção, exclusão, transições e preservação de edição/progresso.
+- Persistência guiada: sete integrações sobre instâncias, tipos, no-op, histórico, autorização, correção, exclusão, transições, identidade legada, colisão entre contas e preservação de edição/progresso.
 - Navegador Chrome real: 12 testes guiados, além das regressões pertinentes de repertório antigo e dos seis casos de recuperação de sessão por código. Abrangem rascunho, foco, três temas, 150 referências, conflito, quota local, sessão expirada, rede inacessível, recibo perdido e exclusão remota.
 - Geometria: 320, 360, 390, 430 e 1440 CSS px, fonte 200%, controles de pelo menos 44 × 44 CSS px, foco e rolagem. Inspeção visual por capturas nativas do instrumento, além das asserções de geometria.
 - Android: APK **debug** 0.7.0 instalado/atualizado no emulador Android 15/API 35. Rascunho anterior, acesso, confirmação offline, fechamento/reabertura, reconexão e exatamente uma resposta no servidor foram observados. Fonte 200%, teclado/Back e árvore acessível foram conferidos. Não é teste em aparelho físico, avaliação humana de TalkBack ou prova de release publicada.
@@ -53,6 +53,8 @@ Os testes antigos que esperavam gravação de rascunho como substituição da re
 A interação revelou avanço desabilitado após salvar, retorno incorreto após concluir, busca que bloqueava sua própria fila, reaproveitamento indevido de variante, mensagem de pendência apagada na próxima pergunta e tentativa de rede que impedia criar uma referência local. Os recortes afetados foram corrigidos e retestados. Uma consulta de 150 referências repetia a verificação de acesso por pares de linhas; materializar os rótulos autorizados reduziu a medição local de aproximadamente 12,24 s para 247 ms, sem retirar RLS.
 
 A descoberta MCP mostrou identidade 0.6.0 apesar do incremento do aplicativo. A configuração foi corrigida para 0.7.0 e ganhou regressão de identidade. Isso não altera retroativamente a evidência anterior: o registro da descoberta final identifica a versão efetivamente observada.
+
+A revisão independente apontou três correções pertinentes: impedir no banco a reclassificação de uma resposta legada como guiada por `UPDATE`; retornar conflito controlado quando um identificador já pertence a outra referência; e rejeitar rotas de aprofundamento com perguntas de outro tema. Foram corrigidas e retestadas. A primeira falha foi reproduzida antes da correção. Sugestões que contrariavam os contratos completos foram recusadas com justificativa, incluindo a retirada de registros de exclusão que protegem contra a restauração de respostas antigas.
 
 ## 4. Prova autoral focal
 
@@ -79,12 +81,12 @@ Perguntas curtas, pistas facultativas e ausência de quotas são decisões de de
 
 ## 6. Minha avaliação geral
 
-Esta é uma avaliação provisória da candidata. A entrega completa **ainda não merece “Boa base”**: falta revisão independente e comprovação hospedada da versão nova.
+Esta é uma avaliação provisória da candidata. A entrega completa **ainda não merece “Boa base”**: falta a comprovação hospedada da versão nova.
 
 | Área desta revisão | Avaliação | Evidência e limite |
 | --- | --- | --- |
 | Facilidade de responder e navegação no celular | Base local verificada | Uma tarefa, três temas, pausa, foco, geometrias e Android debug; sem estudo humano de usabilidade. |
-| Banco amplo e perguntas pertinentes | Base local verificada | 129 perguntas lidas e validadas, condições determinísticas e pistas facultativas; revisão independente pendente. |
+| Banco amplo e perguntas pertinentes | Base local verificada | 129 perguntas lidas e validadas, condições determinísticas e pistas facultativas; revisão estática independente integrada, sem entrevista humana. |
 | Persistência, migração e offline | Base local verificada | PostgreSQL real, migração/restauração sintéticas, no-op, conflitos, fila e atualização debug; promoção pendente. |
 | Significado declarado e privacidade | Base local verificada | Incerteza, passado/preferência, permissões exatas, exclusão e retirada de derivados; sem certificação jurídica. |
 | Personalização real de conceitos de concurso | Prova local parcial | Dois blocos completos distintos, revistos e estudados; autoria no host ChatGPT da candidata ainda não comprovada. |
@@ -104,13 +106,15 @@ Correspondência com as doze dimensões históricas, sem usar média nem reabrir
 | D08 Perfil e memória | Identidades estáveis, rascunhos, histórico, ausências e variantes exercitados. |
 | D09 Acesso e privacidade | Autorização, conflito e retirada locais testados; descarte histórico bloqueado continua separado. |
 | D10 MCP e prompts | Contrato HTTP real e templates 8 preservados; prova ChatGPT da candidata pendente. |
-| D11 Produção, inspeção e publicação | Gate autoral local exercitado; revisão independente do software bloqueada. |
+| D11 Produção, inspeção e publicação | Gate autoral local exercitado; revisão independente integrada; publicação pendente. |
 | D12 Entrega integrada | Ainda bloqueada: não há publicação web/APK 0.7.0 homologada. |
 
-## 7. Pendências e intervenção mínima
+## 7. Pendências e correção do diagnóstico de modelos
 
-O host recusou DeepSeek V4.1 Flash e a sessão de revisão independente com HTTP 403, informando assinatura OpenCode Go encerrada. Nenhum worker produziu resposta. O coordenador foi `gpt-6-astra`, esforço `ultra`, conforme configuração/catalogação observada. Não se atribui revisão a outro modelo por seleção de interface.
+O HTTP 403 inicial veio da rota `opencode-go/deepseek-v4.1-flash`, configurada como padrão dos subagentes: a assinatura encerrada era a do OpenCode Go. Esse fato não significava indisponibilidade do DeepSeek direto. A rota existente `deepseek/deepseek-flash` foi verificada e retornou `model: deepseek-flash`, sem alterar configuração global, comprar serviço ou pedir outra credencial. O coordenador foi `gpt-6-astra`, esforço `ultra`, conforme configuração/catalogação observada.
 
-A sessão autenticada do ChatGPT abriu via Chrome DevTools MCP, mas o instrumento recusou anexar o pacote de revisão por restrição de raízes de arquivos. Nenhum anexo foi enviado; não houve tentativa de contornar a recusa por outro caminho. A instrução local exige revisão por sessão/agente que não produziu o delta antes da promoção. Assim, merge, migrações hospedadas, deploy e release permanecem bloqueados.
+As primeiras chamadas grandes, com esforços `high` e `low`, esgotaram a saída sem entregar parecer e não contam como revisão concluída. Recortes menores entregaram pareceres: backend e correções com `low`; motor, banco/rotas e interface/offline também receberam revisão estática no modo sem raciocínio (`none`) da API Responses. Os recibos identificam modelo, configuração, conteúdo e limites reais. Três achados foram confirmados, corrigidos e testados; os demais foram confrontados com o código completo. Nenhuma dessas sessões teve ferramentas ou dados pessoais. Não se atribui aos revisores execução de testes ou avaliação humana.
 
-A intervenção mínima é restabelecer um executor de revisão independente autorizado; para o fluxo solicitado, também é necessário disponibilizar os workers DeepSeek. A execução mantém checkpoint e evidências para retomar pelo commit existente. Não deve haver novo reset nem repetição do descarte histórico bloqueado. A publicação requer resolver os achados dessa revisão, promover pelos workflows existentes e comprovar web, MCP e APK servidos; CI verde isoladamente não conclui a entrega.
+A sessão autenticada do ChatGPT abriu via Chrome DevTools MCP, mas o instrumento recusou anexar o pacote de revisão por restrição de raízes de arquivos. Nenhum anexo foi enviado; não houve tentativa de contornar a recusa por outro caminho. A revisão independente exigida foi obtida pelo executor DeepSeek existente. Isso não substitui o percurso autoral pelo conector no ChatGPT, ainda pendente.
+
+Não é necessário renovar o OpenCode Go para usar o acesso DeepSeek existente. A execução mantém checkpoint e evidências para continuar a revisão e a publicação. Não deve haver novo reset nem repetição do descarte histórico bloqueado. A publicação requer resolver os achados da revisão, promover pelos workflows existentes e comprovar web, MCP e APK servidos; CI verde isoladamente não conclui a entrega.

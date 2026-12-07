@@ -5,7 +5,15 @@ import {localContext} from './local-context.ts';
 import {execute} from '../src/service.ts';
 import {guidedBank,presentedQuestion} from '../src/guided-bank.ts';
 import {courseFixture} from './course-fixture.ts';
+import {transaction} from '../src/db.ts';
 const ctx=await localContext();after(ctx.close);
+test('a identidade guiada não pode ser acrescentada a uma resposta legada por UPDATE',async()=>{
+ const f=await fixture();await f.save('RGC-001','Referência sintética');
+ const itemId=uuid();await f.call('memory_save',{operationId:uuid(),profileId:f.profileId,itemId,expectedRevision:0,expectedEpoch:(await f.call('memory_epoch_get',{profileId:f.profileId})).epoch,questionKey:'QFP-01',kind:'repertoire',state:'answered',value:'Relato legado preservado',privateOnly:false});
+ await assert.rejects(transaction(f.owner,db=>db.query('update um.memory_items set guided_reference_id=$2 where id=$1',[itemId,f.ref])),/GUIDED_IDENTITY_IMMUTABLE/);
+ const row=(await ctx.admin.query('select guided_reference_id,value,question_key from um.memory_items where id=$1',[itemId])).rows[0];
+ assert.equal(row.guided_reference_id,null);assert.equal(row.question_key,'QFP-01');assert.equal(row.value,'Relato legado preservado');
+});
 async function fixture(){
  const owner=await ctx.account(),call=(task:any,args:any,channel:'app'|'mcp'='app')=>execute(task,args,owner,channel) as Promise<any>;
  const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Repertório guiado sintético'}})).result.profileId;
@@ -41,6 +49,13 @@ test('instâncias, tipos, no-op, snapshot exato, ramos e exclusão',async()=>{
  const erased=await f.call('guided_reference_get',{profileId:f.profileId,referenceId:f.ref});assert.ok(erased.reference.deleted_at);assert.equal(erased.history.length,0);assert.ok(erased.items.every((i:any)=>i.value===null));
  assert.equal((await f.call('guided_reference_list',{profileId:f.profileId})).items.length,1);
  await assert.rejects(f.save('RGC-005',['prazer']),(e:any)=>e.code==='REFERENCE_DELETED');
+});
+
+test('colisão com referência de outro perfil é recusada sem expor ou alterar seu conteúdo',async()=>{
+ const original=await fixture(),other=await fixture();await original.save('RGC-001','Referência privada de outra conta');
+ await assert.rejects(other.save('RGC-001','Não gravar',{referenceId:original.ref}),(e:any)=>e.code==='CONFLICT'&&e.status===409);
+ assert.equal((await other.call('guided_reference_list',{profileId:other.profileId})).items.length,0);
+ assert.equal((await original.call('guided_reference_get',{profileId:original.profileId,referenceId:original.ref})).items[0].value,'Referência privada de outra conta');
 });
 test('MCP não responde; autorização explícita, ramo e preferência limitam contexto',async()=>{
  const f=await fixture(),saved=await f.save('RGC-001','Apelido sintético');
