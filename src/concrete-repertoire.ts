@@ -36,7 +36,7 @@ function project(c:ConcreteCollection,value:ConcreteDetails,privateFields:string
 async function memoryItems(db:Transaction,ref:string){return (await db.query('select * from um.memory_items where guided_reference_id=$1 order by created_at,id',[ref])).rows;}
 function stateFrom(items:any[]):ConcreteDetails{
  const value:ConcreteDetails={selected:[],fields:{},common:{}};
- for(const item of items.filter(i=>i.semantic_state==='answered'&&i.guided_active)){
+ for(const item of items.filter(i=>i.semantic_state==='answered'&&i.guided_active&&i.provenance?.naturalVersion!==1)){
   const p=item.provenance;
   if(p.aspectId&&!p.fieldId)value.selected.push(p.aspectId);
   else if(p.fieldId?.startsWith('common.'))value.common[p.fieldId]=item.value;
@@ -114,7 +114,7 @@ export async function concreteTask(identity:Identity,task:keyof typeof concreteS
    for(const p of projection!){const old=current.find(i=>i.provenance.questionId===p.key);if(await writeItem(db,identity,ref,c!,p,old))changed=true;}
    // Unchecking everything is a removal of the active projection, whereas a
    // first empty form has nothing to remove. Neither creates an empty answer.
-   for(const old of current.filter(i=>i.provenance.questionId!==labelKey&&i.guided_active&&!projection!.some(p=>p.key===i.provenance.questionId))){
+   for(const old of current.filter(i=>i.provenance.naturalVersion!==1&&i.provenance.questionId!==labelKey&&i.guided_active&&!projection!.some(p=>p.key===i.provenance.questionId))){
     await db.query('select um.withdraw_memory_derivatives($1)',[old.id]);
     await db.query('update um.memory_items set guided_active=false,revision=revision+1,updated_at=now() where id=$1',[old.id]);changed=true;
    }

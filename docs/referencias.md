@@ -1,6 +1,6 @@
 # Bibliografia canônica do Um
 
-Atualizada em 7 de dezembro de 2026; inventário da consolidação de 1º/12 preservado. Consulte também a [revisão de literatura](revisao-de-literatura.md), a [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) e o [arquivo BibTeX](referencias.bib).
+Atualizada em 9 de dezembro de 2026; inventário da consolidação de 1º/12 preservado. Consulte também a [revisão de literatura](revisao-de-literatura.md), a [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) e o [arquivo BibTeX](referencias.bib).
 
 A pesquisa reúne o inventário da consolidação Um 2.1.0 e uma seleção pertinente da fundamentação pública do [AraLearn](https://github.com/fabio-ara/AraLearn/tree/1c6c1c9f7d88308d0043c364d5ffa11e1011a609/docs). Atribuir uma fonte não comprova aprendizagem no Um. Normas, padrões técnicos e pesquisa educacional têm funções distintas. O nível de acesso abaixo diferencia reconfirmação do original nesta entrega de consulta documental da pesquisa anterior.
 
@@ -20,7 +20,7 @@ Lijia Lin; Xin Lin; Xiaofang Zhang; Paul Ginns. 2024. [The Personalized Learning
 
 Candace A. Walkington. 2013. [Using adaptive learning technologies to personalize instruction to student interests: The impact of relevant contexts on performance and learning outcomes](https://eric.ed.gov/?id=EJ1054444). DOI: `10.1037/a0031882`.
 
-**Acesso nesta entrega:** Inventário e síntese do pacote consultados; original não reconferido integralmente nesta entrega.
+**Acesso nesta entrega:** Identidade DOI, título, autoria, ano e periódico reconferidos na Crossref em 9/12/2026; inventário e síntese do pacote preservados. Texto integral não consultado nesta entrega.
 
 **Limite registrado:** Contexto específico de matemática escolar; não validação geral entre disciplinas.
 
@@ -92,7 +92,7 @@ Alice Latimier; Hugo Peyre; Franck Ramus. 2021. [A Meta-Analytic Review of the B
 
 Nicholas J. Cepeda; Edward Vul; Doug Rohrer; John T. Wixted; Harold Pashler. 2008. [Spacing effects in learning: A temporal ridgeline of optimal retention](https://www.yorku.ca/ncepeda/publications/CVRWP2008.html). DOI: `10.1111/j.1467-9280.2008.02209.x`.
 
-**Acesso nesta entrega:** Página do autor com resumo e identificação do artigo reconferida.
+**Acesso nesta entrega:** Página do autor com resumo e identificação do artigo reconferida; metadados reconferidos na Crossref em 9/12/2026. A mesma fonte aparece no BibTeX como `cepeda2008spacing`; `P10` é alias preservado e não uma segunda entrada.
 
 **Limite registrado:** Distância em telas é decisão de produto, sem equivalência demonstrada com tempo decorrido.
 
@@ -375,7 +375,7 @@ Chave: `cepeda2008spacing`. [Fonte original](https://doi.org/10.1111/j.1467-9280
 <a id="ref-karpicke2008retrieval"></a>
 ### The Critical Importance of Retrieval for Learning
 
-Chave: `karpicke2008retrieval`. [Fonte original](https://doi.org/10.1126/science.1152408). Metadados e discussão consultados na pesquisa do AraLearn; acesso integral ao original não declarado nesta entrega.
+Chave: `karpicke2008retrieval`. [Fonte original](https://doi.org/10.1126/science.1152408). A chave existente foi reutilizada em 9/12/2026, sem criar duplicata: DOI e metadados reconferidos na Crossref e no Europe PMC, mas o nível de acesso do pacote — resumo e trechos — foi preservado. Também foi consultada na pesquisa do AraLearn; não se declara leitura integral nesta entrega.
 
 <a id="ref-pardo2014ethical"></a>
 ### Ethical and Privacy Principles for Learning Analytics
@@ -452,3 +452,55 @@ Chave: `govuk-checkboxes`. Government Digital Service. [Fonte original](https://
 ### User Notification
 
 Chave: `wai-notifications`. W3C Web Accessibility Initiative. [Fonte original](https://www.w3.org/WAI/tutorials/forms/notifications/). Consultadas orientações de feedback, sucesso e erro em 7/12/2026. Tutorial de acessibilidade, sem inferência de eficácia pedagógica.
+
+## Fontes de memória e métodos — 9/12/2026
+
+A seleção desta atualização é dirigida, não sistemática. Ela complementa P01–P16, a pesquisa pública do AraLearn e as fontes do repertório guiado. A verificação abaixo confirma identidade bibliográfica e não substitui a leitura integral nem demonstra eficácia no Um. A pesquisa encerrou após conferir DOI, título, autoria, ano, periódico e nível de acesso das entradas novas, conforme o limite de escopo recebido.
+
+Os identificadores locais do pacote preservam a seguinte correspondência: M1 → `tullis2015cueing`; M2 → `karpicke2008retrieval` (chave existente); M3 → `tullis2021cues`. As fontes pedagógicas novas entram como P1 → `roediger2006testenhanced`, P3 → `rohrer2007shuffling`, P4 → `chi1989selfexplanations` e P6 → `peters2024dispositions`. P2 e P5 permanecem nas entradas já existentes `P10`/`cepeda2008spacing` e `P02`, sem duplicação.
+
+<a id="ref-tullis2015cueing"></a>
+### Cueing others' memories
+
+Chave: `tullis2015cueing`. Jonathan G. Tullis; Aaron S. Benjamin. 2015 (online em 2014). *Memory & Cognition*, 43(4), 634–646. [DOI](https://doi.org/10.3758/s13421-014-0478-y); [resumo PubMed](https://pubmed.ncbi.nlm.nih.gov/25377508/).
+
+**Acesso nesta atualização:** DOI, título, autoria e ano reconferidos na Crossref e no Europe PMC em 9/12/2026. O pacote registra consulta do PDF dos autores com resumo e trechos de métodos, resultados e discussão; esta atualização não reabriu o PDF. **Limite:** não valida escolha de pistas por IA, escala de edital ou capacidade ilimitada de associações.
+
+<a id="ref-tullis2021cueing"></a>
+### What characteristics make self-generated memory cues effective over time?
+
+Chave: `tullis2021cues`. Jonathan G. Tullis; Jason R. Finley. 2021. *Memory*, 29(10), 1308–1319. [DOI](https://doi.org/10.1080/09658211.2021.1979585); [resumo PubMed](https://pubmed.ncbi.nlm.nih.gov/34546833/).
+
+**Acesso nesta atualização:** DOI, título, autoria e ano reconferidos na Crossref e no Europe PMC em 9/12/2026. O pacote registra consulta do resumo autoral, não leitura integral. **Limite:** estabilidade de uma lembrança não comprova a eficácia de um apoio; o estudo não testa o Um, uma prova de concurso ou a seleção automática de pistas.
+
+<a id="ref-roediger2006testenhanced"></a>
+### Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention
+
+Chave: `roediger2006testenhanced`. Henry L. Roediger III; Jeffrey D. Karpicke. 2006. *Psychological Science*, 17(3), 249–255. [DOI](https://doi.org/10.1111/j.1467-9280.2006.01693.x); [resumo PubMed](https://pubmed.ncbi.nlm.nih.gov/16507066/).
+
+**Acesso nesta atualização:** DOI, título completo, autoria e ano reconferidos na Crossref e no Europe PMC em 9/12/2026. O pacote registra leitura do resumo, métodos, resultados e discussão do PDF; esta atualização não reabriu o artigo integral. **Limite:** experimentos com textos não validam toda atividade de recuperação do Um nem garantem retenção individual.
+
+<a id="ref-rohrer2007shuffling"></a>
+### The shuffling of mathematics problems improves learning
+
+Chave: `rohrer2007shuffling`. Doug Rohrer; Kelli Taylor. 2007. *Instructional Science*, 35(6), 481–498. [DOI](https://doi.org/10.1007/s11251-007-9015-8).
+
+**Acesso nesta atualização:** DOI, título, autoria e ano reconferidos na Crossref em 9/12/2026. O pacote preserva consulta do resumo autoral em repositório institucional. **Limite:** misturar tipos de problemas matemáticos não autoriza embaralhar qualquer conteúdo de TI; a transposição é hipótese editorial.
+
+<a id="ref-chi1989selfexplanations"></a>
+### Self-Explanations: How Students Study and Use Examples in Learning to Solve Problems
+
+Chave: `chi1989selfexplanations`. Michelene T. H. Chi; Miriam Bassok; Matthew W. Lewis; Peter Reimann; Robert Glaser. 1989. *Cognitive Science*, 13(2), 145–182. [DOI](https://doi.org/10.1207/s15516709cog1302_1).
+
+**Acesso nesta atualização:** chave e metadados da bibliografia do AraLearn preservados; DOI, título, autoria e ano reconferidos na Crossref em 9/12/2026. O pacote registra resumo autoral, não leitura integral. **Limite:** não demonstra que explicação produzida por IA substitua a autoexplicação do estudante.
+
+<a id="ref-peters2024dispositions"></a>
+### Large language models can infer psychological dispositions of social media users
+
+Chave: `peters2024dispositions`. Heinrich Peters; Sandra C. Matz. 2024. *PNAS Nexus*, 3(6), pgae231. [DOI](https://doi.org/10.1093/pnasnexus/pgae231); [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11211928/).
+
+**Acesso nesta atualização:** DOI, título, autoria e ano reconferidos na Crossref e no Europe PMC em 9/12/2026. O pacote registra resumo e trechos de métodos/resultados; abertura posterior foi protegida. **Limite:** correspondência estatística em grupo não valida perfil psicológico individual, amostra curta em português ou escolha automática de método pedagógico.
+
+### Deduplicação e chaves preservadas
+
+`karpicke2008retrieval` já representava a entrada M2 e foi reutilizada. `P02` já representa a fonte de Walkington. `P10` e `cepeda2008spacing` tinham o mesmo DOI; a chave `P10` foi conservada como alias de `cepeda2008spacing` no BibTeX, sem uma segunda entrada bibliográfica. DOI foi normalizado em minúsculas, sem prefixo de URL, na conferência. Nenhuma chave ou fonte existente foi removida.

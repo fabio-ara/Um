@@ -23,7 +23,7 @@ async function themeAnswers(db:Transaction,profileId:string,themeId?:string|null
 }
 async function items(db:Transaction,ref:string){return (await db.query('select * from um.memory_items where guided_reference_id=$1 order by created_at,id',[ref])).rows;}
 async function student(db:Transaction,profileId:string){ensure((await db.query('select um.student_memory_access($1) as ok',[profileId])).rows[0].ok,'FORBIDDEN','Este controle pertence ao estudante no aplicativo.',403);}
-async function refreshEligibility(db:Transaction,ref:any){
+export async function refreshEligibility(db:Transaction,ref:any){
  if(ref.bank_id&&ref.bank_id!=='UM-REPERTORIO-GUIADO-20261207')return;
  const all=await items(db,ref.id),shared=await themeAnswers(db,ref.profile_id,ref.theme_id),engine=guidedEligibility(ref.id,ref.theme_id,[...all,...shared].map(answerOf));
  for(const item of all){

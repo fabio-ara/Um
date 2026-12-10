@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
-import {courseFixture} from './course-fixture.ts';
+import {courseFixture,alignFixtureTargets} from './course-fixture.ts';
 import {execute} from '../src/service.ts';
 
 test('F42: dificuldades distintas originam edições pessoais compatíveis sem divulgar a resposta do colega',async()=>{
@@ -31,7 +31,7 @@ test('F42: dificuldades distintas originam edições pessoais compatíveis sem d
    const report={dimensions:Object.fromEntries(['curricular','conceptual','pedagogical','editorial','activities','representation','sources_privacy'].map(k=>[k,'Fixture de integração: filtragem escolhe linhas, SELECT escolhe colunas e ORDER BY ordena. Não certifica aprendizagem.'])),screens:items.items.map((s:any)=>({screenId:s.id,hash:s.hash,assessment:'Conferida a relação entre condição, linhas e ordem; atividade sem solução antes da tentativa.',evidence:s.body.blocks[0]?.text??s.body.activity.prompt})),requirements:plan.requirements.map((r:any)=>({requirementId:r.id,screens:r.screenIds.map((id:string)=>({screenId:id,relationship:r.description,evidence:items.items.find((s:any)=>s.id===id).body.blocks[0]?.text??items.items.find((s:any)=>s.id===id).body.activity.prompt}))})),sources:[{sourceId:p.sourceId,revision:1,evidence:'Fonte sintética distingue SELECT, WHERE e ORDER BY.'}],findings:[],globalConsistency:'Três telas do recorte sintético; duas distinções e atividades próprias, sem respostas ou dificuldades de colegas.'};
    await call('course_inspect',{operationId:uuid(),draftId,expectedRevision:revision,report});await call('course_publish',{operationId:uuid(),draftId,expectedRevision:revision});return (await call('course_get',{courseId:p.courseId})).package;
   }
-  for(const c of cases){const plan=planFor(c.screens);await call('course_draft_save',{operationId:uuid(),draftId:c.p.draftId,expectedRevision:2,plan,screens:c.screens,nextStep:'Reler o recorte sintético.'});await publish(c.p,c.p.draftId,3,plan);}
+  for(const c of cases){await alignFixtureTargets(call,c.p.preparationId,[{id:filterId,exactTarget:'WHERE',meaning:'WHERE filtra linhas conforme uma condição'},{id:orderId,exactTarget:'ORDER BY',meaning:'ORDER BY ordena as linhas sem filtrar'}]);const plan=planFor(c.screens);await call('course_draft_save',{operationId:uuid(),draftId:c.p.draftId,expectedRevision:2,plan,screens:c.screens,refreshInputs:true,nextStep:'Reler o recorte sintético.'});await publish(c.p,c.p.draftId,3,plan);}
   const created=(await call('group_create',{operationId:uuid(),courseId:a.courseId,title:'Revisão conjunta sintética',displayName:'Pessoa A'})).result;groupId=created.groupId;
   const invite=await call('group_invite',{operationId:uuid(),groupId});const joined=(await call('group_join',{operationId:uuid(),courseId:b.courseId,token:invite.token,displayName:'Pessoa B'})).result;
   const members=[created.memberId,joined.memberId];

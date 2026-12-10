@@ -51,3 +51,15 @@ button[data-action=submit]{background:var(--action-primary);color:var(--text-on-
 .concrete-actions{display:flex;flex-wrap:wrap;gap:10px;margin-block:24px 8px;padding-bottom:env(safe-area-inset-bottom)}
 .concrete-actions button[data-concrete=continue]{display:flex;align-items:center;gap:10px;background:var(--accent);color:var(--text-on-action)}
 .concrete-repertoire .concrete-list{display:grid;gap:12px}.concrete-repertoire :is(button,input,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.natural-relation-row{display:grid;gap:8px;margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-subtle)}
+.natural-relation-reference{display:grid;gap:8px}
+.natural-relation-reference p{margin:0}
+.natural-reference-picker{margin-block:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.natural-reference-picker-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.natural-reference-picker-head h3{margin:0}
+.natural-reference-results{display:grid;gap:8px}
+.natural-reference-results article{margin:0;padding:12px;border:1px solid var(--border);border-radius:10px}
+.natural-reference-results p{margin:0 0 6px}
+.natural-reference-picker .toolbar{align-items:center;margin-block:12px 0}
+.natural-incoming-relations article{margin:8px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.natural-incoming-relations article p{margin:0 0 8px}

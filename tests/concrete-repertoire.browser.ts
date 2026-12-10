@@ -17,7 +17,7 @@ async function fixture(page:Page){
  const items=async()=> (await ctx.admin.query('select * from um.memory_items where profile_id=$1 order by created_at,id',[profileId])).rows;
  return {ctx,profileId,call,refs,items,code:code.code};
 }
-async function open(page:Page){await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByRole('button',{name:'Meu repertório e privacidade',exact:true}).click();await expect(page.locator('.concrete-repertoire')).toBeVisible();}
+async function open(page:Page){await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByRole('button',{name:'Meu repertório e privacidade',exact:true}).click();await expect(page.locator('.concrete-repertoire')).toBeVisible();await page.getByRole('button',{name:'Respostas e rascunhos anteriores',exact:true}).click();}
 async function next(page:Page){await page.getByRole('button',{name:'Continuar',exact:true}).click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');}
 test('lista plural, última linha, campos inline, vazio, no-op, retorno e medidas de geometria',async({page})=>{
  const f=await fixture(page);

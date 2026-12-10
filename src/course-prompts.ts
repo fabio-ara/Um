@@ -1,6 +1,6 @@
-import {incorporateSimplicity} from './course-prompt-responsibilities.ts';
+import {incorporateRepertoire} from './course-prompt-responsibilities.ts';
 import {createHash} from 'node:crypto';
-export const coursePromptTemplateRevision=8;
+export const coursePromptTemplateRevision=9;
 export const promptHash=(text:string)=>createHash('sha256').update(text,'utf8').digest('hex');
 const matureCoursePrompts = {
  pedagogical: [
@@ -78,4 +78,4 @@ const matureCoursePrompts = {
  ].join('\n\n')+'\n',
 } as const;
 
-export const defaultCoursePrompts={pedagogical:incorporateSimplicity('pedagogical',matureCoursePrompts.pedagogical),editorial:incorporateSimplicity('editorial',matureCoursePrompts.editorial)};
+export const defaultCoursePrompts={pedagogical:incorporateRepertoire('pedagogical',matureCoursePrompts.pedagogical),editorial:incorporateRepertoire('editorial',matureCoursePrompts.editorial)};

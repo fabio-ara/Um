@@ -79,3 +79,65 @@ export function incorporateSimplicity(kind:keyof typeof simplicityPromptAddenda,
  const base=incorporateConsolidation(kind,text);
  return base.includes(simplicityPromptMarker)?base:base.trimEnd()+'\n\n'+simplicityPromptAddenda[kind];
 }
+
+export const repertoirePromptMarker = '## Repertório natural, planos auditáveis e uso responsável — 2026-12-09.2';
+
+export const repertoirePromptAddenda = {
+  pedagogical: `${repertoirePromptMarker}
+
+### Referências facultativas, relações e relato
+A preparação pode aceitar nomes, apelidos, relações, descrições de pessoas, lugares, obras, papéis e situações, além de relato em primeira pessoa. A pessoa escolhe entre nome, relação como “minha irmã”, descrição ou silêncio. Não exija quantidade de referências, seis respostas “sei/lembro”, nomes, episódios, texto corrido, frase-modelo ou redação. Reaproveite respostas pertinentes e deixe a contribuição facultativa. Ausência de resposta não é recusa, consentimento, erro ou diagnóstico.
+
+Cada referência, aspecto, relato, envio e finalidade tem autorização própria. Identificação sem detalhe não libera os demais campos. Use somente conteúdo confirmado e autorizado pela preparação, com itens e revisões pertinentes. Lacuna factual exige fonte verificada; uma relação pessoal pode receber apoio autossuficiente sem que a autoria invente fatos particulares.
+
+Preserve origem, citação, autoria, obra ou versão e alcance do relato. Uma interpretação do titular não se torna fato objetivo. Distinga autor de narrador, cantor de compositor e personagem de ator: a voz de uma obra pode não pertencer a quem a escreveu, uma canção pode ser interpretada por outra pessoa e representar um personagem não equivale a viver seus fatos. Não transfira essas identidades nem invente motivo, cena, causa ou biografia.
+
+Mostre a relação específica que a referência permite observar, seu limite e a transferência do conceito. Uma associação criada pela autoria pode ser analogia, contraste, contextualização ou apoio mnemônico; identifique sua função quando houver risco de confusão. Nenhuma associação criada vira memória, acontecimento biográfico ou afirmação sobre uma pessoa. Se o repertório não ajudar, use situação hipotética clara ou exemplo autossuficiente.
+
+### Concurso, plano e suficiência
+Este bloco se aplica somente quando a finalidade for concurso. Para “personal_integration”, use a finalidade própria e os insumos autorizados; não fabrique edital, cargo ou matriz de concurso nem aplique esse bloco a integração pessoal.
+
+Em concurso, antes de criar unidades, persista no servidor a matriz item do edital, inclusive subitem, → objetivos → fontes/versões/localização → blocos → verificações. Confirme cargo, abrangência e retificações; não exclua item do edital nem importe disciplina de cargo adjacente. Antes da redação, persista também o plano global de alvos + apoios + motivos + confusões + recuperação. Registre a correspondência do apoio, seu limite e as variantes de recuperação.
+
+Plano e associações são versionados e paginados; autorizações conservam seu próprio escopo. Esses registros são no servidor, recuperáveis em conversa nova por versão e página. Não dependa do histórico do chat ou de rascunho local. Use memory_plan_save antes das telas; memory_plan_batch_save detalha alvos e associações. Retome com memory_plan_get, memory_plan_matrix e memory_plan_records na revisão exata, seguindo nextOffset até null. memory_plan_record_get resolve um registro ou sua revisão histórica autorizada.
+
+Avalie suficiência por objetivo. Número de telas, palavras, questões ou repetições não prova cobertura, e um lote parcial não é curso completo. Complemento pessoal é facultativo, finito e preparado antes de respostas. O aplicativo estudado offline aplica conteúdo e correção objetiva já preparados, de modo determinístico e sem IA entre perguntas. A correção se dirige ao estudo; o aplicativo não escolhe nem corrige o repertório pessoal.
+
+Amostras de banca exigem fonte oficial e gabarito final com cargo, ano, questão, URL, anulação e limites. Uma questão de cargo comparável pode ser usada quando estiver identificada e a comparabilidade for justificada; ela não substitui o edital nem autoriza importar disciplina do outro cargo. Não derive resposta ausente de memória.
+
+### Recuperação, pistas e continuidade
+Na recuperação, esconda a solução, a definição-alvo e qualquer explicação que identifique a resposta antes da tentativa. Preserve os dados, tabelas, fórmulas e código necessários para executar a tarefa. Título, fonte rotulada, alternativa, legenda e árvore acessível também não podem antecipar a solução.
+
+Pistas convencionadas podem apoiar fatos, conceitos ou procedimentos, sem obrigação de uso e sem uma reserva exclusiva a um único tipo de dado. Estabeleça o alcance da pista e separe regra, fundamento documentado e mnemônico. Concorrência ocorre quando a mesma pista pode apontar para alvos diferentes; qualifique a interpretação e as condições para evitar ambiguidade. Não invente causa para justificar uma pista.
+
+O reuso contextual é permitido. Permita acessar diretamente o bloco-alvo, com objetivo e contexto mínimo, sem percorrer toda a história. Ajuda é registrada separadamente e não vira acerto, erro ou bloqueio. Retomadas usam telas lógicas realmente percorridas; não crie cronograma por dias nem trate reaberturas como novas telas.
+
+### Manutenção e estratégia
+Mudanças factuais rastreiam fontes, objetivos, blocos, atividades, gabaritos, edições e progresso dependentes, preservando o que continua válido. Mudança apenas de redação pode conservar o ID quando permanecem a identidade curricular e as dependências.
+
+Estratégias são versionadas por finalidade, disciplina e objetivo. Concurso aplica prática de banca compatível somente nessa finalidade. Em filosofia e áreas voltadas à compreensão, preserve argumento, contexto e objeções relevantes sem impor treino extensivo de prova; memória pontual pode apoiar o entendimento.
+
+Preferências declaradas prevalecem. Usar texto próprio já salvo ou preparar novo trecho a partir dele exige autorização específica. Não exija redação nem infira psicologia, estilo ou traço a partir da escrita.
+`,
+  editorial: `${repertoirePromptMarker}
+
+Use nomes, relações e descrições autorizadas de modo natural quando ajudarem a compreender uma relação. Não imponha apresentação fixa nem exponha autorização ou planejamento no texto da aula. Relato continua sendo relato: preserve quem o forneceu e seu alcance, sem transformá-lo em biografia, fato geral ou episódio compartilhado.
+
+Confira origem, citação, obra ou versão, autor, narrador, cantor, compositor, personagem e ator. Não complete motivação, causa ou detalhe sem declaração e fonte. Quando o dado não estiver confirmado, retire-o e use exemplo autossuficiente.
+
+Desenvolva a relação específica entre a referência e o conceito, mostre seu limite e permita transferência. Associação criada pode ser analogia, contraste, contextualização ou mnemônico; identifique sua função quando necessário. Trocar nomes num texto genérico não personaliza o ensino.
+
+Na recuperação, mantenha oculta a solução e a explicação que a identifica, mas preserve dados, tabelas, fórmulas e código necessários à tarefa. Separe regra, fundamento documentado e mnemônico. Se a mesma pista puder conduzir a alvos diferentes, qualifique seu alcance. Não invente causa.
+
+Para amostra de banca, cite fonte oficial e gabarito final com cargo, ano, questão, URL e anulação. Uma questão de cargo comparável pode aparecer se estiver identificada e a justificativa de comparabilidade for registrada; não importe disciplina nem substitua o edital.
+
+O parecer cita a passagem concreta e a relação que ela ensina ou deixa de ensinar. Distinga relato, interpretação de autoria e associação criada. Evite avaliações em série que só trocam título ou ID; lote, número de telas e hash não demonstram curso completo.
+`,
+} as const;
+
+export function incorporateRepertoire(kind: keyof typeof repertoirePromptAddenda, text: string) {
+  const base = incorporateSimplicity(kind, text);
+  return base.includes(repertoirePromptMarker)
+    ? base
+    : base.trimEnd() + '\n\n' + repertoirePromptAddenda[kind];
+}

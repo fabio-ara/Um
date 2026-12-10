@@ -2,6 +2,8 @@
 
 **Guia pedagógico atualizado para o Um 0.7.0, em 7 de dezembro de 2026.** Consulte as evidências e os limites em [Estado atual](estado-atual.md).
 
+O complemento de 9 de dezembro de 2026 descreve o repertório natural e o planejamento de memória em implementação. Os critérios de produção continuam sendo compromissos editoriais; não são resultados de teste, publicação ou aprendizagem observada.
+
 O Um procura preparar o estudante para compreender, distinguir e usar os conhecimentos exigidos em uma disciplina de concurso público. O material deve tornar o raciocínio acompanhável e conservar o rigor conceitual e acadêmico. Isso orienta a preparação inteira, desde a escolha dos pontos de partida até a revisão das atividades.
 
 Os critérios desta página são compromissos de produção e revisão do material. Sua presença em um prompt não garante que toda geração de IA os cumpra. A qualidade precisa ser examinada no curso efetivamente salvo.
@@ -91,6 +93,20 @@ Na atualização de 7/12/2026, o [repertório guiado](repertorio-guiado.md) ofer
 A referência só entra na autoria com autorização para a preparação pertinente. O autor deve conferir qual relação foi realmente descrita, construir a explicação rigorosa e explicitar os limites da comparação. Uma sequência familiar de preparo pode apoiar a compreensão de uma transformação; organizar uma playlist pode apoiar a distinção entre selecionar e ordenar registros. Esses apoios não comprovam domínio de informática nem eficácia de memorização. O banco não interpreta texto livre para escolher perguntas, não aplica testes de personalidade e não chama IA entre respostas.
 
 A [fundamentação específica](revisao-de-literatura.md#repertório-guiado-perguntas-e-lembranças) distingue orientações de interface, achados sobre recordação e hipóteses pedagógicas a validar.
+
+## Repertório natural, relação e memória planejada
+
+O repertório natural reduz o esforço de entrada e conserva a diferença entre identificar, lembrar, compreender e aplicar. Um nome ou apelido reconhecível basta para criar a referência, enquanto o relato breve pode trazer uma relação concreta. As pistas apoiam o mesmo relato e não se tornam declarações de conhecimento. As relações têm tipos próprios: uma pessoa pode ser intérprete em uma música e autora em uma obra, uma comida pode ter várias culinárias, e uma personagem pode aparecer em mais de uma obra. A ausência de um papel é preservada como ausência, nunca completada para preencher a ficha.
+
+Um apoio só é pedagogicamente relevante se ajuda a ensinar uma relação ou a recuperar um alvo. Trocar o nome de um produto por uma música em um enunciado genérico não personaliza o ensino. Quando a referência não oferece a correspondência necessária, a autoria usa um exemplo autossuficiente, uma comparação ou uma prática com a mesma cobertura. Não há cota de referências, de palavras ou de campos que prove prontidão.
+
+O planejamento global vem antes da redação das telas. A matriz identifica o item do escopo, o objetivo observável, as operações, as fontes e suas versões, as lacunas e a verificação. Os alvos exatos registram significado, formulação, condições, exceções e mudanças factuais; as atividades devem apontar a esses alvos. A explicação completa do conceito continua no percurso principal, e a fonte permite conferência e aprofundamento.
+
+A distinção entre regra, explicação e convenção é parte do rigor. Uma regra conserva formulação, unidade, condição, exceção e fonte. Uma convenção mnemônica pode ser útil para recuperar um dado exato mesmo sem explicar sua origem; ela precisa deixar claro que é apoio para lembrar. Uma explicação ou comparação precisa mostrar a relação que afirma e seu limite. Nenhuma dessas associações pode inventar motivo legislativo, biografia ou fato da obra.
+
+O método não é universal. A finalidade define a estratégia persistida (`contest-memory` ou `contextual-understanding`, versões 1); a disciplina ajuda a selecionar representações e confusões próximas; o objetivo determina a operação e a prática. Recuperação e espaçamento têm apoio em estudos limitados, mas não fornecem número de telas, intervalo individual ou promessa de retenção. Um acerto imediato não substitui prática posterior sem pista reveladora, e a distância em telas não é um calendário.
+
+O ensaio de mil alvos é uma verificação de engenharia. Ele não estima o tamanho do edital e não mede memória do aluno. As evidências bibliográficas e o nível de leitura estão em [referências](referencias.md#fontes-de-memória-e-métodos--9122026); a [rastreabilidade](rastreabilidade-pedagogica.md#repertório-natural-e-plano-de-memória--9122026) registra o que ainda precisa ser demonstrado no produto.
 
 ## Escolher a representação pelo que ela permite compreender
 

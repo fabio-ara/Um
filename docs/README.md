@@ -4,6 +4,8 @@ Este índice reúne os guias do **Um 0.8.1, publicado em 7/12/2026**. O [repert�
 
 O [banco legível](banco-repertorio-concreto.md) apresenta os dez temas e as 33 coleções. O [contrato](repertorio-concreto-contrato.md) explica persistência e autorização. Os temas do repertório não ativam novas áreas de ensino: Concursos permanece como a única área ativa.
 
+**Implementação em andamento — 9/12/2026.** O [repertório natural](repertorio-natural.md) descreve dez temas, vinte e cinco receitas internas, nomes suficientes para começar, relato breve e até três pistas opcionais. O [contrato do repertório](repertorio-natural-contrato.md) e o [contrato do plano de memória](plano-memoria-contrato.md) registram o comportamento pretendido no código, incluindo relações facultativas, autorização por revisão e paginação de até 100 itens. A versão 0.8.1 continua identificando a distribuição; esta documentação não declara teste, migração, publicação ou eficácia concluídos.
+
 ## Para começar
 
 | Quero entender | Leia |
@@ -16,6 +18,7 @@ O [banco legível](banco-repertorio-concreto.md) apresenta os dez temas e as 33 
 | Quais pesquisas fundamentam as decisões e quais são seus limites | [Revisão de literatura](revisao-de-literatura.md), [bibliografia](referencias.md) e [rastreabilidade](rastreabilidade-pedagogica.md) |
 | Como minhas experiências e respostas entram na preparação | [Perfis e questionários](perfis-questionarios.md) |
 | Como registrar, pausar e consultar minhas referências | [Repertório concreto](repertorio-concreto.md) e [banco de perguntas](banco-repertorio-concreto.md) |
+| Como o repertório natural e o plano de memória devem funcionar | [Repertório natural](repertorio-natural.md), [contrato do plano](plano-memoria-contrato.md) e [rastreabilidade](rastreabilidade-pedagogica.md) |
 | Como compartilhar, transferir ou remover dados | [Dados e acesso](dados.md) e [privacidade](privacidade.md) |
 | Como uma explicação se transforma em percurso | [Exemplo comentado](exemplo-de-percurso.md) |
 | O que está disponível hoje | [Estado atual](estado-atual.md) |
@@ -32,6 +35,7 @@ As referências abaixo são voltadas à manutenção ou ao registro das entregas
 - [Relatório 0.7.1](repertorio-guiado-0.7.1.md) e [matriz de 42 casos](repertorio-guiado-aceite.md): histórico da atualização anterior e limites de homologação.
 - [Relatório 0.6.0](concursos-simplicidade-0.6.0.md) e [matriz de 78 casos](aceite-concursos-simplicidade.md): histórico da campanha anterior e do descarte temporário bloqueado, que não foi repetido.
 - [Contrato de cursos](cursos-mcp.md), [backend](backend.md), [arquitetura](arquitetura.md) e [validação](validacao-entrega.md).
+- [Contrato do repertório natural](repertorio-natural-contrato.md) e [plano de memória](plano-memoria-contrato.md): comportamento em implementação, não relatório de aceite.
 - [Autoria do leitor anterior](autoria-mcp.md) e [demonstração antiga de Humanidades](demonstracao.md): caminhos preservados, distintos do curso integral atual.
 - [Evolução inicial de concursos](evolucao-concursos.md): registro histórico da preparação da versão 0.2.0.
 - [Relatório de aceite v3](aceite-v3/RELATORIO_FINAL_MODELO.md): evidências e avaliações da entrega então examinada.

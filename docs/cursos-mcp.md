@@ -119,3 +119,9 @@ As edições de validação escolhem `useCurrentPrompts=true` e conferem o snaps
 ## Repertório concreto — 7/12/2026
 
 O [contrato concreto](repertorio-concreto-contrato.md) acrescenta lista plural e detalhes inline, preservando o contrato anterior. Consulte `concrete_bank` para as perguntas públicas e `preparation_context` para itens confirmados e autorizados. Seleção de aspecto sem detalhe não informa uma relação concreta. Nome, campo, preferência e autorização são independentes. Não há extração de entidades nem inferência durante o formulário. A autoria verifica correspondência, limites, conceito e fontes conforme o [guia de preparação](preparar-cursos.md#usar-o-repertório-concreto-na-autoria).
+
+## Planejamento de memória em concursos
+
+Preparações novas de concursos exigem matriz e fontes verificadas antes das telas. Consulte o [contrato do plano](plano-memoria-contrato.md): `memory_plan_save`, `memory_plan_get`, `memory_plan_matrix`, `memory_plan_records`, `memory_plan_record_get`, `memory_plan_record_uses` e `memory_plan_batch_save`. Os conhecimentos das telas resolvem alvos persistidos. A conclusão rejeita cobertura parcial e fontes ou apoios desatualizados. Retome pelo servidor e pagine na revisão exata; a conversa não é armazenamento do plano.
+
+Preferências de explicação são facultativas e escolhidas pelo estudante no app. `explanation_preferences_get/save` não pertencem ao canal de autoria MCP. O autor só recebe o item após autorização específica da preparação, com o trecho completo selecionado pelo titular.

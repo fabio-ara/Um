@@ -6,6 +6,10 @@ import {getFile} from './files.ts';
 import {coursePackage} from './courses.ts';
 
 const sections={
+ memoryPlans:'select preparation_id as id,* from um.memory_plans where profile_id=$1',
+ memoryPlanHistory:"select preparation_id::text||':'||revision as id,* from um.memory_plan_history where profile_id=$1",
+ memoryPlanRecords:"select preparation_id::text||':'||kind||':'||id::text as id,id as record_id,preparation_id,profile_id,kind,revision,plan_revision,body,context,created_at,updated_at from um.memory_plan_records where profile_id=$1",
+ memoryPlanRecordHistory:"select preparation_id::text||':'||kind||':'||id::text||':'||revision::text as id,id as record_id,preparation_id,profile_id,kind,revision,plan_revision,body,context,created_at from um.memory_plan_record_history where profile_id=$1",
  preparations:'select * from um.preparations where profile_id=$1',
  memory:'select m.*,um.guided_memory_eligible(m.id) as authoring_eligible,exists(select 1 from um.memory_references r where r.parent_id=m.id) as has_individual_references,(select max(r.parent_revision) from um.memory_references r where r.parent_id=m.id) as separated_revision from um.memory_items m where profile_id=$1',
  memoryReferences:'select item_id as id,* from um.memory_references where profile_id=$1',

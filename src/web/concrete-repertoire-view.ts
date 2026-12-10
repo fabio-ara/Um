@@ -157,6 +157,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   await navigate(returnList(),true,notice);
  }
  root.addEventListener('input',event=>{
+  if(disposed||previousDispose)return;
   const el=event.target as HTMLInputElement;
   if(el.hasAttribute('data-name')){d().nameDraft=el.value;autosave();}
   if(el.dataset.row){workspace.inventories[c().id].find(r=>r.id===el.dataset.row)!.label=el.value;autosave();}
@@ -164,6 +165,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   if(el.hasAttribute('data-search')){search=el.value;page=0;}
  },{signal:controller.signal});
  root.addEventListener('change',event=>{
+  if(disposed||previousDispose)return;
   const el=event.target as HTMLInputElement;
   if(el.dataset.aspect){d().value.selected=d().value.selected.filter(id=>id!==el.dataset.aspect);if(el.checked)d().value.selected.push(el.dataset.aspect);root.querySelector<HTMLElement>(`[id="fields-${el.dataset.aspect}"]`)!.hidden=!el.checked;autosave(el.checked?'Campos opcionais disponíveis logo abaixo. Rascunho guardado neste aparelho.':'Campos recolhidos; o texto continua no rascunho.');}
   if(el.dataset.private){d().privateFields=d().privateFields.filter(id=>id!==el.dataset.private);if(el.checked)d().privateFields.push(el.dataset.private);autosave();}
@@ -171,6 +173,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   if(el.hasAttribute('data-search')&&!busy){busy=true;reflectBusy();void(async()=>{try{await load();route.page=page;route.search=search;await save();render();root.querySelector<HTMLInputElement>('[data-search]')?.focus();}catch(e){fail(e);render();}finally{busy=false;reflectBusy();}})();}
  },{signal:controller.signal});
  root.addEventListener('click',async event=>{
+  if(disposed||previousDispose)return;
   const el=(event.target as Element).closest<HTMLElement>('[data-concrete]');if(!el||busy)return;busy=true;reflectBusy();error='';
   try{
    const action=el.dataset.concrete;

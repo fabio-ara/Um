@@ -2,6 +2,8 @@
 
 Evolução aditiva do [repertório guiado](repertorio-guiado-contrato.md), banco `UM-REPERTORIO-CONCRETO-20261207`, versão 2. O [catálogo legível](banco-repertorio-concreto.md) é gerado do mesmo JSON validado pelo cliente e pelo servidor. Dez temas abrem coleções iniciais; as 33 coleções contêm 198 aspectos e 257 campos específicos, além de quatro campos comuns facultativos.
 
+> **Histórico da apresentação publicada.** A partir de 9/12/2026, o [contrato do repertório natural](repertorio-natural-contrato.md) descreve a evolução em implementação: 10 temas, 25 receitas internas, um relato e até três pistas por ficha. As rotas e os dados desta versão concreta continuam preservados para migração; esta página não descreve a nova interface como publicada.
+
 ## Operações e fronteira de acesso
 
 | Operação | Canal e contrato |
