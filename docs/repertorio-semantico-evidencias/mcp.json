@@ -1,0 +1,27 @@
+{
+  "result": "pass",
+  "transport": "MCP HTTP hospedado com OAuth/PKCE, conta sintética; não UI Chat/Work",
+  "version": "0.9.4",
+  "cards": 2,
+  "hiddenCards": 1,
+  "authorizedItems": 1,
+  "privateAssociatedStoryAbsent": true,
+  "revokedItemsExcluded": true,
+  "studentReadingUnavailableToAuthor": true,
+  "catalogSHA256": "99750a98bc86c96588aa1dd47d44267dc02cfa67bce10d7beb57b07be691d9e3",
+  "calls": [
+    {
+      "name": "capabilities",
+      "ok": true
+    },
+    {
+      "name": "preparation_context",
+      "ok": true
+    },
+    {
+      "name": "preparation_context",
+      "ok": false,
+      "code": "NOT_FOUND"
+    }
+  ]
+}

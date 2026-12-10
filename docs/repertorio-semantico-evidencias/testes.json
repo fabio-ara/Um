@@ -1,0 +1,32 @@
+{
+  "result": "pass",
+  "version": "0.9.4",
+  "domain": {
+    "total": 265,
+    "passed": 265,
+    "failed": 0,
+    "fullRun": {
+      "passed": 263,
+      "skipped": 2,
+      "durationMs": 217333
+    },
+    "explicitStorageAndDemo": "both passed; Storage started and waited for status 200 before valid run"
+  },
+  "browser": {
+    "targeted": 33,
+    "passed": 33,
+    "failed": 0,
+    "firstRun": {
+      "passed": 32,
+      "failedBeforeAppLoad": 1
+    },
+    "focalRerun": "mobile case passed after concurrent domain load ended; no product/test timeout changes"
+  },
+  "typecheck": "pass",
+  "build": "pass",
+  "independentReview": "resolved",
+  "syntheticOnly": true,
+  "humanAcceptance": "not performed; earlier real user feedback rejected 0.9.3 populated editor",
+  "hosted": "pass",
+  "android": "pass"
+}

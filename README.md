@@ -6,9 +6,9 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Um 0.9.3 publicado na web, no backend e no Android em 10/12/2026.** Em **Conta → Meu repertório**, escolha o tema e use **Adicionar**. Um nome basta; contexto e lembrança são opcionais. Comida tem três campos e um Salvar. A ficha reúne os relatos; Editar e Acrescentar lembrança conservam o conteúdo anterior. A organização física mudou sem reset ou ampliação de autorizações.
+**Um 0.9.4 publicado na web, no backend e no Android em 10/12/2026.** As respostas antigas do repertório têm campos com nomes específicos e grupos legíveis. Respostas gerais do tema ficam separadas do item, inclusive na organização física dos dados. Textos e autorizações foram preservados. Para cadastrar uma comida, continuam bastando nome, contexto opcional e uma lembrança livre, com um Salvar.
 
-[Guia](docs/repertorio-natural.md) · [Resultados, provas e limites](docs/repertorio-simples-0.9.3.md) · [APK 0.9.3](https://github.com/fabio-ara/Um/releases/tag/v0.9.3). **O aceite obrigatório de compreensão com uma pessoa permanece pendente.**
+[Guia](docs/repertorio-natural.md) · [Antes/depois, provas e limites](docs/repertorio-semantico-0.9.4.md) · [APK 0.9.4](https://github.com/fabio-ara/Um/releases/tag/v0.9.4). **O aceite obrigatório de compreensão com uma pessoa permanece pendente.**
 
 ## Como o Um procura ensinar
 

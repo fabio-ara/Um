@@ -134,6 +134,12 @@ Atividades discursivas de curso são opcionais e começam desligadas por padrão
 
 A segunda leitura deve recuperar o que foi salvo e examinar a sequência inteira. Uma tela pode parecer clara isoladamente e ainda usar um conceito não preparado. Um exemplo pode ser compreensível e não chegar à definição geral. Uma atividade pode ter gabarito correto e retorno conceitualmente errado. Uma revisão útil identifica a passagem problemática, explica o que falta ou o que está incorreto e orienta a correção. Depois, é preciso reabrir o material alterado e verificar sua relação com as telas vizinhas.
 
+## Repertório como relato do estudante
+
+Guardar uma referência deve pedir pouco: identificar o que a pessoa conhece e, se ela desejar, contar por que aquilo importa. Um relato livre pode reunir ocasião, pessoas, interpretação e significado sem ser dividido em perguntas obrigatórias. Respostas antigas já estruturadas aparecem com nomes que expliquem seu conteúdo, em grupos legíveis; a pessoa não precisa reconstruir o formulário anterior para encontrar o que contou.
+
+A reorganização dos dados conserva a linguagem original. Uma lembrança sobre uma pessoa não vira cadastro biográfico dessa pessoa; uma interpretação de música não vira afirmação factual sobre seu autor. Respostas gerais sobre um tema ficam separadas das fichas dos itens. Guardar, editar e reorganizar não autoriza envio para autoria: finalidade, destinatário e permissão continuam sendo escolhas próprias do estudante. O [guia do repertório](repertorio-natural.md) descreve esse percurso.
+
 ## Orientações permanentes
 
 Os dois textos permanentes de orientação são o **pedagógico**, que orienta a aprendizagem e a preparação, e o **editorial**, que orienta a construção textual e as representações. Eles são maduros na consolidação publicada e distribuem responsabilidades de investigação, memória, produção pedagógica, revisão editorial e avaliação. Cada edição conserva o par que efetivamente utilizou.

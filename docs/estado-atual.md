@@ -1,5 +1,15 @@
 # Estado atual
 
+**10 de dezembro de 2026 — Um 0.9.4 publicado na web, no backend/MCP e no Android.** A edição das respostas antigas passa a usar campos específicos, reunidos em grupos legíveis. Respostas gerais ficam em **Minha relação com este tema**, com redistribuição física no banco. Textos, versões, histórico e autorizações foram preservados. O cadastro novo mantém os três campos naturais e um Salvar.
+
+Artefatos: `0a9f1d1d453ac5cd28ba3b850b6c96893cc2a28f`; backend v28; APK código 26, assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/48665216755) e [Pages](https://github.com/fabio-ara/Um/actions/runs/48666146940) aprovados. Web, backend, APK público e instalação foram conferidos contra a candidata.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.9.4](https://github.com/fabio-ara/Um/releases/tag/v0.9.4) · [Guia](repertorio-natural.md) · [Relatório, antes/depois e provas](repertorio-semantico-0.9.4.md).
+
+265 testes de domínio/integração e 33 casos focais de navegador aprovados; zero regressões observadas nesse alcance. Backup restaurado, rollback ensaiado, migração e reconciliação final sem perda de conteúdo. **Aceite de compreensão humana obrigatório pendente**: nenhuma pessoa executou o roteiro com a 0.9.4. Sem aparelho físico ou auditoria integral de leitor de tela. A crítica real à 0.9.3 motivou esta correção; não é aceite da versão nova.
+
+## Histórico — repertório simples 0.9.3
+
 **10 de dezembro de 2026 — Um 0.9.3 publicado na web, no backend/MCP e no Android.** O repertório abre por temas e lista; o cadastro guarda um item com contexto opcional e um relato livre. Comida tem três campos e um Salvar. A consolidação física preserva relatos, versões e autorizações, sem reset.
 
 Artefatos: `2a1a63e25c9cbf273844899823ccc8a0405cbe84`; backend v27; APK código 25, assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/48579541276) e [Pages](https://github.com/fabio-ara/Um/actions/runs/48581532928) aprovados; bytes servidos e APK instalado conferidos.

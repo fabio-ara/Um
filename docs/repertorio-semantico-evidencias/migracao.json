@@ -1,0 +1,13 @@
+{
+  "result": "pass",
+  "commit": "0a9f1d1d453ac5cd28ba3b850b6c96893cc2a28f",
+  "files": {
+    "20261210220927_repertoire_semantic_fields.sql": "0c2d9bcd8f77062dd1d85abc0482a9e106c418c452376202054a34201b93efe0",
+    "20261210221437_repertoire_semantic_refresh.sql": "63f3e8aba6613c9d2a435d9c1a62cee16a83e977f0eb56691ce38529fd4c7df1"
+  },
+  "allOriginalRowsCheckedInsideTransaction": true,
+  "originalScope": "All value/history/rights/other-module rows unchanged; canonical metadata explicit mapping and prior audit checked separately",
+  "fullMappingChecked": true,
+  "idempotent": "Same versions and exact statements hashes verified before no-op",
+  "resetExecuted": false
+}

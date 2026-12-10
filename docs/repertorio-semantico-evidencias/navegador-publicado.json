@@ -1,0 +1,37 @@
+{
+  "result": "pass",
+  "url": "https://fabio-ara.github.io/Um/",
+  "viewportWidth": 390,
+  "version": "0.9.4",
+  "populatedLegacyLabels": true,
+  "privateLiteralNarrativeReadableOnlyInStudentUI": true,
+  "themeSeparatedAndEditable": true,
+  "preferencesSecondary": true,
+  "spaghettiThreeFieldsOneSave": true,
+  "editAndOldHistory": true,
+  "noGenericRepeatedLabels": true,
+  "musicPersonalInterpretationPreserved": true,
+  "serverUniqueItems": 3,
+  "humanParticipant": false,
+  "flowViewportWidth": 1440,
+  "mobileWidths200Percent": [
+    {
+      "width": 320,
+      "scrollWidth": 320
+    },
+    {
+      "width": 360,
+      "scrollWidth": 360
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "width": 430,
+      "scrollWidth": 430
+    }
+  ],
+  "mobile390ThreeFieldsReopened": true,
+  "screenshotScope": "Desktop flow; separate measured 320/360/390/430 at 200%, 390px edit/reopen/screenshots"
+}
