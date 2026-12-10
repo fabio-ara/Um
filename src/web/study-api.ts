@@ -98,15 +98,15 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
   // Local-only intentions join the terminal page without shifting remote rows.
   return {...(result&&typeof result==='object'?result:{}),items:merged.filter(r=>pageIds.has(r.id)||terminal&&protectedIds.has(r.id)&&!scan?.seen.has(r.id)),offset,limit,nextOffset:terminal?null:offset+remoteItems.length};
  }
- async function mergeFormGet(a:any,result:any,confirmedAtStart:Set<string>){
+ async function mergeFormGet(a:any,result:any,confirmedAtStart:Set<string>,memoryEpoch:number){
   const key=cacheKey('form_get',{formId:a.formId}),cached=await store.record(key) as any;
   const ops=await store.operations(),formOps=ops.filter(op=>formTask(op)&&op.arguments.formId===a.formId),latest=formOps[formOps.length-1];
   let merged=result;
   if(latest&&!confirmedAtStart.has(latest.id)){
    if(latest.task==='form_submit'&&latest.state==='confirmed')merged={...result,draft:null};
    else {
-   let draft=cached?.draft;
-   if(!draft&&result?.definition){
+   let draft;
+   if(result?.definition){
     const revision=revisionOf(latest),answers=effectiveAnswers(result.definition,latest.arguments.answers as any);
     draft={revision,answers,data:{answers,formRevision:latest.arguments.formRevision}};
     if(latest.task==='form_submit')draft.pendingSubmission=true;
@@ -119,12 +119,17 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
   // reflects it (form_get returns draft:null).
   const pending=formOps.find(op=>op.task==='form_submit'&&!['confirmed','error','conflict'].includes(op.state));
   merged={...merged,pendingSubmission:pending?structuredClone(pending.arguments):null};
-  await store.putRecord(key,merged);
+  if(!await store.putRecordAtMemoryEpoch(key,merged,memoryEpoch,{value:cached}))return currentForm(a);
   return merged;
  }
- async function reconcileRead(task:string,a:any,result:any,confirmedAtStart:Set<string>){
+ async function currentForm(a:any){
+  const fresh=await store.record(cacheKey('form_get',a));
+  if(fresh!==null){await active();return fresh;}
+  throw new AppError('CONFLICT','O formulário mudou. Abra-o novamente para conferir a resposta atual.',409);
+ }
+ async function reconcileRead(task:string,a:any,result:any,confirmedAtStart:Set<string>,memoryEpoch:number){
   if(task==='reader_records')return mergeReaderRecords(a,result,confirmedAtStart);
-  if(task==='form_get')return mergeFormGet(a,result,confirmedAtStart);
+  if(task==='form_get')return mergeFormGet(a,result,confirmedAtStart,memoryEpoch);
   return result;
  }
  async function reconcileConfirmed(op:QueuedOperation,receipt:Receipt,ops:QueuedOperation[]){
@@ -258,7 +263,15 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
    // first draft sync must not discard a form that was just opened online.
    if(task==='form_get')await sync();
    const confirmedAtStart=new Set((await store.operations()).filter(o=>o.state==='confirmed').map(o=>o.id));
-   const result=await remote(task,args),merged=await reconcileRead(task,args,result,confirmedAtStart);
+   const memoryEpochAtStart=task==='form_get'?await store.record('memory-epoch'):null;
+   const result=await remote(task,args);
+   // Revocation strips the old operation payloads, so they can no longer
+   // reconcile a delayed form response. Only a fresh cache in the new epoch
+   // may replace it; never write the superseded response back into storage.
+   if(task==='form_get'&&await store.record('memory-epoch')!==memoryEpochAtStart){
+    return currentForm(args);
+   }
+   const merged=await reconcileRead(task,args,result,confirmedAtStart,Number(memoryEpochAtStart));
    if(task!=='reader_records'&&task!=='form_get'&&!preparedReads.has(task))await store.putRecord(cacheKey(task,args),merged);
    await active();
    return merged;

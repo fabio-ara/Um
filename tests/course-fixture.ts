@@ -22,7 +22,7 @@ export async function courseFixture(owner:Identity,self=true,context?:{profileId
  const source=await sourceView(owner,sourceId),anchor={sourceId,sourceRevision:1,elementId:source.blocks[0].id,start:0,end:3,exact:'SQL',prefix:'',suffix:''};
  const courseId=(await call('course_create',{operationId:uuid(),profileId,...(context?{preparationId:context.preparationId}:{}),title:'Banco de Dados',metadata:{contest:context?.contest??'Concurso sintético',role:'Analista de Sistemas',discipline:'Banco de Dados',notice:'Edital sintético',noticeVersion:context?.noticeVersion??'1',sourceIds:[sourceId]}})).result.courseId;
  let knowledgeId=uuid();
- if(context){
+ if(context?.preparationId){
   const p=(await call('preparation_get',{preparationId:context.preparationId})).preparation;
   if(p.purpose==='contest'&&p.memory_planning_required){
    let head:any=null;try{head=await call('memory_plan_get',{preparationId:p.id});}catch(e){if((e as any).code!=='NOT_FOUND')throw e;}

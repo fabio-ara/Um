@@ -60,7 +60,7 @@ export interface OfflineStore {
     recover: (id: string) => Promise<Receipt | null>,
   ): Promise<void>;
   putRecord(id: string, value: unknown): Promise<void>;
-  putRecordAtMemoryEpoch(id: string, value: unknown, epoch: number): Promise<boolean>;
+  putRecordAtMemoryEpoch(id: string, value: unknown, epoch: number, expected?: {value:unknown}): Promise<boolean>;
   record(id: string): Promise<unknown | null>;
   clear(): Promise<void>;
   applyReset(epochs:DataEpochs): Promise<void>;
@@ -755,7 +755,7 @@ class OfflineStoreImpl implements OfflineStore {
 
   /** A response that began before revocation must not repopulate the cache.
    * Compare and write in the same transaction used by invalidation. */
-  putRecordAtMemoryEpoch = async (id:string,value:unknown,epoch:number):Promise<boolean> => {
+  putRecordAtMemoryEpoch = async (id:string,value:unknown,epoch:number,expected?:{value:unknown}):Promise<boolean> => {
     this.assertOpen();
     if(!isNonEmptyString(id))fail('INVALID_RECORD_ID','record id is required');
     let written=false;
@@ -765,7 +765,11 @@ class OfflineStoreImpl implements OfflineStore {
         const records=tx.objectStore('records'),read=records.get(this.recordKey('memory-epoch'));
         read.onsuccess=()=>{
           if(this.closed||read.result?.value!==epoch)return;
-          records.put({key:this.recordKey(id),id,value});written=true;
+          const write=()=>{records.put({key:this.recordKey(id),id,value});written=true;};
+          if(expected){
+            const current=records.get(this.recordKey(id));
+            current.onsuccess=()=>{if(JSON.stringify(current.result?.value??null)===JSON.stringify(expected.value))write();};
+          }else write();
         };
       });
     });

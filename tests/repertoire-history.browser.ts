@@ -13,7 +13,7 @@ test('UX-11: duzentos registros ficam consultáveis sem invadir a pergunta corre
   const code=(await call('study_code_create',{operationId:uuid(),profileId,courseIds:[],questionnaireIds:[],repertoireAccess:true})).code;
   await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
   await expect(page.locator('.study-areas')).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();
-  const visibleActions=()=>page.locator('.repertoire-view button:visible').evaluateAll(es=>es.map(e=>e.getAttribute('aria-label')||e.textContent));
+  const visibleActions=()=>page.locator('.concrete-repertoire button:visible').evaluateAll(es=>es.map(e=>e.getAttribute('aria-label')||e.textContent));
   await expect(page.locator('.guided-themes')).toBeVisible();const before=await visibleActions();
   // Local fixture of retained records; this is not a public student submission.
   await ctx.admin.query(`insert into um.memory_items(profile_id,question_key,kind,semantic_state,value,private_only,provenance)
@@ -23,7 +23,7 @@ test('UX-11: duzentos registros ficam consultáveis sem invadir a pergunta corre
   await expect(page.locator('.guided-themes')).toBeVisible();expect(await visibleActions()).toEqual(before);
   await expect(page.locator('.repertoire-view article')).toHaveCount(0);
   await expect(page.getByText('Registro sintético conservado 199',{exact:true})).toHaveCount(0);
-  expect(await page.locator('.repertoire-view').ariaSnapshot()).not.toContain('Registro sintético conservado');
+  expect(await page.locator('.concrete-repertoire').ariaSnapshot()).not.toContain('Registro sintético conservado');
   await repertoireHistory(page);await page.getByLabel('Buscar em meus registros',{exact:true}).fill('Registro sintético conservado 199');
   await expect(page.getByText('Registro sintético conservado 199',{exact:true})).toBeVisible();
   const remove=page.getByRole('button',{name:'Excluir este registro e seus derivados',exact:true});await remove.click();
