@@ -105,7 +105,7 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
   if(latest&&!confirmedAtStart.has(latest.id)){
    if(latest.task==='form_submit'&&latest.state==='confirmed')merged={...result,draft:null};
    else {
-   let draft;
+   let draft:any;
    if(result?.definition){
     const revision=revisionOf(latest),answers=effectiveAnswers(result.definition,latest.arguments.answers as any);
     draft={revision,answers,data:{answers,formRevision:latest.arguments.formRevision}};
