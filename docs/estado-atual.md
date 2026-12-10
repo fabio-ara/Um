@@ -1,6 +1,13 @@
 # Estado atual
 
-**10 de dezembro de 2026 — candidata Um 0.9.2 em validação.** A lista salva, o cadastro e a leitura do relato agora têm telas distintas. O relatório da [correção do repertório](repertorio-legivel-0.9.2.md) registra as provas e os gates pendentes. A versão publicada permanece identificada abaixo até concluir a promoção.
+**10 de dezembro de 2026 — Um 0.9.2 publicado na web, no backend/MCP e no Android.** A lista salva, o cadastro e a leitura do relato têm telas distintas. Abra **Conta → Meu repertório → tema → nome**, leia **O que você contou** e escolha **Editar / Acrescentar**. Respostas antigas continuam acessíveis; não houve reset.
+
+Artefatos: `088bdf84964e4d2ca2997db31054e56076e89e70`; backend `um-api` v26; APK código 24, mesma assinatura anterior. [CI](https://github.com/fabio-ara/Um/actions/runs/48548492820) e [Pages](https://github.com/fabio-ara/Um/actions/runs/48548994411) aprovados. Os bytes servidos e o APK público/instalado foram conferidos. Documentação posterior não altera a identidade distribuída.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.9.2](https://github.com/fabio-ara/Um/releases/tag/v0.9.2) · [Guia](repertorio-natural.md) · [Relatório, hashes e capturas](repertorio-legivel-0.9.2.md).
+
+Preservação: 1 perfil, 7 referências e 92 itens mantidos, com igualdade de hashes de domínio antes/depois. Uma associação segura reduz a apresentação real a 6 cartões sem apagar origens ou ampliar compartilhamento; zero ambiguidades reais. A restauração restrita conferiu 80 tabelas e 2.939 registros. Foram aprovados 260 testes de domínio/integração e 130 casos de navegador; um teste opcional dos 67 slides históricos não executou por fixture ausente. O MCP hospedado publicou e releu duas telas sintéticas de SQL usando somente o item autorizado. Não houve pesquisa humana de usabilidade/aprendizagem, dispositivo físico ou avaliação integral TalkBack.
+
 
 ## Histórico — repertório natural 0.9.1
 

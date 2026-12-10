@@ -1,0 +1,11 @@
+{
+  "result": "pass",
+  "version": "0.9.2",
+  "versionCode": 24,
+  "commit": "088bdf84964e4d2ca2997db31054e56076e89e70",
+  "url": "https://github.com/fabio-ara/Um/releases/download/v0.9.2/Um-0.9.2.apk",
+  "downloadAuthentication": false,
+  "bytes": 4143493,
+  "sha256": "278dc16025f8ec317d5acceac947645186b42645b9e559c713b3b6debc0bc577",
+  "sameAsInstalledApk": true
+}

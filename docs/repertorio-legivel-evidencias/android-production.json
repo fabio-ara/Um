@@ -1,0 +1,27 @@
+{
+  "result": "pass",
+  "environment": "Release assinado de produção, obtido pelo GitHub API, Android 15/API35 emulador",
+  "artifact": {
+    "identity": {
+      "product": "Um",
+      "package": "com.fabioara.um",
+      "head": "088bdf84964e4d2ca2997db31054e56076e89e70",
+      "dirty": false,
+      "kind": "release",
+      "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+    },
+    "apk_sha256": "278dc16025f8ec317d5acceac947645186b42645b9e559c713b3b6debc0bc577",
+    "bytes": 4143493,
+    "certificate_sha256": "c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e"
+  },
+  "originalPrivateItemRevision": 2,
+  "canonicalTextMatchesNativeEdit": true,
+  "privateOnly": true,
+  "authorizedContextItems": 1,
+  "privateEditAbsentFromMcp": true,
+  "updateInstalledWithoutClearingAppData": true,
+  "keyboardVisibleDuringEdit": true,
+  "limits": [
+    "Sem dispositivo físico, avaliação humana ou teste integral TalkBack"
+  ]
+}

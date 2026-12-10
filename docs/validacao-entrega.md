@@ -4,7 +4,7 @@
 
 ## Correção da leitura do repertório — 0.9.2
 
-O [relatório corrente](repertorio-legivel-0.9.2.md) distingue provas locais, restauração restrita, UI servida, cliente hospedado e APK assinado. O recorte focal executa os testes abaixo; a regressão completa e os gates de publicação continuam obrigatórios.
+O [relatório corrente](repertorio-legivel-0.9.2.md) distingue provas locais, restauração restrita, UI servida, cliente hospedado e APK assinado. O recorte focal executa os testes abaixo; a regressão e os gates concluídos estão discriminados no relatório: 260 testes de domínio/integração, 130 casos de navegador, CI exato, preservação real, MCP hospedado e APK público instalado. A fixture opcional dos 67 slides históricos está ausente e não foi contada como aprovação.
 
 ```sh
 node --env-file=.env --import tsx --test tests/repertoire-presentation.test.ts tests/repertoire-reading.integration.test.ts

@@ -1,0 +1,12 @@
+{
+  "result": "pass",
+  "transport": "Autoria pelo MCP HTTP hospedado com OAuth/PKCE",
+  "screens": 2,
+  "activities": 1,
+  "publicationRevision": 1,
+  "authorizedContextItems": 1,
+  "privateAssociatedStoryAbsent": true,
+  "academicReview": "Raiz releu conteúdo persistido, consulta, enunciado e quatro retornos; filtragem distinta de projeção e ordenação, fonte PostgreSQL 19 §2.5 conferida; recorte focal sintético, sem alegação de cobertura de edital ou aprendizagem.",
+  "sourceURL": "https://www.postgresql.org/docs/19/tutorial-select.html",
+  "packageSHA256": "6d387133341930e3173e8f997350665b8d9c877685a4fc2f38a9c128fdf86c14"
+}

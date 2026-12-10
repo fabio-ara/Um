@@ -1,0 +1,11 @@
+{
+  "result": "pass",
+  "syntheticAuthAccountsRemoved": 1,
+  "syntheticProfilesRemoved": 1,
+  "syntheticCoursesRemoved": 1,
+  "syntheticSourcesRemoved": 1,
+  "pendingFiles": 0,
+  "realHolderTouched": false,
+  "oauthClientRemoval": "One exact owned synthetic client removed; SQL returned 1",
+  "localVisualFixtureRemoved": true
+}

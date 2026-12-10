@@ -1,0 +1,9 @@
+{
+  "result": "pass",
+  "candidate": "088bdf84964e4d2ca2997db31054e56076e89e70",
+  "functionVersion": 26,
+  "status": "ACTIVE",
+  "ezbrSHA256": "86b5166cc27613afec45947d5e087fcc352988940a0fd259a25205144eebfd23",
+  "filesCompared": 74,
+  "allRetrievedBytesMatchCandidate": true
+}

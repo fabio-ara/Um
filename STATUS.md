@@ -1,5 +1,15 @@
 # Status da entrega do Um
 
+**10 de dezembro de 2026 — Um 0.9.2 publicado na web, no backend/MCP e no Android.** A lista salva, o cadastro e a leitura do relato têm telas distintas. Abra **Conta → Meu repertório → tema → nome**, leia **O que você contou** e escolha **Editar / Acrescentar**. Respostas antigas continuam acessíveis; não houve reset.
+
+Artefatos: `088bdf84964e4d2ca2997db31054e56076e89e70`; backend `um-api` v26; APK código 24, mesma assinatura anterior. [CI](https://github.com/fabio-ara/Um/actions/runs/48548492820) e [Pages](https://github.com/fabio-ara/Um/actions/runs/48548994411) aprovados. Os bytes servidos e o APK público/instalado foram conferidos. Documentação posterior não altera a identidade distribuída.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.9.2](https://github.com/fabio-ara/Um/releases/tag/v0.9.2) · [Guia](docs/repertorio-natural.md) · [Relatório, hashes e capturas](docs/repertorio-legivel-0.9.2.md).
+
+Preservação: 1 perfil, 7 referências e 92 itens mantidos, com igualdade de hashes de domínio antes/depois. Uma associação segura reduz a apresentação real a 6 cartões sem apagar origens ou ampliar compartilhamento; zero ambiguidades reais. A restauração restrita conferiu 80 tabelas e 2.939 registros. Foram aprovados 260 testes de domínio/integração e 130 casos de navegador; um teste opcional dos 67 slides históricos não executou por fixture ausente. O MCP hospedado publicou e releu duas telas sintéticas de SQL usando somente o item autorizado. Não houve pesquisa humana de usabilidade/aprendizagem, dispositivo físico ou avaliação integral TalkBack.
+
+## Histórico — repertório concreto 0.8.1
+
 **7 de dezembro de 2026 — Um 0.8.1 publicado na web e no Android; backend compatível 0.8.0.** O repertório agora permite listar várias referências e aprofundar somente as desejadas, com detalhes opcionais na mesma tela e **Continuar** disponível também sem alteração. Dez temas abrangem 33 coleções. Respostas e rascunhos antigos permanecem consultáveis; não houve reset.
 
 Web e APK usam `5923f87385cd7accbfe29d0b5d8c703e56da866e`; o backend compatível permanece em `dd92f1d78850b4e7da6f0f4ad6ba797823ec6aa0`. O backend é `um-api` v22; o APK assinado tem código 21. A atualização da web e a instalação sobre o Android anterior preservaram sessão e rascunho. [CI 47914926496](https://github.com/fabio-ara/Um/actions/runs/47914926496) e [Pages 47915710827](https://github.com/fabio-ara/Um/actions/runs/47915710827) concluídos.

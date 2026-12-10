@@ -1,0 +1,15 @@
+{
+  "result": "pass",
+  "environment": "APK release assinado QA, Android 15 API35 emulador, backend local HTTPS",
+  "canonicalLegacyItems": 1,
+  "canonicalRevision": 3,
+  "privateOnly": true,
+  "grants": 0,
+  "editOnline": true,
+  "editOfflineForceStopResumeReconnect": true,
+  "fontScaleRestored": true,
+  "limits": [
+    "QA não é produção",
+    "Sem dispositivo físico ou avaliação humana"
+  ]
+}

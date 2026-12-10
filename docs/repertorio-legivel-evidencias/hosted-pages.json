@@ -1,0 +1,89 @@
+{
+  "result": "pass",
+  "url": "https://fabio-ara.github.io/Um/",
+  "identity": {
+    "product": "Um",
+    "head": "088bdf84964e4d2ca2997db31054e56076e89e70",
+    "dirty": false,
+    "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+  },
+  "filesCompared": 15,
+  "files": [
+    {
+      "name": "art/socrates-david.jpg",
+      "sha256": "eaff5a04103361fed9fba6f10ea7bed80ccdc595d664b6997c6bd32f0eee06a6",
+      "bytes": 1793830
+    },
+    {
+      "name": "art/socrates-david-small.jpg",
+      "sha256": "7d8d840424e3747c14b203b67192fff726c897bb05cf9d3f7fa227e1ee4510de",
+      "bytes": 71388
+    },
+    {
+      "name": "map/land.geojson",
+      "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+      "bytes": 138160
+    },
+    {
+      "name": "index.html",
+      "sha256": "c52717a65a82c14b938388c0915ab4093cfc8ca8e786693cf8cfe568e9c198c7",
+      "bytes": 805
+    },
+    {
+      "name": "assets/preload-helper-CwVMJg4p.js",
+      "sha256": "798e29f30c0a381514c46b20c50f53fb3517bd03acf7f7e1fdbea682c0bb8865",
+      "bytes": 1522
+    },
+    {
+      "name": "assets/errors-DIAaeJ5-.js",
+      "sha256": "72359a2fd93aea84397f3063cfbf32d7e4e846c58dcc3d8862a9284de83f5c88",
+      "bytes": 22586
+    },
+    {
+      "name": "assets/main-snf7zeM9.js",
+      "sha256": "ee189ea0d2c47ee6d75c547aee8a8b25232a302e90d6f118fdddfb34b5d7d06b",
+      "bytes": 965159
+    },
+    {
+      "name": "assets/reader-view-1qRjUxW2.js",
+      "sha256": "bfe3ee7016cfc7d2d9e9bd83b074d42db3e5950df2964323c53be9368c4d7277",
+      "bytes": 68711
+    },
+    {
+      "name": "assets/preload-helper-BG_U9wLM.css",
+      "sha256": "aa56c7cc6258ea3d8e3c01b2a303c0b99962ad0c9edff10c05919ffd35baaf4e",
+      "bytes": 12499
+    },
+    {
+      "name": "assets/index-BWln56Wf.js",
+      "sha256": "0e17ea47de37e74766b5a2817f50001020e21968cd6413757f2c296c7df53d10",
+      "bytes": 1540
+    },
+    {
+      "name": "assets/main-hJm0wdy7.css",
+      "sha256": "ef951a0f8c6677e7b2b40361799cd5e3cbad6d07654514f9d0ee781532f8bb4c",
+      "bytes": 27353
+    },
+    {
+      "name": "assets/reader-view-CMrs8V-e.css",
+      "sha256": "6b4a4165723f026aee11c2b8c1a8ca312afca292aabb17042867ca2c29f4651f",
+      "bytes": 8713
+    },
+    {
+      "name": "sw.js",
+      "sha256": "8af2f5286e664326bad41f352d49b128b102526b394e169b3a64d669086fc51c",
+      "bytes": 1767
+    },
+    {
+      "name": "build-identity.json",
+      "sha256": "e4f3a89c5cd3f2334607d73ce0d70a7460e56ca497f0daf2b9a977d31ce16252",
+      "bytes": 173
+    },
+    {
+      "name": "styles-tokens.css",
+      "sha256": "fcbb9b0c6c3e46090fc7940e77e3bf519736b240f73dba40edec2571cefd35d7",
+      "bytes": 8955
+    }
+  ],
+  "method": "Downloaded exact GitHub Pages Actions artifact through API; compared every served file byte hash over HTTPS"
+}
