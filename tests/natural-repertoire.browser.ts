@@ -17,6 +17,20 @@ async function fixture(page:Page){
 }
 async function next(page:Page){await page.getByRole('button',{name:'Continuar',exact:true}).click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');}
 async function names(page:Page,labels:string[]){for(let i=0;i<labels.length;i++){if(i)await page.getByRole('button',{name:'Adicionar outra linha',exact:true}).click();await page.locator('[data-row]').nth(i).fill(labels[i]);}await next(page);}
+
+test('natural: contexto na lista, aplicação explícita e fila offline conservam as linhas',async({page,context})=>{
+ const f=await fixture(page);
+ try{
+  await page.locator('[data-theme="cozinha"]').click();
+  for(const [i,label] of ['Prato A','Prato B','Prato C'].entries()){if(i)await page.getByRole('button',{name:'Adicionar outra linha',exact:true}).click();await page.locator('[data-row]').nth(i).fill(label);}
+  await page.getByRole('button',{name:'Contexto (opcional)',exact:true}).first().click();await page.locator('[data-natural-editor="comida.facet.culinarias"] summary').click();await page.locator('[data-natural-rows="comida.facet.culinarias"]').getByRole('button',{name:'Adicionar linha',exact:true}).click();await page.locator('[data-column="text"]').fill('Caseira');
+  await page.locator('[data-context-target]').first().check();await page.getByRole('button',{name:'Aplicar contexto às linhas selecionadas',exact:true}).click();
+  await page.getByRole('button',{name:'Contexto (opcional)',exact:true}).nth(1).click();await page.locator('[data-natural-rows="comida.facet.culinarias"]').getByRole('button',{name:'Adicionar linha',exact:true}).click();await page.locator('[data-column="text"]').last().fill('Outra tradição declarada');await page.setViewportSize({width:320,height:850});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:'.local/natural-browser/inline-context.png',fullPage:true});
+  await page.getByRole('button',{name:'Adicionar outra linha',exact:true}).click();await page.locator('[data-row]').last().fill('Prato D');await context.setOffline(true);await next(page);await context.setOffline(false);
+  await expect.poll(async()=>(await f.refs()).length,{timeout:30000}).toBe(4);await expect.poll(async()=>(await f.ctx.admin.query("select count(*)::int n from um.memory_items where profile_id=$1 and provenance->>'fieldId'='comida.facet.culinarias' and guided_active",[f.profileId])).rows[0].n,{timeout:30000}).toBe(3);
+  await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByRole('button',{name:'Meu repertório e privacidade',exact:true}).click();await expect(page.locator('.concrete-list')).toContainText('Culinárias e modos de cozinhar: Caseira');await page.getByRole('button',{name:'Abrir referência 2: Prato B',exact:true}).click();await expect(page.locator('[data-column="text"]').first()).toHaveValue('Caseira');await expect(page.locator('[data-column="text"]').last()).toHaveValue('Outra tradição declarada');
+ }finally{await context.setOffline(false);await f.ctx.close();}
+});
 test('natural: três comidas e músicas, nome basta, contexto, vínculos e refluxo',async({page})=>{
  const f=await fixture(page);await mkdir('.local/natural-browser',{recursive:true});
  try{
@@ -30,6 +44,16 @@ test('natural: três comidas e músicas, nome basta, contexto, vínculos e reflu
   await next(page);await next(page);await page.locator('[data-theme="musica"]').click();await names(page,['Faixa sintética A','Faixa sintética B','Faixa sintética C']);expect(await f.refs()).toHaveLength(6);
   await page.getByRole('button',{name:'Abrir referência 1: Faixa sintética A',exact:true}).click();await page.locator('[data-natural-editor="musica.facet.creditos"] summary').click();const credits=page.locator('[data-natural-rows="musica.facet.creditos"]');await credits.getByRole('button',{name:'Adicionar linha',exact:true}).click();await credits.locator('[data-column="text"]').fill('Artista sintético');await credits.locator('select').selectOption('performer');await next(page);
   await page.getByRole('button',{name:'Abrir referência 1: Faixa sintética A',exact:true}).click();await expect(credits.locator('[data-column="text"]')).toHaveValue('Artista sintético');await expect(credits.locator('select')).toHaveValue('performer');await page.screenshot({path:'.local/natural-browser/music-mobile.png',fullPage:true});
+ }finally{await f.ctx.close();}
+});
+
+test('natural: conflito de contexto na lista compara as versões antes de uma nova intenção',async({page})=>{
+ const f=await fixture(page);
+ try{
+  await page.locator('[data-theme="cozinha"]').click();await names(page,['Prato concorrente']);const reference=(await f.refs())[0];await page.getByRole('button',{name:'Contexto (opcional)',exact:true}).first().click();await page.locator('[data-natural-editor="comida.facet.culinarias"] summary').click();await page.locator('[data-natural-rows="comida.facet.culinarias"]').getByRole('button',{name:'Adicionar linha',exact:true}).click();await page.locator('[data-column="text"]').fill('Meu contexto');
+  await f.call('natural_details_save',{operationId:uuid(),profileId:f.profileId,referenceId:reference.id,expectedEpoch:(await f.call('memory_epoch_get',{profileId:f.profileId})).epoch,expectedRevision:reference.reference_revision,bankId:naturalBank.bank_id,bankVersion:1,collectionId:'cozinha.comida',details:{selected:[],fields:{'comida.facet.culinarias':[{id:uuid(),text:'Contexto de outra sessão'}]},common:{}},privateFields:[]});
+  await next(page);await expect(page.locator('aside.notice')).toContainText('Contexto de outra sessão');await expect(page.locator('aside.notice')).toContainText('Meu contexto');const current=await f.call('natural_reference_get',{profileId:f.profileId,referenceId:reference.id});expect(current.details.fields['comida.facet.culinarias'][0].text).toBe('Contexto de outra sessão');
+  await page.getByRole('button',{name:'Conferi a lista; usar meu rascunho',exact:true}).click();await next(page);expect((await f.call('natural_reference_get',{profileId:f.profileId,referenceId:reference.id})).details.fields['comida.facet.culinarias'][0].text).toBe('Meu contexto');
  }finally{await f.ctx.close();}
 });
 test('natural: fila offline, rascunho e recibo preservam identidade ao reconectar',async({page,context})=>{
