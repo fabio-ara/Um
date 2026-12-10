@@ -1,6 +1,6 @@
 # Meu repertório
 
-Guia do percurso simples em preparação para a versão 0.9.3. A versão distribuída e suas verificações constam em [Estado atual](estado-atual.md).
+Guia do percurso simples da versão 0.9.3. A versão distribuída e suas verificações constam em [Estado atual](estado-atual.md).
 
 Abra **Conta → Meu repertório**. Escolha um tema para encontrar os itens que já guardou. Um nome basta; você pode acrescentar uma lembrança quando desejar. Não há preenchimento mínimo nem chamada de IA entre perguntas.
 

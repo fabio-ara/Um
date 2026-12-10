@@ -1,0 +1,19 @@
+{
+  "declared": 135,
+  "passed": 134,
+  "optionalUnavailable": [
+    {
+      "file": "contest-demo.browser.ts",
+      "title": "pilotos v3: leitura das 67 telas, dois perfis, retomada, fontes e geometria real"
+    }
+  ],
+  "logs": [
+    "simple-all-browser-stable.log",
+    "simple-form-focal.log",
+    "simple-browser-remaining.log",
+    "simple-transport-focal.log",
+    "simple-transport-final.log"
+  ],
+  "unresolvedProductFailures": 0,
+  "humanTestPerformed": false
+}

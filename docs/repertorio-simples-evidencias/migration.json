@@ -1,0 +1,12 @@
+{
+  "result": "pass",
+  "commit": "2a1a63e25c9cbf273844899823ccc8a0405cbe84",
+  "files": {
+    "20261210134706_repertoire_canonical_entries.sql": "f6b9653eedf0c9821821b10cf4549e900f866b104a8ab9a106298cbd336fe0c5",
+    "20261210145400_repertoire_ledger_compatibility.sql": "cc5f17852b6773d6e6a097e2f9551875c23091626b55a9ca56c9e013ba083a26"
+  },
+  "allOriginalRowsCheckedInsideTransaction": true,
+  "fullMappingChecked": true,
+  "idempotent": "Same versions and exact statements hashes verified before no-op",
+  "resetExecuted": false
+}

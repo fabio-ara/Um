@@ -1,0 +1,23 @@
+{
+  "result": "pass",
+  "version": "0.9.3",
+  "versionCode": 25,
+  "device": "Owned Android 15/API35 emulator, not physical device",
+  "previousRelease": "0.9.2/code24",
+  "sessionSurvivedUpdate": true,
+  "oldUnsentDraftPreserved": true,
+  "threeNaturalFields": true,
+  "savedOnce": true,
+  "reopened": true,
+  "editedContext": true,
+  "originalStoryPreserved": true,
+  "serverUniqueItem": true,
+  "method": "Native UI via adb, verified with hosted API for exact synthetic account",
+  "screens": [
+    "production-old-draft.png",
+    "production-new-three-fields.png",
+    "production-read.png",
+    "production-edited.png"
+  ],
+  "humanParticipant": false
+}

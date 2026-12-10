@@ -1,10 +1,10 @@
 # Documentação do Um
 
-Este índice reúne os guias do **Um 0.9.2**. O [repertório natural](repertorio-natural.md) abre pela lista salva, separa o cadastro e permite ler antes de editar. Consulte a revisão distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](repertorio-legivel-0.9.2.md). Os relatórios datados anteriores permanecem como histórico.
+Este índice reúne os guias do **Um 0.9.3**. O [repertório natural](repertorio-natural.md) abre por temas e lista; um nome basta, contexto e lembrança são opcionais. Consulte a revisão distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](repertorio-simples-0.9.3.md). O aceite obrigatório de compreensão humana permanece pendente. Os relatórios anteriores permanecem como histórico.
 
 O [banco legível](banco-repertorio-concreto.md) apresenta os dez temas e as 33 coleções. O [contrato](repertorio-concreto-contrato.md) explica persistência e autorização. Os temas do repertório não ativam novas áreas de ensino: Concursos permanece como a única área ativa.
 
-**Repertório e memória.** Dez temas e entrada livre, nomes suficientes para começar e leitura antes da edição. O [contrato do repertório](repertorio-natural-contrato.md) conserva origens e permissões; o [plano de memória](plano-memoria-contrato.md) persiste matriz, alvos e associações antes das telas, com paginação. A [matriz de 63 casos de 0.9.1](repertorio-natural-aceite.md) permanece como histórico técnico; a correção da experiência observada está no [relatório 0.9.2](repertorio-legivel-0.9.2.md).
+**Repertório e memória.** Temas com entrada livre, formulário único e leitura dos relatos preservados. O [contrato do repertório](repertorio-natural-contrato.md) descreve a identidade física, as origens e as permissões; o [plano de memória](plano-memoria-contrato.md) persiste matriz, alvos e associações antes das telas, com paginação. A [matriz de 63 casos de 0.9.1](repertorio-natural-aceite.md) permanece como histórico técnico; a correção da experiência observada está no [relatório 0.9.3](repertorio-simples-0.9.3.md).
 
 ## Para começar
 

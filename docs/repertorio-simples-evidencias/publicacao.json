@@ -1,0 +1,17 @@
+{
+  "version": "0.9.3",
+  "versionCode": 25,
+  "commit": "2a1a63e25c9cbf273844899823ccc8a0405cbe84",
+  "edgeVersion": 27,
+  "web": "https://fabio-ara.github.io/Um/",
+  "mcp": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api/mcp",
+  "release": "https://github.com/fabio-ara/Um/releases/tag/v0.9.3",
+  "ci": "https://github.com/fabio-ara/Um/actions/runs/48579541276",
+  "pages": "https://github.com/fabio-ara/Um/actions/runs/48581532928",
+  "pr": "https://github.com/fabio-ara/Um/pull/39",
+  "apkSHA256": "f66b84a3298463a38aa0b899c0c02ef46d7225edf720b999498d7584009cb8de",
+  "verified": true,
+  "humanAcceptance": "mandatory pending; no participant",
+  "scope": "Technical publication verified; not full mandatory acceptance",
+  "at": "2026-12-10T15:38:01.726261+00:00"
+}

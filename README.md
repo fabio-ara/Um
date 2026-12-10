@@ -6,9 +6,9 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Um 0.9.2 publicado na web, no backend e no Android em 10/12/2026.** Em **Conta → Meu repertório**, abra um nome salvo para ler **O que você contou**; **Editar / Acrescentar** altera somente a parte escolhida. **Adicionar** tem uma tela própria para vários nomes. Respostas antigas, privacidade, autorizações e prompts personalizados foram preservados; não houve reset. O escopo ativo permanece Concursos.
+**Um 0.9.3 publicado na web, no backend e no Android em 10/12/2026.** Em **Conta → Meu repertório**, escolha o tema e use **Adicionar**. Um nome basta; contexto e lembrança são opcionais. Comida tem três campos e um Salvar. A ficha reúne os relatos; Editar e Acrescentar lembrança conservam o conteúdo anterior. A organização física mudou sem reset ou ampliação de autorizações.
 
-[Guia do repertório](docs/repertorio-natural.md) · [Plano de memória](docs/plano-memoria-contrato.md) · [Resultados e limites](docs/repertorio-legivel-0.9.2.md) · [APK 0.9.2](https://github.com/fabio-ara/Um/releases/tag/v0.9.2). Consulte [Estado atual](docs/estado-atual.md) para a identidade distribuída. Os relatórios anteriores permanecem como histórico.
+[Guia](docs/repertorio-natural.md) · [Resultados, provas e limites](docs/repertorio-simples-0.9.3.md) · [APK 0.9.3](https://github.com/fabio-ara/Um/releases/tag/v0.9.3). **O aceite obrigatório de compreensão com uma pessoa permanece pendente.**
 
 ## Como o Um procura ensinar
 
@@ -54,9 +54,9 @@ O [guia de preparação](docs/preparar-cursos.md) acompanha a produção, a revi
 
 ## O que está disponível
 
-A web publica a versão **0.9.2**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
+A web publica a versão **0.9.3**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
 
-O APK público 0.9.2 foi instalado por atualização, com a assinatura existente, no emulador Android 15. A consolidação inclui recuperação offline, questionários retomáveis, exportação das discursivas e posições de estudo conjunto calibradas com o banco. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
+O APK público 0.9.3 foi instalado por atualização, com a assinatura existente, no emulador Android 15. A consolidação inclui recuperação offline, questionários retomáveis, exportação das discursivas e posições de estudo conjunto calibradas com o banco. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
 
 O [estado atual](docs/estado-atual.md) identifica a versão web publicada, o backend, o APK público, as condições de uso e os limites. A documentação não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
 

@@ -1,8 +1,8 @@
 # Manual do Um
 
-Este guia descreve o **Um 0.9.2**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve o **Um 0.9.3**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
-O percurso simples do repertório está em preparação para a versão 0.9.3. Abra **Conta → Meu repertório → tema**, use **Adicionar** para guardar um item e toque no nome para ler **O que você contou**. **Editar** salva o formulário completo; **Acrescentar lembrança** preserva os relatos anteriores. **Privacidade** e **Histórico** ficam em **Mais opções**. Consulte o [guia](repertorio-natural.md) e [Estado atual](estado-atual.md) para a versão efetivamente publicada. Não é necessário refazer suas respostas.
+O repertório começa pela lista dos itens salvos. Abra **Conta → Meu repertório → tema**, use **Adicionar** para guardar um item e toque no nome para ler **O que você contou**. **Editar** salva o formulário completo; **Acrescentar lembrança** preserva os relatos anteriores. **Privacidade** e **Histórico** ficam em **Mais opções**. Consulte o [guia](repertorio-natural.md) e [Estado atual](estado-atual.md) para a versão efetivamente publicada. Não é necessário refazer suas respostas.
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 

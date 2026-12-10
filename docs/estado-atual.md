@@ -1,5 +1,15 @@
 # Estado atual
 
+**10 de dezembro de 2026 — Um 0.9.3 publicado na web, no backend/MCP e no Android.** O repertório abre por temas e lista; o cadastro guarda um item com contexto opcional e um relato livre. Comida tem três campos e um Salvar. A consolidação física preserva relatos, versões e autorizações, sem reset.
+
+Artefatos: `2a1a63e25c9cbf273844899823ccc8a0405cbe84`; backend v27; APK código 25, assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/48579541276) e [Pages](https://github.com/fabio-ara/Um/actions/runs/48581532928) aprovados; bytes servidos e APK instalado conferidos.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.9.3](https://github.com/fabio-ara/Um/releases/tag/v0.9.3) · [Guia](repertorio-natural.md) · [Relatório e provas](repertorio-simples-0.9.3.md).
+
+264 testes de domínio/integração e 134 casos de navegador aprovados; um caso histórico opcional sem fixture. **Aceite de compreensão humana obrigatório pendente**: nenhuma pessoa participou. Sem aparelho físico ou avaliação integral de leitor de tela. Os limites não são substituídos pelos testes técnicos.
+
+## Histórico — repertório legível 0.9.2
+
 **10 de dezembro de 2026 — Um 0.9.2 publicado na web, no backend/MCP e no Android.** A lista salva, o cadastro e a leitura do relato têm telas distintas. Abra **Conta → Meu repertório → tema → nome**, leia **O que você contou** e escolha **Editar / Acrescentar**. Respostas antigas continuam acessíveis; não houve reset.
 
 Artefatos: `088bdf84964e4d2ca2997db31054e56076e89e70`; backend `um-api` v26; APK código 24, mesma assinatura anterior. [CI](https://github.com/fabio-ara/Um/actions/runs/48548492820) e [Pages](https://github.com/fabio-ara/Um/actions/runs/48548994411) aprovados. Os bytes servidos e o APK público/instalado foram conferidos. Documentação posterior não altera a identidade distribuída.
