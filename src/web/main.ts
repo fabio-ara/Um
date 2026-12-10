@@ -173,7 +173,9 @@ async function renderCourses(target:HTMLElement,profile:string){
 
 function returnHome(){history.replaceState(null,'',location.pathname+location.search);void show('home');}
 async function openForm(root:HTMLElement,formId:string){
- const accountId=session!.user.id,loaded=await api('form_get',{formId}),definition=loaded.definition;
+ // Discover the form's profile before using its scoped cache. The account
+ // store has no profile memory epoch and cannot safely cache personal answers.
+ const accountId=session!.user.id,loaded=await remote('form_get',{formId},accountId),definition=loaded.definition;
  const profile=await api('profile_get',{profileId:definition.profileId});
  if(profile.holderId!==accountId)throw Error('Esta preparação deve ser respondida pela conta titular do perfil. Entre na conta que recebeu o convite.');
  await requireAccount(accountId);if(!root.isConnected)return;
