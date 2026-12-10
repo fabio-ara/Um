@@ -1,6 +1,6 @@
 # Contrato do plano de memória e da autoria versionada
 
-> **Estado:** contrato de implementação em andamento, em 9 de dezembro de 2026. O plano está descrito a partir de `src/memory-plan-contract.ts` e `src/memory-plan.ts`; não há declaração de teste, migração, publicação ou eficácia pedagógica.
+> **Estado:** contrato implementado e publicado no Um 0.9.1, em 9 de dezembro de 2026. O [relatório](repertorio-natural-0.9.1.md) registra escala, autoria e retomada; não declara eficácia de aprendizagem humana.
 
 O plano de memória é um registro autoral do servidor. Ele não é um questionário para o estudante nem um painel obrigatório de revisão. Para preparações novas de concursos marcadas com `memory_planning_required`, a matriz, os objetivos, as fontes e o plano global precisam existir antes da redação das telas. Preparações e edições antigas conservam o contrato com que foram produzidas.
 
@@ -104,7 +104,7 @@ Para concurso em programação ou redes, a autoria pode combinar explicação de
 
 A carga de 1.000 alvos descrita no pacote é um ensaio sintético de engenharia para testar persistência, paginação, revisões, dependências, cobertura e retomada. Ela não estima quantos itens um edital real exige, não representa a memória de um estudante e não mede aprendizagem. A paginação de 100 itens é um limite de transporte, não a quantidade de estudo esperada.
 
-O fechamento deste contrato ainda precisa demonstrar, em execução própria, que a matriz foi salva antes da primeira tela, que os alvos e fontes podem ser recuperados em nova conversa, que a paginação chega ao fim sem perder registros e que a mudança de uma fonte factual alcança apenas os dependentes pertinentes. Esta página preserva esses critérios e não antecipa o resultado.
+Esses critérios foram exercitados por integração e autoria real: matriz antes das telas, recuperação em conversa nova, paginação de 1.000 alvos e revisão factual de dependentes. O [relatório de execução](repertorio-natural-0.9.1.md) distingue a prova hospedada dos ensaios sintéticos locais; a [matriz de casos](repertorio-natural-aceite.md) liga os comportamentos às evidências.
 
 ## Mudanças de escopo e prontidão
 

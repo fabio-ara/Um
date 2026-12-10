@@ -1,6 +1,6 @@
 # Contrato do repertório natural
 
-> **Estado do contrato:** implementação em andamento em 9 de dezembro de 2026, a partir do código público do checkout. Não é anúncio de versão publicada nem resultado de teste ou aceite. A apresentação 0.8.1 em [repertório concreto](repertorio-concreto-contrato.md) continua preservada como histórico.
+> **Estado do contrato:** implementado e publicado no Um 0.9.1, em 9 de dezembro de 2026. [Provas e limites](repertorio-natural-0.9.1.md). O contrato 0.8.1 em [repertório concreto](repertorio-concreto-contrato.md) permanece como histórico e caminho de compatibilidade.
 
 O contrato sucede a apresentação de 198 aspectos por uma ficha com um relato e pistas de reconhecimento. O identificador do banco é `UM-REPERTORIO-NATURAL-20261209`; o esquema declarado é `um-natural-repertoire-bank/1` e a versão do banco é `1`. O conteúdo está em `src/natural-bank-data.json`; `src/natural-bank.ts` valida e monta as fichas, e `src/natural-repertoire.ts` aplica a persistência.
 
