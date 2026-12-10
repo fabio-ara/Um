@@ -1,6 +1,6 @@
 # Manual do Um
 
-Este guia descreve o **Um 0.9.3**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve o **Um 0.9.4**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 O repertório começa pela lista dos itens salvos. Abra **Conta → Meu repertório → tema**, use **Adicionar** para guardar um item e toque no nome para ler **O que você contou**. **Editar** salva o formulário completo; **Acrescentar lembrança** preserva os relatos anteriores. **Privacidade** e **Histórico** ficam em **Mais opções**. Consulte o [guia](repertorio-natural.md) e [Estado atual](estado-atual.md) para a versão efetivamente publicada. Não é necessário refazer suas respostas.
 
@@ -42,7 +42,7 @@ O [guia de perfis e questionários](perfis-questionarios.md) explica como distin
 
 O repertório reúne dez temas e uma entrada livre. Guarde um item de cada vez, com um nome e somente o contexto que desejar. Uma comida pede nome do prato, culinária opcional e uma lembrança livre opcional. Música, livro, jogo, pessoa e os outros temas adaptam os campos essenciais. Não existe cota de nomes, palavras ou pontuação de perfil completo.
 
-Abra a ficha para ler os relatos antigos e novos. **Editar** reúne os campos pertinentes num único formulário; **Acrescentar lembrança** guarda outro relato sem substituir os anteriores. Ocasião, interpretação e significado podem permanecer na mesma narrativa. **Mais opções** contém privacidade e histórico. A organização interna conserva fontes e direitos por informação, sem exigir que o estudante administre vínculos entre registros.
+Abra a ficha para ler os relatos antigos e novos. **Editar** reúne os campos pertinentes num único formulário; **Acrescentar lembrança** guarda outro relato sem substituir os anteriores. Ocasião, interpretação e significado podem permanecer na mesma narrativa. **Mais opções** contém privacidade, histórico e, quando já informadas, preferências de estudo. As respostas antigas aparecem sob seus assuntos, como sabor, preparo, lembranças, pessoas e lugares, com campos nomeados pelo que você contou. Respostas gerais sobre o tema ficam em **Minha relação com este tema**, na lista, sem reaparecer em cada item. A organização interna conserva fontes e direitos por informação, sem exigir que o estudante administre vínculos entre registros.
 
 Antes de produzir telas de um curso novo, a autoria deve salvar no servidor uma matriz do conteúdo e um plano global de alvos, fontes, versões, apoios e recuperação. O estudante não preenche essa matriz. A preparação pode usar uma referência autorizada quando ela ensina uma relação; também pode usar explicação, contraste ou exercício autossuficiente quando o repertório não ajuda. A escolha é feita para a finalidade, a disciplina e o objetivo, e não por uma classificação fixa da pessoa.
 

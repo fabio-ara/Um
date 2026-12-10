@@ -1,6 +1,6 @@
 # Meu repertório
 
-Guia do percurso simples da versão 0.9.3. A versão distribuída e suas verificações constam em [Estado atual](estado-atual.md).
+Guia do percurso simples da versão 0.9.4. A versão distribuída e suas verificações constam em [Estado atual](estado-atual.md).
 
 Abra **Conta → Meu repertório**. Escolha um tema para encontrar os itens que já guardou. Um nome basta; você pode acrescentar uma lembrança quando desejar. Não há preenchimento mínimo nem chamada de IA entre perguntas.
 
@@ -18,9 +18,9 @@ Música permite informar artista ou banda e álbum ou versão; livro permite inf
 
 ## Ler, editar e acrescentar uma lembrança
 
-Abra o item. A ficha mostra o nome, o contexto e **O que você contou**. **Editar** reúne os campos pertinentes e os relatos já preenchidos num formulário. Altere o que desejar e toque em **Salvar**. Campos antigos com conteúdo continuam disponíveis; não é preciso recontar o episódio.
+Abra o item. A ficha mostra o nome, o contexto e **O que você contou**. **Editar** reúne os campos pertinentes e os relatos já preenchidos num formulário. Altere o que desejar e toque em **Salvar**. As respostas antigas aparecem em grupos como **O que conheço**, **Lembranças e significado**, **Pessoas e convivência** e **Lugares**. Os campos dizem a que se referem: por exemplo, **Sabor e textura**, **O que sei sobre o preparo** e **O que fizemos juntos**. Só aparecem os campos antigos que já têm conteúdo; o Um não abre outra lembrança vazia acima deles. Não é preciso recontar o episódio.
 
-**Acrescentar lembrança** abre um único campo livre e conserva os relatos anteriores. Uma lembrança pode reunir conteúdo, ocasião, interpretação e significado, sem classificá-los em várias perguntas. Textos iguais podem aparecer uma vez na leitura; suas fontes continuam no histórico.
+**Acrescentar lembrança** abre um único campo livre e conserva os relatos anteriores. Uma lembrança pode reunir conteúdo, ocasião, interpretação e significado, sem classificá-los em várias perguntas. Textos iguais sobre o mesmo campo podem aparecer uma vez na leitura; suas fontes continuam no histórico.
 
 **Voltar ao relato** ou **Voltar à lista** conserva a edição ainda não enviada como rascunho neste aparelho. Rascunhos de cadastros ficam em **Rascunhos neste aparelho**, na lista. Eles só são enviados quando você escolhe **Salvar**.
 
@@ -31,6 +31,10 @@ Abra o item. A ficha mostra o nome, o contexto e **O que você contou**. **Edita
 Quando a correspondência é inequívoca, uma declaração antiga sobre uma comida e o seu cadastro mais recente passam a pertencer ao mesmo item. O texto antigo permanece inteiro. Nomes parecidos e homônimos não são fundidos apenas por coincidência de nome.
 
 **Outros relatos salvos**, na tela dos temas, reúne respostas antigas que não identificam um item com segurança. Elas continuam legíveis e não aparecem como outro prato, música ou livro. No histórico, a opção de organizar permite reunir ou separar relatos por escolha sua. Isso não altera seus textos nem sua autorização de uso. **Recuperar rascunhos anteriores** dá acesso ao trabalho iniciado nos editores anteriores.
+
+Respostas gerais, como o contato com comida, ficam em **Minha relação com este tema**, na lista do tema. Abra a resposta para ler, editar ou ajustar sua privacidade. Excluir um prato não apaga essa resposta geral; ela pode ser excluída separadamente em **Privacidade → Excluir resposta**, mediante confirmação. A exclusão deliberada retira também seu histórico e os derivados controlados pelo Um.
+
+Se você já informou se gostaria de encontrar um item em exemplos, essa escolha fica em **Mais opções → Preferências de estudo**. Ela não concede autorização de envio. As perguntas de seleção do formulário anterior permanecem no histórico, sem virar novos relatos.
 
 ## Temas disponíveis
 

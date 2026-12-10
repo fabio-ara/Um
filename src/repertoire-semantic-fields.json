@@ -1,0 +1,5858 @@
+{
+  "coz_pratos.componentes": {
+    "key": "coz_pratos.componentes",
+    "label": "Sei quais são os componentes do prato.",
+    "section": "control",
+    "scope": "control",
+    "order": 0,
+    "version": 2
+  },
+  "coz_pratos.componentes.nomes": {
+    "key": "coz_pratos.componentes.nomes",
+    "label": "Ingredientes e componentes",
+    "section": "about",
+    "scope": "item",
+    "order": 1,
+    "version": 2
+  },
+  "coz_pratos.sabor": {
+    "key": "coz_pratos.sabor",
+    "label": "Lembro do sabor ou da textura.",
+    "section": "control",
+    "scope": "control",
+    "order": 2,
+    "version": 2
+  },
+  "coz_pratos.sabor.descricao": {
+    "key": "coz_pratos.sabor.descricao",
+    "label": "Sabor e textura",
+    "section": "about",
+    "scope": "item",
+    "order": 3,
+    "version": 2
+  },
+  "coz_pratos.preparo": {
+    "key": "coz_pratos.preparo",
+    "label": "Sei como é preparado ou já acompanhei o preparo.",
+    "section": "control",
+    "scope": "control",
+    "order": 4,
+    "version": 2
+  },
+  "coz_pratos.preparo.passos": {
+    "key": "coz_pratos.preparo.passos",
+    "label": "O que sei sobre o preparo",
+    "section": "about",
+    "scope": "item",
+    "order": 5,
+    "version": 2
+  },
+  "coz_pratos.preparo.ordem": {
+    "key": "coz_pratos.preparo.ordem",
+    "label": "O que precisa ser preparado primeiro",
+    "section": "about",
+    "scope": "item",
+    "order": 6,
+    "version": 2
+  },
+  "coz_pratos.lugares": {
+    "key": "coz_pratos.lugares",
+    "label": "Conheço lugares que servem esse prato.",
+    "section": "control",
+    "scope": "control",
+    "order": 7,
+    "version": 2
+  },
+  "coz_pratos.lugares.nomes": {
+    "key": "coz_pratos.lugares.nomes",
+    "label": "Lugares que servem o prato",
+    "section": "places",
+    "scope": "item",
+    "order": 8,
+    "version": 2
+  },
+  "coz_pratos.lugares.contexto": {
+    "key": "coz_pratos.lugares.contexto",
+    "label": "O que lembro desses lugares",
+    "section": "places",
+    "scope": "item",
+    "order": 9,
+    "version": 2
+  },
+  "coz_pratos.pessoas": {
+    "key": "coz_pratos.pessoas",
+    "label": "Lembro de pessoas com quem comi ou preparei esse prato.",
+    "section": "control",
+    "scope": "control",
+    "order": 10,
+    "version": 2
+  },
+  "coz_pratos.pessoas.nomes": {
+    "key": "coz_pratos.pessoas.nomes",
+    "label": "Pessoas que associo a esta comida",
+    "section": "connections",
+    "scope": "item",
+    "order": 11,
+    "version": 2
+  },
+  "coz_pratos.pessoas.ocasiao": {
+    "key": "coz_pratos.pessoas.ocasiao",
+    "label": "O que fizemos juntos",
+    "section": "connections",
+    "scope": "item",
+    "order": 12,
+    "version": 2
+  },
+  "coz_pratos.ocasiao": {
+    "key": "coz_pratos.ocasiao",
+    "label": "Lembro de uma ocasião ou fase da vida ligada a esse prato.",
+    "section": "control",
+    "scope": "control",
+    "order": 13,
+    "version": 2
+  },
+  "coz_pratos.ocasiao.relato": {
+    "key": "coz_pratos.ocasiao.relato",
+    "label": "Uma ocasião ou fase da vida",
+    "section": "experience",
+    "scope": "item",
+    "order": 14,
+    "version": 2
+  },
+  "coz_ingredientes.aparencia": {
+    "key": "coz_ingredientes.aparencia",
+    "label": "Reconheço a aparência, o sabor ou a textura.",
+    "section": "control",
+    "scope": "control",
+    "order": 15,
+    "version": 2
+  },
+  "coz_ingredientes.aparencia.descricao": {
+    "key": "coz_ingredientes.aparencia.descricao",
+    "label": "Aparência, sabor e textura",
+    "section": "about",
+    "scope": "item",
+    "order": 16,
+    "version": 2
+  },
+  "coz_ingredientes.pratos": {
+    "key": "coz_ingredientes.pratos",
+    "label": "Associo esse ingrediente a pratos que conheço.",
+    "section": "control",
+    "scope": "control",
+    "order": 17,
+    "version": 2
+  },
+  "coz_ingredientes.pratos.nomes": {
+    "key": "coz_ingredientes.pratos.nomes",
+    "label": "Pratos com o ingrediente",
+    "section": "about",
+    "scope": "item",
+    "order": 18,
+    "version": 2
+  },
+  "coz_ingredientes.uso": {
+    "key": "coz_ingredientes.uso",
+    "label": "Sei algum uso desse ingrediente.",
+    "section": "control",
+    "scope": "control",
+    "order": 19,
+    "version": 2
+  },
+  "coz_ingredientes.uso.uso": {
+    "key": "coz_ingredientes.uso.uso",
+    "label": "Uso do ingrediente",
+    "section": "about",
+    "scope": "item",
+    "order": 20,
+    "version": 2
+  },
+  "coz_ingredientes.mudanca": {
+    "key": "coz_ingredientes.mudanca",
+    "label": "Lembro de como ele muda durante algum preparo.",
+    "section": "control",
+    "scope": "control",
+    "order": 21,
+    "version": 2
+  },
+  "coz_ingredientes.mudanca.antes_depois": {
+    "key": "coz_ingredientes.mudanca.antes_depois",
+    "label": "Mudança durante o preparo",
+    "section": "about",
+    "scope": "item",
+    "order": 22,
+    "version": 2
+  },
+  "coz_ingredientes.mudanca.preparo": {
+    "key": "coz_ingredientes.mudanca.preparo",
+    "label": "Preparo em que muda",
+    "section": "about",
+    "scope": "item",
+    "order": 23,
+    "version": 2
+  },
+  "coz_ingredientes.escolha": {
+    "key": "coz_ingredientes.escolha",
+    "label": "Sei o que observo ao escolher esse alimento.",
+    "section": "control",
+    "scope": "control",
+    "order": 24,
+    "version": 2
+  },
+  "coz_ingredientes.escolha.criterios": {
+    "key": "coz_ingredientes.escolha.criterios",
+    "label": "Critérios de escolha do alimento",
+    "section": "about",
+    "scope": "item",
+    "order": 25,
+    "version": 2
+  },
+  "coz_ingredientes.lembranca": {
+    "key": "coz_ingredientes.lembranca",
+    "label": "Associo esse alimento a alguém, a um lugar ou a uma ocasião.",
+    "section": "control",
+    "scope": "control",
+    "order": 26,
+    "version": 2
+  },
+  "coz_ingredientes.lembranca.contexto": {
+    "key": "coz_ingredientes.lembranca.contexto",
+    "label": "Pessoa, lugar ou ocasião lembrada",
+    "section": "experience",
+    "scope": "item",
+    "order": 27,
+    "version": 2
+  },
+  "coz_preparos.etapas": {
+    "key": "coz_preparos.etapas",
+    "label": "Lembro de algumas etapas.",
+    "section": "control",
+    "scope": "control",
+    "order": 28,
+    "version": 2
+  },
+  "coz_preparos.etapas.passos": {
+    "key": "coz_preparos.etapas.passos",
+    "label": "Etapas do preparo em ordem",
+    "section": "about",
+    "scope": "item",
+    "order": 29,
+    "version": 2
+  },
+  "coz_preparos.espera": {
+    "key": "coz_preparos.espera",
+    "label": "Lembro de uma etapa que depende de outra.",
+    "section": "control",
+    "scope": "control",
+    "order": 30,
+    "version": 2
+  },
+  "coz_preparos.espera.dependencia": {
+    "key": "coz_preparos.espera.dependencia",
+    "label": "Dependência entre etapas",
+    "section": "about",
+    "scope": "item",
+    "order": 31,
+    "version": 2
+  },
+  "coz_preparos.utensilios": {
+    "key": "coz_preparos.utensilios",
+    "label": "Reconheço os utensílios usados.",
+    "section": "control",
+    "scope": "control",
+    "order": 32,
+    "version": 2
+  },
+  "coz_preparos.utensilios.nomes": {
+    "key": "coz_preparos.utensilios.nomes",
+    "label": "Utensílios do preparo",
+    "section": "about",
+    "scope": "item",
+    "order": 33,
+    "version": 2
+  },
+  "coz_preparos.utensilios.uso": {
+    "key": "coz_preparos.utensilios.uso",
+    "label": "Função dos utensílios",
+    "section": "about",
+    "scope": "item",
+    "order": 34,
+    "version": 2
+  },
+  "coz_preparos.ponto": {
+    "key": "coz_preparos.ponto",
+    "label": "Sei como reconheço que uma etapa chegou ao ponto.",
+    "section": "control",
+    "scope": "control",
+    "order": 35,
+    "version": 2
+  },
+  "coz_preparos.ponto.sinal": {
+    "key": "coz_preparos.ponto.sinal",
+    "label": "Sinais do ponto certo",
+    "section": "about",
+    "scope": "item",
+    "order": 36,
+    "version": 2
+  },
+  "coz_preparos.variacao": {
+    "key": "coz_preparos.variacao",
+    "label": "Conheço outro jeito de fazer.",
+    "section": "control",
+    "scope": "control",
+    "order": 37,
+    "version": 2
+  },
+  "coz_preparos.variacao.diferenca": {
+    "key": "coz_preparos.variacao.diferenca",
+    "label": "Variações do modo de preparo",
+    "section": "about",
+    "scope": "item",
+    "order": 38,
+    "version": 2
+  },
+  "coz_preparos.aprendi": {
+    "key": "coz_preparos.aprendi",
+    "label": "Lembro de onde ou com quem aprendi esse preparo.",
+    "section": "control",
+    "scope": "control",
+    "order": 39,
+    "version": 2
+  },
+  "coz_preparos.aprendi.origem": {
+    "key": "coz_preparos.aprendi.origem",
+    "label": "Origem da aprendizagem culinária",
+    "section": "experience",
+    "scope": "item",
+    "order": 40,
+    "version": 2
+  },
+  "coz_preparos.aprendi.lembranca": {
+    "key": "coz_preparos.aprendi.lembranca",
+    "label": "Lembrança da aprendizagem",
+    "section": "experience",
+    "scope": "item",
+    "order": 41,
+    "version": 2
+  },
+  "mus_faixas.som": {
+    "key": "mus_faixas.som",
+    "label": "Reconheço a melodia, o ritmo, a voz ou algum instrumento.",
+    "section": "control",
+    "scope": "control",
+    "order": 42,
+    "version": 2
+  },
+  "mus_faixas.som.detalhe": {
+    "key": "mus_faixas.som.detalhe",
+    "label": "Melodia, ritmo ou instrumentos",
+    "section": "about",
+    "scope": "item",
+    "order": 43,
+    "version": 2
+  },
+  "mus_faixas.letra": {
+    "key": "mus_faixas.letra",
+    "label": "Lembro de uma ideia ou passagem da letra.",
+    "section": "control",
+    "scope": "control",
+    "order": 44,
+    "version": 2
+  },
+  "mus_faixas.letra.ideia": {
+    "key": "mus_faixas.letra.ideia",
+    "label": "Ideia ou passagem da letra",
+    "section": "about",
+    "scope": "item",
+    "order": 45,
+    "version": 2
+  },
+  "mus_faixas.letra.sentido": {
+    "key": "mus_faixas.letra.sentido",
+    "label": "Sentido pessoal da letra",
+    "section": "experience",
+    "scope": "item",
+    "order": 46,
+    "version": 2
+  },
+  "mus_faixas.voz": {
+    "key": "mus_faixas.voz",
+    "label": "Lembro de quem fala ou de alguma personagem na letra.",
+    "section": "control",
+    "scope": "control",
+    "order": 47,
+    "version": 2
+  },
+  "mus_faixas.voz.nomes": {
+    "key": "mus_faixas.voz.nomes",
+    "label": "Vozes ou personagens da letra",
+    "section": "connections",
+    "scope": "item",
+    "order": 48,
+    "version": 2
+  },
+  "mus_faixas.voz.situacao": {
+    "key": "mus_faixas.voz.situacao",
+    "label": "Fala ou ação na letra",
+    "section": "connections",
+    "scope": "item",
+    "order": 49,
+    "version": 2
+  },
+  "mus_faixas.versoes": {
+    "key": "mus_faixas.versoes",
+    "label": "Lembro de quem canta ou toca, ou da versão que conheço.",
+    "section": "control",
+    "scope": "control",
+    "order": 50,
+    "version": 2
+  },
+  "mus_faixas.versoes.nomes": {
+    "key": "mus_faixas.versoes.nomes",
+    "label": "Intérpretes ou versões conhecidas",
+    "section": "connections",
+    "scope": "item",
+    "order": 51,
+    "version": 2
+  },
+  "mus_faixas.versoes.diferenca": {
+    "key": "mus_faixas.versoes.diferenca",
+    "label": "Diferenças entre versões",
+    "section": "about",
+    "scope": "item",
+    "order": 52,
+    "version": 2
+  },
+  "mus_faixas.escuta": {
+    "key": "mus_faixas.escuta",
+    "label": "Lembro de situações em que ouvi essa música.",
+    "section": "control",
+    "scope": "control",
+    "order": 53,
+    "version": 2
+  },
+  "mus_faixas.escuta.situacao": {
+    "key": "mus_faixas.escuta.situacao",
+    "label": "Situações de escuta",
+    "section": "experience",
+    "scope": "item",
+    "order": 54,
+    "version": 2
+  },
+  "mus_faixas.escuta.companhia": {
+    "key": "mus_faixas.escuta.companhia",
+    "label": "Pessoas associadas à escuta",
+    "section": "connections",
+    "scope": "item",
+    "order": 55,
+    "version": 2
+  },
+  "mus_faixas.trecho": {
+    "key": "mus_faixas.trecho",
+    "label": "Sei cantar, tocar ou acompanhar alguma parte.",
+    "section": "control",
+    "scope": "control",
+    "order": 56,
+    "version": 2
+  },
+  "mus_faixas.trecho.parte": {
+    "key": "mus_faixas.trecho.parte",
+    "label": "Parte cantada ou tocada",
+    "section": "experience",
+    "scope": "item",
+    "order": 57,
+    "version": 2
+  },
+  "mus_albuns.faixas": {
+    "key": "mus_albuns.faixas",
+    "label": "Lembro de músicas dessa gravação.",
+    "section": "control",
+    "scope": "control",
+    "order": 58,
+    "version": 2
+  },
+  "mus_albuns.faixas.nomes": {
+    "key": "mus_albuns.faixas.nomes",
+    "label": "Músicas da gravação",
+    "section": "about",
+    "scope": "item",
+    "order": 59,
+    "version": 2
+  },
+  "mus_albuns.ordem": {
+    "key": "mus_albuns.ordem",
+    "label": "Lembro da ordem de alguma parte do álbum.",
+    "section": "control",
+    "scope": "control",
+    "order": 60,
+    "version": 2
+  },
+  "mus_albuns.ordem.sequencia": {
+    "key": "mus_albuns.ordem.sequencia",
+    "label": "Sequência de faixas",
+    "section": "about",
+    "scope": "item",
+    "order": 61,
+    "version": 2
+  },
+  "mus_albuns.capa": {
+    "key": "mus_albuns.capa",
+    "label": "Reconheço a capa ou a apresentação.",
+    "section": "control",
+    "scope": "control",
+    "order": 62,
+    "version": 2
+  },
+  "mus_albuns.capa.detalhe": {
+    "key": "mus_albuns.capa.detalhe",
+    "label": "Detalhe da capa ou apresentação",
+    "section": "about",
+    "scope": "item",
+    "order": 63,
+    "version": 2
+  },
+  "mus_albuns.participantes": {
+    "key": "mus_albuns.participantes",
+    "label": "Lembro de artistas ligados a essa gravação.",
+    "section": "control",
+    "scope": "control",
+    "order": 64,
+    "version": 2
+  },
+  "mus_albuns.participantes.nomes": {
+    "key": "mus_albuns.participantes.nomes",
+    "label": "Artistas participantes",
+    "section": "connections",
+    "scope": "item",
+    "order": 65,
+    "version": 2
+  },
+  "mus_albuns.contraste": {
+    "key": "mus_albuns.contraste",
+    "label": "Percebo diferenças entre músicas dessa gravação.",
+    "section": "control",
+    "scope": "control",
+    "order": 66,
+    "version": 2
+  },
+  "mus_albuns.contraste.partes": {
+    "key": "mus_albuns.contraste.partes",
+    "label": "Músicas comparadas",
+    "section": "about",
+    "scope": "item",
+    "order": 67,
+    "version": 2
+  },
+  "mus_albuns.contraste.diferenca": {
+    "key": "mus_albuns.contraste.diferenca",
+    "label": "Diferenças entre músicas",
+    "section": "about",
+    "scope": "item",
+    "order": 68,
+    "version": 2
+  },
+  "mus_albuns.historia": {
+    "key": "mus_albuns.historia",
+    "label": "Associo esse álbum a uma fase ou ocasião da minha vida.",
+    "section": "control",
+    "scope": "control",
+    "order": 69,
+    "version": 2
+  },
+  "mus_albuns.historia.contexto": {
+    "key": "mus_albuns.historia.contexto",
+    "label": "Fase ou ocasião do álbum",
+    "section": "experience",
+    "scope": "item",
+    "order": 70,
+    "version": 2
+  },
+  "mus_artistas.obras": {
+    "key": "mus_artistas.obras",
+    "label": "Lembro de músicas ou álbuns desse artista.",
+    "section": "control",
+    "scope": "control",
+    "order": 71,
+    "version": 2
+  },
+  "mus_artistas.obras.nomes": {
+    "key": "mus_artistas.obras.nomes",
+    "label": "Músicas e álbuns do artista",
+    "section": "connections",
+    "scope": "item",
+    "order": 72,
+    "version": 2
+  },
+  "mus_artistas.som": {
+    "key": "mus_artistas.som",
+    "label": "Reconheço algo no jeito de cantar, tocar ou compor.",
+    "section": "control",
+    "scope": "control",
+    "order": 73,
+    "version": 2
+  },
+  "mus_artistas.som.detalhe": {
+    "key": "mus_artistas.som.detalhe",
+    "label": "Traços do som ou estilo",
+    "section": "about",
+    "scope": "item",
+    "order": 74,
+    "version": 2
+  },
+  "mus_artistas.apresentacao": {
+    "key": "mus_artistas.apresentacao",
+    "label": "Lembro de uma apresentação que vi ou ouvi.",
+    "section": "control",
+    "scope": "control",
+    "order": 75,
+    "version": 2
+  },
+  "mus_artistas.apresentacao.apresentacao": {
+    "key": "mus_artistas.apresentacao.apresentacao",
+    "label": "Apresentação musical lembrada",
+    "section": "experience",
+    "scope": "item",
+    "order": 76,
+    "version": 2
+  },
+  "mus_artistas.apresentacao.parte": {
+    "key": "mus_artistas.apresentacao.parte",
+    "label": "Parte lembrada da apresentação",
+    "section": "experience",
+    "scope": "item",
+    "order": 77,
+    "version": 2
+  },
+  "mus_artistas.mudanca": {
+    "key": "mus_artistas.mudanca",
+    "label": "Percebo uma diferença entre fases ou trabalhos.",
+    "section": "control",
+    "scope": "control",
+    "order": 78,
+    "version": 2
+  },
+  "mus_artistas.mudanca.trabalhos": {
+    "key": "mus_artistas.mudanca.trabalhos",
+    "label": "Trabalhos ou fases comparados",
+    "section": "connections",
+    "scope": "item",
+    "order": 79,
+    "version": 2
+  },
+  "mus_artistas.mudanca.diferenca": {
+    "key": "mus_artistas.mudanca.diferenca",
+    "label": "Diferenças entre fases musicais",
+    "section": "about",
+    "scope": "item",
+    "order": 80,
+    "version": 2
+  },
+  "mus_artistas.interesse": {
+    "key": "mus_artistas.interesse",
+    "label": "Sei dizer o que me chama a atenção nesse artista.",
+    "section": "control",
+    "scope": "control",
+    "order": 81,
+    "version": 2
+  },
+  "mus_artistas.interesse.motivo": {
+    "key": "mus_artistas.interesse.motivo",
+    "label": "Motivo do interesse musical",
+    "section": "preference",
+    "scope": "item",
+    "order": 82,
+    "version": 2
+  },
+  "mus_artistas.contato": {
+    "key": "mus_artistas.contato",
+    "label": "Lembro de como conheci esse artista ou grupo.",
+    "section": "control",
+    "scope": "control",
+    "order": 83,
+    "version": 2
+  },
+  "mus_artistas.contato.contexto": {
+    "key": "mus_artistas.contato.contexto",
+    "label": "Origem do contato com o artista",
+    "section": "experience",
+    "scope": "item",
+    "order": 84,
+    "version": 2
+  },
+  "mus_playlists.musicas": {
+    "key": "mus_playlists.musicas",
+    "label": "Lembro de músicas que fazem parte dela.",
+    "section": "control",
+    "scope": "control",
+    "order": 85,
+    "version": 2
+  },
+  "mus_playlists.musicas.nomes": {
+    "key": "mus_playlists.musicas.nomes",
+    "label": "Músicas da playlist",
+    "section": "about",
+    "scope": "item",
+    "order": 86,
+    "version": 2
+  },
+  "mus_playlists.escolha": {
+    "key": "mus_playlists.escolha",
+    "label": "Sei como as músicas entram nessa seleção.",
+    "section": "control",
+    "scope": "control",
+    "order": 87,
+    "version": 2
+  },
+  "mus_playlists.escolha.criterio": {
+    "key": "mus_playlists.escolha.criterio",
+    "label": "Critério de escolha das músicas",
+    "section": "about",
+    "scope": "item",
+    "order": 88,
+    "version": 2
+  },
+  "mus_playlists.ordem": {
+    "key": "mus_playlists.ordem",
+    "label": "Sei como as músicas são ordenadas ou agrupadas.",
+    "section": "control",
+    "scope": "control",
+    "order": 89,
+    "version": 2
+  },
+  "mus_playlists.ordem.ordem": {
+    "key": "mus_playlists.ordem.ordem",
+    "label": "Ordenação ou agrupamento das músicas",
+    "section": "about",
+    "scope": "item",
+    "order": 90,
+    "version": 2
+  },
+  "mus_playlists.uso": {
+    "key": "mus_playlists.uso",
+    "label": "Lembro de quando uso ou ouço essa seleção.",
+    "section": "control",
+    "scope": "control",
+    "order": 91,
+    "version": 2
+  },
+  "mus_playlists.uso.situacao": {
+    "key": "mus_playlists.uso.situacao",
+    "label": "Situação de uso da playlist",
+    "section": "experience",
+    "scope": "item",
+    "order": 92,
+    "version": 2
+  },
+  "mus_playlists.encontro": {
+    "key": "mus_playlists.encontro",
+    "label": "Sei como encontro uma música nessa lista.",
+    "section": "control",
+    "scope": "control",
+    "order": 93,
+    "version": 2
+  },
+  "mus_playlists.encontro.passos": {
+    "key": "mus_playlists.encontro.passos",
+    "label": "Busca de música na lista",
+    "section": "about",
+    "scope": "item",
+    "order": 94,
+    "version": 2
+  },
+  "mus_playlists.pessoas": {
+    "key": "mus_playlists.pessoas",
+    "label": "Associo essa seleção a alguém.",
+    "section": "control",
+    "scope": "control",
+    "order": 95,
+    "version": 2
+  },
+  "mus_playlists.pessoas.pessoa": {
+    "key": "mus_playlists.pessoas.pessoa",
+    "label": "Pessoa associada à playlist",
+    "section": "connections",
+    "scope": "item",
+    "order": 96,
+    "version": 2
+  },
+  "mus_playlists.pessoas.contexto": {
+    "key": "mus_playlists.pessoas.contexto",
+    "label": "Vínculo com a playlist",
+    "section": "connections",
+    "scope": "item",
+    "order": 97,
+    "version": 2
+  },
+  "liv_obras.personagens": {
+    "key": "liv_obras.personagens",
+    "label": "Lembro de personagens dessa história.",
+    "section": "control",
+    "scope": "control",
+    "order": 98,
+    "version": 2
+  },
+  "liv_obras.personagens.nomes": {
+    "key": "liv_obras.personagens.nomes",
+    "label": "Personagens da história",
+    "section": "connections",
+    "scope": "item",
+    "order": 99,
+    "version": 2
+  },
+  "liv_obras.personagens.acao": {
+    "key": "liv_obras.personagens.acao",
+    "label": "Ações de um personagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 100,
+    "version": 2
+  },
+  "liv_obras.cena": {
+    "key": "liv_obras.cena",
+    "label": "Lembro de um acontecimento ou passagem.",
+    "section": "control",
+    "scope": "control",
+    "order": 101,
+    "version": 2
+  },
+  "liv_obras.cena.passagem": {
+    "key": "liv_obras.cena.passagem",
+    "label": "Acontecimento ou passagem",
+    "section": "about",
+    "scope": "item",
+    "order": 102,
+    "version": 2
+  },
+  "liv_obras.cena.contexto": {
+    "key": "liv_obras.cena.contexto",
+    "label": "Contexto da passagem",
+    "section": "about",
+    "scope": "item",
+    "order": 103,
+    "version": 2
+  },
+  "liv_obras.ideia": {
+    "key": "liv_obras.ideia",
+    "label": "Lembro de uma ideia apresentada na obra.",
+    "section": "control",
+    "scope": "control",
+    "order": 104,
+    "version": 2
+  },
+  "liv_obras.ideia.ideia": {
+    "key": "liv_obras.ideia.ideia",
+    "label": "Ideia central da obra",
+    "section": "about",
+    "scope": "item",
+    "order": 105,
+    "version": 2
+  },
+  "liv_obras.narracao": {
+    "key": "liv_obras.narracao",
+    "label": "Lembro de quem conta a história ou de como ela é contada.",
+    "section": "control",
+    "scope": "control",
+    "order": 106,
+    "version": 2
+  },
+  "liv_obras.narracao.voz": {
+    "key": "liv_obras.narracao.voz",
+    "label": "Narrador ou modo de narrar",
+    "section": "about",
+    "scope": "item",
+    "order": 107,
+    "version": 2
+  },
+  "liv_obras.narracao.parte": {
+    "key": "liv_obras.narracao.parte",
+    "label": "Trecho da narração",
+    "section": "about",
+    "scope": "item",
+    "order": 108,
+    "version": 2
+  },
+  "liv_obras.partes": {
+    "key": "liv_obras.partes",
+    "label": "Lembro de capítulos, trechos ou de como encontro uma parte.",
+    "section": "control",
+    "scope": "control",
+    "order": 109,
+    "version": 2
+  },
+  "liv_obras.partes.organizacao": {
+    "key": "liv_obras.partes.organizacao",
+    "label": "Partes e localização no livro",
+    "section": "about",
+    "scope": "item",
+    "order": 110,
+    "version": 2
+  },
+  "liv_obras.leitura": {
+    "key": "liv_obras.leitura",
+    "label": "Associo essa obra a uma pessoa, lugar ou fase da minha vida.",
+    "section": "control",
+    "scope": "control",
+    "order": 111,
+    "version": 2
+  },
+  "liv_obras.leitura.contexto": {
+    "key": "liv_obras.leitura.contexto",
+    "label": "Contexto pessoal da leitura",
+    "section": "experience",
+    "scope": "item",
+    "order": 112,
+    "version": 2
+  },
+  "liv_personagens.obra": {
+    "key": "liv_personagens.obra",
+    "label": "Lembro da obra em que a personagem aparece.",
+    "section": "control",
+    "scope": "control",
+    "order": 113,
+    "version": 2
+  },
+  "liv_personagens.obra.nomes": {
+    "key": "liv_personagens.obra.nomes",
+    "label": "Livro ou história do personagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 114,
+    "version": 2
+  },
+  "liv_personagens.acao": {
+    "key": "liv_personagens.acao",
+    "label": "Lembro de algo que essa personagem faz.",
+    "section": "control",
+    "scope": "control",
+    "order": 115,
+    "version": 2
+  },
+  "liv_personagens.acao.acao": {
+    "key": "liv_personagens.acao.acao",
+    "label": "Ação da personagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 116,
+    "version": 2
+  },
+  "liv_personagens.acao.cena": {
+    "key": "liv_personagens.acao.cena",
+    "label": "Cena de uma ação",
+    "section": "connections",
+    "scope": "item",
+    "order": 117,
+    "version": 2
+  },
+  "liv_personagens.companhia": {
+    "key": "liv_personagens.companhia",
+    "label": "Lembro de outras personagens ligadas a ela.",
+    "section": "control",
+    "scope": "control",
+    "order": 118,
+    "version": 2
+  },
+  "liv_personagens.companhia.nomes": {
+    "key": "liv_personagens.companhia.nomes",
+    "label": "Personagens relacionados",
+    "section": "connections",
+    "scope": "item",
+    "order": 119,
+    "version": 2
+  },
+  "liv_personagens.companhia.relacao": {
+    "key": "liv_personagens.companhia.relacao",
+    "label": "Relação entre personagens",
+    "section": "connections",
+    "scope": "item",
+    "order": 120,
+    "version": 2
+  },
+  "liv_personagens.fala": {
+    "key": "liv_personagens.fala",
+    "label": "Lembro de uma fala ou pensamento da personagem.",
+    "section": "control",
+    "scope": "control",
+    "order": 121,
+    "version": 2
+  },
+  "liv_personagens.fala.fala": {
+    "key": "liv_personagens.fala.fala",
+    "label": "Fala ou pensamento do personagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 122,
+    "version": 2
+  },
+  "liv_personagens.fala.contexto": {
+    "key": "liv_personagens.fala.contexto",
+    "label": "Situação da fala",
+    "section": "connections",
+    "scope": "item",
+    "order": 123,
+    "version": 2
+  },
+  "liv_personagens.mudanca": {
+    "key": "liv_personagens.mudanca",
+    "label": "Lembro de uma mudança pela qual a personagem passa.",
+    "section": "control",
+    "scope": "control",
+    "order": 124,
+    "version": 2
+  },
+  "liv_personagens.mudanca.antes_depois": {
+    "key": "liv_personagens.mudanca.antes_depois",
+    "label": "Mudança da personagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 125,
+    "version": 2
+  },
+  "liv_personagens.impressao": {
+    "key": "liv_personagens.impressao",
+    "label": "Sei dizer o que me chama a atenção nessa personagem.",
+    "section": "control",
+    "scope": "control",
+    "order": 126,
+    "version": 2
+  },
+  "liv_personagens.impressao.impressao": {
+    "key": "liv_personagens.impressao.impressao",
+    "label": "Impressão sobre a personagem",
+    "section": "preference",
+    "scope": "item",
+    "order": 127,
+    "version": 2
+  },
+  "liv_passagens.obra": {
+    "key": "liv_passagens.obra",
+    "label": "Lembro de onde vem essa passagem ou ideia.",
+    "section": "control",
+    "scope": "control",
+    "order": 128,
+    "version": 2
+  },
+  "liv_passagens.obra.origem": {
+    "key": "liv_passagens.obra.origem",
+    "label": "Obra de origem",
+    "section": "connections",
+    "scope": "item",
+    "order": 129,
+    "version": 2
+  },
+  "liv_passagens.conteudo": {
+    "key": "liv_passagens.conteudo",
+    "label": "Lembro do que é dito ou do que acontece.",
+    "section": "control",
+    "scope": "control",
+    "order": 130,
+    "version": 2
+  },
+  "liv_passagens.conteudo.conteudo": {
+    "key": "liv_passagens.conteudo.conteudo",
+    "label": "Conteúdo da passagem",
+    "section": "about",
+    "scope": "item",
+    "order": 131,
+    "version": 2
+  },
+  "liv_passagens.envolvidos": {
+    "key": "liv_passagens.envolvidos",
+    "label": "Lembro de quem aparece ou fala nessa parte.",
+    "section": "control",
+    "scope": "control",
+    "order": 132,
+    "version": 2
+  },
+  "liv_passagens.envolvidos.nomes": {
+    "key": "liv_passagens.envolvidos.nomes",
+    "label": "Pessoas ou personagens da passagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 133,
+    "version": 2
+  },
+  "liv_passagens.envolvidos.papel": {
+    "key": "liv_passagens.envolvidos.papel",
+    "label": "Papel na passagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 134,
+    "version": 2
+  },
+  "liv_passagens.contexto": {
+    "key": "liv_passagens.contexto",
+    "label": "Lembro do que vem antes ou depois.",
+    "section": "control",
+    "scope": "control",
+    "order": 135,
+    "version": 2
+  },
+  "liv_passagens.contexto.contexto": {
+    "key": "liv_passagens.contexto.contexto",
+    "label": "Antes e depois da passagem",
+    "section": "about",
+    "scope": "item",
+    "order": 136,
+    "version": 2
+  },
+  "liv_passagens.leitura": {
+    "key": "liv_passagens.leitura",
+    "label": "Tenho uma interpretação sobre essa passagem.",
+    "section": "control",
+    "scope": "control",
+    "order": 137,
+    "version": 2
+  },
+  "liv_passagens.leitura.interpretacao": {
+    "key": "liv_passagens.leitura.interpretacao",
+    "label": "Interpretação da passagem",
+    "section": "experience",
+    "scope": "item",
+    "order": 138,
+    "version": 2
+  },
+  "liv_passagens.vida": {
+    "key": "liv_passagens.vida",
+    "label": "Associo essa passagem a algo da minha vida.",
+    "section": "control",
+    "scope": "control",
+    "order": 139,
+    "version": 2
+  },
+  "liv_passagens.vida.associacao": {
+    "key": "liv_passagens.vida.associacao",
+    "label": "Relação pessoal com a passagem",
+    "section": "experience",
+    "scope": "item",
+    "order": 140,
+    "version": 2
+  },
+  "fil_obras.personagens": {
+    "key": "fil_obras.personagens",
+    "label": "Lembro de personagens.",
+    "section": "control",
+    "scope": "control",
+    "order": 141,
+    "version": 2
+  },
+  "fil_obras.personagens.nomes": {
+    "key": "fil_obras.personagens.nomes",
+    "label": "Personagens do filme ou série",
+    "section": "connections",
+    "scope": "item",
+    "order": 142,
+    "version": 2
+  },
+  "fil_obras.personagens.acao": {
+    "key": "fil_obras.personagens.acao",
+    "label": "Ação de um personagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 143,
+    "version": 2
+  },
+  "fil_obras.cena": {
+    "key": "fil_obras.cena",
+    "label": "Lembro de uma cena ou acontecimento.",
+    "section": "control",
+    "scope": "control",
+    "order": 144,
+    "version": 2
+  },
+  "fil_obras.cena.cena": {
+    "key": "fil_obras.cena.cena",
+    "label": "Cena ou acontecimento",
+    "section": "about",
+    "scope": "item",
+    "order": 145,
+    "version": 2
+  },
+  "fil_obras.episodio": {
+    "key": "fil_obras.episodio",
+    "label": "Lembro de um episódio ou parte da obra.",
+    "section": "control",
+    "scope": "control",
+    "order": 146,
+    "version": 2
+  },
+  "fil_obras.episodio.parte": {
+    "key": "fil_obras.episodio.parte",
+    "label": "Episódio ou parte da obra",
+    "section": "about",
+    "scope": "item",
+    "order": 147,
+    "version": 2
+  },
+  "fil_obras.episodio.acontecimento": {
+    "key": "fil_obras.episodio.acontecimento",
+    "label": "Acontecimentos do episódio",
+    "section": "about",
+    "scope": "item",
+    "order": 148,
+    "version": 2
+  },
+  "fil_obras.som_imagem": {
+    "key": "fil_obras.som_imagem",
+    "label": "Lembro de uma música, imagem ou lugar mostrado.",
+    "section": "control",
+    "scope": "control",
+    "order": 149,
+    "version": 2
+  },
+  "fil_obras.som_imagem.detalhe": {
+    "key": "fil_obras.som_imagem.detalhe",
+    "label": "Música, imagem ou cenário",
+    "section": "about",
+    "scope": "item",
+    "order": 150,
+    "version": 2
+  },
+  "fil_obras.som_imagem.contexto": {
+    "key": "fil_obras.som_imagem.contexto",
+    "label": "Parte com música ou imagem",
+    "section": "about",
+    "scope": "item",
+    "order": 151,
+    "version": 2
+  },
+  "fil_obras.interpretacao": {
+    "key": "fil_obras.interpretacao",
+    "label": "Sei dizer o que essa obra me faz pensar.",
+    "section": "control",
+    "scope": "control",
+    "order": 152,
+    "version": 2
+  },
+  "fil_obras.interpretacao.ideia": {
+    "key": "fil_obras.interpretacao.ideia",
+    "label": "Interpretação da obra",
+    "section": "experience",
+    "scope": "item",
+    "order": 153,
+    "version": 2
+  },
+  "fil_obras.experiencia": {
+    "key": "fil_obras.experiencia",
+    "label": "Lembro de quando, onde ou com quem assisti.",
+    "section": "control",
+    "scope": "control",
+    "order": 154,
+    "version": 2
+  },
+  "fil_obras.experiencia.contexto": {
+    "key": "fil_obras.experiencia.contexto",
+    "label": "Situação em que assistiu",
+    "section": "experience",
+    "scope": "item",
+    "order": 155,
+    "version": 2
+  },
+  "fil_cenas.obra": {
+    "key": "fil_cenas.obra",
+    "label": "Lembro do filme ou série dessa parte.",
+    "section": "control",
+    "scope": "control",
+    "order": 156,
+    "version": 2
+  },
+  "fil_cenas.obra.nomes": {
+    "key": "fil_cenas.obra.nomes",
+    "label": "Filme ou série da cena",
+    "section": "connections",
+    "scope": "item",
+    "order": 157,
+    "version": 2
+  },
+  "fil_cenas.acontecimento": {
+    "key": "fil_cenas.acontecimento",
+    "label": "Lembro do que acontece nessa parte.",
+    "section": "control",
+    "scope": "control",
+    "order": 158,
+    "version": 2
+  },
+  "fil_cenas.acontecimento.acontecimento": {
+    "key": "fil_cenas.acontecimento.acontecimento",
+    "label": "Acontecimento da cena",
+    "section": "about",
+    "scope": "item",
+    "order": 159,
+    "version": 2
+  },
+  "fil_cenas.personagens": {
+    "key": "fil_cenas.personagens",
+    "label": "Lembro de quem participa da cena.",
+    "section": "control",
+    "scope": "control",
+    "order": 160,
+    "version": 2
+  },
+  "fil_cenas.personagens.nomes": {
+    "key": "fil_cenas.personagens.nomes",
+    "label": "Personagens da cena",
+    "section": "connections",
+    "scope": "item",
+    "order": 161,
+    "version": 2
+  },
+  "fil_cenas.personagens.acoes": {
+    "key": "fil_cenas.personagens.acoes",
+    "label": "Ações na cena",
+    "section": "connections",
+    "scope": "item",
+    "order": 162,
+    "version": 2
+  },
+  "fil_cenas.antes_depois": {
+    "key": "fil_cenas.antes_depois",
+    "label": "Lembro do que acontece antes ou depois.",
+    "section": "control",
+    "scope": "control",
+    "order": 163,
+    "version": 2
+  },
+  "fil_cenas.antes_depois.contexto": {
+    "key": "fil_cenas.antes_depois.contexto",
+    "label": "Antes e depois da cena",
+    "section": "about",
+    "scope": "item",
+    "order": 164,
+    "version": 2
+  },
+  "fil_cenas.detalhe": {
+    "key": "fil_cenas.detalhe",
+    "label": "Lembro de um detalhe do som, da imagem ou do lugar.",
+    "section": "control",
+    "scope": "control",
+    "order": 165,
+    "version": 2
+  },
+  "fil_cenas.detalhe.detalhe": {
+    "key": "fil_cenas.detalhe.detalhe",
+    "label": "Detalhe de som, imagem ou lugar",
+    "section": "about",
+    "scope": "item",
+    "order": 166,
+    "version": 2
+  },
+  "fil_cenas.sentido": {
+    "key": "fil_cenas.sentido",
+    "label": "Sei dizer por que essa cena ficou na minha memória.",
+    "section": "control",
+    "scope": "control",
+    "order": 167,
+    "version": 2
+  },
+  "fil_cenas.sentido.sentido": {
+    "key": "fil_cenas.sentido.sentido",
+    "label": "Motivo da lembrança da cena",
+    "section": "experience",
+    "scope": "item",
+    "order": 168,
+    "version": 2
+  },
+  "fil_personagens.obra": {
+    "key": "fil_personagens.obra",
+    "label": "Lembro em qual filme ou série aparece.",
+    "section": "control",
+    "scope": "control",
+    "order": 169,
+    "version": 2
+  },
+  "fil_personagens.obra.nomes": {
+    "key": "fil_personagens.obra.nomes",
+    "label": "Filme ou série do personagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 170,
+    "version": 2
+  },
+  "fil_personagens.acao": {
+    "key": "fil_personagens.acao",
+    "label": "Lembro de uma ação ou escolha dessa personagem.",
+    "section": "control",
+    "scope": "control",
+    "order": 171,
+    "version": 2
+  },
+  "fil_personagens.acao.acao": {
+    "key": "fil_personagens.acao.acao",
+    "label": "Ação ou escolha da personagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 172,
+    "version": 2
+  },
+  "fil_personagens.acao.cena": {
+    "key": "fil_personagens.acao.cena",
+    "label": "Cena da ação",
+    "section": "connections",
+    "scope": "item",
+    "order": 173,
+    "version": 2
+  },
+  "fil_personagens.relacoes": {
+    "key": "fil_personagens.relacoes",
+    "label": "Lembro de outras personagens ligadas a ela.",
+    "section": "control",
+    "scope": "control",
+    "order": 174,
+    "version": 2
+  },
+  "fil_personagens.relacoes.nomes": {
+    "key": "fil_personagens.relacoes.nomes",
+    "label": "Personagens relacionados",
+    "section": "connections",
+    "scope": "item",
+    "order": 175,
+    "version": 2
+  },
+  "fil_personagens.relacoes.relacao": {
+    "key": "fil_personagens.relacoes.relacao",
+    "label": "Relação entre personagens",
+    "section": "connections",
+    "scope": "item",
+    "order": 176,
+    "version": 2
+  },
+  "fil_personagens.ator": {
+    "key": "fil_personagens.ator",
+    "label": "Lembro de quem interpreta essa personagem.",
+    "section": "control",
+    "scope": "control",
+    "order": 177,
+    "version": 2
+  },
+  "fil_personagens.ator.nome": {
+    "key": "fil_personagens.ator.nome",
+    "label": "Intérprete da personagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 178,
+    "version": 2
+  },
+  "fil_personagens.fala": {
+    "key": "fil_personagens.fala",
+    "label": "Lembro de uma fala ou gesto.",
+    "section": "control",
+    "scope": "control",
+    "order": 179,
+    "version": 2
+  },
+  "fil_personagens.fala.detalhe": {
+    "key": "fil_personagens.fala.detalhe",
+    "label": "Fala ou gesto da personagem",
+    "section": "connections",
+    "scope": "item",
+    "order": 180,
+    "version": 2
+  },
+  "fil_personagens.fala.contexto": {
+    "key": "fil_personagens.fala.contexto",
+    "label": "Situação da fala ou gesto",
+    "section": "connections",
+    "scope": "item",
+    "order": 181,
+    "version": 2
+  },
+  "fil_personagens.impressao": {
+    "key": "fil_personagens.impressao",
+    "label": "Sei dizer o que me chama a atenção nela.",
+    "section": "control",
+    "scope": "control",
+    "order": 182,
+    "version": 2
+  },
+  "fil_personagens.impressao.impressao": {
+    "key": "fil_personagens.impressao.impressao",
+    "label": "Impressão sobre a personagem",
+    "section": "preference",
+    "scope": "item",
+    "order": 183,
+    "version": 2
+  },
+  "fil_artistas.trabalhos": {
+    "key": "fil_artistas.trabalhos",
+    "label": "Lembro de trabalhos dessa pessoa.",
+    "section": "control",
+    "scope": "control",
+    "order": 184,
+    "version": 2
+  },
+  "fil_artistas.trabalhos.nomes": {
+    "key": "fil_artistas.trabalhos.nomes",
+    "label": "Trabalhos do artista",
+    "section": "connections",
+    "scope": "item",
+    "order": 185,
+    "version": 2
+  },
+  "fil_artistas.papel": {
+    "key": "fil_artistas.papel",
+    "label": "Lembro do que essa pessoa fez em um trabalho.",
+    "section": "control",
+    "scope": "control",
+    "order": 186,
+    "version": 2
+  },
+  "fil_artistas.papel.obra": {
+    "key": "fil_artistas.papel.obra",
+    "label": "Trabalho do artista",
+    "section": "connections",
+    "scope": "item",
+    "order": 187,
+    "version": 2
+  },
+  "fil_artistas.papel.papel": {
+    "key": "fil_artistas.papel.papel",
+    "label": "Função no trabalho",
+    "section": "connections",
+    "scope": "item",
+    "order": 188,
+    "version": 2
+  },
+  "fil_artistas.detalhe": {
+    "key": "fil_artistas.detalhe",
+    "label": "Reconheço um detalhe da atuação ou da criação.",
+    "section": "control",
+    "scope": "control",
+    "order": 189,
+    "version": 2
+  },
+  "fil_artistas.detalhe.detalhe": {
+    "key": "fil_artistas.detalhe.detalhe",
+    "label": "Detalhe da atuação ou criação",
+    "section": "about",
+    "scope": "item",
+    "order": 190,
+    "version": 2
+  },
+  "fil_artistas.contraste": {
+    "key": "fil_artistas.contraste",
+    "label": "Percebo diferenças entre trabalhos.",
+    "section": "control",
+    "scope": "control",
+    "order": 191,
+    "version": 2
+  },
+  "fil_artistas.contraste.trabalhos": {
+    "key": "fil_artistas.contraste.trabalhos",
+    "label": "Trabalhos comparados",
+    "section": "connections",
+    "scope": "item",
+    "order": 192,
+    "version": 2
+  },
+  "fil_artistas.contraste.diferenca": {
+    "key": "fil_artistas.contraste.diferenca",
+    "label": "Diferença entre trabalhos",
+    "section": "about",
+    "scope": "item",
+    "order": 193,
+    "version": 2
+  },
+  "fil_artistas.contato": {
+    "key": "fil_artistas.contato",
+    "label": "Lembro de como conheci o trabalho dessa pessoa.",
+    "section": "control",
+    "scope": "control",
+    "order": 194,
+    "version": 2
+  },
+  "fil_artistas.contato.contexto": {
+    "key": "fil_artistas.contato.contexto",
+    "label": "Origem do contato com o artista",
+    "section": "experience",
+    "scope": "item",
+    "order": 195,
+    "version": 2
+  },
+  "fil_artistas.interesse": {
+    "key": "fil_artistas.interesse",
+    "label": "Sei dizer o que me interessa no trabalho dessa pessoa.",
+    "section": "control",
+    "scope": "control",
+    "order": 196,
+    "version": 2
+  },
+  "fil_artistas.interesse.motivo": {
+    "key": "fil_artistas.interesse.motivo",
+    "label": "Interesse pelo trabalho artístico",
+    "section": "preference",
+    "scope": "item",
+    "order": 197,
+    "version": 2
+  },
+  "jog_jogos.objetivo": {
+    "key": "jog_jogos.objetivo",
+    "label": "Sei o que se procura fazer nesse jogo.",
+    "section": "control",
+    "scope": "control",
+    "order": 198,
+    "version": 2
+  },
+  "jog_jogos.objetivo.objetivo": {
+    "key": "jog_jogos.objetivo.objetivo",
+    "label": "Objetivo do jogo",
+    "section": "about",
+    "scope": "item",
+    "order": 199,
+    "version": 2
+  },
+  "jog_jogos.regra": {
+    "key": "jog_jogos.regra",
+    "label": "Lembro de uma regra.",
+    "section": "control",
+    "scope": "control",
+    "order": 200,
+    "version": 2
+  },
+  "jog_jogos.regra.regra": {
+    "key": "jog_jogos.regra.regra",
+    "label": "Regra do jogo",
+    "section": "about",
+    "scope": "item",
+    "order": 201,
+    "version": 2
+  },
+  "jog_jogos.regra.condicao": {
+    "key": "jog_jogos.regra.condicao",
+    "label": "Condição da regra",
+    "section": "about",
+    "scope": "item",
+    "order": 202,
+    "version": 2
+  },
+  "jog_jogos.ordem": {
+    "key": "jog_jogos.ordem",
+    "label": "Lembro de como as jogadas ou ações se sucedem.",
+    "section": "control",
+    "scope": "control",
+    "order": 203,
+    "version": 2
+  },
+  "jog_jogos.ordem.ordem": {
+    "key": "jog_jogos.ordem.ordem",
+    "label": "Ordem das ações no jogo",
+    "section": "about",
+    "scope": "item",
+    "order": 204,
+    "version": 2
+  },
+  "jog_jogos.elementos": {
+    "key": "jog_jogos.elementos",
+    "label": "Reconheço personagens, peças ou recursos.",
+    "section": "control",
+    "scope": "control",
+    "order": 205,
+    "version": 2
+  },
+  "jog_jogos.elementos.nomes": {
+    "key": "jog_jogos.elementos.nomes",
+    "label": "Personagens, peças ou recursos",
+    "section": "about",
+    "scope": "item",
+    "order": 206,
+    "version": 2
+  },
+  "jog_jogos.elementos.funcao": {
+    "key": "jog_jogos.elementos.funcao",
+    "label": "Função de elemento do jogo",
+    "section": "about",
+    "scope": "item",
+    "order": 207,
+    "version": 2
+  },
+  "jog_jogos.jogada": {
+    "key": "jog_jogos.jogada",
+    "label": "Lembro de uma jogada ou situação.",
+    "section": "control",
+    "scope": "control",
+    "order": 208,
+    "version": 2
+  },
+  "jog_jogos.jogada.situacao": {
+    "key": "jog_jogos.jogada.situacao",
+    "label": "Jogada ou situação lembrada",
+    "section": "experience",
+    "scope": "item",
+    "order": 209,
+    "version": 2
+  },
+  "jog_jogos.pessoas": {
+    "key": "jog_jogos.pessoas",
+    "label": "Associo esse jogo a pessoas ou fases da minha vida.",
+    "section": "control",
+    "scope": "control",
+    "order": 210,
+    "version": 2
+  },
+  "jog_jogos.pessoas.contexto": {
+    "key": "jog_jogos.pessoas.contexto",
+    "label": "Pessoas ou fases ligadas ao jogo",
+    "section": "experience",
+    "scope": "item",
+    "order": 211,
+    "version": 2
+  },
+  "jog_situacoes.jogo": {
+    "key": "jog_situacoes.jogo",
+    "label": "Lembro de qual jogo é essa situação.",
+    "section": "control",
+    "scope": "control",
+    "order": 212,
+    "version": 2
+  },
+  "jog_situacoes.jogo.nome": {
+    "key": "jog_situacoes.jogo.nome",
+    "label": "Jogo da situação",
+    "section": "connections",
+    "scope": "item",
+    "order": 213,
+    "version": 2
+  },
+  "jog_situacoes.inicio": {
+    "key": "jog_situacoes.inicio",
+    "label": "Lembro de como a situação começa.",
+    "section": "control",
+    "scope": "control",
+    "order": 214,
+    "version": 2
+  },
+  "jog_situacoes.inicio.inicio": {
+    "key": "jog_situacoes.inicio.inicio",
+    "label": "Início da situação",
+    "section": "about",
+    "scope": "item",
+    "order": 215,
+    "version": 2
+  },
+  "jog_situacoes.acao": {
+    "key": "jog_situacoes.acao",
+    "label": "Sei que ação alguém pode tomar ali.",
+    "section": "control",
+    "scope": "control",
+    "order": 216,
+    "version": 2
+  },
+  "jog_situacoes.acao.acao": {
+    "key": "jog_situacoes.acao.acao",
+    "label": "Ação disponível na situação",
+    "section": "about",
+    "scope": "item",
+    "order": 217,
+    "version": 2
+  },
+  "jog_situacoes.acao.quem": {
+    "key": "jog_situacoes.acao.quem",
+    "label": "Quem realiza a ação",
+    "section": "connections",
+    "scope": "item",
+    "order": 218,
+    "version": 2
+  },
+  "jog_situacoes.condicao": {
+    "key": "jog_situacoes.condicao",
+    "label": "Lembro de algo que precisa acontecer para uma ação ser possível.",
+    "section": "control",
+    "scope": "control",
+    "order": 219,
+    "version": 2
+  },
+  "jog_situacoes.condicao.condicao": {
+    "key": "jog_situacoes.condicao.condicao",
+    "label": "Condição para realizar ação",
+    "section": "about",
+    "scope": "item",
+    "order": 220,
+    "version": 2
+  },
+  "jog_situacoes.resultado": {
+    "key": "jog_situacoes.resultado",
+    "label": "Lembro de um resultado ou consequência.",
+    "section": "control",
+    "scope": "control",
+    "order": 221,
+    "version": 2
+  },
+  "jog_situacoes.resultado.resultado": {
+    "key": "jog_situacoes.resultado.resultado",
+    "label": "Resultado ou consequência",
+    "section": "about",
+    "scope": "item",
+    "order": 222,
+    "version": 2
+  },
+  "jog_situacoes.alternativa": {
+    "key": "jog_situacoes.alternativa",
+    "label": "Conheço outro jeito de agir nessa situação.",
+    "section": "control",
+    "scope": "control",
+    "order": 223,
+    "version": 2
+  },
+  "jog_situacoes.alternativa.alternativa": {
+    "key": "jog_situacoes.alternativa.alternativa",
+    "label": "Ação alternativa",
+    "section": "about",
+    "scope": "item",
+    "order": 224,
+    "version": 2
+  },
+  "jog_situacoes.alternativa.diferenca": {
+    "key": "jog_situacoes.alternativa.diferenca",
+    "label": "Diferença entre ações",
+    "section": "about",
+    "scope": "item",
+    "order": 225,
+    "version": 2
+  },
+  "jog_elementos.jogo": {
+    "key": "jog_elementos.jogo",
+    "label": "Lembro do jogo em que isso aparece.",
+    "section": "control",
+    "scope": "control",
+    "order": 226,
+    "version": 2
+  },
+  "jog_elementos.jogo.nome": {
+    "key": "jog_elementos.jogo.nome",
+    "label": "Jogo do elemento",
+    "section": "connections",
+    "scope": "item",
+    "order": 227,
+    "version": 2
+  },
+  "jog_elementos.funcao": {
+    "key": "jog_elementos.funcao",
+    "label": "Sei o que isso faz ou permite fazer.",
+    "section": "control",
+    "scope": "control",
+    "order": 228,
+    "version": 2
+  },
+  "jog_elementos.funcao.funcao": {
+    "key": "jog_elementos.funcao.funcao",
+    "label": "Função do elemento",
+    "section": "about",
+    "scope": "item",
+    "order": 229,
+    "version": 2
+  },
+  "jog_elementos.condicao": {
+    "key": "jog_elementos.condicao",
+    "label": "Sei quando pode ser usado ou encontrado.",
+    "section": "control",
+    "scope": "control",
+    "order": 230,
+    "version": 2
+  },
+  "jog_elementos.condicao.condicao": {
+    "key": "jog_elementos.condicao.condicao",
+    "label": "Uso ou acesso ao elemento",
+    "section": "about",
+    "scope": "item",
+    "order": 231,
+    "version": 2
+  },
+  "jog_elementos.outros": {
+    "key": "jog_elementos.outros",
+    "label": "Lembro de outros elementos ligados a ele.",
+    "section": "control",
+    "scope": "control",
+    "order": 232,
+    "version": 2
+  },
+  "jog_elementos.outros.nomes": {
+    "key": "jog_elementos.outros.nomes",
+    "label": "Elementos relacionados",
+    "section": "about",
+    "scope": "item",
+    "order": 233,
+    "version": 2
+  },
+  "jog_elementos.outros.ligacao": {
+    "key": "jog_elementos.outros.ligacao",
+    "label": "Ligação entre elementos",
+    "section": "about",
+    "scope": "item",
+    "order": 234,
+    "version": 2
+  },
+  "jog_elementos.historia": {
+    "key": "jog_elementos.historia",
+    "label": "Lembro de uma cena ou história envolvendo esse elemento.",
+    "section": "control",
+    "scope": "control",
+    "order": 235,
+    "version": 2
+  },
+  "jog_elementos.historia.historia": {
+    "key": "jog_elementos.historia.historia",
+    "label": "Cena ou história do elemento",
+    "section": "about",
+    "scope": "item",
+    "order": 236,
+    "version": 2
+  },
+  "jog_elementos.escolha": {
+    "key": "jog_elementos.escolha",
+    "label": "Sei dizer por que costumo escolher ou reconhecer esse elemento.",
+    "section": "control",
+    "scope": "control",
+    "order": 237,
+    "version": 2
+  },
+  "jog_elementos.escolha.motivo": {
+    "key": "jog_elementos.escolha.motivo",
+    "label": "Motivo da escolha do elemento",
+    "section": "preference",
+    "scope": "item",
+    "order": 238,
+    "version": 2
+  },
+  "ide_textos.ideia": {
+    "key": "ide_textos.ideia",
+    "label": "Lembro de uma ideia apresentada nesse texto.",
+    "section": "control",
+    "scope": "control",
+    "order": 239,
+    "version": 2
+  },
+  "ide_textos.ideia.ideia": {
+    "key": "ide_textos.ideia.ideia",
+    "label": "Ideia apresentada no texto",
+    "section": "about",
+    "scope": "item",
+    "order": 240,
+    "version": 2
+  },
+  "ide_textos.termo": {
+    "key": "ide_textos.termo",
+    "label": "Reconheço palavras ou expressões do texto.",
+    "section": "control",
+    "scope": "control",
+    "order": 241,
+    "version": 2
+  },
+  "ide_textos.termo.termos": {
+    "key": "ide_textos.termo.termos",
+    "label": "Termos e expressões do texto",
+    "section": "about",
+    "scope": "item",
+    "order": 242,
+    "version": 2
+  },
+  "ide_textos.termo.sentido": {
+    "key": "ide_textos.termo.sentido",
+    "label": "Sentido de termo ou expressão",
+    "section": "experience",
+    "scope": "item",
+    "order": 243,
+    "version": 2
+  },
+  "ide_textos.passagem": {
+    "key": "ide_textos.passagem",
+    "label": "Lembro de uma passagem ou exemplo.",
+    "section": "control",
+    "scope": "control",
+    "order": 244,
+    "version": 2
+  },
+  "ide_textos.passagem.passagem": {
+    "key": "ide_textos.passagem.passagem",
+    "label": "Passagem ou exemplo do texto",
+    "section": "about",
+    "scope": "item",
+    "order": 245,
+    "version": 2
+  },
+  "ide_textos.pessoas": {
+    "key": "ide_textos.pessoas",
+    "label": "Lembro de pessoas ou personagens mencionadas no texto.",
+    "section": "control",
+    "scope": "control",
+    "order": 246,
+    "version": 2
+  },
+  "ide_textos.pessoas.nomes": {
+    "key": "ide_textos.pessoas.nomes",
+    "label": "Pessoas citadas no texto",
+    "section": "connections",
+    "scope": "item",
+    "order": 247,
+    "version": 2
+  },
+  "ide_textos.pessoas.papel": {
+    "key": "ide_textos.pessoas.papel",
+    "label": "Papel das pessoas citadas",
+    "section": "connections",
+    "scope": "item",
+    "order": 248,
+    "version": 2
+  },
+  "ide_textos.pergunta": {
+    "key": "ide_textos.pergunta",
+    "label": "Esse texto me deixa uma pergunta.",
+    "section": "control",
+    "scope": "control",
+    "order": 249,
+    "version": 2
+  },
+  "ide_textos.pergunta.pergunta": {
+    "key": "ide_textos.pergunta.pergunta",
+    "label": "Pergunta deixada pelo texto",
+    "section": "preference",
+    "scope": "item",
+    "order": 250,
+    "version": 2
+  },
+  "ide_textos.vida": {
+    "key": "ide_textos.vida",
+    "label": "Faço uma comparação entre o texto e algo que penso ou vivi.",
+    "section": "control",
+    "scope": "control",
+    "order": 251,
+    "version": 2
+  },
+  "ide_textos.vida.comparacao": {
+    "key": "ide_textos.vida.comparacao",
+    "label": "Relação do texto com a vida",
+    "section": "experience",
+    "scope": "item",
+    "order": 252,
+    "version": 2
+  },
+  "ide_autores.obras": {
+    "key": "ide_autores.obras",
+    "label": "Lembro de obras ou falas dessa pessoa.",
+    "section": "control",
+    "scope": "control",
+    "order": 253,
+    "version": 2
+  },
+  "ide_autores.obras.nomes": {
+    "key": "ide_autores.obras.nomes",
+    "label": "Obras ou falas do autor",
+    "section": "connections",
+    "scope": "item",
+    "order": 254,
+    "version": 2
+  },
+  "ide_autores.ideia": {
+    "key": "ide_autores.ideia",
+    "label": "Lembro de uma ideia que associo a essa pessoa.",
+    "section": "control",
+    "scope": "control",
+    "order": 255,
+    "version": 2
+  },
+  "ide_autores.ideia.ideia": {
+    "key": "ide_autores.ideia.ideia",
+    "label": "Ideia associada ao autor",
+    "section": "connections",
+    "scope": "item",
+    "order": 256,
+    "version": 2
+  },
+  "ide_autores.argumento": {
+    "key": "ide_autores.argumento",
+    "label": "Lembro de uma razão ou exemplo usado por essa pessoa.",
+    "section": "control",
+    "scope": "control",
+    "order": 257,
+    "version": 2
+  },
+  "ide_autores.argumento.argumento": {
+    "key": "ide_autores.argumento.argumento",
+    "label": "Argumento ou exemplo do autor",
+    "section": "connections",
+    "scope": "item",
+    "order": 258,
+    "version": 2
+  },
+  "ide_autores.argumento.origem": {
+    "key": "ide_autores.argumento.origem",
+    "label": "Origem do argumento",
+    "section": "experience",
+    "scope": "item",
+    "order": 259,
+    "version": 2
+  },
+  "ide_autores.contraste": {
+    "key": "ide_autores.contraste",
+    "label": "Comparo essa pessoa com outro autor ou outra ideia.",
+    "section": "control",
+    "scope": "control",
+    "order": 260,
+    "version": 2
+  },
+  "ide_autores.contraste.outro": {
+    "key": "ide_autores.contraste.outro",
+    "label": "Autor ou ideia comparada",
+    "section": "connections",
+    "scope": "item",
+    "order": 261,
+    "version": 2
+  },
+  "ide_autores.contraste.diferenca": {
+    "key": "ide_autores.contraste.diferenca",
+    "label": "Semelhança ou diferença entre ideias",
+    "section": "about",
+    "scope": "item",
+    "order": 262,
+    "version": 2
+  },
+  "ide_autores.duvida": {
+    "key": "ide_autores.duvida",
+    "label": "Tenho uma dúvida sobre o que essa pessoa diz.",
+    "section": "control",
+    "scope": "control",
+    "order": 263,
+    "version": 2
+  },
+  "ide_autores.duvida.duvida": {
+    "key": "ide_autores.duvida.duvida",
+    "label": "Dúvida sobre a ideia do autor",
+    "section": "preference",
+    "scope": "item",
+    "order": 264,
+    "version": 2
+  },
+  "ide_autores.contato": {
+    "key": "ide_autores.contato",
+    "label": "Lembro de como tive contato com essas ideias.",
+    "section": "control",
+    "scope": "control",
+    "order": 265,
+    "version": 2
+  },
+  "ide_autores.contato.contato": {
+    "key": "ide_autores.contato.contato",
+    "label": "Origem do contato com as ideias",
+    "section": "experience",
+    "scope": "item",
+    "order": 266,
+    "version": 2
+  },
+  "ide_ideias.explicacao": {
+    "key": "ide_ideias.explicacao",
+    "label": "Consigo dizer o que entendo por isso.",
+    "section": "control",
+    "scope": "control",
+    "order": 267,
+    "version": 2
+  },
+  "ide_ideias.explicacao.explicacao": {
+    "key": "ide_ideias.explicacao.explicacao",
+    "label": "Explicação da ideia",
+    "section": "about",
+    "scope": "item",
+    "order": 268,
+    "version": 2
+  },
+  "ide_ideias.exemplo": {
+    "key": "ide_ideias.exemplo",
+    "label": "Lembro de um exemplo.",
+    "section": "control",
+    "scope": "control",
+    "order": 269,
+    "version": 2
+  },
+  "ide_ideias.exemplo.exemplo": {
+    "key": "ide_ideias.exemplo.exemplo",
+    "label": "Exemplo da ideia",
+    "section": "about",
+    "scope": "item",
+    "order": 270,
+    "version": 2
+  },
+  "ide_ideias.origem": {
+    "key": "ide_ideias.origem",
+    "label": "Lembro de onde encontrei essa ideia ou pergunta.",
+    "section": "control",
+    "scope": "control",
+    "order": 271,
+    "version": 2
+  },
+  "ide_ideias.origem.origem": {
+    "key": "ide_ideias.origem.origem",
+    "label": "Origem da ideia ou pergunta",
+    "section": "experience",
+    "scope": "item",
+    "order": 272,
+    "version": 2
+  },
+  "ide_ideias.contraste": {
+    "key": "ide_ideias.contraste",
+    "label": "Comparo isso com outra ideia ou palavra.",
+    "section": "control",
+    "scope": "control",
+    "order": 273,
+    "version": 2
+  },
+  "ide_ideias.contraste.outro": {
+    "key": "ide_ideias.contraste.outro",
+    "label": "Ideia ou palavra comparada",
+    "section": "about",
+    "scope": "item",
+    "order": 274,
+    "version": 2
+  },
+  "ide_ideias.contraste.diferenca": {
+    "key": "ide_ideias.contraste.diferenca",
+    "label": "Semelhança ou diferença",
+    "section": "about",
+    "scope": "item",
+    "order": 275,
+    "version": 2
+  },
+  "ide_ideias.limite": {
+    "key": "ide_ideias.limite",
+    "label": "Há uma parte que ainda não entendo ou não consigo explicar.",
+    "section": "control",
+    "scope": "control",
+    "order": 276,
+    "version": 2
+  },
+  "ide_ideias.limite.limite": {
+    "key": "ide_ideias.limite.limite",
+    "label": "Dúvida sobre a ideia",
+    "section": "experience",
+    "scope": "item",
+    "order": 277,
+    "version": 2
+  },
+  "ide_ideias.situacao": {
+    "key": "ide_ideias.situacao",
+    "label": "Lembro de uma situação em que pensei nisso.",
+    "section": "control",
+    "scope": "control",
+    "order": 278,
+    "version": 2
+  },
+  "ide_ideias.situacao.situacao": {
+    "key": "ide_ideias.situacao.situacao",
+    "label": "Situação em que pensou nisso",
+    "section": "experience",
+    "scope": "item",
+    "order": 279,
+    "version": 2
+  },
+  "ide_tradicoes.contato": {
+    "key": "ide_tradicoes.contato",
+    "label": "Sei dizer como tive contato com isso.",
+    "section": "control",
+    "scope": "control",
+    "order": 280,
+    "version": 2
+  },
+  "ide_tradicoes.contato.contato": {
+    "key": "ide_tradicoes.contato.contato",
+    "label": "Origem do contato com a prática",
+    "section": "experience",
+    "scope": "item",
+    "order": 281,
+    "version": 2
+  },
+  "ide_tradicoes.acontece": {
+    "key": "ide_tradicoes.acontece",
+    "label": "Lembro do que acontece nessa prática ou celebração.",
+    "section": "control",
+    "scope": "control",
+    "order": 282,
+    "version": 2
+  },
+  "ide_tradicoes.acontece.acontece": {
+    "key": "ide_tradicoes.acontece.acontece",
+    "label": "Acontecimentos da tradição",
+    "section": "about",
+    "scope": "item",
+    "order": 283,
+    "version": 2
+  },
+  "ide_tradicoes.elementos": {
+    "key": "ide_tradicoes.elementos",
+    "label": "Reconheço objetos, palavras ou músicas relacionados.",
+    "section": "control",
+    "scope": "control",
+    "order": 284,
+    "version": 2
+  },
+  "ide_tradicoes.elementos.nomes": {
+    "key": "ide_tradicoes.elementos.nomes",
+    "label": "Objetos, palavras ou músicas",
+    "section": "about",
+    "scope": "item",
+    "order": 285,
+    "version": 2
+  },
+  "ide_tradicoes.elementos.sentido": {
+    "key": "ide_tradicoes.elementos.sentido",
+    "label": "Uso ou significado do elemento",
+    "section": "about",
+    "scope": "item",
+    "order": 286,
+    "version": 2
+  },
+  "ide_tradicoes.pessoas": {
+    "key": "ide_tradicoes.pessoas",
+    "label": "Lembro de pessoas ou grupos ligados a esse contato.",
+    "section": "control",
+    "scope": "control",
+    "order": 287,
+    "version": 2
+  },
+  "ide_tradicoes.pessoas.nomes": {
+    "key": "ide_tradicoes.pessoas.nomes",
+    "label": "Pessoas ligadas à tradição",
+    "section": "connections",
+    "scope": "item",
+    "order": 288,
+    "version": 2
+  },
+  "ide_tradicoes.comparacao": {
+    "key": "ide_tradicoes.comparacao",
+    "label": "Percebo uma semelhança ou diferença com outra prática.",
+    "section": "control",
+    "scope": "control",
+    "order": 289,
+    "version": 2
+  },
+  "ide_tradicoes.comparacao.outra": {
+    "key": "ide_tradicoes.comparacao.outra",
+    "label": "Prática comparada",
+    "section": "about",
+    "scope": "item",
+    "order": 290,
+    "version": 2
+  },
+  "ide_tradicoes.comparacao.diferenca": {
+    "key": "ide_tradicoes.comparacao.diferenca",
+    "label": "Semelhança ou diferença entre práticas",
+    "section": "about",
+    "scope": "item",
+    "order": 291,
+    "version": 2
+  },
+  "ide_tradicoes.sentido": {
+    "key": "ide_tradicoes.sentido",
+    "label": "Quero registrar o que isso significa para mim.",
+    "section": "control",
+    "scope": "control",
+    "order": 292,
+    "version": 2
+  },
+  "ide_tradicoes.sentido.sentido": {
+    "key": "ide_tradicoes.sentido.sentido",
+    "label": "Significado pessoal da tradição",
+    "section": "experience",
+    "scope": "item",
+    "order": 293,
+    "version": 2
+  },
+  "ati_rotinas.objetivo": {
+    "key": "ati_rotinas.objetivo",
+    "label": "Sei o que se procura fazer nessa atividade.",
+    "section": "control",
+    "scope": "control",
+    "order": 294,
+    "version": 2
+  },
+  "ati_rotinas.objetivo.objetivo": {
+    "key": "ati_rotinas.objetivo.objetivo",
+    "label": "Objetivo da atividade",
+    "section": "about",
+    "scope": "item",
+    "order": 295,
+    "version": 2
+  },
+  "ati_rotinas.etapas": {
+    "key": "ati_rotinas.etapas",
+    "label": "Lembro de etapas dessa atividade.",
+    "section": "control",
+    "scope": "control",
+    "order": 296,
+    "version": 2
+  },
+  "ati_rotinas.etapas.etapas": {
+    "key": "ati_rotinas.etapas.etapas",
+    "label": "Etapas da rotina",
+    "section": "about",
+    "scope": "item",
+    "order": 297,
+    "version": 2
+  },
+  "ati_rotinas.espera": {
+    "key": "ati_rotinas.espera",
+    "label": "Sei que uma parte depende de outra.",
+    "section": "control",
+    "scope": "control",
+    "order": 298,
+    "version": 2
+  },
+  "ati_rotinas.espera.dependencia": {
+    "key": "ati_rotinas.espera.dependencia",
+    "label": "Dependência entre etapas",
+    "section": "about",
+    "scope": "item",
+    "order": 299,
+    "version": 2
+  },
+  "ati_rotinas.consulta": {
+    "key": "ati_rotinas.consulta",
+    "label": "Sei quais coisas ou informações são consultadas.",
+    "section": "control",
+    "scope": "control",
+    "order": 300,
+    "version": 2
+  },
+  "ati_rotinas.consulta.itens": {
+    "key": "ati_rotinas.consulta.itens",
+    "label": "Materiais ou informações consultadas",
+    "section": "about",
+    "scope": "item",
+    "order": 301,
+    "version": 2
+  },
+  "ati_rotinas.consulta.uso": {
+    "key": "ati_rotinas.consulta.uso",
+    "label": "Uso de materiais ou informações",
+    "section": "about",
+    "scope": "item",
+    "order": 302,
+    "version": 2
+  },
+  "ati_rotinas.conferencia": {
+    "key": "ati_rotinas.conferencia",
+    "label": "Sei como percebo se uma parte ficou pronta ou precisa ser revista.",
+    "section": "control",
+    "scope": "control",
+    "order": 303,
+    "version": 2
+  },
+  "ati_rotinas.conferencia.criterio": {
+    "key": "ati_rotinas.conferencia.criterio",
+    "label": "Critério de conferência",
+    "section": "about",
+    "scope": "item",
+    "order": 304,
+    "version": 2
+  },
+  "ati_rotinas.pessoas": {
+    "key": "ati_rotinas.pessoas",
+    "label": "Sei como as pessoas dividem essa atividade.",
+    "section": "control",
+    "scope": "control",
+    "order": 305,
+    "version": 2
+  },
+  "ati_rotinas.pessoas.participacao": {
+    "key": "ati_rotinas.pessoas.participacao",
+    "label": "Divisão de tarefas",
+    "section": "connections",
+    "scope": "item",
+    "order": 306,
+    "version": 2
+  },
+  "ati_ferramentas.uso": {
+    "key": "ati_ferramentas.uso",
+    "label": "Sei para que uso essa ferramenta.",
+    "section": "control",
+    "scope": "control",
+    "order": 307,
+    "version": 2
+  },
+  "ati_ferramentas.uso.uso": {
+    "key": "ati_ferramentas.uso.uso",
+    "label": "Finalidade da ferramenta",
+    "section": "about",
+    "scope": "item",
+    "order": 308,
+    "version": 2
+  },
+  "ati_ferramentas.acao": {
+    "key": "ati_ferramentas.acao",
+    "label": "Consigo descrever uma ação conhecida.",
+    "section": "control",
+    "scope": "control",
+    "order": 309,
+    "version": 2
+  },
+  "ati_ferramentas.acao.acao": {
+    "key": "ati_ferramentas.acao.acao",
+    "label": "Ação conhecida na ferramenta",
+    "section": "about",
+    "scope": "item",
+    "order": 310,
+    "version": 2
+  },
+  "ati_ferramentas.acao.passos": {
+    "key": "ati_ferramentas.acao.passos",
+    "label": "Passos da ação",
+    "section": "about",
+    "scope": "item",
+    "order": 311,
+    "version": 2
+  },
+  "ati_ferramentas.entrada_saida": {
+    "key": "ati_ferramentas.entrada_saida",
+    "label": "Reconheço o que se coloca e o que se obtém em uma tarefa.",
+    "section": "control",
+    "scope": "control",
+    "order": 312,
+    "version": 2
+  },
+  "ati_ferramentas.entrada_saida.tarefa": {
+    "key": "ati_ferramentas.entrada_saida.tarefa",
+    "label": "Tarefa da ferramenta",
+    "section": "about",
+    "scope": "item",
+    "order": 313,
+    "version": 2
+  },
+  "ati_ferramentas.entrada_saida.elementos": {
+    "key": "ati_ferramentas.entrada_saida.elementos",
+    "label": "Dados de entrada e resultado",
+    "section": "about",
+    "scope": "item",
+    "order": 314,
+    "version": 2
+  },
+  "ati_ferramentas.organiza": {
+    "key": "ati_ferramentas.organiza",
+    "label": "Sei como encontro ou organizo coisas nessa ferramenta.",
+    "section": "control",
+    "scope": "control",
+    "order": 315,
+    "version": 2
+  },
+  "ati_ferramentas.organiza.como": {
+    "key": "ati_ferramentas.organiza.como",
+    "label": "Organização de itens na ferramenta",
+    "section": "about",
+    "scope": "item",
+    "order": 316,
+    "version": 2
+  },
+  "ati_ferramentas.contraste": {
+    "key": "ati_ferramentas.contraste",
+    "label": "Conheço outra ferramenta usada para algo parecido.",
+    "section": "control",
+    "scope": "control",
+    "order": 317,
+    "version": 2
+  },
+  "ati_ferramentas.contraste.outra": {
+    "key": "ati_ferramentas.contraste.outra",
+    "label": "Ferramenta alternativa",
+    "section": "about",
+    "scope": "item",
+    "order": 318,
+    "version": 2
+  },
+  "ati_ferramentas.contraste.diferenca": {
+    "key": "ati_ferramentas.contraste.diferenca",
+    "label": "Diferença entre ferramentas",
+    "section": "about",
+    "scope": "item",
+    "order": 319,
+    "version": 2
+  },
+  "ati_ferramentas.contexto": {
+    "key": "ati_ferramentas.contexto",
+    "label": "Associo essa ferramenta a uma tarefa ou projeto conhecido.",
+    "section": "control",
+    "scope": "control",
+    "order": 320,
+    "version": 2
+  },
+  "ati_ferramentas.contexto.contexto": {
+    "key": "ati_ferramentas.contexto.contexto",
+    "label": "Projeto ou tarefa associada",
+    "section": "experience",
+    "scope": "item",
+    "order": 321,
+    "version": 2
+  },
+  "ati_projetos.resultado": {
+    "key": "ati_projetos.resultado",
+    "label": "Lembro do que se procurava produzir.",
+    "section": "control",
+    "scope": "control",
+    "order": 322,
+    "version": 2
+  },
+  "ati_projetos.resultado.resultado": {
+    "key": "ati_projetos.resultado.resultado",
+    "label": "Produto do projeto",
+    "section": "about",
+    "scope": "item",
+    "order": 323,
+    "version": 2
+  },
+  "ati_projetos.partes": {
+    "key": "ati_projetos.partes",
+    "label": "Reconheço partes desse projeto ou criação.",
+    "section": "control",
+    "scope": "control",
+    "order": 324,
+    "version": 2
+  },
+  "ati_projetos.partes.nomes": {
+    "key": "ati_projetos.partes.nomes",
+    "label": "Partes do projeto",
+    "section": "about",
+    "scope": "item",
+    "order": 325,
+    "version": 2
+  },
+  "ati_projetos.partes.ligacao": {
+    "key": "ati_projetos.partes.ligacao",
+    "label": "Ligação entre partes",
+    "section": "about",
+    "scope": "item",
+    "order": 326,
+    "version": 2
+  },
+  "ati_projetos.sequencia": {
+    "key": "ati_projetos.sequencia",
+    "label": "Lembro de uma sequência de trabalho.",
+    "section": "control",
+    "scope": "control",
+    "order": 327,
+    "version": 2
+  },
+  "ati_projetos.sequencia.sequencia": {
+    "key": "ati_projetos.sequencia.sequencia",
+    "label": "Sequência de trabalho",
+    "section": "about",
+    "scope": "item",
+    "order": 328,
+    "version": 2
+  },
+  "ati_projetos.escolha": {
+    "key": "ati_projetos.escolha",
+    "label": "Lembro de uma escolha que foi feita.",
+    "section": "control",
+    "scope": "control",
+    "order": 329,
+    "version": 2
+  },
+  "ati_projetos.escolha.escolha": {
+    "key": "ati_projetos.escolha.escolha",
+    "label": "Escolha no projeto",
+    "section": "about",
+    "scope": "item",
+    "order": 330,
+    "version": 2
+  },
+  "ati_projetos.escolha.motivo": {
+    "key": "ati_projetos.escolha.motivo",
+    "label": "Critérios da escolha",
+    "section": "about",
+    "scope": "item",
+    "order": 331,
+    "version": 2
+  },
+  "ati_projetos.pessoas": {
+    "key": "ati_projetos.pessoas",
+    "label": "Lembro de como as pessoas participaram.",
+    "section": "control",
+    "scope": "control",
+    "order": 332,
+    "version": 2
+  },
+  "ati_projetos.pessoas.participacao": {
+    "key": "ati_projetos.pessoas.participacao",
+    "label": "Participação das pessoas",
+    "section": "connections",
+    "scope": "item",
+    "order": 333,
+    "version": 2
+  },
+  "ati_projetos.aprendizado": {
+    "key": "ati_projetos.aprendizado",
+    "label": "Lembro de algo que aprendi ou passei a fazer nesse projeto.",
+    "section": "control",
+    "scope": "control",
+    "order": 334,
+    "version": 2
+  },
+  "ati_projetos.aprendizado.aprendizado": {
+    "key": "ati_projetos.aprendizado.aprendizado",
+    "label": "Aprendizado no projeto",
+    "section": "experience",
+    "scope": "item",
+    "order": 335,
+    "version": 2
+  },
+  "lug_lugares.reconheco": {
+    "key": "lug_lugares.reconheco",
+    "label": "Reconheço pontos ou características desse lugar.",
+    "section": "control",
+    "scope": "control",
+    "order": 336,
+    "version": 2
+  },
+  "lug_lugares.reconheco.pontos": {
+    "key": "lug_lugares.reconheco.pontos",
+    "label": "Pontos e características do lugar",
+    "section": "places",
+    "scope": "item",
+    "order": 337,
+    "version": 2
+  },
+  "lug_lugares.visitei": {
+    "key": "lug_lugares.visitei",
+    "label": "Lembro de ter ido a esse lugar.",
+    "section": "control",
+    "scope": "control",
+    "order": 338,
+    "version": 2
+  },
+  "lug_lugares.visitei.situacao": {
+    "key": "lug_lugares.visitei.situacao",
+    "label": "Visita lembrada",
+    "section": "experience",
+    "scope": "item",
+    "order": 339,
+    "version": 2
+  },
+  "lug_lugares.visitei.companhia": {
+    "key": "lug_lugares.visitei.companhia",
+    "label": "Pessoas presentes na visita",
+    "section": "connections",
+    "scope": "item",
+    "order": 340,
+    "version": 2
+  },
+  "lug_lugares.outras_fontes": {
+    "key": "lug_lugares.outras_fontes",
+    "label": "Conheço esse lugar por imagens, leituras ou relatos.",
+    "section": "control",
+    "scope": "control",
+    "order": 341,
+    "version": 2
+  },
+  "lug_lugares.outras_fontes.origem": {
+    "key": "lug_lugares.outras_fontes.origem",
+    "label": "Fontes de conhecimento do lugar",
+    "section": "places",
+    "scope": "item",
+    "order": 342,
+    "version": 2
+  },
+  "lug_lugares.outras_fontes.detalhe": {
+    "key": "lug_lugares.outras_fontes.detalhe",
+    "label": "Detalhes conhecidos por fontes",
+    "section": "places",
+    "scope": "item",
+    "order": 343,
+    "version": 2
+  },
+  "lug_lugares.partes": {
+    "key": "lug_lugares.partes",
+    "label": "Sei onde uma parte fica em relação a outra.",
+    "section": "control",
+    "scope": "control",
+    "order": 344,
+    "version": 2
+  },
+  "lug_lugares.partes.partes": {
+    "key": "lug_lugares.partes.partes",
+    "label": "Posição relativa no lugar",
+    "section": "places",
+    "scope": "item",
+    "order": 345,
+    "version": 2
+  },
+  "lug_lugares.atividade": {
+    "key": "lug_lugares.atividade",
+    "label": "Associo esse lugar a uma atividade conhecida.",
+    "section": "control",
+    "scope": "control",
+    "order": 346,
+    "version": 2
+  },
+  "lug_lugares.atividade.atividade": {
+    "key": "lug_lugares.atividade.atividade",
+    "label": "Atividade associada ao lugar",
+    "section": "places",
+    "scope": "item",
+    "order": 347,
+    "version": 2
+  },
+  "lug_lugares.historia": {
+    "key": "lug_lugares.historia",
+    "label": "Esse lugar me lembra uma fase, pessoa ou acontecimento.",
+    "section": "control",
+    "scope": "control",
+    "order": 348,
+    "version": 2
+  },
+  "lug_lugares.historia.lembranca": {
+    "key": "lug_lugares.historia.lembranca",
+    "label": "Lembrança ligada ao lugar",
+    "section": "experience",
+    "scope": "item",
+    "order": 349,
+    "version": 2
+  },
+  "lug_espacos.encontro": {
+    "key": "lug_espacos.encontro",
+    "label": "Sei o que encontro nesse lugar.",
+    "section": "control",
+    "scope": "control",
+    "order": 350,
+    "version": 2
+  },
+  "lug_espacos.encontro.itens": {
+    "key": "lug_espacos.encontro.itens",
+    "label": "Produtos ou serviços do espaço",
+    "section": "places",
+    "scope": "item",
+    "order": 351,
+    "version": 2
+  },
+  "lug_espacos.escolha": {
+    "key": "lug_espacos.escolha",
+    "label": "Sei por que escolho ou lembro desse lugar.",
+    "section": "control",
+    "scope": "control",
+    "order": 352,
+    "version": 2
+  },
+  "lug_espacos.escolha.criterio": {
+    "key": "lug_espacos.escolha.criterio",
+    "label": "Motivo de escolha do espaço",
+    "section": "preference",
+    "scope": "item",
+    "order": 353,
+    "version": 2
+  },
+  "lug_espacos.visita": {
+    "key": "lug_espacos.visita",
+    "label": "Lembro de uma visita ou atendimento.",
+    "section": "control",
+    "scope": "control",
+    "order": 354,
+    "version": 2
+  },
+  "lug_espacos.visita.situacao": {
+    "key": "lug_espacos.visita.situacao",
+    "label": "Lembrança de visita ou atendimento",
+    "section": "experience",
+    "scope": "item",
+    "order": 355,
+    "version": 2
+  },
+  "lug_espacos.organizacao": {
+    "key": "lug_espacos.organizacao",
+    "label": "Reconheço como esse espaço é organizado.",
+    "section": "control",
+    "scope": "control",
+    "order": 356,
+    "version": 2
+  },
+  "lug_espacos.organizacao.organizacao": {
+    "key": "lug_espacos.organizacao.organizacao",
+    "label": "Organização do espaço",
+    "section": "places",
+    "scope": "item",
+    "order": 357,
+    "version": 2
+  },
+  "lug_espacos.companhia": {
+    "key": "lug_espacos.companhia",
+    "label": "Associo esse lugar a alguém.",
+    "section": "control",
+    "scope": "control",
+    "order": 358,
+    "version": 2
+  },
+  "lug_espacos.companhia.pessoa": {
+    "key": "lug_espacos.companhia.pessoa",
+    "label": "Pessoa associada ao espaço",
+    "section": "connections",
+    "scope": "item",
+    "order": 359,
+    "version": 2
+  },
+  "lug_espacos.companhia.contexto": {
+    "key": "lug_espacos.companhia.contexto",
+    "label": "Contexto da associação com o espaço",
+    "section": "connections",
+    "scope": "item",
+    "order": 360,
+    "version": 2
+  },
+  "lug_espacos.fonte": {
+    "key": "lug_espacos.fonte",
+    "label": "Sei como conheci esse lugar.",
+    "section": "control",
+    "scope": "control",
+    "order": 361,
+    "version": 2
+  },
+  "lug_espacos.fonte.origem": {
+    "key": "lug_espacos.fonte.origem",
+    "label": "Origem do conhecimento do espaço",
+    "section": "experience",
+    "scope": "item",
+    "order": 362,
+    "version": 2
+  },
+  "lug_trajetos.pontos": {
+    "key": "lug_trajetos.pontos",
+    "label": "Lembro de pontos ao longo do caminho.",
+    "section": "control",
+    "scope": "control",
+    "order": 363,
+    "version": 2
+  },
+  "lug_trajetos.pontos.nomes": {
+    "key": "lug_trajetos.pontos.nomes",
+    "label": "Pontos do trajeto",
+    "section": "places",
+    "scope": "item",
+    "order": 364,
+    "version": 2
+  },
+  "lug_trajetos.ordem": {
+    "key": "lug_trajetos.ordem",
+    "label": "Lembro da ordem de uma parte do caminho.",
+    "section": "control",
+    "scope": "control",
+    "order": 365,
+    "version": 2
+  },
+  "lug_trajetos.ordem.sequencia": {
+    "key": "lug_trajetos.ordem.sequencia",
+    "label": "Sequência de pontos",
+    "section": "places",
+    "scope": "item",
+    "order": 366,
+    "version": 2
+  },
+  "lug_trajetos.decisao": {
+    "key": "lug_trajetos.decisao",
+    "label": "Sei onde preciso escolher uma direção ou trocar de transporte.",
+    "section": "control",
+    "scope": "control",
+    "order": 367,
+    "version": 2
+  },
+  "lug_trajetos.decisao.decisao": {
+    "key": "lug_trajetos.decisao.decisao",
+    "label": "Escolha de direção ou transporte",
+    "section": "places",
+    "scope": "item",
+    "order": 368,
+    "version": 2
+  },
+  "lug_trajetos.alternativa": {
+    "key": "lug_trajetos.alternativa",
+    "label": "Conheço outro caminho para algo parecido.",
+    "section": "control",
+    "scope": "control",
+    "order": 369,
+    "version": 2
+  },
+  "lug_trajetos.alternativa.alternativa": {
+    "key": "lug_trajetos.alternativa.alternativa",
+    "label": "Caminho alternativo",
+    "section": "places",
+    "scope": "item",
+    "order": 370,
+    "version": 2
+  },
+  "lug_trajetos.alternativa.diferenca": {
+    "key": "lug_trajetos.alternativa.diferenca",
+    "label": "Diferença entre caminhos",
+    "section": "places",
+    "scope": "item",
+    "order": 371,
+    "version": 2
+  },
+  "lug_trajetos.uso": {
+    "key": "lug_trajetos.uso",
+    "label": "Associo esse trajeto a uma atividade.",
+    "section": "control",
+    "scope": "control",
+    "order": 372,
+    "version": 2
+  },
+  "lug_trajetos.uso.atividade": {
+    "key": "lug_trajetos.uso.atividade",
+    "label": "Atividade ligada ao trajeto",
+    "section": "experience",
+    "scope": "item",
+    "order": 373,
+    "version": 2
+  },
+  "lug_trajetos.lembranca": {
+    "key": "lug_trajetos.lembranca",
+    "label": "Esse caminho me lembra uma pessoa ou fase da vida.",
+    "section": "control",
+    "scope": "control",
+    "order": 374,
+    "version": 2
+  },
+  "lug_trajetos.lembranca.contexto": {
+    "key": "lug_trajetos.lembranca.contexto",
+    "label": "Pessoa ou fase ligada ao caminho",
+    "section": "experience",
+    "scope": "item",
+    "order": 375,
+    "version": 2
+  },
+  "pes_pessoas.contato": {
+    "key": "pes_pessoas.contato",
+    "label": "Sei dizer em que contexto conheço essa pessoa ou grupo.",
+    "section": "control",
+    "scope": "control",
+    "order": 376,
+    "version": 2
+  },
+  "pes_pessoas.contato.contexto": {
+    "key": "pes_pessoas.contato.contexto",
+    "label": "Contexto de contato",
+    "section": "connections",
+    "scope": "item",
+    "order": 377,
+    "version": 2
+  },
+  "pes_pessoas.atividade": {
+    "key": "pes_pessoas.atividade",
+    "label": "Lembro de algo que fizemos juntos.",
+    "section": "control",
+    "scope": "control",
+    "order": 378,
+    "version": 2
+  },
+  "pes_pessoas.atividade.atividade": {
+    "key": "pes_pessoas.atividade.atividade",
+    "label": "Atividade compartilhada",
+    "section": "experience",
+    "scope": "item",
+    "order": 379,
+    "version": 2
+  },
+  "pes_pessoas.atividade.ocasiao": {
+    "key": "pes_pessoas.atividade.ocasiao",
+    "label": "Ocasião da atividade",
+    "section": "experience",
+    "scope": "item",
+    "order": 380,
+    "version": 2
+  },
+  "pes_pessoas.trabalho": {
+    "key": "pes_pessoas.trabalho",
+    "label": "Conheço algo que essa pessoa ou grupo faz ou produziu.",
+    "section": "control",
+    "scope": "control",
+    "order": 381,
+    "version": 2
+  },
+  "pes_pessoas.trabalho.nomes": {
+    "key": "pes_pessoas.trabalho.nomes",
+    "label": "Trabalhos da pessoa ou grupo",
+    "section": "connections",
+    "scope": "item",
+    "order": 382,
+    "version": 2
+  },
+  "pes_pessoas.trabalho.detalhe": {
+    "key": "pes_pessoas.trabalho.detalhe",
+    "label": "Detalhe do trabalho conhecido",
+    "section": "connections",
+    "scope": "item",
+    "order": 383,
+    "version": 2
+  },
+  "pes_pessoas.lembranca": {
+    "key": "pes_pessoas.lembranca",
+    "label": "Lembro de uma conversa ou situação envolvendo essa pessoa.",
+    "section": "control",
+    "scope": "control",
+    "order": 384,
+    "version": 2
+  },
+  "pes_pessoas.lembranca.situacao": {
+    "key": "pes_pessoas.lembranca.situacao",
+    "label": "Conversa ou situação lembrada",
+    "section": "experience",
+    "scope": "item",
+    "order": 385,
+    "version": 2
+  },
+  "pes_pessoas.aprendizado": {
+    "key": "pes_pessoas.aprendizado",
+    "label": "Associo essa pessoa a algo que aprendi ou passei a fazer.",
+    "section": "control",
+    "scope": "control",
+    "order": 386,
+    "version": 2
+  },
+  "pes_pessoas.aprendizado.aprendizado": {
+    "key": "pes_pessoas.aprendizado.aprendizado",
+    "label": "Aprendizado com a pessoa",
+    "section": "experience",
+    "scope": "item",
+    "order": 387,
+    "version": 2
+  },
+  "pes_pessoas.fase": {
+    "key": "pes_pessoas.fase",
+    "label": "Associo essa pessoa ou grupo a uma fase da minha vida.",
+    "section": "control",
+    "scope": "control",
+    "order": 388,
+    "version": 2
+  },
+  "pes_pessoas.fase.fase": {
+    "key": "pes_pessoas.fase.fase",
+    "label": "Fase ligada à pessoa ou grupo",
+    "section": "experience",
+    "scope": "item",
+    "order": 389,
+    "version": 2
+  },
+  "pes_experiencias.acontecimento": {
+    "key": "pes_experiencias.acontecimento",
+    "label": "Lembro do que aconteceu.",
+    "section": "control",
+    "scope": "control",
+    "order": 390,
+    "version": 2
+  },
+  "pes_experiencias.acontecimento.acontecimento": {
+    "key": "pes_experiencias.acontecimento.acontecimento",
+    "label": "Acontecimento lembrado",
+    "section": "experience",
+    "scope": "item",
+    "order": 391,
+    "version": 2
+  },
+  "pes_experiencias.participantes": {
+    "key": "pes_experiencias.participantes",
+    "label": "Lembro de quem estava envolvido.",
+    "section": "control",
+    "scope": "control",
+    "order": 392,
+    "version": 2
+  },
+  "pes_experiencias.participantes.nomes": {
+    "key": "pes_experiencias.participantes.nomes",
+    "label": "Pessoas envolvidas",
+    "section": "connections",
+    "scope": "item",
+    "order": 393,
+    "version": 2
+  },
+  "pes_experiencias.participantes.participacao": {
+    "key": "pes_experiencias.participantes.participacao",
+    "label": "Participação das pessoas",
+    "section": "connections",
+    "scope": "item",
+    "order": 394,
+    "version": 2
+  },
+  "pes_experiencias.lugar": {
+    "key": "pes_experiencias.lugar",
+    "label": "Lembro do lugar ou de um detalhe do ambiente.",
+    "section": "control",
+    "scope": "control",
+    "order": 395,
+    "version": 2
+  },
+  "pes_experiencias.lugar.lugar": {
+    "key": "pes_experiencias.lugar.lugar",
+    "label": "Lugar ou ambiente da experiência",
+    "section": "places",
+    "scope": "item",
+    "order": 396,
+    "version": 2
+  },
+  "pes_experiencias.ordem": {
+    "key": "pes_experiencias.ordem",
+    "label": "Lembro de uma parte da ordem dos acontecimentos.",
+    "section": "control",
+    "scope": "control",
+    "order": 397,
+    "version": 2
+  },
+  "pes_experiencias.ordem.ordem": {
+    "key": "pes_experiencias.ordem.ordem",
+    "label": "Ordem dos acontecimentos",
+    "section": "experience",
+    "scope": "item",
+    "order": 398,
+    "version": 2
+  },
+  "pes_experiencias.fonte": {
+    "key": "pes_experiencias.fonte",
+    "label": "Quero registrar como conheço essa história.",
+    "section": "control",
+    "scope": "control",
+    "order": 399,
+    "version": 2
+  },
+  "pes_experiencias.fonte.origem": {
+    "key": "pes_experiencias.fonte.origem",
+    "label": "Origem do relato",
+    "section": "experience",
+    "scope": "item",
+    "order": 400,
+    "version": 2
+  },
+  "pes_experiencias.sentido": {
+    "key": "pes_experiencias.sentido",
+    "label": "Quero guardar o que essa experiência significa para mim.",
+    "section": "control",
+    "scope": "control",
+    "order": 401,
+    "version": 2
+  },
+  "pes_experiencias.sentido.sentido": {
+    "key": "pes_experiencias.sentido.sentido",
+    "label": "Significado pessoal da experiência",
+    "section": "experience",
+    "scope": "item",
+    "order": 402,
+    "version": 2
+  },
+  "est_assuntos.explicacao": {
+    "key": "est_assuntos.explicacao",
+    "label": "Consigo explicar alguma parte com minhas palavras.",
+    "section": "control",
+    "scope": "control",
+    "order": 403,
+    "version": 2
+  },
+  "est_assuntos.explicacao.explicacao": {
+    "key": "est_assuntos.explicacao.explicacao",
+    "label": "Explicação do assunto",
+    "section": "about",
+    "scope": "item",
+    "order": 404,
+    "version": 2
+  },
+  "est_assuntos.exemplo": {
+    "key": "est_assuntos.exemplo",
+    "label": "Lembro de um exemplo desse assunto.",
+    "section": "control",
+    "scope": "control",
+    "order": 405,
+    "version": 2
+  },
+  "est_assuntos.exemplo.exemplo": {
+    "key": "est_assuntos.exemplo.exemplo",
+    "label": "Exemplo do assunto",
+    "section": "about",
+    "scope": "item",
+    "order": 406,
+    "version": 2
+  },
+  "est_assuntos.palavras": {
+    "key": "est_assuntos.palavras",
+    "label": "Reconheço palavras ou símbolos ligados ao assunto.",
+    "section": "control",
+    "scope": "control",
+    "order": 407,
+    "version": 2
+  },
+  "est_assuntos.palavras.nomes": {
+    "key": "est_assuntos.palavras.nomes",
+    "label": "Palavras e símbolos do assunto",
+    "section": "about",
+    "scope": "item",
+    "order": 408,
+    "version": 2
+  },
+  "est_assuntos.palavras.significado": {
+    "key": "est_assuntos.palavras.significado",
+    "label": "Significado de palavra ou símbolo",
+    "section": "about",
+    "scope": "item",
+    "order": 409,
+    "version": 2
+  },
+  "est_assuntos.uso": {
+    "key": "est_assuntos.uso",
+    "label": "Lembro de uma situação em que usei algo desse assunto.",
+    "section": "control",
+    "scope": "control",
+    "order": 410,
+    "version": 2
+  },
+  "est_assuntos.uso.situacao": {
+    "key": "est_assuntos.uso.situacao",
+    "label": "Aplicação do assunto",
+    "section": "experience",
+    "scope": "item",
+    "order": 411,
+    "version": 2
+  },
+  "est_assuntos.origem": {
+    "key": "est_assuntos.origem",
+    "label": "Lembro de onde estudei ou encontrei esse assunto.",
+    "section": "control",
+    "scope": "control",
+    "order": 412,
+    "version": 2
+  },
+  "est_assuntos.origem.origem": {
+    "key": "est_assuntos.origem.origem",
+    "label": "Origem do estudo",
+    "section": "experience",
+    "scope": "item",
+    "order": 413,
+    "version": 2
+  },
+  "est_assuntos.duvida": {
+    "key": "est_assuntos.duvida",
+    "label": "Sei dizer uma parte que gostaria de entender melhor.",
+    "section": "control",
+    "scope": "control",
+    "order": 414,
+    "version": 2
+  },
+  "est_assuntos.duvida.duvida": {
+    "key": "est_assuntos.duvida.duvida",
+    "label": "Dúvida sobre o assunto",
+    "section": "experience",
+    "scope": "item",
+    "order": 415,
+    "version": 2
+  },
+  "est_procedimentos.finalidade": {
+    "key": "est_procedimentos.finalidade",
+    "label": "Sei para que esse procedimento é usado.",
+    "section": "control",
+    "scope": "control",
+    "order": 416,
+    "version": 2
+  },
+  "est_procedimentos.finalidade.uso": {
+    "key": "est_procedimentos.finalidade.uso",
+    "label": "Finalidade do procedimento",
+    "section": "about",
+    "scope": "item",
+    "order": 417,
+    "version": 2
+  },
+  "est_procedimentos.passos": {
+    "key": "est_procedimentos.passos",
+    "label": "Lembro de alguns passos.",
+    "section": "control",
+    "scope": "control",
+    "order": 418,
+    "version": 2
+  },
+  "est_procedimentos.passos.passos": {
+    "key": "est_procedimentos.passos.passos",
+    "label": "Passos do procedimento",
+    "section": "about",
+    "scope": "item",
+    "order": 419,
+    "version": 2
+  },
+  "est_procedimentos.condicao": {
+    "key": "est_procedimentos.condicao",
+    "label": "Lembro de uma condição para escolher um passo.",
+    "section": "control",
+    "scope": "control",
+    "order": 420,
+    "version": 2
+  },
+  "est_procedimentos.condicao.condicao": {
+    "key": "est_procedimentos.condicao.condicao",
+    "label": "Condição para cada passo",
+    "section": "about",
+    "scope": "item",
+    "order": 421,
+    "version": 2
+  },
+  "est_procedimentos.conferencia": {
+    "key": "est_procedimentos.conferencia",
+    "label": "Sei como confiro um resultado.",
+    "section": "control",
+    "scope": "control",
+    "order": 422,
+    "version": 2
+  },
+  "est_procedimentos.conferencia.conferencia": {
+    "key": "est_procedimentos.conferencia.conferencia",
+    "label": "Verificação do resultado",
+    "section": "about",
+    "scope": "item",
+    "order": 423,
+    "version": 2
+  },
+  "est_procedimentos.exemplo": {
+    "key": "est_procedimentos.exemplo",
+    "label": "Lembro de um exemplo resolvido ou realizado.",
+    "section": "control",
+    "scope": "control",
+    "order": 424,
+    "version": 2
+  },
+  "est_procedimentos.exemplo.exemplo": {
+    "key": "est_procedimentos.exemplo.exemplo",
+    "label": "Exemplo de procedimento",
+    "section": "about",
+    "scope": "item",
+    "order": 425,
+    "version": 2
+  },
+  "est_procedimentos.limite": {
+    "key": "est_procedimentos.limite",
+    "label": "Lembro de uma parte em que ainda preciso de ajuda.",
+    "section": "control",
+    "scope": "control",
+    "order": 426,
+    "version": 2
+  },
+  "est_procedimentos.limite.limite": {
+    "key": "est_procedimentos.limite.limite",
+    "label": "Dificuldade no procedimento",
+    "section": "experience",
+    "scope": "item",
+    "order": 427,
+    "version": 2
+  },
+  "est_materiais.assuntos": {
+    "key": "est_materiais.assuntos",
+    "label": "Lembro de assuntos apresentados nesse material.",
+    "section": "control",
+    "scope": "control",
+    "order": 428,
+    "version": 2
+  },
+  "est_materiais.assuntos.nomes": {
+    "key": "est_materiais.assuntos.nomes",
+    "label": "Assuntos do material",
+    "section": "about",
+    "scope": "item",
+    "order": 429,
+    "version": 2
+  },
+  "est_materiais.exemplo": {
+    "key": "est_materiais.exemplo",
+    "label": "Lembro de um exemplo ou explicação.",
+    "section": "control",
+    "scope": "control",
+    "order": 430,
+    "version": 2
+  },
+  "est_materiais.exemplo.exemplo": {
+    "key": "est_materiais.exemplo.exemplo",
+    "label": "Exemplo ou explicação do material",
+    "section": "about",
+    "scope": "item",
+    "order": 431,
+    "version": 2
+  },
+  "est_materiais.organizacao": {
+    "key": "est_materiais.organizacao",
+    "label": "Sei como encontro uma parte desse material.",
+    "section": "control",
+    "scope": "control",
+    "order": 432,
+    "version": 2
+  },
+  "est_materiais.organizacao.como": {
+    "key": "est_materiais.organizacao.como",
+    "label": "Localização de conteúdo no material",
+    "section": "about",
+    "scope": "item",
+    "order": 433,
+    "version": 2
+  },
+  "est_materiais.atividade": {
+    "key": "est_materiais.atividade",
+    "label": "Lembro de uma atividade que fiz ou acompanhei.",
+    "section": "control",
+    "scope": "control",
+    "order": 434,
+    "version": 2
+  },
+  "est_materiais.atividade.atividade": {
+    "key": "est_materiais.atividade.atividade",
+    "label": "Atividade do material",
+    "section": "experience",
+    "scope": "item",
+    "order": 435,
+    "version": 2
+  },
+  "est_materiais.atividade.parte": {
+    "key": "est_materiais.atividade.parte",
+    "label": "Participação na atividade",
+    "section": "experience",
+    "scope": "item",
+    "order": 436,
+    "version": 2
+  },
+  "est_materiais.jeito": {
+    "key": "est_materiais.jeito",
+    "label": "Sei dizer o que facilita ou dificulta acompanhar esse material.",
+    "section": "control",
+    "scope": "control",
+    "order": 437,
+    "version": 2
+  },
+  "est_materiais.jeito.observacao": {
+    "key": "est_materiais.jeito.observacao",
+    "label": "Facilidades e dificuldades do material",
+    "section": "experience",
+    "scope": "item",
+    "order": 438,
+    "version": 2
+  },
+  "est_materiais.contexto": {
+    "key": "est_materiais.contexto",
+    "label": "Associo esse estudo a uma situação da minha vida.",
+    "section": "control",
+    "scope": "control",
+    "order": 439,
+    "version": 2
+  },
+  "est_materiais.contexto.contexto": {
+    "key": "est_materiais.contexto.contexto",
+    "label": "Situação ligada ao estudo",
+    "section": "experience",
+    "scope": "item",
+    "order": 440,
+    "version": 2
+  },
+  "livre_referencias.contato": {
+    "key": "livre_referencias.contato",
+    "label": "Lembro de onde ou como tive contato com isso.",
+    "section": "control",
+    "scope": "control",
+    "order": 441,
+    "version": 2
+  },
+  "livre_referencias.contato.contato": {
+    "key": "livre_referencias.contato.contato",
+    "label": "Origem do contato com a referência",
+    "section": "experience",
+    "scope": "item",
+    "order": 442,
+    "version": 2
+  },
+  "livre_referencias.uso": {
+    "key": "livre_referencias.uso",
+    "label": "Sei dizer algo que faço ou já fiz com isso.",
+    "section": "control",
+    "scope": "control",
+    "order": 443,
+    "version": 2
+  },
+  "livre_referencias.uso.acao": {
+    "key": "livre_referencias.uso.acao",
+    "label": "Ação com a referência",
+    "section": "experience",
+    "scope": "item",
+    "order": 444,
+    "version": 2
+  },
+  "livre_referencias.obra": {
+    "key": "livre_referencias.obra",
+    "label": "Associo isso a uma obra ou história que conheço.",
+    "section": "control",
+    "scope": "control",
+    "order": 445,
+    "version": 2
+  },
+  "livre_referencias.obra.obra": {
+    "key": "livre_referencias.obra.obra",
+    "label": "Obra associada à referência",
+    "section": "connections",
+    "scope": "item",
+    "order": 446,
+    "version": 2
+  },
+  "livre_referencias.obra.parte": {
+    "key": "livre_referencias.obra.parte",
+    "label": "Parte da obra associada",
+    "section": "connections",
+    "scope": "item",
+    "order": 447,
+    "version": 2
+  },
+  "livre_referencias.pessoas": {
+    "key": "livre_referencias.pessoas",
+    "label": "Associo isso a pessoas ou grupos.",
+    "section": "control",
+    "scope": "control",
+    "order": 448,
+    "version": 2
+  },
+  "livre_referencias.pessoas.quem": {
+    "key": "livre_referencias.pessoas.quem",
+    "label": "Pessoas ligadas à referência",
+    "section": "connections",
+    "scope": "item",
+    "order": 449,
+    "version": 2
+  },
+  "livre_referencias.pessoas.contexto": {
+    "key": "livre_referencias.pessoas.contexto",
+    "label": "Contexto da associação pessoal",
+    "section": "connections",
+    "scope": "item",
+    "order": 450,
+    "version": 2
+  },
+  "livre_referencias.ocasiao": {
+    "key": "livre_referencias.ocasiao",
+    "label": "Lembro de uma ocasião ligada a isso.",
+    "section": "control",
+    "scope": "control",
+    "order": 451,
+    "version": 2
+  },
+  "livre_referencias.ocasiao.ocasiao": {
+    "key": "livre_referencias.ocasiao.ocasiao",
+    "label": "Ocasião ligada à referência",
+    "section": "experience",
+    "scope": "item",
+    "order": 452,
+    "version": 2
+  },
+  "livre_referencias.detalhe": {
+    "key": "livre_referencias.detalhe",
+    "label": "Quero guardar um detalhe que reconheço.",
+    "section": "control",
+    "scope": "control",
+    "order": 453,
+    "version": 2
+  },
+  "livre_referencias.detalhe.detalhe": {
+    "key": "livre_referencias.detalhe.detalhe",
+    "label": "Detalhe lembrado da referência",
+    "section": "about",
+    "scope": "item",
+    "order": 454,
+    "version": 2
+  },
+  "common.use_preference": {
+    "key": "common.use_preference",
+    "label": "Quero encontrar este item em exemplos de estudo?",
+    "section": "preference",
+    "scope": "preference",
+    "order": 455,
+    "version": 2
+  },
+  "common.interest": {
+    "key": "common.interest",
+    "label": "O que me interessa",
+    "section": "experience",
+    "scope": "item",
+    "order": 456,
+    "version": 2
+  },
+  "common.history": {
+    "key": "common.history",
+    "label": "Lembranças e fases da vida",
+    "section": "experience",
+    "scope": "item",
+    "order": 457,
+    "version": 2
+  },
+  "common.change": {
+    "key": "common.change",
+    "label": "O que mudou para mim",
+    "section": "experience",
+    "scope": "item",
+    "order": 458,
+    "version": 2
+  },
+  "RGC-001": {
+    "key": "RGC-001",
+    "label": "Como registrei este item",
+    "section": "about",
+    "scope": "item",
+    "order": 459,
+    "version": 2
+  },
+  "RGC-002": {
+    "key": "RGC-002",
+    "label": "Esta referência faz parte da sua vida hoje?",
+    "section": "about",
+    "scope": "item",
+    "order": 460,
+    "version": 2
+  },
+  "RGC-003": {
+    "key": "RGC-003",
+    "label": "Qual descrição combina mais com o tempo que você conhece esta referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 461,
+    "version": 2
+  },
+  "RGC-004": {
+    "key": "RGC-004",
+    "label": "Você costuma voltar a esta referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 462,
+    "version": 2
+  },
+  "RGC-005": {
+    "key": "RGC-005",
+    "label": "O que esta referência representa para você?",
+    "section": "about",
+    "scope": "item",
+    "order": 463,
+    "version": 2
+  },
+  "RGC-006": {
+    "key": "RGC-006",
+    "label": "Você gostaria de encontrar esta referência em exemplos de estudo?",
+    "section": "preference",
+    "scope": "preference",
+    "order": 464,
+    "version": 2
+  },
+  "RGC-007": {
+    "key": "RGC-007",
+    "label": "O que você consegue lembrar desta referência agora?",
+    "section": "control",
+    "scope": "control",
+    "order": 465,
+    "version": 2
+  },
+  "RGC-008": {
+    "key": "RGC-008",
+    "label": "Um detalhe que lembro",
+    "section": "about",
+    "scope": "item",
+    "order": 466,
+    "version": 2
+  },
+  "RGC-009": {
+    "key": "RGC-009",
+    "label": "Uma ocasião ou fase da vida",
+    "section": "experience",
+    "scope": "item",
+    "order": 467,
+    "version": 2
+  },
+  "RGC-010": {
+    "key": "RGC-010",
+    "label": "Pessoas que associo a este item",
+    "section": "connections",
+    "scope": "item",
+    "order": 468,
+    "version": 2
+  },
+  "RGC-011": {
+    "key": "RGC-011",
+    "label": "Uma lembrança",
+    "section": "experience",
+    "scope": "item",
+    "order": 469,
+    "version": 2
+  },
+  "RGC-012": {
+    "key": "RGC-012",
+    "label": "Quanto apoio você precisaria para reconhecer esta referência numa explicação?",
+    "section": "preference",
+    "scope": "preference",
+    "order": 470,
+    "version": 2
+  },
+  "RGC-013": {
+    "key": "RGC-013",
+    "label": "Com o que comparo",
+    "section": "about",
+    "scope": "item",
+    "order": 471,
+    "version": 2
+  },
+  "RGC-014": {
+    "key": "RGC-014",
+    "label": "O que percebo nessa comparação",
+    "section": "about",
+    "scope": "item",
+    "order": 472,
+    "version": 2
+  },
+  "RGC-015": {
+    "key": "RGC-015",
+    "label": "Comparando com quando a conheceu, como está seu interesse por esta referência hoje?",
+    "section": "experience",
+    "scope": "item",
+    "order": 473,
+    "version": 2
+  },
+  "RGC-016": {
+    "key": "RGC-016",
+    "label": "De onde vêm os detalhes da situação que você contou?",
+    "section": "about",
+    "scope": "item",
+    "order": 474,
+    "version": 2
+  },
+  "RCO-001": {
+    "key": "RCO-001",
+    "label": "O que faz parte do seu contato com comida?",
+    "section": "theme",
+    "scope": "theme",
+    "order": 475,
+    "version": 2
+  },
+  "RCO-002": {
+    "key": "RCO-002",
+    "label": "O que você quer registrar agora?",
+    "section": "about",
+    "scope": "item",
+    "order": 476,
+    "version": 2
+  },
+  "RCO-003": {
+    "key": "RCO-003",
+    "label": "Você já preparou isso?",
+    "section": "about",
+    "scope": "item",
+    "order": 477,
+    "version": 2
+  },
+  "RCO-004": {
+    "key": "RCO-004",
+    "label": "Quais partes desse preparo você lembra?",
+    "section": "about",
+    "scope": "item",
+    "order": 478,
+    "version": 2
+  },
+  "RCO-005": {
+    "key": "RCO-005",
+    "label": "Qual etapa do preparo você lembra primeiro?",
+    "section": "about",
+    "scope": "item",
+    "order": 479,
+    "version": 2
+  },
+  "RCO-006": {
+    "key": "RCO-006",
+    "label": "Nesse preparo, alguma etapa precisa esperar outra terminar?",
+    "section": "about",
+    "scope": "item",
+    "order": 480,
+    "version": 2
+  },
+  "RCO-007": {
+    "key": "RCO-007",
+    "label": "Qual etapa precisa esperar qual outra?",
+    "section": "about",
+    "scope": "item",
+    "order": 481,
+    "version": 2
+  },
+  "RCO-008": {
+    "key": "RCO-008",
+    "label": "O que costuma importar quando você escolhe esse prato ou preparo?",
+    "section": "about",
+    "scope": "item",
+    "order": 482,
+    "version": 2
+  },
+  "RCO-009": {
+    "key": "RCO-009",
+    "label": "Qual ingrediente você associa mais facilmente a essa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 483,
+    "version": 2
+  },
+  "RCO-010": {
+    "key": "RCO-010",
+    "label": "Como você costuma encontrar uma receita que já conhece?",
+    "section": "about",
+    "scope": "item",
+    "order": 484,
+    "version": 2
+  },
+  "RCO-011": {
+    "key": "RCO-011",
+    "label": "O que você procura primeiro para reconhecer essa receita?",
+    "section": "about",
+    "scope": "item",
+    "order": 485,
+    "version": 2
+  },
+  "RCO-012": {
+    "key": "RCO-012",
+    "label": "Se quiser, conte uma parte do preparo do seu jeito.",
+    "section": "about",
+    "scope": "item",
+    "order": 486,
+    "version": 2
+  },
+  "RMU-001": {
+    "key": "RMU-001",
+    "label": "O que faz parte do seu contato com música?",
+    "section": "theme",
+    "scope": "theme",
+    "order": 487,
+    "version": 2
+  },
+  "RMU-002": {
+    "key": "RMU-002",
+    "label": "O que você quer registrar agora?",
+    "section": "about",
+    "scope": "item",
+    "order": 488,
+    "version": 2
+  },
+  "RMU-003": {
+    "key": "RMU-003",
+    "label": "O que você reconhece nessa referência musical?",
+    "section": "about",
+    "scope": "item",
+    "order": 489,
+    "version": 2
+  },
+  "RMU-004": {
+    "key": "RMU-004",
+    "label": "Em que situações você costuma ouvir essa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 490,
+    "version": 2
+  },
+  "RMU-005": {
+    "key": "RMU-005",
+    "label": "Como você decide quais músicas entram nessa playlist?",
+    "section": "about",
+    "scope": "item",
+    "order": 491,
+    "version": 2
+  },
+  "RMU-006": {
+    "key": "RMU-006",
+    "label": "Você costuma mudar a ordem das músicas nessa playlist?",
+    "section": "about",
+    "scope": "item",
+    "order": 492,
+    "version": 2
+  },
+  "RMU-007": {
+    "key": "RMU-007",
+    "label": "O que costuma orientar essa mudança de ordem?",
+    "section": "about",
+    "scope": "item",
+    "order": 493,
+    "version": 2
+  },
+  "RMU-008": {
+    "key": "RMU-008",
+    "label": "Que ideia dessa letra você lembra?",
+    "section": "about",
+    "scope": "item",
+    "order": 494,
+    "version": 2
+  },
+  "RMU-009": {
+    "key": "RMU-009",
+    "label": "Você conhece mais de uma versão dessa música?",
+    "section": "about",
+    "scope": "item",
+    "order": 495,
+    "version": 2
+  },
+  "RMU-010": {
+    "key": "RMU-010",
+    "label": "Que diferença entre essas versões você percebe?",
+    "section": "about",
+    "scope": "item",
+    "order": 496,
+    "version": 2
+  },
+  "RMU-011": {
+    "key": "RMU-011",
+    "label": "Quando você toca ou canta, o que consegue reconhecer nessa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 497,
+    "version": 2
+  },
+  "RMU-012": {
+    "key": "RMU-012",
+    "label": "Se quiser, conte o que essa referência musical representa para você hoje.",
+    "section": "about",
+    "scope": "item",
+    "order": 498,
+    "version": 2
+  },
+  "RLI-001": {
+    "key": "RLI-001",
+    "label": "Como as histórias costumam aparecer na sua vida?",
+    "section": "theme",
+    "scope": "theme",
+    "order": 499,
+    "version": 2
+  },
+  "RLI-002": {
+    "key": "RLI-002",
+    "label": "O que você quer registrar agora?",
+    "section": "about",
+    "scope": "item",
+    "order": 500,
+    "version": 2
+  },
+  "RLI-003": {
+    "key": "RLI-003",
+    "label": "O que você lembra dessa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 501,
+    "version": 2
+  },
+  "RLI-004": {
+    "key": "RLI-004",
+    "label": "Que acontecimento você associa a essa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 502,
+    "version": 2
+  },
+  "RLI-005": {
+    "key": "RLI-005",
+    "label": "Que relação entre personagens você lembra?",
+    "section": "about",
+    "scope": "item",
+    "order": 503,
+    "version": 2
+  },
+  "RLI-006": {
+    "key": "RLI-006",
+    "label": "Que escolha de uma personagem você consegue contar?",
+    "section": "about",
+    "scope": "item",
+    "order": 504,
+    "version": 2
+  },
+  "RLI-007": {
+    "key": "RLI-007",
+    "label": "O que você percebe na organização dessa história?",
+    "section": "about",
+    "scope": "item",
+    "order": 505,
+    "version": 2
+  },
+  "RLI-008": {
+    "key": "RLI-008",
+    "label": "Que ideia ligada a essa referência você lembra com suas palavras?",
+    "section": "about",
+    "scope": "item",
+    "order": 506,
+    "version": 2
+  },
+  "RLI-009": {
+    "key": "RLI-009",
+    "label": "Quando volta a essa obra, como encontra o que procura?",
+    "section": "about",
+    "scope": "item",
+    "order": 507,
+    "version": 2
+  },
+  "RLI-010": {
+    "key": "RLI-010",
+    "label": "Se quiser, explique o que essa passagem ou ideia significa para você.",
+    "section": "about",
+    "scope": "item",
+    "order": 508,
+    "version": 2
+  },
+  "RFI-001": {
+    "key": "RFI-001",
+    "label": "Como você costuma acompanhar filmes e séries?",
+    "section": "theme",
+    "scope": "theme",
+    "order": 509,
+    "version": 2
+  },
+  "RFI-002": {
+    "key": "RFI-002",
+    "label": "O que você quer registrar agora?",
+    "section": "about",
+    "scope": "item",
+    "order": 510,
+    "version": 2
+  },
+  "RFI-003": {
+    "key": "RFI-003",
+    "label": "O que você reconhece nessa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 511,
+    "version": 2
+  },
+  "RFI-004": {
+    "key": "RFI-004",
+    "label": "Qual cena vem à sua memória?",
+    "section": "about",
+    "scope": "item",
+    "order": 512,
+    "version": 2
+  },
+  "RFI-005": {
+    "key": "RFI-005",
+    "label": "Qual escolha de uma personagem você lembra?",
+    "section": "about",
+    "scope": "item",
+    "order": 513,
+    "version": 2
+  },
+  "RFI-006": {
+    "key": "RFI-006",
+    "label": "O que acontece depois dessa escolha?",
+    "section": "about",
+    "scope": "item",
+    "order": 514,
+    "version": 2
+  },
+  "RFI-007": {
+    "key": "RFI-007",
+    "label": "Que relação entre personagens é fácil de reconhecer para você?",
+    "section": "about",
+    "scope": "item",
+    "order": 515,
+    "version": 2
+  },
+  "RFI-008": {
+    "key": "RFI-008",
+    "label": "Que detalhe do lugar da história você lembra?",
+    "section": "about",
+    "scope": "item",
+    "order": 516,
+    "version": 2
+  },
+  "RFI-009": {
+    "key": "RFI-009",
+    "label": "A história mostra acontecimentos fora da ordem em que ocorreram?",
+    "section": "about",
+    "scope": "item",
+    "order": 517,
+    "version": 2
+  },
+  "RFI-010": {
+    "key": "RFI-010",
+    "label": "Se quiser, conte o que essa cena faz você pensar.",
+    "section": "about",
+    "scope": "item",
+    "order": 518,
+    "version": 2
+  },
+  "RFI-011": {
+    "key": "RFI-011",
+    "label": "Como você encontra um episódio ou uma cena que quer rever?",
+    "section": "about",
+    "scope": "item",
+    "order": 519,
+    "version": 2
+  },
+  "RJO-001": {
+    "key": "RJO-001",
+    "label": "Como os jogos fazem parte da sua vida?",
+    "section": "theme",
+    "scope": "theme",
+    "order": 520,
+    "version": 2
+  },
+  "RJO-002": {
+    "key": "RJO-002",
+    "label": "O que você quer registrar agora?",
+    "section": "about",
+    "scope": "item",
+    "order": 521,
+    "version": 2
+  },
+  "RJO-003": {
+    "key": "RJO-003",
+    "label": "Quais partes desse jogo você conhece?",
+    "section": "about",
+    "scope": "item",
+    "order": 522,
+    "version": 2
+  },
+  "RJO-004": {
+    "key": "RJO-004",
+    "label": "O que indica que a pessoa venceu ou progrediu nesse jogo?",
+    "section": "about",
+    "scope": "item",
+    "order": 523,
+    "version": 2
+  },
+  "RJO-005": {
+    "key": "RJO-005",
+    "label": "Qual regra desse jogo você consegue explicar?",
+    "section": "about",
+    "scope": "item",
+    "order": 524,
+    "version": 2
+  },
+  "RJO-006": {
+    "key": "RJO-006",
+    "label": "Como é a ordem das jogadas?",
+    "section": "about",
+    "scope": "item",
+    "order": 525,
+    "version": 2
+  },
+  "RJO-007": {
+    "key": "RJO-007",
+    "label": "Há alguma ação que só pode acontecer em uma condição específica?",
+    "section": "about",
+    "scope": "item",
+    "order": 526,
+    "version": 2
+  },
+  "RJO-008": {
+    "key": "RJO-008",
+    "label": "Qual ação depende de qual condição?",
+    "section": "about",
+    "scope": "item",
+    "order": 527,
+    "version": 2
+  },
+  "RJO-009": {
+    "key": "RJO-009",
+    "label": "Qual recurso ou peça é fácil de reconhecer nesse jogo?",
+    "section": "about",
+    "scope": "item",
+    "order": 528,
+    "version": 2
+  },
+  "RJO-010": {
+    "key": "RJO-010",
+    "label": "O que você considera ao escolher uma jogada?",
+    "section": "about",
+    "scope": "item",
+    "order": 529,
+    "version": 2
+  },
+  "RJO-011": {
+    "key": "RJO-011",
+    "label": "Que formas de participar você conhece nesse jogo?",
+    "section": "about",
+    "scope": "item",
+    "order": 530,
+    "version": 2
+  },
+  "RJO-012": {
+    "key": "RJO-012",
+    "label": "Se quiser, conte uma jogada que ajuda a entender esse jogo.",
+    "section": "about",
+    "scope": "item",
+    "order": 531,
+    "version": 2
+  },
+  "RID-001": {
+    "key": "RID-001",
+    "label": "Como você costuma ter contato com ideias ou tradições?",
+    "section": "theme",
+    "scope": "theme",
+    "order": 532,
+    "version": 2
+  },
+  "RID-002": {
+    "key": "RID-002",
+    "label": "O que você quer registrar agora?",
+    "section": "about",
+    "scope": "item",
+    "order": 533,
+    "version": 2
+  },
+  "RID-003": {
+    "key": "RID-003",
+    "label": "O que você lembra dessa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 534,
+    "version": 2
+  },
+  "RID-004": {
+    "key": "RID-004",
+    "label": "Como você explicaria essa ideia com suas palavras?",
+    "section": "about",
+    "scope": "item",
+    "order": 535,
+    "version": 2
+  },
+  "RID-005": {
+    "key": "RID-005",
+    "label": "Que razão ou argumento você associa a essa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 536,
+    "version": 2
+  },
+  "RID-006": {
+    "key": "RID-006",
+    "label": "Qual exemplo dessa ideia você lembra?",
+    "section": "about",
+    "scope": "item",
+    "order": 537,
+    "version": 2
+  },
+  "RID-007": {
+    "key": "RID-007",
+    "label": "Que dúvida você mantém sobre essa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 538,
+    "version": 2
+  },
+  "RID-008": {
+    "key": "RID-008",
+    "label": "O que chama sua atenção nessa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 539,
+    "version": 2
+  },
+  "RID-009": {
+    "key": "RID-009",
+    "label": "Há uma diferença entre palavras dessa referência que você consegue explicar?",
+    "section": "about",
+    "scope": "item",
+    "order": 540,
+    "version": 2
+  },
+  "RID-010": {
+    "key": "RID-010",
+    "label": "Onde você conheceu essa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 541,
+    "version": 2
+  },
+  "RID-011": {
+    "key": "RID-011",
+    "label": "Se quiser, conte em que situação essa ideia lhe vem à cabeça.",
+    "section": "about",
+    "scope": "item",
+    "order": 542,
+    "version": 2
+  },
+  "RAT-001": {
+    "key": "RAT-001",
+    "label": "Que atividades você conhece por fazer ou acompanhar?",
+    "section": "theme",
+    "scope": "theme",
+    "order": 543,
+    "version": 2
+  },
+  "RAT-002": {
+    "key": "RAT-002",
+    "label": "O que você quer registrar agora?",
+    "section": "about",
+    "scope": "item",
+    "order": 544,
+    "version": 2
+  },
+  "RAT-003": {
+    "key": "RAT-003",
+    "label": "O que você procura conseguir com essa atividade?",
+    "section": "about",
+    "scope": "item",
+    "order": 545,
+    "version": 2
+  },
+  "RAT-004": {
+    "key": "RAT-004",
+    "label": "O que você costuma consultar para fazer essa atividade?",
+    "section": "about",
+    "scope": "item",
+    "order": 546,
+    "version": 2
+  },
+  "RAT-005": {
+    "key": "RAT-005",
+    "label": "Como é a ordem das etapas dessa atividade?",
+    "section": "about",
+    "scope": "item",
+    "order": 547,
+    "version": 2
+  },
+  "RAT-006": {
+    "key": "RAT-006",
+    "label": "Qual etapa você costuma fazer primeiro?",
+    "section": "about",
+    "scope": "item",
+    "order": 548,
+    "version": 2
+  },
+  "RAT-007": {
+    "key": "RAT-007",
+    "label": "Qual etapa depende de outra para começar, se houver?",
+    "section": "about",
+    "scope": "item",
+    "order": 549,
+    "version": 2
+  },
+  "RAT-008": {
+    "key": "RAT-008",
+    "label": "O que você costuma conferir nessa atividade?",
+    "section": "about",
+    "scope": "item",
+    "order": 550,
+    "version": 2
+  },
+  "RAT-009": {
+    "key": "RAT-009",
+    "label": "Qual decisão você costuma precisar tomar nessa atividade?",
+    "section": "about",
+    "scope": "item",
+    "order": 551,
+    "version": 2
+  },
+  "RAT-010": {
+    "key": "RAT-010",
+    "label": "Como você costuma organizar as informações dessa atividade?",
+    "section": "about",
+    "scope": "item",
+    "order": 552,
+    "version": 2
+  },
+  "RAT-011": {
+    "key": "RAT-011",
+    "label": "Qual uso dessa ferramenta você conhece melhor?",
+    "section": "about",
+    "scope": "item",
+    "order": 553,
+    "version": 2
+  },
+  "RAT-012": {
+    "key": "RAT-012",
+    "label": "Como você percebe que uma parte da atividade precisa ser refeita?",
+    "section": "about",
+    "scope": "item",
+    "order": 554,
+    "version": 2
+  },
+  "RLU-001": {
+    "key": "RLU-001",
+    "label": "Que tipo de lugar você quer registrar agora?",
+    "section": "about",
+    "scope": "item",
+    "order": 555,
+    "version": 2
+  },
+  "RLU-009": {
+    "key": "RLU-009",
+    "label": "Você conhece esse lugar de visitas presenciais?",
+    "section": "about",
+    "scope": "item",
+    "order": 556,
+    "version": 2
+  },
+  "RLU-002": {
+    "key": "RLU-002",
+    "label": "O que torna esse lugar fácil de reconhecer para você?",
+    "section": "about",
+    "scope": "item",
+    "order": 557,
+    "version": 2
+  },
+  "RLU-003": {
+    "key": "RLU-003",
+    "label": "Que situações você associa a esse lugar?",
+    "section": "about",
+    "scope": "item",
+    "order": 558,
+    "version": 2
+  },
+  "RLU-004": {
+    "key": "RLU-004",
+    "label": "Qual ponto de referência você reconhece nesse lugar?",
+    "section": "about",
+    "scope": "item",
+    "order": 559,
+    "version": 2
+  },
+  "RLU-005": {
+    "key": "RLU-005",
+    "label": "Que relação entre duas partes desse lugar você lembra?",
+    "section": "about",
+    "scope": "item",
+    "order": 560,
+    "version": 2
+  },
+  "RLU-006": {
+    "key": "RLU-006",
+    "label": "Como você costuma se orientar nesse lugar?",
+    "section": "about",
+    "scope": "item",
+    "order": 561,
+    "version": 2
+  },
+  "RLU-007": {
+    "key": "RLU-007",
+    "label": "Que ponto do caminho costuma indicar o próximo passo?",
+    "section": "about",
+    "scope": "item",
+    "order": 562,
+    "version": 2
+  },
+  "RLU-008": {
+    "key": "RLU-008",
+    "label": "O que você procura quando vai a esse lugar?",
+    "section": "about",
+    "scope": "item",
+    "order": 563,
+    "version": 2
+  },
+  "RLU-010": {
+    "key": "RLU-010",
+    "label": "O que costuma contar quando você escolhe esse comércio ou restaurante?",
+    "section": "about",
+    "scope": "item",
+    "order": 564,
+    "version": 2
+  },
+  "RLU-011": {
+    "key": "RLU-011",
+    "label": "Se quiser, conte o que esse lugar representa na sua história.",
+    "section": "about",
+    "scope": "item",
+    "order": 565,
+    "version": 2
+  },
+  "RPE-001": {
+    "key": "RPE-001",
+    "label": "Por onde você quer começar agora?",
+    "section": "about",
+    "scope": "item",
+    "order": 566,
+    "version": 2
+  },
+  "RPE-002": {
+    "key": "RPE-002",
+    "label": "Que situações ajudam você a lembrar dessa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 567,
+    "version": 2
+  },
+  "RPE-003": {
+    "key": "RPE-003",
+    "label": "Qual atividade concreta você associa a essa referência?",
+    "section": "about",
+    "scope": "item",
+    "order": 568,
+    "version": 2
+  },
+  "RPE-004": {
+    "key": "RPE-004",
+    "label": "Como as pessoas participam dessa atividade?",
+    "section": "about",
+    "scope": "item",
+    "order": 569,
+    "version": 2
+  },
+  "RPE-005": {
+    "key": "RPE-005",
+    "label": "Qual parte depende da participação de outra pessoa?",
+    "section": "about",
+    "scope": "item",
+    "order": 570,
+    "version": 2
+  },
+  "RPE-006": {
+    "key": "RPE-006",
+    "label": "Que momento dessa atividade você lembra com facilidade?",
+    "section": "about",
+    "scope": "item",
+    "order": 571,
+    "version": 2
+  },
+  "RPE-007": {
+    "key": "RPE-007",
+    "label": "Como você conhece essa experiência?",
+    "section": "about",
+    "scope": "item",
+    "order": 572,
+    "version": 2
+  },
+  "RPE-008": {
+    "key": "RPE-008",
+    "label": "Há algo dessa experiência que você usa em outras situações?",
+    "section": "about",
+    "scope": "item",
+    "order": 573,
+    "version": 2
+  },
+  "RPE-009": {
+    "key": "RPE-009",
+    "label": "O que você passou a usar em outras situações?",
+    "section": "about",
+    "scope": "item",
+    "order": 574,
+    "version": 2
+  },
+  "RPE-010": {
+    "key": "RPE-010",
+    "label": "Que partes você gostaria de reconhecer num exemplo de estudo?",
+    "section": "about",
+    "scope": "item",
+    "order": 575,
+    "version": 2
+  },
+  "RPE-011": {
+    "key": "RPE-011",
+    "label": "Se quiser, conte uma parte dessa situação com suas palavras.",
+    "section": "about",
+    "scope": "item",
+    "order": 576,
+    "version": 2
+  },
+  "RES-001": {
+    "key": "RES-001",
+    "label": "Como você teve contato com coisas que já estudou?",
+    "section": "theme",
+    "scope": "theme",
+    "order": 577,
+    "version": 2
+  },
+  "RES-002": {
+    "key": "RES-002",
+    "label": "O que você quer registrar agora?",
+    "section": "about",
+    "scope": "item",
+    "order": 578,
+    "version": 2
+  },
+  "RES-003": {
+    "key": "RES-003",
+    "label": "O que você lembra desse estudo?",
+    "section": "about",
+    "scope": "item",
+    "order": 579,
+    "version": 2
+  },
+  "RES-004": {
+    "key": "RES-004",
+    "label": "Que exemplo desse assunto você lembra?",
+    "section": "about",
+    "scope": "item",
+    "order": 580,
+    "version": 2
+  },
+  "RES-005": {
+    "key": "RES-005",
+    "label": "Como você explicaria essa ideia com suas palavras?",
+    "section": "about",
+    "scope": "item",
+    "order": 581,
+    "version": 2
+  },
+  "RES-006": {
+    "key": "RES-006",
+    "label": "Qual passo desse procedimento você consegue repetir?",
+    "section": "about",
+    "scope": "item",
+    "order": 582,
+    "version": 2
+  },
+  "RES-007": {
+    "key": "RES-007",
+    "label": "Que diferença entre duas coisas desse assunto você lembra?",
+    "section": "about",
+    "scope": "item",
+    "order": 583,
+    "version": 2
+  },
+  "RES-008": {
+    "key": "RES-008",
+    "label": "Em que situação você já usou algo desse estudo?",
+    "section": "about",
+    "scope": "item",
+    "order": 584,
+    "version": 2
+  },
+  "RES-009": {
+    "key": "RES-009",
+    "label": "O que você já fez para entender esse assunto?",
+    "section": "about",
+    "scope": "item",
+    "order": 585,
+    "version": 2
+  },
+  "RES-010": {
+    "key": "RES-010",
+    "label": "Qual palavra desse assunto você reconhece, mas gostaria de entender melhor?",
+    "section": "about",
+    "scope": "item",
+    "order": 586,
+    "version": 2
+  },
+  "RES-011": {
+    "key": "RES-011",
+    "label": "Se quiser, conte uma maneira de fazer algo que você associa a esse estudo.",
+    "section": "about",
+    "scope": "item",
+    "order": 587,
+    "version": 2
+  },
+  "comida.detail": {
+    "key": "comida.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 588,
+    "version": 2
+  },
+  "comida.facet.culinarias": {
+    "key": "comida.facet.culinarias",
+    "label": "Culinárias e modos de cozinhar",
+    "section": "context",
+    "scope": "item",
+    "order": 589,
+    "version": 2
+  },
+  "comida.facet.adaptacao": {
+    "key": "comida.facet.adaptacao",
+    "label": "Adaptação ou receita pessoal",
+    "section": "context",
+    "scope": "item",
+    "order": 590,
+    "version": 2
+  },
+  "comida.action.preparo.componentes": {
+    "key": "comida.action.preparo.componentes",
+    "label": "Ingredientes ou pratos relacionados",
+    "section": "about",
+    "scope": "item",
+    "order": 591,
+    "version": 2
+  },
+  "comida.action.preparo.uso": {
+    "key": "comida.action.preparo.uso",
+    "label": "Parte do preparo",
+    "section": "about",
+    "scope": "item",
+    "order": 592,
+    "version": 2
+  },
+  "comida.action.ocasiao.contexto": {
+    "key": "comida.action.ocasiao.contexto",
+    "label": "Ocasião",
+    "section": "experience",
+    "scope": "item",
+    "order": 593,
+    "version": 2
+  },
+  "preparo.detail": {
+    "key": "preparo.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 594,
+    "version": 2
+  },
+  "preparo.facet.prato": {
+    "key": "preparo.facet.prato",
+    "label": "Prato ou comida",
+    "section": "context",
+    "scope": "item",
+    "order": 595,
+    "version": 2
+  },
+  "preparo.action.utensilios.itens": {
+    "key": "preparo.action.utensilios.itens",
+    "label": "Utensílios e usos",
+    "section": "about",
+    "scope": "item",
+    "order": 596,
+    "version": 2
+  },
+  "preparo.action.ordem_ponto.ordem": {
+    "key": "preparo.action.ordem_ponto.ordem",
+    "label": "Ordem das etapas",
+    "section": "about",
+    "scope": "item",
+    "order": 597,
+    "version": 2
+  },
+  "preparo.action.ordem_ponto.ponto": {
+    "key": "preparo.action.ordem_ponto.ponto",
+    "label": "Ponto do preparo",
+    "section": "about",
+    "scope": "item",
+    "order": 598,
+    "version": 2
+  },
+  "preparo.action.origem_variacao.origem": {
+    "key": "preparo.action.origem_variacao.origem",
+    "label": "Como aprendeu",
+    "section": "about",
+    "scope": "item",
+    "order": 599,
+    "version": 2
+  },
+  "preparo.action.origem_variacao.variacao": {
+    "key": "preparo.action.origem_variacao.variacao",
+    "label": "Outro jeito",
+    "section": "about",
+    "scope": "item",
+    "order": 600,
+    "version": 2
+  },
+  "musica.detail": {
+    "key": "musica.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 601,
+    "version": 2
+  },
+  "musica.facet.creditos": {
+    "key": "musica.facet.creditos",
+    "label": "Quem canta, toca ou compõe",
+    "section": "context",
+    "scope": "item",
+    "order": 602,
+    "version": 2
+  },
+  "musica.facet.versao": {
+    "key": "musica.facet.versao",
+    "label": "Versão ou gravação",
+    "section": "context",
+    "scope": "item",
+    "order": 603,
+    "version": 2
+  },
+  "musica.facet.conjuntos": {
+    "key": "musica.facet.conjuntos",
+    "label": "Álbum ou seleção",
+    "section": "context",
+    "scope": "item",
+    "order": 604,
+    "version": 2
+  },
+  "musica.action.letra.ideia": {
+    "key": "musica.action.letra.ideia",
+    "label": "Passagem ou ideia da letra",
+    "section": "about",
+    "scope": "item",
+    "order": 605,
+    "version": 2
+  },
+  "musica.action.letra.vozes": {
+    "key": "musica.action.letra.vozes",
+    "label": "Vozes da letra",
+    "section": "about",
+    "scope": "item",
+    "order": 606,
+    "version": 2
+  },
+  "musica.action.escuta.contexto": {
+    "key": "musica.action.escuta.contexto",
+    "label": "Quando você ouve",
+    "section": "experience",
+    "scope": "item",
+    "order": 607,
+    "version": 2
+  },
+  "musica.action.versoes.comparacao": {
+    "key": "musica.action.versoes.comparacao",
+    "label": "Versões e diferença",
+    "section": "about",
+    "scope": "item",
+    "order": 608,
+    "version": 2
+  },
+  "criador.detail": {
+    "key": "criador.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 609,
+    "version": 2
+  },
+  "criador.facet.trabalhos": {
+    "key": "criador.facet.trabalhos",
+    "label": "Trabalhos e participação",
+    "section": "context",
+    "scope": "item",
+    "order": 610,
+    "version": 2
+  },
+  "criador.action.contato.origem": {
+    "key": "criador.action.contato.origem",
+    "label": "Como você conheceu",
+    "section": "about",
+    "scope": "item",
+    "order": 611,
+    "version": 2
+  },
+  "criador.action.registro.fonte": {
+    "key": "criador.action.registro.fonte",
+    "label": "Trabalho ou apresentação",
+    "section": "about",
+    "scope": "item",
+    "order": 612,
+    "version": 2
+  },
+  "criador.action.registro.detalhe": {
+    "key": "criador.action.registro.detalhe",
+    "label": "O que você lembra",
+    "section": "about",
+    "scope": "item",
+    "order": 613,
+    "version": 2
+  },
+  "selecao_musical.detail": {
+    "key": "selecao_musical.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 614,
+    "version": 2
+  },
+  "selecao_musical.facet.creditos": {
+    "key": "selecao_musical.facet.creditos",
+    "label": "Artistas da gravação",
+    "section": "context",
+    "scope": "item",
+    "order": 615,
+    "version": 2
+  },
+  "selecao_musical.facet.musicas": {
+    "key": "selecao_musical.facet.musicas",
+    "label": "Músicas",
+    "section": "context",
+    "scope": "item",
+    "order": 616,
+    "version": 2
+  },
+  "selecao_musical.action.organizacao.criterio": {
+    "key": "selecao_musical.action.organizacao.criterio",
+    "label": "Escolha das músicas",
+    "section": "about",
+    "scope": "item",
+    "order": 617,
+    "version": 2
+  },
+  "selecao_musical.action.organizacao.ordem": {
+    "key": "selecao_musical.action.organizacao.ordem",
+    "label": "Ordem ou busca",
+    "section": "about",
+    "scope": "item",
+    "order": 618,
+    "version": 2
+  },
+  "selecao_musical.action.comparacao.diferenca": {
+    "key": "selecao_musical.action.comparacao.diferenca",
+    "label": "Músicas e diferenças",
+    "section": "about",
+    "scope": "item",
+    "order": 619,
+    "version": 2
+  },
+  "obra_escrita.detail": {
+    "key": "obra_escrita.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 620,
+    "version": 2
+  },
+  "obra_escrita.facet.autoria": {
+    "key": "obra_escrita.facet.autoria",
+    "label": "Autoria",
+    "section": "context",
+    "scope": "item",
+    "order": 621,
+    "version": 2
+  },
+  "obra_escrita.action.personagens.itens": {
+    "key": "obra_escrita.action.personagens.itens",
+    "label": "Personagens e ações",
+    "section": "about",
+    "scope": "item",
+    "order": 622,
+    "version": 2
+  },
+  "obra_escrita.action.passagens.itens": {
+    "key": "obra_escrita.action.passagens.itens",
+    "label": "Passagens",
+    "section": "about",
+    "scope": "item",
+    "order": 623,
+    "version": 2
+  },
+  "obra_escrita.action.anotacoes.itens": {
+    "key": "obra_escrita.action.anotacoes.itens",
+    "label": "Anotações da obra",
+    "section": "about",
+    "scope": "item",
+    "order": 624,
+    "version": 2
+  },
+  "personagem.detail": {
+    "key": "personagem.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 625,
+    "version": 2
+  },
+  "personagem.facet.obras": {
+    "key": "personagem.facet.obras",
+    "label": "Obras em que aparece",
+    "section": "context",
+    "scope": "item",
+    "order": 626,
+    "version": 2
+  },
+  "personagem.facet.interpretes": {
+    "key": "personagem.facet.interpretes",
+    "label": "Quem interpreta",
+    "section": "context",
+    "scope": "item",
+    "order": 627,
+    "version": 2
+  },
+  "personagem.action.cena.situacao": {
+    "key": "personagem.action.cena.situacao",
+    "label": "Cena ou situação",
+    "section": "about",
+    "scope": "item",
+    "order": 628,
+    "version": 2
+  },
+  "personagem.action.relacoes.itens": {
+    "key": "personagem.action.relacoes.itens",
+    "label": "Relações na obra",
+    "section": "about",
+    "scope": "item",
+    "order": 629,
+    "version": 2
+  },
+  "personagem.action.mudanca_fala.detalhe": {
+    "key": "personagem.action.mudanca_fala.detalhe",
+    "label": "Fala ou mudança",
+    "section": "about",
+    "scope": "item",
+    "order": 630,
+    "version": 2
+  },
+  "parte_obra.detail": {
+    "key": "parte_obra.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 631,
+    "version": 2
+  },
+  "parte_obra.facet.obras": {
+    "key": "parte_obra.facet.obras",
+    "label": "Obra em que aparece",
+    "section": "context",
+    "scope": "item",
+    "order": 632,
+    "version": 2
+  },
+  "parte_obra.facet.localizacao": {
+    "key": "parte_obra.facet.localizacao",
+    "label": "Localização na obra",
+    "section": "context",
+    "scope": "item",
+    "order": 633,
+    "version": 2
+  },
+  "parte_obra.action.participantes.itens": {
+    "key": "parte_obra.action.participantes.itens",
+    "label": "Participantes e ações",
+    "section": "about",
+    "scope": "item",
+    "order": 634,
+    "version": 2
+  },
+  "parte_obra.action.sequencia.contexto": {
+    "key": "parte_obra.action.sequencia.contexto",
+    "label": "Contexto da parte",
+    "section": "about",
+    "scope": "item",
+    "order": 635,
+    "version": 2
+  },
+  "parte_obra.action.leitura.interpretacao": {
+    "key": "parte_obra.action.leitura.interpretacao",
+    "label": "Como você entende",
+    "section": "about",
+    "scope": "item",
+    "order": 636,
+    "version": 2
+  },
+  "audiovisual.detail": {
+    "key": "audiovisual.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 637,
+    "version": 2
+  },
+  "audiovisual.facet.creditos": {
+    "key": "audiovisual.facet.creditos",
+    "label": "Criação e participação",
+    "section": "context",
+    "scope": "item",
+    "order": 638,
+    "version": 2
+  },
+  "audiovisual.action.partes.itens": {
+    "key": "audiovisual.action.partes.itens",
+    "label": "Cenas ou episódios",
+    "section": "about",
+    "scope": "item",
+    "order": 639,
+    "version": 2
+  },
+  "audiovisual.action.personagens.itens": {
+    "key": "audiovisual.action.personagens.itens",
+    "label": "Personagens",
+    "section": "about",
+    "scope": "item",
+    "order": 640,
+    "version": 2
+  },
+  "audiovisual.action.assistir.contexto": {
+    "key": "audiovisual.action.assistir.contexto",
+    "label": "Como assistiu ou conheceu",
+    "section": "about",
+    "scope": "item",
+    "order": 641,
+    "version": 2
+  },
+  "jogo.detail": {
+    "key": "jogo.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 642,
+    "version": 2
+  },
+  "jogo.facet.versao": {
+    "key": "jogo.facet.versao",
+    "label": "Versão ou jeito de jogar",
+    "section": "context",
+    "scope": "item",
+    "order": 643,
+    "version": 2
+  },
+  "jogo.action.regras.objetivo": {
+    "key": "jogo.action.regras.objetivo",
+    "label": "Objetivo do jogo",
+    "section": "about",
+    "scope": "item",
+    "order": 644,
+    "version": 2
+  },
+  "jogo.action.regras.regra": {
+    "key": "jogo.action.regras.regra",
+    "label": "Quando a regra vale",
+    "section": "about",
+    "scope": "item",
+    "order": 645,
+    "version": 2
+  },
+  "jogo.action.elementos.itens": {
+    "key": "jogo.action.elementos.itens",
+    "label": "Elementos e funções",
+    "section": "about",
+    "scope": "item",
+    "order": 646,
+    "version": 2
+  },
+  "jogo.action.situacoes.itens": {
+    "key": "jogo.action.situacoes.itens",
+    "label": "Situações de jogo",
+    "section": "about",
+    "scope": "item",
+    "order": 647,
+    "version": 2
+  },
+  "situacao_jogo.detail": {
+    "key": "situacao_jogo.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 648,
+    "version": 2
+  },
+  "situacao_jogo.facet.jogo": {
+    "key": "situacao_jogo.facet.jogo",
+    "label": "Jogo",
+    "section": "context",
+    "scope": "item",
+    "order": 649,
+    "version": 2
+  },
+  "situacao_jogo.action.condicoes.inicio": {
+    "key": "situacao_jogo.action.condicoes.inicio",
+    "label": "Situação inicial",
+    "section": "about",
+    "scope": "item",
+    "order": 650,
+    "version": 2
+  },
+  "situacao_jogo.action.condicoes.condicao": {
+    "key": "situacao_jogo.action.condicoes.condicao",
+    "label": "Condição da ação",
+    "section": "about",
+    "scope": "item",
+    "order": 651,
+    "version": 2
+  },
+  "situacao_jogo.action.alternativa.comparacao": {
+    "key": "situacao_jogo.action.alternativa.comparacao",
+    "label": "Alternativa e efeito",
+    "section": "about",
+    "scope": "item",
+    "order": 652,
+    "version": 2
+  },
+  "elemento_jogo.detail": {
+    "key": "elemento_jogo.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 653,
+    "version": 2
+  },
+  "elemento_jogo.facet.jogo": {
+    "key": "elemento_jogo.facet.jogo",
+    "label": "Jogo",
+    "section": "context",
+    "scope": "item",
+    "order": 654,
+    "version": 2
+  },
+  "elemento_jogo.action.uso.condicao": {
+    "key": "elemento_jogo.action.uso.condicao",
+    "label": "Quando aparece ou funciona",
+    "section": "about",
+    "scope": "item",
+    "order": 655,
+    "version": 2
+  },
+  "elemento_jogo.action.uso.escolha": {
+    "key": "elemento_jogo.action.uso.escolha",
+    "label": "Motivo da escolha",
+    "section": "about",
+    "scope": "item",
+    "order": 656,
+    "version": 2
+  },
+  "elemento_jogo.action.ligacoes.itens": {
+    "key": "elemento_jogo.action.ligacoes.itens",
+    "label": "Ligações no jogo",
+    "section": "about",
+    "scope": "item",
+    "order": 657,
+    "version": 2
+  },
+  "elemento_jogo.action.historia.relato": {
+    "key": "elemento_jogo.action.historia.relato",
+    "label": "Situação envolvendo o elemento",
+    "section": "about",
+    "scope": "item",
+    "order": 658,
+    "version": 2
+  },
+  "ideia.detail": {
+    "key": "ideia.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 659,
+    "version": 2
+  },
+  "ideia.facet.origens": {
+    "key": "ideia.facet.origens",
+    "label": "Onde encontrou",
+    "section": "context",
+    "scope": "item",
+    "order": 660,
+    "version": 2
+  },
+  "ideia.action.exemplo.relato": {
+    "key": "ideia.action.exemplo.relato",
+    "label": "Exemplo ou situação",
+    "section": "about",
+    "scope": "item",
+    "order": 661,
+    "version": 2
+  },
+  "ideia.action.comparacao.outra": {
+    "key": "ideia.action.comparacao.outra",
+    "label": "Outra ideia",
+    "section": "about",
+    "scope": "item",
+    "order": 662,
+    "version": 2
+  },
+  "ideia.action.comparacao.relacao": {
+    "key": "ideia.action.comparacao.relacao",
+    "label": "Semelhança ou diferença",
+    "section": "about",
+    "scope": "item",
+    "order": 663,
+    "version": 2
+  },
+  "ideia.action.duvida.pergunta": {
+    "key": "ideia.action.duvida.pergunta",
+    "label": "Dúvida",
+    "section": "about",
+    "scope": "item",
+    "order": 664,
+    "version": 2
+  },
+  "tradicao.detail": {
+    "key": "tradicao.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 665,
+    "version": 2
+  },
+  "tradicao.action.elementos.itens": {
+    "key": "tradicao.action.elementos.itens",
+    "label": "Elementos e sentidos",
+    "section": "about",
+    "scope": "item",
+    "order": 666,
+    "version": 2
+  },
+  "tradicao.action.contato.origem": {
+    "key": "tradicao.action.contato.origem",
+    "label": "Contato com a prática",
+    "section": "about",
+    "scope": "item",
+    "order": 667,
+    "version": 2
+  },
+  "tradicao.action.sentido.nota": {
+    "key": "tradicao.action.sentido.nota",
+    "label": "O que você quer lembrar",
+    "section": "about",
+    "scope": "item",
+    "order": 668,
+    "version": 2
+  },
+  "atividade.detail": {
+    "key": "atividade.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 669,
+    "version": 2
+  },
+  "atividade.facet.objetivo": {
+    "key": "atividade.facet.objetivo",
+    "label": "Objetivo ou situação",
+    "section": "context",
+    "scope": "item",
+    "order": 670,
+    "version": 2
+  },
+  "atividade.action.recursos.itens": {
+    "key": "atividade.action.recursos.itens",
+    "label": "Recursos e usos",
+    "section": "about",
+    "scope": "item",
+    "order": 671,
+    "version": 2
+  },
+  "atividade.action.organizacao.dependencia": {
+    "key": "atividade.action.organizacao.dependencia",
+    "label": "O que depende de quê",
+    "section": "about",
+    "scope": "item",
+    "order": 672,
+    "version": 2
+  },
+  "atividade.action.organizacao.conferencia": {
+    "key": "atividade.action.organizacao.conferencia",
+    "label": "Como confere",
+    "section": "about",
+    "scope": "item",
+    "order": 673,
+    "version": 2
+  },
+  "atividade.action.participacao.itens": {
+    "key": "atividade.action.participacao.itens",
+    "label": "Quem faz o quê",
+    "section": "about",
+    "scope": "item",
+    "order": 674,
+    "version": 2
+  },
+  "ferramenta.detail": {
+    "key": "ferramenta.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 675,
+    "version": 2
+  },
+  "ferramenta.facet.tarefa": {
+    "key": "ferramenta.facet.tarefa",
+    "label": "Tarefa ou projeto",
+    "section": "context",
+    "scope": "item",
+    "order": 676,
+    "version": 2
+  },
+  "ferramenta.action.acao.passos": {
+    "key": "ferramenta.action.acao.passos",
+    "label": "Como a ação acontece",
+    "section": "about",
+    "scope": "item",
+    "order": 677,
+    "version": 2
+  },
+  "ferramenta.action.acao.entrada_saida": {
+    "key": "ferramenta.action.acao.entrada_saida",
+    "label": "O que entra e o que sai",
+    "section": "about",
+    "scope": "item",
+    "order": 678,
+    "version": 2
+  },
+  "ferramenta.action.organizar.como": {
+    "key": "ferramenta.action.organizar.como",
+    "label": "Organização na ferramenta",
+    "section": "about",
+    "scope": "item",
+    "order": 679,
+    "version": 2
+  },
+  "ferramenta.action.comparar.outra": {
+    "key": "ferramenta.action.comparar.outra",
+    "label": "Outra ferramenta",
+    "section": "about",
+    "scope": "item",
+    "order": 680,
+    "version": 2
+  },
+  "ferramenta.action.comparar.diferenca": {
+    "key": "ferramenta.action.comparar.diferenca",
+    "label": "Diferença no uso",
+    "section": "about",
+    "scope": "item",
+    "order": 681,
+    "version": 2
+  },
+  "projeto.detail": {
+    "key": "projeto.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 682,
+    "version": 2
+  },
+  "projeto.action.partes.itens": {
+    "key": "projeto.action.partes.itens",
+    "label": "Partes e ligações",
+    "section": "about",
+    "scope": "item",
+    "order": 683,
+    "version": 2
+  },
+  "projeto.action.processo.sequencia": {
+    "key": "projeto.action.processo.sequencia",
+    "label": "Ordem do trabalho",
+    "section": "about",
+    "scope": "item",
+    "order": 684,
+    "version": 2
+  },
+  "projeto.action.processo.escolha": {
+    "key": "projeto.action.processo.escolha",
+    "label": "Escolha e motivo",
+    "section": "about",
+    "scope": "item",
+    "order": 685,
+    "version": 2
+  },
+  "projeto.action.participacao.itens": {
+    "key": "projeto.action.participacao.itens",
+    "label": "Quem participou",
+    "section": "about",
+    "scope": "item",
+    "order": 686,
+    "version": 2
+  },
+  "projeto.action.participacao.aprendizado": {
+    "key": "projeto.action.participacao.aprendizado",
+    "label": "O que você aprendeu",
+    "section": "about",
+    "scope": "item",
+    "order": 687,
+    "version": 2
+  },
+  "lugar.detail": {
+    "key": "lugar.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 688,
+    "version": 2
+  },
+  "lugar.facet.fonte": {
+    "key": "lugar.facet.fonte",
+    "label": "Como conhece",
+    "section": "context",
+    "scope": "item",
+    "order": 689,
+    "version": 2
+  },
+  "lugar.action.visita.relato": {
+    "key": "lugar.action.visita.relato",
+    "label": "Visita ou ocasião",
+    "section": "about",
+    "scope": "item",
+    "order": 690,
+    "version": 2
+  },
+  "lugar.action.partes.relacao": {
+    "key": "lugar.action.partes.relacao",
+    "label": "Relação entre partes",
+    "section": "about",
+    "scope": "item",
+    "order": 691,
+    "version": 2
+  },
+  "lugar.action.atividade.uso": {
+    "key": "lugar.action.atividade.uso",
+    "label": "Atividade associada",
+    "section": "about",
+    "scope": "item",
+    "order": 692,
+    "version": 2
+  },
+  "trajeto.detail": {
+    "key": "trajeto.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 693,
+    "version": 2
+  },
+  "trajeto.facet.uso": {
+    "key": "trajeto.facet.uso",
+    "label": "Uso do trajeto",
+    "section": "context",
+    "scope": "item",
+    "order": 694,
+    "version": 2
+  },
+  "trajeto.action.ordem.sequencia": {
+    "key": "trajeto.action.ordem.sequencia",
+    "label": "Sequência",
+    "section": "about",
+    "scope": "item",
+    "order": 695,
+    "version": 2
+  },
+  "trajeto.action.decisao.ponto": {
+    "key": "trajeto.action.decisao.ponto",
+    "label": "Decisão no caminho",
+    "section": "about",
+    "scope": "item",
+    "order": 696,
+    "version": 2
+  },
+  "trajeto.action.alternativa.comparacao": {
+    "key": "trajeto.action.alternativa.comparacao",
+    "label": "Alternativa e diferença",
+    "section": "about",
+    "scope": "item",
+    "order": 697,
+    "version": 2
+  },
+  "pessoa.detail": {
+    "key": "pessoa.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 698,
+    "version": 2
+  },
+  "pessoa.facet.contato": {
+    "key": "pessoa.facet.contato",
+    "label": "Como você conhece",
+    "section": "context",
+    "scope": "item",
+    "order": 699,
+    "version": 2
+  },
+  "pessoa.action.producoes.itens": {
+    "key": "pessoa.action.producoes.itens",
+    "label": "Trabalhos que você conhece",
+    "section": "about",
+    "scope": "item",
+    "order": 700,
+    "version": 2
+  },
+  "pessoa.action.experiencia.relato": {
+    "key": "pessoa.action.experiencia.relato",
+    "label": "Situação envolvendo a pessoa",
+    "section": "about",
+    "scope": "item",
+    "order": 701,
+    "version": 2
+  },
+  "pessoa.action.aprendizado.nota": {
+    "key": "pessoa.action.aprendizado.nota",
+    "label": "O que você aprendeu",
+    "section": "about",
+    "scope": "item",
+    "order": 702,
+    "version": 2
+  },
+  "experiencia.detail": {
+    "key": "experiencia.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 703,
+    "version": 2
+  },
+  "experiencia.facet.origem": {
+    "key": "experiencia.facet.origem",
+    "label": "Como conhece a história",
+    "section": "context",
+    "scope": "item",
+    "order": 704,
+    "version": 2
+  },
+  "experiencia.action.participantes.itens": {
+    "key": "experiencia.action.participantes.itens",
+    "label": "Participantes e ações",
+    "section": "about",
+    "scope": "item",
+    "order": 705,
+    "version": 2
+  },
+  "experiencia.action.contexto.lugar": {
+    "key": "experiencia.action.contexto.lugar",
+    "label": "Lugar ou ambiente",
+    "section": "about",
+    "scope": "item",
+    "order": 706,
+    "version": 2
+  },
+  "experiencia.action.contexto.ordem": {
+    "key": "experiencia.action.contexto.ordem",
+    "label": "Ordem dos acontecimentos",
+    "section": "about",
+    "scope": "item",
+    "order": 707,
+    "version": 2
+  },
+  "experiencia.action.sentido.nota": {
+    "key": "experiencia.action.sentido.nota",
+    "label": "O que você quer lembrar",
+    "section": "about",
+    "scope": "item",
+    "order": 708,
+    "version": 2
+  },
+  "assunto.detail": {
+    "key": "assunto.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 709,
+    "version": 2
+  },
+  "assunto.facet.origens": {
+    "key": "assunto.facet.origens",
+    "label": "Onde estudou",
+    "section": "context",
+    "scope": "item",
+    "order": 710,
+    "version": 2
+  },
+  "assunto.action.exemplo.situacao": {
+    "key": "assunto.action.exemplo.situacao",
+    "label": "Exemplo ou uso",
+    "section": "about",
+    "scope": "item",
+    "order": 711,
+    "version": 2
+  },
+  "assunto.action.termos.itens": {
+    "key": "assunto.action.termos.itens",
+    "label": "Termos e sentidos",
+    "section": "about",
+    "scope": "item",
+    "order": 712,
+    "version": 2
+  },
+  "assunto.action.duvida.pergunta": {
+    "key": "assunto.action.duvida.pergunta",
+    "label": "Dúvida",
+    "section": "about",
+    "scope": "item",
+    "order": 713,
+    "version": 2
+  },
+  "procedimento.detail": {
+    "key": "procedimento.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 714,
+    "version": 2
+  },
+  "procedimento.facet.finalidade": {
+    "key": "procedimento.facet.finalidade",
+    "label": "Finalidade",
+    "section": "context",
+    "scope": "item",
+    "order": 715,
+    "version": 2
+  },
+  "procedimento.action.escolha.condicao": {
+    "key": "procedimento.action.escolha.condicao",
+    "label": "Escolha de passo",
+    "section": "about",
+    "scope": "item",
+    "order": 716,
+    "version": 2
+  },
+  "procedimento.action.conferencia.exemplo": {
+    "key": "procedimento.action.conferencia.exemplo",
+    "label": "Exemplo",
+    "section": "about",
+    "scope": "item",
+    "order": 717,
+    "version": 2
+  },
+  "procedimento.action.conferencia.criterio": {
+    "key": "procedimento.action.conferencia.criterio",
+    "label": "Como confere",
+    "section": "about",
+    "scope": "item",
+    "order": 718,
+    "version": 2
+  },
+  "procedimento.action.ajuda.duvida": {
+    "key": "procedimento.action.ajuda.duvida",
+    "label": "Ajuda ou dúvida",
+    "section": "about",
+    "scope": "item",
+    "order": 719,
+    "version": 2
+  },
+  "material.detail": {
+    "key": "material.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 720,
+    "version": 2
+  },
+  "material.facet.formato": {
+    "key": "material.facet.formato",
+    "label": "Tipo de material",
+    "section": "context",
+    "scope": "item",
+    "order": 721,
+    "version": 2
+  },
+  "material.action.assuntos.itens": {
+    "key": "material.action.assuntos.itens",
+    "label": "Assuntos",
+    "section": "about",
+    "scope": "item",
+    "order": 722,
+    "version": 2
+  },
+  "material.action.localizacao.como": {
+    "key": "material.action.localizacao.como",
+    "label": "Localização no material",
+    "section": "about",
+    "scope": "item",
+    "order": 723,
+    "version": 2
+  },
+  "material.action.estudo.observacao": {
+    "key": "material.action.estudo.observacao",
+    "label": "Experiência de uso",
+    "section": "about",
+    "scope": "item",
+    "order": 724,
+    "version": 2
+  },
+  "livre.detail": {
+    "key": "livre.detail",
+    "label": "O que conheço ou lembro",
+    "section": "experience",
+    "scope": "item",
+    "order": 725,
+    "version": 2
+  },
+  "livre.facet.tema": {
+    "key": "livre.facet.tema",
+    "label": "Tema escolhido",
+    "section": "context",
+    "scope": "item",
+    "order": 726,
+    "version": 2
+  },
+  "livre.action.associacoes.itens": {
+    "key": "livre.action.associacoes.itens",
+    "label": "Outras coisas relacionadas",
+    "section": "about",
+    "scope": "item",
+    "order": 727,
+    "version": 2
+  },
+  "livre.action.uso.acao": {
+    "key": "livre.action.uso.acao",
+    "label": "Uso conhecido",
+    "section": "about",
+    "scope": "item",
+    "order": 728,
+    "version": 2
+  },
+  "livre.action.ocasiao.contexto": {
+    "key": "livre.action.ocasiao.contexto",
+    "label": "Contato ou ocasião",
+    "section": "experience",
+    "scope": "item",
+    "order": 729,
+    "version": 2
+  },
+  "identity.label": {
+    "key": "identity.label",
+    "label": "Nome",
+    "section": "identity",
+    "scope": "item",
+    "order": 730,
+    "version": 2
+  },
+  "entry.memory": {
+    "key": "entry.memory",
+    "label": "Lembrança acrescentada",
+    "section": "experience",
+    "scope": "item",
+    "order": 731,
+    "version": 2
+  }
+}

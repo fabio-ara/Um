@@ -2,6 +2,7 @@ import type {Transaction} from './db.ts';
 import {isIdentity,isStory,type ReadingReference,type ReadingItem,type ReadingLink} from './repertoire-presentation.ts';
 import {naturalBank,naturalRoute,naturalCollections,naturalFields} from './natural-bank.ts';
 import {guidedBank} from './guided-bank.ts';
+import {isOrdinaryFragment} from './repertoire-semantics.ts';
 export function readingReference(r:any):ReadingReference{
  const theme=naturalBank.themes.find(t=>t.id===r.theme_id);
  const route=r.bank_id===guidedBank.bank_id?{collectionId:theme?theme.id+'.'+theme.primary_recipe_id:'common.livre',variant:null}:naturalRoute(r.collection_id,r.theme_id);
@@ -17,6 +18,8 @@ export async function readRepertoire(db:Transaction,profileId:string){
  const entries=(await db.query('select * from um.repertoire_entries where profile_id=$1 order by created_at,id',[profileId])).rows;
  const sources=(await db.query('select * from um.repertoire_sources where profile_id=$1',[profileId])).rows;
  const membership=(await db.query('select * from um.repertoire_fragments where profile_id=$1',[profileId])).rows;
+ const semanticById=new Map(membership.map(m=>[m.item_id,m.semantic]));
+ for(const item of items)item.semantic=semanticById.get(item.id);
  const moves=(await db.query('select * from um.repertoire_moves where profile_id=$1 order by recorded_at,id',[profileId])).rows;
  const owner=new Map(membership.map(m=>[m.item_id,m.entry_id]));
  const attached=new Map<string,string>(),groups:{reference:ReadingReference;sourceIds:string[];fragments:ReadingItem[];ambiguousTargetIds:string[];kind:string}[]=[];
@@ -39,6 +42,6 @@ export async function readRepertoire(db:Transaction,profileId:string){
  return {...reading,references:shown,items,links};
 }
 export function readingPreview(fragments:ReadingItem[]){
- const plain=fragments.find(i=>typeof i.value==='string');
+ const plain=fragments.find(i=>isOrdinaryFragment(i)&&typeof i.value==='string');
  return plain?plain.value.replace(/\s+/gu,' ').slice(0,140):fragments.length?'Relato salvo':'';
 }

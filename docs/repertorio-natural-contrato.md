@@ -1,6 +1,6 @@
 # Contrato do repertório natural
 
-> **Estado do contrato:** candidata 0.9.3 em validação em 10 de dezembro de 2026. A versão publicada consta em [Estado atual](estado-atual.md). O contrato 0.8.1 em [repertório concreto](repertorio-concreto-contrato.md) permanece como histórico e caminho de compatibilidade.
+> **Estado do contrato:** candidata 0.9.4 em validação em 10 de dezembro de 2026. A versão publicada consta em [Estado atual](estado-atual.md). O contrato 0.8.1 em [repertório concreto](repertorio-concreto-contrato.md) permanece como histórico e caminho de compatibilidade.
 
 O contrato sucede a apresentação de 198 aspectos por leitura dos relatos salvos e edição escolhida pelo estudante. O identificador do banco é `UM-REPERTORIO-NATURAL-20261209`; o esquema declarado é `um-natural-repertoire-bank/1` e a versão do banco é `1`. O conteúdo está em `src/natural-bank-data.json`; `src/natural-bank.ts` valida e monta as fichas, e `src/natural-repertoire.ts` aplica a persistência.
 
@@ -33,7 +33,8 @@ As rotas antigas são estruturais. Os 33 identificadores da apresentação concr
 | `natural_entry_delete` | Aplicativo, estudante | Exclui o item canônico completo e seus relatos após confirmação na interface; retira derivados |
 | `natural_details_save` | Aplicativo, estudante | Lote de campos na revisão esperada, com `privateFields` e `legacyPrivacy` por ID/revisão; retira derivados pertinentes, inclusive ao tornar a identidade privada |
 | `natural_legacy_save` | Aplicativo, estudante | Edita um relato legado na revisão própria, sem reinterpretar o conteúdo |
-| `natural_earlier_list/get` | Aplicativo, perfil autorizado | Respostas avulsas anteriores, sem transformar recusa/omissão em resposta |
+| `natural_earlier_list/get` | Aplicativo, perfil autorizado | Respostas avulsas e respostas gerais dos temas; filtro `themeId` opcional na lista; conserva recusas, omissões e histórico |
+| `natural_theme_answer_save` | Aplicativo, estudante | Edita, restringe ou exclui uma resposta geral do tema pelo ID original, revisão e época; recibo idempotente, sem grants implícitos |
 | `natural_presentation_save` | Aplicativo, estudante | Associação/separação física versionada com revisão própria, revisão de origem/destino e época esperadas; não escreve respostas nem grants |
 
 Toda escrita recebe `operationId` e época esperada. O servidor confere o acesso ao estudante pelo perfil; `natural_bank` é público. A autoria por MCP continua usando o `preparation_context` existente. Ela não recebe a lista inteira do repertório nem usa o nome de um campo privado para atravessar a permissão do relato.
@@ -97,3 +98,13 @@ As operações antigas permanecem como compatibilidade de versões e intenções
 O cadastro novo envia uma linha de `natural_inventory_save`, com identidade, contexto essencial e narrativa opcionais. O formulário é definido por `repertoire-entry-fields.ts`. Controles de seleção de referências, aplicação em lote e linhas vazias extras foram retirados do percurso usual. A edição conserva outros campos já preenchidos; acrescentar uma lembrança não substitui as anteriores.
 
 Respostas genéricas RG e respostas avulsas continuam em consulta secundária. O histórico mostra originais, estados e versões anteriores existentes. QFP passa a registrar também versões futuras de edição; não são inventadas versões anteriores à existência desse histórico. A exclusão explícita continua aplicando o tratamento de apagamento previsto pelo produto, inclusive ao histórico e aos derivados; a migração em si não apaga conteúdo.
+
+## Organização semântica dos registros preservados — 0.9.4
+
+`repertoire_fragments.semantic` guarda o campo canônico, rótulo, assunto, escopo e versão 2 da classificação. O catálogo público `repertoire-semantic-fields.json` cobre 732 campos ou seleções das gerações RC, RG e natural, incluindo os 261 campos RC comuns e específicos. A classificação usa apenas os identificadores declarados do campo; não lê o conteúdo para deduzir pessoas, obras, fatos ou papéis. Registros desconhecidos conservam seu enunciado original.
+
+As oito perguntas RG de contato com um tema passam fisicamente a entradas próprias, com `entry_id = item_id`. A origem permanece em `original_entry_id` e `original_reference_id`; `repertoire_moves` registra o deslocamento `semantic-theme-v2`. A identidade consolidada dos itens da versão anterior é mantida. Preferências de reutilização ficam fora do corpo do relato e não equivalem a consentimento. Seleções de controle são acessíveis no histórico.
+
+Os valores e direitos permanecem em `memory_items`, nos IDs e revisões originais. A migração não concatena narrativas nem altera valores, proveniência, histórico, grants ou dependências. O editor altera esses valores originais de modo atômico. Rascunhos antigos podem carregar respostas posteriormente separadas: seu ID, fonte e revisão continuam conferidos. `sourceOnly` limita a edição aos fragmentos da fonte indicada. A edição de uma resposta RG geral mantém as verificações de época e elegibilidade dos ramos RG.
+
+As migrações são aplicadas em transação e a restauração/reversão é ensaiada sobre cópia restrita. A reversão de esquema depois do commit só é segura antes de novas escritas; depois delas, exige reconciliação preservadora. A publicação deve usar os hashes exatos ensaiados. As provas e limitações ficam no relatório da versão, sem dados pessoais.
