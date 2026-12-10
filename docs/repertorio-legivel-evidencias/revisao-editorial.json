@@ -1,0 +1,382 @@
+{
+  "reviewedRecipes": [
+    "comida",
+    "preparo",
+    "musica",
+    "criador",
+    "selecao_musical",
+    "obra_escrita",
+    "personagem",
+    "parte_obra",
+    "audiovisual",
+    "jogo",
+    "situacao_jogo",
+    "elemento_jogo",
+    "ideia",
+    "tradicao",
+    "atividade",
+    "ferramenta",
+    "projeto",
+    "lugar",
+    "trajeto",
+    "pessoa",
+    "experiencia",
+    "assunto",
+    "procedimento",
+    "material",
+    "livre"
+  ],
+  "changes": [
+    {
+      "field": ".recipes[0].initial_detail.prompt",
+      "before": "O que você gosta ou reconhece em {name}?",
+      "after": "O que você gosta nessa comida?"
+    },
+    {
+      "field": ".recipes[0].initial_detail.variant_prompts.ingrediente",
+      "before": "O que você gosta ou reconhece em {name}?",
+      "after": "O que você gosta nessa comida?"
+    },
+    {
+      "field": ".recipes[0].facets[1].prompt",
+      "before": "Quer identificar algum jeito pessoal ou mistura de tradições?",
+      "after": "Você prepara essa comida de algum jeito diferente?"
+    },
+    {
+      "field": ".recipes[1].initial_detail.prompt",
+      "before": "Que parte desse preparo você consegue contar?",
+      "after": "Como você prepara, ou viu preparar, essa comida?"
+    },
+    {
+      "field": ".recipes[1].local_actions[0].fields[0].prompt",
+      "before": "Quais utensílios entram no preparo e para quê?",
+      "after": "Que utensílios são usados no preparo?"
+    },
+    {
+      "field": ".recipes[1].local_actions[1].fields[0].label",
+      "before": "Dependência entre etapas",
+      "after": "Ordem das etapas"
+    },
+    {
+      "field": ".recipes[2].facets[0].prompt",
+      "before": "Quem está ligado a essa música, e de que forma?",
+      "after": "Quem canta, toca ou compõe essa música?"
+    },
+    {
+      "field": ".recipes[2].facets[0].role_labels.unspecified",
+      "before": "Ligação não informada",
+      "after": "Não informado"
+    },
+    {
+      "field": ".recipes[2].facets[1].prompt",
+      "before": "Qual versão ou gravação, se quiser indicar?",
+      "after": "Que versão ou gravação você conhece?"
+    },
+    {
+      "field": ".recipes[2].local_actions[1].fields[0].label",
+      "before": "Situação de escuta",
+      "after": "Quando você ouve"
+    },
+    {
+      "field": ".recipes[2].recognition_cues[2].label",
+      "before": "Situação de escuta",
+      "after": "Quando você ouve"
+    },
+    {
+      "field": ".recipes[3].initial_detail.label",
+      "before": "Algo reconhecível no trabalho",
+      "after": "Seu relato"
+    },
+    {
+      "field": ".recipes[3].initial_detail.prompt",
+      "before": "Que trabalho ou detalhe de {name} você reconhece?",
+      "after": "O que você lembra do trabalho de {name}?"
+    },
+    {
+      "field": ".recipes[3].local_actions[1].fields[0].label",
+      "before": "Origem do contato",
+      "after": "Como você conheceu"
+    },
+    {
+      "field": ".recipes[3].local_actions[2].fields[1].label",
+      "before": "Parte reconhecida",
+      "after": "O que você lembra"
+    },
+    {
+      "field": ".recipes[3].context_ui.ideias.entry_prompt",
+      "before": "Quais autores ou pessoas cujas ideias conhece você quer guardar?",
+      "after": "De quais pessoas você conhece alguma ideia?"
+    },
+    {
+      "field": ".recipes[5].initial_detail.label",
+      "before": "Parte reconhecida",
+      "after": "O que você lembra"
+    },
+    {
+      "field": ".recipes[5].facets[0].role_labels.unspecified",
+      "before": "Ligação não informada",
+      "after": "Não informado"
+    },
+    {
+      "field": ".recipes[6].facets[1].prompt",
+      "before": "Quem interpreta essa personagem, se quiser indicar?",
+      "after": "Quem interpreta essa personagem?"
+    },
+    {
+      "field": ".recipes[7].entry_prompt",
+      "before": "Que passagens ou cenas você quer guardar?",
+      "after": "Que passagens, cenas ou episódios você quer guardar?"
+    },
+    {
+      "field": ".recipes[7].facets[0].label",
+      "before": "Obra de origem",
+      "after": "Obra em que aparece"
+    },
+    {
+      "field": ".recipes[7].facets[0].prompt",
+      "before": "De qual obra vem esta parte?",
+      "after": "Em qual obra aparece esta parte?"
+    },
+    {
+      "field": ".recipes[7].local_actions[2].fields[0].label",
+      "before": "Interpretação declarada",
+      "after": "Como você entende"
+    },
+    {
+      "field": ".recipes[8].initial_detail.prompt",
+      "before": "Que cena, personagem, som ou imagem você lembra de {name}?",
+      "after": "O que você lembra de {name}?"
+    },
+    {
+      "field": ".recipes[8].local_actions[2].label",
+      "before": "Situação de contato",
+      "after": "Como você conheceu"
+    },
+    {
+      "field": ".recipes[9].initial_detail.prompt",
+      "before": "Que jogada ou situação desse jogo você consegue contar?",
+      "after": "Que jogada ou situação desse jogo você quer contar?"
+    },
+    {
+      "field": ".recipes[9].facets[0].prompt",
+      "before": "Qual versão ou jeito de jogar, se quiser indicar?",
+      "after": "Que versão ou jeito de jogar você conhece?"
+    },
+    {
+      "field": ".recipes[9].local_actions[0].fields[1].label",
+      "before": "Regra em contexto",
+      "after": "Quando a regra vale"
+    },
+    {
+      "field": ".recipes[9].local_actions[1].fields[0].prompt",
+      "before": "Quais elementos entram no jogo e o que permitem fazer?",
+      "after": "Quais elementos aparecem no jogo?"
+    },
+    {
+      "field": ".recipes[9].recognition_cues[1].label",
+      "before": "Regra em contexto",
+      "after": "Quando a regra vale"
+    },
+    {
+      "field": ".recipes[10].initial_detail.prompt",
+      "before": "Nessa situação, que ação foi possível e o que aconteceu depois?",
+      "after": "O que dava para fazer nessa situação, e o que aconteceu depois?"
+    },
+    {
+      "field": ".recipes[10].local_actions[0].fields[1].prompt",
+      "before": "O que precisa acontecer para qual ação ser possível?",
+      "after": "O que precisa acontecer para essa ação ser possível?"
+    },
+    {
+      "field": ".recipes[11].local_actions[0].fields[1].prompt",
+      "before": "O que faz você escolher ou reconhecer esse elemento?",
+      "after": "O que chama sua atenção nesse elemento?"
+    },
+    {
+      "field": ".recipes[12].entry_prompt",
+      "before": "Quais ideias ou perguntas você quer guardar?",
+      "after": "Quais ideias, perguntas ou palavras você quer guardar?"
+    },
+    {
+      "field": ".recipes[12].facets[0].prompt",
+      "before": "Onde você encontrou essa ideia ou pergunta?",
+      "after": "Onde você encontrou essa ideia, pergunta ou palavra?"
+    },
+    {
+      "field": ".recipes[12].local_actions[1].fields[0].prompt",
+      "before": "Com qual ideia ou palavra?",
+      "after": "Com que outra ideia ou palavra você compara?"
+    },
+    {
+      "field": ".recipes[13].entry_prompt",
+      "before": "Quais práticas ou celebrações você quer guardar?",
+      "after": "Quais tradições, práticas ou celebrações você quer guardar?"
+    },
+    {
+      "field": ".recipes[13].local_actions[0].fields[0].prompt",
+      "before": "Que elementos aparecem e que uso ou sentido você associa a eles?",
+      "after": "Que objetos, palavras ou músicas aparecem?"
+    },
+    {
+      "field": ".recipes[13].local_actions[0].fields[0].columns[1].label",
+      "before": "Uso ou sentido declarado",
+      "after": "Uso ou significado"
+    },
+    {
+      "field": ".recipes[13].local_actions[2].fields[0].label",
+      "before": "Significado declarado",
+      "after": "O que você quer lembrar"
+    },
+    {
+      "field": ".recipes[14].local_actions[0].fields[0].prompt",
+      "before": "Que coisas ou informações entram na atividade e para quê?",
+      "after": "Que coisas ou informações são usadas nessa atividade?"
+    },
+    {
+      "field": ".recipes[14].local_actions[1].label",
+      "before": "Dependências e conferência",
+      "after": "Ordem e conferência"
+    },
+    {
+      "field": ".recipes[15].entry_prompt",
+      "before": "Quais ferramentas você quer guardar?",
+      "after": "Quais ferramentas ou aplicativos você quer guardar?"
+    },
+    {
+      "field": ".recipes[15].local_actions[0].fields[1].prompt",
+      "before": "Nessa mesma tarefa, o que se informa ou usa e o que se obtém?",
+      "after": "Nessa tarefa, que material ou informação é usado e qual é o resultado?"
+    },
+    {
+      "field": ".recipes[16].initial_detail.label",
+      "before": "O que se produzia",
+      "after": "Resultado esperado"
+    },
+    {
+      "field": ".recipes[16].local_actions[0].fields[0].prompt",
+      "before": "Quais partes compõem o projeto e como se ligam?",
+      "after": "Quais partes compõem o projeto?"
+    },
+    {
+      "field": ".recipes[16].local_actions[2].fields[1].label",
+      "before": "Aprendizagem declarada",
+      "after": "O que você aprendeu"
+    },
+    {
+      "field": ".recipes[17].initial_detail.prompt",
+      "before": "Que ponto ou característica você reconhece nesse lugar?",
+      "after": "Que ponto ou detalhe você lembra desse lugar?"
+    },
+    {
+      "field": ".recipes[17].local_actions[1].fields[0].prompt",
+      "before": "Que partes você reconhece e onde uma fica em relação à outra?",
+      "after": "Que partes do lugar você lembra? Onde ficam?"
+    },
+    {
+      "field": ".recipes[18].local_actions[1].fields[0].prompt",
+      "before": "Que mudança de direção ou transporte você reconhece no caminho?",
+      "after": "Onde se muda de direção ou de transporte nesse caminho?"
+    },
+    {
+      "field": ".recipes[19].facets[0].label",
+      "before": "Contexto do contato",
+      "after": "Como você conhece"
+    },
+    {
+      "field": ".recipes[19].facets[0].prompt",
+      "before": "Em que contexto você conhece essa pessoa ou grupo?",
+      "after": "Como você conhece essa pessoa ou grupo?"
+    },
+    {
+      "field": ".recipes[19].local_actions[0].fields[0].label",
+      "before": "Trabalhos e partes reconhecidas",
+      "after": "Trabalhos que você conhece"
+    },
+    {
+      "field": ".recipes[19].local_actions[0].fields[0].prompt",
+      "before": "Que trabalho você conhece e que parte reconhece?",
+      "after": "Que trabalho dessa pessoa ou grupo você conhece?"
+    },
+    {
+      "field": ".recipes[19].local_actions[0].fields[0].columns[1].label",
+      "before": "Parte reconhecida",
+      "after": "O que você lembra"
+    },
+    {
+      "field": ".recipes[19].local_actions[2].fields[0].label",
+      "before": "Aprendizagem declarada",
+      "after": "O que você aprendeu"
+    },
+    {
+      "field": ".recipes[20].local_actions[2].fields[0].label",
+      "before": "Significado declarado",
+      "after": "O que você quer lembrar"
+    },
+    {
+      "field": ".recipes[21].local_actions[1].fields[0].prompt",
+      "before": "Que palavras ou símbolos você reconhece e o que significam para você?",
+      "after": "Que palavras ou símbolos você lembra desse assunto?"
+    },
+    {
+      "field": ".recipes[21].local_actions[1].fields[0].columns[1].label",
+      "before": "Significado declarado",
+      "after": "O que você quer lembrar"
+    },
+    {
+      "field": ".recipes[22].local_actions[0].fields[0].prompt",
+      "before": "Em que situação você escolhe qual passo?",
+      "after": "Como se escolhe o próximo passo?"
+    },
+    {
+      "field": ".recipes[22].local_actions[2].fields[0].prompt",
+      "before": "Em qual parte você ainda precisa de ajuda?",
+      "after": "Sobre qual parte você quer tirar uma dúvida?"
+    },
+    {
+      "field": ".recipes[24].entry_prompt",
+      "before": "Que outra referência você quer guardar?",
+      "after": "O que mais você quer guardar?"
+    },
+    {
+      "field": ".recipes[24].initial_detail.label",
+      "before": "Detalhe reconhecível",
+      "after": "Seu relato"
+    },
+    {
+      "field": ".recipes[24].initial_detail.prompt",
+      "before": "Que detalhe reconhecível você quer guardar junto de {name}?",
+      "after": "O que você quer contar sobre isso?"
+    },
+    {
+      "field": ".recipes[24].facets[0].prompt",
+      "before": "Em que tema você quer guardar esta referência?",
+      "after": "Com que tema você associa isso?"
+    },
+    {
+      "field": ".recipes[24].local_actions[0].fields[0].label",
+      "before": "Associações declaradas",
+      "after": "Outras coisas relacionadas"
+    },
+    {
+      "field": ".recipes[24].local_actions[0].fields[0].prompt",
+      "before": "A que obra, pessoa ou outra referência você quer ligar isto?",
+      "after": "Isso tem relação com alguma obra, pessoa ou outra coisa que você guardou?"
+    },
+    {
+      "field": "musica.initial_detail.prompt",
+      "before": "O que chama sua atenção em {name}?",
+      "after": "O que você lembra dessa música?"
+    },
+    {
+      "field": "obra_escrita.initial_detail.prompt",
+      "before": "Que acontecimento, personagem ou ideia dessa obra você lembra?",
+      "after": "O que você lembra desse livro ou texto?"
+    },
+    {
+      "field": "pessoa.initial_detail.prompt",
+      "before": "Que atividade, conversa ou trabalho você associa a {name}?",
+      "after": "O que você quer contar sobre essa pessoa ou grupo?"
+    }
+  ],
+  "preserved": "IDs, relações tipadas, papéis, opções, semântica e origem; conhecimento não implica participação pessoal."
+}

@@ -6,12 +6,13 @@ const origins:Record<string,string>={holder_app:'Resposta do estudante no Um',ho
 export function memoryLabel(item:Item,references:readonly Item[]=[]):string{if(item.question_key.startsWith('reference:'))return (item.value as any)?.name??'Referência separada';if(item.question_key.startsWith('QFP-14:')){const value=item.value as any,ref=references.find(r=>r.id===(value?.referenceId??item.question_key.split(':')[1]));const name=ref?(value?.referenceIndex!==undefined&&Array.isArray(ref.value)?(ref.value[value.referenceIndex] as any)?.name:(ref.question_key.startsWith('QFP-14:')?'Referência':memoryLabel(ref))):undefined;return name?'Familiaridade — '+name:'Declaração de familiaridade';}const field=item.provenance?.profileField;return profileBank.questions.find(q=>q.id===item.question_key)?.prompt??(field?fields[field]??field:item.provenance?.questionPrompt)??'Registro anterior';}
 export function memoryValue(item:Item):string{
  if(item.provenance?.bankId==='UM-REPERTORIO-CONCRETO-20261207'){
-  if(item.value==='selected_without_detail')return 'Aspecto selecionado, sem detalhe informado';
-  if(item.value==='selected')return 'Aspecto selecionado; detalhes registrados separadamente';
+  if(item.value==='selected_without_detail')return 'Tema marcado, sem texto adicional';
+  if(item.value==='selected')return 'Tema marcado; o texto aparece nas respostas seguintes';
  }
  const question=profileBank.questions.find(q=>q.id===item.question_key);
  const options=item.provenance?.questionOptions?.length?item.provenance.questionOptions:(question&&'options' in question?question.options:[]),label=(v:unknown)=>options.find((o:any)=>o.id===v)?.label??String(v);
  if(item.value==null)return '';
+ if(item.question_key==='QFP-15')return Array.isArray(item.value)?`${item.value.length} itens que você escolheu manter somente para si.`:'Sua escolha de privacidade foi preservada.';
  if(item.provenance?.purpose==='explanation_preferences'){const v=item.value as any;return ['Preferências declaradas: '+(v.preferences||'Nenhuma'),v.sample?'Trecho próprio selecionado: '+v.sample:'Sem amostra de texto'].join('\n\n');}
  if(item.provenance?.naturalVersion===1&&typeof item.value==='object'&&!Array.isArray(item.value)){
   const v=item.value as Record<string,string>,field=naturalBank.recipes.flatMap(r=>[r.initial_detail,...r.facets,...r.local_actions.flatMap(a=>a.fields??[])]).find(f=>f.id===item.provenance?.fieldId) as any;

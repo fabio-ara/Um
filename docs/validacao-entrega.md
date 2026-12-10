@@ -2,6 +2,18 @@
 
 # Validação e entrega
 
+## Correção da leitura do repertório — 0.9.2
+
+O [relatório corrente](repertorio-legivel-0.9.2.md) distingue provas locais, restauração restrita, UI servida, cliente hospedado e APK assinado. O recorte focal executa os testes abaixo; a regressão completa e os gates de publicação continuam obrigatórios.
+
+```sh
+node --env-file=.env --import tsx --test tests/repertoire-presentation.test.ts tests/repertoire-reading.integration.test.ts
+node --env-file=.env node_modules/@playwright/test/cli.js test tests/repertoire-readable.browser.ts tests/natural-repertoire.browser.ts --workers=1
+python scripts/prove-natural-migration.py
+```
+
+As fixtures são sintéticas. O snapshot real fica exclusivamente no repositório privado; a restauração usa banco isolado e confere hashes sem publicar conteúdo pessoal. Nenhum desses comandos autoriza reset de produção.
+
 ## Repertório concreto — 0.8.0 e correção 0.8.1
 
 O [relatório da entrega](repertorio-concreto-0.8.0.md) e a [matriz de 41 casos](repertorio-concreto-aceite.md) identificam resultados locais, hospedados e no APK assinado. A 0.8.1 corrige a recuperação da lista após falha de consulta; dois cenários injetam a falha e verificam que referências de outro tema não permanecem sob o título novo. Os 18 cenários do Chrome passaram. O backend 0.8.0/v22 permanece compatível.

@@ -1,5 +1,7 @@
 # Primeiros passos no Um
 
+Para guardar seus gostos e relatos, abra **Conta → Meu repertório**, escolha um tema e use **Adicionar**. A lista mostra primeiro o que já foi salvo. Abra um nome para ler **O que você contou**; **Editar / Acrescentar** permite mudar só a parte desejada. As respostas antigas avulsas estão em **Outros relatos salvos**. Nenhuma etapa exige preencher uma quantidade mínima ou ter conta no ChatGPT.
+
 Este guia descreve o **Um 0.8.1**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 O Um prepara cursos pelo ChatGPT conectado e oferece o estudo no aplicativo. O caminho depende de você já ter recebido material ou estar começando a prepará-lo. A navegação principal usa **Início**, **Concursos**, concurso e cargo, disciplina, edições e índice. A preparação de uma disciplina fica dentro dela; a retomada do estudo acontece no Um, e a autoria, na conversa conectada.
@@ -28,9 +30,9 @@ O pedido não repete o nome do curso, o edital ou o objetivo; ele identifica a p
 
 ## Responder às perguntas de preparação
 
-As perguntas podem conhecer seu repertório geral ou diagnosticar conhecimentos de uma disciplina. Abra **Seu repertório** na preparação ou o acesso ao repertório na **Conta**. Escolha um dos dez temas e liste nomes, apelidos ou descrições, um por linha. Use **Continuar** mesmo sem responder; a última linha preenchida também é guardada.
+As perguntas podem conhecer seu repertório geral ou diagnosticar conhecimentos de uma disciplina. Para consultar seus gostos e relatos, abra **Conta → Meu repertório** e escolha um tema. Os nomes já guardados aparecem primeiro. **Adicionar** abre uma tela separada para novos nomes, apelidos ou descrições; a última linha preenchida também é guardada.
 
-Na lista, escolha a referência que deseja detalhar. Cada opção marcada abre perguntas específicas logo abaixo, na mesma tela. Você pode deixar os detalhes vazios, continuar, voltar e retomar depois. As opções não vêm pré-selecionadas. Reconhecer o nome de uma obra não autoriza tratar seu enredo como conhecido; marcar que lembra uma cena sem descrevê-la também não fornece a cena ao autor. O [guia do repertório concreto](repertorio-concreto.md) explica rascunhos, sincronização e privacidade. As respostas antigas continuam em **Respostas e rascunhos anteriores**, sem mudança de significado.
+Toque em um nome para ler **O que você contou**. Use **Editar / Acrescentar** para mudar somente a parte desejada. Detalhes são facultativos; você pode voltar e retomar seu rascunho. A tela distingue texto local de confirmação no servidor. Respostas antigas sem um nome associado continuam em **Respostas e rascunhos anteriores**. O [guia do repertório](repertorio-natural.md) explica a leitura, a edição e a privacidade. Reconhecer o nome de uma obra não comprova conhecer seu enredo; marcar que lembra uma cena sem descrevê-la também não fornece a cena ao autor.
 
 Pessoas, lugares e episódios significativos podem ajudar a construir exemplos. Não é necessário compartilhar contatos ou detalhes íntimos. A preparação deve oferecer essa oportunidade sem repeti-la em cada aula.
 

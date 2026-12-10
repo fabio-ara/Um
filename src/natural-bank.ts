@@ -10,8 +10,8 @@ export const naturalCollections=naturalBank.themes.flatMap(t=>t.recipe_ids.map(r
 export function naturalCollection(collectionId:string){
  const c=naturalCollections.find(c=>c.id===collectionId);if(!c)throw Error('Tipo de referência desconhecido.');
  const r=naturalBank.recipes.find(r=>r.id===c.recipeId)! as NaturalRecipe;
- const names:Record<string,string>={musica:'Artista ou banda',livros:'Autor',filmes:'Ator, diretor ou outro artista',ideias:'Autor ou pessoa cujas ideias conheço'};
- return {...c,...r,id:c.id,recipeId:r.id,label:r.id==='criador'?names[c.theme_id]??r.label:r.label,inventory_prompt:r.entry_prompt,item_label:r.identity.prompt,hint:'Guarde nomes ou descrições. Contexto e relações são opcionais.'};
+ const context=(r as any).context_ui?.[c.theme_id];
+ return {...c,...r,id:c.id,recipeId:r.id,label:context?.label??r.label,inventory_prompt:context?.entry_prompt??r.entry_prompt,item_label:context?.identity_prompt??r.identity.prompt,hint:'Guarde nomes ou descrições. Os detalhes podem ficar para depois.'};
 }
 export function naturalRoute(collectionId:string,themeId:string){
  const old=naturalBank.legacy_collection_routes.find(r=>r.source_collection_id===collectionId);

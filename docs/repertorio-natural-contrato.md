@@ -1,19 +1,19 @@
 # Contrato do repertório natural
 
-> **Estado do contrato:** implementado e publicado no Um 0.9.1, em 9 de dezembro de 2026. [Provas e limites](repertorio-natural-0.9.1.md). O contrato 0.8.1 em [repertório concreto](repertorio-concreto-contrato.md) permanece como histórico e caminho de compatibilidade.
+> **Estado do contrato:** implementado para o Um 0.9.2, em 10 de dezembro de 2026. [Provas e publicação](repertorio-legivel-0.9.2.md). O contrato 0.8.1 em [repertório concreto](repertorio-concreto-contrato.md) permanece como histórico e caminho de compatibilidade.
 
-O contrato sucede a apresentação de 198 aspectos por uma ficha com um relato e pistas de reconhecimento. O identificador do banco é `UM-REPERTORIO-NATURAL-20261209`; o esquema declarado é `um-natural-repertoire-bank/1` e a versão do banco é `1`. O conteúdo está em `src/natural-bank-data.json`; `src/natural-bank.ts` valida e monta as fichas, e `src/natural-repertoire.ts` aplica a persistência.
+O contrato sucede a apresentação de 198 aspectos por leitura dos relatos salvos e edição escolhida pelo estudante. O identificador do banco é `UM-REPERTORIO-NATURAL-20261209`; o esquema declarado é `um-natural-repertoire-bank/1` e a versão do banco é `1`. O conteúdo está em `src/natural-bank-data.json`; `src/natural-bank.ts` valida e monta as fichas, e `src/natural-repertoire.ts` aplica a persistência.
 
 ## Banco e entradas
 
 | Elemento | Quantidade e regra |
 | --- | --- |
-| Temas | 10 portas de entrada, mais **Outra referência** como saída livre |
+| Temas | 10 portas de entrada, mais **Outras coisas** como saída livre |
 | Receitas internas | 25 modelos de ficha, reutilizáveis por temas diferentes |
 | Coleções tema-receita | 32 combinações dos temas + 1 saída livre; não são 33 entrevistas obrigatórias |
 | Identificação | Um campo `identity.label` aceita nome, apelido ou descrição de até 20.000 caracteres |
 | Relato inicial | Um campo por receita, sem cota de respostas |
-| Pistas | Até três por receita; a interface exibe no máximo três e não as persiste como resposta |
+| Pistas | Até três por receita; conservadas no banco; não aparecem entre o relato e sua edição nem são persistidas como resposta |
 | Relações | Facultativas, tipadas, sem pai universal |
 
 As 25 receitas são: `comida`, `preparo`, `musica`, `criador`, `selecao_musical`, `obra_escrita`, `personagem`, `parte_obra`, `audiovisual`, `jogo`, `situacao_jogo`, `elemento_jogo`, `ideia`, `tradicao`, `atividade`, `ferramenta`, `projeto`, `lugar`, `trajeto`, `pessoa`, `experiencia`, `assunto`, `procedimento`, `material` e `livre`. A mesma receita pode ter rótulo e convite próprios em cada tema; `criador` aparece como artista ou banda, autor ou pessoa cujas ideias se conhece, sem transformar esses papéis em uma hierarquia.
@@ -25,11 +25,13 @@ As rotas antigas são estruturais. Os 33 identificadores da apresentação concr
 | Tarefa | Canal | Objeto e limites relevantes |
 | --- | --- | --- |
 | `natural_bank` | Consulta pública | Devolve banco e coleções; não lê repertório privado |
-| `natural_reference_list` | Aplicativo, perfil autorizado | Busca literal, coleção opcional, `limit` de 1 a 50, padrão 20; devolve IDs excluídos para limpeza local |
-| `natural_reference_get` | Aplicativo, perfil autorizado | Referência, identificação, detalhes ativos, legado, privacidade, histórico e época de memória |
+| `natural_reference_list` | Aplicativo, perfil autorizado | Busca literal, tema ou coleção opcionais, `limit` de 1 a 50, padrão 20; pagina depois do agrupamento e devolve total, próxima página, prévia e IDs ocultos/excluídos |
+| `natural_reference_get` | Aplicativo, perfil autorizado | Referência, detalhes, fragmentos de leitura, todos os originais, fontes, escolhas de apresentação, ambiguidades, privacidade, histórico e época de memória |
 | `natural_inventory_save` | Aplicativo, estudante | Lote de até 100 linhas com ID e revisão esperada; identidade estável por UUID; `details` e `privateFields` opcionais por linha permitem confirmar identificação e contexto na mesma transação |
-| `natural_details_save` | Aplicativo, estudante | Lote de campos na revisão esperada, com `privateFields`; retira derivados de campos removidos |
+| `natural_details_save` | Aplicativo, estudante | Lote de campos na revisão esperada, com `privateFields` e `legacyPrivacy` por ID/revisão; retira derivados pertinentes, inclusive ao tornar a identidade privada |
 | `natural_legacy_save` | Aplicativo, estudante | Edita um relato legado na revisão própria, sem reinterpretar o conteúdo |
+| `natural_earlier_list/get` | Aplicativo, perfil autorizado | Respostas avulsas anteriores, sem transformar recusa/omissão em resposta |
+| `natural_presentation_save` | Aplicativo, estudante | Associação/separação de apresentação com revisão própria, revisão de origem/destino e época esperadas; não escreve respostas nem grants |
 
 Toda escrita recebe `operationId` e época esperada. O servidor confere o acesso ao estudante pelo perfil; `natural_bank` é público. A autoria por MCP continua usando o `preparation_context` existente. Ela não recebe a lista inteira do repertório nem usa o nome de um campo privado para atravessar a permissão do relato.
 
@@ -73,10 +75,24 @@ Os papéis de música incluem `performer`, `composer`, `lyricist`, `arranger` e 
 
 O campo `identity.label` pode ser privado. `privateFields` aceita a identificação, campos de ficha e chaves de linha individual no formato `<fieldId>:<rowId>`. Marcar uma relação como privada alcança suas linhas, enquanto um relato ativo sem marca privada continua disponível para seleção na preparação. A ausência de marca ou um campo vazio não é autorização para enviar.
 
-O snapshot preserva o enunciado e o significado de origem. O legado aparece como **O que você já contou**; um relato antigo pode ser editado sem preencher um aspecto novo por inferência. Uma mudança de identificação retira dependências pertinentes; excluir a referência inativa o histórico e retira derivados controlados pelo Um. Relações entre referências não liberam componentes que não foram selecionados.
+O snapshot preserva o enunciado e o significado de origem. O legado aparece como **O que você contou**; um relato antigo pode ser editado sem preencher um aspecto novo por inferência. Uma mudança de identificação retira dependências pertinentes; excluir a referência inativa o histórico e retira derivados controlados pelo Um. Relações entre referências não liberam componentes que não foram selecionados.
 
 O workspace local `natural-workspace:1` é particionado pelo acesso e perfil existentes. Ele guarda rota, linhas, rascunhos, revisão-base e intenções pendentes. A confirmação recupera `operationId` no armazenamento de operações; uma intenção antiga não é rebaseada silenciosamente para parecer resposta ao banco novo. A memória `natural_inventory_save` limita o lote a 100; a listagem usa a paginação menor descrita acima, que não deve ser confundida com a paginação de 100 do plano autoral.
 
-## Critérios de aceite, ainda não executados
+## Projeção conservadora e transição
 
-A implementação deve demonstrar: dez temas e entrada livre navegáveis; lista com várias linhas, inclusive a última em edição; nomes iguais não fundidos; ficha com relato breve e até três pistas sem checkbox; relações opcionais e papéis preservados; retirada e revisão de vínculos; legado recuperável; privacidade por campo ou linha; rascunho e recibo distinguíveis; conflito recuperável; retomada online/offline; e ausência de IA entre perguntas. Esses critérios correspondem às dimensões D01-D08 e D12 da matriz de aceite do pacote, mas sua presença aqui não é resultado de execução.
+`repertoire-presentation.ts` organiza uma projeção de leitura. A regra automática é deliberadamente estreita: uma declaração RG de cozinha iniciada por “Gosto de…” e uma identificação RC/RN de comida com nome explicitamente correspondente, no mesmo perfil e tema. Só há associação automática com um único destino. Conjunções, negativas, separações ambíguas, identidades duplicadas e homônimos não recebem fusão automática. Não há divisão por vírgula/hífen, remoção de acentos, associação de pessoa a papel ou inferência de experiência.
+
+O cartão redundante é ocultado somente da lista principal. Os IDs, valores integrais, revisões, proveniência, estados, privacidade e grants de origem permanecem intactos. A leitura é idempotente e não grava dados. A ordem das linhas naturais segue sua posição salva; alterar apenas essa ordem usa a revisão agregada da referência e não inventa uma revisão semântica do texto.
+
+Escolhas explícitas ficam em `um.repertoire_read_links`, com RLS de estudante, perfil/origem imutáveis e gatilho que confere o mesmo perfil para origem e destino. Uma escolha registra o ID e revisão do rótulo de destino. Escolha desatualizada não é reaplicada por inferência. Não se permitem cadeias/ciclos de grupos. O epoch de leitura é atualizado sem conceder grants ou alterar cursos. A autoria não consulta essa tabela.
+
+Respostas avulsas QFP e demais registros sem referência continuam em consulta secundária, com estado original; uma associação manual não retira esse caminho de recuperação. A edição grava a resposta canônica escolhida. Edições de fragmentos de outra referência retornam ao grupo de leitura e preservam a privacidade da fonte.
+
+O cliente conserva o workspace existente, seus rascunhos e as intenções imutáveis da fila. Um recibo atrasado limpa somente o rascunho igual ao conteúdo enviado. Edição posterior ao envio fica local; conflitos usam revisão do item e da referência de origem. Um `private_only` novo nunca concede acesso ao autor.
+
+As três migrações de 10/12/2026 criam apenas a estrutura aditiva de apresentação e seus controles. O ensaio sintético e a restauração restrita do snapshot real verificam rollback transacional, restauração física e hashes. Rollback de aplicação pode voltar aos leitores anteriores, pois nenhuma resposta foi convertida. Não se restaura um snapshot por cima de dados novos em produção.
+
+## Verificação
+
+O [relatório 0.9.2](repertorio-legivel-0.9.2.md) reúne resultados efetivamente executados. O [aceite 0.9.1](repertorio-natural-aceite.md) permanece como histórico, não como homologação humana desta navegação. Os testes cobrem lista separada do cadastro, leitura, edição de uma parte, legado, homônimos, associação explícita, privacidade, respostas avulsas, offline, dois aparelhos, fonte e teclado.

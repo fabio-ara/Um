@@ -1,8 +1,8 @@
 # Manual do Um
 
-Este guia descreve o **Um 0.9.1**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve o **Um 0.9.2**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
-A atualização de 9 de dezembro de 2026 inclui repertório natural, contexto facultativo junto da lista e plano de memória anterior às telas de novas preparações de concursos. Veja as [provas e os limites](repertorio-natural-0.9.1.md); não é necessário refazer suas respostas.
+A correção de 10 de dezembro de 2026 separa a lista salva, o cadastro de nomes e a edição do relato. Abra **Conta → Meu repertório → tema → nome**. Leia **O que você contou** e escolha **Editar / Acrescentar** para mudar uma parte. **Privacidade** e **Histórico** ficam em ações secundárias. Respostas avulsas antigas estão em **Outros relatos salvos**. Veja o [guia](repertorio-natural.md) e as [provas da versão](repertorio-legivel-0.9.2.md). Não é necessário refazer suas respostas.
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 
@@ -36,13 +36,13 @@ O **repertório é facultativo**. Respostas privadas guardadas no Um não autori
 
 A autorização é por referência confirmada: escolher um tema não autoriza todos os itens, e guardar uma resposta no Um não a envia ao ChatGPT. Cada referência pode ser autorizada ou mantida apenas para si; familiaridade declarada não equivale a domínio. Perguntas facultativas podem ser puladas, respondidas como “não sei ou não lembro”, deixadas sem informação por escolha da pessoa ou excluídas, e nenhuma opção vem pré-selecionada. Uma resposta antiga com vários nomes só se divide em referências após confirmação explícita do titular.
 
-O [guia de perfis e questionários](perfis-questionarios.md) explica como distinguir declaração, diagnóstico, relato de terceiro e inferência. O [repertório concreto](repertorio-concreto.md) descreve a nova entrada em coleção primária, a lista de nomes em linhas e a seleção do que detalhar.
+O [guia de perfis e questionários](perfis-questionarios.md) explica como distinguir declaração, diagnóstico, relato de terceiro e inferência. O [guia do repertório](repertorio-natural.md) descreve o caminho atual para guardar, ler e editar seus relatos.
 
 ## Repertório natural e memória planejada
 
-Na evolução em preparação, o repertório passa a reunir dez temas e vinte e cinco receitas internas de ficha. Você pode listar nomes, apelidos ou descrições curtas e detalhar só o que desejar. As receitas reutilizadas não viram vinte e cinco etapas: **Comida e ingrediente**, **Música**, **Livro, história ou texto**, **Filme, série ou outra obra**, **Jogo ou brincadeira**, **Atividade ou rotina** e os demais tipos são entradas locais, escolhidas quando fazem sentido.
+O repertório reúne dez temas e uma entrada livre. Você pode guardar vários nomes, apelidos ou descrições curtas e detalhar só o que desejar. Escolha o tipo que ajuda a identificar o que quer registrar, como **Comida e ingrediente**, **Música**, **Livro, história ou texto**, **Jogo ou brincadeira** ou **Atividade ou rotina**.
 
-Ao abrir uma referência, aparece um convite concreto e até três pistas curtas. As pistas não são perguntas a preencher nem comprovam conhecimento. Uma única lembrança pode reunir ocasião, comparação, interpretação e significado. Não existe cota de referências por tema, quantidade mínima de palavras ou pontuação de perfil completo. Nome, apelido e descrição reconhecível bastam para começar; as relações, como intérprete, autoria, culinária ou obra de origem, são facultativas e conservam seu significado próprio.
+Abra **Conta → Meu repertório**, escolha um tema e toque em um nome salvo. A ficha mostra **O que você contou**, incluindo relatos antigos. Use **Editar / Acrescentar** para escolher a parte que deseja mudar; **Privacidade** e **Histórico** ficam em ações secundárias. **Adicionar**, na lista, abre o cadastro de novos nomes. Uma lembrança pode reunir ocasião, comparação, interpretação e significado. Não existe cota de nomes, quantidade mínima de palavras ou pontuação de perfil completo. Intérprete, autoria, culinária e outras relações são facultativas e conservam seu significado próprio.
 
 Antes de produzir telas de um curso novo, a autoria deve salvar no servidor uma matriz do conteúdo e um plano global de alvos, fontes, versões, apoios e recuperação. O estudante não preenche essa matriz. A preparação pode usar uma referência autorizada quando ela ensina uma relação; também pode usar explicação, contraste ou exercício autossuficiente quando o repertório não ajuda. A escolha é feita para a finalidade, a disciplina e o objetivo, e não por uma classificação fixa da pessoa.
 

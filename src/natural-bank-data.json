@@ -215,11 +215,11 @@
       "initial_detail": {
         "key": "detalhe",
         "label": "Seu relato",
-        "prompt": "O que você gosta ou reconhece em {name}?",
+        "prompt": "O que você gosta nessa comida?",
         "type": "short_text",
         "required": false,
         "variant_prompts": {
-          "ingrediente": "O que você gosta ou reconhece em {name}?"
+          "ingrediente": "O que você gosta nessa comida?"
         },
         "id": "comida.detail",
         "display": "only_when_user_opens_this_reference",
@@ -246,7 +246,7 @@
         {
           "key": "adaptacao",
           "label": "Adaptação ou receita pessoal",
-          "prompt": "Quer identificar algum jeito pessoal ou mistura de tradições?",
+          "prompt": "Você prepara essa comida de algum jeito diferente?",
           "type": "short_text",
           "required": false,
           "id": "comida.facet.adaptacao",
@@ -377,7 +377,7 @@
       "initial_detail": {
         "key": "passos",
         "label": "Parte do preparo",
-        "prompt": "Que parte desse preparo você consegue contar?",
+        "prompt": "Como você prepara, ou viu preparar, essa comida?",
         "type": "long_text",
         "required": false,
         "id": "preparo.detail",
@@ -406,7 +406,7 @@
             {
               "key": "itens",
               "label": "Utensílios e usos",
-              "prompt": "Quais utensílios entram no preparo e para quê?",
+              "prompt": "Que utensílios são usados no preparo?",
               "type": "row_list",
               "required": false,
               "columns": [
@@ -435,7 +435,7 @@
           "fields": [
             {
               "key": "ordem",
-              "label": "Dependência entre etapas",
+              "label": "Ordem das etapas",
               "prompt": "O que precisa acontecer antes de quê?",
               "type": "short_text",
               "required": false,
@@ -539,7 +539,7 @@
       "initial_detail": {
         "key": "parte",
         "label": "Seu relato",
-        "prompt": "O que chama sua atenção em {name}?",
+        "prompt": "O que você lembra dessa música?",
         "type": "short_text",
         "required": false,
         "id": "musica.detail",
@@ -551,7 +551,7 @@
         {
           "key": "creditos",
           "label": "Quem canta, toca ou compõe",
-          "prompt": "Quem está ligado a essa música, e de que forma?",
+          "prompt": "Quem canta, toca ou compõe essa música?",
           "type": "relation_list",
           "required": false,
           "relation_kind": "music_credit",
@@ -560,7 +560,7 @@
             "composer": "Compõe",
             "lyricist": "Escreve a letra",
             "arranger": "Faz o arranjo",
-            "unspecified": "Ligação não informada"
+            "unspecified": "Não informado"
           },
           "role_default": "unspecified",
           "allows_many": true,
@@ -571,7 +571,7 @@
         {
           "key": "versao",
           "label": "Versão ou gravação",
-          "prompt": "Qual versão ou gravação, se quiser indicar?",
+          "prompt": "Que versão ou gravação você conhece?",
           "type": "short_text",
           "required": false,
           "id": "musica.facet.versao",
@@ -637,7 +637,7 @@
           "fields": [
             {
               "key": "contexto",
-              "label": "Situação de escuta",
+              "label": "Quando você ouve",
               "prompt": "Em que situação você ouviu ou costuma ouvir essa música?",
               "type": "short_text",
               "required": false,
@@ -682,7 +682,7 @@
           "saves_answer": false
         },
         {
-          "label": "Situação de escuta",
+          "label": "Quando você ouve",
           "hint": "A escuta e as companhias podem ficar no mesmo relato.",
           "optional": true,
           "saves_answer": false
@@ -724,8 +724,8 @@
       },
       "initial_detail": {
         "key": "traco",
-        "label": "Algo reconhecível no trabalho",
-        "prompt": "Que trabalho ou detalhe de {name} você reconhece?",
+        "label": "Seu relato",
+        "prompt": "O que você lembra do trabalho de {name}?",
         "type": "short_text",
         "required": false,
         "variant_prompts": {
@@ -770,7 +770,7 @@
           "fields": [
             {
               "key": "origem",
-              "label": "Origem do contato",
+              "label": "Como você conheceu",
               "prompt": "Como você conheceu esse trabalho?",
               "type": "short_text",
               "required": false,
@@ -798,7 +798,7 @@
             },
             {
               "key": "detalhe",
-              "label": "Parte reconhecida",
+              "label": "O que você lembra",
               "prompt": "Que parte você quer guardar?",
               "type": "short_text",
               "required": false,
@@ -844,7 +844,7 @@
         },
         "ideias": {
           "label": "Autor ou pessoa cujas ideias conheço",
-          "entry_prompt": "Quais autores ou pessoas cujas ideias conhece você quer guardar?",
+          "entry_prompt": "De quais pessoas você conhece alguma ideia?",
           "identity_prompt": "Nome ou descrição da pessoa",
           "works_label": "Obras e falas"
         }
@@ -1061,8 +1061,8 @@
       },
       "initial_detail": {
         "key": "lembranca",
-        "label": "Parte reconhecida",
-        "prompt": "Que acontecimento, personagem ou ideia dessa obra você lembra?",
+        "label": "O que você lembra",
+        "prompt": "O que você lembra desse livro ou texto?",
         "type": "short_text",
         "required": false,
         "variant_prompts": {
@@ -1087,7 +1087,7 @@
             "coauthor": "Coautoria",
             "translator": "Tradução",
             "editor": "Edição",
-            "unspecified": "Ligação não informada"
+            "unspecified": "Não informado"
           },
           "role_default": "unspecified",
           "id": "obra_escrita.facet.autoria",
@@ -1284,7 +1284,7 @@
         {
           "key": "interpretes",
           "label": "Quem interpreta",
-          "prompt": "Quem interpreta essa personagem, se quiser indicar?",
+          "prompt": "Quem interpreta essa personagem?",
           "type": "relation_list",
           "required": false,
           "relation_kind": "portrayed_by",
@@ -1405,7 +1405,7 @@
         "filmes",
         "ideias"
       ],
-      "entry_prompt": "Que passagens ou cenas você quer guardar?",
+      "entry_prompt": "Que passagens, cenas ou episódios você quer guardar?",
       "identity": {
         "field_id": "parte_obra.identity",
         "prompt": "Nome ou descrição da parte",
@@ -1437,8 +1437,8 @@
       "facets": [
         {
           "key": "obras",
-          "label": "Obra de origem",
-          "prompt": "De qual obra vem esta parte?",
+          "label": "Obra em que aparece",
+          "prompt": "Em qual obra aparece esta parte?",
           "type": "relation_list",
           "required": false,
           "relation_kind": "part_of_work",
@@ -1514,7 +1514,7 @@
           "fields": [
             {
               "key": "interpretacao",
-              "label": "Interpretação declarada",
+              "label": "Como você entende",
               "prompt": "Como você entende essa parte?",
               "type": "short_text",
               "required": false,
@@ -1595,7 +1595,7 @@
       "initial_detail": {
         "key": "lembranca",
         "label": "Cena ou detalhe",
-        "prompt": "Que cena, personagem, som ou imagem você lembra de {name}?",
+        "prompt": "O que você lembra de {name}?",
         "type": "short_text",
         "required": false,
         "id": "audiovisual.detail",
@@ -1687,7 +1687,7 @@
         },
         {
           "key": "assistir",
-          "label": "Situação de contato",
+          "label": "Como você conheceu",
           "fields": [
             {
               "key": "contexto",
@@ -1769,7 +1769,7 @@
       "initial_detail": {
         "key": "situacao",
         "label": "Uma jogada ou situação",
-        "prompt": "Que jogada ou situação desse jogo você consegue contar?",
+        "prompt": "Que jogada ou situação desse jogo você quer contar?",
         "type": "short_text",
         "required": false,
         "id": "jogo.detail",
@@ -1781,7 +1781,7 @@
         {
           "key": "versao",
           "label": "Versão ou jeito de jogar",
-          "prompt": "Qual versão ou jeito de jogar, se quiser indicar?",
+          "prompt": "Que versão ou jeito de jogar você conhece?",
           "type": "short_text",
           "required": false,
           "id": "jogo.facet.versao",
@@ -1806,7 +1806,7 @@
             },
             {
               "key": "regra",
-              "label": "Regra em contexto",
+              "label": "Quando a regra vale",
               "prompt": "Que regra vale em qual situação?",
               "type": "short_text",
               "required": false,
@@ -1825,7 +1825,7 @@
             {
               "key": "itens",
               "label": "Elementos e funções",
-              "prompt": "Quais elementos entram no jogo e o que permitem fazer?",
+              "prompt": "Quais elementos aparecem no jogo?",
               "type": "row_list",
               "required": false,
               "columns": [
@@ -1894,7 +1894,7 @@
           "saves_answer": false
         },
         {
-          "label": "Regra em contexto",
+          "label": "Quando a regra vale",
           "hint": "A condição faz parte da regra lembrada.",
           "optional": true,
           "saves_answer": false
@@ -1939,7 +1939,7 @@
       "initial_detail": {
         "key": "acao_resultado",
         "label": "Ação e resultado",
-        "prompt": "Nessa situação, que ação foi possível e o que aconteceu depois?",
+        "prompt": "O que dava para fazer nessa situação, e o que aconteceu depois?",
         "type": "short_text",
         "required": false,
         "id": "situacao_jogo.detail",
@@ -1978,7 +1978,7 @@
             {
               "key": "condicao",
               "label": "Condição da ação",
-              "prompt": "O que precisa acontecer para qual ação ser possível?",
+              "prompt": "O que precisa acontecer para essa ação ser possível?",
               "type": "short_text",
               "required": false,
               "id": "situacao_jogo.action.condicoes.condicao",
@@ -2101,7 +2101,7 @@
             {
               "key": "escolha",
               "label": "Motivo da escolha",
-              "prompt": "O que faz você escolher ou reconhecer esse elemento?",
+              "prompt": "O que chama sua atenção nesse elemento?",
               "type": "short_text",
               "required": false,
               "id": "elemento_jogo.action.uso.escolha",
@@ -2200,7 +2200,7 @@
       "theme_ids": [
         "ideias"
       ],
-      "entry_prompt": "Quais ideias ou perguntas você quer guardar?",
+      "entry_prompt": "Quais ideias, perguntas ou palavras você quer guardar?",
       "identity": {
         "field_id": "ideia.identity",
         "prompt": "Ideia, pergunta ou palavra",
@@ -2228,7 +2228,7 @@
         {
           "key": "origens",
           "label": "Onde encontrou",
-          "prompt": "Onde você encontrou essa ideia ou pergunta?",
+          "prompt": "Onde você encontrou essa ideia, pergunta ou palavra?",
           "type": "relation_list",
           "required": false,
           "relation_kind": "idea_source",
@@ -2270,7 +2270,7 @@
             {
               "key": "outra",
               "label": "Outra ideia",
-              "prompt": "Com qual ideia ou palavra?",
+              "prompt": "Com que outra ideia ou palavra você compara?",
               "type": "short_text",
               "required": false,
               "id": "ideia.action.comparacao.outra",
@@ -2347,7 +2347,7 @@
       "theme_ids": [
         "ideias"
       ],
-      "entry_prompt": "Quais práticas ou celebrações você quer guardar?",
+      "entry_prompt": "Quais tradições, práticas ou celebrações você quer guardar?",
       "identity": {
         "field_id": "tradicao.identity",
         "prompt": "Nome ou descrição da prática",
@@ -2380,7 +2380,7 @@
             {
               "key": "itens",
               "label": "Elementos e sentidos",
-              "prompt": "Que elementos aparecem e que uso ou sentido você associa a eles?",
+              "prompt": "Que objetos, palavras ou músicas aparecem?",
               "type": "row_list",
               "required": false,
               "columns": [
@@ -2391,7 +2391,7 @@
                 },
                 {
                   "key": "sentido",
-                  "label": "Uso ou sentido declarado",
+                  "label": "Uso ou significado",
                   "required": false
                 }
               ],
@@ -2427,7 +2427,7 @@
           "fields": [
             {
               "key": "nota",
-              "label": "Significado declarado",
+              "label": "O que você quer lembrar",
               "prompt": "Que significado ou costume você quer guardar?",
               "type": "short_text",
               "required": false,
@@ -2520,7 +2520,7 @@
             {
               "key": "itens",
               "label": "Recursos e usos",
-              "prompt": "Que coisas ou informações entram na atividade e para quê?",
+              "prompt": "Que coisas ou informações são usadas nessa atividade?",
               "type": "row_list",
               "required": false,
               "columns": [
@@ -2545,7 +2545,7 @@
         },
         {
           "key": "organizacao",
-          "label": "Dependências e conferência",
+          "label": "Ordem e conferência",
           "fields": [
             {
               "key": "dependencia",
@@ -2639,7 +2639,7 @@
       "theme_ids": [
         "atividades"
       ],
-      "entry_prompt": "Quais ferramentas você quer guardar?",
+      "entry_prompt": "Quais ferramentas ou aplicativos você quer guardar?",
       "identity": {
         "field_id": "ferramenta.identity",
         "prompt": "Nome ou descrição da ferramenta",
@@ -2693,7 +2693,7 @@
             {
               "key": "entrada_saida",
               "label": "O que entra e o que sai",
-              "prompt": "Nessa mesma tarefa, o que se informa ou usa e o que se obtém?",
+              "prompt": "Nessa tarefa, que material ou informação é usado e qual é o resultado?",
               "type": "row_list",
               "required": false,
               "columns": [
@@ -2815,7 +2815,7 @@
       },
       "initial_detail": {
         "key": "resultado",
-        "label": "O que se produzia",
+        "label": "Resultado esperado",
         "prompt": "O que se procurava produzir?",
         "type": "short_text",
         "required": false,
@@ -2833,7 +2833,7 @@
             {
               "key": "itens",
               "label": "Partes e ligações",
-              "prompt": "Quais partes compõem o projeto e como se ligam?",
+              "prompt": "Quais partes compõem o projeto?",
               "type": "row_list",
               "required": false,
               "columns": [
@@ -2912,7 +2912,7 @@
             },
             {
               "key": "aprendizado",
-              "label": "Aprendizagem declarada",
+              "label": "O que você aprendeu",
               "prompt": "O que você aprendeu ou passou a fazer nesse projeto?",
               "type": "short_text",
               "required": false,
@@ -2976,7 +2976,7 @@
       "initial_detail": {
         "key": "detalhe",
         "label": "Ponto ou característica",
-        "prompt": "Que ponto ou característica você reconhece nesse lugar?",
+        "prompt": "Que ponto ou detalhe você lembra desse lugar?",
         "type": "short_text",
         "required": false,
         "variant_prompts": {
@@ -3025,7 +3025,7 @@
             {
               "key": "relacao",
               "label": "Relação entre partes",
-              "prompt": "Que partes você reconhece e onde uma fica em relação à outra?",
+              "prompt": "Que partes do lugar você lembra? Onde ficam?",
               "type": "short_text",
               "required": false,
               "id": "lugar.action.partes.relacao",
@@ -3163,7 +3163,7 @@
             {
               "key": "ponto",
               "label": "Decisão no caminho",
-              "prompt": "Que mudança de direção ou transporte você reconhece no caminho?",
+              "prompt": "Onde se muda de direção ou de transporte nesse caminho?",
               "type": "short_text",
               "required": false,
               "id": "trajeto.action.decisao.ponto",
@@ -3247,7 +3247,7 @@
       "initial_detail": {
         "key": "acao",
         "label": "Atividade, conversa ou trabalho",
-        "prompt": "Que atividade, conversa ou trabalho você associa a {name}?",
+        "prompt": "O que você quer contar sobre essa pessoa ou grupo?",
         "type": "short_text",
         "required": false,
         "id": "pessoa.detail",
@@ -3258,8 +3258,8 @@
       "facets": [
         {
           "key": "contato",
-          "label": "Contexto do contato",
-          "prompt": "Em que contexto você conhece essa pessoa ou grupo?",
+          "label": "Como você conhece",
+          "prompt": "Como você conhece essa pessoa ou grupo?",
           "type": "short_text",
           "required": false,
           "id": "pessoa.facet.contato",
@@ -3274,8 +3274,8 @@
           "fields": [
             {
               "key": "itens",
-              "label": "Trabalhos e partes reconhecidas",
-              "prompt": "Que trabalho você conhece e que parte reconhece?",
+              "label": "Trabalhos que você conhece",
+              "prompt": "Que trabalho dessa pessoa ou grupo você conhece?",
               "type": "row_list",
               "required": false,
               "columns": [
@@ -3286,7 +3286,7 @@
                 },
                 {
                   "key": "detalhe",
-                  "label": "Parte reconhecida",
+                  "label": "O que você lembra",
                   "required": false
                 }
               ],
@@ -3322,7 +3322,7 @@
           "fields": [
             {
               "key": "nota",
-              "label": "Aprendizagem declarada",
+              "label": "O que você aprendeu",
               "prompt": "O que você aprendeu ou passou a fazer nesse contato?",
               "type": "short_text",
               "required": false,
@@ -3500,7 +3500,7 @@
           "fields": [
             {
               "key": "nota",
-              "label": "Significado declarado",
+              "label": "O que você quer lembrar",
               "prompt": "O que você quer guardar dessa experiência?",
               "type": "long_text",
               "required": false,
@@ -3614,7 +3614,7 @@
             {
               "key": "itens",
               "label": "Termos e sentidos",
-              "prompt": "Que palavras ou símbolos você reconhece e o que significam para você?",
+              "prompt": "Que palavras ou símbolos você lembra desse assunto?",
               "type": "row_list",
               "required": false,
               "columns": [
@@ -3625,7 +3625,7 @@
                 },
                 {
                   "key": "sentido",
-                  "label": "Significado declarado",
+                  "label": "O que você quer lembrar",
                   "required": false
                 }
               ],
@@ -3738,7 +3738,7 @@
             {
               "key": "condicao",
               "label": "Escolha de passo",
-              "prompt": "Em que situação você escolhe qual passo?",
+              "prompt": "Como se escolhe o próximo passo?",
               "type": "short_text",
               "required": false,
               "id": "procedimento.action.escolha.condicao",
@@ -3784,7 +3784,7 @@
             {
               "key": "duvida",
               "label": "Ajuda ou dúvida",
-              "prompt": "Em qual parte você ainda precisa de ajuda?",
+              "prompt": "Sobre qual parte você quer tirar uma dúvida?",
               "type": "short_text",
               "required": false,
               "id": "procedimento.action.ajuda.duvida",
@@ -3966,7 +3966,7 @@
       "theme_ids": [
         "common"
       ],
-      "entry_prompt": "Que outra referência você quer guardar?",
+      "entry_prompt": "O que mais você quer guardar?",
       "identity": {
         "field_id": "livre.identity",
         "prompt": "Nome, apelido ou descrição",
@@ -3981,8 +3981,8 @@
       },
       "initial_detail": {
         "key": "detalhe",
-        "label": "Detalhe reconhecível",
-        "prompt": "Que detalhe reconhecível você quer guardar junto de {name}?",
+        "label": "Seu relato",
+        "prompt": "O que você quer contar sobre isso?",
         "type": "short_text",
         "required": false,
         "id": "livre.detail",
@@ -3994,7 +3994,7 @@
         {
           "key": "tema",
           "label": "Tema escolhido",
-          "prompt": "Em que tema você quer guardar esta referência?",
+          "prompt": "Com que tema você associa isso?",
           "type": "short_text",
           "required": false,
           "type_source": "user_choice",
@@ -4010,8 +4010,8 @@
           "fields": [
             {
               "key": "itens",
-              "label": "Associações declaradas",
-              "prompt": "A que obra, pessoa ou outra referência você quer ligar isto?",
+              "label": "Outras coisas relacionadas",
+              "prompt": "Isso tem relação com alguma obra, pessoa ou outra coisa que você guardou?",
               "type": "relation_list",
               "required": false,
               "relation_kind": "explicit_association",

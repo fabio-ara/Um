@@ -1,5 +1,7 @@
 # Perfis, dados e acesso
 
+A leitura do repertório 0.9.2 conserva QFP, RG, RC e respostas naturais. Uma frase antiga pode aparecer sob um nome correspondente sem copiar respostas, alterar revisões ou multiplicar autorizações. Homônimos e casos incertos ficam separados; o titular pode organizar a apresentação. Os originais continuam consultáveis no Histórico ou em Outros relatos salvos. Alterar ou revogar uma resposta canônica retira seus derivados pertinentes; a associação visual, sozinha, não altera o compartilhamento.
+
 Este guia descreve os controles do **Um 0.8.1**. Consulte a versão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 O Um relaciona cursos e registros de estudo a perfis. Uma conta pode administrar mais de um perfil, mas isso não mistura automaticamente conhecimentos, respostas ou progresso.

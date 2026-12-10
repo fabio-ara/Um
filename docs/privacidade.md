@@ -1,5 +1,7 @@
 # Privacidade e pedidos sobre dados
 
+Na versão 0.9.2, reunir relatos na mesma ficha é uma escolha de apresentação. O conteúdo, a privacidade e as autorizações de cada origem permanecem separados. A associação automática conservadora ou a escolha manual não envia novos dados ao MCP/ChatGPT. **Privacidade**, ao lado do relato, continua controlando cada parte; a autorização para autoria é dada na preparação.
+
 Este guia descreve os controles do **Um 0.9.1**, com repertório facultativo e autorização por informação e revisão. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 O repertório natural e o plano de memória foram publicados em 9/12/2026. A migração conservou as declarações e autorizações anteriores. Uma relação ou finalidade nova continua exigindo escolha própria; a reorganização visual não amplia acesso. O [relatório](repertorio-natural-0.9.1.md) delimita a verificação técnica.

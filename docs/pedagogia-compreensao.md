@@ -1,5 +1,7 @@
 # A pedagogia do Um
 
+A correção de 10/12/2026 organiza o repertório em leitura e edição voluntária: lista salva, nome, relato e escolha da parte a alterar. Essa decisão reduz controles simultâneos e repetição de perguntas, preservando relações necessárias. Apoia-se nas distinções de carga de apresentação e coerência já discutidas na [revisão de literatura](revisao-de-literatura.md), consultada junto da bibliografia do AraLearn. Os testes demonstram comportamento e preservação, não eficácia de aprendizagem. Os prompts de concursos, a matriz de objetivos e a autoria via MCP continuam vigentes; interpretação pessoal, preferência e fato com fonte não se tornam equivalentes.
+
 **Guia pedagógico atualizado para o Um 0.7.0, em 7 de dezembro de 2026.** Consulte as evidências e os limites em [Estado atual](estado-atual.md).
 
 O complemento de 9 de dezembro de 2026 descreve o repertório natural e o planejamento de memória em implementação. Os critérios de produção continuam sendo compromissos editoriais; não são resultados de teste, publicação ou aprendizagem observada.

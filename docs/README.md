@@ -1,10 +1,10 @@
 # Documentação do Um
 
-Este índice reúne os guias do **Um 0.9.1, publicado em 9/12/2026**. O [repertório natural](repertorio-natural.md) começa por listas, com contexto e relato facultativos. Consulte a revisão distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](repertorio-natural-0.9.1.md). Os relatórios datados anteriores permanecem como histórico.
+Este índice reúne os guias do **Um 0.9.2**. O [repertório natural](repertorio-natural.md) abre pela lista salva, separa o cadastro e permite ler antes de editar. Consulte a revisão distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](repertorio-legivel-0.9.2.md). Os relatórios datados anteriores permanecem como histórico.
 
 O [banco legível](banco-repertorio-concreto.md) apresenta os dez temas e as 33 coleções. O [contrato](repertorio-concreto-contrato.md) explica persistência e autorização. Os temas do repertório não ativam novas áreas de ensino: Concursos permanece como a única área ativa.
 
-**Repertório natural e memória — 9/12/2026.** Dez temas, nomes suficientes para começar, contexto na lista e relato único. O [contrato do repertório](repertorio-natural-contrato.md) conserva origens e permissões; o [plano de memória](plano-memoria-contrato.md) persiste matriz, alvos e associações antes das telas, com paginação. A [matriz de 63 casos](repertorio-natural-aceite.md) e o relatório separam prova técnica, revisão editorial e aprendizagem ainda não medida.
+**Repertório e memória.** Dez temas e entrada livre, nomes suficientes para começar e leitura antes da edição. O [contrato do repertório](repertorio-natural-contrato.md) conserva origens e permissões; o [plano de memória](plano-memoria-contrato.md) persiste matriz, alvos e associações antes das telas, com paginação. A [matriz de 63 casos de 0.9.1](repertorio-natural-aceite.md) permanece como histórico técnico; a correção da experiência observada está no [relatório 0.9.2](repertorio-legivel-0.9.2.md).
 
 ## Para começar
 

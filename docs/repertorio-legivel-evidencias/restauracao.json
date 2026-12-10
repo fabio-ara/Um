@@ -1,0 +1,28 @@
+{
+  "result": "pass",
+  "restricted": true,
+  "restoredFromActualSnapshot": true,
+  "auth": "ID-only placeholders; no credentials or Auth data copied",
+  "apiExposed": false,
+  "originalTables": 80,
+  "rows": 2939,
+  "foreignKeysChecked": 157,
+  "rollbackEqual": true,
+  "allOriginalRowHashesEqual": true,
+  "migrations": [
+    {
+      "name": "20261210104714_repertoire_read_presentation.sql",
+      "sha256": "43b64f8b8e48b6d0bf8172007e3e963c3f5c239d4c9a19d87e24b8313d131047"
+    },
+    {
+      "name": "20261210110831_repertoire_read_scope.sql",
+      "sha256": "e5443c2b8fb5de78a0194e71e4f906610a6d8417be66a0627faab49b2146c361"
+    },
+    {
+      "name": "20261210111600_repertoire_read_identity.sql",
+      "sha256": "3742595213b8b55e56442467ae84438c1b54298a767bb65f65b682ca27b8fa3a"
+    }
+  ],
+  "snapshotSHA256": "8db56c5a1b74318b2f556dd160bcf658c21284b33f696eabf311a3de0a10f259",
+  "isolatedDatabaseRemoved": true
+}

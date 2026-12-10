@@ -1,5 +1,9 @@
 # Estado atual
 
+**10 de dezembro de 2026 — candidata Um 0.9.2 em validação.** A lista salva, o cadastro e a leitura do relato agora têm telas distintas. O relatório da [correção do repertório](repertorio-legivel-0.9.2.md) registra as provas e os gates pendentes. A versão publicada permanece identificada abaixo até concluir a promoção.
+
+## Histórico — repertório natural 0.9.1
+
 **9 de dezembro de 2026 — Um 0.9.1 na web, no backend e no Android.** O repertório natural começa por nomes ou descrições, com contexto facultativo na lista e um relato por referência. Permite relações plurais e papéis declarados, conserva as respostas antigas e dispensa uma entrevista por item. A autoria de novas preparações de concursos persiste matriz, fontes, alvos e associações antes das telas. Preferências de explicação continuam opcionais.
 
 Artefatos distribuídos: `7704fe103a9c1d7c4cbf6c6a29ab6a2a9631747c`; APK código 23, certificado existente. [CI 48444274097](https://github.com/fabio-ara/Um/actions/runs/48444274097) e [Pages 48445168167](https://github.com/fabio-ara/Um/actions/runs/48445168167) concluídos. Documentação posterior não altera essa identidade. Seis migrações aditivas foram aplicadas atomicamente; hashes de 12 conjuntos pessoais permaneceram iguais, sem reset.

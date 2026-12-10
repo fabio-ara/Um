@@ -1,3 +1,5 @@
+> **Histórico da revisão estrutural 0.9.1.** A correção de leitura e a revisão editorial posterior dos 25 tipos estão no [relatório 0.9.2](repertorio-legivel-0.9.2.md). A tabela abaixo registra destinos de campos; não demonstra usabilidade humana.
+
 # Decisões dos 198 aspectos anteriores
 
 A implementação retira as perguntas de autoafirmação e conserva os valores na referência original. A tabela registra a decisão editorial de cada aspecto; o destino novo só recebe uma declaração explícita. A apresentação automática usa a anotação de origem, sem copiar semanticamente nem herdar grants.
