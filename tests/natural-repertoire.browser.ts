@@ -41,6 +41,19 @@ test('cadastro offline e edição posterior conservam rascunho e uma única iden
  }finally{await context.setOffline(false);await f.ctx.close();}
 });
 
+test('sem transporte com indicador online: item pendente aparece e confirmação retira aviso antigo',async({page})=>{
+ const f=await fixture(page);try{
+  await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();
+  await page.route('**/api/**',route=>route.abort());expect(await page.evaluate(()=>navigator.onLine)).toBe(true);
+  await add(page,['Prato sintético sem transporte']);await expect(page.locator('.natural-saved-card')).toHaveCount(1);
+  await expect(page.locator('.natural-saved-card')).toContainText('Aguardando sincronização');
+  await page.unroute('**/api/**');await page.getByRole('button',{name:'Conexão e sincronização',exact:true}).click();
+  await expect.poll(async()=>(await f.call('natural_reference_list',{profileId:f.profileId})).total,{timeout:30000}).toBe(1);
+  await expect(page.locator('[data-concrete-status]')).toHaveText('Alterações confirmadas.');await expect(page.locator('[data-concrete-error]')).toBeEmpty();
+  await expect(page.locator('.natural-saved-card')).toHaveCount(1);
+ }finally{await page.unroute('**/api/**');await f.ctx.close();}
+});
+
 test('duas autorias e papéis já informados sobrevivem à edição única sem pedir ligação',async({page})=>{
  const f=await fixture(page);try{
   const id=uuid(),authors=[{id:uuid(),text:'Autora sintética A',role:'author'},{id:uuid(),text:'Autor sintético B',role:'coauthor'}];

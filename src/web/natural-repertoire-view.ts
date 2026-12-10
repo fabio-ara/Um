@@ -61,7 +61,8 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
    const op=ops.find(x=>x.id===id);
    if(op&&['error','conflict'].includes(op.state)){failed.add(id!);continue;}
    if(op?.state==='confirmed'||navigator.onLine){
-    const receipt=await o.api('operation_get',{operationId:id});if(receipt?.status==='confirmed')confirmed.set(id!,receipt.result);else if(!op)absent.add(id!);
+    try{const receipt=await o.api('operation_get',{operationId:id});if(receipt?.status==='confirmed')confirmed.set(id!,receipt.result);else if(!op)absent.add(id!);}
+    catch(e){if(!['OFFLINE','TRANSPORT'].includes((e as any).code)&&!((e as any).status>=500)&&!(e instanceof TypeError))throw e;}
    }
   }
   for(const rows of Object.values(workspace.inventories))for(const row of rows)if(row.pending&&(failed.has(row.pending)||absent.has(row.pending))){row.conflict=failed.has(row.pending);delete row.pending;delete row.pendingLabel;}
@@ -98,6 +99,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
    else if(failed.has(pending.id)||absent.has(pending.id)){response.conflict=failed.has(pending.id);delete response.pending;}
   }
   if(savedInventoryIds.size)removeSavedInventoryRows(savedInventoryIds);
+  if(confirmed.size&&(notice.includes('aguardando sincronização')||notice.startsWith('Sem conexão.')))notice='Alterações confirmadas.';
  }
  function forget(id:string){delete workspace.references[id];delete workspace.details[id];for(const key of Object.keys(workspace.inventories))workspace.inventories[key]=workspace.inventories[key].filter(r=>r.id!==id);}
  async function load(){
