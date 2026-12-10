@@ -64,3 +64,10 @@ button[data-action=submit]{background:var(--action-primary);color:var(--text-on-
 .natural-reference-picker .toolbar{align-items:center;margin-block:12px 0}
 .natural-incoming-relations article{margin:8px 0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
 .natural-incoming-relations article p{margin:0 0 8px}
+
+/* Short repertoire forms retain the app type scale at every viewport. */
+.shell:has(.natural-reading){--app-content-width:1080px}
+.natural-reading .field{max-width:100%;min-width:0}
+.natural-reading details.natural-secondary-actions{display:block}
+.natural-reading details.natural-secondary-actions>button{margin:8px 8px 0 0}
+@media(min-width:900px){.natural-reading .natural-saved-list{grid-template-columns:repeat(2,minmax(0,1fr))}.natural-reading .guided-themes{grid-template-columns:repeat(5,minmax(0,1fr))}}

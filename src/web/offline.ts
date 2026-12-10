@@ -634,7 +634,7 @@ class OfflineStoreImpl implements OfflineStore {
   private acceptMemoryReceipt(row:OperationRow,receipt:Receipt):Promise<void>{
     const result=receipt.result as {profileId?:string;itemId?:string;parentId?:string;epoch?:number};
     const before=Number(row.arguments.expectedEpoch),after=result?.epoch;
-    const matches=['memory_save','guided_answer_save'].includes(row.task)?result?.itemId===row.arguments.itemId:row.task==='memory_reference_confirm'&&result?.parentId===row.arguments.parentId||['guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_legacy_save','natural_presentation_save','explanation_preferences_save'].includes(row.task);
+    const matches=['memory_save','guided_answer_save'].includes(row.task)?result?.itemId===row.arguments.itemId:row.task==='memory_reference_confirm'&&result?.parentId===row.arguments.parentId||['guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_entry_save','natural_entry_privacy','natural_entry_delete','natural_legacy_save','natural_presentation_save','explanation_preferences_save'].includes(row.task);
     if(!matches||row.receiptOnly||!isConfirmedReceipt(receipt,row.id)||result?.profileId!==this.profileId||!Number.isSafeInteger(before)||typeof after!=='number'||!Number.isSafeInteger(after)||after<=before)return Promise.resolve();
     return this.transaction([...STORES],'readwrite',tx=>{
       const records=tx.objectStore('records'),read=records.get(this.recordKey('memory-epoch'));
@@ -651,7 +651,7 @@ class OfflineStoreImpl implements OfflineStore {
           if(next.id===row.id)c.update({...next,state:'confirmed',arguments:{operationId:next.id},receiptOnly:true,claimToken:undefined,claimedAt:undefined,error:undefined});
           else if(row.task==='memory_save'&&next.task==='memory_save'&&['local','pending'].includes(next.state)&&!next.claimToken&&!next.receiptOnly&&next.arguments.expectedEpoch===before&&next.arguments.itemId!==row.arguments.itemId&&/^QFP-(0[0-9]|1[0-2])$/.test(String(next.arguments.questionKey))){
             c.update({...next,arguments:{...next.arguments,expectedEpoch:after}});
-          }else if(['memory_save','guided_answer_save','guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_legacy_save','natural_presentation_save','explanation_preferences_save','memory_reference_confirm','questionnaire_draft','questionnaire_submit','discourse_save','form_draft','form_submit'].includes(next.task)&&Number(next.arguments.expectedEpoch??-1)<after){
+          }else if(['memory_save','guided_answer_save','guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_entry_save','natural_entry_privacy','natural_entry_delete','natural_legacy_save','natural_presentation_save','explanation_preferences_save','memory_reference_confirm','questionnaire_draft','questionnaire_submit','discourse_save','form_draft','form_submit'].includes(next.task)&&Number(next.arguments.expectedEpoch??-1)<after){
             c.update({...next,arguments:{operationId:next.id},state:next.state==='confirmed'?'confirmed':isTerminal(next.state)?'conflict':'uncertain',receiptOnly:true,error:next.state==='confirmed'?undefined:'Uma referência ou autorização mudou. Confira sua resposta antes de reenviar.',claimToken:undefined,claimedAt:undefined});
           }c.continue();
         };
@@ -664,7 +664,7 @@ class OfflineStoreImpl implements OfflineStore {
     return withLock(this.prefix,async()=>{
       const rows=((await this.getAll('operations')) as unknown as OperationRow[]).sort(operationOrder);
       for(const row of rows){
-        if(isTerminal(row.state)||!['memory_save','guided_answer_save','guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_legacy_save','natural_presentation_save','explanation_preferences_save','memory_reference_confirm'].includes(row.task)||row.receiptOnly)continue;
+        if(isTerminal(row.state)||!['memory_save','guided_answer_save','guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_entry_save','natural_entry_privacy','natural_entry_delete','natural_legacy_save','natural_presentation_save','explanation_preferences_save','memory_reference_confirm'].includes(row.task)||row.receiptOnly)continue;
         if(row.state==='uncertain'||row.claimToken){
           const receipt=await recover(row.id);
           if(receipt&&isConfirmedReceipt(receipt,row.id))await this.acceptMemoryReceipt(row,receipt);
@@ -856,7 +856,7 @@ class OfflineStoreImpl implements OfflineStore {
       const cursor=tx.objectStore('operations').openCursor(rangeForPrefix(this.prefix));
       cursor.onsuccess=()=>{const c=cursor.result;if(!c)return;const row=c.value as OperationRow;
         if(row.retainedAfterReset){c.continue();return;}
-        if(['memory_save','guided_answer_save','guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_legacy_save','natural_presentation_save','explanation_preferences_save','memory_reference_confirm','questionnaire_draft','questionnaire_submit','discourse_save','form_draft','form_submit'].includes(row.task)&&Number(row.arguments.expectedEpoch??-1)<epoch){
+        if(['memory_save','guided_answer_save','guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_entry_save','natural_entry_privacy','natural_entry_delete','natural_legacy_save','natural_presentation_save','explanation_preferences_save','memory_reference_confirm','questionnaire_draft','questionnaire_submit','discourse_save','form_draft','form_submit'].includes(row.task)&&Number(row.arguments.expectedEpoch??-1)<epoch){
           c.update({...row,arguments:{operationId:row.id},state:row.state==='confirmed'?'confirmed':isTerminal(row.state)?'conflict':'uncertain',receiptOnly:true,error:row.state==='confirmed'?undefined:'Uma referência ou autorização mudou. A cópia antiga foi retirada; confira o recibo antes de responder novamente.',claimToken:undefined,claimedAt:undefined});
         }c.continue();
       };

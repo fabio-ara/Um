@@ -1,5 +1,5 @@
 import type {Transaction} from './db.ts';
-import {arrangeRepertoire,isIdentity,type ReadingReference,type ReadingItem,type ReadingLink} from './repertoire-presentation.ts';
+import {isIdentity,isStory,type ReadingReference,type ReadingItem,type ReadingLink} from './repertoire-presentation.ts';
 import {naturalBank,naturalRoute,naturalCollections,naturalFields} from './natural-bank.ts';
 import {guidedBank} from './guided-bank.ts';
 export function readingReference(r:any):ReadingReference{
@@ -13,7 +13,22 @@ export async function readRepertoire(db:Transaction,profileId:string){
  const links:ReadingLink[]=(await db.query('select * from um.repertoire_read_links where profile_id=$1',[profileId])).rows;
  const labels=new Map(items.filter(i=>isIdentity(i)&&i.semantic_state==='answered'&&i.guided_active!==false).map(i=>[i.guided_reference_id,i]));
  const shown=references.map(r=>readingReference({...r,label:String(labels.get(r.id)?.value??'Relato sem nome')})).filter(r=>naturalCollections.some(c=>c.id===r.collection_id));
- const reading=arrangeRepertoire(shown,items,links);
+ // Membership is physical and versioned. Reading never guesses or changes it.
+ const entries=(await db.query('select * from um.repertoire_entries where profile_id=$1 order by created_at,id',[profileId])).rows;
+ const sources=(await db.query('select * from um.repertoire_sources where profile_id=$1',[profileId])).rows;
+ const membership=(await db.query('select * from um.repertoire_fragments where profile_id=$1',[profileId])).rows;
+ const moves=(await db.query('select * from um.repertoire_moves where profile_id=$1 order by recorded_at,id',[profileId])).rows;
+ const owner=new Map(membership.map(m=>[m.item_id,m.entry_id]));
+ const attached=new Map<string,string>(),groups:{reference:ReadingReference;sourceIds:string[];fragments:ReadingItem[];ambiguousTargetIds:string[];kind:string}[]=[];
+ for(const entry of entries){
+  const sourceIds=sources.filter(s=>s.entry_id===entry.id).map(s=>s.source_reference_id),activeRefs=shown.filter(r=>sourceIds.includes(r.id));
+  const primary=activeRefs.find(r=>r.id===entry.primary_reference_id)??activeRefs[0];if(!primary)continue;
+  const reference={...primary,id:entry.id,primaryReferenceId:primary.id,entryKind:entry.kind};
+  for(const sourceId of sourceIds)if(sourceId!==entry.id)attached.set(sourceId,entry.id);
+  const fragments=items.filter(i=>owner.get(i.id)===entry.id&&(!i.guided_reference_id||activeRefs.some(r=>r.id===i.guided_reference_id))&&(isStory(i)||isIdentity(i)&&i.semantic_state==='answered'&&i.guided_active!==false&&(i.guided_reference_id!==primary.id||entry.kind==='earlier')));
+  groups.push({reference,sourceIds,fragments,ambiguousTargetIds:[],kind:entry.kind});
+ }
+ const reading={groups,attached,labels,standalone:items.filter(i=>!i.guided_reference_id&&i.semantic_state!=='deleted'),moves,entries,membership};
  for(const group of reading.groups){
   const rank=(item:ReadingItem)=>{
    const ref=shown.find(r=>r.id===item.guided_reference_id),fields=ref?naturalFields(ref.collection_id):[];

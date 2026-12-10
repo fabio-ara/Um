@@ -102,6 +102,7 @@ export async function guidedTask(identity:Identity,task:keyof typeof guidedSchem
     values($1,$2,$3,$4,'repertoire',$5,$6,$7,$8,$9) on conflict(id) do update set semantic_state=excluded.semantic_state,value=excluded.value,provenance=excluded.provenance,private_only=excluded.private_only,revision=um.memory_items.revision+1,updated_at=now() returning revision`,[a.itemId,a.profileId,guidedQuestionKey(a.referenceId,q.id,q.version),String(a.bankVersion),a.state,value===null?null:JSON.stringify(value),JSON.stringify(provenance),a.privateOnly,a.referenceId])).rows[0];
    await refreshEligibility(db,currentRef??{id:a.referenceId,theme_id:a.themeId,profile_id:a.profileId});
    if(q.scope==='theme')for(const other of (await db.query('select * from um.guided_references where profile_id=$1 and theme_id=$2 and id<>$3 and deleted_at is null',[a.profileId,a.themeId,a.referenceId])).rows)await refreshEligibility(db,other);
+   if(a.questionId==='RGC-001')await db.query('select um.reconcile_repertoire_entries($1)',[a.profileId]);
    return {profileId:a.profileId,itemId:a.itemId,referenceId:a.referenceId,revision:saved.revision,epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[a.profileId])).rows[0].epoch)};
   });
  });

@@ -37,7 +37,7 @@ export async function selectedMemoryContext(db:Transaction,preparationId:string,
  ensure(!ids||new Set(ids).size===ids.length&&selected.length===ids.length,'CONTEXT_REVOKED','Uma referência selecionada não está autorizada para esta preparação.',409);
  return selected;
 }
-function validateBankAnswer(key:string,state:string,v:unknown){
+export function validateBankAnswer(key:string,state:string,v:unknown){
  const question=profileBank.questions.find(q=>q.id===(key.startsWith('QFP-14:')?'QFP-14':key)) as any;
  ensure(question,'QUESTION','Pergunta de repertório inexistente.');
  ensure(key!=='QFP-15','PRIVACY_CONTROL','Controle o uso nas autorizações; a lista de referências privadas não é resposta exportável.');

@@ -1,6 +1,6 @@
 # Contrato do repertório natural
 
-> **Estado do contrato:** implementado para o Um 0.9.2, em 10 de dezembro de 2026. [Provas e publicação](repertorio-legivel-0.9.2.md). O contrato 0.8.1 em [repertório concreto](repertorio-concreto-contrato.md) permanece como histórico e caminho de compatibilidade.
+> **Estado do contrato:** candidata 0.9.3 em validação em 10 de dezembro de 2026. A versão publicada consta em [Estado atual](estado-atual.md). O contrato 0.8.1 em [repertório concreto](repertorio-concreto-contrato.md) permanece como histórico e caminho de compatibilidade.
 
 O contrato sucede a apresentação de 198 aspectos por leitura dos relatos salvos e edição escolhida pelo estudante. O identificador do banco é `UM-REPERTORIO-NATURAL-20261209`; o esquema declarado é `um-natural-repertoire-bank/1` e a versão do banco é `1`. O conteúdo está em `src/natural-bank-data.json`; `src/natural-bank.ts` valida e monta as fichas, e `src/natural-repertoire.ts` aplica a persistência.
 
@@ -28,10 +28,13 @@ As rotas antigas são estruturais. Os 33 identificadores da apresentação concr
 | `natural_reference_list` | Aplicativo, perfil autorizado | Busca literal, tema ou coleção opcionais, `limit` de 1 a 50, padrão 20; pagina depois do agrupamento e devolve total, próxima página, prévia e IDs ocultos/excluídos |
 | `natural_reference_get` | Aplicativo, perfil autorizado | Referência, detalhes, fragmentos de leitura, todos os originais, fontes, escolhas de apresentação, ambiguidades, privacidade, histórico e época de memória |
 | `natural_inventory_save` | Aplicativo, estudante | Lote de até 100 linhas com ID e revisão esperada; identidade estável por UUID; `details` e `privateFields` opcionais por linha permitem confirmar identificação e contexto na mesma transação |
+| `natural_entry_save` | Aplicativo, estudante | Salva nome, campos naturais e edições de relatos originais em uma transação; `newMemory` acrescenta um relato independente; compara época, revisão do item e revisões dos fragmentos |
+| `natural_entry_privacy` | Aplicativo, estudante | Altera privacidade por ID/revisão de cada valor original, sem criar grants |
+| `natural_entry_delete` | Aplicativo, estudante | Exclui o item canônico completo e seus relatos após confirmação na interface; retira derivados |
 | `natural_details_save` | Aplicativo, estudante | Lote de campos na revisão esperada, com `privateFields` e `legacyPrivacy` por ID/revisão; retira derivados pertinentes, inclusive ao tornar a identidade privada |
 | `natural_legacy_save` | Aplicativo, estudante | Edita um relato legado na revisão própria, sem reinterpretar o conteúdo |
 | `natural_earlier_list/get` | Aplicativo, perfil autorizado | Respostas avulsas anteriores, sem transformar recusa/omissão em resposta |
-| `natural_presentation_save` | Aplicativo, estudante | Associação/separação de apresentação com revisão própria, revisão de origem/destino e época esperadas; não escreve respostas nem grants |
+| `natural_presentation_save` | Aplicativo, estudante | Associação/separação física versionada com revisão própria, revisão de origem/destino e época esperadas; não escreve respostas nem grants |
 
 Toda escrita recebe `operationId` e época esperada. O servidor confere o acesso ao estudante pelo perfil; `natural_bank` é público. A autoria por MCP continua usando o `preparation_context` existente. Ela não recebe a lista inteira do repertório nem usa o nome de um campo privado para atravessar a permissão do relato.
 
@@ -79,20 +82,18 @@ O snapshot preserva o enunciado e o significado de origem. O legado aparece como
 
 O workspace local `natural-workspace:1` é particionado pelo acesso e perfil existentes. Ele guarda rota, linhas, rascunhos, revisão-base e intenções pendentes. A confirmação recupera `operationId` no armazenamento de operações; uma intenção antiga não é rebaseada silenciosamente para parecer resposta ao banco novo. A memória `natural_inventory_save` limita o lote a 100; a listagem usa a paginação menor descrita acima, que não deve ser confundida com a paginação de 100 do plano autoral.
 
-## Projeção conservadora e transição
+## Identidade física e transição
 
-`repertoire-presentation.ts` organiza uma projeção de leitura. A regra automática é deliberadamente estreita: uma declaração RG de cozinha iniciada por “Gosto de…” e uma identificação RC/RN de comida com nome explicitamente correspondente, no mesmo perfil e tema. Só há associação automática com um único destino. Conjunções, negativas, separações ambíguas, identidades duplicadas e homônimos não recebem fusão automática. Não há divisão por vírgula/hífen, remoção de acentos, associação de pessoa a papel ou inferência de experiência.
+A migração `20261210134706_repertoire_canonical_entries.sql` introduz `repertoire_entries`, `repertoire_sources`, `repertoire_fragments` e `repertoire_moves`. Cada fonte e cada resposta, inclusive inativa ou sem resposta substantiva, recebe um mapeamento físico para um item. Os valores, a proveniência, as revisões, os grants e o histórico permanecem nos registros originais. O mapa inclui a origem anterior e registra os movimentos, permitindo separação reversível sem reescrever relatos.
 
-O cartão redundante é ocultado somente da lista principal. Os IDs, valores integrais, revisões, proveniência, estados, privacidade e grants de origem permanecem intactos. A leitura é idempotente e não grava dados. A ordem das linhas naturais segue sua posição salva; alterar apenas essa ordem usa a revisão agregada da referência e não inventa uma revisão semântica do texto.
+A regra automática é estreita: declaração RG de cozinha iniciada por “Gosto de…” e identificação RC/RN de comida explicitamente correspondente, no mesmo perfil, com um único destino ativo. Frases compostas, negativas, identidades duplicadas e homônimos não são fundidos por coincidência textual. O agrupamento aceito permanece estável quando um homônimo é cadastrado depois. A leitura consulta a identidade persistida; não recalcula fusões nem grava dados.
 
-Escolhas explícitas ficam em `um.repertoire_read_links`, com RLS de estudante, perfil/origem imutáveis e gatilho que confere o mesmo perfil para origem e destino. Uma escolha registra o ID e revisão do rótulo de destino. Escolha desatualizada não é reaplicada por inferência. Não se permitem cadeias/ciclos de grupos. O epoch de leitura é atualizado sem conceder grants ou alterar cursos. A autoria não consulta essa tabela.
+DDL e backfill são transacionais e versionados. O executor registra a versão aplicada; a reconciliação é idempotente. Os gates exigem snapshot restrito, restauração isolada, comparação de todos os valores originais, conferência das dependências e rollback. Evidências de dados pessoais ficam fora do repositório público. A auditoria técnica e o mapa reversível não aparecem no preenchimento cotidiano.
 
-Respostas avulsas QFP e demais registros sem referência continuam em consulta secundária, com estado original; uma associação manual não retira esse caminho de recuperação. A edição grava a resposta canônica escolhida. Edições de fragmentos de outra referência retornam ao grupo de leitura e preservam a privacidade da fonte.
+As tabelas canônicas permitem somente leitura ao papel do aplicativo, com RLS por perfil. Funções internas verificam o escopo do estudante antes de criar ou mover os mapeamentos. A autoria MCP não recebe acesso direto às fichas: usa apenas `preparation_context` e as autorizações vigentes por valor e finalidade. Reunir uma origem privada e outra não privada não transfere a permissão entre elas.
 
-O cliente conserva o workspace existente, seus rascunhos e as intenções imutáveis da fila. Um recibo atrasado limpa somente o rascunho igual ao conteúdo enviado. Edição posterior ao envio fica local; conflitos usam revisão do item e da referência de origem. Um `private_only` novo nunca concede acesso ao autor.
+As operações antigas permanecem como compatibilidade de versões e intenções já enfileiradas, não como outro percurso normal de preenchimento. Inserções antigas alimentam o mapa físico. Rotas antigas resolvem o item canônico; `sourceOnly` atende exclusivamente à recuperação de rascunho que ainda edita uma fonte anterior. Ele não amplia acesso nem move a fonte. `natural_entry_save` conserva a validação e a proveniência de cada declaração editada, atualiza uma vez a revisão agregada e devolve as revisões dos itens para reconciliar confirmações tardias.
 
-As três migrações de 10/12/2026 criam apenas a estrutura aditiva de apresentação e seus controles. O ensaio sintético e a restauração restrita do snapshot real verificam rollback transacional, restauração física e hashes. Rollback de aplicação pode voltar aos leitores anteriores, pois nenhuma resposta foi convertida. Não se restaura um snapshot por cima de dados novos em produção.
+O cadastro novo envia uma linha de `natural_inventory_save`, com identidade, contexto essencial e narrativa opcionais. O formulário é definido por `repertoire-entry-fields.ts`. Controles de seleção de referências, aplicação em lote e linhas vazias extras foram retirados do percurso usual. A edição conserva outros campos já preenchidos; acrescentar uma lembrança não substitui as anteriores.
 
-## Verificação
-
-O [relatório 0.9.2](repertorio-legivel-0.9.2.md) reúne resultados efetivamente executados. O [aceite 0.9.1](repertorio-natural-aceite.md) permanece como histórico, não como homologação humana desta navegação. Os testes cobrem lista separada do cadastro, leitura, edição de uma parte, legado, homônimos, associação explícita, privacidade, respostas avulsas, offline, dois aparelhos, fonte e teclado.
+Respostas genéricas RG e respostas avulsas continuam em consulta secundária. O histórico mostra originais, estados e versões anteriores existentes. QFP passa a registrar também versões futuras de edição; não são inventadas versões anteriores à existência desse histórico. A exclusão explícita continua aplicando o tratamento de apagamento previsto pelo produto, inclusive ao histórico e aos derivados; a migração em si não apaga conteúdo.

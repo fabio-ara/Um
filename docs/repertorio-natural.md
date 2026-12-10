@@ -1,34 +1,38 @@
 # Meu repertório
 
-Guia da versão 0.9.2. A [verificação da entrega](repertorio-legivel-0.9.2.md) distingue implementação, testes e publicação.
+Guia do percurso simples em preparação para a versão 0.9.3. A versão distribuída e suas verificações constam em [Estado atual](estado-atual.md).
 
-Abra **Conta → Meu repertório** e escolha um tema. Primeiro aparecem os nomes que você já guardou. Toque em um deles para ler **O que você contou**. O repertório é facultativo: um nome basta, e não existe quantidade mínima de respostas.
+Abra **Conta → Meu repertório**. Escolha um tema para encontrar os itens que já guardou. Um nome basta; você pode acrescentar uma lembrança quando desejar. Não há preenchimento mínimo nem chamada de IA entre perguntas.
 
-## Adicionar nomes
+## Guardar um item
 
-Na lista, escolha **Adicionar**. Escreva os nomes que deseja guardar; **Adicionar outro nome** abre outra linha. **Salvar** confirma todas as linhas preenchidas, inclusive a última. Linhas vazias são ignoradas. Um nome pode conter vírgulas, hífens, acentos ou uma descrição inteira; o Um não tenta dividi-lo em título, artista ou autor.
+Na lista do tema, toque em **Adicionar**. Para uma comida, aparecem três campos:
 
-O campo **O que vai acrescentar?** permite escolher outro tipo dentro do mesmo tema, como artista, livro, personagem ou preparo. **Acrescentar detalhes agora** abre informações opcionais. Para repetir uma informação em vários nomes, marque os destinos e escolha **Usar estas informações nos nomes marcados**. Nomes acrescentados depois continuam independentes.
+1. **Nome do prato**, por exemplo, “Espaguete ao molho sugo”.
+2. **Culinária ou modo de cozinhar (opcional)**, por exemplo, “Italiana”. Pode deixar vazio ou escrever mais de uma tradição na própria linguagem.
+3. **O que você conhece ou lembra dessa comida? (opcional)**. Conte o que desejar num relato livre.
 
-Ao salvar, você volta à lista. A busca aparece quando a lista cresce; nomes iguais continuam separados. A prévia mostra um trecho do relato ou indica **Relato salvo**.
+Toque em **Salvar** uma vez. Você volta à lista e pode usar **Adicionar** novamente. O nome pode conter vírgulas, hífens e acentos; o Um não o divide automaticamente. A lista mostra o nome, um contexto curto quando informado e uma prévia do relato. A busca aparece quando a lista cresce.
 
-## Ler e mudar uma parte
+Música permite informar artista ou banda e álbum ou versão; livro permite informar autor ou autores. Esses campos também são opcionais. A pessoa pode ser importante sem que você forneça nome completo ou descrição íntima. Para guardar outro tipo de item no mesmo tema, use **Outros tipos**, na lista.
 
-Abra o nome desejado. **O que você contou** reúne os textos atuais e antigos. **Editar / Acrescentar** abre a parte a editar; quando há várias partes, você escolhe uma. Se guardou somente o nome, **Acrescentar relato** abre o primeiro campo. **Editar outra parte do relato** permite escolher outro detalhe ou corrigir o nome.
+## Ler, editar e acrescentar uma lembrança
 
-As perguntas dependem do assunto: “O que você lembra dessa música?”, “Quem canta, toca ou compõe essa música?”, “O que você lembra desse livro ou texto?”. Você escolhe quais detalhes acrescentar. Não é preciso repetir algo já contado nem fornecer informações íntimas. Texto livre, lista de nomes e relato longo são válidos. Cada texto aceita até 20.000 caracteres; isso é um limite técnico, não uma meta de escrita.
+Abra o item. A ficha mostra o nome, o contexto e **O que você contou**. **Editar** reúne os campos pertinentes e os relatos já preenchidos num formulário. Altere o que desejar e toque em **Salvar**. Campos antigos com conteúdo continuam disponíveis; não é preciso recontar o episódio.
 
-**Salvar** confirma a parte alterada. **Voltar ao relato** guarda o rascunho local sem enviá-lo. **Voltar à lista** retorna aos nomes; **Voltar aos temas** permite escolher outro assunto.
+**Acrescentar lembrança** abre um único campo livre e conserva os relatos anteriores. Uma lembrança pode reunir conteúdo, ocasião, interpretação e significado, sem classificá-los em várias perguntas. Textos iguais podem aparecer uma vez na leitura; suas fontes continuam no histórico.
 
-## Encontrar respostas anteriores
+**Voltar ao relato** ou **Voltar à lista** conserva a edição ainda não enviada como rascunho neste aparelho. Rascunhos de cadastros ficam em **Rascunhos neste aparelho**, na lista. Eles só são enviados quando você escolhe **Salvar**.
 
-Respostas antigas ligadas a um item aparecem na sua ficha. **Histórico** permite conferir como foram registradas e as versões anteriores disponíveis. Uma declaração antiga sobre um prato pode aparecer sob o nome desse prato quando a correspondência é inequívoca; o registro original permanece inteiro.
+## Encontrar registros anteriores
 
-Nomes parecidos, homônimos e textos de significado incerto continuam separados. Em **Histórico → Organizar este relato**, você pode escolher que dois registros sejam mostrados juntos ou mantidos separados. Essa escolha não muda seus textos nem sua privacidade. Se um dos registros mudar depois, a associação pode deixar de ser aplicada até você conferi-la novamente.
+**Mais opções → Histórico** mostra os textos originais e as versões anteriores disponíveis. Respostas deixadas para depois, recusas e conteúdo retirado de uso mantêm indicações próprias. O histórico não inventa versões que nunca foram registradas.
 
-**Outros relatos salvos**, na tela de temas, reúne respostas avulsas dos formulários anteriores, inclusive perguntas deixadas para depois e recusas. Você pode ler, editar respostas compatíveis, conferir a privacidade e organizar um relato respondido. **Recuperar rascunhos anteriores** conserva o acesso aos editores antigos para retomar trabalho que ficou neles.
+Quando a correspondência é inequívoca, uma declaração antiga sobre uma comida e o seu cadastro mais recente passam a pertencer ao mesmo item. O texto antigo permanece inteiro. Nomes parecidos e homônimos não são fundidos apenas por coincidência de nome.
 
-## Temas e relações
+**Outros relatos salvos**, na tela dos temas, reúne respostas antigas que não identificam um item com segurança. Elas continuam legíveis e não aparecem como outro prato, música ou livro. No histórico, a opção de organizar permite reunir ou separar relatos por escolha sua. Isso não altera seus textos nem sua autorização de uso. **Recuperar rascunhos anteriores** dá acesso ao trabalho iniciado nos editores anteriores.
+
+## Temas disponíveis
 
 | Tema | Entrada principal | Outros tipos disponíveis |
 | --- | --- | --- |
@@ -43,17 +47,22 @@ Nomes parecidos, homônimos e textos de significado incerto continuam separados.
 | Pessoas e experiências | Pessoa ou grupo | Ocasião ou experiência |
 | O que já estudei | Assunto ou conceito estudado | Procedimento ou técnica; Curso ou material de estudo |
 
-**Outras coisas** é a entrada livre. Não exige encaixar o relato em uma categoria.
 
-Os detalhes mantêm os papéis que você informa: intérprete e compositor, autor e coautor, personagem e obra, comida e culinárias, experiência e participantes ou lugar. Um nome sem papel informado continua sem papel informado. Conhecer uma história não significa tê-la vivido. Não há chamada de IA durante o preenchimento.
+**Outras coisas** permite guardar algo sem escolher um dos temas. Os papéis já informados continuam preservados: intérprete pode ser diferente de compositor; uma obra pode ter vários autores. Um papel desconhecido continua desconhecido, e uma interpretação pessoal não se torna fato sobre uma obra ou pessoa.
 
-## Privacidade e retomada
+## Privacidade e conexão
 
-**Privacidade** fica ao lado de **Histórico**, depois do relato. Marque o que deve permanecer somente para você e escolha **Salvar privacidade**. Guardar ou organizar um relato não o envia ao ChatGPT. Cada preparação continua exigindo finalidade, destinatário e autorização dos itens correspondentes; nenhuma associação herda essa autorização.
+Em **Mais opções → Privacidade**, marque quais informações devem permanecer somente para você e toque em **Salvar privacidade**. A escolha vale por informação original, inclusive quando vários relatos estão na mesma ficha. Guardar, editar ou reunir itens não os envia ao ChatGPT. O envio exige autorização específica na preparação, com finalidade e destinatário.
 
-“Rascunho guardado neste aparelho” significa que o texto está local. “Aguardando sincronização” indica que o envio ainda não foi confirmado. “Salvo” ou “Relato atualizado” aparece depois do recibo do servidor. O conteúdo confirmado pode ser retomado em outro aparelho. Se ambos os aparelhos editarem a mesma parte, o Um preserva o rascunho e pede que você compare as versões antes de confirmar.
+As mensagens distinguem três situações:
 
-Ao revogar ou mudar uma resposta, o Um retira as autorizações e os derivados vinculados à versão anterior. Cópias já enviadas a outro serviço seguem o ciclo desse serviço. Não é preciso conta no ChatGPT para registrar o repertório ou estudar no Um.
+- **Rascunho guardado neste aparelho**: texto ainda não confirmado.
+- **Aguardando sincronização**: você pediu para salvar, mas falta confirmação do servidor.
+- **Salvo**: o servidor confirmou; o conteúdo pode ser retomado em outro aparelho.
+
+Se outro aparelho alterar o item, o Um conserva seu rascunho e mostra a versão atual para comparação. Depois de conferir, você pode continuar a edição e salvar uma vez. A versão anterior permanece no histórico. Alterar ou revogar uma resposta retira as autorizações e os derivados ligados à versão anterior; a organização do repertório não amplia essas permissões.
+
+Excluir um item é uma ação secundária com confirmação. A exclusão retira o item, seus relatos e os derivados controlados pelo Um. Cópias já enviadas a outros serviços seguem o ciclo desses serviços.
 
 ## O plano de memória melhora a autoria
 
@@ -65,4 +74,4 @@ O método é escolhido pela combinação de **finalidade, disciplina e objetivo*
 
 ## Alcance
 
-Concursos continua sendo a área ativa de estudo. Os temas do repertório não habilitam outras áreas curriculares. A revisão simplifica a consulta e a edição; não demonstra aprendizagem, retenção ou aprovação humana da usabilidade. Os ensaios e suas limitações estão no [relatório da versão](repertorio-legivel-0.9.2.md). O [contrato técnico](repertorio-natural-contrato.md) descreve a preservação e os limites de acesso.
+Concursos continua sendo a área ativa de estudo. Os temas do repertório não habilitam outras áreas curriculares. Testes de software comprovam comportamentos no alcance registrado; não demonstram aprendizagem nem substituem o teste de compreensão com uma pessoa. O [contrato técnico](repertorio-natural-contrato.md) descreve persistência, compatibilidade e limites de acesso.

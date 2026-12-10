@@ -17,16 +17,16 @@ async function fixture(){
  const link=async(source:any,target:any|null,prior=0)=>{const label=target?.items.find((i:any)=>i.provenance.questionId==='identity.label');return {profileId,operationId:uuid(),expectedEpoch:await epoch(),sourceItemId:source.id,sourceRevision:source.revision,targetReferenceId:target?.reference.id??null,targetLabelRevision:label?.revision??null,expectedRevision:prior,decision:target?'together':'separate'};};
  return {owner,profileId,call,epoch,get,inventory,old,link};
 }
-test('leitura: projeção repetida conserva integralmente IDs, texto, revisões e privacidade; homônimos separados',async()=>{
+test('leitura: identidade persistida conserva os originais e não oscila com um novo homônimo',async()=>{
  const f=await fixture(),source=await f.old('Gosto de arroz de forno, que leva ervilhas.'),target=await f.inventory('Arroz de forno');
  await f.inventory('Arroz com ervilhas');await f.inventory('Sem classificação — não sei como chamar');
  const snapshot=async()=>createHash('sha256').update(JSON.stringify((await ctx.admin.query('select * from um.memory_items where profile_id=$1 order by id',[f.profileId])).rows)).digest('hex'),before=await snapshot();
  for(let i=0;i<3;i++){const list=await f.call('natural_reference_list',{profileId:f.profileId});assert.equal(list.total,3);assert.deepEqual(list.hiddenReferenceIds,[source.id]);const detail=await f.get(target);assert.equal(detail.storyFragments[0].id,source.itemId);assert.equal(detail.storyFragments[0].private_only,true);assert.equal(detail.storyFragments[0].value,'Gosto de arroz de forno, que leva ervilhas.');}
  // A persisted route from the older client still opens the now-hidden source.
  // Its narrative identity must remain readable without changing either record.
- const resumed=await f.get(source.id);assert.equal(resumed.reference.id,source.id);assert.equal(resumed.storyFragments[0].id,source.itemId);assert.equal(resumed.storyFragments[0].value,'Gosto de arroz de forno, que leva ervilhas.');assert.equal(resumed.storyFragments[0].private_only,true);
+ const resumed=await f.get(source.id);assert.equal(resumed.reference.id,target);assert.ok(resumed.sourceReferences.some((r:any)=>r.id===source.id));assert.equal(resumed.storyFragments[0].id,source.itemId);assert.equal(resumed.storyFragments[0].value,'Gosto de arroz de forno, que leva ervilhas.');assert.equal(resumed.storyFragments[0].private_only,true);
  assert.equal(await snapshot(),before);assert.equal((await ctx.admin.query('select count(*)::int n from um.memory_grants where profile_id=$1',[f.profileId])).rows[0].n,0);
- await f.inventory('Arroz de forno');const ambiguous=await f.call('natural_reference_list',{profileId:f.profileId});assert.equal(ambiguous.total,5);assert.equal(ambiguous.items.find((i:any)=>i.id===source.id).ambiguous,true);
+ await f.inventory('Arroz de forno');const ambiguous=await f.call('natural_reference_list',{profileId:f.profileId});assert.equal(ambiguous.total,4);assert.ok(ambiguous.hiddenReferenceIds.includes(source.id));assert.equal((await f.get(target)).storyFragments[0].id,source.itemId);
 });
 test('leitura: escolha manual, replay, separação, conflitos e isolamento por perfil',async()=>{
  const f=await fixture(),old=await f.old('Texto que não permite concluir a identidade'),source=(await f.get(old.id)).items[0],target=await f.get(await f.inventory('Nome escolhido pelo titular'));
@@ -37,7 +37,7 @@ test('leitura: escolha manual, replay, separação, conflitos e isolamento por p
  const other=await fixture(),foreign=await other.get(await other.inventory('Outro perfil'));await assert.rejects(f.call('natural_presentation_save',await f.link(source,foreign,1)),(e:any)=>e.code==='CONFLICT');
  await assert.rejects(other.call('natural_earlier_list',{profileId:f.profileId}),(e:any)=>e.code==='FORBIDDEN');await assert.rejects(f.call('natural_earlier_list',{profileId:f.profileId},'mcp'),(e:any)=>e.code==='FORBIDDEN');
  await assert.rejects(ctx.admin.query('update um.repertoire_read_links set profile_id=$2 where source_item_id=$1',[source.id,other.profileId]),(e:any)=>e.code==='23514');
- await f.call('natural_presentation_save',await f.link(source,null,1));assert.equal((await f.call('natural_reference_list',{profileId:f.profileId})).total,2);assert.equal((await f.get(old.id)).items[0].revision,1);
+ await f.call('natural_presentation_save',await f.link(source,null,1));assert.equal((await f.call('natural_reference_list',{profileId:f.profileId})).total,1);assert.ok((await f.call('natural_earlier_list',{profileId:f.profileId})).items.some((i:any)=>i.id===source.id));assert.equal((await f.get(old.id)).items[0].revision,1);
 });
 test('leitura: respostas QFP, recusas e rascunhos continuam recuperáveis sem falsa resposta ou compartilhamento',async()=>{
  const f=await fixture();for(const [state,value] of [['refused',null],['skipped',null],['draft','Ainda incompleto'],['answered','Relato com acentos: São João, “A & B”']])await ctx.admin.query('insert into um.memory_items(profile_id,question_key,kind,semantic_state,value,provenance) values($1,$2,\'context\',$3,$4,$5)',[f.profileId,'synthetic:'+uuid(),state,value===null?null:JSON.stringify(value),{origin:'holder_app'}]);
@@ -54,6 +54,6 @@ test('leitura: associação não amplia preparation_context; privacidade e revog
  const course=await courseFixture(f.owner,true,{profileId:f.profileId,preparationId:prep,contextIds:[allowed.id]});await course.publish();
  await f.call('natural_details_save',{profileId:f.profileId,referenceId:targetId,operationId:uuid(),expectedEpoch:await f.epoch(),expectedRevision:data.reference.reference_revision,bankId:naturalBank.bank_id,bankVersion:1,collectionId:'cozinha.comida',details:data.details,privateFields:['identity.label']});
  assert.equal((await f.call('preparation_context',{preparationId:prep},'mcp')).items.length,0);assert.equal((await ctx.admin.query('select withdrawn from um.course_publications where course_id=$1',[course.courseId])).rows[0].withdrawn,true);
- assert.equal((await f.get(old.id)).items[0].private_only,true);assert.equal((await f.get(old.id)).items[0].revision,1);
+ assert.equal((await f.get(old.id)).originals.find((i:any)=>i.id===old.itemId).private_only,true);assert.equal((await f.get(old.id)).originals.find((i:any)=>i.id===old.itemId).revision,1);
  const current=await f.get(targetId);const privacy=await f.call('natural_details_save',{profileId:f.profileId,referenceId:targetId,operationId:uuid(),expectedEpoch:await f.epoch(),expectedRevision:current.reference.reference_revision,bankId:naturalBank.bank_id,bankVersion:1,collectionId:'cozinha.comida',details:current.details,privateFields:current.privateFields,legacyPrivacy:[{itemId:old.itemId,itemRevision:1,privateOnly:false}]});assert.equal(privacy.result.unchanged,false);assert.equal((await f.call('preparation_context',{preparationId:prep},'mcp')).items.length,0);
 });

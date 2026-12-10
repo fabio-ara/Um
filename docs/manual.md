@@ -2,7 +2,7 @@
 
 Este guia descreve o **Um 0.9.2**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
-A correção de 10 de dezembro de 2026 separa a lista salva, o cadastro de nomes e a edição do relato. Abra **Conta → Meu repertório → tema → nome**. Leia **O que você contou** e escolha **Editar / Acrescentar** para mudar uma parte. **Privacidade** e **Histórico** ficam em ações secundárias. Respostas avulsas antigas estão em **Outros relatos salvos**. Veja o [guia](repertorio-natural.md) e as [provas da versão](repertorio-legivel-0.9.2.md). Não é necessário refazer suas respostas.
+O percurso simples do repertório está em preparação para a versão 0.9.3. Abra **Conta → Meu repertório → tema**, use **Adicionar** para guardar um item e toque no nome para ler **O que você contou**. **Editar** salva o formulário completo; **Acrescentar lembrança** preserva os relatos anteriores. **Privacidade** e **Histórico** ficam em **Mais opções**. Consulte o [guia](repertorio-natural.md) e [Estado atual](estado-atual.md) para a versão efetivamente publicada. Não é necessário refazer suas respostas.
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 
@@ -40,9 +40,9 @@ O [guia de perfis e questionários](perfis-questionarios.md) explica como distin
 
 ## Repertório natural e memória planejada
 
-O repertório reúne dez temas e uma entrada livre. Você pode guardar vários nomes, apelidos ou descrições curtas e detalhar só o que desejar. Escolha o tipo que ajuda a identificar o que quer registrar, como **Comida e ingrediente**, **Música**, **Livro, história ou texto**, **Jogo ou brincadeira** ou **Atividade ou rotina**.
+O repertório reúne dez temas e uma entrada livre. Guarde um item de cada vez, com um nome e somente o contexto que desejar. Uma comida pede nome do prato, culinária opcional e uma lembrança livre opcional. Música, livro, jogo, pessoa e os outros temas adaptam os campos essenciais. Não existe cota de nomes, palavras ou pontuação de perfil completo.
 
-Abra **Conta → Meu repertório**, escolha um tema e toque em um nome salvo. A ficha mostra **O que você contou**, incluindo relatos antigos. Use **Editar / Acrescentar** para escolher a parte que deseja mudar; **Privacidade** e **Histórico** ficam em ações secundárias. **Adicionar**, na lista, abre o cadastro de novos nomes. Uma lembrança pode reunir ocasião, comparação, interpretação e significado. Não existe cota de nomes, quantidade mínima de palavras ou pontuação de perfil completo. Intérprete, autoria, culinária e outras relações são facultativas e conservam seu significado próprio.
+Abra a ficha para ler os relatos antigos e novos. **Editar** reúne os campos pertinentes num único formulário; **Acrescentar lembrança** guarda outro relato sem substituir os anteriores. Ocasião, interpretação e significado podem permanecer na mesma narrativa. **Mais opções** contém privacidade e histórico. A organização interna conserva fontes e direitos por informação, sem exigir que o estudante administre vínculos entre registros.
 
 Antes de produzir telas de um curso novo, a autoria deve salvar no servidor uma matriz do conteúdo e um plano global de alvos, fontes, versões, apoios e recuperação. O estudante não preenche essa matriz. A preparação pode usar uma referência autorizada quando ela ensina uma relação; também pode usar explicação, contraste ou exercício autossuficiente quando o repertório não ajuda. A escolha é feita para a finalidade, a disciplina e o objetivo, e não por uma classificação fixa da pessoa.
 

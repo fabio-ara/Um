@@ -102,6 +102,7 @@ export async function concreteTask(identity:Identity,task:keyof typeof concreteS
      }
      saved.push({referenceId:row.id,revision:expected+(changed?1:0),unchanged:!changed});
     }
+    await db.query('select um.reconcile_repertoire_entries($1)',[a.profileId]);
     return {profileId:a.profileId,references:saved,unchanged:saved.every(r=>r.unchanged),epoch:Number((await db.query('select um.memory_epoch($1) as epoch',[a.profileId])).rows[0].epoch)};
    }
    const ref=(await db.query('select * from um.guided_references where id=$1 and profile_id=$2 for update',[a.referenceId,a.profileId])).rows[0];
