@@ -145,7 +145,12 @@ test('ledger externo reaplica exclusões em backup anterior sem reabrir conteúd
  await execute('memory_save',args,owner);
  const oldProfile=(await ctx.admin.query('select to_jsonb(t) r from um.profiles t where id=$1',[profileId])).rows[0].r;
  const oldMemory=(await ctx.admin.query('select to_jsonb(t) r from um.memory_items t where id=$1',[itemId])).rows[0].r;
- const campaign=await sealSyntheticReset(ctx,owner.id,profileId);await campaign.run();
+ const campaign=await sealSyntheticReset(ctx,owner.id,profileId);
+ assert.ok(campaign.payload.targets.some(t=>t.entity_type==='repertoire_entries'));
+ assert.ok(campaign.payload.targets.some(t=>t.entity_type==='repertoire_fragments'));
+ await campaign.run();
+ assert.equal((await ctx.admin.query('select count(*) n from um.repertoire_entries where profile_id=$1',[profileId])).rows[0].n,'0');
+ assert.equal((await ctx.admin.query('select count(*) n from um.repertoire_fragments where profile_id=$1',[profileId])).rows[0].n,'0');
  await ctx.admin.query('select um.complete_reset_campaign($1,$2)',[campaign.id,campaign.hash]);
  const ledger=(await ctx.admin.query('select um.export_reset_ledger($1) ledger',[campaign.id])).rows[0].ledger;
  assert.ok(!JSON.stringify(ledger).includes(args.value),'ledger não contém corpos biográficos');
