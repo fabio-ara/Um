@@ -18,14 +18,14 @@ test('F02: duas pessoas conservam temas históricos, respostas curtas e longas s
    const code=await call('study_code_create',{operationId:uuid(),profileId,courseIds:[],questionnaireIds:[],repertoireAccess:true});
    const context=await browser.newContext();contexts.push(context);const page=await context.newPage();
    await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();
-   await openStudies(page);await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
+   await openStudies(page);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();
    const themeId=profileBank.themes.find(t=>t.label===sample.theme)!.id;
    for(const [key,value] of [['QFP-00',[themeId]],[sample.key,sample.value]] as const)await ctx.admin.query(`insert into um.memory_items(profile_id,question_key,bank_version,kind,semantic_state,value,provenance) values($1,$2,$3,'repertoire','answered',$4,$5)`,[profileId,key,profileBank.version,JSON.stringify(value),JSON.stringify({origin:'synthetic_fixture',questionId:key})]);
    await expect(page.locator('.guided-themes')).toBeVisible();await expect(page.locator('#q-QFP-00')).toHaveCount(0);
    await page.getByRole('button',{name:sample.theme,exact:true}).click();await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();await expect(page.locator('.guided-themes')).toBeVisible();
    const themes=page.locator('#q-QFP-00'),question=page.locator('#q-'+sample.key);
    await exitRepertoire(page);await page.reload();await expect(page.locator('.study-areas')).toBeVisible();
-   await openStudies(page);await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
+   await openStudies(page);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();
    await editRepertoire(page,sample.key);await expect(question.getByRole('textbox')).toHaveValue(sample.value);await editRepertoire(page,'QFP-00');await expect(themes.locator('input:checked')).toHaveCount(1);await expect(themes.getByRole('checkbox',{name:sample.theme,exact:true})).toBeChecked();
    const items=(await ctx.admin.query('select * from um.memory_items where profile_id=$1',[profileId])).rows;
    expect(items.filter((item:any)=>item.semantic_state==='answered')).toHaveLength(2);
@@ -46,7 +46,7 @@ test('F05: três temas permanecem independentes após estudo e correção direta
   await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();
   await openStudies(page);
-  await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
+  await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();
   const values=['Preparo arroz: lembro a sequência de etapas.','Reconheço o título da música fictícia Aurora.','Lembro uma história fictícia sobre uma biblioteca.'];
   for(let i=0;i<3;i++)await f.call('memory_save',{operationId:uuid(),profileId:f.profileId,itemId:uuid(),expectedRevision:0,expectedEpoch:(await f.call('memory_epoch_get',{profileId:f.profileId})).epoch,questionKey:'QFP-0'+(i+1),kind:'repertoire',state:'answered',value:values[i]});
   const prior=(await f.call('memory_list',{profileId:f.profileId})).items;
@@ -56,10 +56,10 @@ test('F05: três temas permanecem independentes após estudo e correção direta
   await expect(page.getByRole('heading',{name:'Escolher cursos por instituição',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Início',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();
   await openStudies(page);
-  await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
+  await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();
   const changed='Correção: da música fictícia Aurora reconheço apenas o nome, não lembro a melodia.';
   const second=await editRepertoire(page,'QFP-02');await second.getByRole('textbox').fill(changed);await second.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(page.getByRole('heading',{name:'Minhas respostas',exact:true})).toBeVisible();
-  await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Seu repertório e privacidade',exact:true}).click();
+  await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();
   for(let i=0;i<3;i++){const question=await editRepertoire(page,'QFP-0'+(i+1));await expect(question.getByRole('textbox')).toHaveValue(i===1?changed:values[i]);}
   const after=(await f.call('memory_list',{profileId:f.profileId})).items;
   for(const key of ['QFP-01','QFP-03'])expect(after.find((x:any)=>x.question_key===key)).toEqual(prior.find((x:any)=>x.question_key===key));

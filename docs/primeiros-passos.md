@@ -32,7 +32,7 @@ O pedido não repete o nome do curso, o edital ou o objetivo; ele identifica a p
 
 As perguntas podem conhecer seu repertório geral ou diagnosticar conhecimentos de uma disciplina. Para consultar seus gostos e relatos, abra **Conta → Meu repertório** e escolha um tema. Os nomes já guardados aparecem primeiro. **Adicionar** abre uma tela separada para novos nomes, apelidos ou descrições; a última linha preenchida também é guardada.
 
-Toque em um nome para ler **O que você contou**. Use **Editar / Acrescentar** para mudar somente a parte desejada. Detalhes são facultativos; você pode voltar e retomar seu rascunho. A tela distingue texto local de confirmação no servidor. Respostas antigas sem um nome associado continuam em **Respostas e rascunhos anteriores**. O [guia do repertório](repertorio-natural.md) explica a leitura, a edição e a privacidade. Reconhecer o nome de uma obra não comprova conhecer seu enredo; marcar que lembra uma cena sem descrevê-la também não fornece a cena ao autor.
+Toque em um nome para ler **O que você contou**. Use **Editar / Acrescentar** para mudar somente a parte desejada. Detalhes são facultativos; você pode voltar e retomar seu rascunho. A tela distingue texto local de confirmação no servidor. Respostas antigas sem um nome associado continuam em **Outros relatos salvos**. O [guia do repertório](repertorio-natural.md) explica a leitura, a edição e a privacidade. Reconhecer o nome de uma obra não comprova conhecer seu enredo; marcar que lembra uma cena sem descrevê-la também não fornece a cena ao autor.
 
 Pessoas, lugares e episódios significativos podem ajudar a construir exemplos. Não é necessário compartilhar contatos ou detalhes íntimos. A preparação deve oferecer essa oportunidade sem repeti-la em cada aula.
 

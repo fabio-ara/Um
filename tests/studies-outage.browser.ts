@@ -11,7 +11,7 @@ test('biblioteca por código conserva cursos e repertório durante falha de rede
   const issued=await f.call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId],questionnaireIds:[],repertoireAccess:true});
   await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(issued.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await openStudies(page);await expect(page.getByRole('button',{name:'Seu repertório e privacidade',exact:true})).toBeVisible();
+  await openStudies(page);await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Início',exact:true}).click();await openContestEditions(page);
   const open=()=>page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true});
   await expect(open()).toBeVisible();
