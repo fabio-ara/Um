@@ -22,6 +22,9 @@ test('leitura: projeção repetida conserva integralmente IDs, texto, revisões 
  await f.inventory('Arroz com ervilhas');await f.inventory('Sem classificação — não sei como chamar');
  const snapshot=async()=>createHash('sha256').update(JSON.stringify((await ctx.admin.query('select * from um.memory_items where profile_id=$1 order by id',[f.profileId])).rows)).digest('hex'),before=await snapshot();
  for(let i=0;i<3;i++){const list=await f.call('natural_reference_list',{profileId:f.profileId});assert.equal(list.total,3);assert.deepEqual(list.hiddenReferenceIds,[source.id]);const detail=await f.get(target);assert.equal(detail.storyFragments[0].id,source.itemId);assert.equal(detail.storyFragments[0].private_only,true);assert.equal(detail.storyFragments[0].value,'Gosto de arroz de forno, que leva ervilhas.');}
+ // A persisted route from the older client still opens the now-hidden source.
+ // Its narrative identity must remain readable without changing either record.
+ const resumed=await f.get(source.id);assert.equal(resumed.reference.id,source.id);assert.equal(resumed.storyFragments[0].id,source.itemId);assert.equal(resumed.storyFragments[0].value,'Gosto de arroz de forno, que leva ervilhas.');assert.equal(resumed.storyFragments[0].private_only,true);
  assert.equal(await snapshot(),before);assert.equal((await ctx.admin.query('select count(*)::int n from um.memory_grants where profile_id=$1',[f.profileId])).rows[0].n,0);
  await f.inventory('Arroz de forno');const ambiguous=await f.call('natural_reference_list',{profileId:f.profileId});assert.equal(ambiguous.total,5);assert.equal(ambiguous.items.find((i:any)=>i.id===source.id).ambiguous,true);
 });

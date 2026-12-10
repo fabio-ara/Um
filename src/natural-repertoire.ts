@@ -8,7 +8,7 @@ import {ensure} from './errors.ts';
 import {naturalBank,naturalCollection,naturalCollections,naturalRoute,naturalFields,normalizeNaturalDetails,normalizeNaturalInventory,type NaturalDetails,type NaturalField} from './natural-bank.ts';
 import {concreteBank,concreteCollection,normalizeConcreteDetails} from './concrete-bank.ts';
 import {readRepertoire,readingReference,readingPreview} from './repertoire-reading.ts';
-import {isIdentity,isStory} from './repertoire-presentation.ts';
+import {arrangeRepertoire,isIdentity,isStory} from './repertoire-presentation.ts';
 
 const rev=z.number().int().nonnegative(),scope={profileId:id,referenceId:id};
 const row=z.record(z.string().max(200),z.string().max(20000));
@@ -96,7 +96,7 @@ export async function naturalTask(identity:Identity,task:keyof typeof naturalSch
   }
   if(task==='natural_reference_get'){
    const r=await reference(db,a),all=await items(db,r.id);
-   const reading=await readRepertoire(db,a.profileId),group=reading.groups.find(g=>g.reference.id===r.id)??{sourceIds:[r.id],fragments:all.filter(isStory),ambiguousTargetIds:[]},sourceIds=group?.sourceIds??[r.id];
+   const reading=await readRepertoire(db,a.profileId),group=reading.groups.find(g=>g.reference.id===r.id)??arrangeRepertoire(reading.references.filter(ref=>ref.id===r.id),all).groups[0]??{sourceIds:[r.id],fragments:all.filter(isStory),ambiguousTargetIds:[]},sourceIds=group?.sourceIds??[r.id];
    const incomingRelations=(await db.query(`select m.id as "itemId",m.guided_reference_id as "referenceId",label.value#>>'{}' as label,m.provenance->>'relationKind' as "relationKind",m.value->>'role' as role,m.value from um.memory_items m join um.guided_references r on r.id=m.guided_reference_id join um.memory_items label on label.guided_reference_id=r.id and label.provenance->>'questionId' in ('identity.label','RGC-001') and label.guided_active where m.profile_id=$1 and m.guided_active and m.semantic_state='answered' and m.value->>'referenceId'=$2 and r.deleted_at is null order by m.created_at,m.id`,[a.profileId,a.referenceId])).rows;
    return {incomingRelations,reference:presentation(r),label:all.find(i=>active(i)&&labelOf(i))?.value??'',items:all,details:stateFrom(all),legacy:all.filter(i=>active(i)&&!isNatural(i)&&!labelOf(i)&&(i.provenance.fieldId||!i.provenance.aspectId)),storyFragments:(group?.fragments??[]).map(i=>({...i,sourceReferenceRevision:reading.references.find(ref=>ref.id===i.guided_reference_id)?.reference_revision})),originals:reading.items.filter(i=>sourceIds.includes(i.guided_reference_id??'')||group.fragments.some(f=>f.id===i.id)),sourceReferences:reading.references.filter(ref=>sourceIds.includes(ref.id)),readingLinks:reading.links.filter(l=>sourceIds.some(source=>reading.labels.get(source)?.id===l.source_item_id)),ambiguousTargetIds:group?.ambiguousTargetIds??[],privateFields:all.filter(i=>active(i)&&i.private_only).map(i=>labelOf(i)?labelKey:i.provenance.questionId),history:(await db.query('select h.* from um.guided_answer_history h join um.memory_items m on m.id=h.item_id where m.guided_reference_id=any($1::uuid[]) order by h.recorded_at,h.item_id,h.revision',[sourceIds])).rows,epoch:Number((await db.query('select um.memory_epoch($1) epoch',[a.profileId])).rows[0].epoch)};
   }

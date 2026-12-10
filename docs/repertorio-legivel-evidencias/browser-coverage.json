@@ -607,7 +607,7 @@
     {
       "file": "repertoire-readable.browser.ts",
       "test": "frase antiga aparece sob o prato; edição altera somente a resposta canônica",
-      "log": "correction-final-integration-browser.log"
+      "log": "correction-resumed-source-browser.log"
     },
     {
       "file": "repertoire-readable.browser.ts",
@@ -676,6 +676,7 @@
     "correction-final-integration-browser.log": "5949b9bb27856c86b28686244db832ec30dbedfd15d0b09a42e09902e52b68e8",
     "correction-regression-rechecks.log": "bf27dc587f51f851ec7ef9bad1c4fdf38ffc56367246d14907dc5a2bd26d508d",
     "correction-pagination-browser.log": "02be6feeb08ed32b42f9cf632fb1516cbfdcce50e8966feac72298b28b7ae530",
-    "correction-simplicity-browser.log": "5b4fee9b5621212e1eb148277a687023ab37da2eab0ff6c5495927751c891079"
+    "correction-simplicity-browser.log": "5b4fee9b5621212e1eb148277a687023ab37da2eab0ff6c5495927751c891079",
+    "correction-resumed-source-browser.log": "4e604a1f21d41e1b822ba2b322f137c7d23538ad025f84ced7d8d77e3c00cd7f"
   }
 }

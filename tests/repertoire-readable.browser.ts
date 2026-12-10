@@ -77,6 +77,11 @@ test('frase antiga aparece sob o prato; edição altera somente a resposta canô
   await page.getByRole('button',{name:'Editar / Acrescentar',exact:true}).click();await page.getByLabel('Seu relato',{exact:true}).fill('Gosto de arroz de forno, que leva ervilhas e cenoura.');await save(page);await expect(page.locator('.natural-story')).toContainText('ervilhas e cenoura');
   const rows=(await f.ctx.admin.query('select id,value,revision,private_only from um.memory_items where profile_id=$1 order by id',[f.profileId])).rows;expect(rows).toHaveLength(2);expect(rows.find(r=>r.id===itemId)).toMatchObject({revision:2,private_only:true,value:'Gosto de arroz de forno, que leva ervilhas e cenoura.'});
   expect((await f.ctx.admin.query('select count(*)::int n from um.memory_grants where profile_id=$1',[f.profileId])).rows[0].n).toBe(0);
+  await page.getByRole('button',{name:'Conta',exact:true}).click();
+  // Resume the exact kind of source route saved by the previous client before
+  // its card became grouped. This must read the statement, not an empty form.
+  await page.evaluate(async({profileId,referenceId})=>{const offlineUrl='/src/web/offline.ts',sessionUrl='/src/web/code-session.ts';const {openOffline}=await import(offlineUrl),{getCodeSession}=await import(sessionUrl);const store=await openOffline(getCodeSession().sessionId,profileId);try{const workspace=await store.record('natural-workspace:1') as any;workspace.route={view:'detail',collectionId:'cozinha.comida',referenceId};await store.putRecord('natural-workspace:1',workspace);}finally{store.close();}},{profileId:f.profileId,referenceId:old});
+  await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await expect(page.locator('.natural-story')).toHaveText('Gosto de arroz de forno, que leva ervilhas e cenoura.');await expect(page.getByRole('button',{name:'Editar / Acrescentar',exact:true})).toBeVisible();
  }finally{await f.ctx.close();}
 });
 test('relato antigo: confirmação offline não apaga uma edição posterior ao envio',async({page,context})=>{

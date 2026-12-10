@@ -61,6 +61,8 @@ A regressão final também corrigiu quatro corridas: uma resposta HTTP antiga do
 
 As regressões dos formulários anteriores passaram a entrar pelo histórico e editar registros preexistentes. A entrevista QFP inicial não foi reinserida no percurso novo. No APK QA assinado, o texto resistiu ao fechamento do processo offline, reapareceu na reabertura e chegou à revisão canônica 3 após reconexão, ainda privado e sem grants. A [captura com fonte 200% e teclado virtual](repertorio-legivel-evidencias/android-qa-keyboard-200.png) mostra os comandos de salvar e voltar alcançáveis por rolagem. QA usa backend local HTTPS; a verificação de produção é registrada separadamente.
 
+A atualização da sessão hospedada de 0.9.1 revelou um caso adicional: a rota persistida podia apontar para a origem RG que agora aparece agrupada na lista. Essa leitura direta ignorava o relato usado como identificação e exibia apenas o nome. O serviço passou a reaplicar a mesma projeção conservadora à origem isolada, preservando sua identidade, conteúdo e privacidade. Dezesseis testes focais e a retomada da rota anterior no navegador passaram; nenhuma migração ou resposta precisou mudar.
+
 ## Autoria, pedagogia e limites
 
 A associação de leitura não concede acesso autoral. A integração nova cria preparação sintética, autoriza somente um item, chama `preparation_context` no canal MCP e comprova que o relato privado associado não aparece. Após publicar uma edição sintética dependente, tornar a identificação privada retira o contexto autorizado e a publicação derivada. Desmarcar privacidade em uma origem não cria autorização para uma preparação.
