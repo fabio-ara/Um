@@ -1,5 +1,17 @@
 # Estado atual
 
+**9 de dezembro de 2026 — Um 0.9.1 na web, no backend e no Android.** O repertório natural começa por nomes ou descrições, com contexto facultativo na lista e um relato por referência. Permite relações plurais e papéis declarados, conserva as respostas antigas e dispensa uma entrevista por item. A autoria de novas preparações de concursos persiste matriz, fontes, alvos e associações antes das telas. Preferências de explicação continuam opcionais.
+
+Artefatos distribuídos: `7704fe103a9c1d7c4cbf6c6a29ab6a2a9631747c`; APK código 23, certificado existente. [CI 48444274097](https://github.com/fabio-ara/Um/actions/runs/48444274097) e [Pages 48445168167](https://github.com/fabio-ara/Um/actions/runs/48445168167) concluídos. Documentação posterior não altera essa identidade. Seis migrações aditivas foram aplicadas atomicamente; hashes de 12 conjuntos pessoais permaneceram iguais, sem reset.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.9.1](https://github.com/fabio-ara/Um/releases/tag/v0.9.1) · [Guia do repertório](repertorio-natural.md) · [Relatório e D01–D12](repertorio-natural-0.9.1.md) · [63 casos](repertorio-natural-aceite.md).
+
+Dois cursos focais sintéticos foram preparados, revisados e publicados pelo ChatGPT/MCP canônico. Outra conversa recuperou os planos e as publicações exatas. A carga de 1.000 alvos comprovou paginação e consistência; não mede memória humana nem tamanho de edital. Web e APK foram verificados com offline, retomada e reconexão, no alcance registrado no relatório. A aba web mantém seu shell até fechar as abas antigas; reabrir ativa a atualização sem apagar dados locais.
+
+Abra **Conta → Meu repertório e privacidade**. Registre apenas o que desejar; relações, detalhes e preferências podem ficar para depois. Em **Uso das minhas referências**, selecione o escopo que autoriza para a preparação. O plano de memória não é outra ficha exigida do estudante.
+
+## Histórico — repertório concreto 0.8.1
+
 **7 de dezembro de 2026 — Um 0.8.1 publicado na web e no Android; backend compatível 0.8.0.** O repertório concreto permite listar várias referências e aprofundar cada uma com checkboxes e campos opcionais na mesma tela. **Continuar** navega mesmo sem alteração; rascunho, confirmação e sincronização têm estados distintos. Os dez temas não ativam outras áreas curriculares: o escopo de estudo permanece Concursos.
 
 Web e APK usam `5923f87385cd7accbfe29d0b5d8c703e56da866e`; backend `um-api` v22/runtime 0.8.0 conserva `dd92f1d78850b4e7da6f0f4ad6ba797823ec6aa0`; APK release código 21. A migração é aditiva; prompts maduros 8 e dados legítimos foram preservados. A atualização de clientes antigos conservou sessão e rascunhos, com retomada offline conferida no APK assinado.

@@ -6,9 +6,9 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Um 0.8.1 publicado na web e no Android, com backend compatível 0.8.0 em 7/12/2026.** O [repertório concreto](docs/repertorio-concreto.md) permite listar várias referências e detalhar somente o que desejar, na mesma tela. **Continuar** funciona também com campos vazios, respostas parciais e sem alterações. A atualização preserva cursos, respostas, rascunhos anteriores, autorizações e prompts maduros; não executa reset.
+**Um 0.9.1 publicado na web, no backend e no Android em 9/12/2026.** O [repertório natural](docs/repertorio-natural.md) começa por nomes ou descrições, com contexto facultativo junto da lista e um relato por referência. A autoria de concursos persiste matriz, fontes, alvos e associações antes das telas. Respostas, rascunhos, cursos, progresso, autorizações e prompts personalizados foram preservados; não houve reset.
 
-[Guia do repertório](docs/repertorio-concreto.md) · [Banco de perguntas](docs/banco-repertorio-concreto.md) · [Resultados e limites](docs/repertorio-concreto-0.8.0.md) · [APK 0.8.1](https://github.com/fabio-ara/Um/releases/tag/v0.8.1). Consulte [Estado atual](docs/estado-atual.md) para a identidade efetivamente distribuída e o alcance da verificação. Os [resultados de 0.7.1](docs/repertorio-guiado-0.7.1.md) permanecem como histórico.
+[Guia do repertório](docs/repertorio-natural.md) · [Plano de memória](docs/plano-memoria-contrato.md) · [Resultados e limites](docs/repertorio-natural-0.9.1.md) · [APK 0.9.1](https://github.com/fabio-ara/Um/releases/tag/v0.9.1). Consulte [Estado atual](docs/estado-atual.md) para a identidade distribuída. Os relatórios anteriores permanecem como histórico.
 
 ## Como o Um procura ensinar
 

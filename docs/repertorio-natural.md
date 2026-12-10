@@ -1,6 +1,6 @@
 # Repertório natural e memória planejada
 
-> **Estado:** guia do comportamento em implementação no checkout, em 9 de dezembro de 2026. A versão distribuída continua sendo a 0.8.1. Disponibilidade na web e no APK, migração de dados e aceite ainda dependem das evidências de entrega.
+> **Estado:** comportamento publicado no Um 0.9.1, em 9 de dezembro de 2026. Consulte [evidências, versão e limites](repertorio-natural-0.9.1.md).
 
 O repertório natural foi reorganizado para começar pelo que a pessoa já reconhece. Você pode guardar nomes, apelidos ou descrições curtas e contar, em linguagem própria, um detalhe que lembra. O contexto e as relações são facultativos: não há quantidade mínima de referências, nem uma entrevista obrigatória para cada item.
 
@@ -70,6 +70,6 @@ O método é escolhido pela combinação de **finalidade, disciplina e objetivo*
 
 ## Limites desta atualização
 
-Este guia descreve o comportamento pretendido a partir de `src/natural-bank.ts`, `src/natural-repertoire.ts`, `src/memory-plan.ts`, `src/memory-plan-contract.ts` e da especificação editorial autorizada. Ele não registra teste, migração, publicação, uso real nem avaliação de aprendizagem concluídos. A carga de mil alvos descrita no contrato é um ensaio de engenharia, não uma previsão do tamanho de um edital.
+Este guia descreve o comportamento implementado em `src/natural-bank.ts`, `src/natural-repertoire.ts`, `src/memory-plan.ts` e `src/memory-plan-contract.ts`. O [relatório da entrega](repertorio-natural-0.9.1.md) registra migração, testes, autoria real e publicação. A carga de mil alvos é um ensaio de engenharia, não uma previsão do tamanho de um edital. A aprendizagem humana ainda não foi medida.
 
 As [198 decisões editoriais](repertorio-natural-auditoria.md) identificam os aspectos retirados e seus destinos opcionais. A projeção mantém a origem; não redistribui frases por inferência.

@@ -42,7 +42,7 @@ As fontes e os níveis de acesso estão na [bibliografia](referencias.md#fontes-
 
 ## Repertório natural e plano de memória — 9/12/2026
 
-Esta matriz registra o que o contrato corrente pretende cobrir e qual evidência seria necessária. **Nenhuma linha desta seção declara teste, migração, publicação ou avaliação humana concluídos.** O estado executado continua sendo o da versão distribuída; os arquivos de origem citados pertencem ao checkout em implementação.
+Esta matriz registra decisões do contrato publicado 0.9.1 e os critérios usados na verificação. Os resultados executados estão no [relatório](repertorio-natural-0.9.1.md) e nos [63 casos rastreáveis](repertorio-natural-aceite.md): N01–N07 correspondem ao banco, integrações e percursos naturais; P01–P10 ao contrato, escala, privacidade e autoria com retomada real. Nenhuma dessas provas mede aprendizagem humana.
 
 | ID | Decisão pretendida | Base e limite | Verificação necessária |
 | --- | --- | --- | --- |

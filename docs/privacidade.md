@@ -1,8 +1,8 @@
 # Privacidade e pedidos sobre dados
 
-Este guia descreve os controles do **Um 0.8.1**, com repertório facultativo e autorização por informação e revisão. Consulte a versão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve os controles do **Um 0.9.1**, com repertório facultativo e autorização por informação e revisão. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
-O repertório natural e o plano de memória de 9/12/2026 estão descritos como contrato em implementação. Este guia registra o tratamento pretendido; não antecipa que a nova interface, a migração ou a publicação tenham sido concluídas.
+O repertório natural e o plano de memória foram publicados em 9/12/2026. A migração conservou as declarações e autorizações anteriores. Uma relação ou finalidade nova continua exigindo escolha própria; a reorganização visual não amplia acesso. O [relatório](repertorio-natural-0.9.1.md) delimita a verificação técnica.
 
 ## Responsável e contato
 

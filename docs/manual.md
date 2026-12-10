@@ -1,8 +1,8 @@
 # Manual do Um
 
-Este guia descreve o **Um 0.8.1**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve o **Um 0.9.1**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
-O acréscimo de 9 de dezembro de 2026 descreve o repertório natural e o plano de memória que estão em implementação no checkout. Ele não muda a identificação da versão distribuída e só deve ser tratado como disponível quando a [matriz de rastreabilidade](rastreabilidade-pedagogica.md), as provas da entrega e a versão servida forem conferidas.
+A atualização de 9 de dezembro de 2026 inclui repertório natural, contexto facultativo junto da lista e plano de memória anterior às telas de novas preparações de concursos. Veja as [provas e os limites](repertorio-natural-0.9.1.md); não é necessário refazer suas respostas.
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 
