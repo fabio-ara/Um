@@ -1,0 +1,681 @@
+{
+  "expected": 131,
+  "passed": 130,
+  "missing": [
+    {
+      "file": "contest-demo.browser.ts",
+      "test": "pilotos v3: leitura das 67 telas, dois perfis, retomada, fontes e geometria real"
+    }
+  ],
+  "method": "131 current cases across isolated sequential batches; changed behavior rerun, historical paths updated for read-first UI; intermediate failures retained privately",
+  "cases": [
+    {
+      "file": "accessibility.browser.ts",
+      "test": "primeira abertura sem configuração mostra erro acessível e permite tentar novamente",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "accessibility.browser.ts",
+      "test": "dica icon-only por teclado e toque longo preserva a ação de toque curto",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "accessibility.browser.ts",
+      "test": "leitor mantém composição e controles em 320/390/480 e desktop, claro e escuro",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "accessibility.browser.ts",
+      "test": "painel de conexão sobrevive à troca de aba e prepara o pacote explicitamente",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "account-isolation.browser.ts",
+      "test": "troca de conta rejeita resposta real atrasada e impede acesso ao cache anterior offline",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "built-account.browser.ts",
+      "test": "build: recuperação por dois links reais preserva registro local e permite nova senha",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "built-account.browser.ts",
+      "test": "build: envio pendente conserva uma operação no IndexedDB após recarregar e recupera o recibo",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "code-session-recovery.browser.ts",
+      "test": "código com validação pendente mostra carregamento e preserva conteúdo salvo até a revogação responder",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "code-session-recovery.browser.ts",
+      "test": "retorno 403 limpa sessão e cache sem deixar a área principal vazia",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "code-session-recovery.browser.ts",
+      "test": "falha de API com conteúdo salvo abre a biblioteca e o curso sem limpar a sessão",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "code-session-recovery.browser.ts",
+      "test": "resposta tardia do código anterior não encerra o novo acesso",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "code-session-recovery.browser.ts",
+      "test": "revogação atrasada disparada por online não encerra o novo acesso",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "code-session-recovery.browser.ts",
+      "test": "timeout após commit recupera o recibo da escrita sem repetir a mutação",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "lista plural, última linha, campos inline, vazio, no-op, retorno e medidas de geometria",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "falhas locais e sessão expirada mantêm texto; recibo perdido não duplica o lote",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "radio pode voltar a vazio; renomear offline, voltar no navegador e retomar conservam a edição",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "percurso plural do tema cozinha: todas as coleções e campos",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "percurso plural do tema musica: todas as coleções e campos",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "percurso plural do tema livros: todas as coleções e campos",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "percurso plural do tema filmes: todas as coleções e campos",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "percurso plural do tema jogos: todas as coleções e campos",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "percurso plural do tema ideias: todas as coleções e campos",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "percurso plural do tema atividades: todas as coleções e campos",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "percurso plural do tema lugares: todas as coleções e campos",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "percurso plural do tema pessoas: todas as coleções e campos",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "percurso plural do tema estudos: todas as coleções e campos",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "lote e detalhes offline preservam IDs, edição posterior e confirmações imutáveis",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "lista vazia, coleção livre, nomes longos seguros, paginação e busca",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "exclusão remota durante edição offline retira cache e impede replay antigo",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "falha em memory_epoch_get não mostra referências da categoria anterior",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "concrete-repertoire.browser.ts",
+      "test": "falha em concrete_reference_list não mostra referências da categoria anterior",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "contest-demo.browser.ts",
+      "test": "pilotos v3: leitura das 67 telas, dois perfis, retomada, fontes e geometria real",
+      "log": null
+    },
+    {
+      "file": "course-questionnaire.browser.ts",
+      "test": "questionário por código: duas gravações, interrupção, retomada e submissão",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "course-renderer-v3.browser.ts",
+      "test": "texto, tabela, código, fórmula e imagens reais mantêm leitura segura a 320px e fonte ampliada",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "course-review-context.browser.ts",
+      "test": "revisão conserva os dados da aplicação e oculta a explicação da recuperação até a tentativa",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "courses.browser.ts",
+      "test": "curso por código: índice, abas entre cursos, feedback, revisão, marcas, fontes e offline",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "demo.browser.ts",
+      "test": "tema multicultural abre comparação preparada, tradução e apoio pessoal a 320px",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "direct-account-switch.browser.ts",
+      "test": "troca direta de conta neutraliza o DOM antes da limpeza do IndexedDB terminar",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "discussion.browser.ts",
+      "test": "discussão preserva rascunho em conflito e respostas após excluir comentário",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "explore.browser.ts",
+      "test": "acervo real local: mapa documentado, incerteza, rede e arte acessíveis em três larguras",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "first-access.browser.ts",
+      "test": "primeiro acesso cria perfil próprio uma vez mesmo após resposta perdida",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "first-access.browser.ts",
+      "test": "link de preparação preserva destino no login e permite corrigir envio próprio",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "first-access.browser.ts",
+      "test": "home pagina perfis e estudos e mantém leitura durante nova preparação",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "first-access.browser.ts",
+      "test": "recuperação consome link real do Auth e nova senha funciona",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "first-access.browser.ts",
+      "test": "Conta mantém controles e logout quando a consulta de perfis falha",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "first-access.browser.ts",
+      "test": "envio pendente conserva intenção e recibo após reabrir o formulário",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "form-restart.browser.ts",
+      "test": "rascunhos de dois perfis sobrevivem ao encerramento do Chrome e envio remove respostas ocultas",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "frame.browser.ts",
+      "test": "moldura pintada e controles permanecem no lugar em todos os estados de leitura",
+      "log": "correction-all-browser.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "tema é navegação; core de cinco etapas, múltiplas escolhas, complemento concreto e retorno",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "rascunho durável, pausa, reload, foco e geometrias sem corte",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "três respostas offline na mesma referência avançam e sincronizam uma vez",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "dois clientes conservam rascunho em conflito; gravação local falha sem avanço falso",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "fila offline sobrevive ao reinício e recupera recibo perdido sem duplicar",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "150 referências: paginação, busca estável, duplicatas e retorno da edição ao filtro",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "voltar após concluir deixa os temas; nova variante concreta não reutiliza a antiga",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "falha de sessão preserva texto visível e a retentativa não duplica resposta",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "fila de banco incompatível conserva o rascunho para nova confirmação explícita",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "exclusão remota retira rascunho local da referência e impede sua ressurreição",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "rede inacessível com navigator online mantém criação e confirmação locais",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "guided-repertoire.browser.ts",
+      "test": "três temas mantêm tarefas curtas; relato incerto e significado passado não viram preferência atual",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "late-read.browser.ts",
+      "test": "resposta HTTP antiga não desfaz escrita confirmada e paginação conserva intenção offline",
+      "log": "correction-pagination-browser.log"
+    },
+    {
+      "file": "late-read.browser.ts",
+      "test": "formulário atrasado não sobrescreve edição ou invalidação entre leitura e commit local",
+      "log": "correction-pagination-browser.log"
+    },
+    {
+      "file": "layout.browser.ts",
+      "test": "todas as telas conservam a mesma largura e posição entre rotas",
+      "log": "correction-stable-browser.log"
+    },
+    {
+      "file": "layout.browser.ts",
+      "test": "cabeçalho, abas e rodapé acompanham a leitura, fontes, revisão e marcações",
+      "log": "correction-stable-browser.log"
+    },
+    {
+      "file": "natural-repertoire.browser.ts",
+      "test": "natural: detalhes opcionais no cadastro, aplicação explícita e fila offline conservam as linhas",
+      "log": "correction-stable-browser.log"
+    },
+    {
+      "file": "natural-repertoire.browser.ts",
+      "test": "natural: nomes bastam, homônimos, conteúdo estruturado e refluxo de 320 a desktop",
+      "log": "correction-stable-browser.log"
+    },
+    {
+      "file": "natural-repertoire.browser.ts",
+      "test": "natural: conflito de detalhe compara as versões antes de nova intenção",
+      "log": "correction-stable-browser.log"
+    },
+    {
+      "file": "natural-repertoire.browser.ts",
+      "test": "natural: rascunho offline posterior ao nome sobrevive à confirmação tardia",
+      "log": "correction-stable-browser.log"
+    },
+    {
+      "file": "natural-repertoire.browser.ts",
+      "test": "preferências: trecho opcional, confirmação explícita e fila offline sem perda",
+      "log": "correction-stable-browser.log"
+    },
+    {
+      "file": "natural-repertoire.browser.ts",
+      "test": "natural: duas autorias vinculadas e relato RG editável sem conversão",
+      "log": "correction-stable-browser.log"
+    },
+    {
+      "file": "navigation.browser.ts",
+      "test": "navegação: áreas, instâncias, paginação estrita, progresso, persistência e geometria",
+      "log": "correction-stable-browser.log"
+    },
+    {
+      "file": "navigation.browser.ts",
+      "test": "perfis e concursos reais, duas pendências distintas e reconciliação de edição",
+      "log": "correction-navigation.log"
+    },
+    {
+      "file": "oauth.browser.ts",
+      "test": "consentimento real mantém sessão do aplicativo, conecta MCP e revoga pelo Um",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "offline-rights.browser.ts",
+      "test": "reconexão retira pacote sem permissão offline e conserva a nota criada sem rede",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "resposta em voo não grava cache depois de revogação ou limpeza de outra aba",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "outra aba recupera recibo com claim vivo e aguarda quando o servidor ainda não confirmou",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "recibo perdido explica a mudança local, preserva resposta independente e não ultrapassa revogação posterior",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "mudança de memória apaga conteúdo antigo e recupera somente recibos, sem reenviar payload revogado",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "duas abas não ultrapassam uma operação ainda reclamada pela outra",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "replay mantém a ordem de inserção, inclusive com UUID invertido, relógio recuado e contador removido",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "falha incerta recupera o recibo antes de enviar a operação dependente",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "fila e projeção persistem atomicamente e repetição não reescreve a projeção",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "instalação atômica: hash ruim não troca head nem perde o pacote anterior",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "isolamento entre contas e perfis, inclusive operações e registros",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "dados sobrevivem a refresh e reabertura da conexão",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "perda de resposta: recibo recuperado confirma sem segundo efeito",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "sync repetido não reenvia confirmado e enqueue repetido conserva estado",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "AppError CONFLICT vira conflict, NOT_FOUND vira error e não são reenviados",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "offline.browser.ts",
+      "test": "clearAccount limpa todas as partições da conta e preserva outra conta",
+      "log": "correction-final-fixes-browser.log"
+    },
+    {
+      "file": "pedagogy-v3.browser.ts",
+      "test": "PED-F06–09/F16: aplicação e recuperação reais; mutante acessível é detectado",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "profile.browser.ts",
+      "test": "titular edita campos, exporta, revoga criador e exclui perfil pela Conta",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "questionnaire-origin.browser.ts",
+      "test": "questionário mantém a origem e aguarda o rascunho ao voltar pelo formulário ou cabeçalho",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "questionnaire-resume.browser.ts",
+      "test": "F06 combinado: resposta enviada, correção offline, reabertura e recibo recuperado",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "questionnaire-resume.browser.ts",
+      "test": "epoch invalidado remove definição e submissão do questionário sem repovoamento",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "questionnaire-resume.browser.ts",
+      "test": "questionnaire_get em voo não repovoa o cache quando o epoch muda",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "reader-journal.browser.ts",
+      "test": "caderno pagina, busca, edita e exclui; edição vinculada confere seu próprio trecho",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "reader-selection.browser.ts",
+      "test": "seleção grega e comparação preparada preservam âncora e origem",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "reader-unicode.browser.ts",
+      "test": "seleção multilíngue preserva pontos de código e exige escolha entre recursos preparados",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "reader-update.browser.ts",
+      "test": "atualização pela UI é atômica e conserva respostas, tentativas, notas e abas com reancoragem segura",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "reader.browser.ts",
+      "test": "estudante real local lê fonte, pratica com retorno e reabre abas persistidas",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "repertoire-continuity.browser.ts",
+      "test": "F02: duas pessoas conservam temas históricos, respostas curtas e longas sem reinterpretar cartões",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "repertoire-continuity.browser.ts",
+      "test": "F05: três temas permanecem independentes após estudo e correção direta da segunda resposta",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "repertoire-history.browser.ts",
+      "test": "UX-11: duzentos registros ficam consultáveis sem invadir a pergunta corrente",
+      "log": "correction-regression-rechecks.log"
+    },
+    {
+      "file": "repertoire-offline.browser.ts",
+      "test": "QFP anterior: rascunho offline não substitui resposta nem retira curso; recibo é recuperado",
+      "log": "correction-legacy-regressions.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "abrir repertório após mudança remota mantém a navegação e carrega a memória atual",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "descoberta: três pratos e três músicas, ler e alterar um detalhe sem entrevista ou manual",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "tema cozinha: escrever, ler, teclado e 200% sem campos adicionais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "tema musica: escrever, ler, teclado e 200% sem campos adicionais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "tema livros: escrever, ler, teclado e 200% sem campos adicionais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "tema filmes: escrever, ler, teclado e 200% sem campos adicionais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "tema jogos: escrever, ler, teclado e 200% sem campos adicionais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "tema ideias: escrever, ler, teclado e 200% sem campos adicionais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "tema atividades: escrever, ler, teclado e 200% sem campos adicionais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "tema lugares: escrever, ler, teclado e 200% sem campos adicionais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "tema pessoas: escrever, ler, teclado e 200% sem campos adicionais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "tema estudos: escrever, ler, teclado e 200% sem campos adicionais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "tema common: escrever, ler, teclado e 200% sem campos adicionais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "dois aparelhos: relato confirmado é retomado, e conflito mantém o rascunho do primeiro",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "QFP: rascunho volta intacto, edição offline, privacidade e associação escolhida sem grants",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "frase antiga aparece sob o prato; edição altera somente a resposta canônica",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "relato antigo: confirmação offline não apaga uma edição posterior ao envio",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "repertoire-readable.browser.ts",
+      "test": "associação escolhida: editar um campo natural mantém a fonte e a privacidade originais",
+      "log": "correction-final-integration-browser.log"
+    },
+    {
+      "file": "reset-sync.browser.ts",
+      "test": "reset real retira cache e fila de um perfil no Chrome, preserva outra conta e permite resposta nova",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "simplicity.browser.ts",
+      "test": "pedido, edição histórica e autorizações ficam na disciplina e retornam à origem",
+      "log": "correction-simplicity-browser.log"
+    },
+    {
+      "file": "studies-outage.browser.ts",
+      "test": "biblioteca por código conserva cursos e repertório durante falha de rede com indicador online",
+      "log": "correction-regression-rechecks.log"
+    },
+    {
+      "file": "studies-outage.browser.ts",
+      "test": "edição não carregada e questionários sem cache não escondem cursos disponíveis offline",
+      "log": "correction-race-browser.log"
+    },
+    {
+      "file": "studies-outage.browser.ts",
+      "test": "conta abre curso salvo sem exigir cache prévio de projetos anteriores",
+      "log": "correction-regression-rechecks.log"
+    },
+    {
+      "file": "study-groups.browser.ts",
+      "test": "três estudantes compartilham bloco, com extensões próprias, entrada tardia, reabertura, offline e saída",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "sync.browser.ts",
+      "test": "fila real conserva nota em conflito, isola estudos e sincroniza sem duplicação",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "transfer-v3.browser.ts",
+      "test": "destinatário aceita o mesmo perfil pelo app e retoma curso, erro, marca e resposta sem merge",
+      "log": "correction-last-browser.log"
+    },
+    {
+      "file": "update-races.browser.ts",
+      "test": "publicação concorrente e recibo perdido não separam pacote e revisão reancorada",
+      "log": "correction-last-browser.log"
+    }
+  ],
+  "logs": {
+    "correction-all-browser.log": "818e4e2e9ba7b5b871e59ee44022d258461b53caeee19cfe25aedf9409f7843f",
+    "correction-legacy-regressions.log": "c6b409ca3ca4df759da577b57f329988e89904a640593e0c02eb268f237bad09",
+    "correction-race-browser.log": "635d8e2af96608fd391b8ffdcf615220a3a59dd10475c75faef92bfb2b9ac8d1",
+    "correction-navigation.log": "3ed24cd05cf87aeb4862f6a6825e8002ccc05032d8d30cf298a5c76e4c760c49",
+    "correction-stable-browser.log": "a1c6de1e58eb75a9c09df344df0808d7cd55a4372b584a5e3621f943349254df",
+    "correction-last-browser.log": "e977f1a32d0028658244f3182e5d7c80dbcecd6f23a41afd826d80142b992ed9",
+    "correction-final-fixes-browser.log": "d52a80321dfcc91fdc7c5c350176c8e22717530d7191c1b47bf2176402ec5fc7",
+    "correction-final-integration-browser.log": "5949b9bb27856c86b28686244db832ec30dbedfd15d0b09a42e09902e52b68e8",
+    "correction-regression-rechecks.log": "bf27dc587f51f851ec7ef9bad1c4fdf38ffc56367246d14907dc5a2bd26d508d",
+    "correction-pagination-browser.log": "02be6feeb08ed32b42f9cf632fb1516cbfdcce50e8966feac72298b28b7ae530",
+    "correction-simplicity-browser.log": "5b4fee9b5621212e1eb148277a687023ab37da2eab0ff6c5495927751c891079"
+  }
+}

@@ -30,7 +30,7 @@ As três migrações desta correção acrescentam `repertoire_read_links`, polí
 
 ## Redação e revisão independente
 
-Foram revisados os dez temas e a entrada livre, com 25 modelos internos. Quatro revisões independentes usaram workers do provedor DeepSeek direto, identificados pela ferramenta como `deepseek/deepseek-flash`; a ferramenta não atestou separadamente a revisão comercial V4.1. Não foi usado OpenCode. Os workers receberam código e exemplos sintéticos, sem credenciais ou relatos pessoais, e propuseram alterações que a raiz verificou.
+Foram revisados os dez temas e a entrada livre, com 25 modelos internos. Seis revisões independentes usaram workers do provedor DeepSeek direto, identificados pela ferramenta como `deepseek/deepseek-flash`; a ferramenta não atestou separadamente a revisão comercial V4.1. Não foi usado OpenCode. Os workers receberam código e exemplos sintéticos, sem credenciais ou relatos pessoais, e propuseram alterações que a raiz verificou.
 
 O [registro editorial](repertorio-legivel-evidencias/revisao-editorial.json) contém 70 mudanças concretas. Exemplos:
 
@@ -50,12 +50,16 @@ Também foram retirados títulos de campo repetidos por linha, perguntas vazias 
 | Tipos | `npm run check` passou durante a integração; gate final acompanha a candidata. |
 | Domínio e integração | Suíte completa: 260 testes, 258 aprovados, zero falhas, dois dependentes de fixtures externas. Ambos foram executados separadamente e passaram: demonstração local histórica e Storage real local. A demonstração preservada não amplia o escopo curricular. |
 | Leitura conservadora | Quatro testes puros e quatro integrações novas: repetição sem mutação, homônimos, texto não classificável, decisão manual, conflito, isolamento, QFP, recusas, rascunhos e retirada de derivados. |
-| Navegador focal | Descoberta de três pratos e três músicas; todos os dez temas e entrada livre; respostas antigas; offline e recibo tardio; dois aparelhos; edição de fragmento natural associado. Execuções focais aprovadas; regressão completa em andamento. |
+| Navegador | 130 casos aprovados em lotes, incluindo descoberta de três pratos e três músicas, dez temas e entrada livre, respostas antigas, offline, recibo tardio, dois aparelhos e edição de fragmento associado. O caso opcional dos 67 slides históricos não pôde executar: sua fixture local `.local/contest-v3.json` não está disponível; não foi contado como aprovação. A [matriz de cobertura](repertorio-legivel-evidencias/browser-coverage.json) identifica cada execução. |
 | Geometria e interação | Chrome DevTools na aplicação servida; 320, 360, 390, 430 e 1440 px; fonte 200%; foco, teclado, rolagem e alvos de pelo menos 44 px nas telas examinadas. |
 | Preservação | Inventário privado, projeção somente leitura, restauração do snapshot real, rollback e ensaio sintético aprovados. Conferência real posterior pendente da promoção. |
 | Publicação | CI, instalação do APK assinado, identidade hospedada e nova prova MCP ainda pendentes nesta candidata. |
 
 As falhas intermediárias produziram correções verificadas: ordenação de linhas do relato, edição de origem associada, preservação de texto digitado após envio pendente e retirada de derivados ao tornar privada a identificação. Uma execução de navegador excedeu o timeout durante outra suíte pesada; a repetição isolada passou. O percurso de onze temas atingiu o limite de requisições de um único perfil: o teste passou a usar onze fixtures independentes, sem enfraquecer o limite. Storage inicialmente respondeu 503 durante sua inicialização e passou após ficar pronto.
+
+A regressão final também corrigiu quatro corridas: uma resposta HTTP antiga do formulário podia repor um rascunho retirado; a gravação local agora confere geração e conteúdo em uma transação. Um recibo nulo podia interromper a fila offline; os quinze casos dessa fila passaram. Uma mudança de memória durante a abertura podia desviar para Concursos; a abertura agora permanece no repertório e lê a versão atual, mantendo a saída obrigatória no reset. Por fim, a primeira página de notas aguarda a sincronização em curso para que a inserção local não desloque os offsets. A prova controla o envio em voo e também verifica a leitura remota com envio indisponível. Isso não transforma paginação por offset em snapshot contra alterações arbitrárias de terceiros.
+
+As regressões dos formulários anteriores passaram a entrar pelo histórico e editar registros preexistentes. A entrevista QFP inicial não foi reinserida no percurso novo. No APK QA assinado, o texto resistiu ao fechamento do processo offline, reapareceu na reabertura e chegou à revisão canônica 3 após reconexão, ainda privado e sem grants. A [captura com fonte 200% e teclado virtual](repertorio-legivel-evidencias/android-qa-keyboard-200.png) mostra os comandos de salvar e voltar alcançáveis por rolagem. QA usa backend local HTTPS; a verificação de produção é registrada separadamente.
 
 ## Autoria, pedagogia e limites
 

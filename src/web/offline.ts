@@ -634,7 +634,7 @@ class OfflineStoreImpl implements OfflineStore {
   private acceptMemoryReceipt(row:OperationRow,receipt:Receipt):Promise<void>{
     const result=receipt.result as {profileId?:string;itemId?:string;parentId?:string;epoch?:number};
     const before=Number(row.arguments.expectedEpoch),after=result?.epoch;
-    const matches=['memory_save','guided_answer_save'].includes(row.task)?result.itemId===row.arguments.itemId:row.task==='memory_reference_confirm'&&result.parentId===row.arguments.parentId||['guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_legacy_save','natural_presentation_save','explanation_preferences_save'].includes(row.task);
+    const matches=['memory_save','guided_answer_save'].includes(row.task)?result?.itemId===row.arguments.itemId:row.task==='memory_reference_confirm'&&result?.parentId===row.arguments.parentId||['guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_legacy_save','natural_presentation_save','explanation_preferences_save'].includes(row.task);
     if(!matches||row.receiptOnly||!isConfirmedReceipt(receipt,row.id)||result?.profileId!==this.profileId||!Number.isSafeInteger(before)||typeof after!=='number'||!Number.isSafeInteger(after)||after<=before)return Promise.resolve();
     return this.transaction([...STORES],'readwrite',tx=>{
       const records=tx.objectStore('records'),read=records.get(this.recordKey('memory-epoch'));

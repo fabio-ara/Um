@@ -2,11 +2,16 @@ import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {localContext} from './local-context.ts';
 import {execute} from '../src/service.ts';
-test('pedido, repertório em etapas e autorizações ficam na disciplina e retornam à origem',async({page})=>{
+import {exitRepertoire} from './navigation-helpers.ts';
+test.use({actionTimeout:15000});
+const openPrevious=async(page:any)=>{await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();await page.getByRole('button',{name:'Respostas e rascunhos anteriores',exact:true}).click();await page.getByRole('button',{name:'Respostas anteriores e privacidade',exact:true}).click();await expect(page.getByRole('heading',{name:'Minhas respostas',exact:true})).toBeVisible();};
+test('pedido, edição histórica e autorizações ficam na disciplina e retornam à origem',async({page})=>{
  test.setTimeout(120000);const ctx=await localContext({closePool:false}),owner=await ctx.account();
  const call=(task:any,args:any)=>execute(task,args,owner,'app') as Promise<any>;
  try{
-  const profileId=(await call('profile_create',{operationId:uuid(),self:false,fields:{name:'Pessoa sintética de navegação'}})).result.profileId;
+  const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Pessoa sintética de navegação'}})).result.profileId;
+  // Existing QFP answers are edited through history; new entries use the natural repertoire.
+  await call('memory_save',{operationId:uuid(),profileId,itemId:uuid(),expectedRevision:0,expectedEpoch:0,questionKey:'QFP-01',kind:'repertoire',state:'answered',value:'Registro anterior sintético de preparos.'});
   const code=(await call('study_code_create',{operationId:uuid(),profileId,courseIds:[],questionnaireIds:[],repertoireAccess:true})).code;
   await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
   await expect(page.locator('.study-area')).toHaveCount(6);await expect(page.locator('main button')).toHaveCount(6);
@@ -15,13 +20,12 @@ test('pedido, repertório em etapas e autorizações ficam na disciplina e retor
   await page.getByLabel('Concurso',{exact:true}).fill('Concurso sintético');await page.getByLabel('Cargo',{exact:true}).fill('Cargo sintético');await page.getByLabel('Disciplina',{exact:true}).fill('Informática');
   await page.getByRole('button',{name:'Salvar preparação',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Informática',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Meu repertório (opcional)',exact:true}).click();
+  await page.getByRole('button',{name:'Meu repertório (opcional)',exact:true}).click();await openPrevious(page);
   await expect(page.locator('.repertoire-view article')).toHaveCount(1);await expect(page.locator('input:checked')).toHaveCount(0);
-  await page.getByRole('checkbox',{name:'Cozinha e comida',exact:true}).check();await page.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();
-  await expect(page.locator('#q-QFP-01')).toBeVisible();await expect(page.locator('#q-QFP-02')).toHaveCount(0);
+  await page.getByRole('button',{name:'Consultar ou editar resposta',exact:true}).click();await expect(page.locator('#q-QFP-01')).toBeVisible();
   const answer='Uso um caderno sintético de preparos. Ordenar os nomes conserva todas as receitas. Também uso uma lista de compras e reconheço só o nome Bolo da Lua.';
-  await page.getByLabel('Sua resposta (opcional)',{exact:true}).fill(answer);await page.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(page.locator('#q-QFP-11')).toBeVisible();
-  await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();await expect(page.getByRole('heading',{name:'Informática',exact:true})).toBeVisible();
+  await page.getByRole('textbox',{name:'Sua resposta (opcional)',exact:true}).fill(answer);await page.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();await expect(page.getByRole('heading',{name:'Minhas respostas',exact:true})).toBeVisible();
+  await exitRepertoire(page);await expect(page.getByRole('heading',{name:'Informática',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Uso das minhas referências',exact:true}).click();
   await expect(page.locator('.preparation-author')).toContainText('@example.test');
   await expect(page.locator('.preparation-author')).not.toContainText(owner.id);
@@ -39,7 +43,7 @@ test('pedido, repertório em etapas e autorizações ficam na disciplina e retor
   expect((await ctx.admin.query('select to_jsonb(p) as row from um.preparations p where profile_id=$1',[profileId])).rows).toEqual(before);
   await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();await expect(page.getByRole('heading',{name:'Informática',exact:true})).toBeVisible();
   await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();await expect(page.getByRole('heading',{name:'Concurso sintético',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Informática',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Abrir perguntas e preparação de Informática',exact:true}).click();await page.getByRole('button',{name:'Meu repertório (opcional)',exact:true}).click();await expect(page.locator('#q-QFP-11')).toBeVisible();
+  await page.getByRole('button',{name:'Abrir perguntas e preparação de Informática',exact:true}).click();await page.getByRole('button',{name:'Meu repertório (opcional)',exact:true}).click();await openPrevious(page);await expect(page.getByRole('heading',{name:'Minhas respostas',exact:true})).toBeVisible();
   await page.getByText('Consultar respostas e controlar o uso',{exact:true}).click();await page.getByRole('button',{name:'Consultar minhas respostas',exact:true}).click();await expect(page.getByText(answer,{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Separar referências deste relato',exact:true}).click();
   await expect(page.getByRole('checkbox',{name:'Conferi cada referência acima e confirmo esta separação',exact:true})).not.toBeChecked();
@@ -60,24 +64,18 @@ test('pedido, repertório em etapas e autorizações ficam na disciplina e retor
   await expect(page.getByText('Referências salvas. Não foi possível atualizar a lista; reabra quando a conexão voltar.',{exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Separar referências deste relato',exact:true})).toHaveCount(0);
   await page.unroute('**/api/memory_list');
-  await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();
-  await page.getByRole('button',{name:'Meu repertório (opcional)',exact:true}).click();
+  await exitRepertoire(page);
+  await page.getByRole('button',{name:'Meu repertório (opcional)',exact:true}).click();await openPrevious(page);
   await page.getByText('Consultar respostas e controlar o uso',{exact:true}).click();await page.getByRole('button',{name:'Consultar minhas respostas',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Minhas respostas',exact:true})).toBeVisible();await expect(page.getByText(answer,{exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Caderno sintético de receitas',exact:true})).toBeVisible();
   expect((await ctx.admin.query('select count(*)::int n from um.memory_references where profile_id=$1',[profileId])).rows[0].n).toBe(3);
   await expect(page.getByRole('button',{name:'Separar referências deste relato',exact:true})).toHaveCount(0);
   // Familiarity must identify the actual individual reference, even after editing invalidates its old declaration.
   const first=(await ctx.admin.query("select m.id from um.memory_items m where m.profile_id=$1 and m.question_key like 'reference:%' and m.value->>'name'='Caderno sintético de receitas'",[profileId])).rows[0];
-  await page.getByRole('button',{name:'Voltar às perguntas',exact:true}).click();
-  for(let i=0;i<3;i++)await page.getByRole('button',{name:'Pular esta pergunta e continuar',exact:true}).click();
   const refs=await ctx.admin.query("select id,value->>'name' as name from um.memory_items where profile_id=$1 and question_key like 'reference:%' order by question_key,id",[profileId]);
-  for(const ref of refs.rows){
-   await expect(page.locator('.repertoire-view article')).toContainText(ref.name);
-   await page.getByRole('radio',{name:ref.name==='Bolo da Lua'?'Reconheço só o nome':'Consigo explicar uma situação, ideia ou funcionamento',exact:true}).check();
-   await page.getByRole('button',{name:'Confirmar resposta e continuar',exact:true}).click();
-  }
-  await expect(page.getByRole('heading',{name:'Você chegou ao fim desta seleção',exact:true})).toBeVisible();
-  await page.getByText('Consultar respostas e controlar o uso',{exact:true}).click();await page.getByRole('button',{name:'Consultar minhas respostas',exact:true}).click();
+  // Retained familiarity declarations are fixtures, not a new mandatory interview.
+  for(const ref of refs.rows)await call('memory_save',{operationId:uuid(),profileId,itemId:uuid(),expectedRevision:0,expectedEpoch:(await call('memory_epoch_get',{profileId})).epoch,questionKey:'QFP-14:'+ref.id,kind:'repertoire',state:'answered',value:{referenceId:ref.id,level:ref.name==='Bolo da Lua'?'apenas_nome':'consigo_explicar'}});
+  await exitRepertoire(page);await page.getByRole('button',{name:'Meu repertório (opcional)',exact:true}).click();await openPrevious(page);
   // Individual IDs are unordered; find the reference across history pages.
   await page.getByLabel('Buscar em meus registros',{exact:true}).fill('Caderno sintético de receitas');
   const card=page.locator('article').filter({has:page.getByRole('heading',{name:'Caderno sintético de receitas',exact:true})});await card.getByRole('button',{name:'Consultar ou editar resposta',exact:true}).click();

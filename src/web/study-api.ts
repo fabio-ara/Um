@@ -262,6 +262,10 @@ export async function studyClient(accountId:string,profileId:string,projectId?:s
    // Establish the revocation/reset generation before caching this form. The
    // first draft sync must not discard a form that was just opened online.
    if(task==='form_get')await sync();
+   // Settle this client's offline inserts before beginning an offset scan:
+   // otherwise background sync can shift later pages behind the first one.
+   // A transport failure still permits reading and merging queued projections.
+   if(task==='reader_records'&&Number(args.offset??0)===0)try{await sync();}catch(e){if(isAuth(e)||e instanceof AppError&&e.status<500)throw e;}
    const confirmedAtStart=new Set((await store.operations()).filter(o=>o.state==='confirmed').map(o=>o.id));
    const memoryEpochAtStart=task==='form_get'?await store.record('memory-epoch'):null;
    const result=await remote(task,args);

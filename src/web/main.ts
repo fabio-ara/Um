@@ -146,8 +146,13 @@ async function openCourseQuestionnaire(root:HTMLElement,id:string,onExit=()=>voi
 
 async function openRepertoire(root:HTMLElement,onExit:()=>void){
  if(!profileId){await show('contests');return;}
- dispose?.();subviewBack=onExit;const c=await coursesClient(profileId);
- dispose=await mountRepertoire(root,{profileId,api:c.api,store:c.store,onExit,onBackChange:back=>{subviewBack=back;}});
+ dispose?.();dispose=undefined;subviewBack=onExit;
+ // The first read can synchronize a changed memory epoch. Keep that refresh
+ // within the repertoire while it opens; reset still leaves this screen.
+ root.innerHTML='<section class="guided-repertoire" aria-busy="true"><p role="status">Abrindo seu repertório…</p></section>';
+ const c=await coursesClient(profileId);if(!root.isConnected)return;
+ const release=await mountRepertoire(root,{profileId,api:c.api,store:c.store,onExit,onBackChange:back=>{if(root.isConnected)subviewBack=back;}});
+ if(root.isConnected)dispose=release;else release();
 }
 async function openPreparation(root:HTMLElement,id:string,onExit:()=>void){
  dispose?.();subviewBack=onExit;const c=await coursesClient(profileId!);

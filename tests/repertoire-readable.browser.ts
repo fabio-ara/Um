@@ -19,6 +19,18 @@ async function fixture(page:Page){
 }
 async function save(page:Page){await page.getByRole('button',{name:'Salvar',exact:true}).click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');await expect(page.locator('[data-concrete-error]')).toBeEmpty();}
 async function add(page:Page,labels:string[]){await page.getByRole('button',{name:'Adicionar',exact:true}).click();for(const [index,label] of labels.entries()){if(index)await page.getByRole('button',{name:'Adicionar outro nome',exact:true}).click();await page.locator('[data-row]').nth(index).fill(label);}await save(page);}
+
+test('abrir repertório após mudança remota mantém a navegação e carrega a memória atual',async({page})=>{
+ const f=await fixture(page);try{
+  await page.getByRole('button',{name:'Conta',exact:true}).click();
+  await f.call('natural_inventory_save',{operationId:uuid(),profileId:f.profileId,expectedEpoch:await f.epoch(),bankId:naturalBank.bank_id,bankVersion:1,collectionId:'cozinha.comida',rows:[{id:uuid(),label:'Prato acrescentado em outro aparelho',expectedRevision:0}]});
+  await page.getByRole('button',{name:'Meu repertório',exact:true}).click();
+  await expect(page.locator('.natural-reading')).toBeVisible();
+  await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Prato acrescentado em outro aparelho',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Concursos',exact:true})).toHaveCount(0);
+ }finally{await f.ctx.close();}
+});
 test('descoberta: três pratos e três músicas, ler e alterar um detalhe sem entrevista ou manual',async({page})=>{
  const f=await fixture(page);try{
   await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await expect(page.locator('[data-row]')).toHaveCount(0);
