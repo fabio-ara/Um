@@ -2,6 +2,8 @@
 
 Este guia descreve os controles do **Um 0.8.1**, com repertório facultativo e autorização por informação e revisão. Consulte a versão efetivamente distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
+O repertório natural e o plano de memória de 9/12/2026 estão descritos como contrato em implementação. Este guia registra o tratamento pretendido; não antecipa que a nova interface, a migração ou a publicação tenham sido concluídas.
+
 ## Responsável e contato
 
 O responsável indicado para o Um é **Fabio Ara**, mantenedor do projeto `fabio-ara/Um`. O canal autorizado para pedidos sobre dados é **[fabioeidiara@gmail.com](mailto:fabioeidiara@gmail.com)**. Essa indicação foi fornecida pelo responsável nesta entrega; não representa nomeação de uma empresa ou de um encarregado profissional.
@@ -16,6 +18,7 @@ O alcance preparado e testado nesta entrega é o estudo adulto de concursos, ini
 | --- | --- |
 | Entrar e recuperar acesso | Identidade da conta, sessão e autorizações. A autenticação é compartilhada com outros produtos; excluir um perfil do Um não exclui automaticamente essa identidade. |
 | Guardar seu repertório | Respostas e referências que você escolhe registrar, com origem e revisão. São facultativas; não há mínimo de palavras nem obrigação de contar a própria vida. |
+| Planejar a autoria de um curso | Matriz do escopo, objetivos, alvos exatos, fontes/versões, lacunas, apoios e registros de revisão. O estudante não precisa preencher o plano; o autor o lê no servidor. |
 | Preparar um estudo no ChatGPT | Somente referências selecionadas para a preparação, o autor e a finalidade indicados. Quem opera a conversa pode ler o que recebe. |
 | Retomar e revisar | Posição, telas percorridas, marcações, tentativas e condições de resposta. Percurso não significa domínio. Usar esses registros na autoria exige autorização própria da preparação. |
 | Avaliar uma resposta discursiva | Atividade avaliativa habilitada no Um e autorização para avaliação posterior no ChatGPT. Reflexão não recebe gabarito; a correção não bloqueia o estudo. |
@@ -27,6 +30,12 @@ Os controles do aplicativo registram escolhas efetivas, mas uma marcação na in
 Não é necessário fornecer endereço, documento, saúde ou intimidade para estudar informática. Pessoas significativas podem ser mencionadas pela relação ou por apelido. Uma referência a religião, obra ou autor não autoriza inferir crença, personalidade ou capacidade. O consentimento de quem responde não substitui os direitos de uma terceira pessoa citada. Consulte e retire detalhes identificáveis antes de autorizar o envio externo.
 
 O repertório concreto separa a identificação da referência, a seleção de cada aspecto e seus campos de detalhe. Em **Identificação, privacidade e histórico**, você pode marcar quais informações devem permanecer somente para você. Continue para guardar essa escolha. Liberar um campo não autoriza seu envio: a seleção para a preparação continua sendo necessária. Campos vazios, rascunhos e aspectos retirados não viram contexto autorizado para a autoria.
+
+No repertório natural, a **identificação** (nome, apelido ou descrição), os campos de ficha e cada linha de uma relação podem receber a marca **Manter somente para mim**. A publicação de uma linha não libera as demais; o servidor registra a seleção por campo ou por linha no formato reutilizado pela interface. Uma referência que aparece na lista não é enviada automaticamente, e marcar uma relação como privada não remove o texto já preservado no aparelho enquanto a pessoa decide.
+
+O plano de memória é um registro autoral separado do repertório. Ele guarda a matriz, alvos, fontes, versões, associações e referências de contexto por `itemId` e revisão; não copia o relato pessoal inteiro para o plano. A autoria só pode ler o plano e seus registros se continuar autorizada na preparação, e uma mudança de revisão ou retirada de autorização invalida a leitura dependente. O plano não é compartilhado com colegas do estudo conjunto nem transforma uma associação criada pelo autor em memória ou biografia do estudante.
+
+As fontes e versões do plano podem incluir leis, páginas, questões de banca e obras públicas. Uma questão de prova pode conter dados de terceiros e não deve ser publicada em relatório de execução; o estudante não precisa fornecer uma questão ou um gabarito para usar o repertório. O limite de 100 itens por página é de transporte e retomada; não é uma cota de referências pessoais nem uma estimativa do tamanho do edital.
 
 O fluxo adulto testado não demonstra adequação para crianças e adolescentes. O acesso por URL e código não comprova idade; não há verificação documental ou biométrica. Atendimento dirigido a menores, perfilamento de vulnerabilidades ou tratamento sistemático de dados sensíveis requerem avaliação própria antes de ampliar a oferta. O lançamento não anuncia esses usos como homologados.
 

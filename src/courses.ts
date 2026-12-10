@@ -1,4 +1,5 @@
-import {incorporateSimplicity} from './course-prompt-responsibilities.ts';
+import {requireMemoryPlan,memoryPlanSnapshot} from './memory-plan.ts';
+import {incorporateRepertoire} from './course-prompt-responsibilities.ts';
 import {validateActivityAnswerKey} from './activity-answer.ts';
 import {z} from 'zod';
 import {id,revision,type Identity} from './contracts.ts';
@@ -76,12 +77,12 @@ function promptPage(prompt:any,a:{textOffset:number;textLimit:number;expectedHas
  const characters=Array.from(prompt.text as string),end=Math.min(a.textOffset+a.textLimit,characters.length);
  return {...prompt,text:characters.slice(a.textOffset,end).join(''),textOffset:a.textOffset,totalCharacters:characters.length,nextTextOffset:end<characters.length?end:null,hashScope:'complete_text',textComplete:a.textOffset===0&&end===characters.length};
 }
-type CourseInputs={courseRevision:number;sourceRevisions:Record<string,number>;preparationId?:string;memory?:{id:string;revision:number}[];studyEvidence?:boolean;profileRevision?:number;submissions?:any[]};
+type CourseInputs={memoryPlan?:Awaited<ReturnType<typeof memoryPlanSnapshot>>;courseRevision:number;sourceRevisions:Record<string,number>;preparationId?:string;memory?:{id:string;revision:number}[];studyEvidence?:boolean;profileRevision?:number;submissions?:any[]};
 async function inputs(db:Transaction,c:any,contextIds?:string[]):Promise<CourseInputs>{
  const p=(await db.query('select revision from um.profiles where id=$1',[c.profile_id])).rows[0];
  const sources=(await db.query('select s.id,s.revision,s.memory_context from um.sources s join um.course_sources cs on cs.source_id=s.id where cs.course_id=$1 and s.id=any($2::uuid[]) order by s.id',[c.id,c.metadata.sourceIds])).rows;
  ensure(sources.length===c.metadata.sourceIds.length,'SOURCE_REQUIRED','Fontes indisponíveis.',409);
- if(c.preparation_id){const studyEvidence=(await db.query('select study_evidence_allowed from um.preparations where id=$1',[c.preparation_id])).rows[0].study_evidence_allowed;const ids=[...new Set([...(contextIds??[]),...sources.flatMap(s=>(s.memory_context??[]).map((m:any)=>m.id as string))])];const memory=await selectedMemoryContext(db,c.preparation_id,ids);return {preparationId:c.preparation_id,...(studyEvidence?{studyEvidence:true}:{}),courseRevision:c.revision,sourceRevisions:Object.fromEntries(sources.map(s=>[s.id,s.revision])),memory:memory.map(m=>({id:m.id,revision:m.revision}))};}
+ if(c.preparation_id){const memoryPlan=await memoryPlanSnapshot(db,c.preparation_id);const studyEvidence=(await db.query('select study_evidence_allowed from um.preparations where id=$1',[c.preparation_id])).rows[0].study_evidence_allowed;const ids=[...new Set([...(contextIds??[]),...(memoryPlan?.context.map(m=>m.itemId)??[]),...sources.flatMap(s=>(s.memory_context??[]).map((m:any)=>m.id as string))])];const memory=await selectedMemoryContext(db,c.preparation_id,ids);return {preparationId:c.preparation_id,...(memoryPlan?{memoryPlan}:{}),...(studyEvidence?{studyEvidence:true}:{}),courseRevision:c.revision,sourceRevisions:Object.fromEntries(sources.map(s=>[s.id,s.revision])),memory:memory.map(m=>({id:m.id,revision:m.revision}))};}
  return {profileRevision:p.revision,courseRevision:c.revision,sourceRevisions:Object.fromEntries(sources.map(s=>[s.id,s.revision])),submissions:(await db.query('select id,form_revision from um.questionnaire_answers where profile_id=$1 order by created_at,id',[c.profile_id])).rows};
 }
 async function trackMemory(db:Transaction,draftId:string,entries:{id:string;revision:number}[]=[]){
@@ -186,7 +187,7 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
    if(task==='course_prompt_save'){
     await db.query('select pg_advisory_xact_lock(hashtextextended($1,0))',[`${identity.id}:prompt:${a.kind}`]);const current=(await currentPrompts(db,identity.id))[a.kind];ensure(current.revision===a.expectedRevision,'CONFLICT','Orientação mudou.',409);ensure(a.restoreDefault||a.text,'VALIDATION','Informe o texto ou restaure o padrão.');
     const template=a.restoreDefault?(await db.query('select body from um.course_prompt_templates where kind=$1 and revision=$2',[a.kind,coursePromptTemplateRevision])).rows[0]:null;
-    await db.query('insert into um.course_prompts values($1,$2,$3,$4)',[identity.id,a.kind,current.revision+1,template?.body??incorporateSimplicity(a.kind,a.text)]);return {kind:a.kind,revision:current.revision+1};
+    await db.query('insert into um.course_prompts values($1,$2,$3,$4)',[identity.id,a.kind,current.revision+1,template?.body??incorporateRepertoire(a.kind,a.text)]);return {kind:a.kind,revision:current.revision+1};
    }
    if(task==='course_create'||task==='course_update'){
     if(c)ensure(c.revision===a.expectedRevision,'CONFLICT','Curso mudou.',409);
@@ -220,6 +221,7 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
    ensure(d&&d.revision===a.expectedRevision,'CONFLICT','Preparação mudou.',409);ensure(['writing','reviewing'].includes(d.status),'IMMUTABLE','Preparação encerrada.',409);
    if(task==='course_abandon'){await db.query("update um.course_drafts set status='abandoned',revision=revision+1 where id=$1",[d.id]);return {draftId:d.id,courseId:c.id,profileId:c.profile_id,abandoned:true};}
    if(task==='course_draft_save'){
+    if(a.screens.length)await requireMemoryPlan(db,c,a.screens);
     ensure(!a.contextIds||a.refreshInputs,'CONTEXT','Atualize as entradas ao mudar o contexto selecionado.');
     const refreshed=a.refreshInputs?await inputs(db,c,a.contextIds??d.inputs.memory?.map((m:any)=>m.id)):d.inputs;
     if(a.refreshInputs)await trackMemory(db,d.id,refreshed.memory);
@@ -228,7 +230,7 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
     ensure((await items(db,d.id)).length<=1000,'LIMIT','Curso excede 1.000 telas.');
     await db.query("update um.course_drafts set plan=coalesce($2,plan),inputs=$3,next_step=$4,revision=revision+1,status='writing',completed_revision=null where id=$1",[d.id,a.plan?JSON.stringify(a.plan):null,JSON.stringify(refreshed),a.nextStep]);return {draftId:d.id,courseId:c.id,profileId:c.profile_id,revision:d.revision+1};
    }
-   const rows=await items(db,d.id),screens=rows.map(r=>r.body),plan=coursePlanSchema.parse(d.plan);validateCourse(plan,screens);await validateCurriculum(db,plan,c.metadata,(await editionRow(db,c.id,d.edition_id)).scope);
+   const rows=await items(db,d.id),screens=rows.map(r=>r.body),plan=coursePlanSchema.parse(d.plan);validateCourse(plan,screens);await requireMemoryPlan(db,c,screens,true);await validateCurriculum(db,plan,c.metadata,(await editionRow(db,c.id,d.edition_id)).scope);
    for(const prompt of Object.values(d.prompts) as any[])if(prompt.hash!==undefined)ensure(prompt.hash===promptHash(prompt.text),'PROMPT_IDENTITY','Identidade dos padrões inconsistente. Crie nova preparação com useCurrentPrompts.',409);
    const fingerprint=contentHash({plan,items:rows.map(r=>({id:r.id,hash:r.hash})),inputs:d.inputs,prompts:d.prompts});
    if(task==='course_production_complete'){
@@ -266,7 +268,7 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
    const edition=await editionRow(db,c.id,d.edition_id);
    const previous=edition.latest_revision?(await db.query('select package from um.course_publications where course_id=$1 and revision=$2',[c.id,edition.latest_revision])).rows[0].package as CoursePackage:undefined;
    if(d.change_kind==='editorial')validateEditorialRevision(previous,plan,screens,d.change_reason);
-   const pkg:CoursePackage&{sourceDocuments:any[]}={format:'um-course/2',courseId:c.id,profileId:c.profile_id,revision:current+1,editionId:edition.id,editionOrdinal:edition.ordinal,editionTitle:edition.title,editionScope:edition.scope,contextManifest:d.inputs.memory,title:c.title,metadata:c.metadata,plan,screens,screenHashes:d.change_kind==='editorial'?previous!.screenHashes:learningHashes(screens,previous),sourceRevisions:d.inputs.sourceRevisions,offlineAllowed:[...sources.values()].every(s=>s.offlineAllowed),sourceDocuments:[...sources.values()].map(s=>({id:s.id,revision:s.revision,title:s.metadata.title,rights:s.metadata.rights,blocks:s.blocks.filter(b=>screens.some(screen=>screen.references.some(a=>a.sourceId===s.id&&a.elementId===b.id)))}))};
+   const pkg:CoursePackage&{sourceDocuments:any[]}={format:'um-course/2',courseId:c.id,profileId:c.profile_id,revision:current+1,editionId:edition.id,editionOrdinal:edition.ordinal,editionTitle:edition.title,editionScope:edition.scope,contextManifest:d.inputs.memory,memoryPlan:d.inputs.memoryPlan,title:c.title,metadata:c.metadata,plan,screens,screenHashes:d.change_kind==='editorial'?previous!.screenHashes:learningHashes(screens,previous),sourceRevisions:d.inputs.sourceRevisions,offlineAllowed:[...sources.values()].every(s=>s.offlineAllowed),sourceDocuments:[...sources.values()].map(s=>({id:s.id,revision:s.revision,title:s.metadata.title,rights:s.metadata.rights,blocks:s.blocks.filter(b=>screens.some(screen=>screen.references.some(a=>a.sourceId===s.id&&a.elementId===b.id)))}))};
    await db.query('insert into um.course_publications(course_id,revision,package,prompts,inspection_id,edition_id,change_kind) values($1,$2,$3,$4,$5,$6,$7)',[c.id,current+1,JSON.stringify(pkg),JSON.stringify(d.prompts),inspection.id,edition.id,d.change_kind]);
    await db.query('update um.course_editions set latest_revision=$2 where id=$1',[edition.id,current+1]);
    await db.query('update um.courses set active_revision=$2 where id=$1',[c.id,current+1]);await db.query("update um.course_drafts set status='published',next_step='Publicado integralmente.' where id=$1",[d.id]);

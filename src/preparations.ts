@@ -1,3 +1,4 @@
+import {memoryPlanSummary} from './memory-plan.ts';
 import {z} from 'zod';
 import {id,revision,type Identity} from './contracts.ts';
 import {transaction,operation,contentHash,type Transaction} from './db.ts';
@@ -65,7 +66,7 @@ export async function preparationTask(identity:Identity,task:keyof typeof prepar
   if(task==='preparation_list')return {items:(await db.query('select * from um.preparations where profile_id=$1 order by updated_at desc,id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,offset:a.offset,limit:a.limit};
   const p=a.preparationId?await preparation(db,a.preparationId):null;
   if(task==='preparation_get')return {preparation:p,authorIdentity:identity.channel==='app'?(await db.query('select um.preparation_author_identity($1) as identity',[p.id])).rows[0].identity:null,questionnaires:(await db.query('select id,revision,published from um.questionnaires where preparation_id=$1',[p.id])).rows,grants:(await db.query('select item_id,item_revision,active,recipient from um.memory_grants where preparation_id=$1',[p.id])).rows};
-  if(task==='preparation_context')return {preparationId:p.id,purpose:p.purpose,authorId:p.author_id,recipient:'chatgpt',items:await selectedMemoryContext(db,p.id),disclosure:'Somente referências autorizadas nesta finalidade. O operador desta conversa pode ver este contexto. Não inferir domínio nem completar lacunas biográficas.'};
+  if(task==='preparation_context')return {preparationId:p.id,purpose:p.purpose,authorId:p.author_id,recipient:'chatgpt',memoryPlan:await memoryPlanSummary(db,p.id),items:await selectedMemoryContext(db,p.id),disclosure:'Somente referências autorizadas nesta finalidade. O operador desta conversa pode ver este contexto. Não inferir domínio nem completar lacunas biográficas.'};
   if(task==='memory_save'||task==='memory_reference_confirm')await student(db,a.profileId);
   return operation(db,identity,a.operationId,task,a,async()=>{
    if(task==='memory_reference_confirm'){
@@ -108,6 +109,7 @@ export async function preparationTask(identity:Identity,task:keyof typeof prepar
     for(const selected of a.items){
      ensure(!(await db.query('select 1 from um.memory_references where parent_id=$1',[selected.itemId])).rowCount,'CONSENT','Este relato tem referências separadas. Autorize cada referência em vez do texto inteiro.');
      const item=(await db.query('select * from um.memory_items where id=$1 and profile_id=$2 for share',[selected.itemId,p.profile_id])).rows[0];ensure(item&&item.revision===selected.revision&&item.semantic_state==='answered'&&!item.private_only&&item.question_key!=='QFP-15','CONSENT','Referência indisponível ou alterada. Confira sua seleção.',409);
+     ensure(item.provenance.purpose!=='explanation_preferences'||item.provenance.preparationId===p.id,'CONSENT','Esta preferência foi selecionada para outra preparação.');
      ensure((await db.query('select um.guided_memory_eligible($1) as ok',[item.id])).rows[0].ok,'CONSENT','Esta resposta não está disponível para autoria. Confira o ramo e a preferência de uso.',409);
      ensure(!item.question_key.startsWith('QFP-14:')||a.items.some((x:any)=>x.itemId===item.value?.referenceId),'CONSENT','A declaração de familiaridade exige a autorização da referência correspondente.');
     }

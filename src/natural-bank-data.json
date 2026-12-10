@@ -1,0 +1,4452 @@
+{
+  "themes": [
+    {
+      "id": "cozinha",
+      "label": "Cozinha e comida",
+      "primary_recipe_id": "comida",
+      "recipe_ids": [
+        "comida",
+        "preparo"
+      ],
+      "alternate_entry_actions": [
+        "comida:prato",
+        "comida:ingrediente",
+        "preparo"
+      ],
+      "explicit_context_entry_kinds": [
+        "culinary_context"
+      ]
+    },
+    {
+      "id": "musica",
+      "label": "Música",
+      "primary_recipe_id": "musica",
+      "recipe_ids": [
+        "musica",
+        "criador",
+        "selecao_musical"
+      ],
+      "alternate_entry_actions": [
+        "musica",
+        "criador:musical",
+        "selecao_musical:album",
+        "selecao_musical:playlist"
+      ],
+      "explicit_context_entry_kinds": [
+        "artist_with_explicit_role",
+        "music_collection"
+      ]
+    },
+    {
+      "id": "livros",
+      "label": "Livros e histórias",
+      "primary_recipe_id": "obra_escrita",
+      "recipe_ids": [
+        "obra_escrita",
+        "criador",
+        "personagem",
+        "parte_obra"
+      ],
+      "alternate_entry_actions": [
+        "obra_escrita:livro",
+        "criador:autoria",
+        "personagem",
+        "parte_obra:passagem"
+      ],
+      "explicit_context_entry_kinds": [
+        "creator_with_explicit_role",
+        "work"
+      ]
+    },
+    {
+      "id": "filmes",
+      "label": "Filmes e séries",
+      "primary_recipe_id": "audiovisual",
+      "recipe_ids": [
+        "audiovisual",
+        "criador",
+        "parte_obra",
+        "personagem"
+      ],
+      "alternate_entry_actions": [
+        "audiovisual",
+        "criador:audiovisual",
+        "parte_obra:cena",
+        "personagem"
+      ],
+      "explicit_context_entry_kinds": [
+        "creator_with_explicit_role",
+        "work"
+      ]
+    },
+    {
+      "id": "jogos",
+      "label": "Jogos",
+      "primary_recipe_id": "jogo",
+      "recipe_ids": [
+        "jogo",
+        "situacao_jogo",
+        "elemento_jogo",
+        "personagem"
+      ],
+      "alternate_entry_actions": [
+        "jogo",
+        "situacao_jogo",
+        "elemento_jogo",
+        "personagem"
+      ],
+      "explicit_context_entry_kinds": [
+        "game"
+      ]
+    },
+    {
+      "id": "ideias",
+      "label": "Ideias, filosofia e tradições",
+      "primary_recipe_id": "ideia",
+      "recipe_ids": [
+        "ideia",
+        "obra_escrita",
+        "criador",
+        "tradicao",
+        "parte_obra"
+      ],
+      "alternate_entry_actions": [
+        "ideia",
+        "obra_escrita:texto",
+        "criador:autoria",
+        "tradicao"
+      ],
+      "explicit_context_entry_kinds": [
+        "work",
+        "creator_with_explicit_role",
+        "practice"
+      ]
+    },
+    {
+      "id": "atividades",
+      "label": "Atividades e trabalho",
+      "primary_recipe_id": "atividade",
+      "recipe_ids": [
+        "atividade",
+        "ferramenta",
+        "projeto"
+      ],
+      "alternate_entry_actions": [
+        "atividade",
+        "ferramenta",
+        "projeto"
+      ],
+      "explicit_context_entry_kinds": [
+        "project",
+        "activity"
+      ]
+    },
+    {
+      "id": "lugares",
+      "label": "Lugares",
+      "primary_recipe_id": "lugar",
+      "recipe_ids": [
+        "lugar",
+        "trajeto"
+      ],
+      "alternate_entry_actions": [
+        "lugar",
+        "lugar:estabelecimento",
+        "trajeto"
+      ],
+      "explicit_context_entry_kinds": []
+    },
+    {
+      "id": "pessoas",
+      "label": "Pessoas e experiências",
+      "primary_recipe_id": "pessoa",
+      "recipe_ids": [
+        "pessoa",
+        "experiencia"
+      ],
+      "alternate_entry_actions": [
+        "pessoa",
+        "experiencia"
+      ],
+      "explicit_context_entry_kinds": [
+        "person",
+        "experience"
+      ]
+    },
+    {
+      "id": "estudos",
+      "label": "O que já estudei",
+      "primary_recipe_id": "assunto",
+      "recipe_ids": [
+        "assunto",
+        "procedimento",
+        "material"
+      ],
+      "alternate_entry_actions": [
+        "assunto",
+        "procedimento",
+        "material"
+      ],
+      "explicit_context_entry_kinds": [
+        "study_material"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "comida",
+      "label": "Comida e ingrediente",
+      "theme_ids": [
+        "cozinha"
+      ],
+      "entry_prompt": "Que comidas ou ingredientes você quer guardar?",
+      "identity": {
+        "field_id": "comida.identity",
+        "prompt": "Nome ou descrição da comida",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "detalhe",
+        "label": "Seu relato",
+        "prompt": "O que você gosta ou reconhece em {name}?",
+        "type": "short_text",
+        "required": false,
+        "variant_prompts": {
+          "ingrediente": "O que você gosta ou reconhece em {name}?"
+        },
+        "id": "comida.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "culinarias",
+          "label": "Culinárias e modos de cozinhar",
+          "prompt": "A que culinária ou jeito de cozinhar você associa esta comida?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "culinary_association",
+          "allows_many": true,
+          "allowed_literal_kinds": [
+            "culinary_context"
+          ],
+          "empty_meaning": "not_informed",
+          "id": "comida.facet.culinarias",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        },
+        {
+          "key": "adaptacao",
+          "label": "Adaptação ou receita pessoal",
+          "prompt": "Quer identificar algum jeito pessoal ou mistura de tradições?",
+          "type": "short_text",
+          "required": false,
+          "id": "comida.facet.adaptacao",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "preparo",
+          "label": "Ingredientes e preparo",
+          "fields": [
+            {
+              "key": "componentes",
+              "label": "Ingredientes ou pratos relacionados",
+              "prompt": "Quais ingredientes entram aqui?",
+              "type": "relation_list",
+              "required": false,
+              "relation_kind": "food_component",
+              "variant_prompts": {
+                "ingrediente": "Em quais pratos você usa esse ingrediente?"
+              },
+              "variant_relation_kinds": {
+                "ingrediente": "ingredient_used_in"
+              },
+              "id": "comida.action.preparo.componentes",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "uso",
+              "label": "Parte do preparo",
+              "prompt": "O que acontece com esses ingredientes no preparo?",
+              "type": "short_text",
+              "required": false,
+              "variant_prompts": {
+                "ingrediente": "Para que ele serve ou como muda nesse preparo?"
+              },
+              "id": "comida.action.preparo.uso",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "comida.action.preparo",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "ocasiao",
+          "label": "Uma ocasião",
+          "fields": [
+            {
+              "key": "contexto",
+              "label": "Ocasião",
+              "prompt": "Que ocasião com essa comida você quer guardar?",
+              "type": "short_text",
+              "required": false,
+              "id": "comida.action.ocasiao.contexto",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "comida.action.ocasiao",
+          "display": "only_after_local_action"
+        }
+      ],
+      "variants": {
+        "prato": {
+          "label": "Prato ou comida",
+          "identity_prompt": "Prato ou comida",
+          "default_for_theme": "cozinha"
+        },
+        "ingrediente": {
+          "label": "Ingrediente ou alimento",
+          "identity_prompt": "Ingrediente ou alimento"
+        }
+      },
+      "recognition_cues": [
+        {
+          "label": "Sabor ou textura",
+          "hint": "Um traço que distingue essa comida.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Ingrediente ou preparo",
+          "hint": "Pode contar uma parte do preparo no mesmo relato.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma ocasião",
+          "hint": "Um contexto cotidiano já serve; não precisa ser íntimo.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "comida.facet.culinarias",
+          "comida.facet.adaptacao"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "preparo",
+      "label": "Receita ou modo de preparar",
+      "theme_ids": [
+        "cozinha"
+      ],
+      "entry_prompt": "Que receitas ou modos de preparar você quer guardar?",
+      "identity": {
+        "field_id": "preparo.identity",
+        "prompt": "Nome ou descrição do preparo",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "passos",
+        "label": "Parte do preparo",
+        "prompt": "Que parte desse preparo você consegue contar?",
+        "type": "long_text",
+        "required": false,
+        "id": "preparo.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "prato",
+          "label": "Prato ou comida",
+          "prompt": "Esse preparo é de qual comida?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "prepares_food",
+          "id": "preparo.facet.prato",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "utensilios",
+          "label": "Utensílios",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Utensílios e usos",
+              "prompt": "Quais utensílios entram no preparo e para quê?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "nome",
+                  "label": "Utensílio",
+                  "required": false
+                },
+                {
+                  "key": "uso",
+                  "label": "Uso neste preparo",
+                  "required": false
+                }
+              ],
+              "id": "preparo.action.utensilios.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "preparo.action.utensilios",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "ordem_ponto",
+          "label": "Ordem e ponto",
+          "fields": [
+            {
+              "key": "ordem",
+              "label": "Dependência entre etapas",
+              "prompt": "O que precisa acontecer antes de quê?",
+              "type": "short_text",
+              "required": false,
+              "id": "preparo.action.ordem_ponto.ordem",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "ponto",
+              "label": "Ponto do preparo",
+              "prompt": "Como você percebe que chegou ao ponto?",
+              "type": "short_text",
+              "required": false,
+              "id": "preparo.action.ordem_ponto.ponto",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "preparo.action.ordem_ponto",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "origem_variacao",
+          "label": "Origem ou variação",
+          "fields": [
+            {
+              "key": "origem",
+              "label": "Como aprendeu",
+              "prompt": "Onde ou com quem aprendeu ou encontrou esse preparo?",
+              "type": "short_text",
+              "required": false,
+              "id": "preparo.action.origem_variacao.origem",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "variacao",
+              "label": "Outro jeito",
+              "prompt": "O que muda entre os jeitos de fazer que você conhece?",
+              "type": "short_text",
+              "required": false,
+              "id": "preparo.action.origem_variacao.variacao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "preparo.action.origem_variacao",
+          "display": "only_after_local_action"
+        }
+      ],
+      "recognition_cues": [
+        {
+          "label": "Uma etapa",
+          "hint": "Conte a parte que vem à lembrança.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Ponto do preparo",
+          "hint": "Um sinal observado pode ser suficiente.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Seu jeito de fazer",
+          "hint": "Uma variação pode ficar no mesmo relato.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "preparo.facet.prato"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "musica",
+      "label": "Música",
+      "theme_ids": [
+        "musica"
+      ],
+      "entry_prompt": "Quais músicas você quer guardar?",
+      "identity": {
+        "field_id": "musica.identity",
+        "prompt": "Título ou descrição da música",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "parte",
+        "label": "Seu relato",
+        "prompt": "O que chama sua atenção em {name}?",
+        "type": "short_text",
+        "required": false,
+        "id": "musica.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "creditos",
+          "label": "Quem canta, toca ou compõe",
+          "prompt": "Quem está ligado a essa música, e de que forma?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "music_credit",
+          "role_labels": {
+            "performer": "Canta ou toca",
+            "composer": "Compõe",
+            "lyricist": "Escreve a letra",
+            "arranger": "Faz o arranjo",
+            "unspecified": "Ligação não informada"
+          },
+          "role_default": "unspecified",
+          "allows_many": true,
+          "id": "musica.facet.creditos",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        },
+        {
+          "key": "versao",
+          "label": "Versão ou gravação",
+          "prompt": "Qual versão ou gravação, se quiser indicar?",
+          "type": "short_text",
+          "required": false,
+          "id": "musica.facet.versao",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        },
+        {
+          "key": "conjuntos",
+          "label": "Álbum ou seleção",
+          "prompt": "Esta música faz parte de qual álbum ou seleção?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "in_music_collection",
+          "id": "musica.facet.conjuntos",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "letra",
+          "label": "Letra e vozes",
+          "fields": [
+            {
+              "key": "ideia",
+              "label": "Passagem ou ideia da letra",
+              "prompt": "Que passagem ou ideia você lembra, com suas palavras?",
+              "type": "short_text",
+              "required": false,
+              "id": "musica.action.letra.ideia",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "vozes",
+              "label": "Vozes da letra",
+              "prompt": "Quem diz ou faz o quê nessa parte?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "nome",
+                  "label": "Voz ou personagem",
+                  "required": false
+                },
+                {
+                  "key": "acao",
+                  "label": "O que diz ou faz",
+                  "required": false
+                }
+              ],
+              "id": "musica.action.letra.vozes",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "musica.action.letra",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "escuta",
+          "label": "Uma escuta",
+          "fields": [
+            {
+              "key": "contexto",
+              "label": "Situação de escuta",
+              "prompt": "Em que situação você ouviu ou costuma ouvir essa música?",
+              "type": "short_text",
+              "required": false,
+              "id": "musica.action.escuta.contexto",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "musica.action.escuta",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "versoes",
+          "label": "Comparar versões",
+          "fields": [
+            {
+              "key": "comparacao",
+              "label": "Versões e diferença",
+              "prompt": "Quais versões você compara e que diferença percebe?",
+              "type": "short_text",
+              "required": false,
+              "id": "musica.action.versoes.comparacao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "musica.action.versoes",
+          "display": "only_after_local_action"
+        }
+      ],
+      "recognition_cues": [
+        {
+          "label": "Som ou instrumento",
+          "hint": "Um som que faz você reconhecer a música.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Letra ou voz",
+          "hint": "Uma paráfrase da ideia, da voz ou da personagem.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Situação de escuta",
+          "hint": "A escuta e as companhias podem ficar no mesmo relato.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "musica.facet.creditos",
+          "musica.facet.versao"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "criador",
+      "label": "Artista, grupo ou autor",
+      "theme_ids": [
+        "musica",
+        "livros",
+        "filmes",
+        "ideias"
+      ],
+      "entry_prompt": "Quais artistas ou autores você quer guardar?",
+      "identity": {
+        "field_id": "criador.identity",
+        "prompt": "Nome, grupo ou descrição",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "traco",
+        "label": "Algo reconhecível no trabalho",
+        "prompt": "Que trabalho ou detalhe de {name} você reconhece?",
+        "type": "short_text",
+        "required": false,
+        "variant_prompts": {
+          "musical": "Que som ou jeito de cantar, tocar ou compor você reconhece?",
+          "autoria": "Que ideia, personagem ou passagem você associa ao trabalho de {name}?",
+          "audiovisual": "Que cena ou detalhe de atuação ou criação você reconhece?"
+        },
+        "id": "criador.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "trabalhos",
+          "label": "Trabalhos e participação",
+          "prompt": "Quais trabalhos você associa a esta pessoa ou grupo?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "creator_credit_inverse",
+          "role_per_target": true,
+          "role_default": "unspecified",
+          "allows_many": true,
+          "id": "criador.facet.trabalhos",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "trabalhos",
+          "label": "Adicionar trabalhos",
+          "fields": [],
+          "bind_facet": "criador.facet.trabalhos",
+          "creates_related_reference_only_on_explicit_add": true,
+          "id": "criador.action.trabalhos",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "contato",
+          "label": "Como conheci o trabalho",
+          "fields": [
+            {
+              "key": "origem",
+              "label": "Origem do contato",
+              "prompt": "Como você conheceu esse trabalho?",
+              "type": "short_text",
+              "required": false,
+              "id": "criador.action.contato.origem",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "criador.action.contato",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "registro",
+          "label": "Uma apresentação ou passagem",
+          "fields": [
+            {
+              "key": "fonte",
+              "label": "Trabalho ou apresentação",
+              "prompt": "Qual trabalho, apresentação ou fala?",
+              "type": "short_text",
+              "required": false,
+              "id": "criador.action.registro.fonte",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "detalhe",
+              "label": "Parte reconhecida",
+              "prompt": "Que parte você quer guardar?",
+              "type": "short_text",
+              "required": false,
+              "id": "criador.action.registro.detalhe",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "criador.action.registro",
+          "display": "only_after_local_action"
+        }
+      ],
+      "roles_are_per_work_not_global": true,
+      "variants": {
+        "musical": {
+          "label": "Artista ou banda"
+        },
+        "autoria": {
+          "label": "Autor"
+        },
+        "audiovisual": {
+          "label": "Ator, diretor ou outro artista"
+        }
+      },
+      "context_ui": {
+        "musica": {
+          "label": "Artista ou banda",
+          "entry_prompt": "Quais artistas ou bandas você quer guardar?",
+          "identity_prompt": "Nome do artista ou banda",
+          "works_label": "Músicas e álbuns"
+        },
+        "livros": {
+          "label": "Autor",
+          "entry_prompt": "Quais autores você quer guardar?",
+          "identity_prompt": "Nome do autor",
+          "works_label": "Obras"
+        },
+        "filmes": {
+          "label": "Ator, diretor ou outro artista",
+          "entry_prompt": "Quais artistas de filmes ou séries você quer guardar?",
+          "identity_prompt": "Nome do artista",
+          "works_label": "Filmes e séries"
+        },
+        "ideias": {
+          "label": "Autor ou pessoa cujas ideias conheço",
+          "entry_prompt": "Quais autores ou pessoas cujas ideias conhece você quer guardar?",
+          "identity_prompt": "Nome ou descrição da pessoa",
+          "works_label": "Obras e falas"
+        }
+      },
+      "recognition_cues": [
+        {
+          "label": "Um trabalho",
+          "hint": "Uma música, obra, fala ou cena ligada à pessoa.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Jeito de criar",
+          "hint": "Um detalhe de som, escrita, atuação ou criação.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Primeiro contato",
+          "hint": "Se for útil, pode juntar a origem do contato ao relato.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "criador.facet.trabalhos"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "selecao_musical",
+      "label": "Álbum, playlist ou seleção",
+      "theme_ids": [
+        "musica"
+      ],
+      "entry_prompt": "Que álbuns ou seleções de músicas você quer guardar?",
+      "identity": {
+        "field_id": "selecao_musical.identity",
+        "prompt": "Nome ou descrição da seleção",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "detalhe",
+        "label": "Detalhe ou uso",
+        "prompt": "Em que situação você ouve esta seleção?",
+        "type": "short_text",
+        "required": false,
+        "variant_prompts": {
+          "album": "Que música ou detalhe desta gravação você reconhece?"
+        },
+        "id": "selecao_musical.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "creditos",
+          "label": "Artistas da gravação",
+          "prompt": "Quais artistas você associa à gravação?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "music_collection_credit",
+          "id": "selecao_musical.facet.creditos",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        },
+        {
+          "key": "musicas",
+          "label": "Músicas",
+          "prompt": "Quais músicas fazem parte dela?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "contains_music",
+          "ordered": true,
+          "id": "selecao_musical.facet.musicas",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "faixas",
+          "label": "Adicionar músicas",
+          "fields": [],
+          "bind_facet": "selecao_musical.facet.musicas",
+          "creates_related_reference_only_on_explicit_add": true,
+          "id": "selecao_musical.action.faixas",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "organizacao",
+          "label": "Escolha e organização",
+          "fields": [
+            {
+              "key": "criterio",
+              "label": "Escolha das músicas",
+              "prompt": "O que orienta a escolha das músicas?",
+              "type": "short_text",
+              "required": false,
+              "id": "selecao_musical.action.organizacao.criterio",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "ordem",
+              "label": "Ordem ou busca",
+              "prompt": "Como elas são ordenadas, agrupadas ou encontradas?",
+              "type": "short_text",
+              "required": false,
+              "id": "selecao_musical.action.organizacao.ordem",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "selecao_musical.action.organizacao",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "comparacao",
+          "label": "Comparar partes",
+          "fields": [
+            {
+              "key": "diferenca",
+              "label": "Músicas e diferenças",
+              "prompt": "Quais músicas você compara e o que percebe entre elas?",
+              "type": "short_text",
+              "required": false,
+              "id": "selecao_musical.action.comparacao.diferenca",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "selecao_musical.action.comparacao",
+          "display": "only_after_local_action"
+        }
+      ],
+      "type_is_explicit": true,
+      "variants": {
+        "album": {
+          "label": "Álbum ou gravação"
+        },
+        "playlist": {
+          "label": "Playlist"
+        },
+        "selecao": {
+          "label": "Seleção pessoal"
+        }
+      },
+      "recognition_cues": [
+        {
+          "label": "Uma música",
+          "hint": "Um título ou descrição de faixa.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Jeito de escolher",
+          "hint": "O que reúne essas músicas.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Quando escuto",
+          "hint": "Um uso cotidiano ou uma ocasião.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "selecao_musical.facet.creditos",
+          "selecao_musical.facet.musicas"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "obra_escrita",
+      "label": "Livro, história ou texto",
+      "theme_ids": [
+        "livros",
+        "ideias"
+      ],
+      "entry_prompt": "Quais livros, histórias ou textos você quer guardar?",
+      "identity": {
+        "field_id": "obra_escrita.identity",
+        "prompt": "Título ou descrição da obra",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "lembranca",
+        "label": "Parte reconhecida",
+        "prompt": "Que acontecimento, personagem ou ideia dessa obra você lembra?",
+        "type": "short_text",
+        "required": false,
+        "variant_prompts": {
+          "texto": "Que ideia ou exemplo desse texto você lembra?"
+        },
+        "id": "obra_escrita.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "autoria",
+          "label": "Autoria",
+          "prompt": "Quem escreveu ou participou da criação?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "written_work_credit",
+          "allows_many": true,
+          "role_labels": {
+            "author": "Autoria",
+            "coauthor": "Coautoria",
+            "translator": "Tradução",
+            "editor": "Edição",
+            "unspecified": "Ligação não informada"
+          },
+          "role_default": "unspecified",
+          "id": "obra_escrita.facet.autoria",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "personagens",
+          "label": "Adicionar personagens",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Personagens e ações",
+              "prompt": "Quais personagens e o que você lembra delas?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "nome",
+                  "label": "Personagem",
+                  "required": false
+                },
+                {
+                  "key": "acao",
+                  "label": "Ação ou detalhe",
+                  "required": false
+                }
+              ],
+              "child_recipe": "personagem",
+              "link_kind": "appears_in_work",
+              "link_requires_declared_parent": true,
+              "id": "obra_escrita.action.personagens.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "obra_escrita.action.personagens",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "passagens",
+          "label": "Adicionar passagens",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Passagens",
+              "prompt": "Que passagem ou acontecimento você quer guardar?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "nome",
+                  "label": "Nome ou descrição da passagem",
+                  "required": false
+                },
+                {
+                  "key": "acontecimento",
+                  "label": "O que é dito ou acontece",
+                  "required": false
+                }
+              ],
+              "child_recipe": "parte_obra",
+              "link_kind": "part_of_work",
+              "link_requires_declared_parent": true,
+              "id": "obra_escrita.action.passagens.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "obra_escrita.action.passagens",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "anotacoes",
+          "label": "Palavras e perguntas",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Anotações da obra",
+              "prompt": "Que palavra, ideia ou pergunta você quer anotar?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "elemento",
+                  "label": "Palavra, ideia ou pergunta",
+                  "required": false
+                },
+                {
+                  "key": "nota",
+                  "label": "Sentido ou observação",
+                  "required": false
+                }
+              ],
+              "id": "obra_escrita.action.anotacoes.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "obra_escrita.action.anotacoes",
+          "display": "only_after_local_action"
+        }
+      ],
+      "world_context": "work_content_as_reported",
+      "variants": {
+        "livro": {
+          "label": "Livro"
+        },
+        "historia": {
+          "label": "História"
+        },
+        "texto": {
+          "label": "Texto de ideias ou tradições"
+        }
+      },
+      "recognition_cues": [
+        {
+          "label": "Personagem ou ação",
+          "hint": "Quem aparece e o que faz podem ficar juntos.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Passagem ou ideia",
+          "hint": "Uma parte reconhecida nas suas palavras.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Jeito de contar",
+          "hint": "Uma voz, organização ou modo de narrar que você reconhece.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "obra_escrita.facet.autoria"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "personagem",
+      "label": "Personagem",
+      "theme_ids": [
+        "livros",
+        "filmes",
+        "jogos"
+      ],
+      "entry_prompt": "Que personagens você quer guardar?",
+      "identity": {
+        "field_id": "personagem.identity",
+        "prompt": "Nome ou descrição da personagem",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "acao",
+        "label": "Ação ou escolha",
+        "prompt": "Que ação ou escolha de {name} você lembra?",
+        "type": "short_text",
+        "required": false,
+        "id": "personagem.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "obras",
+          "label": "Obras em que aparece",
+          "prompt": "Em quais obras ou jogos ela aparece?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "appears_in_work",
+          "allows_many": true,
+          "id": "personagem.facet.obras",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        },
+        {
+          "key": "interpretes",
+          "label": "Quem interpreta",
+          "prompt": "Quem interpreta essa personagem, se quiser indicar?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "portrayed_by",
+          "role_default": "performer",
+          "id": "personagem.facet.interpretes",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "cena",
+          "label": "Ligar a uma cena",
+          "fields": [
+            {
+              "key": "situacao",
+              "label": "Cena ou situação",
+              "prompt": "Em que cena ou situação acontece essa ação?",
+              "type": "short_text",
+              "required": false,
+              "id": "personagem.action.cena.situacao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "personagem.action.cena",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "relacoes",
+          "label": "Outras personagens",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Relações na obra",
+              "prompt": "Quem se relaciona com esta personagem, e como?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "outra",
+                  "label": "Outra personagem",
+                  "required": false
+                },
+                {
+                  "key": "relacao",
+                  "label": "Ligação ou acontecimento",
+                  "required": false
+                }
+              ],
+              "scope": "declared_work_context",
+              "id": "personagem.action.relacoes.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "personagem.action.relacoes",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "mudanca_fala",
+          "label": "Fala ou mudança",
+          "fields": [
+            {
+              "key": "detalhe",
+              "label": "Fala ou mudança",
+              "prompt": "Que fala ou mudança da personagem você quer guardar, com suas palavras?",
+              "type": "short_text",
+              "required": false,
+              "id": "personagem.action.mudanca_fala.detalhe",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "personagem.action.mudanca_fala",
+          "display": "only_after_local_action"
+        }
+      ],
+      "world_context": "character_in_work",
+      "work_link_required": false,
+      "recognition_cues": [
+        {
+          "label": "Uma ação",
+          "hint": "Uma escolha ou acontecimento da personagem.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma relação",
+          "hint": "Quem se liga a ela e o que acontece.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Fala ou mudança",
+          "hint": "A situação pode ser contada no mesmo relato.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "personagem.facet.obras",
+          "personagem.facet.interpretes"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "parte_obra",
+      "label": "Passagem, cena ou episódio",
+      "theme_ids": [
+        "livros",
+        "filmes",
+        "ideias"
+      ],
+      "entry_prompt": "Que passagens ou cenas você quer guardar?",
+      "identity": {
+        "field_id": "parte_obra.identity",
+        "prompt": "Nome ou descrição da parte",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "acontecimento",
+        "label": "O que acontece",
+        "prompt": "O que é dito ou acontece nessa parte?",
+        "type": "short_text",
+        "required": false,
+        "variant_prompts": {
+          "cena": "O que acontece nessa cena?",
+          "episodio": "O que acontece nesse episódio?",
+          "passagem": "O que é dito ou acontece nessa passagem?"
+        },
+        "id": "parte_obra.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "obras",
+          "label": "Obra de origem",
+          "prompt": "De qual obra vem esta parte?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "part_of_work",
+          "allows_many": true,
+          "id": "parte_obra.facet.obras",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        },
+        {
+          "key": "localizacao",
+          "label": "Localização na obra",
+          "prompt": "Que capítulo, trecho, episódio ou posição você quer indicar?",
+          "type": "short_text",
+          "required": false,
+          "id": "parte_obra.facet.localizacao",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "participantes",
+          "label": "Quem participa",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Participantes e ações",
+              "prompt": "Quem faz ou diz o quê nessa parte?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "nome",
+                  "label": "Pessoa, voz ou personagem",
+                  "required": false
+                },
+                {
+                  "key": "papel",
+                  "label": "O que faz ou diz",
+                  "required": false
+                }
+              ],
+              "scope": "declared_work_context",
+              "id": "parte_obra.action.participantes.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "parte_obra.action.participantes",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "sequencia",
+          "label": "Antes e depois",
+          "fields": [
+            {
+              "key": "contexto",
+              "label": "Contexto da parte",
+              "prompt": "O que acontece antes ou depois?",
+              "type": "short_text",
+              "required": false,
+              "id": "parte_obra.action.sequencia.contexto",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "parte_obra.action.sequencia",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "leitura",
+          "label": "Minha leitura",
+          "fields": [
+            {
+              "key": "interpretacao",
+              "label": "Interpretação declarada",
+              "prompt": "Como você entende essa parte?",
+              "type": "short_text",
+              "required": false,
+              "id": "parte_obra.action.leitura.interpretacao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false,
+              "statement_kind": "personal_interpretation"
+            }
+          ],
+          "id": "parte_obra.action.leitura",
+          "display": "only_after_local_action"
+        }
+      ],
+      "world_context": "work_content_as_reported",
+      "work_link_required": false,
+      "variants": {
+        "passagem": {
+          "label": "Passagem"
+        },
+        "cena": {
+          "label": "Cena"
+        },
+        "episodio": {
+          "label": "Episódio"
+        }
+      },
+      "recognition_cues": [
+        {
+          "label": "O que acontece",
+          "hint": "Uma ação, passagem ou ideia dessa parte.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Quem participa",
+          "hint": "Diga quem faz ou diz o quê, se quiser.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Como entendo",
+          "hint": "Sua leitura permanece identificada como interpretação.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "parte_obra.facet.obras",
+          "parte_obra.facet.localizacao"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "audiovisual",
+      "label": "Filme, série ou outra obra",
+      "theme_ids": [
+        "filmes"
+      ],
+      "entry_prompt": "Quais filmes ou séries você quer guardar?",
+      "identity": {
+        "field_id": "audiovisual.identity",
+        "prompt": "Título ou descrição da obra",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "lembranca",
+        "label": "Cena ou detalhe",
+        "prompt": "Que cena, personagem, som ou imagem você lembra de {name}?",
+        "type": "short_text",
+        "required": false,
+        "id": "audiovisual.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "creditos",
+          "label": "Criação e participação",
+          "prompt": "Quem participou da obra e em qual função?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "audiovisual_credit",
+          "role_per_target": true,
+          "role_default": "unspecified",
+          "id": "audiovisual.facet.creditos",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "partes",
+          "label": "Adicionar cenas ou episódios",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Cenas ou episódios",
+              "prompt": "Que parte da obra você quer guardar?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "nome",
+                  "label": "Cena ou episódio",
+                  "required": false
+                },
+                {
+                  "key": "acontecimento",
+                  "label": "O que acontece",
+                  "required": false
+                }
+              ],
+              "child_recipe": "parte_obra",
+              "link_kind": "part_of_work",
+              "link_requires_declared_parent": true,
+              "id": "audiovisual.action.partes.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "audiovisual.action.partes",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "personagens",
+          "label": "Adicionar personagens",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Personagens",
+              "prompt": "Quais personagens e o que você lembra delas?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "nome",
+                  "label": "Personagem",
+                  "required": false
+                },
+                {
+                  "key": "acao",
+                  "label": "Ação ou detalhe",
+                  "required": false
+                }
+              ],
+              "child_recipe": "personagem",
+              "link_kind": "appears_in_work",
+              "link_requires_declared_parent": true,
+              "id": "audiovisual.action.personagens.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "audiovisual.action.personagens",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "assistir",
+          "label": "Situação de contato",
+          "fields": [
+            {
+              "key": "contexto",
+              "label": "Como assistiu ou conheceu",
+              "prompt": "Em que situação você assistiu ou conheceu essa obra?",
+              "type": "short_text",
+              "required": false,
+              "id": "audiovisual.action.assistir.contexto",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "audiovisual.action.assistir",
+          "display": "only_after_local_action"
+        }
+      ],
+      "world_context": "work_content_as_reported",
+      "variants": {
+        "filme": {
+          "label": "Filme"
+        },
+        "serie": {
+          "label": "Série"
+        },
+        "outra": {
+          "label": "Outra obra audiovisual"
+        }
+      },
+      "recognition_cues": [
+        {
+          "label": "Cena ou personagem",
+          "hint": "Uma ação ou pessoa da história que você reconhece.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Som ou imagem",
+          "hint": "Um detalhe concreto da obra.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Como conheci",
+          "hint": "Uma situação de assistir ou encontrar a obra.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "audiovisual.facet.creditos"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "jogo",
+      "label": "Jogo ou brincadeira",
+      "theme_ids": [
+        "jogos"
+      ],
+      "entry_prompt": "Quais jogos ou brincadeiras você quer guardar?",
+      "identity": {
+        "field_id": "jogo.identity",
+        "prompt": "Nome ou descrição do jogo",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "situacao",
+        "label": "Uma jogada ou situação",
+        "prompt": "Que jogada ou situação desse jogo você consegue contar?",
+        "type": "short_text",
+        "required": false,
+        "id": "jogo.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "versao",
+          "label": "Versão ou jeito de jogar",
+          "prompt": "Qual versão ou jeito de jogar, se quiser indicar?",
+          "type": "short_text",
+          "required": false,
+          "id": "jogo.facet.versao",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "regras",
+          "label": "Objetivo e regra",
+          "fields": [
+            {
+              "key": "objetivo",
+              "label": "Objetivo do jogo",
+              "prompt": "O que se tenta fazer ou alcançar?",
+              "type": "short_text",
+              "required": false,
+              "id": "jogo.action.regras.objetivo",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "regra",
+              "label": "Regra em contexto",
+              "prompt": "Que regra vale em qual situação?",
+              "type": "short_text",
+              "required": false,
+              "id": "jogo.action.regras.regra",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "jogo.action.regras",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "elementos",
+          "label": "Personagens, peças e recursos",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Elementos e funções",
+              "prompt": "Quais elementos entram no jogo e o que permitem fazer?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "nome",
+                  "label": "Elemento",
+                  "required": false
+                },
+                {
+                  "key": "funcao",
+                  "label": "Função ou ação",
+                  "required": false
+                }
+              ],
+              "child_recipe": "elemento_jogo",
+              "link_kind": "in_game",
+              "link_requires_declared_parent": true,
+              "id": "jogo.action.elementos.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "jogo.action.elementos",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "situacoes",
+          "label": "Adicionar situações",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Situações de jogo",
+              "prompt": "Que situação ou partida você quer guardar?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "nome",
+                  "label": "Situação",
+                  "required": false
+                },
+                {
+                  "key": "acontecimento",
+                  "label": "Ação e resultado",
+                  "required": false
+                }
+              ],
+              "child_recipe": "situacao_jogo",
+              "link_kind": "in_game",
+              "link_requires_declared_parent": true,
+              "id": "jogo.action.situacoes.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "jogo.action.situacoes",
+          "display": "only_after_local_action"
+        }
+      ],
+      "world_context": "game_as_reported",
+      "recognition_cues": [
+        {
+          "label": "Uma jogada",
+          "hint": "Ação e resultado podem ser contados juntos.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Regra em contexto",
+          "hint": "A condição faz parte da regra lembrada.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Peça ou recurso",
+          "hint": "Um elemento e o que ele permite fazer.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "jogo.facet.versao"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "situacao_jogo",
+      "label": "Situação, partida ou estratégia",
+      "theme_ids": [
+        "jogos"
+      ],
+      "entry_prompt": "Quais situações de jogo você quer guardar?",
+      "identity": {
+        "field_id": "situacao_jogo.identity",
+        "prompt": "Nome ou descrição da situação",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "acao_resultado",
+        "label": "Ação e resultado",
+        "prompt": "Nessa situação, que ação foi possível e o que aconteceu depois?",
+        "type": "short_text",
+        "required": false,
+        "id": "situacao_jogo.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "jogo",
+          "label": "Jogo",
+          "prompt": "De qual jogo é essa situação?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "in_game",
+          "id": "situacao_jogo.facet.jogo",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "condicoes",
+          "label": "Condições da jogada",
+          "fields": [
+            {
+              "key": "inicio",
+              "label": "Situação inicial",
+              "prompt": "Como a situação começa?",
+              "type": "short_text",
+              "required": false,
+              "id": "situacao_jogo.action.condicoes.inicio",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "condicao",
+              "label": "Condição da ação",
+              "prompt": "O que precisa acontecer para qual ação ser possível?",
+              "type": "short_text",
+              "required": false,
+              "id": "situacao_jogo.action.condicoes.condicao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "situacao_jogo.action.condicoes",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "alternativa",
+          "label": "Outra ação",
+          "fields": [
+            {
+              "key": "comparacao",
+              "label": "Alternativa e efeito",
+              "prompt": "Que outro jeito de agir você conhece e o que muda?",
+              "type": "short_text",
+              "required": false,
+              "id": "situacao_jogo.action.alternativa.comparacao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "situacao_jogo.action.alternativa",
+          "display": "only_after_local_action"
+        }
+      ],
+      "world_context": "game_as_reported",
+      "recognition_cues": [
+        {
+          "label": "Começo",
+          "hint": "O estado da partida nessa situação.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Ação e resultado",
+          "hint": "Quem agiu e o que aconteceu depois.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Outro caminho",
+          "hint": "Uma alternativa que você conhece.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "situacao_jogo.facet.jogo"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "elemento_jogo",
+      "label": "Peça, recurso ou elemento de jogo",
+      "theme_ids": [
+        "jogos"
+      ],
+      "entry_prompt": "Que elementos de jogos você quer guardar?",
+      "identity": {
+        "field_id": "elemento_jogo.identity",
+        "prompt": "Nome ou descrição do elemento",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "funcao",
+        "label": "Função ou ação",
+        "prompt": "O que {name} faz ou permite fazer?",
+        "type": "short_text",
+        "required": false,
+        "id": "elemento_jogo.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "jogo",
+          "label": "Jogo",
+          "prompt": "Em qual jogo isso aparece?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "in_game",
+          "id": "elemento_jogo.facet.jogo",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "uso",
+          "label": "Condição e escolha",
+          "fields": [
+            {
+              "key": "condicao",
+              "label": "Quando aparece ou funciona",
+              "prompt": "Quando pode ser usado ou encontrado?",
+              "type": "short_text",
+              "required": false,
+              "id": "elemento_jogo.action.uso.condicao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "escolha",
+              "label": "Motivo da escolha",
+              "prompt": "O que faz você escolher ou reconhecer esse elemento?",
+              "type": "short_text",
+              "required": false,
+              "id": "elemento_jogo.action.uso.escolha",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "elemento_jogo.action.uso",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "ligacoes",
+          "label": "Outros elementos",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Ligações no jogo",
+              "prompt": "Com quais elementos ele se liga e de que forma?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "outro",
+                  "label": "Outro elemento",
+                  "required": false
+                },
+                {
+                  "key": "ligacao",
+                  "label": "Ligação ou ação",
+                  "required": false
+                }
+              ],
+              "id": "elemento_jogo.action.ligacoes.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "elemento_jogo.action.ligacoes",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "historia",
+          "label": "Uma situação",
+          "fields": [
+            {
+              "key": "relato",
+              "label": "Situação envolvendo o elemento",
+              "prompt": "Que situação ou história envolve esse elemento?",
+              "type": "short_text",
+              "required": false,
+              "id": "elemento_jogo.action.historia.relato",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "elemento_jogo.action.historia",
+          "display": "only_after_local_action"
+        }
+      ],
+      "world_context": "game_as_reported",
+      "explicit_character_can_use_recipe": "personagem",
+      "recognition_cues": [
+        {
+          "label": "O que faz",
+          "hint": "A função ou ação do elemento.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Quando aparece",
+          "hint": "Uma condição de uso ou de encontro.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Com outro elemento",
+          "hint": "Uma ligação que aparece no jogo.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "elemento_jogo.facet.jogo"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "ideia",
+      "label": "Ideia, pergunta ou palavra",
+      "theme_ids": [
+        "ideias"
+      ],
+      "entry_prompt": "Quais ideias ou perguntas você quer guardar?",
+      "identity": {
+        "field_id": "ideia.identity",
+        "prompt": "Ideia, pergunta ou palavra",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "entendimento",
+        "label": "Seu entendimento",
+        "prompt": "O que você entende por {name}?",
+        "type": "short_text",
+        "required": false,
+        "id": "ideia.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "origens",
+          "label": "Onde encontrou",
+          "prompt": "Onde você encontrou essa ideia ou pergunta?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "idea_source",
+          "allows_many": true,
+          "allowed_literal_kinds": [
+            "work",
+            "person",
+            "conversation",
+            "other_source"
+          ],
+          "id": "ideia.facet.origens",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "exemplo",
+          "label": "Um exemplo",
+          "fields": [
+            {
+              "key": "relato",
+              "label": "Exemplo ou situação",
+              "prompt": "Que exemplo ou situação você associa a essa ideia?",
+              "type": "short_text",
+              "required": false,
+              "id": "ideia.action.exemplo.relato",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "ideia.action.exemplo",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "comparacao",
+          "label": "Comparar ideias",
+          "fields": [
+            {
+              "key": "outra",
+              "label": "Outra ideia",
+              "prompt": "Com qual ideia ou palavra?",
+              "type": "short_text",
+              "required": false,
+              "id": "ideia.action.comparacao.outra",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "relacao",
+              "label": "Semelhança ou diferença",
+              "prompt": "Que semelhança ou diferença você percebe?",
+              "type": "short_text",
+              "required": false,
+              "id": "ideia.action.comparacao.relacao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "ideia.action.comparacao",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "duvida",
+          "label": "Uma dúvida",
+          "fields": [
+            {
+              "key": "pergunta",
+              "label": "Dúvida",
+              "prompt": "Que parte você gostaria de esclarecer?",
+              "type": "short_text",
+              "required": false,
+              "id": "ideia.action.duvida.pergunta",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "ideia.action.duvida",
+          "display": "only_after_local_action"
+        }
+      ],
+      "recognition_cues": [
+        {
+          "label": "Uma explicação",
+          "hint": "Pode ser parcial e estar nas suas palavras.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Um exemplo",
+          "hint": "Uma situação concreta que ajuda a entender.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma dúvida",
+          "hint": "Uma parte ainda aberta pode ficar junto da explicação.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "ideia.facet.origens"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "tradicao",
+      "label": "Tradição, prática ou celebração",
+      "theme_ids": [
+        "ideias"
+      ],
+      "entry_prompt": "Quais práticas ou celebrações você quer guardar?",
+      "identity": {
+        "field_id": "tradicao.identity",
+        "prompt": "Nome ou descrição da prática",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "acontece",
+        "label": "O que acontece",
+        "prompt": "O que acontece nessa prática ou celebração?",
+        "type": "short_text",
+        "required": false,
+        "id": "tradicao.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [],
+      "local_actions": [
+        {
+          "key": "elementos",
+          "label": "Objetos, palavras e músicas",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Elementos e sentidos",
+              "prompt": "Que elementos aparecem e que uso ou sentido você associa a eles?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "nome",
+                  "label": "Elemento",
+                  "required": false
+                },
+                {
+                  "key": "sentido",
+                  "label": "Uso ou sentido declarado",
+                  "required": false
+                }
+              ],
+              "id": "tradicao.action.elementos.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "tradicao.action.elementos",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "contato",
+          "label": "Como conheci",
+          "fields": [
+            {
+              "key": "origem",
+              "label": "Contato com a prática",
+              "prompt": "Como você teve contato com essa prática?",
+              "type": "short_text",
+              "required": false,
+              "id": "tradicao.action.contato.origem",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "tradicao.action.contato",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "sentido",
+          "label": "O que quero guardar",
+          "fields": [
+            {
+              "key": "nota",
+              "label": "Significado declarado",
+              "prompt": "Que significado ou costume você quer guardar?",
+              "type": "short_text",
+              "required": false,
+              "id": "tradicao.action.sentido.nota",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "tradicao.action.sentido",
+          "display": "only_after_local_action"
+        }
+      ],
+      "never_infer_affiliation": true,
+      "recognition_cues": [
+        {
+          "label": "O que acontece",
+          "hint": "Um gesto, atividade ou sequência.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Objeto ou palavra",
+          "hint": "Um elemento e o sentido que você lhe atribui.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Como conheci",
+          "hint": "Contato não significa adesão ou crença.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "atividade",
+      "label": "Atividade ou rotina",
+      "theme_ids": [
+        "atividades"
+      ],
+      "entry_prompt": "Quais atividades você quer guardar?",
+      "identity": {
+        "field_id": "atividade.identity",
+        "prompt": "Nome ou descrição da atividade",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "etapas",
+        "label": "Como acontece",
+        "prompt": "Como costuma acontecer essa atividade?",
+        "type": "long_text",
+        "required": false,
+        "id": "atividade.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "objetivo",
+          "label": "Objetivo ou situação",
+          "prompt": "O que se procura fazer nessa atividade?",
+          "type": "short_text",
+          "required": false,
+          "id": "atividade.facet.objetivo",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "recursos",
+          "label": "Coisas consultadas ou usadas",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Recursos e usos",
+              "prompt": "Que coisas ou informações entram na atividade e para quê?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "nome",
+                  "label": "Coisa ou informação",
+                  "required": false
+                },
+                {
+                  "key": "uso",
+                  "label": "Uso na atividade",
+                  "required": false
+                }
+              ],
+              "id": "atividade.action.recursos.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "atividade.action.recursos",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "organizacao",
+          "label": "Dependências e conferência",
+          "fields": [
+            {
+              "key": "dependencia",
+              "label": "O que depende de quê",
+              "prompt": "O que precisa acontecer antes de quê?",
+              "type": "short_text",
+              "required": false,
+              "id": "atividade.action.organizacao.dependencia",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "conferencia",
+              "label": "Como confere",
+              "prompt": "O que você observa para conferir uma parte?",
+              "type": "short_text",
+              "required": false,
+              "id": "atividade.action.organizacao.conferencia",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "atividade.action.organizacao",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "participacao",
+          "label": "Participação das pessoas",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Quem faz o quê",
+              "prompt": "Como a atividade é dividida?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "quem",
+                  "label": "Função, apelido ou pessoa",
+                  "required": false
+                },
+                {
+                  "key": "parte",
+                  "label": "Parte realizada",
+                  "required": false
+                }
+              ],
+              "id": "atividade.action.participacao.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "atividade.action.participacao",
+          "display": "only_after_local_action"
+        }
+      ],
+      "recognition_cues": [
+        {
+          "label": "Uma etapa",
+          "hint": "O que costuma acontecer.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Algo usado",
+          "hint": "Um recurso ou informação com sua função.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Como confiro",
+          "hint": "Um sinal que você observa.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "atividade.facet.objetivo"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "ferramenta",
+      "label": "Ferramenta ou aplicativo",
+      "theme_ids": [
+        "atividades"
+      ],
+      "entry_prompt": "Quais ferramentas você quer guardar?",
+      "identity": {
+        "field_id": "ferramenta.identity",
+        "prompt": "Nome ou descrição da ferramenta",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "uso",
+        "label": "Uso conhecido",
+        "prompt": "O que você faz ou viu fazer com {name}?",
+        "type": "short_text",
+        "required": false,
+        "id": "ferramenta.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "tarefa",
+          "label": "Tarefa ou projeto",
+          "prompt": "Em qual tarefa ou projeto esse uso acontece?",
+          "type": "short_text",
+          "required": false,
+          "id": "ferramenta.facet.tarefa",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "acao",
+          "label": "Uma ação",
+          "fields": [
+            {
+              "key": "passos",
+              "label": "Como a ação acontece",
+              "prompt": "Como é feita uma ação que você conhece?",
+              "type": "short_text",
+              "required": false,
+              "id": "ferramenta.action.acao.passos",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "entrada_saida",
+              "label": "O que entra e o que sai",
+              "prompt": "Nessa mesma tarefa, o que se informa ou usa e o que se obtém?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "entrada",
+                  "label": "Entrada ou material",
+                  "required": false
+                },
+                {
+                  "key": "saida",
+                  "label": "Resultado",
+                  "required": false
+                }
+              ],
+              "id": "ferramenta.action.acao.entrada_saida",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "ferramenta.action.acao",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "organizar",
+          "label": "Encontrar e organizar",
+          "fields": [
+            {
+              "key": "como",
+              "label": "Organização na ferramenta",
+              "prompt": "Como você encontra ou organiza coisas nela?",
+              "type": "short_text",
+              "required": false,
+              "id": "ferramenta.action.organizar.como",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "ferramenta.action.organizar",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "comparar",
+          "label": "Outra ferramenta",
+          "fields": [
+            {
+              "key": "outra",
+              "label": "Outra ferramenta",
+              "prompt": "Qual outra ferramenta você usa ou reconhece para isso?",
+              "type": "short_text",
+              "required": false,
+              "id": "ferramenta.action.comparar.outra",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "diferenca",
+              "label": "Diferença no uso",
+              "prompt": "O que percebe de parecido ou diferente nesse uso?",
+              "type": "short_text",
+              "required": false,
+              "id": "ferramenta.action.comparar.diferenca",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "ferramenta.action.comparar",
+          "display": "only_after_local_action"
+        }
+      ],
+      "recognition_cues": [
+        {
+          "label": "Uma tarefa",
+          "hint": "O uso concreto da ferramenta.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma ação",
+          "hint": "Pode contar os passos que conhece.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "O que obtenho",
+          "hint": "O resultado da mesma tarefa descrita.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "ferramenta.facet.tarefa"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "projeto",
+      "label": "Projeto ou criação",
+      "theme_ids": [
+        "atividades"
+      ],
+      "entry_prompt": "Quais projetos ou criações você quer guardar?",
+      "identity": {
+        "field_id": "projeto.identity",
+        "prompt": "Nome ou descrição do projeto",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "resultado",
+        "label": "O que se produzia",
+        "prompt": "O que se procurava produzir?",
+        "type": "short_text",
+        "required": false,
+        "id": "projeto.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [],
+      "local_actions": [
+        {
+          "key": "partes",
+          "label": "Partes do projeto",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Partes e ligações",
+              "prompt": "Quais partes compõem o projeto e como se ligam?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "parte",
+                  "label": "Parte",
+                  "required": false
+                },
+                {
+                  "key": "ligacao",
+                  "label": "Ligação com outra parte",
+                  "required": false
+                }
+              ],
+              "id": "projeto.action.partes.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "projeto.action.partes",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "processo",
+          "label": "Sequência e escolha",
+          "fields": [
+            {
+              "key": "sequencia",
+              "label": "Ordem do trabalho",
+              "prompt": "O que foi feito antes e depois?",
+              "type": "short_text",
+              "required": false,
+              "id": "projeto.action.processo.sequencia",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "escolha",
+              "label": "Escolha e motivo",
+              "prompt": "Que escolha foi feita e o que foi levado em conta?",
+              "type": "short_text",
+              "required": false,
+              "id": "projeto.action.processo.escolha",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "projeto.action.processo",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "participacao",
+          "label": "Participação e aprendizagem",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Quem participou",
+              "prompt": "Quem participou e de que forma?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "quem",
+                  "label": "Função, apelido ou pessoa",
+                  "required": false
+                },
+                {
+                  "key": "acao",
+                  "label": "Participação",
+                  "required": false
+                }
+              ],
+              "id": "projeto.action.participacao.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "aprendizado",
+              "label": "Aprendizagem declarada",
+              "prompt": "O que você aprendeu ou passou a fazer nesse projeto?",
+              "type": "short_text",
+              "required": false,
+              "id": "projeto.action.participacao.aprendizado",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "projeto.action.participacao",
+          "display": "only_after_local_action"
+        }
+      ],
+      "recognition_cues": [
+        {
+          "label": "Resultado",
+          "hint": "O que se procurava produzir.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Parte do trabalho",
+          "hint": "Uma parte ou ligação entre partes.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma escolha",
+          "hint": "A escolha e seu motivo podem ficar juntos.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "lugar",
+      "label": "Lugar ou estabelecimento",
+      "theme_ids": [
+        "lugares"
+      ],
+      "entry_prompt": "Quais lugares você quer guardar?",
+      "identity": {
+        "field_id": "lugar.identity",
+        "prompt": "Nome ou descrição do lugar",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "detalhe",
+        "label": "Ponto ou característica",
+        "prompt": "Que ponto ou característica você reconhece nesse lugar?",
+        "type": "short_text",
+        "required": false,
+        "variant_prompts": {
+          "estabelecimento": "O que encontra ou reconhece nesse espaço?"
+        },
+        "id": "lugar.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "fonte",
+          "label": "Como conhece",
+          "prompt": "Como você conhece esse lugar?",
+          "type": "short_text",
+          "required": false,
+          "id": "lugar.facet.fonte",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "visita",
+          "label": "Uma visita ou ocasião",
+          "fields": [
+            {
+              "key": "relato",
+              "label": "Visita ou ocasião",
+              "prompt": "Que visita ou ocasião ligada a esse lugar você quer guardar?",
+              "type": "short_text",
+              "required": false,
+              "id": "lugar.action.visita.relato",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "lugar.action.visita",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "partes",
+          "label": "Pontos e organização",
+          "fields": [
+            {
+              "key": "relacao",
+              "label": "Relação entre partes",
+              "prompt": "Que partes você reconhece e onde uma fica em relação à outra?",
+              "type": "short_text",
+              "required": false,
+              "id": "lugar.action.partes.relacao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "lugar.action.partes",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "atividade",
+          "label": "Atividade no lugar",
+          "fields": [
+            {
+              "key": "uso",
+              "label": "Atividade associada",
+              "prompt": "Que atividade você associa a esse lugar?",
+              "type": "short_text",
+              "required": false,
+              "id": "lugar.action.atividade.uso",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "lugar.action.atividade",
+          "display": "only_after_local_action"
+        }
+      ],
+      "visit_inference": false,
+      "variants": {
+        "lugar": {
+          "label": "Lugar"
+        },
+        "estabelecimento": {
+          "label": "Estabelecimento ou espaço"
+        }
+      },
+      "recognition_cues": [
+        {
+          "label": "Um ponto",
+          "hint": "Uma característica ou marco reconhecível.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma atividade",
+          "hint": "Algo associado ao lugar.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Fonte ou ocasião",
+          "hint": "Distinguir conhecer por obra de ter visitado, quando informado.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "lugar.facet.fonte"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "trajeto",
+      "label": "Caminho ou trajeto",
+      "theme_ids": [
+        "lugares"
+      ],
+      "entry_prompt": "Quais caminhos você quer guardar?",
+      "identity": {
+        "field_id": "trajeto.identity",
+        "prompt": "Nome ou descrição do trajeto",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "pontos",
+        "label": "Pontos do caminho",
+        "prompt": "Quais pontos ajudam você a reconhecer esse caminho?",
+        "type": "ordered_name_list",
+        "required": false,
+        "id": "trajeto.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "uso",
+          "label": "Uso do trajeto",
+          "prompt": "A que atividade ou situação você associa esse caminho?",
+          "type": "short_text",
+          "required": false,
+          "id": "trajeto.facet.uso",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "ordem",
+          "label": "Ordem do percurso",
+          "fields": [
+            {
+              "key": "sequencia",
+              "label": "Sequência",
+              "prompt": "O que vem antes ou depois de quê?",
+              "type": "short_text",
+              "required": false,
+              "id": "trajeto.action.ordem.sequencia",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "trajeto.action.ordem",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "decisao",
+          "label": "Mudança de direção ou transporte",
+          "fields": [
+            {
+              "key": "ponto",
+              "label": "Decisão no caminho",
+              "prompt": "Que mudança de direção ou transporte você reconhece no caminho?",
+              "type": "short_text",
+              "required": false,
+              "id": "trajeto.action.decisao.ponto",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "trajeto.action.decisao",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "alternativa",
+          "label": "Outro caminho",
+          "fields": [
+            {
+              "key": "comparacao",
+              "label": "Alternativa e diferença",
+              "prompt": "Que outro caminho você conhece e o que muda entre eles?",
+              "type": "short_text",
+              "required": false,
+              "id": "trajeto.action.alternativa.comparacao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "trajeto.action.alternativa",
+          "display": "only_after_local_action"
+        }
+      ],
+      "exact_address_required": false,
+      "recognition_cues": [
+        {
+          "label": "Pontos do caminho",
+          "hint": "Nomes ou descrições gerais servem.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma mudança",
+          "hint": "Direção ou transporte.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Outro percurso",
+          "hint": "Uma alternativa e o que muda.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "trajeto.facet.uso"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "pessoa",
+      "label": "Pessoa ou grupo",
+      "theme_ids": [
+        "pessoas"
+      ],
+      "entry_prompt": "Quais pessoas ou grupos você quer guardar?",
+      "identity": {
+        "field_id": "pessoa.identity",
+        "prompt": "Nome, apelido ou relação",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "acao",
+        "label": "Atividade, conversa ou trabalho",
+        "prompt": "Que atividade, conversa ou trabalho você associa a {name}?",
+        "type": "short_text",
+        "required": false,
+        "id": "pessoa.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "contato",
+          "label": "Contexto do contato",
+          "prompt": "Em que contexto você conhece essa pessoa ou grupo?",
+          "type": "short_text",
+          "required": false,
+          "id": "pessoa.facet.contato",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "producoes",
+          "label": "Trabalho conhecido",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Trabalhos e partes reconhecidas",
+              "prompt": "Que trabalho você conhece e que parte reconhece?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "trabalho",
+                  "label": "Trabalho",
+                  "required": false
+                },
+                {
+                  "key": "detalhe",
+                  "label": "Parte reconhecida",
+                  "required": false
+                }
+              ],
+              "id": "pessoa.action.producoes.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "pessoa.action.producoes",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "experiencia",
+          "label": "Uma experiência",
+          "fields": [
+            {
+              "key": "relato",
+              "label": "Situação envolvendo a pessoa",
+              "prompt": "Que situação com essa pessoa ou grupo você quer guardar?",
+              "type": "short_text",
+              "required": false,
+              "id": "pessoa.action.experiencia.relato",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "pessoa.action.experiencia",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "aprendizado",
+          "label": "Algo que aprendi",
+          "fields": [
+            {
+              "key": "nota",
+              "label": "Aprendizagem declarada",
+              "prompt": "O que você aprendeu ou passou a fazer nesse contato?",
+              "type": "short_text",
+              "required": false,
+              "id": "pessoa.action.aprendizado.nota",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "pessoa.action.aprendizado",
+          "display": "only_after_local_action"
+        }
+      ],
+      "intimacy_required": false,
+      "recognition_cues": [
+        {
+          "label": "Uma atividade",
+          "hint": "Algo feito junto ou um trabalho que você conhece.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma conversa",
+          "hint": "Um relato breve, sem dados íntimos.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Algo que aprendi",
+          "hint": "Uma ligação concreta declarada por você.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "pessoa.facet.contato"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "experiencia",
+      "label": "Ocasião ou experiência",
+      "theme_ids": [
+        "pessoas"
+      ],
+      "entry_prompt": "Quais ocasiões ou experiências você quer guardar?",
+      "identity": {
+        "field_id": "experiencia.identity",
+        "prompt": "Nome ou descrição da ocasião",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "acontecimento",
+        "label": "Acontecimento",
+        "prompt": "O que aconteceu nessa ocasião, pelo que você lembra ou sabe?",
+        "type": "short_text",
+        "required": false,
+        "id": "experiencia.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "origem",
+          "label": "Como conhece a história",
+          "prompt": "Como você conhece o que está contando?",
+          "type": "explicit_multi_choice",
+          "required": false,
+          "options": [
+            {
+              "id": "lived",
+              "label": "Vivi ou participei"
+            },
+            {
+              "id": "witnessed",
+              "label": "Acompanhei"
+            },
+            {
+              "id": "heard",
+              "label": "Alguém contou"
+            },
+            {
+              "id": "work",
+              "label": "Conheci por uma obra"
+            },
+            {
+              "id": "uncertain",
+              "label": "Há partes incertas"
+            },
+            {
+              "id": "other",
+              "label": "Outro modo"
+            }
+          ],
+          "id": "experiencia.facet.origem",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "participantes",
+          "label": "Quem participou",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Participantes e ações",
+              "prompt": "Quem participou e o que fez nessa situação?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "quem",
+                  "label": "Apelido, relação ou nome",
+                  "required": false
+                },
+                {
+                  "key": "acao",
+                  "label": "Participação",
+                  "required": false
+                }
+              ],
+              "id": "experiencia.action.participantes.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "experiencia.action.participantes",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "contexto",
+          "label": "Lugar e sequência",
+          "fields": [
+            {
+              "key": "lugar",
+              "label": "Lugar ou ambiente",
+              "prompt": "Que lugar ou detalhe do ambiente você quer guardar?",
+              "type": "short_text",
+              "required": false,
+              "id": "experiencia.action.contexto.lugar",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "ordem",
+              "label": "Ordem dos acontecimentos",
+              "prompt": "O que aconteceu antes ou depois de quê?",
+              "type": "short_text",
+              "required": false,
+              "id": "experiencia.action.contexto.ordem",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "experiencia.action.contexto",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "sentido",
+          "label": "O que quero guardar",
+          "fields": [
+            {
+              "key": "nota",
+              "label": "Significado declarado",
+              "prompt": "O que você quer guardar dessa experiência?",
+              "type": "long_text",
+              "required": false,
+              "id": "experiencia.action.sentido.nota",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "experiencia.action.sentido",
+          "display": "only_after_local_action"
+        }
+      ],
+      "intimacy_required": false,
+      "recognition_cues": [
+        {
+          "label": "O que aconteceu",
+          "hint": "Pode reunir contexto e sequência no mesmo relato.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Quem participou",
+          "hint": "Apelidos ou relações bastam.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "O que guardo",
+          "hint": "Um significado cotidiano já é suficiente.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "experiencia.facet.origem"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "assunto",
+      "label": "Assunto ou conceito estudado",
+      "theme_ids": [
+        "estudos"
+      ],
+      "entry_prompt": "Quais assuntos você já encontrou ou estudou?",
+      "identity": {
+        "field_id": "assunto.identity",
+        "prompt": "Assunto, conceito ou palavra",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "entendimento",
+        "label": "Explicação própria",
+        "prompt": "Como você explica uma parte de {name}?",
+        "type": "short_text",
+        "required": false,
+        "id": "assunto.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "origens",
+          "label": "Onde estudou",
+          "prompt": "Onde você encontrou ou estudou esse assunto?",
+          "type": "relation_list",
+          "required": false,
+          "relation_kind": "study_source",
+          "id": "assunto.facet.origens",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "exemplo",
+          "label": "Um exemplo ou uso",
+          "fields": [
+            {
+              "key": "situacao",
+              "label": "Exemplo ou uso",
+              "prompt": "Qual exemplo ou uso desse assunto você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "assunto.action.exemplo.situacao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "assunto.action.exemplo",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "termos",
+          "label": "Palavras e símbolos",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Termos e sentidos",
+              "prompt": "Que palavras ou símbolos você reconhece e o que significam para você?",
+              "type": "row_list",
+              "required": false,
+              "columns": [
+                {
+                  "key": "termo",
+                  "label": "Palavra ou símbolo",
+                  "required": false
+                },
+                {
+                  "key": "sentido",
+                  "label": "Significado declarado",
+                  "required": false
+                }
+              ],
+              "id": "assunto.action.termos.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "assunto.action.termos",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "duvida",
+          "label": "Uma dúvida",
+          "fields": [
+            {
+              "key": "pergunta",
+              "label": "Dúvida",
+              "prompt": "Que parte você gostaria de entender melhor?",
+              "type": "short_text",
+              "required": false,
+              "id": "assunto.action.duvida.pergunta",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "assunto.action.duvida",
+          "display": "only_after_local_action"
+        }
+      ],
+      "mastery_inference": false,
+      "recognition_cues": [
+        {
+          "label": "Uma explicação",
+          "hint": "Uma parte do assunto nas suas palavras.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Um exemplo",
+          "hint": "Um exemplo ou uso que você lembra.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma dúvida",
+          "hint": "Não é preciso preencher tudo para estudar.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "assunto.facet.origens"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "procedimento",
+      "label": "Procedimento ou técnica",
+      "theme_ids": [
+        "estudos"
+      ],
+      "entry_prompt": "Quais procedimentos você aprendeu ou encontrou?",
+      "identity": {
+        "field_id": "procedimento.identity",
+        "prompt": "Nome ou descrição do procedimento",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "passos",
+        "label": "Passos lembrados",
+        "prompt": "Que passos você lembra desse procedimento?",
+        "type": "long_text",
+        "required": false,
+        "id": "procedimento.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "finalidade",
+          "label": "Finalidade",
+          "prompt": "Para que esse procedimento é usado, pelo que você conhece?",
+          "type": "short_text",
+          "required": false,
+          "id": "procedimento.facet.finalidade",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "escolha",
+          "label": "Condição de um passo",
+          "fields": [
+            {
+              "key": "condicao",
+              "label": "Escolha de passo",
+              "prompt": "Em que situação você escolhe qual passo?",
+              "type": "short_text",
+              "required": false,
+              "id": "procedimento.action.escolha.condicao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "procedimento.action.escolha",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "conferencia",
+          "label": "Exemplo e conferência",
+          "fields": [
+            {
+              "key": "exemplo",
+              "label": "Exemplo",
+              "prompt": "Que exemplo realizado ou resolvido você lembra?",
+              "type": "short_text",
+              "required": false,
+              "id": "procedimento.action.conferencia.exemplo",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            },
+            {
+              "key": "criterio",
+              "label": "Como confere",
+              "prompt": "Como você confere o resultado nesse caso?",
+              "type": "short_text",
+              "required": false,
+              "id": "procedimento.action.conferencia.criterio",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "procedimento.action.conferencia",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "ajuda",
+          "label": "Parte a esclarecer",
+          "fields": [
+            {
+              "key": "duvida",
+              "label": "Ajuda ou dúvida",
+              "prompt": "Em qual parte você ainda precisa de ajuda?",
+              "type": "short_text",
+              "required": false,
+              "id": "procedimento.action.ajuda.duvida",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "procedimento.action.ajuda",
+          "display": "only_after_local_action"
+        }
+      ],
+      "mastery_inference": false,
+      "recognition_cues": [
+        {
+          "label": "Um passo",
+          "hint": "Conte os passos que lembra.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma condição",
+          "hint": "Quando escolhe determinada ação.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Como confiro",
+          "hint": "Um exemplo pode mostrar a conferência.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "procedimento.facet.finalidade"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "material",
+      "label": "Curso ou material de estudo",
+      "theme_ids": [
+        "estudos"
+      ],
+      "entry_prompt": "Quais cursos ou materiais você quer guardar?",
+      "identity": {
+        "field_id": "material.identity",
+        "prompt": "Nome ou descrição do material",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "explicacao",
+        "label": "Explicação ou atividade",
+        "prompt": "Que explicação ou atividade desse material você lembra?",
+        "type": "short_text",
+        "required": false,
+        "id": "material.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "formato",
+          "label": "Tipo de material",
+          "prompt": "É um curso, livro, vídeo ou outro material?",
+          "type": "short_text",
+          "required": false,
+          "options_are_suggestions_only": true,
+          "id": "material.facet.formato",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "assuntos",
+          "label": "Assuntos do material",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Assuntos",
+              "prompt": "Quais assuntos você lembra de encontrar nele?",
+              "type": "relation_list",
+              "required": false,
+              "relation_kind": "presents_topic",
+              "id": "material.action.assuntos.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "material.action.assuntos",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "localizacao",
+          "label": "Encontrar uma parte",
+          "fields": [
+            {
+              "key": "como",
+              "label": "Localização no material",
+              "prompt": "Como você encontra uma parte desse material?",
+              "type": "short_text",
+              "required": false,
+              "id": "material.action.localizacao.como",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "material.action.localizacao",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "estudo",
+          "label": "Como acompanho",
+          "fields": [
+            {
+              "key": "observacao",
+              "label": "Experiência de uso",
+              "prompt": "O que facilita ou dificulta acompanhar esse material?",
+              "type": "short_text",
+              "required": false,
+              "id": "material.action.estudo.observacao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "material.action.estudo",
+          "display": "only_after_local_action"
+        }
+      ],
+      "learning_style_inference": false,
+      "recognition_cues": [
+        {
+          "label": "Uma explicação",
+          "hint": "Um exemplo ou explicação que você reconhece.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma atividade",
+          "hint": "O que fez ou acompanhou.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Como encontro",
+          "hint": "Uma forma de encontrar a parte desejada.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "material.facet.formato"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    },
+    {
+      "id": "livre",
+      "label": "Outra referência",
+      "theme_ids": [
+        "common"
+      ],
+      "entry_prompt": "Que outra referência você quer guardar?",
+      "identity": {
+        "field_id": "livre.identity",
+        "prompt": "Nome, apelido ou descrição",
+        "accepts": [
+          "name",
+          "nickname",
+          "short_description",
+          "contextual_narrative_as_entered"
+        ],
+        "required_only_to_create_reference": true,
+        "compound_title_creator_text_is_preserved": true
+      },
+      "initial_detail": {
+        "key": "detalhe",
+        "label": "Detalhe reconhecível",
+        "prompt": "Que detalhe reconhecível você quer guardar junto de {name}?",
+        "type": "short_text",
+        "required": false,
+        "id": "livre.detail",
+        "display": "only_when_user_opens_this_reference",
+        "value_origin": "user_statement",
+        "independently_verified_fact": false
+      },
+      "facets": [
+        {
+          "key": "tema",
+          "label": "Tema escolhido",
+          "prompt": "Em que tema você quer guardar esta referência?",
+          "type": "short_text",
+          "required": false,
+          "type_source": "user_choice",
+          "id": "livre.facet.tema",
+          "value_origin": "user_statement",
+          "independently_verified_fact": false
+        }
+      ],
+      "local_actions": [
+        {
+          "key": "associacoes",
+          "label": "Ligar a outra referência",
+          "fields": [
+            {
+              "key": "itens",
+              "label": "Associações declaradas",
+              "prompt": "A que obra, pessoa ou outra referência você quer ligar isto?",
+              "type": "relation_list",
+              "required": false,
+              "relation_kind": "explicit_association",
+              "relation_label_required_to_create_edge": false,
+              "unspecified_role_allowed": true,
+              "id": "livre.action.associacoes.itens",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "livre.action.associacoes",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "uso",
+          "label": "Um uso ou ação",
+          "fields": [
+            {
+              "key": "acao",
+              "label": "Uso conhecido",
+              "prompt": "O que você faz ou já fez com isso?",
+              "type": "short_text",
+              "required": false,
+              "id": "livre.action.uso.acao",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "livre.action.uso",
+          "display": "only_after_local_action"
+        },
+        {
+          "key": "ocasiao",
+          "label": "Uma ocasião",
+          "fields": [
+            {
+              "key": "contexto",
+              "label": "Contato ou ocasião",
+              "prompt": "Que contato ou ocasião você quer guardar?",
+              "type": "short_text",
+              "required": false,
+              "id": "livre.action.ocasiao.contexto",
+              "value_origin": "user_statement",
+              "independently_verified_fact": false
+            }
+          ],
+          "id": "livre.action.ocasiao",
+          "display": "only_after_local_action"
+        }
+      ],
+      "automatic_type_inference": false,
+      "recognition_cues": [
+        {
+          "label": "Um detalhe",
+          "hint": "Algo reconhecível nessa referência.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Um uso",
+          "hint": "Algo que faz ou fez com isso.",
+          "optional": true,
+          "saves_answer": false
+        },
+        {
+          "label": "Uma ligação",
+          "hint": "Uma associação declarada, sem tipo presumido.",
+          "optional": true,
+          "saves_answer": false
+        }
+      ],
+      "cue_behavior": "Show at most three short labels near the optional narrative. A cue may reveal its hint or focus the same narrative field; it never creates a selection, claim, field-completion task or separate required question.",
+      "facet_presentation": {
+        "inline_ids": [
+          "livre.facet.tema"
+        ],
+        "all_optional": true,
+        "known_values": "Show existing values as editable context chips next to the identity.",
+        "empty_values": "Use short optional add labels; do not open a separate question page.",
+        "further_facets": "Available in Editar ficha. Do not expose the entire schema as a questionnaire."
+      }
+    }
+  ],
+  "free_recipe_id": "livre",
+  "legacy_collection_routes": [
+    {
+      "source_collection_id": "coz_pratos",
+      "recipe_id": "comida",
+      "variant": "prato",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "coz_ingredientes",
+      "recipe_id": "comida",
+      "variant": "ingrediente",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "coz_preparos",
+      "recipe_id": "preparo",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "mus_faixas",
+      "recipe_id": "musica",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "mus_albuns",
+      "recipe_id": "selecao_musical",
+      "variant": "album",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "mus_artistas",
+      "recipe_id": "criador",
+      "variant": "musical",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "mus_playlists",
+      "recipe_id": "selecao_musical",
+      "variant": "playlist",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "liv_obras",
+      "recipe_id": "obra_escrita",
+      "variant": "livro",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "liv_personagens",
+      "recipe_id": "personagem",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "liv_passagens",
+      "recipe_id": "parte_obra",
+      "variant": "passagem",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "fil_obras",
+      "recipe_id": "audiovisual",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "fil_cenas",
+      "recipe_id": "parte_obra",
+      "variant": "cena",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "fil_personagens",
+      "recipe_id": "personagem",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "fil_artistas",
+      "recipe_id": "criador",
+      "variant": "audiovisual",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "jog_jogos",
+      "recipe_id": "jogo",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "jog_situacoes",
+      "recipe_id": "situacao_jogo",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "jog_elementos",
+      "recipe_id": "elemento_jogo",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "ide_textos",
+      "recipe_id": "obra_escrita",
+      "variant": "texto",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "ide_autores",
+      "recipe_id": "criador",
+      "variant": "autoria",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "ide_ideias",
+      "recipe_id": "ideia",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "ide_tradicoes",
+      "recipe_id": "tradicao",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "ati_rotinas",
+      "recipe_id": "atividade",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "ati_ferramentas",
+      "recipe_id": "ferramenta",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "ati_projetos",
+      "recipe_id": "projeto",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "lug_lugares",
+      "recipe_id": "lugar",
+      "variant": "lugar",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "lug_espacos",
+      "recipe_id": "lugar",
+      "variant": "estabelecimento",
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "lug_trajetos",
+      "recipe_id": "trajeto",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "pes_pessoas",
+      "recipe_id": "pessoa",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "pes_experiencias",
+      "recipe_id": "experiencia",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "est_assuntos",
+      "recipe_id": "assunto",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "est_procedimentos",
+      "recipe_id": "procedimento",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "est_materiais",
+      "recipe_id": "material",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    },
+    {
+      "source_collection_id": "livre_referencias",
+      "recipe_id": "livre",
+      "variant": null,
+      "automatic_structural_routing": true,
+      "automatic_semantic_conversion": false
+    }
+  ],
+  "relation_kinds": {
+    "culinary_association": {
+      "meaning": "Comida associada a um contexto culinário declarado.",
+      "cardinality": "many_to_many",
+      "required": false
+    },
+    "food_component": {
+      "meaning": "Comida com ingrediente ou parte declarada.",
+      "cardinality": "many_to_many",
+      "required": false
+    },
+    "ingredient_used_in": {
+      "meaning": "Entrada pelo ingrediente para uma comida em que é usado.",
+      "canonical_inverse_of": "food_component",
+      "required": false
+    },
+    "prepares_food": {
+      "meaning": "Preparo ligado a uma comida.",
+      "required": false
+    },
+    "music_credit": {
+      "meaning": "Música ligada a artista por papel declarado.",
+      "cardinality": "many_to_many",
+      "roles": [
+        "performer",
+        "composer",
+        "lyricist",
+        "arranger",
+        "unspecified"
+      ],
+      "required": false
+    },
+    "written_work_credit": {
+      "meaning": "Obra escrita ligada à autoria ou outra participação declarada.",
+      "cardinality": "many_to_many",
+      "roles": [
+        "author",
+        "coauthor",
+        "translator",
+        "editor",
+        "unspecified"
+      ],
+      "required": false
+    },
+    "audiovisual_credit": {
+      "meaning": "Obra audiovisual ligada a participante e função.",
+      "cardinality": "many_to_many",
+      "roles": [
+        "performer",
+        "director",
+        "screenwriter",
+        "producer",
+        "other_declared",
+        "unspecified"
+      ],
+      "required": false
+    },
+    "music_collection_credit": {
+      "meaning": "Álbum ou gravação ligado a participante declarado.",
+      "cardinality": "many_to_many",
+      "required": false
+    },
+    "creator_credit_inverse": {
+      "meaning": "Editor de trabalhos a partir do criador; não fixa um papel global.",
+      "canonical_by_explicit_target_recipe": {
+        "musica": "music_credit",
+        "obra_escrita": "written_work_credit",
+        "audiovisual": "audiovisual_credit",
+        "selecao_musical": "music_collection_credit"
+      },
+      "unknown_target": "Preservar associação literal e papel não informado. Não inferir tipo de obra.",
+      "required": false
+    },
+    "contains_music": {
+      "meaning": "Seleção musical que contém músicas declaradas; ordem só se informada.",
+      "required": false
+    },
+    "in_music_collection": {
+      "meaning": "Entrada pela música para a seleção.",
+      "canonical_inverse_of": "contains_music",
+      "required": false
+    },
+    "appears_in_work": {
+      "meaning": "Personagem explicitamente situada em obra ou jogo.",
+      "cardinality": "many_to_many",
+      "required": false
+    },
+    "part_of_work": {
+      "meaning": "Passagem, cena ou episódio de uma obra declarada.",
+      "required": false
+    },
+    "portrayed_by": {
+      "meaning": "Intérprete de personagem no escopo de obra/versão declarado.",
+      "required": false
+    },
+    "in_game": {
+      "meaning": "Situação ou elemento ligado a jogo declarado.",
+      "required": false
+    },
+    "idea_source": {
+      "meaning": "Origem declarada de uma ideia; não atribui crença ao usuário.",
+      "required": false
+    },
+    "study_source": {
+      "meaning": "Fonte declarada de estudo; não comprova domínio.",
+      "required": false
+    },
+    "presents_topic": {
+      "meaning": "Material que apresenta assunto lembrado.",
+      "required": false
+    },
+    "explicit_association": {
+      "meaning": "Associação livre declarada sem classificar entidades por inferência.",
+      "required": false
+    }
+  },
+  "schema_version": "um-natural-repertoire-bank/1",
+  "bank_id": "UM-REPERTORIO-NATURAL-20261209",
+  "version": 1,
+  "language": "pt-BR"
+}

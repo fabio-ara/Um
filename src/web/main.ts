@@ -5,7 +5,7 @@ import {auth,remote,mcpUrl,recoveryLink,requireAccount} from './api.ts';
 import {gettingStarted,allPages} from './getting-started.ts';
 import {mountAuth} from './auth-view.ts';
 import {escapeHtml as esc,iconButton,announce} from './dom.ts';
-import {mountRepertoire} from './concrete-repertoire-view.ts';
+import {mountRepertoire} from './natural-repertoire-view.ts';
 import {mountPreparation,preparationStatus} from './preparation-view.ts';
 import {mountForm} from './form-view.ts';
 import {mountProfiles} from './profile-view.ts';
@@ -152,7 +152,7 @@ async function openRepertoire(root:HTMLElement,onExit:()=>void){
 async function openPreparation(root:HTMLElement,id:string,onExit:()=>void){
  dispose?.();subviewBack=onExit;const c=await coursesClient(profileId!);
  const reopen=()=>void openPreparation(root,id,onExit).catch(e=>error(root,e));
- dispose=await mountPreparation(root,{preparationId:id,profileId:profileId!,api:c.api,onExit,onBackChange:back=>{subviewBack=back;},onRepertoire:()=>void openRepertoire(root,reopen).catch(e=>error(root,e)),onQuestionnaire:qid=>void openCourseQuestionnaire(root,qid,reopen).catch(e=>error(root,e))});
+ dispose=await mountPreparation(root,{preparationId:id,profileId:profileId!,api:c.api,store:c.store,onExit,onBackChange:back=>{subviewBack=back;},onRepertoire:()=>void openRepertoire(root,reopen).catch(e=>error(root,e)),onQuestionnaire:qid=>void openCourseQuestionnaire(root,qid,reopen).catch(e=>error(root,e))});
 }
 
 async function renderCourses(target:HTMLElement,profile:string){

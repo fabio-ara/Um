@@ -1,5 +1,7 @@
 # Seu repertório: listar e detalhar
 
+> **Histórico da distribuição 0.8.1.** O [repertório natural](repertorio-natural.md) descreve a evolução em implementação, com um relato e pistas em vez da seleção por aspectos. Esta página continua válida para a versão distribuída e para a leitura dos registros existentes.
+
 Na **Conta → Meu repertório e privacidade**, ou em **Meu repertório (opcional)** na preparação da disciplina, você pode registrar referências antes de pedir a produção do curso. Não precisa ter uma assinatura do ChatGPT para responder no Um.
 
 ## Primeiro, a lista

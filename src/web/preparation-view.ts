@@ -1,8 +1,10 @@
+import {mountExplanationPreferences} from './explanation-preferences-view.ts';
+import type {OfflineStore} from './offline.ts';
 import {escapeHtml as esc,iconButton,announce,type StudyApi} from './dom.ts';
 import {memoryLabel,memoryValue} from './memory-display.ts';
 export function preparationStatus(status:string){return ({questions:'Perguntas em preparação',ready:'Respostas disponíveis para preparar o estudo',writing:'Conteúdo em preparação',reviewing:'Conteúdo em revisão',published:'Edição publicada',paused:'Preparação pausada'} as Record<string,string>)[status]??'Preparação disponível';}
-export async function mountPreparation(root:HTMLElement,options:{preparationId:string;profileId:string;api:StudyApi;onExit:()=>void;onQuestionnaire:(id:string)=>void;onRepertoire?:()=>void;onBackChange?:(back:()=>void)=>void}){
- const controller=new AbortController();let disposed=false,busy=false;
+export async function mountPreparation(root:HTMLElement,options:{preparationId:string;profileId:string;api:StudyApi;store:OfflineStore;onExit:()=>void;onQuestionnaire:(id:string)=>void;onRepertoire?:()=>void;onBackChange?:(back:()=>void)=>void}){
+ const controller=new AbortController();let disposed=false,busy=false,styleDispose:(()=>void)|undefined;
  const loaded=await options.api('preparation_get',{preparationId:options.preparationId}),p=loaded.preparation;
  if(!root.isConnected)return()=>{};
  let available:any[]=[],page=0,query='';const selected=new Map<string,number>(loaded.grants.filter((g:any)=>g.active).map((g:any)=>[g.item_id,g.item_revision]));
@@ -10,8 +12,8 @@ export async function mountPreparation(root:HTMLElement,options:{preparationId:s
  const excerpt=(item:any)=>{const value=memoryValue(item);return [...value].length>160?[...value].slice(0,160).join('')+'…':value;};
  let authorAllowed=p.author_allowed,discourseAllowed=p.discourse_allowed,studyEvidenceAllowed=p.study_evidence_allowed;
  const overview=()=>{
-  options.onBackChange?.(options.onExit);
-  root.innerHTML=`<section class="preparation-view"><h1>${esc(p.title)}</h1><p>${esc(preparationStatus(p.status))}</p><section><h2>Perguntas e respostas</h2>${loaded.questionnaires.length?loaded.questionnaires.map((q:any)=>`<article class="card study-card"><p>${q.published?'Suas perguntas e respostas':'Perguntas em preparação'}</p>${q.published?iconButton('edit','Consultar ou responder perguntas','prep-form',`data-form-id="${esc(q.id)}"`):''}</article>`).join(''):`<p>${['writing','reviewing','published'].includes(p.status)?'Nenhuma pergunta específica pendente nesta preparação.':'Quando as perguntas específicas estiverem prontas, você poderá respondê-las aqui.'}</p>`}</section><p>Você pode estudar sem informar referências pessoais.</p>${!authorAllowed?'<p>Antes de iniciar a preparação, autorize o acesso do autor em Uso das minhas referências. Você pode autorizar sem compartilhar repertório.</p>':''}<div class="toolbar">${options.onRepertoire?iconButton('account','Meu repertório (opcional)','prep-repertoire'):''}${iconButton('key','Uso das minhas referências','prep-permissions')}</div><details><summary>Preparar este estudo pelo ChatGPT</summary><p>O autor prepara perguntas e conteúdo com o Um conectado ao ChatGPT. Depois, você responde e estuda aqui. Fechar a conversa não deixa uma geração em andamento.</p><p>A orientação abaixo identifica somente a preparação, sem copiar suas respostas.</p>${iconButton('copy','Copiar orientação para o autor','prep-copy')}</details><p role="status" class="preparation-status"></p></section>`;
+  styleDispose?.();styleDispose=undefined;options.onBackChange?.(options.onExit);
+  root.innerHTML=`<section class="preparation-view"><h1>${esc(p.title)}</h1><p>${esc(preparationStatus(p.status))}</p><section><h2>Perguntas e respostas</h2>${loaded.questionnaires.length?loaded.questionnaires.map((q:any)=>`<article class="card study-card"><p>${q.published?'Suas perguntas e respostas':'Perguntas em preparação'}</p>${q.published?iconButton('edit','Consultar ou responder perguntas','prep-form',`data-form-id="${esc(q.id)}"`):''}</article>`).join(''):`<p>${['writing','reviewing','published'].includes(p.status)?'Nenhuma pergunta específica pendente nesta preparação.':'Quando as perguntas específicas estiverem prontas, você poderá respondê-las aqui.'}</p>`}</section><p>Você pode estudar sem informar referências pessoais.</p>${!authorAllowed?'<p>Antes de iniciar a preparação, autorize o acesso do autor em Uso das minhas referências. Você pode autorizar sem compartilhar repertório.</p>':''}<div class="toolbar">${options.onRepertoire?iconButton('account','Meu repertório (opcional)','prep-repertoire'):''}${iconButton('key','Uso das minhas referências','prep-permissions')}${iconButton('edit','Como prefiro as explicações (opcional)','prep-style')}</div><details><summary>Preparar este estudo pelo ChatGPT</summary><p>O autor prepara perguntas e conteúdo com o Um conectado ao ChatGPT. Depois, você responde e estuda aqui. Fechar a conversa não deixa uma geração em andamento.</p><p>A orientação abaixo identifica somente a preparação, sem copiar suas respostas.</p>${iconButton('copy','Copiar orientação para o autor','prep-copy')}</details><p role="status" class="preparation-status"></p></section>`;
  };
  const permissions=()=>{
   if(disposed)return;options.onBackChange?.(overview);
@@ -39,8 +41,9 @@ export async function mountPreparation(root:HTMLElement,options:{preparationId:s
   busy=true;button.disabled=true;
   try{
    if(action==='prep-copy'){await navigator.clipboard.writeText(`No Um conectado, retome a preparação ${p.id}. Consulte o objetivo e somente o contexto autorizado; prepare as perguntas pertinentes no aplicativo antes de produzir o curso.`);announce('Orientação copiada, sem respostas pessoais.');}
+   if(action==='prep-style'){styleDispose=await mountExplanationPreferences(root,{...options,onBack:overview});options.onBackChange?.(overview);}
    if(action==='prep-permissions'){
-    available=[];for(let offset=0;;offset+=50){const result=await options.api('memory_list',{profileId:options.profileId,offset,limit:50});available.push(...result.items.filter((i:any)=>i.semantic_state==='answered'&&!i.private_only&&!i.has_individual_references&&i.authoring_eligible!==false));if(result.items.length<50)break;}
+    available=[];for(let offset=0;;offset+=50){const result=await options.api('memory_list',{profileId:options.profileId,offset,limit:50});available.push(...result.items.filter((i:any)=>i.semantic_state==='answered'&&!i.private_only&&!i.has_individual_references&&i.authoring_eligible!==false&&(i.provenance?.purpose!=='explanation_preferences'||i.provenance.preparationId===p.id)));if(result.items.length<50)break;}
     for(const [id,revision] of selected)if(!available.some(i=>i.id===id&&i.revision===revision))selected.delete(id);
     for(const i of available)if(i.question_key.startsWith('QFP-14:')&&!selected.has(i.value?.referenceId))selected.delete(i.id);
     if(!disposed)permissions();
@@ -54,5 +57,5 @@ export async function mountPreparation(root:HTMLElement,options:{preparationId:s
   }catch(e){if(!disposed)root.querySelector('.preparation-status')!.textContent=(e as Error).message;}
   finally{busy=false;if(!disposed)button.disabled=false;}
  },{signal:controller.signal});
- return()=>{disposed=true;controller.abort();};
+ return()=>{disposed=true;styleDispose?.();controller.abort();};
 }
