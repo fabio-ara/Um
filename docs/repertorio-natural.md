@@ -27,6 +27,8 @@ Abra um tema e escreva uma referência por linha. Uma linha pode conter apenas o
 
 **Continuar** inclui as linhas não vazias, inclusive a última que ainda esteja aberta para edição. Linhas vazias são ignoradas. Uma lista vazia também pode ser encerrada, sem preencher cota, indicar desconhecimento ou justificar por que o tema não interessa.
 
+Em **Contexto (opcional)**, junto de cada linha, você pode acrescentar culinárias, autoria, artistas ou outra relação própria daquele tipo. A lista e a ficha usam o mesmo valor. Para repetir um contexto, selecione explicitamente as linhas que devem recebê-lo e escolha **Aplicar contexto às linhas selecionadas**. Confira os rótulos antes de continuar: linhas acrescentadas depois ficam independentes. A confirmação guarda nomes e contextos juntos; um conflito conserva o rascunho para comparação.
+
 Depois de salvar, a lista permite abrir uma referência, buscar pelo nome já guardado e acrescentar outras. **Outro tipo neste tema** altera a ficha para uma entrada adequada, sem criar um segundo card para o mesmo registro. A lista do aplicativo é consultada em páginas de até 20 itens; o contrato do servidor aceita no máximo 50 itens por consulta.
 
 ## Um relato breve, com pistas opcionais

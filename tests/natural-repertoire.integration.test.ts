@@ -9,6 +9,17 @@ import {guidedBank,guidedQuestion,presentedQuestion} from '../src/guided-bank.ts
 import {courseFixture} from './course-fixture.ts';
 const ctx=await localContext();after(ctx.close);
 const empty=()=>({selected:[],fields:{},common:{}});
+
+test('natural: lista confirma nome e contexto atomicamente, sem herdar grants ou substituir fonte independente',async()=>{
+ const f=await fixture(),ids=[uuid(),uuid()],field='comida.facet.culinarias';
+ const args={operationId:uuid(),profileId:f.profileId,bankId:naturalBank.bank_id,bankVersion:1,collectionId:'cozinha.comida',expectedEpoch:await f.epoch(),rows:ids.map((id,i)=>({id,label:'Prato '+i,expectedRevision:0,details:{...empty(),fields:{[field]:[{id:uuid(),text:'Caseira'}]}},privateFields:[]}))};
+ const receipt=await f.call('natural_inventory_save',args);assert.equal(receipt.result.references.length,2);assert.deepEqual(await f.call('natural_inventory_save',args),receipt);
+ const first=await f.get(ids[0]);assert.equal(first.reference.reference_revision,1);assert.equal(first.details.fields[field][0].text,'Caseira');assert.equal((await f.call('natural_reference_list',{profileId:f.profileId})).items[0].contextFields[field][0].text,'Caseira');
+ const noChange={...args,operationId:uuid(),expectedEpoch:await f.epoch(),rows:args.rows.map(r=>({...r,expectedRevision:1}))};const no=await f.call('natural_inventory_save',noChange);assert.ok(no.result.references.every((r:any)=>r.unchanged));
+ const bad={...noChange,operationId:uuid(),rows:noChange.rows.map((r,i)=>({...r,label:'Não deve aplicar',expectedRevision:i?0:1}))};await assert.rejects(f.call('natural_inventory_save',bad),(e:any)=>e.code==='CONFLICT');assert.equal((await f.get(ids[0])).label,'Prato 0');
+ const other=await fixture();await assert.rejects(other.call('natural_inventory_save',{...args,operationId:uuid(),profileId:other.profileId,expectedEpoch:await other.epoch()}),(e:any)=>e.code==='CONFLICT');
+ assert.equal((await ctx.admin.query('select count(*)::int n from um.memory_grants where item_id=any($1::uuid[])',[first.items.map((i:any)=>i.id)])).rows[0].n,0);
+});
 async function fixture(){
  const owner=await ctx.account(),call=(task:any,args:any,channel:'app'|'mcp'='app')=>execute(task,args,owner,channel) as Promise<any>;
  const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Pessoa sintética natural'}})).result.profileId;
@@ -25,6 +36,18 @@ test('natural: nomes, narrativas longas, homônimos, lista vazia e replay conser
  await assert.rejects(f.call('natural_inventory_save',{...args,rows:[{...args.rows[0],label:'Mudou'}]}),(e:any)=>e.code==='CONFLICT');
  const blank=await f.details(args.rows[0].id,{});assert.equal(blank.receipt.result.unchanged,true);
  await assert.rejects(f.call('natural_inventory_save',args,'mcp'),(e:any)=>e.code==='FORBIDDEN');
+});
+
+test('natural: todos os 198 aspectos e 257 campos legados conservam valor, revisão e origem na projeção',async()=>{
+ const f=await fixture();let aspects=0,fields=0;
+ for(const collection of concreteBank.collections){
+  const referenceId=uuid();await f.call('concrete_inventory_save',{operationId:uuid(),profileId:f.profileId,expectedEpoch:await f.epoch(),bankId:concreteBank.bank_id,bankVersion:2,collectionId:collection.id,rows:[{id:referenceId,label:'Descrição sintética, literal — '+collection.id,expectedRevision:0}]});
+  const values=Object.fromEntries(collection.aspects.flatMap(a=>a.fields.map(field=>{fields++;const text='Relato literal, sem divisão — '+field.id;return [field.id,field.type==='single'?field.options![0].id:field.type==='multi'?[field.options![0].id]:field.type==='name_list'?[text]:text];})));aspects+=collection.aspects.length;
+  await f.call('concrete_details_save',{operationId:uuid(),profileId:f.profileId,referenceId,expectedEpoch:await f.epoch(),expectedRevision:1,bankId:concreteBank.bank_id,bankVersion:2,collectionId:collection.id,details:{selected:collection.aspects.map(a=>a.id),fields:values,common:{}},privateFields:[Object.keys(values)[0]]});
+  const before=await f.call('concrete_reference_get',{profileId:f.profileId,referenceId}),shown=await f.get(referenceId);assert.deepEqual(shown.items,before.items);assert.equal(shown.reference.reference_revision,before.reference.reference_revision);assert.equal(shown.legacy.length,Object.keys(values).length);assert.ok(shown.legacy.some((item:any)=>item.private_only));assert.equal(shown.label,before.label);
+  await f.get(referenceId);assert.deepEqual((await f.call('concrete_reference_get',{profileId:f.profileId,referenceId})).items,before.items);
+ }
+ assert.equal(aspects,198);assert.equal(fields,257);
 });
 test('natural: projeção RC conserva fontes, revisões, grants e edição canônica',async()=>{
  const f=await fixture(),referenceId=uuid();await f.call('concrete_inventory_save',{operationId:uuid(),profileId:f.profileId,expectedEpoch:await f.epoch(),bankId:concreteBank.bank_id,bankVersion:2,collectionId:'mus_faixas',rows:[{id:referenceId,label:'Artista — música, relato ambíguo',expectedRevision:0}]});

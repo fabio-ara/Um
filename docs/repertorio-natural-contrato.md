@@ -27,7 +27,7 @@ As rotas antigas são estruturais. Os 33 identificadores da apresentação concr
 | `natural_bank` | Consulta pública | Devolve banco e coleções; não lê repertório privado |
 | `natural_reference_list` | Aplicativo, perfil autorizado | Busca literal, coleção opcional, `limit` de 1 a 50, padrão 20; devolve IDs excluídos para limpeza local |
 | `natural_reference_get` | Aplicativo, perfil autorizado | Referência, identificação, detalhes ativos, legado, privacidade, histórico e época de memória |
-| `natural_inventory_save` | Aplicativo, estudante | Lote de até 100 linhas com ID e revisão esperada; identidade estável por UUID |
+| `natural_inventory_save` | Aplicativo, estudante | Lote de até 100 linhas com ID e revisão esperada; identidade estável por UUID; `details` e `privateFields` opcionais por linha permitem confirmar identificação e contexto na mesma transação |
 | `natural_details_save` | Aplicativo, estudante | Lote de campos na revisão esperada, com `privateFields`; retira derivados de campos removidos |
 | `natural_legacy_save` | Aplicativo, estudante | Edita um relato legado na revisão própria, sem reinterpretar o conteúdo |
 

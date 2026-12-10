@@ -7,11 +7,11 @@ import type {OfflineStore} from './offline.ts';
 import {mountRepertoire as mountPrevious} from './concrete-repertoire-view.ts';
 
 type Route={view:'themes'|'inventory'|'list'|'detail';collectionId?:string;referenceId?:string;scrollTop?:number;page?:number;search?:string;focusReferenceId?:string};
-type Row={id:string;label:string;expectedRevision:number;original?:string;pending?:string;pendingLabel?:string;conflict?:boolean;remote?:{label:string;revision:number}};
+type Row={id:string;label:string;expectedRevision:number;original?:string;pending?:string;pendingLabel?:string;pendingContext?:{value:ConcreteDetails;privateFields:string[]};conflict?:boolean;remote?:{label:string;revision:number;details?:ConcreteDetails;privateFields?:string[]}};
 type LegacyValue=string|string[]|{choices:string[];custom:string};
 type LegacyPending={id:string;itemId:string;itemRevision:number;value:LegacyValue};
 type Detail={collectionId:string;label:string;nameDraft?:string;pendingName?:{id:string;label:string};baseRevision:number;value:ConcreteDetails;baseline:ConcreteDetails;privateFields:string[];baselinePrivate:string[];pending?:{id:string;value:ConcreteDetails;privateFields:string[]};conflict?:boolean;legacy?:any[];legacyDrafts?:Record<string,LegacyValue>;legacyPending?:LegacyPending;legacyNeedsRefresh?:boolean;incomingRelations?:any[];history?:any[]};
-type Workspace={route:Route;inventories:Record<string,Row[]>;details:Record<string,Detail>;references:Record<string,any>;needsReconciliation?:boolean;lastReferenceId?:string};
+type Workspace={inlineReferenceId?:string;contextTargets?:string[];route:Route;inventories:Record<string,Row[]>;details:Record<string,Detail>;references:Record<string,any>;needsReconciliation?:boolean;lastReferenceId?:string};
 type Options={profileId:string;api:StudyApi;store:OfflineStore;onExit:()=>void;onBackChange?:(back:()=>void)=>void};
 type ReferencePicker={fieldId:string;rowId:string;page:number;search:string;items:any[];error?:string;unavailable?:boolean};
 const workspaceKey='natural-workspace:1';
@@ -33,7 +33,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  const autosave=(message='Rascunho guardado neste aparelho.')=>{void save().then(()=>status(message)).catch(()=>fail(Error('Não foi possível guardar o rascunho neste aparelho. Mantenha esta tela aberta e tente novamente.')));};
  const restoreReferenceFocus=()=>{if(!busy&&focusAfterBusy){root.querySelector<HTMLElement>(`[data-ref="${CSS.escape(focusAfterBusy)}"]`)?.focus({preventScroll:true});focusAfterBusy=undefined;}};
  const reflectBusy=()=>{root.setAttribute('aria-busy',String(busy));if(busy)root.querySelectorAll<HTMLButtonElement>('button:not(:disabled)').forEach(el=>{el.dataset.busyDisabled='true';el.disabled=true;});else{root.querySelectorAll<HTMLButtonElement>('[data-busy-disabled]').forEach(el=>{el.disabled=false;delete el.dataset.busyDisabled;});restoreReferenceFocus();}};
- const d=()=>workspace.details[route.referenceId!];
+ const d=()=>workspace.details[(route.referenceId??workspace.inlineReferenceId)!];
  const c=()=>concreteCollection(route.collectionId!);
  const relationChildKeys=(field:ConcreteField)=>((d()?.value.fields[field.id] as NaturalRow[]|undefined)??[]).map(row=>`${field.id}:${row.id}`);
  const fieldIsPrivate=(field:ConcreteField)=>{const detail=d();if(!detail)return false;if(field.type!=='relation_list')return detail.privateFields.includes(field.id);const children=relationChildKeys(field);return detail.privateFields.includes(field.id)||children.length>0&&children.every(key=>detail.privateFields.includes(key));};
@@ -69,7 +69,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   }
   for(const [collectionId,rows] of Object.entries(workspace.inventories))for(const row of rows)if(row.pending&&confirmed.has(row.pending)){
    const result=confirmed.get(row.pending).references?.find((r:any)=>r.referenceId===row.id);
-   if(result){row.expectedRevision=result.revision;row.original=row.pendingLabel??workspace.references[row.id]?.label??row.label;delete row.pending;delete row.pendingLabel;savedInventoryIds.add(row.id);cacheReference({id:row.id,label:row.original,collection_id:collectionId,reference_revision:result.revision});if(workspace.references[row.id])workspace.references[row.id].pending=false;}
+   if(result){row.expectedRevision=result.revision;row.original=row.pendingLabel??workspace.references[row.id]?.label??row.label;confirmInlineContext(row,result.revision);delete row.pending;delete row.pendingLabel;savedInventoryIds.add(row.id);cacheReference({id:row.id,label:row.original,collection_id:collectionId,reference_revision:result.revision});if(workspace.references[row.id])workspace.references[row.id].pending=false;}
   }
   for(const [ref,detail] of Object.entries(workspace.details))if(detail.pendingName&&confirmed.has(detail.pendingName.id)){
    const saved=confirmed.get(detail.pendingName.id).references.find((r:any)=>r.referenceId===ref);detail.baseRevision=saved.revision;detail.label=detail.pendingName.label;if(detail.nameDraft===detail.label)delete detail.nameDraft;delete detail.pendingName;savedInventoryIds.add(ref);if(workspace.references[ref]){workspace.references[ref]={...workspace.references[ref],label:detail.label,reference_revision:saved.revision,pending:false};}
@@ -91,8 +91,8 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   if(route.view==='detail')server=null;
   try{epoch=Number((await o.api('memory_epoch_get',{profileId:o.profileId})).epoch);}catch(e){if(!['OFFLINE','TRANSPORT'].includes((e as any).code)&&!((e as any).status>=500)&&!(e instanceof TypeError))throw e;epoch=Number(await o.store.record('memory-epoch')??0);}
   await reconcileReceipts();
-  if(route.view==='inventory')for(const row of workspace.inventories[route.collectionId!]??[])if(row.conflict){
-   try{const current=await o.api('natural_reference_get',{profileId:o.profileId,referenceId:row.id});if(current.reference.deleted_at){forget(row.id);continue;}row.remote={label:current.label,revision:current.reference.reference_revision};}
+  if(route.view==='inventory'||route.view==='list')for(const row of workspace.inventories[route.collectionId!]??[])if(row.conflict){
+   try{const current=await o.api('natural_reference_get',{profileId:o.profileId,referenceId:row.id});if(current.reference.deleted_at){forget(row.id);continue;}row.remote={label:current.label,revision:current.reference.reference_revision,details:current.details,privateFields:current.privateFields};}
    catch(e){if((e as any).status===404)row.remote={label:'',revision:0};else throw e;}
   }
   if(route.view==='list'){
@@ -111,7 +111,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
    if(server?.reference.deleted_at){forget(route.referenceId!);route={view:'list',collectionId:route.collectionId};error='Esta referência foi excluída. O rascunho antigo foi retirado.';await load();return;}
    const ref=server?.reference??workspace.references[route.referenceId!];
    if(!d())workspace.details[route.referenceId!]={collectionId:ref.collection_id,label:server?.label??ref.label,baseRevision:ref.reference_revision,value:structuredClone(server?.details??empty()),baseline:structuredClone(server?.details??empty()),privateFields:server?.privateFields??[],baselinePrivate:server?.privateFields??[]};
-   else if(server){d().conflict=d().conflict||(d().baseRevision!==ref.reference_revision&&!d().pending&&!d().pendingName&&!d().legacyPending);if(!d().pendingName)d().label=server.label;epoch=server.epoch;}
+   else if(server){const inventoryPending=Object.values(workspace.inventories).flat().some(row=>row.id===route.referenceId&&row.pending);d().conflict=d().conflict||(d().baseRevision!==ref.reference_revision&&!d().pending&&!d().pendingName&&!d().legacyPending&&!inventoryPending);if(!d().pendingName)d().label=server.label;epoch=server.epoch;}
    if(server){d().legacy=server.legacy;delete d().legacyNeedsRefresh;d().incomingRelations=server.incomingRelations??[];d().history=server.history;cacheReference({...ref,label:server.label},server.label,ref.reference_revision);}route.collectionId=ref.collection_id;
   }
  }
@@ -127,7 +127,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   }
  }
  async function navigate(next:Route,push=true,nextNotice=''){
-  picker=null;
+  picker=null;delete workspace.inlineReferenceId;workspace.contextTargets=[];
   route.scrollTop=scroller.scrollTop;route.page=page;route.search=search;if(route.view==='list'&&next.view==='detail')route.focusReferenceId=next.referenceId;
   await save();if(push){stack.push({...route});history.replaceState({...history.state,umConcrete:tag,route},'');history.pushState({umConcrete:tag,route:next},'');}route=next;error='';notice=nextNotice;page=next.page??0;search=next.search??'';
   if(route.view==='inventory'||route.view==='list')workspace.inventories[route.collectionId!]??=[newRow()];
@@ -147,7 +147,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   return `<div class="natural-row natural-relation-row"><label class="field">Nome ou descrição<textarea rows="2" maxlength="20000" data-natural-row="${esc(row.id)}" data-field="${esc(field.id)}" data-column="text">${esc(row.text??'')}</textarea></label><div class="natural-relation-reference"><p><span class="field-hint">${row.referenceId?'Referência salva vinculada':'Nome livre'}</span>${row.referenceId&&linkedLabel&&linkedLabel!==row.text?` · <strong>${esc(linkedLabel)}</strong>`:''}</p>${button(row.referenceId?'Trocar referência salva':'Escolher referência já salva','choose-natural-reference',`data-field="${esc(field.id)}" data-rowid="${esc(row.id)}" aria-expanded="${picker?.fieldId===field.id&&picker.rowId===row.id}"`)}${row.referenceId?button('Usar apenas o nome livre','unlink-natural-reference',`data-field="${esc(field.id)}" data-rowid="${esc(row.id)}"`):''}</div>${roleLabels?`<label class="field">Participação (opcional)<select data-natural-row="${esc(row.id)}" data-field="${esc(field.id)}" data-column="role">${Object.entries(roleLabels).map(([id,label])=>`<option value="${esc(id)}" ${(row.role??field.role_default??'unspecified')===id?'selected':''}>${esc(label)}</option>`).join('')}</select></label>`:''}${relationPickerHtml(field,row)}${button('Retirar ligação','remove-natural-row',`data-field="${esc(field.id)}" data-rowid="${esc(row.id)}"`)}</div>`;
  }
  function fieldHtml(field:ConcreteField,value:NaturalValue|undefined){
-  const prompt=field.prompt.replaceAll('{name}',d().label),attr=`data-concrete-field="${esc(field.id)}"`;
+  const prompt=(field.id===c().initial_detail.id?'Seu relato — ':'')+field.prompt.replaceAll('{name}',d().label),attr=`data-concrete-field="${esc(field.id)}"`;
   if(field.type==='explicit_multi_choice')return `<fieldset><legend>${esc(prompt)}</legend>${(field.options??[]).map(opt=>{const id=typeof opt==='string'?opt:opt.id??opt.value!,label=typeof opt==='string'?opt:opt.label;return `<label class="option"><input type="checkbox" ${attr} value="${esc(id)}" ${Array.isArray(value)&&value.includes(id as never)?'checked':''}>${esc(label)}</label>`;}).join('')}</fieldset>`;
   if(field.type==='relation_list'||field.type==='row_list'){
    const rows=Array.isArray(value)?value as NaturalRow[]:[];
@@ -157,6 +157,33 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   }
   return `<label class="field">${esc(prompt)}<textarea ${attr} rows="${field.type==='long_text'?4:3}" maxlength="20000">${esc(Array.isArray(value)?value.join('\n'):value??'')}</textarea>${field.type==='ordered_name_list'?'<span class="field-hint">Uma referência por linha; a ordem será conservada.</span>':''}</label>`;
  }
+
+ function confirmInlineContext(row:Row,revision:number){
+  const detail=workspace.details[row.id];if(detail&&row.pendingContext){detail.baseRevision=revision;detail.baseline=structuredClone(row.pendingContext.value);detail.baselinePrivate=[...row.pendingContext.privateFields];delete row.pendingContext;}
+ }
+ async function prepareInline(id:string){
+  let row=workspace.inventories[c().id].find(r=>r.id===id);const ref=refs.find(r=>r.id===id)??workspace.references[id];
+  if(!row){if(!ref)throw Error('Referência indisponível.');row={id,label:ref.label,original:ref.label,expectedRevision:ref.reference_revision};workspace.inventories[c().id].push(row);}
+  if(row.pending||workspace.details[id]?.pending||workspace.details[id]?.pendingName)throw Error('Aguarde a confirmação anterior antes de editar o contexto.');
+  const known=workspace.details[id];if(known&&known.baseRevision!==row.expectedRevision&&equal(known.value,known.baseline)&&equal(known.privateFields,known.baselinePrivate))delete workspace.details[id];
+  if(!workspace.details[id]){
+   if(row.expectedRevision){const current=await o.api('natural_reference_get',{profileId:o.profileId,referenceId:id});if(current.reference.deleted_at)throw Error('Referência excluída.');row.expectedRevision=current.reference.reference_revision;row.original=current.label;row.label=current.label;epoch=current.epoch;workspace.details[id]={collectionId:c().id,label:current.label,baseRevision:row.expectedRevision,value:structuredClone(current.details),baseline:structuredClone(current.details),privateFields:[...current.privateFields],baselinePrivate:[...current.privateFields]};}
+   else workspace.details[id]={collectionId:c().id,label:row.label,baseRevision:0,value:empty(),baseline:empty(),privateFields:[],baselinePrivate:[]};
+  }
+  if(workspace.details[id].baseRevision!==row.expectedRevision){workspace.details[id].conflict=true;row.conflict=true;throw Error('A referência mudou. Abra a ficha para comparar seu rascunho com a versão atual.');}
+  workspace.details[id].label=row.label;return row;
+ }
+ function contextSummary(id:string){const fields=workspace.details[id]?.value.fields??workspace.references[id]?.contextFields??{};return c().facets.flatMap(f=>{const value=fields[f.id];if(!value)return [];const label=Array.isArray(value)?value.map((r:any)=>typeof r==='string'?r:r.text??r.name??'').filter(Boolean).join('; '):String(value);return label?[`${f.label}: ${label}`]:[];}).map(text=>`<p class="field-hint">${esc(text)}</p>`).join('');}
+ function contextComparison(value?:ConcreteDetails){return naturalFields(c().id).filter(f=>value?.fields[f.id]).map(f=>{const v=value!.fields[f.id];const show=(entry:any)=>typeof entry==='string'?entry:[entry.text,...(f.columns??[]).map(col=>entry[col.key]),entry.role?(f.role_labels?.[entry.role]??entry.role):''].filter(Boolean).join(' · ');return `<p><strong>${esc(f.label)}</strong>: ${esc(Array.isArray(v)?v.map(show).join('; '):v)}</p>`;}).join('');}
+ function inlineContextHtml(id:string){
+  if(workspace.inlineReferenceId!==id)return '';
+  const row=workspace.inventories[c().id].find(r=>r.id===id),detail=workspace.details[id];if(!detail)return '';
+  return `<section class="natural-inline-context" aria-label="Contexto desta linha"><fieldset ${row?.pending?'disabled':''}><legend>Contexto desta linha (opcional)</legend>${c().facets.slice(0,2).map(f=>`<details data-natural-editor="${esc(f.id)}" ${detail.value.fields[f.id]?'open':''}><summary>${esc(f.label)}</summary>${fieldHtml(f,detail.value.fields[f.id])}</details>`).join('')}<p>Para usar este contexto em outras linhas, selecione-as na lista. Confira cada linha antes de continuar.</p>${button('Aplicar contexto às linhas selecionadas','apply-inline-context')}${button('Fechar contexto','close-inline-context')}</fieldset></section>`;
+ }
+ const contextSelect=(id:string)=>workspace.inlineReferenceId&&id!==workspace.inlineReferenceId?`<label class="option"><input type="checkbox" data-context-target="${esc(id)}" ${(workspace.contextTargets??[]).includes(id)?'checked':''}>Incluir esta linha</label>`:'';
+ const contextButton=(id:string)=>c().facets.length?button('Contexto (opcional)','inline-context',`data-ref="${esc(id)}"`):'';
+ function inventoryRowsHtml(){return workspace.inventories[c().id].filter(r=>route.view==='inventory'||!refs.some(ref=>ref.id===r.id)).map((r,i)=>`<div class="natural-inventory-row"><label class="field">${esc(c().item_label)} ${i+1}<textarea rows="2" data-row="${esc(r.id)}" maxlength="20000">${esc(r.label)}</textarea></label>${contextSummary(r.id)}${contextSelect(r.id)}${contextButton(r.id)}${inlineContextHtml(r.id)}</div>`).join('');}
+
  function detailHtml(){
   const detail=d(),col=c(),legacy=detail.legacy??[],hasStory=legacy.length>0||Object.keys(detail.baseline.fields).length>0;
   const editor=(f:ConcreteField)=>`<details data-natural-editor="${esc(f.id)}" ${detail.value.fields[f.id]?'open':''}><summary>${esc(f.label)}</summary>${fieldHtml(f,detail.value.fields[f.id])}</details>`;
@@ -175,7 +202,8 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  function render(focus=false){
   if(disposed)return;let body='';
   if(route.view==='themes')body=`<h1 tabindex="-1">Seu repertório</h1><p>Escolha um tema para listar referências que conhece. Você decide quais detalhar, agora ou depois. Tudo é opcional.</p><div class="guided-themes">${concreteBank.themes.map(t=>`<button type="button" class="guided-theme" data-concrete="theme" data-theme="${esc(t.id)}">${renderUiIcon(icons[t.id])}<span>${esc(t.label)}</span></button>`).join('')}${button('Outra referência','theme')}</div>${workspace.lastReferenceId&&workspace.details[workspace.lastReferenceId]?button('Retomar uma referência','resume'):''}${button('Respostas e rascunhos anteriores','previous')}<p><a href="https://github.com/fabio-ara/Um/blob/main/docs/privacidade.md" target="_blank" rel="noopener">Privacidade e pedidos sobre dados</a></p>`;
-  if(route.view==='inventory'||route.view==='list')body=`<h1 tabindex="-1">${esc(route.view==='inventory'?c().inventory_prompt:c().label)}</h1>${route.view==='inventory'?`<p>${esc(c().hint)}</p><div class="concrete-rows">${workspace.inventories[c().id].map((r,i)=>`<label class="field">${esc(c().item_label)} ${i+1}<input data-row="${esc(r.id)}" maxlength="20000" value="${esc(r.label)}"></label>`).join('')}</div>${button('Adicionar outra linha','add-row')}${workspace.inventories[c().id].some(r=>r.conflict)?`<aside class="notice"><p>A confirmação anterior não foi aplicada. Confira a lista salva; seu rascunho foi preservado.</p>${workspace.inventories[c().id].filter(r=>r.conflict).map(r=>`<p>Atual: ${esc(r.remote?.label||'Referência ainda não criada')}<br>Seu rascunho: ${esc(r.label)}</p>`).join('')}${button('Conferi a lista; usar meu rascunho','reconcile-list')}</aside>`:''}`:`<label class="field">Buscar nesta lista<input data-search type="search" value="${esc(search)}"></label><div class="concrete-list">${refs.map((r,i)=>`<article class="card"><h2>${esc(r.label)}</h2><p>Referência ${page*20+i+1}${r.pending?' · aguardando sincronização':''}</p>${button('Abrir referência','open',`data-ref="${esc(r.id)}" aria-label="Abrir referência ${page*20+i+1}: ${esc(r.label)}"`)}</article>`).join('')||(listUnavailable?'<p>Não foi possível consultar esta lista. Tente novamente em Consultar lista salva.</p>':'<p>Nenhuma referência nesta lista. Você pode continuar sem responder.</p>')}</div><div class="toolbar">${button('Anteriores','previous-page',page?'':'disabled')}<span>Página ${page+1}</span>${button('Próximas','next-page',refs.length===20?'':'disabled')}</div><div class="concrete-rows">${workspace.inventories[c().id].map((r,i)=>`<label class="field">${esc(c().item_label)} ${i+1}<textarea rows="2" data-row="${esc(r.id)}" maxlength="20000">${esc(r.label)}</textarea></label>`).join('')}</div>${button('Adicionar outra linha','add-row')}`}<details><summary>Outro tipo neste tema</summary>${concreteBank.collections.filter(x=>x.theme_id===c().theme_id&&x.id!==c().id).map(x=>button(x.label,'collection',`data-collection="${x.id}"`)).join('')}</details>${route.view==='inventory'?button('Consultar lista salva','list'):''}`;
+  if(route.view==='inventory'||route.view==='list')body=`<h1 tabindex="-1">${esc(route.view==='inventory'?c().inventory_prompt:c().label)}</h1>${route.view==='inventory'?`<p>${esc(c().hint)}</p><div class="concrete-rows">${inventoryRowsHtml()}</div>${button('Adicionar outra linha','add-row')}${workspace.inventories[c().id].some(r=>r.conflict)?`<aside class="notice"><p>A confirmação anterior não foi aplicada. Confira a lista salva; seu rascunho foi preservado.</p>${workspace.inventories[c().id].filter(r=>r.conflict).map(r=>`<p>Atual: ${esc(r.remote?.label||'Referência ainda não criada')}<br>Seu rascunho: ${esc(r.label)}</p>`).join('')}${button('Conferi a lista; usar meu rascunho','reconcile-list')}</aside>`:''}`:`<label class="field">Buscar nesta lista<input data-search type="search" value="${esc(search)}"></label><div class="concrete-list">${refs.map((r,i)=>`<article class="card"><h2>${esc(r.label)}</h2>${contextSummary(r.id)}${contextSelect(r.id)}${contextButton(r.id)}${inlineContextHtml(r.id)}<p>Referência ${page*20+i+1}${r.pending?' · aguardando sincronização':''}</p>${button('Abrir referência','open',`data-ref="${esc(r.id)}" aria-label="Abrir referência ${page*20+i+1}: ${esc(r.label)}"`)}</article>`).join('')||(listUnavailable?'<p>Não foi possível consultar esta lista. Tente novamente em Consultar lista salva.</p>':'<p>Nenhuma referência nesta lista. Você pode continuar sem responder.</p>')}</div><div class="toolbar">${button('Anteriores','previous-page',page?'':'disabled')}<span>Página ${page+1}</span>${button('Próximas','next-page',refs.length===20?'':'disabled')}</div><div class="concrete-rows">${inventoryRowsHtml()}</div>${button('Adicionar outra linha','add-row')}`}<details><summary>Outro tipo neste tema</summary>${concreteBank.collections.filter(x=>x.theme_id===c().theme_id&&x.id!==c().id).map(x=>button(x.label,'collection',`data-collection="${x.id}"`)).join('')}</details>${route.view==='inventory'?button('Consultar lista salva','list'):''}`;
+  if(route.view==='list'&&workspace.inventories[c().id].some(row=>row.conflict))body+=`<aside class="notice"><p>A confirmação anterior não foi aplicada. Compare a versão atual e seu rascunho.</p>${workspace.inventories[c().id].filter(row=>row.conflict).map(row=>`<h2>${esc(row.label)}</h2><p>Atual: ${esc(row.remote?.label??'Ainda não criada')}</p>${contextComparison(row.remote?.details)}<p>Seu rascunho:</p>${contextComparison(workspace.details[row.id]?.value)}`).join('')}${button('Conferi a lista; usar meu rascunho','reconcile-list')}</aside>`;
   if(route.view==='detail')body=d()?detailHtml()+incomingRelationsHtml():'<h1 tabindex="-1">Referência indisponível</h1><p>Volte à lista para conferir o acesso ou tente novamente após conectar.</p>';
   root.innerHTML=`<section class="guided-repertoire concrete-repertoire">${body}<p data-concrete-error role="alert">${esc(error)}</p><p data-concrete-status role="status">${esc(notice)}</p><div class="concrete-actions">${button('Voltar','back')}${route.view==='themes'?button('Voltar ao estudo','exit'):continueButton()}${route.view!=='themes'?button('Pausar e voltar ao estudo','exit'):''}</div></section>`;
   reflectBusy();
@@ -183,16 +211,16 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  }
  async function continueInventory(){
   if(navigator.onLine&&workspace.inventories[c().id].some(r=>r.pending))await load();
-  const rows=workspace.inventories[c().id],filled=normalizeConcreteInventory(rows),changes=filled.filter(r=>{const row=rows.find(x=>x.id===r.id)!;return !row.pending&&row.original!==r.label;});
+  const rows=workspace.inventories[c().id],filled=normalizeConcreteInventory(rows),changes=filled.filter(r=>{const row=rows.find(x=>x.id===r.id)!;const detail=workspace.details[r.id];return !row.pending&&(row.original!==r.label||detail&&(!equal(normalizeConcreteDetails(c().id,detail.value),detail.baseline)||!equal(detail.privateFields,detail.baselinePrivate)));});
   await save();
-  if(rows.some(r=>r.conflict))throw Error('Confira a lista atual antes de confirmar seu rascunho.');
+  if(rows.some(r=>r.conflict||workspace.details[r.id]?.conflict))throw Error('Confira a lista atual antes de confirmar seu rascunho.');
   if(changes.length){
-   const operationId=crypto.randomUUID(),payload={operationId,profileId:o.profileId,expectedEpoch:epoch,bankId:concreteBank.bank_id,bankVersion:1,collectionId:c().id,rows:changes.map(r=>({...r,expectedRevision:rows.find(x=>x.id===r.id)!.expectedRevision}))};
-   for(const change of changes){const row=rows.find(x=>x.id===change.id)!;row.pending=operationId;row.pendingLabel=change.label;}
+   const operationId=crypto.randomUUID(),payload={operationId,profileId:o.profileId,expectedEpoch:epoch,bankId:concreteBank.bank_id,bankVersion:1,collectionId:c().id,rows:changes.map(r=>{const detail=workspace.details[r.id];return {id:r.id,label:r.label,expectedRevision:rows.find(x=>x.id===r.id)!.expectedRevision,...(detail?{details:normalizeConcreteDetails(c().id,detail.value),privateFields:detail.privateFields}:{})};})};
+   for(const change of changes){const row=rows.find(x=>x.id===change.id)!;row.pending=operationId;row.pendingLabel=change.label;const input=payload.rows.find(r=>r.id===row.id)!;if(input.details)row.pendingContext={value:structuredClone(input.details),privateFields:[...input.privateFields!]};}
    await save();
-   const receipt=await o.api('natural_inventory_save',payload);
+   let receipt:any;try{receipt=await o.api('natural_inventory_save',payload);}catch(e){if((e as any).status===409){for(const row of rows.filter(row=>row.pending===operationId)){delete row.pending;delete row.pendingLabel;row.conflict=true;}await load();await save();render();}throw e;}
    const confirmed=receipt.status==='confirmed';
-   for(const change of changes){const row=rows.find(x=>x.id===change.id)!;const saved=confirmed?receipt.result.references?.find((r:any)=>r.referenceId===row.id):undefined;if(confirmed&&!saved)throw Error('A confirmação da lista não informou todas as referências.');row.original=change.label;row.expectedRevision=saved?.revision??row.expectedRevision+1;row.pending=confirmed?undefined:operationId;workspace.references[row.id]={id:row.id,label:change.label,collection_id:c().id,reference_revision:row.expectedRevision,pending:!confirmed};}
+   for(const change of changes){const row=rows.find(x=>x.id===change.id)!;const saved=confirmed?receipt.result.references?.find((r:any)=>r.referenceId===row.id):undefined;if(confirmed&&!saved)throw Error('A confirmação da lista não informou todas as referências.');row.original=change.label;row.expectedRevision=saved?.revision??row.expectedRevision+1;if(confirmed)confirmInlineContext(row,row.expectedRevision);row.pending=confirmed?undefined:operationId;workspace.references[row.id]={id:row.id,label:change.label,collection_id:c().id,reference_revision:row.expectedRevision,pending:!confirmed};}
    if(confirmed)removeSavedInventoryRows(new Set(changes.map(change=>change.id)));
    notice=receipt.status==='confirmed'?'Lista salva. Escolha uma referência se quiser detalhar.':'Lista guardada neste aparelho; aguardando sincronização.';
   }else notice=rows.some(r=>r.pending)?'Sua lista aguarda sincronização. Você pode continuar.':'';
@@ -204,13 +232,14 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   if(navigator.onLine&&(d()?.pending||d()?.pendingName||d()?.legacyPending))await load();
   const detail=d();if(!detail){await navigate({view:'list',collectionId:route.collectionId});return;}const value=normalizeConcreteDetails(c().id,detail.value),privacy=[...new Set(detail.privateFields)].sort();
   await save();
-  if(detail.pending||detail.pendingName||detail.legacyPending){notice='A confirmação anterior aguarda sincronização. Sua edição posterior fica como rascunho; volte para confirmá-la depois.';await navigate(returnList(),true,notice);return;}
+  if(detail.pending||detail.pendingName||detail.legacyPending||Object.values(workspace.inventories).flat().some(row=>row.id===route.referenceId&&row.pending&&row.pendingContext)){notice='A confirmação anterior aguarda sincronização. Sua edição posterior fica como rascunho; volte para confirmá-la depois.';await navigate(returnList(),true,notice);return;}
   if(!equal(value,detail.baseline)||!equal(privacy,[...detail.baselinePrivate].sort())){
    if(detail.conflict)throw Error('Confira a versão atual antes de confirmar. Seu rascunho continua guardado.');
    const operationId=crypto.randomUUID();detail.pending={id:operationId,value,privateFields:privacy};await save();const receipt=await o.api('natural_details_save',{...scope(),operationId,expectedEpoch:epoch,expectedRevision:detail.baseRevision,bankId:concreteBank.bank_id,bankVersion:1,collectionId:c().id,details:value,privateFields:privacy});
    if(receipt.status==='confirmed'){detail.baseRevision=receipt.result.revision;detail.baseline=value;detail.baselinePrivate=privacy;delete detail.pending;epoch=receipt.result.epoch;if(workspace.references[route.referenceId!])workspace.references[route.referenceId!]={...workspace.references[route.referenceId!],reference_revision:receipt.result.revision};notice='Detalhes confirmados.';}
    else{detail.pending={id:operationId,value,privateFields:privacy};notice='Detalhes guardados neste aparelho; aguardando sincronização.';}
   }else notice='';
+  const inventoryRow=workspace.inventories[c().id]?.find(row=>row.id===route.referenceId);if(inventoryRow&&!inventoryRow.pending&&inventoryRow.label===detail.label){inventoryRow.expectedRevision=detail.baseRevision;inventoryRow.conflict=false;delete inventoryRow.pendingContext;}
   await navigate(returnList(),true,notice);
  }
  root.addEventListener('input',event=>{
@@ -219,7 +248,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   if(el.hasAttribute('data-name')){d().nameDraft=el.value;autosave();}
   if(el.dataset.legacyChoice||el.dataset.legacyCustom){const detail=d(),id=el.dataset.legacyChoice??el.dataset.legacyCustom!,old=detail.legacy?.find(i=>i.id===id),q=guidedQuestion(old?.provenance.questionId);if(q){const choices=[...root.querySelectorAll<HTMLInputElement>(`[data-legacy-choice="${CSS.escape(id)}"]:checked`)].map(e=>e.value),custom=root.querySelector<HTMLTextAreaElement>(`[data-legacy-custom="${CSS.escape(id)}"]`)?.value??'';detail.legacyDrafts??={};detail.legacyDrafts[id]=q.type==='single'?choices[0]:custom?{choices,custom}:choices;autosave();}}
   if(el.dataset.legacy){const detail=d();if(detail){detail.legacyDrafts??={};detail.legacyDrafts[el.dataset.legacy]=el.value;autosave();}}
-  if(el.dataset.row){workspace.inventories[c().id].find(r=>r.id===el.dataset.row)!.label=el.value;autosave();}
+  if(el.dataset.row){workspace.inventories[c().id].find(r=>r.id===el.dataset.row)!.label=el.value;if(workspace.details[el.dataset.row])workspace.details[el.dataset.row].label=el.value;autosave();}
   if(el.dataset.naturalRow){const rows=d().value.fields[el.dataset.field!] as NaturalRow[],row=rows.find(r=>r.id===el.dataset.naturalRow)!;if(el.dataset.column==='text'&&el.value!==row.text)delete row.referenceId;row[el.dataset.column!]=el.value;autosave();}
   if(el.dataset.concreteField&&el.tagName==='TEXTAREA'){const field=naturalFields(c().id).find(f=>f.id===el.dataset.concreteField)!;d().value.fields[field.id]=field.type==='ordered_name_list'?el.value.split('\n'):el.value;autosave();}
   if(el.hasAttribute('data-search')){search=el.value;page=0;}
@@ -228,6 +257,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  root.addEventListener('change',event=>{
   if(disposed||previousDispose)return;
   const el=event.target as HTMLInputElement;
+  if(el.dataset.contextTarget){workspace.contextTargets=(workspace.contextTargets??[]).filter(id=>id!==el.dataset.contextTarget);if(el.checked)workspace.contextTargets.push(el.dataset.contextTarget);autosave();}
   if(el.dataset.aspect){d().value.selected=d().value.selected.filter(id=>id!==el.dataset.aspect);if(el.checked)d().value.selected.push(el.dataset.aspect);root.querySelector<HTMLElement>(`[id="fields-${el.dataset.aspect}"]`)!.hidden=!el.checked;autosave(el.checked?'Campos opcionais disponíveis logo abaixo. Rascunho guardado neste aparelho.':'Campos recolhidos; o texto continua no rascunho.');}
   if(el.dataset.private){const field=naturalFields(c().id).find(f=>f.id===el.dataset.private);if(field)setFieldPrivacy(field,el.checked);else{d().privateFields=d().privateFields.filter(id=>id!==el.dataset.private);if(el.checked)d().privateFields.push(el.dataset.private);}autosave();}
   if(el.dataset.concreteField&&el.type!=='textarea'&&el.tagName==='INPUT'){const key=el.dataset.concreteField,values=d().value.fields;if(el.type==='radio')values[key]=el.value;else{const old=values[key],next=(Array.isArray(old)?old.filter(x=>typeof x==='string') as string[]:[]).filter(x=>x!==el.value);if(el.checked)next.push(el.value);values[key]=next;}autosave();}
@@ -239,6 +269,18 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   const el=(event.target as Element).closest<HTMLElement>('[data-concrete]');if(!el||busy)return;busy=true;reflectBusy();error='';
   try{
    const action=el.dataset.concrete;
+
+   if(action==='inline-context'){await prepareInline(el.dataset.ref!);workspace.inlineReferenceId=el.dataset.ref;workspace.contextTargets=[];picker=null;await save();render();root.querySelector<HTMLElement>('.natural-inline-context summary')?.focus();}
+   if(action==='close-inline-context'){delete workspace.inlineReferenceId;workspace.contextTargets=[];picker=null;await save();render();}
+   if(action==='apply-inline-context'){
+    const origin=d();if(!origin)throw Error('Abra o contexto de uma linha.');const source=structuredClone(origin.value.fields),keys=c().facets.slice(0,2).map(f=>f.id).filter(key=>source[key]);if(!keys.length)throw Error('Informe o contexto que deseja aplicar.');const ids=(workspace.contextTargets??[]).filter(id=>id!==workspace.inlineReferenceId);if(!ids.length)throw Error('Selecione as linhas que devem receber este contexto.');
+    for(const id of ids)await prepareInline(id);
+    // Validate every target before changing drafts. Existing independent text is never silently replaced.
+    for(const id of ids)for(const key of keys){const prior=workspace.details[id].value.fields[key],value=source[key];if(prior&&!Array.isArray(prior)&&!equal(prior,value))throw Error('Uma linha já tem outro contexto. Edite essa linha individualmente antes de aplicar.');}
+    for(const id of ids){const detail=workspace.details[id];for(const key of keys){const value=source[key],prior=detail.value.fields[key];detail.value.fields[key]=Array.isArray(value)?[...(Array.isArray(prior)?prior:[]),...value.map(v=>{if(typeof v==='string')return v;const copy={...v,id:crypto.randomUUID()};if(origin.privateFields.includes(key+':'+v.id))detail.privateFields.push(key+':'+copy.id);return copy;})] as NaturalValue:value;if(origin.privateFields.includes(key)&&!detail.privateFields.includes(key))detail.privateFields.push(key);}}
+    workspace.contextTargets=[];await save();render();status('Contexto acrescentado somente às linhas selecionadas. Confira e toque Continuar para confirmar.');
+   }
+
    if(action==='add-natural-row'){
     const key=el.dataset.field!;const list=d().value.fields[key];picker=null;d().value.fields[key]=[...(Array.isArray(list)?list as NaturalRow[]:[]),{id:crypto.randomUUID()}];await save();render();root.querySelector<HTMLElement>(`[data-natural-editor="${CSS.escape(key)}"]`)?.setAttribute('open','');root.querySelector<HTMLElement>(`[data-natural-rows="${CSS.escape(key)}"] .natural-row:last-child textarea`)?.focus();
    }
@@ -270,13 +312,13 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
    if(action==='list')await navigate({view:'list',collectionId:c().id});
    if(action==='open')await navigate({view:'detail',collectionId:c().id,referenceId:el.dataset.ref});
    if(action==='resume'){const id=workspace.lastReferenceId!;await navigate({view:'detail',collectionId:workspace.details[id].collectionId,referenceId:id});}
-   if(action==='add-row'){workspace.inventories[c().id].push(newRow());await save();render();root.querySelector<HTMLInputElement>('.concrete-rows label:last-child textarea, .concrete-rows label:last-child input')?.focus();}
+   if(action==='add-row'){workspace.inventories[c().id].push(newRow());await save();render();root.querySelector<HTMLTextAreaElement>('.concrete-rows .natural-inventory-row:last-child [data-row]')?.focus();}
    if(action==='continue'){if(route.view==='inventory'||route.view==='list')await continueInventory();else if(route.view==='detail')await continueDetail();else await navigate({view:'themes'});}
    if(action==='back')back();
    if(action==='exit')await leave();
    if(action==='next-page'||action==='previous-page'){page+=action==='next-page'?1:-1;await load();render(true);}
    if(action==='clear-choice'){delete (el.dataset.field!.startsWith('common.')?d().value.common:d().value.fields)[el.dataset.field!];root.querySelectorAll<HTMLInputElement>(`input[data-concrete-field="${el.dataset.field}"]`).forEach(x=>x.checked=false);autosave();}
-   if(action==='reconcile-list'){await load();for(const row of workspace.inventories[c().id])if(row.conflict&&row.remote){row.expectedRevision=row.remote.revision;row.original=row.remote.label;row.conflict=false;delete row.remote;}await save();render();}
+   if(action==='reconcile-list'){await load();for(const row of workspace.inventories[c().id])if(row.conflict&&row.remote){row.expectedRevision=row.remote.revision;row.original=row.remote.label;row.conflict=false;const detail=workspace.details[row.id];if(detail){detail.baseRevision=row.remote.revision;detail.baseline=structuredClone(row.remote.details??empty());detail.baselinePrivate=[...(row.remote.privateFields??[])];detail.conflict=false;}delete row.pendingContext;delete row.remote;}await save();render();}
    if(action==='reconcile'){if(!server||d().pending||d().legacyPending)throw Error('Conecte-se e confira a confirmação pendente primeiro.');d().baseRevision=server.reference.reference_revision;d().baseline=server.details;d().baselinePrivate=server.privateFields;d().legacy=server.legacy;d().conflict=false;epoch=server.epoch;cacheReference({...server.reference,label:server.label},server.label,server.reference.reference_revision);await save();render();}
    if(action==='rename'){
     const detail=d(),label=(detail.nameDraft??detail.label).trim();if(!label)throw Error('Informe um nome, apelido ou descrição para esta referência.');
