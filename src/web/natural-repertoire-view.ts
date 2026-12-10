@@ -197,7 +197,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  }
  function entryForm(adding=false){
   const detail=d(),basic=entryFields(c().id),row=adding?currentRow():null;
-  return basic.filter(meta=>adding||meta.purpose!=='story'||!ordinaryPieces().length).map(meta=>meta.purpose==='identity'?`<label class="field">${esc(meta.label)}<input ${adding?`data-row="${esc(row!.id)}"`:'data-name'} maxlength="20000" value="${esc(adding?row!.label:detail.nameDraft??detail.label)}" placeholder="${esc(c().recipeId==='comida'?'Espaguete ao molho sugo':'')}"></label>`:simpleField(naturalFields(c().id).find(f=>f.id===meta.sourceFieldId)!,meta.label,detail.value.fields[meta.sourceFieldId],c().recipeId==='comida'&&meta.purpose==='context'?'Italiana':'',meta.multiline)).join('');
+  return basic.filter(meta=>adding||meta.purpose!=='story'||!ordinaryPieces().length).map(meta=>meta.purpose==='identity'?`<label class="field">${esc(meta.label)}<input ${adding?`data-row="${esc(row!.id)}"`:'data-name'} maxlength="20000" value="${esc(adding?row!.label:detail.nameDraft??detail.label)}" placeholder="${esc(c().recipeId==='comida'?'Ex.: Espaguete ao molho sugo':'')}"></label>`:simpleField(naturalFields(c().id).find(f=>f.id===meta.sourceFieldId)!,meta.label,detail.value.fields[meta.sourceFieldId],c().recipeId==='comida'&&meta.purpose==='context'?'Ex.: Italiana':'',meta.multiline)).join('');
  }
  function inventoryRowsHtml(){return entryForm(true);}
 
@@ -210,7 +210,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  function semanticEditors(scope='item'){
   const detail=d(),basicContext=new Set(entryFields(c().id).filter(f=>f.purpose==='context').map(f=>f.sourceFieldId));
   const fields=scope==='item'?naturalFields(c().id).filter(f=>(detail.value.fields[f.id]||detail.baseline.fields[f.id])&&!basicContext.has(f.id)&&(f.id!==c().initial_detail.id||ordinaryPieces().length>0)).map(f=>({item:{provenance:{fieldId:f.id}},html:simpleField(f,semanticField({provenance:{fieldId:f.id}}).label,detail.value.fields[f.id])})):[];
-  const earlier=extraPieces().filter(i=>semanticField(i).scope===scope&&!(['identity.label','RGC-001'].includes(i.provenance?.questionId)&&i.guided_reference_id===(detail.primaryReferenceId??route.referenceId))).map(item=>({item,html:extraEditor(item)}));
+  const earlier=extraPieces().filter(i=>semanticField(i).scope===scope&&(!i.readingCovered||detail.legacyDrafts?.[i.id]!==undefined)&&!(['identity.label','RGC-001'].includes(i.provenance?.questionId)&&i.guided_reference_id===(detail.primaryReferenceId??route.referenceId))).map(item=>({item,html:extraEditor(item)}));
   const movedDrafts=scope==='item'?extraPieces().filter(i=>semanticField(i).scope!=='item'&&detail.legacyDrafts?.[i.id]!==undefined).map(item=>({item,html:extraEditor(item)})):[];
   return grouped([...fields,...earlier,...movedDrafts]);
  }
@@ -234,7 +234,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   if(route.panel==='preferences')return title+`<h2>Preferências de estudo</h2><p>Estas escolhas não autorizam o envio dos seus relatos.</p>`+semanticEditors('preference');
   if(route.panel==='organize')return title+organizeHtml();
   if(route.panel==='memory')return title+conflictHtml()+`<label class="field">Que lembrança você quer acrescentar?<textarea aria-label="Que lembrança você quer acrescentar?" data-new-memory rows="7" maxlength="20000">${esc(detail.newMemory??'')}</textarea></label>`;
-  if(route.panel==='edit'||route.panel==='fields')return title+conflictHtml()+(detail.entryKind==='earlier'?`<label class="field">Como registrei este item<textarea aria-label="Como registrei este item" data-name rows="6" maxlength="20000">${esc(detail.nameDraft??detail.label)}</textarea></label>`:entryForm())+semanticEditors();
+  if(route.panel==='edit'||route.panel==='fields')return title+conflictHtml()+(detail.entryKind==='earlier'?`<label class="field">O que você contou<textarea aria-label="O que você contou" data-name rows="6" maxlength="20000">${esc(detail.nameDraft??detail.label)}</textarea></label>`:entryForm())+semanticEditors();
   const contextIds=new Set(c().facets.map(f=>f.id)),stories=pieces.filter(i=>isOrdinaryFragment(i)&&!contextIds.has(i.provenance?.fieldId)),pending=detail.pending||detail.pendingName||detail.legacyPending;
   return title+contextSummary(route.referenceId!)+`<h2>O que você contou</h2>${stories.length?savedStory(stories):'<p>Você guardou o nome. Pode acrescentar uma lembrança quando desejar.</p>'}${pending?'<p role="status">Sua alteração está guardada neste aparelho e aguarda sincronização.</p>':draftExists()?'<p>Há um rascunho guardado neste aparelho.</p>':''}<div class="toolbar">${button('Editar','edit-main')}${button('Acrescentar lembrança','add-memory')}</div><details class="natural-secondary-actions"><summary>Mais opções</summary>${button('Privacidade','privacy')}${button('Histórico','history')}${pieces.some(i=>semanticField(i).scope==='preference')?button('Preferências de estudo','preferences'):''}</details>`;
  }

@@ -5,7 +5,7 @@
     "section": "control",
     "scope": "control",
     "order": 0,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.componentes.nomes": {
     "key": "coz_pratos.componentes.nomes",
@@ -13,7 +13,7 @@
     "section": "about",
     "scope": "item",
     "order": 1,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.sabor": {
     "key": "coz_pratos.sabor",
@@ -21,7 +21,7 @@
     "section": "control",
     "scope": "control",
     "order": 2,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.sabor.descricao": {
     "key": "coz_pratos.sabor.descricao",
@@ -29,7 +29,7 @@
     "section": "about",
     "scope": "item",
     "order": 3,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.preparo": {
     "key": "coz_pratos.preparo",
@@ -37,7 +37,7 @@
     "section": "control",
     "scope": "control",
     "order": 4,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.preparo.passos": {
     "key": "coz_pratos.preparo.passos",
@@ -45,15 +45,15 @@
     "section": "about",
     "scope": "item",
     "order": 5,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.preparo.ordem": {
     "key": "coz_pratos.preparo.ordem",
-    "label": "O que precisa ser preparado primeiro",
+    "label": "Etapas que dependem de outras",
     "section": "about",
     "scope": "item",
     "order": 6,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.lugares": {
     "key": "coz_pratos.lugares",
@@ -61,7 +61,7 @@
     "section": "control",
     "scope": "control",
     "order": 7,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.lugares.nomes": {
     "key": "coz_pratos.lugares.nomes",
@@ -69,7 +69,7 @@
     "section": "places",
     "scope": "item",
     "order": 8,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.lugares.contexto": {
     "key": "coz_pratos.lugares.contexto",
@@ -77,7 +77,7 @@
     "section": "places",
     "scope": "item",
     "order": 9,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.pessoas": {
     "key": "coz_pratos.pessoas",
@@ -85,7 +85,7 @@
     "section": "control",
     "scope": "control",
     "order": 10,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.pessoas.nomes": {
     "key": "coz_pratos.pessoas.nomes",
@@ -93,7 +93,7 @@
     "section": "connections",
     "scope": "item",
     "order": 11,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.pessoas.ocasiao": {
     "key": "coz_pratos.pessoas.ocasiao",
@@ -101,7 +101,7 @@
     "section": "connections",
     "scope": "item",
     "order": 12,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.ocasiao": {
     "key": "coz_pratos.ocasiao",
@@ -109,7 +109,7 @@
     "section": "control",
     "scope": "control",
     "order": 13,
-    "version": 2
+    "version": 3
   },
   "coz_pratos.ocasiao.relato": {
     "key": "coz_pratos.ocasiao.relato",
@@ -117,7 +117,7 @@
     "section": "experience",
     "scope": "item",
     "order": 14,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.aparencia": {
     "key": "coz_ingredientes.aparencia",
@@ -125,7 +125,7 @@
     "section": "control",
     "scope": "control",
     "order": 15,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.aparencia.descricao": {
     "key": "coz_ingredientes.aparencia.descricao",
@@ -133,7 +133,7 @@
     "section": "about",
     "scope": "item",
     "order": 16,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.pratos": {
     "key": "coz_ingredientes.pratos",
@@ -141,7 +141,7 @@
     "section": "control",
     "scope": "control",
     "order": 17,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.pratos.nomes": {
     "key": "coz_ingredientes.pratos.nomes",
@@ -149,7 +149,7 @@
     "section": "about",
     "scope": "item",
     "order": 18,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.uso": {
     "key": "coz_ingredientes.uso",
@@ -157,15 +157,15 @@
     "section": "control",
     "scope": "control",
     "order": 19,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.uso.uso": {
     "key": "coz_ingredientes.uso.uso",
-    "label": "Uso do ingrediente",
+    "label": "Como uso esse ingrediente",
     "section": "about",
     "scope": "item",
     "order": 20,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.mudanca": {
     "key": "coz_ingredientes.mudanca",
@@ -173,7 +173,7 @@
     "section": "control",
     "scope": "control",
     "order": 21,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.mudanca.antes_depois": {
     "key": "coz_ingredientes.mudanca.antes_depois",
@@ -181,7 +181,7 @@
     "section": "about",
     "scope": "item",
     "order": 22,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.mudanca.preparo": {
     "key": "coz_ingredientes.mudanca.preparo",
@@ -189,7 +189,7 @@
     "section": "about",
     "scope": "item",
     "order": 23,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.escolha": {
     "key": "coz_ingredientes.escolha",
@@ -197,7 +197,7 @@
     "section": "control",
     "scope": "control",
     "order": 24,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.escolha.criterios": {
     "key": "coz_ingredientes.escolha.criterios",
@@ -205,7 +205,7 @@
     "section": "about",
     "scope": "item",
     "order": 25,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.lembranca": {
     "key": "coz_ingredientes.lembranca",
@@ -213,7 +213,7 @@
     "section": "control",
     "scope": "control",
     "order": 26,
-    "version": 2
+    "version": 3
   },
   "coz_ingredientes.lembranca.contexto": {
     "key": "coz_ingredientes.lembranca.contexto",
@@ -221,7 +221,7 @@
     "section": "experience",
     "scope": "item",
     "order": 27,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.etapas": {
     "key": "coz_preparos.etapas",
@@ -229,7 +229,7 @@
     "section": "control",
     "scope": "control",
     "order": 28,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.etapas.passos": {
     "key": "coz_preparos.etapas.passos",
@@ -237,7 +237,7 @@
     "section": "about",
     "scope": "item",
     "order": 29,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.espera": {
     "key": "coz_preparos.espera",
@@ -245,7 +245,7 @@
     "section": "control",
     "scope": "control",
     "order": 30,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.espera.dependencia": {
     "key": "coz_preparos.espera.dependencia",
@@ -253,7 +253,7 @@
     "section": "about",
     "scope": "item",
     "order": 31,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.utensilios": {
     "key": "coz_preparos.utensilios",
@@ -261,7 +261,7 @@
     "section": "control",
     "scope": "control",
     "order": 32,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.utensilios.nomes": {
     "key": "coz_preparos.utensilios.nomes",
@@ -269,7 +269,7 @@
     "section": "about",
     "scope": "item",
     "order": 33,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.utensilios.uso": {
     "key": "coz_preparos.utensilios.uso",
@@ -277,7 +277,7 @@
     "section": "about",
     "scope": "item",
     "order": 34,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.ponto": {
     "key": "coz_preparos.ponto",
@@ -285,7 +285,7 @@
     "section": "control",
     "scope": "control",
     "order": 35,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.ponto.sinal": {
     "key": "coz_preparos.ponto.sinal",
@@ -293,7 +293,7 @@
     "section": "about",
     "scope": "item",
     "order": 36,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.variacao": {
     "key": "coz_preparos.variacao",
@@ -301,7 +301,7 @@
     "section": "control",
     "scope": "control",
     "order": 37,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.variacao.diferenca": {
     "key": "coz_preparos.variacao.diferenca",
@@ -309,7 +309,7 @@
     "section": "about",
     "scope": "item",
     "order": 38,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.aprendi": {
     "key": "coz_preparos.aprendi",
@@ -317,15 +317,15 @@
     "section": "control",
     "scope": "control",
     "order": 39,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.aprendi.origem": {
     "key": "coz_preparos.aprendi.origem",
-    "label": "Origem da aprendizagem culinária",
+    "label": "Onde ou com quem aprendi",
     "section": "experience",
     "scope": "item",
     "order": 40,
-    "version": 2
+    "version": 3
   },
   "coz_preparos.aprendi.lembranca": {
     "key": "coz_preparos.aprendi.lembranca",
@@ -333,7 +333,7 @@
     "section": "experience",
     "scope": "item",
     "order": 41,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.som": {
     "key": "mus_faixas.som",
@@ -341,7 +341,7 @@
     "section": "control",
     "scope": "control",
     "order": 42,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.som.detalhe": {
     "key": "mus_faixas.som.detalhe",
@@ -349,7 +349,7 @@
     "section": "about",
     "scope": "item",
     "order": 43,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.letra": {
     "key": "mus_faixas.letra",
@@ -357,7 +357,7 @@
     "section": "control",
     "scope": "control",
     "order": 44,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.letra.ideia": {
     "key": "mus_faixas.letra.ideia",
@@ -365,7 +365,7 @@
     "section": "about",
     "scope": "item",
     "order": 45,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.letra.sentido": {
     "key": "mus_faixas.letra.sentido",
@@ -373,7 +373,7 @@
     "section": "experience",
     "scope": "item",
     "order": 46,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.voz": {
     "key": "mus_faixas.voz",
@@ -381,23 +381,23 @@
     "section": "control",
     "scope": "control",
     "order": 47,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.voz.nomes": {
     "key": "mus_faixas.voz.nomes",
-    "label": "Vozes ou personagens da letra",
+    "label": "Quem fala ou aparece na letra",
     "section": "connections",
     "scope": "item",
     "order": 48,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.voz.situacao": {
     "key": "mus_faixas.voz.situacao",
-    "label": "Fala ou ação na letra",
+    "label": "O que essas vozes ou personagens dizem ou fazem",
     "section": "connections",
     "scope": "item",
     "order": 49,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.versoes": {
     "key": "mus_faixas.versoes",
@@ -405,7 +405,7 @@
     "section": "control",
     "scope": "control",
     "order": 50,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.versoes.nomes": {
     "key": "mus_faixas.versoes.nomes",
@@ -413,7 +413,7 @@
     "section": "connections",
     "scope": "item",
     "order": 51,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.versoes.diferenca": {
     "key": "mus_faixas.versoes.diferenca",
@@ -421,7 +421,7 @@
     "section": "about",
     "scope": "item",
     "order": 52,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.escuta": {
     "key": "mus_faixas.escuta",
@@ -429,7 +429,7 @@
     "section": "control",
     "scope": "control",
     "order": 53,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.escuta.situacao": {
     "key": "mus_faixas.escuta.situacao",
@@ -437,7 +437,7 @@
     "section": "experience",
     "scope": "item",
     "order": 54,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.escuta.companhia": {
     "key": "mus_faixas.escuta.companhia",
@@ -445,7 +445,7 @@
     "section": "connections",
     "scope": "item",
     "order": 55,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.trecho": {
     "key": "mus_faixas.trecho",
@@ -453,15 +453,15 @@
     "section": "control",
     "scope": "control",
     "order": 56,
-    "version": 2
+    "version": 3
   },
   "mus_faixas.trecho.parte": {
     "key": "mus_faixas.trecho.parte",
-    "label": "Parte cantada ou tocada",
+    "label": "A parte que canto ou toco",
     "section": "experience",
     "scope": "item",
     "order": 57,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.faixas": {
     "key": "mus_albuns.faixas",
@@ -469,7 +469,7 @@
     "section": "control",
     "scope": "control",
     "order": 58,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.faixas.nomes": {
     "key": "mus_albuns.faixas.nomes",
@@ -477,7 +477,7 @@
     "section": "about",
     "scope": "item",
     "order": 59,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.ordem": {
     "key": "mus_albuns.ordem",
@@ -485,7 +485,7 @@
     "section": "control",
     "scope": "control",
     "order": 60,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.ordem.sequencia": {
     "key": "mus_albuns.ordem.sequencia",
@@ -493,7 +493,7 @@
     "section": "about",
     "scope": "item",
     "order": 61,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.capa": {
     "key": "mus_albuns.capa",
@@ -501,7 +501,7 @@
     "section": "control",
     "scope": "control",
     "order": 62,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.capa.detalhe": {
     "key": "mus_albuns.capa.detalhe",
@@ -509,7 +509,7 @@
     "section": "about",
     "scope": "item",
     "order": 63,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.participantes": {
     "key": "mus_albuns.participantes",
@@ -517,7 +517,7 @@
     "section": "control",
     "scope": "control",
     "order": 64,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.participantes.nomes": {
     "key": "mus_albuns.participantes.nomes",
@@ -525,7 +525,7 @@
     "section": "connections",
     "scope": "item",
     "order": 65,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.contraste": {
     "key": "mus_albuns.contraste",
@@ -533,7 +533,7 @@
     "section": "control",
     "scope": "control",
     "order": 66,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.contraste.partes": {
     "key": "mus_albuns.contraste.partes",
@@ -541,7 +541,7 @@
     "section": "about",
     "scope": "item",
     "order": 67,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.contraste.diferenca": {
     "key": "mus_albuns.contraste.diferenca",
@@ -549,7 +549,7 @@
     "section": "about",
     "scope": "item",
     "order": 68,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.historia": {
     "key": "mus_albuns.historia",
@@ -557,7 +557,7 @@
     "section": "control",
     "scope": "control",
     "order": 69,
-    "version": 2
+    "version": 3
   },
   "mus_albuns.historia.contexto": {
     "key": "mus_albuns.historia.contexto",
@@ -565,7 +565,7 @@
     "section": "experience",
     "scope": "item",
     "order": 70,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.obras": {
     "key": "mus_artistas.obras",
@@ -573,7 +573,7 @@
     "section": "control",
     "scope": "control",
     "order": 71,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.obras.nomes": {
     "key": "mus_artistas.obras.nomes",
@@ -581,7 +581,7 @@
     "section": "connections",
     "scope": "item",
     "order": 72,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.som": {
     "key": "mus_artistas.som",
@@ -589,7 +589,7 @@
     "section": "control",
     "scope": "control",
     "order": 73,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.som.detalhe": {
     "key": "mus_artistas.som.detalhe",
@@ -597,7 +597,7 @@
     "section": "about",
     "scope": "item",
     "order": 74,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.apresentacao": {
     "key": "mus_artistas.apresentacao",
@@ -605,7 +605,7 @@
     "section": "control",
     "scope": "control",
     "order": 75,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.apresentacao.apresentacao": {
     "key": "mus_artistas.apresentacao.apresentacao",
@@ -613,7 +613,7 @@
     "section": "experience",
     "scope": "item",
     "order": 76,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.apresentacao.parte": {
     "key": "mus_artistas.apresentacao.parte",
@@ -621,7 +621,7 @@
     "section": "experience",
     "scope": "item",
     "order": 77,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.mudanca": {
     "key": "mus_artistas.mudanca",
@@ -629,7 +629,7 @@
     "section": "control",
     "scope": "control",
     "order": 78,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.mudanca.trabalhos": {
     "key": "mus_artistas.mudanca.trabalhos",
@@ -637,7 +637,7 @@
     "section": "connections",
     "scope": "item",
     "order": 79,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.mudanca.diferenca": {
     "key": "mus_artistas.mudanca.diferenca",
@@ -645,7 +645,7 @@
     "section": "about",
     "scope": "item",
     "order": 80,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.interesse": {
     "key": "mus_artistas.interesse",
@@ -653,7 +653,7 @@
     "section": "control",
     "scope": "control",
     "order": 81,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.interesse.motivo": {
     "key": "mus_artistas.interesse.motivo",
@@ -661,7 +661,7 @@
     "section": "preference",
     "scope": "item",
     "order": 82,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.contato": {
     "key": "mus_artistas.contato",
@@ -669,7 +669,7 @@
     "section": "control",
     "scope": "control",
     "order": 83,
-    "version": 2
+    "version": 3
   },
   "mus_artistas.contato.contexto": {
     "key": "mus_artistas.contato.contexto",
@@ -677,7 +677,7 @@
     "section": "experience",
     "scope": "item",
     "order": 84,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.musicas": {
     "key": "mus_playlists.musicas",
@@ -685,7 +685,7 @@
     "section": "control",
     "scope": "control",
     "order": 85,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.musicas.nomes": {
     "key": "mus_playlists.musicas.nomes",
@@ -693,7 +693,7 @@
     "section": "about",
     "scope": "item",
     "order": 86,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.escolha": {
     "key": "mus_playlists.escolha",
@@ -701,7 +701,7 @@
     "section": "control",
     "scope": "control",
     "order": 87,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.escolha.criterio": {
     "key": "mus_playlists.escolha.criterio",
@@ -709,7 +709,7 @@
     "section": "about",
     "scope": "item",
     "order": 88,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.ordem": {
     "key": "mus_playlists.ordem",
@@ -717,7 +717,7 @@
     "section": "control",
     "scope": "control",
     "order": 89,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.ordem.ordem": {
     "key": "mus_playlists.ordem.ordem",
@@ -725,7 +725,7 @@
     "section": "about",
     "scope": "item",
     "order": 90,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.uso": {
     "key": "mus_playlists.uso",
@@ -733,7 +733,7 @@
     "section": "control",
     "scope": "control",
     "order": 91,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.uso.situacao": {
     "key": "mus_playlists.uso.situacao",
@@ -741,7 +741,7 @@
     "section": "experience",
     "scope": "item",
     "order": 92,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.encontro": {
     "key": "mus_playlists.encontro",
@@ -749,7 +749,7 @@
     "section": "control",
     "scope": "control",
     "order": 93,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.encontro.passos": {
     "key": "mus_playlists.encontro.passos",
@@ -757,7 +757,7 @@
     "section": "about",
     "scope": "item",
     "order": 94,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.pessoas": {
     "key": "mus_playlists.pessoas",
@@ -765,7 +765,7 @@
     "section": "control",
     "scope": "control",
     "order": 95,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.pessoas.pessoa": {
     "key": "mus_playlists.pessoas.pessoa",
@@ -773,15 +773,15 @@
     "section": "connections",
     "scope": "item",
     "order": 96,
-    "version": 2
+    "version": 3
   },
   "mus_playlists.pessoas.contexto": {
     "key": "mus_playlists.pessoas.contexto",
-    "label": "Vínculo com a playlist",
+    "label": "Por que associo essa pessoa à seleção",
     "section": "connections",
     "scope": "item",
     "order": 97,
-    "version": 2
+    "version": 3
   },
   "liv_obras.personagens": {
     "key": "liv_obras.personagens",
@@ -789,7 +789,7 @@
     "section": "control",
     "scope": "control",
     "order": 98,
-    "version": 2
+    "version": 3
   },
   "liv_obras.personagens.nomes": {
     "key": "liv_obras.personagens.nomes",
@@ -797,7 +797,7 @@
     "section": "connections",
     "scope": "item",
     "order": 99,
-    "version": 2
+    "version": 3
   },
   "liv_obras.personagens.acao": {
     "key": "liv_obras.personagens.acao",
@@ -805,7 +805,7 @@
     "section": "connections",
     "scope": "item",
     "order": 100,
-    "version": 2
+    "version": 3
   },
   "liv_obras.cena": {
     "key": "liv_obras.cena",
@@ -813,7 +813,7 @@
     "section": "control",
     "scope": "control",
     "order": 101,
-    "version": 2
+    "version": 3
   },
   "liv_obras.cena.passagem": {
     "key": "liv_obras.cena.passagem",
@@ -821,7 +821,7 @@
     "section": "about",
     "scope": "item",
     "order": 102,
-    "version": 2
+    "version": 3
   },
   "liv_obras.cena.contexto": {
     "key": "liv_obras.cena.contexto",
@@ -829,7 +829,7 @@
     "section": "about",
     "scope": "item",
     "order": 103,
-    "version": 2
+    "version": 3
   },
   "liv_obras.ideia": {
     "key": "liv_obras.ideia",
@@ -837,7 +837,7 @@
     "section": "control",
     "scope": "control",
     "order": 104,
-    "version": 2
+    "version": 3
   },
   "liv_obras.ideia.ideia": {
     "key": "liv_obras.ideia.ideia",
@@ -845,7 +845,7 @@
     "section": "about",
     "scope": "item",
     "order": 105,
-    "version": 2
+    "version": 3
   },
   "liv_obras.narracao": {
     "key": "liv_obras.narracao",
@@ -853,7 +853,7 @@
     "section": "control",
     "scope": "control",
     "order": 106,
-    "version": 2
+    "version": 3
   },
   "liv_obras.narracao.voz": {
     "key": "liv_obras.narracao.voz",
@@ -861,7 +861,7 @@
     "section": "about",
     "scope": "item",
     "order": 107,
-    "version": 2
+    "version": 3
   },
   "liv_obras.narracao.parte": {
     "key": "liv_obras.narracao.parte",
@@ -869,7 +869,7 @@
     "section": "about",
     "scope": "item",
     "order": 108,
-    "version": 2
+    "version": 3
   },
   "liv_obras.partes": {
     "key": "liv_obras.partes",
@@ -877,7 +877,7 @@
     "section": "control",
     "scope": "control",
     "order": 109,
-    "version": 2
+    "version": 3
   },
   "liv_obras.partes.organizacao": {
     "key": "liv_obras.partes.organizacao",
@@ -885,7 +885,7 @@
     "section": "about",
     "scope": "item",
     "order": 110,
-    "version": 2
+    "version": 3
   },
   "liv_obras.leitura": {
     "key": "liv_obras.leitura",
@@ -893,15 +893,15 @@
     "section": "control",
     "scope": "control",
     "order": 111,
-    "version": 2
+    "version": 3
   },
   "liv_obras.leitura.contexto": {
     "key": "liv_obras.leitura.contexto",
-    "label": "Contexto pessoal da leitura",
+    "label": "Pessoas, lugares ou fases da leitura",
     "section": "experience",
     "scope": "item",
     "order": 112,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.obra": {
     "key": "liv_personagens.obra",
@@ -909,7 +909,7 @@
     "section": "control",
     "scope": "control",
     "order": 113,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.obra.nomes": {
     "key": "liv_personagens.obra.nomes",
@@ -917,7 +917,7 @@
     "section": "connections",
     "scope": "item",
     "order": 114,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.acao": {
     "key": "liv_personagens.acao",
@@ -925,7 +925,7 @@
     "section": "control",
     "scope": "control",
     "order": 115,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.acao.acao": {
     "key": "liv_personagens.acao.acao",
@@ -933,7 +933,7 @@
     "section": "connections",
     "scope": "item",
     "order": 116,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.acao.cena": {
     "key": "liv_personagens.acao.cena",
@@ -941,7 +941,7 @@
     "section": "connections",
     "scope": "item",
     "order": 117,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.companhia": {
     "key": "liv_personagens.companhia",
@@ -949,7 +949,7 @@
     "section": "control",
     "scope": "control",
     "order": 118,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.companhia.nomes": {
     "key": "liv_personagens.companhia.nomes",
@@ -957,15 +957,15 @@
     "section": "connections",
     "scope": "item",
     "order": 119,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.companhia.relacao": {
     "key": "liv_personagens.companhia.relacao",
-    "label": "Relação entre personagens",
+    "label": "O que acontece entre os personagens",
     "section": "connections",
     "scope": "item",
     "order": 120,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.fala": {
     "key": "liv_personagens.fala",
@@ -973,7 +973,7 @@
     "section": "control",
     "scope": "control",
     "order": 121,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.fala.fala": {
     "key": "liv_personagens.fala.fala",
@@ -981,7 +981,7 @@
     "section": "connections",
     "scope": "item",
     "order": 122,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.fala.contexto": {
     "key": "liv_personagens.fala.contexto",
@@ -989,7 +989,7 @@
     "section": "connections",
     "scope": "item",
     "order": 123,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.mudanca": {
     "key": "liv_personagens.mudanca",
@@ -997,7 +997,7 @@
     "section": "control",
     "scope": "control",
     "order": 124,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.mudanca.antes_depois": {
     "key": "liv_personagens.mudanca.antes_depois",
@@ -1005,7 +1005,7 @@
     "section": "connections",
     "scope": "item",
     "order": 125,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.impressao": {
     "key": "liv_personagens.impressao",
@@ -1013,7 +1013,7 @@
     "section": "control",
     "scope": "control",
     "order": 126,
-    "version": 2
+    "version": 3
   },
   "liv_personagens.impressao.impressao": {
     "key": "liv_personagens.impressao.impressao",
@@ -1021,7 +1021,7 @@
     "section": "preference",
     "scope": "item",
     "order": 127,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.obra": {
     "key": "liv_passagens.obra",
@@ -1029,7 +1029,7 @@
     "section": "control",
     "scope": "control",
     "order": 128,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.obra.origem": {
     "key": "liv_passagens.obra.origem",
@@ -1037,7 +1037,7 @@
     "section": "connections",
     "scope": "item",
     "order": 129,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.conteudo": {
     "key": "liv_passagens.conteudo",
@@ -1045,7 +1045,7 @@
     "section": "control",
     "scope": "control",
     "order": 130,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.conteudo.conteudo": {
     "key": "liv_passagens.conteudo.conteudo",
@@ -1053,7 +1053,7 @@
     "section": "about",
     "scope": "item",
     "order": 131,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.envolvidos": {
     "key": "liv_passagens.envolvidos",
@@ -1061,7 +1061,7 @@
     "section": "control",
     "scope": "control",
     "order": 132,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.envolvidos.nomes": {
     "key": "liv_passagens.envolvidos.nomes",
@@ -1069,7 +1069,7 @@
     "section": "connections",
     "scope": "item",
     "order": 133,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.envolvidos.papel": {
     "key": "liv_passagens.envolvidos.papel",
@@ -1077,7 +1077,7 @@
     "section": "connections",
     "scope": "item",
     "order": 134,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.contexto": {
     "key": "liv_passagens.contexto",
@@ -1085,7 +1085,7 @@
     "section": "control",
     "scope": "control",
     "order": 135,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.contexto.contexto": {
     "key": "liv_passagens.contexto.contexto",
@@ -1093,7 +1093,7 @@
     "section": "about",
     "scope": "item",
     "order": 136,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.leitura": {
     "key": "liv_passagens.leitura",
@@ -1101,7 +1101,7 @@
     "section": "control",
     "scope": "control",
     "order": 137,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.leitura.interpretacao": {
     "key": "liv_passagens.leitura.interpretacao",
@@ -1109,7 +1109,7 @@
     "section": "experience",
     "scope": "item",
     "order": 138,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.vida": {
     "key": "liv_passagens.vida",
@@ -1117,15 +1117,15 @@
     "section": "control",
     "scope": "control",
     "order": 139,
-    "version": 2
+    "version": 3
   },
   "liv_passagens.vida.associacao": {
     "key": "liv_passagens.vida.associacao",
-    "label": "Relação pessoal com a passagem",
+    "label": "O que essa passagem me lembra da minha vida",
     "section": "experience",
     "scope": "item",
     "order": 140,
-    "version": 2
+    "version": 3
   },
   "fil_obras.personagens": {
     "key": "fil_obras.personagens",
@@ -1133,7 +1133,7 @@
     "section": "control",
     "scope": "control",
     "order": 141,
-    "version": 2
+    "version": 3
   },
   "fil_obras.personagens.nomes": {
     "key": "fil_obras.personagens.nomes",
@@ -1141,7 +1141,7 @@
     "section": "connections",
     "scope": "item",
     "order": 142,
-    "version": 2
+    "version": 3
   },
   "fil_obras.personagens.acao": {
     "key": "fil_obras.personagens.acao",
@@ -1149,7 +1149,7 @@
     "section": "connections",
     "scope": "item",
     "order": 143,
-    "version": 2
+    "version": 3
   },
   "fil_obras.cena": {
     "key": "fil_obras.cena",
@@ -1157,7 +1157,7 @@
     "section": "control",
     "scope": "control",
     "order": 144,
-    "version": 2
+    "version": 3
   },
   "fil_obras.cena.cena": {
     "key": "fil_obras.cena.cena",
@@ -1165,7 +1165,7 @@
     "section": "about",
     "scope": "item",
     "order": 145,
-    "version": 2
+    "version": 3
   },
   "fil_obras.episodio": {
     "key": "fil_obras.episodio",
@@ -1173,7 +1173,7 @@
     "section": "control",
     "scope": "control",
     "order": 146,
-    "version": 2
+    "version": 3
   },
   "fil_obras.episodio.parte": {
     "key": "fil_obras.episodio.parte",
@@ -1181,7 +1181,7 @@
     "section": "about",
     "scope": "item",
     "order": 147,
-    "version": 2
+    "version": 3
   },
   "fil_obras.episodio.acontecimento": {
     "key": "fil_obras.episodio.acontecimento",
@@ -1189,7 +1189,7 @@
     "section": "about",
     "scope": "item",
     "order": 148,
-    "version": 2
+    "version": 3
   },
   "fil_obras.som_imagem": {
     "key": "fil_obras.som_imagem",
@@ -1197,7 +1197,7 @@
     "section": "control",
     "scope": "control",
     "order": 149,
-    "version": 2
+    "version": 3
   },
   "fil_obras.som_imagem.detalhe": {
     "key": "fil_obras.som_imagem.detalhe",
@@ -1205,7 +1205,7 @@
     "section": "about",
     "scope": "item",
     "order": 150,
-    "version": 2
+    "version": 3
   },
   "fil_obras.som_imagem.contexto": {
     "key": "fil_obras.som_imagem.contexto",
@@ -1213,7 +1213,7 @@
     "section": "about",
     "scope": "item",
     "order": 151,
-    "version": 2
+    "version": 3
   },
   "fil_obras.interpretacao": {
     "key": "fil_obras.interpretacao",
@@ -1221,7 +1221,7 @@
     "section": "control",
     "scope": "control",
     "order": 152,
-    "version": 2
+    "version": 3
   },
   "fil_obras.interpretacao.ideia": {
     "key": "fil_obras.interpretacao.ideia",
@@ -1229,7 +1229,7 @@
     "section": "experience",
     "scope": "item",
     "order": 153,
-    "version": 2
+    "version": 3
   },
   "fil_obras.experiencia": {
     "key": "fil_obras.experiencia",
@@ -1237,15 +1237,15 @@
     "section": "control",
     "scope": "control",
     "order": 154,
-    "version": 2
+    "version": 3
   },
   "fil_obras.experiencia.contexto": {
     "key": "fil_obras.experiencia.contexto",
-    "label": "Situação em que assistiu",
+    "label": "Quando ou como assisti",
     "section": "experience",
     "scope": "item",
     "order": 155,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.obra": {
     "key": "fil_cenas.obra",
@@ -1253,7 +1253,7 @@
     "section": "control",
     "scope": "control",
     "order": 156,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.obra.nomes": {
     "key": "fil_cenas.obra.nomes",
@@ -1261,7 +1261,7 @@
     "section": "connections",
     "scope": "item",
     "order": 157,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.acontecimento": {
     "key": "fil_cenas.acontecimento",
@@ -1269,7 +1269,7 @@
     "section": "control",
     "scope": "control",
     "order": 158,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.acontecimento.acontecimento": {
     "key": "fil_cenas.acontecimento.acontecimento",
@@ -1277,7 +1277,7 @@
     "section": "about",
     "scope": "item",
     "order": 159,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.personagens": {
     "key": "fil_cenas.personagens",
@@ -1285,7 +1285,7 @@
     "section": "control",
     "scope": "control",
     "order": 160,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.personagens.nomes": {
     "key": "fil_cenas.personagens.nomes",
@@ -1293,7 +1293,7 @@
     "section": "connections",
     "scope": "item",
     "order": 161,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.personagens.acoes": {
     "key": "fil_cenas.personagens.acoes",
@@ -1301,7 +1301,7 @@
     "section": "connections",
     "scope": "item",
     "order": 162,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.antes_depois": {
     "key": "fil_cenas.antes_depois",
@@ -1309,7 +1309,7 @@
     "section": "control",
     "scope": "control",
     "order": 163,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.antes_depois.contexto": {
     "key": "fil_cenas.antes_depois.contexto",
@@ -1317,7 +1317,7 @@
     "section": "about",
     "scope": "item",
     "order": 164,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.detalhe": {
     "key": "fil_cenas.detalhe",
@@ -1325,7 +1325,7 @@
     "section": "control",
     "scope": "control",
     "order": 165,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.detalhe.detalhe": {
     "key": "fil_cenas.detalhe.detalhe",
@@ -1333,7 +1333,7 @@
     "section": "about",
     "scope": "item",
     "order": 166,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.sentido": {
     "key": "fil_cenas.sentido",
@@ -1341,7 +1341,7 @@
     "section": "control",
     "scope": "control",
     "order": 167,
-    "version": 2
+    "version": 3
   },
   "fil_cenas.sentido.sentido": {
     "key": "fil_cenas.sentido.sentido",
@@ -1349,7 +1349,7 @@
     "section": "experience",
     "scope": "item",
     "order": 168,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.obra": {
     "key": "fil_personagens.obra",
@@ -1357,7 +1357,7 @@
     "section": "control",
     "scope": "control",
     "order": 169,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.obra.nomes": {
     "key": "fil_personagens.obra.nomes",
@@ -1365,7 +1365,7 @@
     "section": "connections",
     "scope": "item",
     "order": 170,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.acao": {
     "key": "fil_personagens.acao",
@@ -1373,7 +1373,7 @@
     "section": "control",
     "scope": "control",
     "order": 171,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.acao.acao": {
     "key": "fil_personagens.acao.acao",
@@ -1381,7 +1381,7 @@
     "section": "connections",
     "scope": "item",
     "order": 172,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.acao.cena": {
     "key": "fil_personagens.acao.cena",
@@ -1389,7 +1389,7 @@
     "section": "connections",
     "scope": "item",
     "order": 173,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.relacoes": {
     "key": "fil_personagens.relacoes",
@@ -1397,7 +1397,7 @@
     "section": "control",
     "scope": "control",
     "order": 174,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.relacoes.nomes": {
     "key": "fil_personagens.relacoes.nomes",
@@ -1405,15 +1405,15 @@
     "section": "connections",
     "scope": "item",
     "order": 175,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.relacoes.relacao": {
     "key": "fil_personagens.relacoes.relacao",
-    "label": "Relação entre personagens",
+    "label": "O que acontece entre os personagens",
     "section": "connections",
     "scope": "item",
     "order": 176,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.ator": {
     "key": "fil_personagens.ator",
@@ -1421,7 +1421,7 @@
     "section": "control",
     "scope": "control",
     "order": 177,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.ator.nome": {
     "key": "fil_personagens.ator.nome",
@@ -1429,7 +1429,7 @@
     "section": "connections",
     "scope": "item",
     "order": 178,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.fala": {
     "key": "fil_personagens.fala",
@@ -1437,7 +1437,7 @@
     "section": "control",
     "scope": "control",
     "order": 179,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.fala.detalhe": {
     "key": "fil_personagens.fala.detalhe",
@@ -1445,7 +1445,7 @@
     "section": "connections",
     "scope": "item",
     "order": 180,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.fala.contexto": {
     "key": "fil_personagens.fala.contexto",
@@ -1453,7 +1453,7 @@
     "section": "connections",
     "scope": "item",
     "order": 181,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.impressao": {
     "key": "fil_personagens.impressao",
@@ -1461,7 +1461,7 @@
     "section": "control",
     "scope": "control",
     "order": 182,
-    "version": 2
+    "version": 3
   },
   "fil_personagens.impressao.impressao": {
     "key": "fil_personagens.impressao.impressao",
@@ -1469,7 +1469,7 @@
     "section": "preference",
     "scope": "item",
     "order": 183,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.trabalhos": {
     "key": "fil_artistas.trabalhos",
@@ -1477,7 +1477,7 @@
     "section": "control",
     "scope": "control",
     "order": 184,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.trabalhos.nomes": {
     "key": "fil_artistas.trabalhos.nomes",
@@ -1485,7 +1485,7 @@
     "section": "connections",
     "scope": "item",
     "order": 185,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.papel": {
     "key": "fil_artistas.papel",
@@ -1493,7 +1493,7 @@
     "section": "control",
     "scope": "control",
     "order": 186,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.papel.obra": {
     "key": "fil_artistas.papel.obra",
@@ -1501,7 +1501,7 @@
     "section": "connections",
     "scope": "item",
     "order": 187,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.papel.papel": {
     "key": "fil_artistas.papel.papel",
@@ -1509,7 +1509,7 @@
     "section": "connections",
     "scope": "item",
     "order": 188,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.detalhe": {
     "key": "fil_artistas.detalhe",
@@ -1517,7 +1517,7 @@
     "section": "control",
     "scope": "control",
     "order": 189,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.detalhe.detalhe": {
     "key": "fil_artistas.detalhe.detalhe",
@@ -1525,7 +1525,7 @@
     "section": "about",
     "scope": "item",
     "order": 190,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.contraste": {
     "key": "fil_artistas.contraste",
@@ -1533,7 +1533,7 @@
     "section": "control",
     "scope": "control",
     "order": 191,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.contraste.trabalhos": {
     "key": "fil_artistas.contraste.trabalhos",
@@ -1541,7 +1541,7 @@
     "section": "connections",
     "scope": "item",
     "order": 192,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.contraste.diferenca": {
     "key": "fil_artistas.contraste.diferenca",
@@ -1549,7 +1549,7 @@
     "section": "about",
     "scope": "item",
     "order": 193,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.contato": {
     "key": "fil_artistas.contato",
@@ -1557,7 +1557,7 @@
     "section": "control",
     "scope": "control",
     "order": 194,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.contato.contexto": {
     "key": "fil_artistas.contato.contexto",
@@ -1565,7 +1565,7 @@
     "section": "experience",
     "scope": "item",
     "order": 195,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.interesse": {
     "key": "fil_artistas.interesse",
@@ -1573,7 +1573,7 @@
     "section": "control",
     "scope": "control",
     "order": 196,
-    "version": 2
+    "version": 3
   },
   "fil_artistas.interesse.motivo": {
     "key": "fil_artistas.interesse.motivo",
@@ -1581,7 +1581,7 @@
     "section": "preference",
     "scope": "item",
     "order": 197,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.objetivo": {
     "key": "jog_jogos.objetivo",
@@ -1589,7 +1589,7 @@
     "section": "control",
     "scope": "control",
     "order": 198,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.objetivo.objetivo": {
     "key": "jog_jogos.objetivo.objetivo",
@@ -1597,7 +1597,7 @@
     "section": "about",
     "scope": "item",
     "order": 199,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.regra": {
     "key": "jog_jogos.regra",
@@ -1605,7 +1605,7 @@
     "section": "control",
     "scope": "control",
     "order": 200,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.regra.regra": {
     "key": "jog_jogos.regra.regra",
@@ -1613,7 +1613,7 @@
     "section": "about",
     "scope": "item",
     "order": 201,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.regra.condicao": {
     "key": "jog_jogos.regra.condicao",
@@ -1621,7 +1621,7 @@
     "section": "about",
     "scope": "item",
     "order": 202,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.ordem": {
     "key": "jog_jogos.ordem",
@@ -1629,7 +1629,7 @@
     "section": "control",
     "scope": "control",
     "order": 203,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.ordem.ordem": {
     "key": "jog_jogos.ordem.ordem",
@@ -1637,7 +1637,7 @@
     "section": "about",
     "scope": "item",
     "order": 204,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.elementos": {
     "key": "jog_jogos.elementos",
@@ -1645,7 +1645,7 @@
     "section": "control",
     "scope": "control",
     "order": 205,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.elementos.nomes": {
     "key": "jog_jogos.elementos.nomes",
@@ -1653,15 +1653,15 @@
     "section": "about",
     "scope": "item",
     "order": 206,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.elementos.funcao": {
     "key": "jog_jogos.elementos.funcao",
-    "label": "Função de elemento do jogo",
+    "label": "O que cada elemento faz",
     "section": "about",
     "scope": "item",
     "order": 207,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.jogada": {
     "key": "jog_jogos.jogada",
@@ -1669,7 +1669,7 @@
     "section": "control",
     "scope": "control",
     "order": 208,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.jogada.situacao": {
     "key": "jog_jogos.jogada.situacao",
@@ -1677,7 +1677,7 @@
     "section": "experience",
     "scope": "item",
     "order": 209,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.pessoas": {
     "key": "jog_jogos.pessoas",
@@ -1685,7 +1685,7 @@
     "section": "control",
     "scope": "control",
     "order": 210,
-    "version": 2
+    "version": 3
   },
   "jog_jogos.pessoas.contexto": {
     "key": "jog_jogos.pessoas.contexto",
@@ -1693,7 +1693,7 @@
     "section": "experience",
     "scope": "item",
     "order": 211,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.jogo": {
     "key": "jog_situacoes.jogo",
@@ -1701,7 +1701,7 @@
     "section": "control",
     "scope": "control",
     "order": 212,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.jogo.nome": {
     "key": "jog_situacoes.jogo.nome",
@@ -1709,7 +1709,7 @@
     "section": "connections",
     "scope": "item",
     "order": 213,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.inicio": {
     "key": "jog_situacoes.inicio",
@@ -1717,7 +1717,7 @@
     "section": "control",
     "scope": "control",
     "order": 214,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.inicio.inicio": {
     "key": "jog_situacoes.inicio.inicio",
@@ -1725,7 +1725,7 @@
     "section": "about",
     "scope": "item",
     "order": 215,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.acao": {
     "key": "jog_situacoes.acao",
@@ -1733,7 +1733,7 @@
     "section": "control",
     "scope": "control",
     "order": 216,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.acao.acao": {
     "key": "jog_situacoes.acao.acao",
@@ -1741,7 +1741,7 @@
     "section": "about",
     "scope": "item",
     "order": 217,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.acao.quem": {
     "key": "jog_situacoes.acao.quem",
@@ -1749,7 +1749,7 @@
     "section": "connections",
     "scope": "item",
     "order": 218,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.condicao": {
     "key": "jog_situacoes.condicao",
@@ -1757,15 +1757,15 @@
     "section": "control",
     "scope": "control",
     "order": 219,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.condicao.condicao": {
     "key": "jog_situacoes.condicao.condicao",
-    "label": "Condição para realizar ação",
+    "label": "O que permite fazer essa jogada",
     "section": "about",
     "scope": "item",
     "order": 220,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.resultado": {
     "key": "jog_situacoes.resultado",
@@ -1773,7 +1773,7 @@
     "section": "control",
     "scope": "control",
     "order": 221,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.resultado.resultado": {
     "key": "jog_situacoes.resultado.resultado",
@@ -1781,7 +1781,7 @@
     "section": "about",
     "scope": "item",
     "order": 222,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.alternativa": {
     "key": "jog_situacoes.alternativa",
@@ -1789,7 +1789,7 @@
     "section": "control",
     "scope": "control",
     "order": 223,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.alternativa.alternativa": {
     "key": "jog_situacoes.alternativa.alternativa",
@@ -1797,7 +1797,7 @@
     "section": "about",
     "scope": "item",
     "order": 224,
-    "version": 2
+    "version": 3
   },
   "jog_situacoes.alternativa.diferenca": {
     "key": "jog_situacoes.alternativa.diferenca",
@@ -1805,7 +1805,7 @@
     "section": "about",
     "scope": "item",
     "order": 225,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.jogo": {
     "key": "jog_elementos.jogo",
@@ -1813,7 +1813,7 @@
     "section": "control",
     "scope": "control",
     "order": 226,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.jogo.nome": {
     "key": "jog_elementos.jogo.nome",
@@ -1821,7 +1821,7 @@
     "section": "connections",
     "scope": "item",
     "order": 227,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.funcao": {
     "key": "jog_elementos.funcao",
@@ -1829,7 +1829,7 @@
     "section": "control",
     "scope": "control",
     "order": 228,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.funcao.funcao": {
     "key": "jog_elementos.funcao.funcao",
@@ -1837,7 +1837,7 @@
     "section": "about",
     "scope": "item",
     "order": 229,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.condicao": {
     "key": "jog_elementos.condicao",
@@ -1845,7 +1845,7 @@
     "section": "control",
     "scope": "control",
     "order": 230,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.condicao.condicao": {
     "key": "jog_elementos.condicao.condicao",
@@ -1853,7 +1853,7 @@
     "section": "about",
     "scope": "item",
     "order": 231,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.outros": {
     "key": "jog_elementos.outros",
@@ -1861,7 +1861,7 @@
     "section": "control",
     "scope": "control",
     "order": 232,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.outros.nomes": {
     "key": "jog_elementos.outros.nomes",
@@ -1869,15 +1869,15 @@
     "section": "about",
     "scope": "item",
     "order": 233,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.outros.ligacao": {
     "key": "jog_elementos.outros.ligacao",
-    "label": "Ligação entre elementos",
+    "label": "Como esses elementos funcionam juntos",
     "section": "about",
     "scope": "item",
     "order": 234,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.historia": {
     "key": "jog_elementos.historia",
@@ -1885,7 +1885,7 @@
     "section": "control",
     "scope": "control",
     "order": 235,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.historia.historia": {
     "key": "jog_elementos.historia.historia",
@@ -1893,7 +1893,7 @@
     "section": "about",
     "scope": "item",
     "order": 236,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.escolha": {
     "key": "jog_elementos.escolha",
@@ -1901,7 +1901,7 @@
     "section": "control",
     "scope": "control",
     "order": 237,
-    "version": 2
+    "version": 3
   },
   "jog_elementos.escolha.motivo": {
     "key": "jog_elementos.escolha.motivo",
@@ -1909,7 +1909,7 @@
     "section": "preference",
     "scope": "item",
     "order": 238,
-    "version": 2
+    "version": 3
   },
   "ide_textos.ideia": {
     "key": "ide_textos.ideia",
@@ -1917,7 +1917,7 @@
     "section": "control",
     "scope": "control",
     "order": 239,
-    "version": 2
+    "version": 3
   },
   "ide_textos.ideia.ideia": {
     "key": "ide_textos.ideia.ideia",
@@ -1925,7 +1925,7 @@
     "section": "about",
     "scope": "item",
     "order": 240,
-    "version": 2
+    "version": 3
   },
   "ide_textos.termo": {
     "key": "ide_textos.termo",
@@ -1933,7 +1933,7 @@
     "section": "control",
     "scope": "control",
     "order": 241,
-    "version": 2
+    "version": 3
   },
   "ide_textos.termo.termos": {
     "key": "ide_textos.termo.termos",
@@ -1941,15 +1941,15 @@
     "section": "about",
     "scope": "item",
     "order": 242,
-    "version": 2
+    "version": 3
   },
   "ide_textos.termo.sentido": {
     "key": "ide_textos.termo.sentido",
-    "label": "Sentido de termo ou expressão",
+    "label": "A palavra e como a entendo",
     "section": "experience",
     "scope": "item",
     "order": 243,
-    "version": 2
+    "version": 3
   },
   "ide_textos.passagem": {
     "key": "ide_textos.passagem",
@@ -1957,7 +1957,7 @@
     "section": "control",
     "scope": "control",
     "order": 244,
-    "version": 2
+    "version": 3
   },
   "ide_textos.passagem.passagem": {
     "key": "ide_textos.passagem.passagem",
@@ -1965,7 +1965,7 @@
     "section": "about",
     "scope": "item",
     "order": 245,
-    "version": 2
+    "version": 3
   },
   "ide_textos.pessoas": {
     "key": "ide_textos.pessoas",
@@ -1973,7 +1973,7 @@
     "section": "control",
     "scope": "control",
     "order": 246,
-    "version": 2
+    "version": 3
   },
   "ide_textos.pessoas.nomes": {
     "key": "ide_textos.pessoas.nomes",
@@ -1981,7 +1981,7 @@
     "section": "connections",
     "scope": "item",
     "order": 247,
-    "version": 2
+    "version": 3
   },
   "ide_textos.pessoas.papel": {
     "key": "ide_textos.pessoas.papel",
@@ -1989,7 +1989,7 @@
     "section": "connections",
     "scope": "item",
     "order": 248,
-    "version": 2
+    "version": 3
   },
   "ide_textos.pergunta": {
     "key": "ide_textos.pergunta",
@@ -1997,7 +1997,7 @@
     "section": "control",
     "scope": "control",
     "order": 249,
-    "version": 2
+    "version": 3
   },
   "ide_textos.pergunta.pergunta": {
     "key": "ide_textos.pergunta.pergunta",
@@ -2005,7 +2005,7 @@
     "section": "preference",
     "scope": "item",
     "order": 250,
-    "version": 2
+    "version": 3
   },
   "ide_textos.vida": {
     "key": "ide_textos.vida",
@@ -2013,15 +2013,15 @@
     "section": "control",
     "scope": "control",
     "order": 251,
-    "version": 2
+    "version": 3
   },
   "ide_textos.vida.comparacao": {
     "key": "ide_textos.vida.comparacao",
-    "label": "Relação do texto com a vida",
+    "label": "O que comparo com minha vida",
     "section": "experience",
     "scope": "item",
     "order": 252,
-    "version": 2
+    "version": 3
   },
   "ide_autores.obras": {
     "key": "ide_autores.obras",
@@ -2029,7 +2029,7 @@
     "section": "control",
     "scope": "control",
     "order": 253,
-    "version": 2
+    "version": 3
   },
   "ide_autores.obras.nomes": {
     "key": "ide_autores.obras.nomes",
@@ -2037,7 +2037,7 @@
     "section": "connections",
     "scope": "item",
     "order": 254,
-    "version": 2
+    "version": 3
   },
   "ide_autores.ideia": {
     "key": "ide_autores.ideia",
@@ -2045,7 +2045,7 @@
     "section": "control",
     "scope": "control",
     "order": 255,
-    "version": 2
+    "version": 3
   },
   "ide_autores.ideia.ideia": {
     "key": "ide_autores.ideia.ideia",
@@ -2053,7 +2053,7 @@
     "section": "connections",
     "scope": "item",
     "order": 256,
-    "version": 2
+    "version": 3
   },
   "ide_autores.argumento": {
     "key": "ide_autores.argumento",
@@ -2061,7 +2061,7 @@
     "section": "control",
     "scope": "control",
     "order": 257,
-    "version": 2
+    "version": 3
   },
   "ide_autores.argumento.argumento": {
     "key": "ide_autores.argumento.argumento",
@@ -2069,7 +2069,7 @@
     "section": "connections",
     "scope": "item",
     "order": 258,
-    "version": 2
+    "version": 3
   },
   "ide_autores.argumento.origem": {
     "key": "ide_autores.argumento.origem",
@@ -2077,7 +2077,7 @@
     "section": "experience",
     "scope": "item",
     "order": 259,
-    "version": 2
+    "version": 3
   },
   "ide_autores.contraste": {
     "key": "ide_autores.contraste",
@@ -2085,7 +2085,7 @@
     "section": "control",
     "scope": "control",
     "order": 260,
-    "version": 2
+    "version": 3
   },
   "ide_autores.contraste.outro": {
     "key": "ide_autores.contraste.outro",
@@ -2093,7 +2093,7 @@
     "section": "connections",
     "scope": "item",
     "order": 261,
-    "version": 2
+    "version": 3
   },
   "ide_autores.contraste.diferenca": {
     "key": "ide_autores.contraste.diferenca",
@@ -2101,7 +2101,7 @@
     "section": "about",
     "scope": "item",
     "order": 262,
-    "version": 2
+    "version": 3
   },
   "ide_autores.duvida": {
     "key": "ide_autores.duvida",
@@ -2109,7 +2109,7 @@
     "section": "control",
     "scope": "control",
     "order": 263,
-    "version": 2
+    "version": 3
   },
   "ide_autores.duvida.duvida": {
     "key": "ide_autores.duvida.duvida",
@@ -2117,7 +2117,7 @@
     "section": "preference",
     "scope": "item",
     "order": 264,
-    "version": 2
+    "version": 3
   },
   "ide_autores.contato": {
     "key": "ide_autores.contato",
@@ -2125,7 +2125,7 @@
     "section": "control",
     "scope": "control",
     "order": 265,
-    "version": 2
+    "version": 3
   },
   "ide_autores.contato.contato": {
     "key": "ide_autores.contato.contato",
@@ -2133,7 +2133,7 @@
     "section": "experience",
     "scope": "item",
     "order": 266,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.explicacao": {
     "key": "ide_ideias.explicacao",
@@ -2141,7 +2141,7 @@
     "section": "control",
     "scope": "control",
     "order": 267,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.explicacao.explicacao": {
     "key": "ide_ideias.explicacao.explicacao",
@@ -2149,7 +2149,7 @@
     "section": "about",
     "scope": "item",
     "order": 268,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.exemplo": {
     "key": "ide_ideias.exemplo",
@@ -2157,7 +2157,7 @@
     "section": "control",
     "scope": "control",
     "order": 269,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.exemplo.exemplo": {
     "key": "ide_ideias.exemplo.exemplo",
@@ -2165,7 +2165,7 @@
     "section": "about",
     "scope": "item",
     "order": 270,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.origem": {
     "key": "ide_ideias.origem",
@@ -2173,7 +2173,7 @@
     "section": "control",
     "scope": "control",
     "order": 271,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.origem.origem": {
     "key": "ide_ideias.origem.origem",
@@ -2181,7 +2181,7 @@
     "section": "experience",
     "scope": "item",
     "order": 272,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.contraste": {
     "key": "ide_ideias.contraste",
@@ -2189,7 +2189,7 @@
     "section": "control",
     "scope": "control",
     "order": 273,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.contraste.outro": {
     "key": "ide_ideias.contraste.outro",
@@ -2197,7 +2197,7 @@
     "section": "about",
     "scope": "item",
     "order": 274,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.contraste.diferenca": {
     "key": "ide_ideias.contraste.diferenca",
@@ -2205,7 +2205,7 @@
     "section": "about",
     "scope": "item",
     "order": 275,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.limite": {
     "key": "ide_ideias.limite",
@@ -2213,7 +2213,7 @@
     "section": "control",
     "scope": "control",
     "order": 276,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.limite.limite": {
     "key": "ide_ideias.limite.limite",
@@ -2221,7 +2221,7 @@
     "section": "experience",
     "scope": "item",
     "order": 277,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.situacao": {
     "key": "ide_ideias.situacao",
@@ -2229,7 +2229,7 @@
     "section": "control",
     "scope": "control",
     "order": 278,
-    "version": 2
+    "version": 3
   },
   "ide_ideias.situacao.situacao": {
     "key": "ide_ideias.situacao.situacao",
@@ -2237,7 +2237,7 @@
     "section": "experience",
     "scope": "item",
     "order": 279,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.contato": {
     "key": "ide_tradicoes.contato",
@@ -2245,7 +2245,7 @@
     "section": "control",
     "scope": "control",
     "order": 280,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.contato.contato": {
     "key": "ide_tradicoes.contato.contato",
@@ -2253,7 +2253,7 @@
     "section": "experience",
     "scope": "item",
     "order": 281,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.acontece": {
     "key": "ide_tradicoes.acontece",
@@ -2261,7 +2261,7 @@
     "section": "control",
     "scope": "control",
     "order": 282,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.acontece.acontece": {
     "key": "ide_tradicoes.acontece.acontece",
@@ -2269,7 +2269,7 @@
     "section": "about",
     "scope": "item",
     "order": 283,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.elementos": {
     "key": "ide_tradicoes.elementos",
@@ -2277,7 +2277,7 @@
     "section": "control",
     "scope": "control",
     "order": 284,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.elementos.nomes": {
     "key": "ide_tradicoes.elementos.nomes",
@@ -2285,7 +2285,7 @@
     "section": "about",
     "scope": "item",
     "order": 285,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.elementos.sentido": {
     "key": "ide_tradicoes.elementos.sentido",
@@ -2293,7 +2293,7 @@
     "section": "about",
     "scope": "item",
     "order": 286,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.pessoas": {
     "key": "ide_tradicoes.pessoas",
@@ -2301,7 +2301,7 @@
     "section": "control",
     "scope": "control",
     "order": 287,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.pessoas.nomes": {
     "key": "ide_tradicoes.pessoas.nomes",
@@ -2309,7 +2309,7 @@
     "section": "connections",
     "scope": "item",
     "order": 288,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.comparacao": {
     "key": "ide_tradicoes.comparacao",
@@ -2317,7 +2317,7 @@
     "section": "control",
     "scope": "control",
     "order": 289,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.comparacao.outra": {
     "key": "ide_tradicoes.comparacao.outra",
@@ -2325,7 +2325,7 @@
     "section": "about",
     "scope": "item",
     "order": 290,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.comparacao.diferenca": {
     "key": "ide_tradicoes.comparacao.diferenca",
@@ -2333,7 +2333,7 @@
     "section": "about",
     "scope": "item",
     "order": 291,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.sentido": {
     "key": "ide_tradicoes.sentido",
@@ -2341,7 +2341,7 @@
     "section": "control",
     "scope": "control",
     "order": 292,
-    "version": 2
+    "version": 3
   },
   "ide_tradicoes.sentido.sentido": {
     "key": "ide_tradicoes.sentido.sentido",
@@ -2349,7 +2349,7 @@
     "section": "experience",
     "scope": "item",
     "order": 293,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.objetivo": {
     "key": "ati_rotinas.objetivo",
@@ -2357,7 +2357,7 @@
     "section": "control",
     "scope": "control",
     "order": 294,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.objetivo.objetivo": {
     "key": "ati_rotinas.objetivo.objetivo",
@@ -2365,7 +2365,7 @@
     "section": "about",
     "scope": "item",
     "order": 295,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.etapas": {
     "key": "ati_rotinas.etapas",
@@ -2373,7 +2373,7 @@
     "section": "control",
     "scope": "control",
     "order": 296,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.etapas.etapas": {
     "key": "ati_rotinas.etapas.etapas",
@@ -2381,7 +2381,7 @@
     "section": "about",
     "scope": "item",
     "order": 297,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.espera": {
     "key": "ati_rotinas.espera",
@@ -2389,15 +2389,15 @@
     "section": "control",
     "scope": "control",
     "order": 298,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.espera.dependencia": {
     "key": "ati_rotinas.espera.dependencia",
-    "label": "Dependência entre etapas",
+    "label": "Etapas que dependem de outras",
     "section": "about",
     "scope": "item",
     "order": 299,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.consulta": {
     "key": "ati_rotinas.consulta",
@@ -2405,7 +2405,7 @@
     "section": "control",
     "scope": "control",
     "order": 300,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.consulta.itens": {
     "key": "ati_rotinas.consulta.itens",
@@ -2413,7 +2413,7 @@
     "section": "about",
     "scope": "item",
     "order": 301,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.consulta.uso": {
     "key": "ati_rotinas.consulta.uso",
@@ -2421,7 +2421,7 @@
     "section": "about",
     "scope": "item",
     "order": 302,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.conferencia": {
     "key": "ati_rotinas.conferencia",
@@ -2429,7 +2429,7 @@
     "section": "control",
     "scope": "control",
     "order": 303,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.conferencia.criterio": {
     "key": "ati_rotinas.conferencia.criterio",
@@ -2437,7 +2437,7 @@
     "section": "about",
     "scope": "item",
     "order": 304,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.pessoas": {
     "key": "ati_rotinas.pessoas",
@@ -2445,7 +2445,7 @@
     "section": "control",
     "scope": "control",
     "order": 305,
-    "version": 2
+    "version": 3
   },
   "ati_rotinas.pessoas.participacao": {
     "key": "ati_rotinas.pessoas.participacao",
@@ -2453,7 +2453,7 @@
     "section": "connections",
     "scope": "item",
     "order": 306,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.uso": {
     "key": "ati_ferramentas.uso",
@@ -2461,7 +2461,7 @@
     "section": "control",
     "scope": "control",
     "order": 307,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.uso.uso": {
     "key": "ati_ferramentas.uso.uso",
@@ -2469,7 +2469,7 @@
     "section": "about",
     "scope": "item",
     "order": 308,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.acao": {
     "key": "ati_ferramentas.acao",
@@ -2477,7 +2477,7 @@
     "section": "control",
     "scope": "control",
     "order": 309,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.acao.acao": {
     "key": "ati_ferramentas.acao.acao",
@@ -2485,7 +2485,7 @@
     "section": "about",
     "scope": "item",
     "order": 310,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.acao.passos": {
     "key": "ati_ferramentas.acao.passos",
@@ -2493,7 +2493,7 @@
     "section": "about",
     "scope": "item",
     "order": 311,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.entrada_saida": {
     "key": "ati_ferramentas.entrada_saida",
@@ -2501,7 +2501,7 @@
     "section": "control",
     "scope": "control",
     "order": 312,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.entrada_saida.tarefa": {
     "key": "ati_ferramentas.entrada_saida.tarefa",
@@ -2509,15 +2509,15 @@
     "section": "about",
     "scope": "item",
     "order": 313,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.entrada_saida.elementos": {
     "key": "ati_ferramentas.entrada_saida.elementos",
-    "label": "Dados de entrada e resultado",
+    "label": "Material usado e resultado",
     "section": "about",
     "scope": "item",
     "order": 314,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.organiza": {
     "key": "ati_ferramentas.organiza",
@@ -2525,7 +2525,7 @@
     "section": "control",
     "scope": "control",
     "order": 315,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.organiza.como": {
     "key": "ati_ferramentas.organiza.como",
@@ -2533,7 +2533,7 @@
     "section": "about",
     "scope": "item",
     "order": 316,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.contraste": {
     "key": "ati_ferramentas.contraste",
@@ -2541,7 +2541,7 @@
     "section": "control",
     "scope": "control",
     "order": 317,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.contraste.outra": {
     "key": "ati_ferramentas.contraste.outra",
@@ -2549,7 +2549,7 @@
     "section": "about",
     "scope": "item",
     "order": 318,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.contraste.diferenca": {
     "key": "ati_ferramentas.contraste.diferenca",
@@ -2557,7 +2557,7 @@
     "section": "about",
     "scope": "item",
     "order": 319,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.contexto": {
     "key": "ati_ferramentas.contexto",
@@ -2565,7 +2565,7 @@
     "section": "control",
     "scope": "control",
     "order": 320,
-    "version": 2
+    "version": 3
   },
   "ati_ferramentas.contexto.contexto": {
     "key": "ati_ferramentas.contexto.contexto",
@@ -2573,7 +2573,7 @@
     "section": "experience",
     "scope": "item",
     "order": 321,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.resultado": {
     "key": "ati_projetos.resultado",
@@ -2581,7 +2581,7 @@
     "section": "control",
     "scope": "control",
     "order": 322,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.resultado.resultado": {
     "key": "ati_projetos.resultado.resultado",
@@ -2589,7 +2589,7 @@
     "section": "about",
     "scope": "item",
     "order": 323,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.partes": {
     "key": "ati_projetos.partes",
@@ -2597,7 +2597,7 @@
     "section": "control",
     "scope": "control",
     "order": 324,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.partes.nomes": {
     "key": "ati_projetos.partes.nomes",
@@ -2605,15 +2605,15 @@
     "section": "about",
     "scope": "item",
     "order": 325,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.partes.ligacao": {
     "key": "ati_projetos.partes.ligacao",
-    "label": "Ligação entre partes",
+    "label": "Como as partes do projeto se conectam",
     "section": "about",
     "scope": "item",
     "order": 326,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.sequencia": {
     "key": "ati_projetos.sequencia",
@@ -2621,7 +2621,7 @@
     "section": "control",
     "scope": "control",
     "order": 327,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.sequencia.sequencia": {
     "key": "ati_projetos.sequencia.sequencia",
@@ -2629,7 +2629,7 @@
     "section": "about",
     "scope": "item",
     "order": 328,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.escolha": {
     "key": "ati_projetos.escolha",
@@ -2637,7 +2637,7 @@
     "section": "control",
     "scope": "control",
     "order": 329,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.escolha.escolha": {
     "key": "ati_projetos.escolha.escolha",
@@ -2645,7 +2645,7 @@
     "section": "about",
     "scope": "item",
     "order": 330,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.escolha.motivo": {
     "key": "ati_projetos.escolha.motivo",
@@ -2653,7 +2653,7 @@
     "section": "about",
     "scope": "item",
     "order": 331,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.pessoas": {
     "key": "ati_projetos.pessoas",
@@ -2661,7 +2661,7 @@
     "section": "control",
     "scope": "control",
     "order": 332,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.pessoas.participacao": {
     "key": "ati_projetos.pessoas.participacao",
@@ -2669,7 +2669,7 @@
     "section": "connections",
     "scope": "item",
     "order": 333,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.aprendizado": {
     "key": "ati_projetos.aprendizado",
@@ -2677,7 +2677,7 @@
     "section": "control",
     "scope": "control",
     "order": 334,
-    "version": 2
+    "version": 3
   },
   "ati_projetos.aprendizado.aprendizado": {
     "key": "ati_projetos.aprendizado.aprendizado",
@@ -2685,7 +2685,7 @@
     "section": "experience",
     "scope": "item",
     "order": 335,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.reconheco": {
     "key": "lug_lugares.reconheco",
@@ -2693,7 +2693,7 @@
     "section": "control",
     "scope": "control",
     "order": 336,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.reconheco.pontos": {
     "key": "lug_lugares.reconheco.pontos",
@@ -2701,7 +2701,7 @@
     "section": "places",
     "scope": "item",
     "order": 337,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.visitei": {
     "key": "lug_lugares.visitei",
@@ -2709,7 +2709,7 @@
     "section": "control",
     "scope": "control",
     "order": 338,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.visitei.situacao": {
     "key": "lug_lugares.visitei.situacao",
@@ -2717,7 +2717,7 @@
     "section": "experience",
     "scope": "item",
     "order": 339,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.visitei.companhia": {
     "key": "lug_lugares.visitei.companhia",
@@ -2725,7 +2725,7 @@
     "section": "connections",
     "scope": "item",
     "order": 340,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.outras_fontes": {
     "key": "lug_lugares.outras_fontes",
@@ -2733,7 +2733,7 @@
     "section": "control",
     "scope": "control",
     "order": 341,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.outras_fontes.origem": {
     "key": "lug_lugares.outras_fontes.origem",
@@ -2741,7 +2741,7 @@
     "section": "places",
     "scope": "item",
     "order": 342,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.outras_fontes.detalhe": {
     "key": "lug_lugares.outras_fontes.detalhe",
@@ -2749,7 +2749,7 @@
     "section": "places",
     "scope": "item",
     "order": 343,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.partes": {
     "key": "lug_lugares.partes",
@@ -2757,15 +2757,15 @@
     "section": "control",
     "scope": "control",
     "order": 344,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.partes.partes": {
     "key": "lug_lugares.partes.partes",
-    "label": "Posição relativa no lugar",
+    "label": "Partes do lugar e onde ficam",
     "section": "places",
     "scope": "item",
     "order": 345,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.atividade": {
     "key": "lug_lugares.atividade",
@@ -2773,7 +2773,7 @@
     "section": "control",
     "scope": "control",
     "order": 346,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.atividade.atividade": {
     "key": "lug_lugares.atividade.atividade",
@@ -2781,7 +2781,7 @@
     "section": "places",
     "scope": "item",
     "order": 347,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.historia": {
     "key": "lug_lugares.historia",
@@ -2789,7 +2789,7 @@
     "section": "control",
     "scope": "control",
     "order": 348,
-    "version": 2
+    "version": 3
   },
   "lug_lugares.historia.lembranca": {
     "key": "lug_lugares.historia.lembranca",
@@ -2797,7 +2797,7 @@
     "section": "experience",
     "scope": "item",
     "order": 349,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.encontro": {
     "key": "lug_espacos.encontro",
@@ -2805,7 +2805,7 @@
     "section": "control",
     "scope": "control",
     "order": 350,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.encontro.itens": {
     "key": "lug_espacos.encontro.itens",
@@ -2813,7 +2813,7 @@
     "section": "places",
     "scope": "item",
     "order": 351,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.escolha": {
     "key": "lug_espacos.escolha",
@@ -2821,7 +2821,7 @@
     "section": "control",
     "scope": "control",
     "order": 352,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.escolha.criterio": {
     "key": "lug_espacos.escolha.criterio",
@@ -2829,7 +2829,7 @@
     "section": "preference",
     "scope": "item",
     "order": 353,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.visita": {
     "key": "lug_espacos.visita",
@@ -2837,7 +2837,7 @@
     "section": "control",
     "scope": "control",
     "order": 354,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.visita.situacao": {
     "key": "lug_espacos.visita.situacao",
@@ -2845,7 +2845,7 @@
     "section": "experience",
     "scope": "item",
     "order": 355,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.organizacao": {
     "key": "lug_espacos.organizacao",
@@ -2853,7 +2853,7 @@
     "section": "control",
     "scope": "control",
     "order": 356,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.organizacao.organizacao": {
     "key": "lug_espacos.organizacao.organizacao",
@@ -2861,7 +2861,7 @@
     "section": "places",
     "scope": "item",
     "order": 357,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.companhia": {
     "key": "lug_espacos.companhia",
@@ -2869,7 +2869,7 @@
     "section": "control",
     "scope": "control",
     "order": 358,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.companhia.pessoa": {
     "key": "lug_espacos.companhia.pessoa",
@@ -2877,15 +2877,15 @@
     "section": "connections",
     "scope": "item",
     "order": 359,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.companhia.contexto": {
     "key": "lug_espacos.companhia.contexto",
-    "label": "Contexto da associação com o espaço",
+    "label": "Por que associo essa pessoa ao lugar",
     "section": "connections",
     "scope": "item",
     "order": 360,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.fonte": {
     "key": "lug_espacos.fonte",
@@ -2893,15 +2893,15 @@
     "section": "control",
     "scope": "control",
     "order": 361,
-    "version": 2
+    "version": 3
   },
   "lug_espacos.fonte.origem": {
     "key": "lug_espacos.fonte.origem",
-    "label": "Origem do conhecimento do espaço",
+    "label": "Como conheci esse lugar",
     "section": "experience",
     "scope": "item",
     "order": 362,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.pontos": {
     "key": "lug_trajetos.pontos",
@@ -2909,7 +2909,7 @@
     "section": "control",
     "scope": "control",
     "order": 363,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.pontos.nomes": {
     "key": "lug_trajetos.pontos.nomes",
@@ -2917,7 +2917,7 @@
     "section": "places",
     "scope": "item",
     "order": 364,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.ordem": {
     "key": "lug_trajetos.ordem",
@@ -2925,7 +2925,7 @@
     "section": "control",
     "scope": "control",
     "order": 365,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.ordem.sequencia": {
     "key": "lug_trajetos.ordem.sequencia",
@@ -2933,7 +2933,7 @@
     "section": "places",
     "scope": "item",
     "order": 366,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.decisao": {
     "key": "lug_trajetos.decisao",
@@ -2941,7 +2941,7 @@
     "section": "control",
     "scope": "control",
     "order": 367,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.decisao.decisao": {
     "key": "lug_trajetos.decisao.decisao",
@@ -2949,7 +2949,7 @@
     "section": "places",
     "scope": "item",
     "order": 368,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.alternativa": {
     "key": "lug_trajetos.alternativa",
@@ -2957,7 +2957,7 @@
     "section": "control",
     "scope": "control",
     "order": 369,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.alternativa.alternativa": {
     "key": "lug_trajetos.alternativa.alternativa",
@@ -2965,7 +2965,7 @@
     "section": "places",
     "scope": "item",
     "order": 370,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.alternativa.diferenca": {
     "key": "lug_trajetos.alternativa.diferenca",
@@ -2973,7 +2973,7 @@
     "section": "places",
     "scope": "item",
     "order": 371,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.uso": {
     "key": "lug_trajetos.uso",
@@ -2981,7 +2981,7 @@
     "section": "control",
     "scope": "control",
     "order": 372,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.uso.atividade": {
     "key": "lug_trajetos.uso.atividade",
@@ -2989,7 +2989,7 @@
     "section": "experience",
     "scope": "item",
     "order": 373,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.lembranca": {
     "key": "lug_trajetos.lembranca",
@@ -2997,15 +2997,15 @@
     "section": "control",
     "scope": "control",
     "order": 374,
-    "version": 2
+    "version": 3
   },
   "lug_trajetos.lembranca.contexto": {
     "key": "lug_trajetos.lembranca.contexto",
-    "label": "Pessoa ou fase ligada ao caminho",
+    "label": "Lembranças desse caminho",
     "section": "experience",
     "scope": "item",
     "order": 375,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.contato": {
     "key": "pes_pessoas.contato",
@@ -3013,15 +3013,15 @@
     "section": "control",
     "scope": "control",
     "order": 376,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.contato.contexto": {
     "key": "pes_pessoas.contato.contexto",
-    "label": "Contexto de contato",
+    "label": "Como conheço essa pessoa ou grupo",
     "section": "connections",
     "scope": "item",
     "order": 377,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.atividade": {
     "key": "pes_pessoas.atividade",
@@ -3029,7 +3029,7 @@
     "section": "control",
     "scope": "control",
     "order": 378,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.atividade.atividade": {
     "key": "pes_pessoas.atividade.atividade",
@@ -3037,7 +3037,7 @@
     "section": "experience",
     "scope": "item",
     "order": 379,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.atividade.ocasiao": {
     "key": "pes_pessoas.atividade.ocasiao",
@@ -3045,7 +3045,7 @@
     "section": "experience",
     "scope": "item",
     "order": 380,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.trabalho": {
     "key": "pes_pessoas.trabalho",
@@ -3053,7 +3053,7 @@
     "section": "control",
     "scope": "control",
     "order": 381,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.trabalho.nomes": {
     "key": "pes_pessoas.trabalho.nomes",
@@ -3061,7 +3061,7 @@
     "section": "connections",
     "scope": "item",
     "order": 382,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.trabalho.detalhe": {
     "key": "pes_pessoas.trabalho.detalhe",
@@ -3069,7 +3069,7 @@
     "section": "connections",
     "scope": "item",
     "order": 383,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.lembranca": {
     "key": "pes_pessoas.lembranca",
@@ -3077,7 +3077,7 @@
     "section": "control",
     "scope": "control",
     "order": 384,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.lembranca.situacao": {
     "key": "pes_pessoas.lembranca.situacao",
@@ -3085,7 +3085,7 @@
     "section": "experience",
     "scope": "item",
     "order": 385,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.aprendizado": {
     "key": "pes_pessoas.aprendizado",
@@ -3093,7 +3093,7 @@
     "section": "control",
     "scope": "control",
     "order": 386,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.aprendizado.aprendizado": {
     "key": "pes_pessoas.aprendizado.aprendizado",
@@ -3101,7 +3101,7 @@
     "section": "experience",
     "scope": "item",
     "order": 387,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.fase": {
     "key": "pes_pessoas.fase",
@@ -3109,7 +3109,7 @@
     "section": "control",
     "scope": "control",
     "order": 388,
-    "version": 2
+    "version": 3
   },
   "pes_pessoas.fase.fase": {
     "key": "pes_pessoas.fase.fase",
@@ -3117,7 +3117,7 @@
     "section": "experience",
     "scope": "item",
     "order": 389,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.acontecimento": {
     "key": "pes_experiencias.acontecimento",
@@ -3125,7 +3125,7 @@
     "section": "control",
     "scope": "control",
     "order": 390,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.acontecimento.acontecimento": {
     "key": "pes_experiencias.acontecimento.acontecimento",
@@ -3133,7 +3133,7 @@
     "section": "experience",
     "scope": "item",
     "order": 391,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.participantes": {
     "key": "pes_experiencias.participantes",
@@ -3141,7 +3141,7 @@
     "section": "control",
     "scope": "control",
     "order": 392,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.participantes.nomes": {
     "key": "pes_experiencias.participantes.nomes",
@@ -3149,7 +3149,7 @@
     "section": "connections",
     "scope": "item",
     "order": 393,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.participantes.participacao": {
     "key": "pes_experiencias.participantes.participacao",
@@ -3157,7 +3157,7 @@
     "section": "connections",
     "scope": "item",
     "order": 394,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.lugar": {
     "key": "pes_experiencias.lugar",
@@ -3165,7 +3165,7 @@
     "section": "control",
     "scope": "control",
     "order": 395,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.lugar.lugar": {
     "key": "pes_experiencias.lugar.lugar",
@@ -3173,7 +3173,7 @@
     "section": "places",
     "scope": "item",
     "order": 396,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.ordem": {
     "key": "pes_experiencias.ordem",
@@ -3181,7 +3181,7 @@
     "section": "control",
     "scope": "control",
     "order": 397,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.ordem.ordem": {
     "key": "pes_experiencias.ordem.ordem",
@@ -3189,7 +3189,7 @@
     "section": "experience",
     "scope": "item",
     "order": 398,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.fonte": {
     "key": "pes_experiencias.fonte",
@@ -3197,15 +3197,15 @@
     "section": "control",
     "scope": "control",
     "order": 399,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.fonte.origem": {
     "key": "pes_experiencias.fonte.origem",
-    "label": "Origem do relato",
+    "label": "Como conheço essa história",
     "section": "experience",
     "scope": "item",
     "order": 400,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.sentido": {
     "key": "pes_experiencias.sentido",
@@ -3213,7 +3213,7 @@
     "section": "control",
     "scope": "control",
     "order": 401,
-    "version": 2
+    "version": 3
   },
   "pes_experiencias.sentido.sentido": {
     "key": "pes_experiencias.sentido.sentido",
@@ -3221,7 +3221,7 @@
     "section": "experience",
     "scope": "item",
     "order": 402,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.explicacao": {
     "key": "est_assuntos.explicacao",
@@ -3229,15 +3229,15 @@
     "section": "control",
     "scope": "control",
     "order": 403,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.explicacao.explicacao": {
     "key": "est_assuntos.explicacao.explicacao",
-    "label": "Explicação do assunto",
+    "label": "O que consigo explicar",
     "section": "about",
     "scope": "item",
     "order": 404,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.exemplo": {
     "key": "est_assuntos.exemplo",
@@ -3245,7 +3245,7 @@
     "section": "control",
     "scope": "control",
     "order": 405,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.exemplo.exemplo": {
     "key": "est_assuntos.exemplo.exemplo",
@@ -3253,7 +3253,7 @@
     "section": "about",
     "scope": "item",
     "order": 406,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.palavras": {
     "key": "est_assuntos.palavras",
@@ -3261,7 +3261,7 @@
     "section": "control",
     "scope": "control",
     "order": 407,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.palavras.nomes": {
     "key": "est_assuntos.palavras.nomes",
@@ -3269,7 +3269,7 @@
     "section": "about",
     "scope": "item",
     "order": 408,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.palavras.significado": {
     "key": "est_assuntos.palavras.significado",
@@ -3277,7 +3277,7 @@
     "section": "about",
     "scope": "item",
     "order": 409,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.uso": {
     "key": "est_assuntos.uso",
@@ -3285,7 +3285,7 @@
     "section": "control",
     "scope": "control",
     "order": 410,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.uso.situacao": {
     "key": "est_assuntos.uso.situacao",
@@ -3293,7 +3293,7 @@
     "section": "experience",
     "scope": "item",
     "order": 411,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.origem": {
     "key": "est_assuntos.origem",
@@ -3301,7 +3301,7 @@
     "section": "control",
     "scope": "control",
     "order": 412,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.origem.origem": {
     "key": "est_assuntos.origem.origem",
@@ -3309,7 +3309,7 @@
     "section": "experience",
     "scope": "item",
     "order": 413,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.duvida": {
     "key": "est_assuntos.duvida",
@@ -3317,7 +3317,7 @@
     "section": "control",
     "scope": "control",
     "order": 414,
-    "version": 2
+    "version": 3
   },
   "est_assuntos.duvida.duvida": {
     "key": "est_assuntos.duvida.duvida",
@@ -3325,7 +3325,7 @@
     "section": "experience",
     "scope": "item",
     "order": 415,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.finalidade": {
     "key": "est_procedimentos.finalidade",
@@ -3333,7 +3333,7 @@
     "section": "control",
     "scope": "control",
     "order": 416,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.finalidade.uso": {
     "key": "est_procedimentos.finalidade.uso",
@@ -3341,7 +3341,7 @@
     "section": "about",
     "scope": "item",
     "order": 417,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.passos": {
     "key": "est_procedimentos.passos",
@@ -3349,7 +3349,7 @@
     "section": "control",
     "scope": "control",
     "order": 418,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.passos.passos": {
     "key": "est_procedimentos.passos.passos",
@@ -3357,7 +3357,7 @@
     "section": "about",
     "scope": "item",
     "order": 419,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.condicao": {
     "key": "est_procedimentos.condicao",
@@ -3365,15 +3365,15 @@
     "section": "control",
     "scope": "control",
     "order": 420,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.condicao.condicao": {
     "key": "est_procedimentos.condicao.condicao",
-    "label": "Condição para cada passo",
+    "label": "Como escolho o próximo passo",
     "section": "about",
     "scope": "item",
     "order": 421,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.conferencia": {
     "key": "est_procedimentos.conferencia",
@@ -3381,7 +3381,7 @@
     "section": "control",
     "scope": "control",
     "order": 422,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.conferencia.conferencia": {
     "key": "est_procedimentos.conferencia.conferencia",
@@ -3389,7 +3389,7 @@
     "section": "about",
     "scope": "item",
     "order": 423,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.exemplo": {
     "key": "est_procedimentos.exemplo",
@@ -3397,7 +3397,7 @@
     "section": "control",
     "scope": "control",
     "order": 424,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.exemplo.exemplo": {
     "key": "est_procedimentos.exemplo.exemplo",
@@ -3405,7 +3405,7 @@
     "section": "about",
     "scope": "item",
     "order": 425,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.limite": {
     "key": "est_procedimentos.limite",
@@ -3413,7 +3413,7 @@
     "section": "control",
     "scope": "control",
     "order": 426,
-    "version": 2
+    "version": 3
   },
   "est_procedimentos.limite.limite": {
     "key": "est_procedimentos.limite.limite",
@@ -3421,7 +3421,7 @@
     "section": "experience",
     "scope": "item",
     "order": 427,
-    "version": 2
+    "version": 3
   },
   "est_materiais.assuntos": {
     "key": "est_materiais.assuntos",
@@ -3429,7 +3429,7 @@
     "section": "control",
     "scope": "control",
     "order": 428,
-    "version": 2
+    "version": 3
   },
   "est_materiais.assuntos.nomes": {
     "key": "est_materiais.assuntos.nomes",
@@ -3437,7 +3437,7 @@
     "section": "about",
     "scope": "item",
     "order": 429,
-    "version": 2
+    "version": 3
   },
   "est_materiais.exemplo": {
     "key": "est_materiais.exemplo",
@@ -3445,7 +3445,7 @@
     "section": "control",
     "scope": "control",
     "order": 430,
-    "version": 2
+    "version": 3
   },
   "est_materiais.exemplo.exemplo": {
     "key": "est_materiais.exemplo.exemplo",
@@ -3453,7 +3453,7 @@
     "section": "about",
     "scope": "item",
     "order": 431,
-    "version": 2
+    "version": 3
   },
   "est_materiais.organizacao": {
     "key": "est_materiais.organizacao",
@@ -3461,15 +3461,15 @@
     "section": "control",
     "scope": "control",
     "order": 432,
-    "version": 2
+    "version": 3
   },
   "est_materiais.organizacao.como": {
     "key": "est_materiais.organizacao.como",
-    "label": "Localização de conteúdo no material",
+    "label": "Como encontro uma parte do material",
     "section": "about",
     "scope": "item",
     "order": 433,
-    "version": 2
+    "version": 3
   },
   "est_materiais.atividade": {
     "key": "est_materiais.atividade",
@@ -3477,7 +3477,7 @@
     "section": "control",
     "scope": "control",
     "order": 434,
-    "version": 2
+    "version": 3
   },
   "est_materiais.atividade.atividade": {
     "key": "est_materiais.atividade.atividade",
@@ -3485,7 +3485,7 @@
     "section": "experience",
     "scope": "item",
     "order": 435,
-    "version": 2
+    "version": 3
   },
   "est_materiais.atividade.parte": {
     "key": "est_materiais.atividade.parte",
@@ -3493,7 +3493,7 @@
     "section": "experience",
     "scope": "item",
     "order": 436,
-    "version": 2
+    "version": 3
   },
   "est_materiais.jeito": {
     "key": "est_materiais.jeito",
@@ -3501,7 +3501,7 @@
     "section": "control",
     "scope": "control",
     "order": 437,
-    "version": 2
+    "version": 3
   },
   "est_materiais.jeito.observacao": {
     "key": "est_materiais.jeito.observacao",
@@ -3509,7 +3509,7 @@
     "section": "experience",
     "scope": "item",
     "order": 438,
-    "version": 2
+    "version": 3
   },
   "est_materiais.contexto": {
     "key": "est_materiais.contexto",
@@ -3517,7 +3517,7 @@
     "section": "control",
     "scope": "control",
     "order": 439,
-    "version": 2
+    "version": 3
   },
   "est_materiais.contexto.contexto": {
     "key": "est_materiais.contexto.contexto",
@@ -3525,7 +3525,7 @@
     "section": "experience",
     "scope": "item",
     "order": 440,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.contato": {
     "key": "livre_referencias.contato",
@@ -3533,7 +3533,7 @@
     "section": "control",
     "scope": "control",
     "order": 441,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.contato.contato": {
     "key": "livre_referencias.contato.contato",
@@ -3541,7 +3541,7 @@
     "section": "experience",
     "scope": "item",
     "order": 442,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.uso": {
     "key": "livre_referencias.uso",
@@ -3549,7 +3549,7 @@
     "section": "control",
     "scope": "control",
     "order": 443,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.uso.acao": {
     "key": "livre_referencias.uso.acao",
@@ -3557,7 +3557,7 @@
     "section": "experience",
     "scope": "item",
     "order": 444,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.obra": {
     "key": "livre_referencias.obra",
@@ -3565,7 +3565,7 @@
     "section": "control",
     "scope": "control",
     "order": 445,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.obra.obra": {
     "key": "livre_referencias.obra.obra",
@@ -3573,7 +3573,7 @@
     "section": "connections",
     "scope": "item",
     "order": 446,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.obra.parte": {
     "key": "livre_referencias.obra.parte",
@@ -3581,7 +3581,7 @@
     "section": "connections",
     "scope": "item",
     "order": 447,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.pessoas": {
     "key": "livre_referencias.pessoas",
@@ -3589,7 +3589,7 @@
     "section": "control",
     "scope": "control",
     "order": 448,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.pessoas.quem": {
     "key": "livre_referencias.pessoas.quem",
@@ -3597,15 +3597,15 @@
     "section": "connections",
     "scope": "item",
     "order": 449,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.pessoas.contexto": {
     "key": "livre_referencias.pessoas.contexto",
-    "label": "Contexto da associação pessoal",
+    "label": "Por que associo essa pessoa a isso",
     "section": "connections",
     "scope": "item",
     "order": 450,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.ocasiao": {
     "key": "livre_referencias.ocasiao",
@@ -3613,7 +3613,7 @@
     "section": "control",
     "scope": "control",
     "order": 451,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.ocasiao.ocasiao": {
     "key": "livre_referencias.ocasiao.ocasiao",
@@ -3621,7 +3621,7 @@
     "section": "experience",
     "scope": "item",
     "order": 452,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.detalhe": {
     "key": "livre_referencias.detalhe",
@@ -3629,7 +3629,7 @@
     "section": "control",
     "scope": "control",
     "order": 453,
-    "version": 2
+    "version": 3
   },
   "livre_referencias.detalhe.detalhe": {
     "key": "livre_referencias.detalhe.detalhe",
@@ -3637,7 +3637,7 @@
     "section": "about",
     "scope": "item",
     "order": 454,
-    "version": 2
+    "version": 3
   },
   "common.use_preference": {
     "key": "common.use_preference",
@@ -3645,7 +3645,7 @@
     "section": "preference",
     "scope": "preference",
     "order": 455,
-    "version": 2
+    "version": 3
   },
   "common.interest": {
     "key": "common.interest",
@@ -3653,7 +3653,7 @@
     "section": "experience",
     "scope": "item",
     "order": 456,
-    "version": 2
+    "version": 3
   },
   "common.history": {
     "key": "common.history",
@@ -3661,55 +3661,55 @@
     "section": "experience",
     "scope": "item",
     "order": 457,
-    "version": 2
+    "version": 3
   },
   "common.change": {
     "key": "common.change",
-    "label": "O que mudou para mim",
+    "label": "O que mudou no meu interesse",
     "section": "experience",
     "scope": "item",
     "order": 458,
-    "version": 2
+    "version": 3
   },
   "RGC-001": {
     "key": "RGC-001",
-    "label": "Como registrei este item",
-    "section": "about",
+    "label": "O que você contou",
+    "section": "experience",
     "scope": "item",
     "order": 459,
-    "version": 2
+    "version": 3
   },
   "RGC-002": {
     "key": "RGC-002",
-    "label": "Esta referência faz parte da sua vida hoje?",
-    "section": "about",
+    "label": "Faz parte da minha vida hoje?",
+    "section": "experience",
     "scope": "item",
     "order": 460,
-    "version": 2
+    "version": 3
   },
   "RGC-003": {
     "key": "RGC-003",
-    "label": "Qual descrição combina mais com o tempo que você conhece esta referência?",
-    "section": "about",
+    "label": "Há quanto tempo conheço",
+    "section": "experience",
     "scope": "item",
     "order": 461,
-    "version": 2
+    "version": 3
   },
   "RGC-004": {
     "key": "RGC-004",
-    "label": "Você costuma voltar a esta referência?",
-    "section": "about",
+    "label": "Costumo voltar a isso?",
+    "section": "experience",
     "scope": "item",
     "order": 462,
-    "version": 2
+    "version": 3
   },
   "RGC-005": {
     "key": "RGC-005",
-    "label": "O que esta referência representa para você?",
-    "section": "about",
+    "label": "O que significa para mim",
+    "section": "experience",
     "scope": "item",
     "order": 463,
-    "version": 2
+    "version": 3
   },
   "RGC-006": {
     "key": "RGC-006",
@@ -3717,7 +3717,7 @@
     "section": "preference",
     "scope": "preference",
     "order": 464,
-    "version": 2
+    "version": 3
   },
   "RGC-007": {
     "key": "RGC-007",
@@ -3725,7 +3725,7 @@
     "section": "control",
     "scope": "control",
     "order": 465,
-    "version": 2
+    "version": 3
   },
   "RGC-008": {
     "key": "RGC-008",
@@ -3733,7 +3733,7 @@
     "section": "about",
     "scope": "item",
     "order": 466,
-    "version": 2
+    "version": 3
   },
   "RGC-009": {
     "key": "RGC-009",
@@ -3741,15 +3741,15 @@
     "section": "experience",
     "scope": "item",
     "order": 467,
-    "version": 2
+    "version": 3
   },
   "RGC-010": {
     "key": "RGC-010",
-    "label": "Pessoas que associo a este item",
+    "label": "Pessoas que associo a isso",
     "section": "connections",
     "scope": "item",
     "order": 468,
-    "version": 2
+    "version": 3
   },
   "RGC-011": {
     "key": "RGC-011",
@@ -3757,7 +3757,7 @@
     "section": "experience",
     "scope": "item",
     "order": 469,
-    "version": 2
+    "version": 3
   },
   "RGC-012": {
     "key": "RGC-012",
@@ -3765,7 +3765,7 @@
     "section": "preference",
     "scope": "preference",
     "order": 470,
-    "version": 2
+    "version": 3
   },
   "RGC-013": {
     "key": "RGC-013",
@@ -3773,7 +3773,7 @@
     "section": "about",
     "scope": "item",
     "order": 471,
-    "version": 2
+    "version": 3
   },
   "RGC-014": {
     "key": "RGC-014",
@@ -3781,23 +3781,23 @@
     "section": "about",
     "scope": "item",
     "order": 472,
-    "version": 2
+    "version": 3
   },
   "RGC-015": {
     "key": "RGC-015",
-    "label": "Comparando com quando a conheceu, como está seu interesse por esta referência hoje?",
+    "label": "Como meu interesse mudou",
     "section": "experience",
     "scope": "item",
     "order": 473,
-    "version": 2
+    "version": 3
   },
   "RGC-016": {
     "key": "RGC-016",
-    "label": "De onde vêm os detalhes da situação que você contou?",
-    "section": "about",
+    "label": "Como conheço essa história",
+    "section": "experience",
     "scope": "item",
     "order": 474,
-    "version": 2
+    "version": 3
   },
   "RCO-001": {
     "key": "RCO-001",
@@ -3805,7 +3805,7 @@
     "section": "theme",
     "scope": "theme",
     "order": 475,
-    "version": 2
+    "version": 3
   },
   "RCO-002": {
     "key": "RCO-002",
@@ -3813,7 +3813,7 @@
     "section": "about",
     "scope": "item",
     "order": 476,
-    "version": 2
+    "version": 3
   },
   "RCO-003": {
     "key": "RCO-003",
@@ -3821,7 +3821,7 @@
     "section": "about",
     "scope": "item",
     "order": 477,
-    "version": 2
+    "version": 3
   },
   "RCO-004": {
     "key": "RCO-004",
@@ -3829,7 +3829,7 @@
     "section": "about",
     "scope": "item",
     "order": 478,
-    "version": 2
+    "version": 3
   },
   "RCO-005": {
     "key": "RCO-005",
@@ -3837,7 +3837,7 @@
     "section": "about",
     "scope": "item",
     "order": 479,
-    "version": 2
+    "version": 3
   },
   "RCO-006": {
     "key": "RCO-006",
@@ -3845,7 +3845,7 @@
     "section": "about",
     "scope": "item",
     "order": 480,
-    "version": 2
+    "version": 3
   },
   "RCO-007": {
     "key": "RCO-007",
@@ -3853,7 +3853,7 @@
     "section": "about",
     "scope": "item",
     "order": 481,
-    "version": 2
+    "version": 3
   },
   "RCO-008": {
     "key": "RCO-008",
@@ -3861,7 +3861,7 @@
     "section": "about",
     "scope": "item",
     "order": 482,
-    "version": 2
+    "version": 3
   },
   "RCO-009": {
     "key": "RCO-009",
@@ -3869,7 +3869,7 @@
     "section": "about",
     "scope": "item",
     "order": 483,
-    "version": 2
+    "version": 3
   },
   "RCO-010": {
     "key": "RCO-010",
@@ -3877,7 +3877,7 @@
     "section": "about",
     "scope": "item",
     "order": 484,
-    "version": 2
+    "version": 3
   },
   "RCO-011": {
     "key": "RCO-011",
@@ -3885,7 +3885,7 @@
     "section": "about",
     "scope": "item",
     "order": 485,
-    "version": 2
+    "version": 3
   },
   "RCO-012": {
     "key": "RCO-012",
@@ -3893,7 +3893,7 @@
     "section": "about",
     "scope": "item",
     "order": 486,
-    "version": 2
+    "version": 3
   },
   "RMU-001": {
     "key": "RMU-001",
@@ -3901,7 +3901,7 @@
     "section": "theme",
     "scope": "theme",
     "order": 487,
-    "version": 2
+    "version": 3
   },
   "RMU-002": {
     "key": "RMU-002",
@@ -3909,7 +3909,7 @@
     "section": "about",
     "scope": "item",
     "order": 488,
-    "version": 2
+    "version": 3
   },
   "RMU-003": {
     "key": "RMU-003",
@@ -3917,7 +3917,7 @@
     "section": "about",
     "scope": "item",
     "order": 489,
-    "version": 2
+    "version": 3
   },
   "RMU-004": {
     "key": "RMU-004",
@@ -3925,7 +3925,7 @@
     "section": "about",
     "scope": "item",
     "order": 490,
-    "version": 2
+    "version": 3
   },
   "RMU-005": {
     "key": "RMU-005",
@@ -3933,7 +3933,7 @@
     "section": "about",
     "scope": "item",
     "order": 491,
-    "version": 2
+    "version": 3
   },
   "RMU-006": {
     "key": "RMU-006",
@@ -3941,7 +3941,7 @@
     "section": "about",
     "scope": "item",
     "order": 492,
-    "version": 2
+    "version": 3
   },
   "RMU-007": {
     "key": "RMU-007",
@@ -3949,7 +3949,7 @@
     "section": "about",
     "scope": "item",
     "order": 493,
-    "version": 2
+    "version": 3
   },
   "RMU-008": {
     "key": "RMU-008",
@@ -3957,7 +3957,7 @@
     "section": "about",
     "scope": "item",
     "order": 494,
-    "version": 2
+    "version": 3
   },
   "RMU-009": {
     "key": "RMU-009",
@@ -3965,7 +3965,7 @@
     "section": "about",
     "scope": "item",
     "order": 495,
-    "version": 2
+    "version": 3
   },
   "RMU-010": {
     "key": "RMU-010",
@@ -3973,7 +3973,7 @@
     "section": "about",
     "scope": "item",
     "order": 496,
-    "version": 2
+    "version": 3
   },
   "RMU-011": {
     "key": "RMU-011",
@@ -3981,7 +3981,7 @@
     "section": "about",
     "scope": "item",
     "order": 497,
-    "version": 2
+    "version": 3
   },
   "RMU-012": {
     "key": "RMU-012",
@@ -3989,7 +3989,7 @@
     "section": "about",
     "scope": "item",
     "order": 498,
-    "version": 2
+    "version": 3
   },
   "RLI-001": {
     "key": "RLI-001",
@@ -3997,7 +3997,7 @@
     "section": "theme",
     "scope": "theme",
     "order": 499,
-    "version": 2
+    "version": 3
   },
   "RLI-002": {
     "key": "RLI-002",
@@ -4005,7 +4005,7 @@
     "section": "about",
     "scope": "item",
     "order": 500,
-    "version": 2
+    "version": 3
   },
   "RLI-003": {
     "key": "RLI-003",
@@ -4013,7 +4013,7 @@
     "section": "about",
     "scope": "item",
     "order": 501,
-    "version": 2
+    "version": 3
   },
   "RLI-004": {
     "key": "RLI-004",
@@ -4021,7 +4021,7 @@
     "section": "about",
     "scope": "item",
     "order": 502,
-    "version": 2
+    "version": 3
   },
   "RLI-005": {
     "key": "RLI-005",
@@ -4029,7 +4029,7 @@
     "section": "about",
     "scope": "item",
     "order": 503,
-    "version": 2
+    "version": 3
   },
   "RLI-006": {
     "key": "RLI-006",
@@ -4037,7 +4037,7 @@
     "section": "about",
     "scope": "item",
     "order": 504,
-    "version": 2
+    "version": 3
   },
   "RLI-007": {
     "key": "RLI-007",
@@ -4045,7 +4045,7 @@
     "section": "about",
     "scope": "item",
     "order": 505,
-    "version": 2
+    "version": 3
   },
   "RLI-008": {
     "key": "RLI-008",
@@ -4053,7 +4053,7 @@
     "section": "about",
     "scope": "item",
     "order": 506,
-    "version": 2
+    "version": 3
   },
   "RLI-009": {
     "key": "RLI-009",
@@ -4061,7 +4061,7 @@
     "section": "about",
     "scope": "item",
     "order": 507,
-    "version": 2
+    "version": 3
   },
   "RLI-010": {
     "key": "RLI-010",
@@ -4069,7 +4069,7 @@
     "section": "about",
     "scope": "item",
     "order": 508,
-    "version": 2
+    "version": 3
   },
   "RFI-001": {
     "key": "RFI-001",
@@ -4077,7 +4077,7 @@
     "section": "theme",
     "scope": "theme",
     "order": 509,
-    "version": 2
+    "version": 3
   },
   "RFI-002": {
     "key": "RFI-002",
@@ -4085,7 +4085,7 @@
     "section": "about",
     "scope": "item",
     "order": 510,
-    "version": 2
+    "version": 3
   },
   "RFI-003": {
     "key": "RFI-003",
@@ -4093,7 +4093,7 @@
     "section": "about",
     "scope": "item",
     "order": 511,
-    "version": 2
+    "version": 3
   },
   "RFI-004": {
     "key": "RFI-004",
@@ -4101,7 +4101,7 @@
     "section": "about",
     "scope": "item",
     "order": 512,
-    "version": 2
+    "version": 3
   },
   "RFI-005": {
     "key": "RFI-005",
@@ -4109,7 +4109,7 @@
     "section": "about",
     "scope": "item",
     "order": 513,
-    "version": 2
+    "version": 3
   },
   "RFI-006": {
     "key": "RFI-006",
@@ -4117,7 +4117,7 @@
     "section": "about",
     "scope": "item",
     "order": 514,
-    "version": 2
+    "version": 3
   },
   "RFI-007": {
     "key": "RFI-007",
@@ -4125,7 +4125,7 @@
     "section": "about",
     "scope": "item",
     "order": 515,
-    "version": 2
+    "version": 3
   },
   "RFI-008": {
     "key": "RFI-008",
@@ -4133,7 +4133,7 @@
     "section": "about",
     "scope": "item",
     "order": 516,
-    "version": 2
+    "version": 3
   },
   "RFI-009": {
     "key": "RFI-009",
@@ -4141,7 +4141,7 @@
     "section": "about",
     "scope": "item",
     "order": 517,
-    "version": 2
+    "version": 3
   },
   "RFI-010": {
     "key": "RFI-010",
@@ -4149,7 +4149,7 @@
     "section": "about",
     "scope": "item",
     "order": 518,
-    "version": 2
+    "version": 3
   },
   "RFI-011": {
     "key": "RFI-011",
@@ -4157,7 +4157,7 @@
     "section": "about",
     "scope": "item",
     "order": 519,
-    "version": 2
+    "version": 3
   },
   "RJO-001": {
     "key": "RJO-001",
@@ -4165,7 +4165,7 @@
     "section": "theme",
     "scope": "theme",
     "order": 520,
-    "version": 2
+    "version": 3
   },
   "RJO-002": {
     "key": "RJO-002",
@@ -4173,7 +4173,7 @@
     "section": "about",
     "scope": "item",
     "order": 521,
-    "version": 2
+    "version": 3
   },
   "RJO-003": {
     "key": "RJO-003",
@@ -4181,7 +4181,7 @@
     "section": "about",
     "scope": "item",
     "order": 522,
-    "version": 2
+    "version": 3
   },
   "RJO-004": {
     "key": "RJO-004",
@@ -4189,7 +4189,7 @@
     "section": "about",
     "scope": "item",
     "order": 523,
-    "version": 2
+    "version": 3
   },
   "RJO-005": {
     "key": "RJO-005",
@@ -4197,7 +4197,7 @@
     "section": "about",
     "scope": "item",
     "order": 524,
-    "version": 2
+    "version": 3
   },
   "RJO-006": {
     "key": "RJO-006",
@@ -4205,7 +4205,7 @@
     "section": "about",
     "scope": "item",
     "order": 525,
-    "version": 2
+    "version": 3
   },
   "RJO-007": {
     "key": "RJO-007",
@@ -4213,7 +4213,7 @@
     "section": "about",
     "scope": "item",
     "order": 526,
-    "version": 2
+    "version": 3
   },
   "RJO-008": {
     "key": "RJO-008",
@@ -4221,7 +4221,7 @@
     "section": "about",
     "scope": "item",
     "order": 527,
-    "version": 2
+    "version": 3
   },
   "RJO-009": {
     "key": "RJO-009",
@@ -4229,7 +4229,7 @@
     "section": "about",
     "scope": "item",
     "order": 528,
-    "version": 2
+    "version": 3
   },
   "RJO-010": {
     "key": "RJO-010",
@@ -4237,7 +4237,7 @@
     "section": "about",
     "scope": "item",
     "order": 529,
-    "version": 2
+    "version": 3
   },
   "RJO-011": {
     "key": "RJO-011",
@@ -4245,7 +4245,7 @@
     "section": "about",
     "scope": "item",
     "order": 530,
-    "version": 2
+    "version": 3
   },
   "RJO-012": {
     "key": "RJO-012",
@@ -4253,7 +4253,7 @@
     "section": "about",
     "scope": "item",
     "order": 531,
-    "version": 2
+    "version": 3
   },
   "RID-001": {
     "key": "RID-001",
@@ -4261,7 +4261,7 @@
     "section": "theme",
     "scope": "theme",
     "order": 532,
-    "version": 2
+    "version": 3
   },
   "RID-002": {
     "key": "RID-002",
@@ -4269,7 +4269,7 @@
     "section": "about",
     "scope": "item",
     "order": 533,
-    "version": 2
+    "version": 3
   },
   "RID-003": {
     "key": "RID-003",
@@ -4277,7 +4277,7 @@
     "section": "about",
     "scope": "item",
     "order": 534,
-    "version": 2
+    "version": 3
   },
   "RID-004": {
     "key": "RID-004",
@@ -4285,7 +4285,7 @@
     "section": "about",
     "scope": "item",
     "order": 535,
-    "version": 2
+    "version": 3
   },
   "RID-005": {
     "key": "RID-005",
@@ -4293,7 +4293,7 @@
     "section": "about",
     "scope": "item",
     "order": 536,
-    "version": 2
+    "version": 3
   },
   "RID-006": {
     "key": "RID-006",
@@ -4301,7 +4301,7 @@
     "section": "about",
     "scope": "item",
     "order": 537,
-    "version": 2
+    "version": 3
   },
   "RID-007": {
     "key": "RID-007",
@@ -4309,7 +4309,7 @@
     "section": "about",
     "scope": "item",
     "order": 538,
-    "version": 2
+    "version": 3
   },
   "RID-008": {
     "key": "RID-008",
@@ -4317,7 +4317,7 @@
     "section": "about",
     "scope": "item",
     "order": 539,
-    "version": 2
+    "version": 3
   },
   "RID-009": {
     "key": "RID-009",
@@ -4325,7 +4325,7 @@
     "section": "about",
     "scope": "item",
     "order": 540,
-    "version": 2
+    "version": 3
   },
   "RID-010": {
     "key": "RID-010",
@@ -4333,7 +4333,7 @@
     "section": "about",
     "scope": "item",
     "order": 541,
-    "version": 2
+    "version": 3
   },
   "RID-011": {
     "key": "RID-011",
@@ -4341,7 +4341,7 @@
     "section": "about",
     "scope": "item",
     "order": 542,
-    "version": 2
+    "version": 3
   },
   "RAT-001": {
     "key": "RAT-001",
@@ -4349,7 +4349,7 @@
     "section": "theme",
     "scope": "theme",
     "order": 543,
-    "version": 2
+    "version": 3
   },
   "RAT-002": {
     "key": "RAT-002",
@@ -4357,7 +4357,7 @@
     "section": "about",
     "scope": "item",
     "order": 544,
-    "version": 2
+    "version": 3
   },
   "RAT-003": {
     "key": "RAT-003",
@@ -4365,7 +4365,7 @@
     "section": "about",
     "scope": "item",
     "order": 545,
-    "version": 2
+    "version": 3
   },
   "RAT-004": {
     "key": "RAT-004",
@@ -4373,7 +4373,7 @@
     "section": "about",
     "scope": "item",
     "order": 546,
-    "version": 2
+    "version": 3
   },
   "RAT-005": {
     "key": "RAT-005",
@@ -4381,7 +4381,7 @@
     "section": "about",
     "scope": "item",
     "order": 547,
-    "version": 2
+    "version": 3
   },
   "RAT-006": {
     "key": "RAT-006",
@@ -4389,7 +4389,7 @@
     "section": "about",
     "scope": "item",
     "order": 548,
-    "version": 2
+    "version": 3
   },
   "RAT-007": {
     "key": "RAT-007",
@@ -4397,7 +4397,7 @@
     "section": "about",
     "scope": "item",
     "order": 549,
-    "version": 2
+    "version": 3
   },
   "RAT-008": {
     "key": "RAT-008",
@@ -4405,7 +4405,7 @@
     "section": "about",
     "scope": "item",
     "order": 550,
-    "version": 2
+    "version": 3
   },
   "RAT-009": {
     "key": "RAT-009",
@@ -4413,7 +4413,7 @@
     "section": "about",
     "scope": "item",
     "order": 551,
-    "version": 2
+    "version": 3
   },
   "RAT-010": {
     "key": "RAT-010",
@@ -4421,7 +4421,7 @@
     "section": "about",
     "scope": "item",
     "order": 552,
-    "version": 2
+    "version": 3
   },
   "RAT-011": {
     "key": "RAT-011",
@@ -4429,7 +4429,7 @@
     "section": "about",
     "scope": "item",
     "order": 553,
-    "version": 2
+    "version": 3
   },
   "RAT-012": {
     "key": "RAT-012",
@@ -4437,7 +4437,7 @@
     "section": "about",
     "scope": "item",
     "order": 554,
-    "version": 2
+    "version": 3
   },
   "RLU-001": {
     "key": "RLU-001",
@@ -4445,7 +4445,7 @@
     "section": "about",
     "scope": "item",
     "order": 555,
-    "version": 2
+    "version": 3
   },
   "RLU-009": {
     "key": "RLU-009",
@@ -4453,7 +4453,7 @@
     "section": "about",
     "scope": "item",
     "order": 556,
-    "version": 2
+    "version": 3
   },
   "RLU-002": {
     "key": "RLU-002",
@@ -4461,7 +4461,7 @@
     "section": "about",
     "scope": "item",
     "order": 557,
-    "version": 2
+    "version": 3
   },
   "RLU-003": {
     "key": "RLU-003",
@@ -4469,7 +4469,7 @@
     "section": "about",
     "scope": "item",
     "order": 558,
-    "version": 2
+    "version": 3
   },
   "RLU-004": {
     "key": "RLU-004",
@@ -4477,7 +4477,7 @@
     "section": "about",
     "scope": "item",
     "order": 559,
-    "version": 2
+    "version": 3
   },
   "RLU-005": {
     "key": "RLU-005",
@@ -4485,7 +4485,7 @@
     "section": "about",
     "scope": "item",
     "order": 560,
-    "version": 2
+    "version": 3
   },
   "RLU-006": {
     "key": "RLU-006",
@@ -4493,7 +4493,7 @@
     "section": "about",
     "scope": "item",
     "order": 561,
-    "version": 2
+    "version": 3
   },
   "RLU-007": {
     "key": "RLU-007",
@@ -4501,7 +4501,7 @@
     "section": "about",
     "scope": "item",
     "order": 562,
-    "version": 2
+    "version": 3
   },
   "RLU-008": {
     "key": "RLU-008",
@@ -4509,7 +4509,7 @@
     "section": "about",
     "scope": "item",
     "order": 563,
-    "version": 2
+    "version": 3
   },
   "RLU-010": {
     "key": "RLU-010",
@@ -4517,7 +4517,7 @@
     "section": "about",
     "scope": "item",
     "order": 564,
-    "version": 2
+    "version": 3
   },
   "RLU-011": {
     "key": "RLU-011",
@@ -4525,7 +4525,7 @@
     "section": "about",
     "scope": "item",
     "order": 565,
-    "version": 2
+    "version": 3
   },
   "RPE-001": {
     "key": "RPE-001",
@@ -4533,7 +4533,7 @@
     "section": "about",
     "scope": "item",
     "order": 566,
-    "version": 2
+    "version": 3
   },
   "RPE-002": {
     "key": "RPE-002",
@@ -4541,7 +4541,7 @@
     "section": "about",
     "scope": "item",
     "order": 567,
-    "version": 2
+    "version": 3
   },
   "RPE-003": {
     "key": "RPE-003",
@@ -4549,7 +4549,7 @@
     "section": "about",
     "scope": "item",
     "order": 568,
-    "version": 2
+    "version": 3
   },
   "RPE-004": {
     "key": "RPE-004",
@@ -4557,7 +4557,7 @@
     "section": "about",
     "scope": "item",
     "order": 569,
-    "version": 2
+    "version": 3
   },
   "RPE-005": {
     "key": "RPE-005",
@@ -4565,7 +4565,7 @@
     "section": "about",
     "scope": "item",
     "order": 570,
-    "version": 2
+    "version": 3
   },
   "RPE-006": {
     "key": "RPE-006",
@@ -4573,7 +4573,7 @@
     "section": "about",
     "scope": "item",
     "order": 571,
-    "version": 2
+    "version": 3
   },
   "RPE-007": {
     "key": "RPE-007",
@@ -4581,7 +4581,7 @@
     "section": "about",
     "scope": "item",
     "order": 572,
-    "version": 2
+    "version": 3
   },
   "RPE-008": {
     "key": "RPE-008",
@@ -4589,7 +4589,7 @@
     "section": "about",
     "scope": "item",
     "order": 573,
-    "version": 2
+    "version": 3
   },
   "RPE-009": {
     "key": "RPE-009",
@@ -4597,7 +4597,7 @@
     "section": "about",
     "scope": "item",
     "order": 574,
-    "version": 2
+    "version": 3
   },
   "RPE-010": {
     "key": "RPE-010",
@@ -4605,7 +4605,7 @@
     "section": "about",
     "scope": "item",
     "order": 575,
-    "version": 2
+    "version": 3
   },
   "RPE-011": {
     "key": "RPE-011",
@@ -4613,7 +4613,7 @@
     "section": "about",
     "scope": "item",
     "order": 576,
-    "version": 2
+    "version": 3
   },
   "RES-001": {
     "key": "RES-001",
@@ -4621,7 +4621,7 @@
     "section": "theme",
     "scope": "theme",
     "order": 577,
-    "version": 2
+    "version": 3
   },
   "RES-002": {
     "key": "RES-002",
@@ -4629,7 +4629,7 @@
     "section": "about",
     "scope": "item",
     "order": 578,
-    "version": 2
+    "version": 3
   },
   "RES-003": {
     "key": "RES-003",
@@ -4637,7 +4637,7 @@
     "section": "about",
     "scope": "item",
     "order": 579,
-    "version": 2
+    "version": 3
   },
   "RES-004": {
     "key": "RES-004",
@@ -4645,7 +4645,7 @@
     "section": "about",
     "scope": "item",
     "order": 580,
-    "version": 2
+    "version": 3
   },
   "RES-005": {
     "key": "RES-005",
@@ -4653,7 +4653,7 @@
     "section": "about",
     "scope": "item",
     "order": 581,
-    "version": 2
+    "version": 3
   },
   "RES-006": {
     "key": "RES-006",
@@ -4661,7 +4661,7 @@
     "section": "about",
     "scope": "item",
     "order": 582,
-    "version": 2
+    "version": 3
   },
   "RES-007": {
     "key": "RES-007",
@@ -4669,7 +4669,7 @@
     "section": "about",
     "scope": "item",
     "order": 583,
-    "version": 2
+    "version": 3
   },
   "RES-008": {
     "key": "RES-008",
@@ -4677,7 +4677,7 @@
     "section": "about",
     "scope": "item",
     "order": 584,
-    "version": 2
+    "version": 3
   },
   "RES-009": {
     "key": "RES-009",
@@ -4685,7 +4685,7 @@
     "section": "about",
     "scope": "item",
     "order": 585,
-    "version": 2
+    "version": 3
   },
   "RES-010": {
     "key": "RES-010",
@@ -4693,7 +4693,7 @@
     "section": "about",
     "scope": "item",
     "order": 586,
-    "version": 2
+    "version": 3
   },
   "RES-011": {
     "key": "RES-011",
@@ -4701,7 +4701,7 @@
     "section": "about",
     "scope": "item",
     "order": 587,
-    "version": 2
+    "version": 3
   },
   "comida.detail": {
     "key": "comida.detail",
@@ -4709,7 +4709,7 @@
     "section": "experience",
     "scope": "item",
     "order": 588,
-    "version": 2
+    "version": 3
   },
   "comida.facet.culinarias": {
     "key": "comida.facet.culinarias",
@@ -4717,7 +4717,7 @@
     "section": "context",
     "scope": "item",
     "order": 589,
-    "version": 2
+    "version": 3
   },
   "comida.facet.adaptacao": {
     "key": "comida.facet.adaptacao",
@@ -4725,7 +4725,7 @@
     "section": "context",
     "scope": "item",
     "order": 590,
-    "version": 2
+    "version": 3
   },
   "comida.action.preparo.componentes": {
     "key": "comida.action.preparo.componentes",
@@ -4733,7 +4733,7 @@
     "section": "about",
     "scope": "item",
     "order": 591,
-    "version": 2
+    "version": 3
   },
   "comida.action.preparo.uso": {
     "key": "comida.action.preparo.uso",
@@ -4741,7 +4741,7 @@
     "section": "about",
     "scope": "item",
     "order": 592,
-    "version": 2
+    "version": 3
   },
   "comida.action.ocasiao.contexto": {
     "key": "comida.action.ocasiao.contexto",
@@ -4749,7 +4749,7 @@
     "section": "experience",
     "scope": "item",
     "order": 593,
-    "version": 2
+    "version": 3
   },
   "preparo.detail": {
     "key": "preparo.detail",
@@ -4757,7 +4757,7 @@
     "section": "experience",
     "scope": "item",
     "order": 594,
-    "version": 2
+    "version": 3
   },
   "preparo.facet.prato": {
     "key": "preparo.facet.prato",
@@ -4765,7 +4765,7 @@
     "section": "context",
     "scope": "item",
     "order": 595,
-    "version": 2
+    "version": 3
   },
   "preparo.action.utensilios.itens": {
     "key": "preparo.action.utensilios.itens",
@@ -4773,7 +4773,7 @@
     "section": "about",
     "scope": "item",
     "order": 596,
-    "version": 2
+    "version": 3
   },
   "preparo.action.ordem_ponto.ordem": {
     "key": "preparo.action.ordem_ponto.ordem",
@@ -4781,7 +4781,7 @@
     "section": "about",
     "scope": "item",
     "order": 597,
-    "version": 2
+    "version": 3
   },
   "preparo.action.ordem_ponto.ponto": {
     "key": "preparo.action.ordem_ponto.ponto",
@@ -4789,7 +4789,7 @@
     "section": "about",
     "scope": "item",
     "order": 598,
-    "version": 2
+    "version": 3
   },
   "preparo.action.origem_variacao.origem": {
     "key": "preparo.action.origem_variacao.origem",
@@ -4797,7 +4797,7 @@
     "section": "about",
     "scope": "item",
     "order": 599,
-    "version": 2
+    "version": 3
   },
   "preparo.action.origem_variacao.variacao": {
     "key": "preparo.action.origem_variacao.variacao",
@@ -4805,7 +4805,7 @@
     "section": "about",
     "scope": "item",
     "order": 600,
-    "version": 2
+    "version": 3
   },
   "musica.detail": {
     "key": "musica.detail",
@@ -4813,7 +4813,7 @@
     "section": "experience",
     "scope": "item",
     "order": 601,
-    "version": 2
+    "version": 3
   },
   "musica.facet.creditos": {
     "key": "musica.facet.creditos",
@@ -4821,7 +4821,7 @@
     "section": "context",
     "scope": "item",
     "order": 602,
-    "version": 2
+    "version": 3
   },
   "musica.facet.versao": {
     "key": "musica.facet.versao",
@@ -4829,7 +4829,7 @@
     "section": "context",
     "scope": "item",
     "order": 603,
-    "version": 2
+    "version": 3
   },
   "musica.facet.conjuntos": {
     "key": "musica.facet.conjuntos",
@@ -4837,7 +4837,7 @@
     "section": "context",
     "scope": "item",
     "order": 604,
-    "version": 2
+    "version": 3
   },
   "musica.action.letra.ideia": {
     "key": "musica.action.letra.ideia",
@@ -4845,15 +4845,15 @@
     "section": "about",
     "scope": "item",
     "order": 605,
-    "version": 2
+    "version": 3
   },
   "musica.action.letra.vozes": {
     "key": "musica.action.letra.vozes",
-    "label": "Vozes da letra",
+    "label": "Quem fala ou aparece na letra",
     "section": "about",
     "scope": "item",
     "order": 606,
-    "version": 2
+    "version": 3
   },
   "musica.action.escuta.contexto": {
     "key": "musica.action.escuta.contexto",
@@ -4861,7 +4861,7 @@
     "section": "experience",
     "scope": "item",
     "order": 607,
-    "version": 2
+    "version": 3
   },
   "musica.action.versoes.comparacao": {
     "key": "musica.action.versoes.comparacao",
@@ -4869,7 +4869,7 @@
     "section": "about",
     "scope": "item",
     "order": 608,
-    "version": 2
+    "version": 3
   },
   "criador.detail": {
     "key": "criador.detail",
@@ -4877,7 +4877,7 @@
     "section": "experience",
     "scope": "item",
     "order": 609,
-    "version": 2
+    "version": 3
   },
   "criador.facet.trabalhos": {
     "key": "criador.facet.trabalhos",
@@ -4885,7 +4885,7 @@
     "section": "context",
     "scope": "item",
     "order": 610,
-    "version": 2
+    "version": 3
   },
   "criador.action.contato.origem": {
     "key": "criador.action.contato.origem",
@@ -4893,7 +4893,7 @@
     "section": "about",
     "scope": "item",
     "order": 611,
-    "version": 2
+    "version": 3
   },
   "criador.action.registro.fonte": {
     "key": "criador.action.registro.fonte",
@@ -4901,7 +4901,7 @@
     "section": "about",
     "scope": "item",
     "order": 612,
-    "version": 2
+    "version": 3
   },
   "criador.action.registro.detalhe": {
     "key": "criador.action.registro.detalhe",
@@ -4909,7 +4909,7 @@
     "section": "about",
     "scope": "item",
     "order": 613,
-    "version": 2
+    "version": 3
   },
   "selecao_musical.detail": {
     "key": "selecao_musical.detail",
@@ -4917,7 +4917,7 @@
     "section": "experience",
     "scope": "item",
     "order": 614,
-    "version": 2
+    "version": 3
   },
   "selecao_musical.facet.creditos": {
     "key": "selecao_musical.facet.creditos",
@@ -4925,7 +4925,7 @@
     "section": "context",
     "scope": "item",
     "order": 615,
-    "version": 2
+    "version": 3
   },
   "selecao_musical.facet.musicas": {
     "key": "selecao_musical.facet.musicas",
@@ -4933,7 +4933,7 @@
     "section": "context",
     "scope": "item",
     "order": 616,
-    "version": 2
+    "version": 3
   },
   "selecao_musical.action.organizacao.criterio": {
     "key": "selecao_musical.action.organizacao.criterio",
@@ -4941,7 +4941,7 @@
     "section": "about",
     "scope": "item",
     "order": 617,
-    "version": 2
+    "version": 3
   },
   "selecao_musical.action.organizacao.ordem": {
     "key": "selecao_musical.action.organizacao.ordem",
@@ -4949,7 +4949,7 @@
     "section": "about",
     "scope": "item",
     "order": 618,
-    "version": 2
+    "version": 3
   },
   "selecao_musical.action.comparacao.diferenca": {
     "key": "selecao_musical.action.comparacao.diferenca",
@@ -4957,7 +4957,7 @@
     "section": "about",
     "scope": "item",
     "order": 619,
-    "version": 2
+    "version": 3
   },
   "obra_escrita.detail": {
     "key": "obra_escrita.detail",
@@ -4965,7 +4965,7 @@
     "section": "experience",
     "scope": "item",
     "order": 620,
-    "version": 2
+    "version": 3
   },
   "obra_escrita.facet.autoria": {
     "key": "obra_escrita.facet.autoria",
@@ -4973,7 +4973,7 @@
     "section": "context",
     "scope": "item",
     "order": 621,
-    "version": 2
+    "version": 3
   },
   "obra_escrita.action.personagens.itens": {
     "key": "obra_escrita.action.personagens.itens",
@@ -4981,7 +4981,7 @@
     "section": "about",
     "scope": "item",
     "order": 622,
-    "version": 2
+    "version": 3
   },
   "obra_escrita.action.passagens.itens": {
     "key": "obra_escrita.action.passagens.itens",
@@ -4989,7 +4989,7 @@
     "section": "about",
     "scope": "item",
     "order": 623,
-    "version": 2
+    "version": 3
   },
   "obra_escrita.action.anotacoes.itens": {
     "key": "obra_escrita.action.anotacoes.itens",
@@ -4997,7 +4997,7 @@
     "section": "about",
     "scope": "item",
     "order": 624,
-    "version": 2
+    "version": 3
   },
   "personagem.detail": {
     "key": "personagem.detail",
@@ -5005,7 +5005,7 @@
     "section": "experience",
     "scope": "item",
     "order": 625,
-    "version": 2
+    "version": 3
   },
   "personagem.facet.obras": {
     "key": "personagem.facet.obras",
@@ -5013,7 +5013,7 @@
     "section": "context",
     "scope": "item",
     "order": 626,
-    "version": 2
+    "version": 3
   },
   "personagem.facet.interpretes": {
     "key": "personagem.facet.interpretes",
@@ -5021,7 +5021,7 @@
     "section": "context",
     "scope": "item",
     "order": 627,
-    "version": 2
+    "version": 3
   },
   "personagem.action.cena.situacao": {
     "key": "personagem.action.cena.situacao",
@@ -5029,7 +5029,7 @@
     "section": "about",
     "scope": "item",
     "order": 628,
-    "version": 2
+    "version": 3
   },
   "personagem.action.relacoes.itens": {
     "key": "personagem.action.relacoes.itens",
@@ -5037,7 +5037,7 @@
     "section": "about",
     "scope": "item",
     "order": 629,
-    "version": 2
+    "version": 3
   },
   "personagem.action.mudanca_fala.detalhe": {
     "key": "personagem.action.mudanca_fala.detalhe",
@@ -5045,7 +5045,7 @@
     "section": "about",
     "scope": "item",
     "order": 630,
-    "version": 2
+    "version": 3
   },
   "parte_obra.detail": {
     "key": "parte_obra.detail",
@@ -5053,7 +5053,7 @@
     "section": "experience",
     "scope": "item",
     "order": 631,
-    "version": 2
+    "version": 3
   },
   "parte_obra.facet.obras": {
     "key": "parte_obra.facet.obras",
@@ -5061,7 +5061,7 @@
     "section": "context",
     "scope": "item",
     "order": 632,
-    "version": 2
+    "version": 3
   },
   "parte_obra.facet.localizacao": {
     "key": "parte_obra.facet.localizacao",
@@ -5069,7 +5069,7 @@
     "section": "context",
     "scope": "item",
     "order": 633,
-    "version": 2
+    "version": 3
   },
   "parte_obra.action.participantes.itens": {
     "key": "parte_obra.action.participantes.itens",
@@ -5077,15 +5077,15 @@
     "section": "about",
     "scope": "item",
     "order": 634,
-    "version": 2
+    "version": 3
   },
   "parte_obra.action.sequencia.contexto": {
     "key": "parte_obra.action.sequencia.contexto",
-    "label": "Contexto da parte",
+    "label": "O que acontece antes ou depois",
     "section": "about",
     "scope": "item",
     "order": 635,
-    "version": 2
+    "version": 3
   },
   "parte_obra.action.leitura.interpretacao": {
     "key": "parte_obra.action.leitura.interpretacao",
@@ -5093,7 +5093,7 @@
     "section": "about",
     "scope": "item",
     "order": 636,
-    "version": 2
+    "version": 3
   },
   "audiovisual.detail": {
     "key": "audiovisual.detail",
@@ -5101,7 +5101,7 @@
     "section": "experience",
     "scope": "item",
     "order": 637,
-    "version": 2
+    "version": 3
   },
   "audiovisual.facet.creditos": {
     "key": "audiovisual.facet.creditos",
@@ -5109,7 +5109,7 @@
     "section": "context",
     "scope": "item",
     "order": 638,
-    "version": 2
+    "version": 3
   },
   "audiovisual.action.partes.itens": {
     "key": "audiovisual.action.partes.itens",
@@ -5117,7 +5117,7 @@
     "section": "about",
     "scope": "item",
     "order": 639,
-    "version": 2
+    "version": 3
   },
   "audiovisual.action.personagens.itens": {
     "key": "audiovisual.action.personagens.itens",
@@ -5125,7 +5125,7 @@
     "section": "about",
     "scope": "item",
     "order": 640,
-    "version": 2
+    "version": 3
   },
   "audiovisual.action.assistir.contexto": {
     "key": "audiovisual.action.assistir.contexto",
@@ -5133,7 +5133,7 @@
     "section": "about",
     "scope": "item",
     "order": 641,
-    "version": 2
+    "version": 3
   },
   "jogo.detail": {
     "key": "jogo.detail",
@@ -5141,7 +5141,7 @@
     "section": "experience",
     "scope": "item",
     "order": 642,
-    "version": 2
+    "version": 3
   },
   "jogo.facet.versao": {
     "key": "jogo.facet.versao",
@@ -5149,7 +5149,7 @@
     "section": "context",
     "scope": "item",
     "order": 643,
-    "version": 2
+    "version": 3
   },
   "jogo.action.regras.objetivo": {
     "key": "jogo.action.regras.objetivo",
@@ -5157,7 +5157,7 @@
     "section": "about",
     "scope": "item",
     "order": 644,
-    "version": 2
+    "version": 3
   },
   "jogo.action.regras.regra": {
     "key": "jogo.action.regras.regra",
@@ -5165,7 +5165,7 @@
     "section": "about",
     "scope": "item",
     "order": 645,
-    "version": 2
+    "version": 3
   },
   "jogo.action.elementos.itens": {
     "key": "jogo.action.elementos.itens",
@@ -5173,7 +5173,7 @@
     "section": "about",
     "scope": "item",
     "order": 646,
-    "version": 2
+    "version": 3
   },
   "jogo.action.situacoes.itens": {
     "key": "jogo.action.situacoes.itens",
@@ -5181,7 +5181,7 @@
     "section": "about",
     "scope": "item",
     "order": 647,
-    "version": 2
+    "version": 3
   },
   "situacao_jogo.detail": {
     "key": "situacao_jogo.detail",
@@ -5189,7 +5189,7 @@
     "section": "experience",
     "scope": "item",
     "order": 648,
-    "version": 2
+    "version": 3
   },
   "situacao_jogo.facet.jogo": {
     "key": "situacao_jogo.facet.jogo",
@@ -5197,7 +5197,7 @@
     "section": "context",
     "scope": "item",
     "order": 649,
-    "version": 2
+    "version": 3
   },
   "situacao_jogo.action.condicoes.inicio": {
     "key": "situacao_jogo.action.condicoes.inicio",
@@ -5205,15 +5205,15 @@
     "section": "about",
     "scope": "item",
     "order": 650,
-    "version": 2
+    "version": 3
   },
   "situacao_jogo.action.condicoes.condicao": {
     "key": "situacao_jogo.action.condicoes.condicao",
-    "label": "Condição da ação",
+    "label": "O que permite fazer essa jogada",
     "section": "about",
     "scope": "item",
     "order": 651,
-    "version": 2
+    "version": 3
   },
   "situacao_jogo.action.alternativa.comparacao": {
     "key": "situacao_jogo.action.alternativa.comparacao",
@@ -5221,7 +5221,7 @@
     "section": "about",
     "scope": "item",
     "order": 652,
-    "version": 2
+    "version": 3
   },
   "elemento_jogo.detail": {
     "key": "elemento_jogo.detail",
@@ -5229,7 +5229,7 @@
     "section": "experience",
     "scope": "item",
     "order": 653,
-    "version": 2
+    "version": 3
   },
   "elemento_jogo.facet.jogo": {
     "key": "elemento_jogo.facet.jogo",
@@ -5237,7 +5237,7 @@
     "section": "context",
     "scope": "item",
     "order": 654,
-    "version": 2
+    "version": 3
   },
   "elemento_jogo.action.uso.condicao": {
     "key": "elemento_jogo.action.uso.condicao",
@@ -5245,23 +5245,23 @@
     "section": "about",
     "scope": "item",
     "order": 655,
-    "version": 2
+    "version": 3
   },
   "elemento_jogo.action.uso.escolha": {
     "key": "elemento_jogo.action.uso.escolha",
-    "label": "Motivo da escolha",
+    "label": "O que chama minha atenção",
     "section": "about",
     "scope": "item",
     "order": 656,
-    "version": 2
+    "version": 3
   },
   "elemento_jogo.action.ligacoes.itens": {
     "key": "elemento_jogo.action.ligacoes.itens",
-    "label": "Ligações no jogo",
+    "label": "Como funciona com outros elementos",
     "section": "about",
     "scope": "item",
     "order": 657,
-    "version": 2
+    "version": 3
   },
   "elemento_jogo.action.historia.relato": {
     "key": "elemento_jogo.action.historia.relato",
@@ -5269,7 +5269,7 @@
     "section": "about",
     "scope": "item",
     "order": 658,
-    "version": 2
+    "version": 3
   },
   "ideia.detail": {
     "key": "ideia.detail",
@@ -5277,7 +5277,7 @@
     "section": "experience",
     "scope": "item",
     "order": 659,
-    "version": 2
+    "version": 3
   },
   "ideia.facet.origens": {
     "key": "ideia.facet.origens",
@@ -5285,7 +5285,7 @@
     "section": "context",
     "scope": "item",
     "order": 660,
-    "version": 2
+    "version": 3
   },
   "ideia.action.exemplo.relato": {
     "key": "ideia.action.exemplo.relato",
@@ -5293,7 +5293,7 @@
     "section": "about",
     "scope": "item",
     "order": 661,
-    "version": 2
+    "version": 3
   },
   "ideia.action.comparacao.outra": {
     "key": "ideia.action.comparacao.outra",
@@ -5301,7 +5301,7 @@
     "section": "about",
     "scope": "item",
     "order": 662,
-    "version": 2
+    "version": 3
   },
   "ideia.action.comparacao.relacao": {
     "key": "ideia.action.comparacao.relacao",
@@ -5309,7 +5309,7 @@
     "section": "about",
     "scope": "item",
     "order": 663,
-    "version": 2
+    "version": 3
   },
   "ideia.action.duvida.pergunta": {
     "key": "ideia.action.duvida.pergunta",
@@ -5317,7 +5317,7 @@
     "section": "about",
     "scope": "item",
     "order": 664,
-    "version": 2
+    "version": 3
   },
   "tradicao.detail": {
     "key": "tradicao.detail",
@@ -5325,7 +5325,7 @@
     "section": "experience",
     "scope": "item",
     "order": 665,
-    "version": 2
+    "version": 3
   },
   "tradicao.action.elementos.itens": {
     "key": "tradicao.action.elementos.itens",
@@ -5333,23 +5333,23 @@
     "section": "about",
     "scope": "item",
     "order": 666,
-    "version": 2
+    "version": 3
   },
   "tradicao.action.contato.origem": {
     "key": "tradicao.action.contato.origem",
-    "label": "Contato com a prática",
+    "label": "Como conheci essa prática",
     "section": "about",
     "scope": "item",
     "order": 667,
-    "version": 2
+    "version": 3
   },
   "tradicao.action.sentido.nota": {
     "key": "tradicao.action.sentido.nota",
-    "label": "O que você quer lembrar",
+    "label": "Significados ou costumes",
     "section": "about",
     "scope": "item",
     "order": 668,
-    "version": 2
+    "version": 3
   },
   "atividade.detail": {
     "key": "atividade.detail",
@@ -5357,7 +5357,7 @@
     "section": "experience",
     "scope": "item",
     "order": 669,
-    "version": 2
+    "version": 3
   },
   "atividade.facet.objetivo": {
     "key": "atividade.facet.objetivo",
@@ -5365,7 +5365,7 @@
     "section": "context",
     "scope": "item",
     "order": 670,
-    "version": 2
+    "version": 3
   },
   "atividade.action.recursos.itens": {
     "key": "atividade.action.recursos.itens",
@@ -5373,23 +5373,23 @@
     "section": "about",
     "scope": "item",
     "order": 671,
-    "version": 2
+    "version": 3
   },
   "atividade.action.organizacao.dependencia": {
     "key": "atividade.action.organizacao.dependencia",
-    "label": "O que depende de quê",
+    "label": "Etapas que dependem de outras",
     "section": "about",
     "scope": "item",
     "order": 672,
-    "version": 2
+    "version": 3
   },
   "atividade.action.organizacao.conferencia": {
     "key": "atividade.action.organizacao.conferencia",
-    "label": "Como confere",
+    "label": "Como confiro o trabalho",
     "section": "about",
     "scope": "item",
     "order": 673,
-    "version": 2
+    "version": 3
   },
   "atividade.action.participacao.itens": {
     "key": "atividade.action.participacao.itens",
@@ -5397,7 +5397,7 @@
     "section": "about",
     "scope": "item",
     "order": 674,
-    "version": 2
+    "version": 3
   },
   "ferramenta.detail": {
     "key": "ferramenta.detail",
@@ -5405,7 +5405,7 @@
     "section": "experience",
     "scope": "item",
     "order": 675,
-    "version": 2
+    "version": 3
   },
   "ferramenta.facet.tarefa": {
     "key": "ferramenta.facet.tarefa",
@@ -5413,7 +5413,7 @@
     "section": "context",
     "scope": "item",
     "order": 676,
-    "version": 2
+    "version": 3
   },
   "ferramenta.action.acao.passos": {
     "key": "ferramenta.action.acao.passos",
@@ -5421,15 +5421,15 @@
     "section": "about",
     "scope": "item",
     "order": 677,
-    "version": 2
+    "version": 3
   },
   "ferramenta.action.acao.entrada_saida": {
     "key": "ferramenta.action.acao.entrada_saida",
-    "label": "O que entra e o que sai",
+    "label": "Material usado e resultado",
     "section": "about",
     "scope": "item",
     "order": 678,
-    "version": 2
+    "version": 3
   },
   "ferramenta.action.organizar.como": {
     "key": "ferramenta.action.organizar.como",
@@ -5437,7 +5437,7 @@
     "section": "about",
     "scope": "item",
     "order": 679,
-    "version": 2
+    "version": 3
   },
   "ferramenta.action.comparar.outra": {
     "key": "ferramenta.action.comparar.outra",
@@ -5445,7 +5445,7 @@
     "section": "about",
     "scope": "item",
     "order": 680,
-    "version": 2
+    "version": 3
   },
   "ferramenta.action.comparar.diferenca": {
     "key": "ferramenta.action.comparar.diferenca",
@@ -5453,7 +5453,7 @@
     "section": "about",
     "scope": "item",
     "order": 681,
-    "version": 2
+    "version": 3
   },
   "projeto.detail": {
     "key": "projeto.detail",
@@ -5461,7 +5461,7 @@
     "section": "experience",
     "scope": "item",
     "order": 682,
-    "version": 2
+    "version": 3
   },
   "projeto.action.partes.itens": {
     "key": "projeto.action.partes.itens",
@@ -5469,7 +5469,7 @@
     "section": "about",
     "scope": "item",
     "order": 683,
-    "version": 2
+    "version": 3
   },
   "projeto.action.processo.sequencia": {
     "key": "projeto.action.processo.sequencia",
@@ -5477,7 +5477,7 @@
     "section": "about",
     "scope": "item",
     "order": 684,
-    "version": 2
+    "version": 3
   },
   "projeto.action.processo.escolha": {
     "key": "projeto.action.processo.escolha",
@@ -5485,7 +5485,7 @@
     "section": "about",
     "scope": "item",
     "order": 685,
-    "version": 2
+    "version": 3
   },
   "projeto.action.participacao.itens": {
     "key": "projeto.action.participacao.itens",
@@ -5493,7 +5493,7 @@
     "section": "about",
     "scope": "item",
     "order": 686,
-    "version": 2
+    "version": 3
   },
   "projeto.action.participacao.aprendizado": {
     "key": "projeto.action.participacao.aprendizado",
@@ -5501,7 +5501,7 @@
     "section": "about",
     "scope": "item",
     "order": 687,
-    "version": 2
+    "version": 3
   },
   "lugar.detail": {
     "key": "lugar.detail",
@@ -5509,7 +5509,7 @@
     "section": "experience",
     "scope": "item",
     "order": 688,
-    "version": 2
+    "version": 3
   },
   "lugar.facet.fonte": {
     "key": "lugar.facet.fonte",
@@ -5517,7 +5517,7 @@
     "section": "context",
     "scope": "item",
     "order": 689,
-    "version": 2
+    "version": 3
   },
   "lugar.action.visita.relato": {
     "key": "lugar.action.visita.relato",
@@ -5525,15 +5525,15 @@
     "section": "about",
     "scope": "item",
     "order": 690,
-    "version": 2
+    "version": 3
   },
   "lugar.action.partes.relacao": {
     "key": "lugar.action.partes.relacao",
-    "label": "Relação entre partes",
+    "label": "Partes do lugar e onde ficam",
     "section": "about",
     "scope": "item",
     "order": 691,
-    "version": 2
+    "version": 3
   },
   "lugar.action.atividade.uso": {
     "key": "lugar.action.atividade.uso",
@@ -5541,15 +5541,15 @@
     "section": "about",
     "scope": "item",
     "order": 692,
-    "version": 2
+    "version": 3
   },
   "trajeto.detail": {
     "key": "trajeto.detail",
-    "label": "O que conheço ou lembro",
+    "label": "Pontos do caminho",
     "section": "experience",
     "scope": "item",
     "order": 693,
-    "version": 2
+    "version": 3
   },
   "trajeto.facet.uso": {
     "key": "trajeto.facet.uso",
@@ -5557,23 +5557,23 @@
     "section": "context",
     "scope": "item",
     "order": 694,
-    "version": 2
+    "version": 3
   },
   "trajeto.action.ordem.sequencia": {
     "key": "trajeto.action.ordem.sequencia",
-    "label": "Sequência",
+    "label": "Ordem dos pontos do caminho",
     "section": "about",
     "scope": "item",
     "order": 695,
-    "version": 2
+    "version": 3
   },
   "trajeto.action.decisao.ponto": {
     "key": "trajeto.action.decisao.ponto",
-    "label": "Decisão no caminho",
+    "label": "Onde mudo de direção ou transporte",
     "section": "about",
     "scope": "item",
     "order": 696,
-    "version": 2
+    "version": 3
   },
   "trajeto.action.alternativa.comparacao": {
     "key": "trajeto.action.alternativa.comparacao",
@@ -5581,7 +5581,7 @@
     "section": "about",
     "scope": "item",
     "order": 697,
-    "version": 2
+    "version": 3
   },
   "pessoa.detail": {
     "key": "pessoa.detail",
@@ -5589,7 +5589,7 @@
     "section": "experience",
     "scope": "item",
     "order": 698,
-    "version": 2
+    "version": 3
   },
   "pessoa.facet.contato": {
     "key": "pessoa.facet.contato",
@@ -5597,7 +5597,7 @@
     "section": "context",
     "scope": "item",
     "order": 699,
-    "version": 2
+    "version": 3
   },
   "pessoa.action.producoes.itens": {
     "key": "pessoa.action.producoes.itens",
@@ -5605,7 +5605,7 @@
     "section": "about",
     "scope": "item",
     "order": 700,
-    "version": 2
+    "version": 3
   },
   "pessoa.action.experiencia.relato": {
     "key": "pessoa.action.experiencia.relato",
@@ -5613,7 +5613,7 @@
     "section": "about",
     "scope": "item",
     "order": 701,
-    "version": 2
+    "version": 3
   },
   "pessoa.action.aprendizado.nota": {
     "key": "pessoa.action.aprendizado.nota",
@@ -5621,7 +5621,7 @@
     "section": "about",
     "scope": "item",
     "order": 702,
-    "version": 2
+    "version": 3
   },
   "experiencia.detail": {
     "key": "experiencia.detail",
@@ -5629,7 +5629,7 @@
     "section": "experience",
     "scope": "item",
     "order": 703,
-    "version": 2
+    "version": 3
   },
   "experiencia.facet.origem": {
     "key": "experiencia.facet.origem",
@@ -5637,7 +5637,7 @@
     "section": "context",
     "scope": "item",
     "order": 704,
-    "version": 2
+    "version": 3
   },
   "experiencia.action.participantes.itens": {
     "key": "experiencia.action.participantes.itens",
@@ -5645,7 +5645,7 @@
     "section": "about",
     "scope": "item",
     "order": 705,
-    "version": 2
+    "version": 3
   },
   "experiencia.action.contexto.lugar": {
     "key": "experiencia.action.contexto.lugar",
@@ -5653,7 +5653,7 @@
     "section": "about",
     "scope": "item",
     "order": 706,
-    "version": 2
+    "version": 3
   },
   "experiencia.action.contexto.ordem": {
     "key": "experiencia.action.contexto.ordem",
@@ -5661,7 +5661,7 @@
     "section": "about",
     "scope": "item",
     "order": 707,
-    "version": 2
+    "version": 3
   },
   "experiencia.action.sentido.nota": {
     "key": "experiencia.action.sentido.nota",
@@ -5669,7 +5669,7 @@
     "section": "about",
     "scope": "item",
     "order": 708,
-    "version": 2
+    "version": 3
   },
   "assunto.detail": {
     "key": "assunto.detail",
@@ -5677,7 +5677,7 @@
     "section": "experience",
     "scope": "item",
     "order": 709,
-    "version": 2
+    "version": 3
   },
   "assunto.facet.origens": {
     "key": "assunto.facet.origens",
@@ -5685,7 +5685,7 @@
     "section": "context",
     "scope": "item",
     "order": 710,
-    "version": 2
+    "version": 3
   },
   "assunto.action.exemplo.situacao": {
     "key": "assunto.action.exemplo.situacao",
@@ -5693,7 +5693,7 @@
     "section": "about",
     "scope": "item",
     "order": 711,
-    "version": 2
+    "version": 3
   },
   "assunto.action.termos.itens": {
     "key": "assunto.action.termos.itens",
@@ -5701,7 +5701,7 @@
     "section": "about",
     "scope": "item",
     "order": 712,
-    "version": 2
+    "version": 3
   },
   "assunto.action.duvida.pergunta": {
     "key": "assunto.action.duvida.pergunta",
@@ -5709,7 +5709,7 @@
     "section": "about",
     "scope": "item",
     "order": 713,
-    "version": 2
+    "version": 3
   },
   "procedimento.detail": {
     "key": "procedimento.detail",
@@ -5717,7 +5717,7 @@
     "section": "experience",
     "scope": "item",
     "order": 714,
-    "version": 2
+    "version": 3
   },
   "procedimento.facet.finalidade": {
     "key": "procedimento.facet.finalidade",
@@ -5725,15 +5725,15 @@
     "section": "context",
     "scope": "item",
     "order": 715,
-    "version": 2
+    "version": 3
   },
   "procedimento.action.escolha.condicao": {
     "key": "procedimento.action.escolha.condicao",
-    "label": "Escolha de passo",
+    "label": "Como escolho o próximo passo",
     "section": "about",
     "scope": "item",
     "order": 716,
-    "version": 2
+    "version": 3
   },
   "procedimento.action.conferencia.exemplo": {
     "key": "procedimento.action.conferencia.exemplo",
@@ -5741,15 +5741,15 @@
     "section": "about",
     "scope": "item",
     "order": 717,
-    "version": 2
+    "version": 3
   },
   "procedimento.action.conferencia.criterio": {
     "key": "procedimento.action.conferencia.criterio",
-    "label": "Como confere",
+    "label": "Como confiro o resultado",
     "section": "about",
     "scope": "item",
     "order": 718,
-    "version": 2
+    "version": 3
   },
   "procedimento.action.ajuda.duvida": {
     "key": "procedimento.action.ajuda.duvida",
@@ -5757,7 +5757,7 @@
     "section": "about",
     "scope": "item",
     "order": 719,
-    "version": 2
+    "version": 3
   },
   "material.detail": {
     "key": "material.detail",
@@ -5765,7 +5765,7 @@
     "section": "experience",
     "scope": "item",
     "order": 720,
-    "version": 2
+    "version": 3
   },
   "material.facet.formato": {
     "key": "material.facet.formato",
@@ -5773,7 +5773,7 @@
     "section": "context",
     "scope": "item",
     "order": 721,
-    "version": 2
+    "version": 3
   },
   "material.action.assuntos.itens": {
     "key": "material.action.assuntos.itens",
@@ -5781,7 +5781,7 @@
     "section": "about",
     "scope": "item",
     "order": 722,
-    "version": 2
+    "version": 3
   },
   "material.action.localizacao.como": {
     "key": "material.action.localizacao.como",
@@ -5789,15 +5789,15 @@
     "section": "about",
     "scope": "item",
     "order": 723,
-    "version": 2
+    "version": 3
   },
   "material.action.estudo.observacao": {
     "key": "material.action.estudo.observacao",
-    "label": "Experiência de uso",
+    "label": "O que facilita ou dificulta estudar",
     "section": "about",
     "scope": "item",
     "order": 724,
-    "version": 2
+    "version": 3
   },
   "livre.detail": {
     "key": "livre.detail",
@@ -5805,15 +5805,15 @@
     "section": "experience",
     "scope": "item",
     "order": 725,
-    "version": 2
+    "version": 3
   },
   "livre.facet.tema": {
     "key": "livre.facet.tema",
-    "label": "Tema escolhido",
+    "label": "Assunto",
     "section": "context",
     "scope": "item",
     "order": 726,
-    "version": 2
+    "version": 3
   },
   "livre.action.associacoes.itens": {
     "key": "livre.action.associacoes.itens",
@@ -5821,7 +5821,7 @@
     "section": "about",
     "scope": "item",
     "order": 727,
-    "version": 2
+    "version": 3
   },
   "livre.action.uso.acao": {
     "key": "livre.action.uso.acao",
@@ -5829,7 +5829,7 @@
     "section": "about",
     "scope": "item",
     "order": 728,
-    "version": 2
+    "version": 3
   },
   "livre.action.ocasiao.contexto": {
     "key": "livre.action.ocasiao.contexto",
@@ -5837,7 +5837,7 @@
     "section": "experience",
     "scope": "item",
     "order": 729,
-    "version": 2
+    "version": 3
   },
   "identity.label": {
     "key": "identity.label",
@@ -5845,7 +5845,7 @@
     "section": "identity",
     "scope": "item",
     "order": 730,
-    "version": 2
+    "version": 3
   },
   "entry.memory": {
     "key": "entry.memory",
@@ -5853,6 +5853,6 @@
     "section": "experience",
     "scope": "item",
     "order": 731,
-    "version": 2
+    "version": 3
   }
 }

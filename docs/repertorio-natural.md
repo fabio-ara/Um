@@ -1,6 +1,6 @@
 # Meu repertório
 
-Guia do percurso simples da versão 0.9.4. A versão distribuída e suas verificações constam em [Estado atual](estado-atual.md).
+Guia do percurso simples da versão 0.9.5. A versão distribuída e suas verificações constam em [Estado atual](estado-atual.md).
 
 Abra **Conta → Meu repertório**. Escolha um tema para encontrar os itens que já guardou. Um nome basta; você pode acrescentar uma lembrança quando desejar. Não há preenchimento mínimo nem chamada de IA entre perguntas.
 
@@ -14,13 +14,13 @@ Na lista do tema, toque em **Adicionar**. Para uma comida, aparecem três campos
 
 Toque em **Salvar** uma vez. Você volta à lista e pode usar **Adicionar** novamente. O nome pode conter vírgulas, hífens e acentos; o Um não o divide automaticamente. A lista mostra o nome, um contexto curto quando informado e uma prévia do relato. A busca aparece quando a lista cresce.
 
-Música permite informar artista ou banda e álbum ou versão; livro permite informar autor ou autores. Esses campos também são opcionais. A pessoa pode ser importante sem que você forneça nome completo ou descrição íntima. Para guardar outro tipo de item no mesmo tema, use **Outros tipos**, na lista.
+Música permite informar artista ou banda e álbum ou versão; livro permite informar autor ou autores. Esses campos também são opcionais. Em **Outras coisas**, bastam nome ou descrição e, se desejar, uma lembrança. Exemplos nos campos começam por **Ex.:** e não são informações salvas. A pessoa pode ser importante sem que você forneça nome completo ou descrição íntima. Para guardar outro tipo de item no mesmo tema, use **Outros tipos**, na lista.
 
 ## Ler, editar e acrescentar uma lembrança
 
 Abra o item. A ficha mostra o nome, o contexto e **O que você contou**. **Editar** reúne os campos pertinentes e os relatos já preenchidos num formulário. Altere o que desejar e toque em **Salvar**. As respostas antigas aparecem em grupos como **O que conheço**, **Lembranças e significado**, **Pessoas e convivência** e **Lugares**. Os campos dizem a que se referem: por exemplo, **Sabor e textura**, **O que sei sobre o preparo** e **O que fizemos juntos**. Só aparecem os campos antigos que já têm conteúdo; o Um não abre outra lembrança vazia acima deles. Não é preciso recontar o episódio.
 
-**Acrescentar lembrança** abre um único campo livre e conserva os relatos anteriores. Uma lembrança pode reunir conteúdo, ocasião, interpretação e significado, sem classificá-los em várias perguntas. Textos iguais sobre o mesmo campo podem aparecer uma vez na leitura; suas fontes continuam no histórico.
+**Acrescentar lembrança** abre um único campo livre e conserva os relatos anteriores. Uma lembrança pode reunir conteúdo, ocasião, interpretação e significado, sem classificá-los em várias perguntas. Uma resposta antiga que apenas repete informação já presente pode ficar somente no histórico, depois de conferida. Seu texto original e sua privacidade são preservados. Se a informação que a substitui for alterada, a resposta antiga volta a aparecer para não esconder conteúdo.
 
 **Voltar ao relato** ou **Voltar à lista** conserva a edição ainda não enviada como rascunho neste aparelho. Rascunhos de cadastros ficam em **Rascunhos neste aparelho**, na lista. Eles só são enviados quando você escolhe **Salvar**.
 

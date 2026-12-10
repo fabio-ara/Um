@@ -1,6 +1,6 @@
 # Contrato do repertório natural
 
-> **Estado do contrato:** candidata 0.9.4 em validação em 10 de dezembro de 2026. A versão publicada consta em [Estado atual](estado-atual.md). O contrato 0.8.1 em [repertório concreto](repertorio-concreto-contrato.md) permanece como histórico e caminho de compatibilidade.
+> **Estado do contrato:** candidata 0.9.5 em validação em 10 de dezembro de 2026. A versão publicada consta em [Estado atual](estado-atual.md). O contrato 0.8.1 em [repertório concreto](repertorio-concreto-contrato.md) permanece como histórico e caminho de compatibilidade.
 
 O contrato sucede a apresentação de 198 aspectos por leitura dos relatos salvos e edição escolhida pelo estudante. O identificador do banco é `UM-REPERTORIO-NATURAL-20261209`; o esquema declarado é `um-natural-repertoire-bank/1` e a versão do banco é `1`. O conteúdo está em `src/natural-bank-data.json`; `src/natural-bank.ts` valida e monta as fichas, e `src/natural-repertoire.ts` aplica a persistência.
 
@@ -108,3 +108,13 @@ As oito perguntas RG de contato com um tema passam fisicamente a entradas própr
 Os valores e direitos permanecem em `memory_items`, nos IDs e revisões originais. A migração não concatena narrativas nem altera valores, proveniência, histórico, grants ou dependências. O editor altera esses valores originais de modo atômico. Rascunhos antigos podem carregar respostas posteriormente separadas: seu ID, fonte e revisão continuam conferidos. `sourceOnly` limita a edição aos fragmentos da fonte indicada. A edição de uma resposta RG geral mantém as verificações de época e elegibilidade dos ramos RG.
 
 As migrações são aplicadas em transação e a restauração/reversão é ensaiada sobre cópia restrita. A reversão de esquema depois do commit só é segura antes de novas escritas; depois delas, exige reconciliação preservadora. A publicação deve usar os hashes exatos ensaiados. As provas e limitações ficam no relatório da versão, sem dados pessoais.
+
+## Revisão dos campos e repetições — 0.9.5
+
+O catálogo de classificação passa à versão 3: 732 definições revisadas, com 57 títulos ajustados nos dez temas e em Outros. Os contratos originais, valores, tipos e opções permanecem inalterados. Por exemplo, as vozes e personagens de uma letra não são confundidos com seus intérpretes. Nenhuma proximidade entre títulos permite fundir respostas.
+
+`repertoire_fragments.coverage` guarda a decisão conferida de que um trecho já está contemplado por valores originais do mesmo item. Contém a revisão da origem, o método e os IDs/revisões dos valores que a cobrem. É metadado físico; o texto original permanece no registro auditável. Essa decisão só vale enquanto todas as revisões, estados ativos, escopo e pertencimento ao mesmo item/perfil permanecem válidos. Uma referência excluída ou fora do percurso visível não cobre outra. Dependências encadeadas são recusadas conservadoramente.
+
+O aplicativo omite a repetição na leitura e na edição cotidiana, mas mantém o original no histórico e nos controles de privacidade. Um rascunho antigo sobre esse original continua visível e editável. Não há concessão de direitos, cópia de grants nem mudança no contrato MCP. A decisão administrativa pode ser revertida removendo apenas esse metadado. Não se presume equivalência pelo nome: casos ambíguos ou conteúdo único permanecem visíveis.
+
+A alteração editorial e a consolidação conferida são transacionais e idempotentes, com condição de revisão, identidade e hash dos valores. A reconciliação verifica todas as tabelas Um e cada vínculo original; somente os metadados declarados podem mudar. Backup, restauração restrita e rollback anterior a novas escritas fazem parte do gate. Uma mudança concorrente nos dados impede a aplicação do plano, sem descartar os originais.

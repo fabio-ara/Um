@@ -2,7 +2,8 @@ import type {Transaction} from './db.ts';
 import {isIdentity,isStory,type ReadingReference,type ReadingItem,type ReadingLink} from './repertoire-presentation.ts';
 import {naturalBank,naturalRoute,naturalCollections,naturalFields} from './natural-bank.ts';
 import {guidedBank} from './guided-bank.ts';
-import {isOrdinaryFragment} from './repertoire-semantics.ts';
+import {isOrdinaryFragment,semanticField} from './repertoire-semantics.ts';
+import {applyContentCoverage} from './repertoire-coverage.ts';
 export function readingReference(r:any):ReadingReference{
  const theme=naturalBank.themes.find(t=>t.id===r.theme_id);
  const route=r.bank_id===guidedBank.bank_id?{collectionId:theme?theme.id+'.'+theme.primary_recipe_id:'common.livre',variant:null}:naturalRoute(r.collection_id,r.theme_id);
@@ -20,6 +21,9 @@ export async function readRepertoire(db:Transaction,profileId:string){
  const membership=(await db.query('select * from um.repertoire_fragments where profile_id=$1',[profileId])).rows;
  const semanticById=new Map(membership.map(m=>[m.item_id,m.semantic]));
  for(const item of items)item.semantic=semanticById.get(item.id);
+ // Only a visible identity or narrative can cover another narrative. Deleted
+ // references, unsupported routes and old selection controls cannot replace it.
+ applyContentCoverage(items.filter(i=>(!i.guided_reference_id||shown.some(r=>r.id===i.guided_reference_id))&&(isIdentity(i)||isStory(i)&&semanticField(i).scope==='item')),membership);
  const moves=(await db.query('select * from um.repertoire_moves where profile_id=$1 order by recorded_at,id',[profileId])).rows;
  const owner=new Map(membership.map(m=>[m.item_id,m.entry_id]));
  const attached=new Map<string,string>(),groups:{reference:ReadingReference;sourceIds:string[];fragments:ReadingItem[];ambiguousTargetIds:string[];kind:string}[]=[];

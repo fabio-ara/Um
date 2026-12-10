@@ -42,7 +42,7 @@ const recipeLabels: Record<string, RecipeLabels> = {
   assunto: ["Assunto ou conceito estudado", "O que você quer contar? (opcional)", [["assunto.facet.origens", "Onde estudou (opcional)"]]],
   procedimento: ["Procedimento ou técnica", "O que você quer contar? (opcional)", [["procedimento.facet.finalidade", "Finalidade (opcional)"]]],
   material: ["Curso ou material de estudo", "O que você quer contar? (opcional)", [["material.facet.formato", "Tipo de material (opcional)"]]],
-  livre: ["Outro item", "O que você quer contar? (opcional)", [["livre.facet.tema", "Tema escolhido (opcional)"]]],
+  livre: ["Nome ou descrição", "O que você quer contar? (opcional)", []],
 };
 
 export function entryFields(

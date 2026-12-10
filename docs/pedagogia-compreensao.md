@@ -138,6 +138,8 @@ A segunda leitura deve recuperar o que foi salvo e examinar a sequência inteira
 
 Guardar uma referência deve pedir pouco: identificar o que a pessoa conhece e, se ela desejar, contar por que aquilo importa. Um relato livre pode reunir ocasião, pessoas, interpretação e significado sem ser dividido em perguntas obrigatórias. Respostas antigas já estruturadas aparecem com nomes que expliquem seu conteúdo, em grupos legíveis; a pessoa não precisa reconstruir o formulário anterior para encontrar o que contou.
 
+O questionário antigo não determina quantos campos uma ficha precisa ter. Perguntas sobrepostas não são novos assuntos: uma repetição conferida pode ficar no histórico, sem obrigar a pessoa a reencontrar o mesmo conteúdo em várias caixas. Campos que acrescentam informação mantêm títulos específicos e seus textos completos.
+
 A reorganização dos dados conserva a linguagem original. Uma lembrança sobre uma pessoa não vira cadastro biográfico dessa pessoa; uma interpretação de música não vira afirmação factual sobre seu autor. Respostas gerais sobre um tema ficam separadas das fichas dos itens. Guardar, editar e reorganizar não autoriza envio para autoria: finalidade, destinatário e permissão continuam sendo escolhas próprias do estudante. O [guia do repertório](repertorio-natural.md) descreve esse percurso.
 
 ## Orientações permanentes
