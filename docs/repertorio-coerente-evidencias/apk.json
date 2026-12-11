@@ -1,0 +1,19 @@
+{
+  "result": "pass",
+  "url": "https://github.com/fabio-ara/Um/releases/download/v0.9.5/Um-0.9.5.apk",
+  "sha256": "e58e3e55224db79429854d3d9546dba2dcbe7d39bc85d882790a8dc28405c551",
+  "bytes": 4162605,
+  "certificateSHA256": "c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e",
+  "identity": {
+    "product": "Um",
+    "package": "com.fabioara.um",
+    "head": "ebc08c7a313fe45a505aa9531270c9e2e49cef7d",
+    "dirty": false,
+    "kind": "release",
+    "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+  },
+  "publicDownloadMatches": true,
+  "installedApkMatches": true,
+  "versionCode": 27,
+  "method": "HTTPS transfer outside browser; adb update/pull of owned emulator installation; same signer verified before build acceptance"
+}

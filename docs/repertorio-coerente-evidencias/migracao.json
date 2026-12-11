@@ -1,0 +1,25 @@
+{
+  "result": "pass",
+  "commit": "ebc08c7a313fe45a505aa9531270c9e2e49cef7d",
+  "files": [
+    {
+      "name": "20261210232900_repertoire_content_coverage.sql",
+      "sha256": "ac772029fe2539087a108c43d0bccba6f18d0b66a24171615dd9c905565a2fd4"
+    },
+    {
+      "name": "20261210235000_repertoire_field_language.sql",
+      "sha256": "3ee94760bba58a28a7ed0e54acc0bfee030eb3c01cc4237b6dc42bb6e9ae7f17"
+    },
+    {
+      "name": "20261211000500_repertoire_subject_sections.sql",
+      "sha256": "4ff852df0f184fedaeb7f701708970295c31ae1d56d84be2ce9335b07807b6ed"
+    }
+  ],
+  "allOriginalRowsCheckedInsideTransaction": true,
+  "originalScope": "Every Um table unchanged except explicitly declared fragment semantic/coverage metadata; all original membership columns checked separately",
+  "coveredSources": 1,
+  "coveredValues": 2,
+  "valuesRewritten": 0,
+  "idempotent": "Exact schema version/statements hash verification before no-op",
+  "resetExecuted": false
+}

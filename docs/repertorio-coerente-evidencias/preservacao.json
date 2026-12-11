@@ -1,0 +1,11 @@
+{
+  "result": "pass",
+  "baseline": "preflight",
+  "phase": "after",
+  "originalRows": 3051,
+  "missingOrChanged": 0,
+  "tablesChecked": 85,
+  "originalMemoryValuesVersionsHistoryRightsPreserved": true,
+  "resetExecuted": false,
+  "scope": "Every original Um domain row retained; only declared semantic/coverage metadata changed. Same old/new record IDs and memberships. Operational session/token use/rate counters compared separately; expired counters checked against existing minute rule."
+}

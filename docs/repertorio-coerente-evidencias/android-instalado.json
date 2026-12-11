@@ -1,0 +1,21 @@
+{
+  "result": "pass",
+  "version": "0.9.5",
+  "versionCode": 27,
+  "source": "ebc08c7a313fe45a505aa9531270c9e2e49cef7d",
+  "apkSHA256": "e58e3e55224db79429854d3d9546dba2dcbe7d39bc85d882790a8dc28405c551",
+  "device": "Owned Android 15/API35 emulator; not a physical phone",
+  "releaseInstalledWithoutReset": true,
+  "existingSyntheticAccountLogin": true,
+  "populatedLegacyLabelsAndSections": true,
+  "nativeVirtualKeyboardEdit": true,
+  "saveServerReadback": true,
+  "processRestartAndReopen": true,
+  "systemFontScale2": true,
+  "keyboardAndScrollAt200Percent": true,
+  "fontScaleRestoredTo1": true,
+  "noGenericRepeatedLabels": true,
+  "humanParticipant": false,
+  "screenReaderAudit": false,
+  "transport": "Production signed APK against hosted API; native accessibility XML and adb screenshot bytes, no WebView debug bridge"
+}

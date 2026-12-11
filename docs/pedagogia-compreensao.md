@@ -2,9 +2,9 @@
 
 A revisão do repertório de 10/12/2026 adota um percurso de tema, lista, cadastro curto e leitura. O estudante registra o que conhece e por que isso importa; a organização interna dos dados não deve exigir uma entrevista nem decisões sobre vínculos. Um nome basta, o contexto é facultativo e uma narrativa pode reunir lembrança, interpretação e significado sem fragmentação artificial. Essa decisão de projeto segue a preocupação com apresentação e coerência discutida na [revisão de literatura](revisao-de-literatura.md); não constitui resultado de aprendizagem observado. O teste de compreensão com uma pessoa é distinto das verificações automatizadas e deve ser registrado como tal. Prompts aprovados, matriz de objetivos e autoria via MCP permanecem vigentes. Interpretação pessoal, preferência e fato com fonte continuam distintos.
 
-**Guia pedagógico atualizado para o Um 0.7.0, em 7 de dezembro de 2026.** Consulte as evidências e os limites em [Estado atual](estado-atual.md).
+**Guia pedagógico atualizado para o Um 0.9.5, em 10 de dezembro de 2026.** Consulte as evidências e os limites em [Estado atual](estado-atual.md).
 
-O complemento de 9 de dezembro de 2026 descreve o repertório natural e o planejamento de memória em implementação. Os critérios de produção continuam sendo compromissos editoriais; não são resultados de teste, publicação ou aprendizagem observada.
+No repertório, perguntas antigas não precisam continuar como etapas obrigatórias. A edição mostra somente conteúdo pertinente já informado, com títulos que dizem o assunto. Uma introdução comprovadamente repetida pode permanecer apenas no histórico, sem apagar o original ou ampliar sua autorização de uso. Personagens e vozes de uma obra não são confundidos com pessoas da convivência do estudante. A reorganização conserva a linguagem original e não converte interpretações em fatos. Os critérios de produção continuam sendo compromissos editoriais; não são resultados de aprendizagem observada.
 
 O Um procura preparar o estudante para compreender, distinguir e usar os conhecimentos exigidos em uma disciplina de concurso público. O material deve tornar o raciocínio acompanhável e conservar o rigor conceitual e acadêmico. Isso orienta a preparação inteira, desde a escolha dos pontos de partida até a revisão das atividades.
 

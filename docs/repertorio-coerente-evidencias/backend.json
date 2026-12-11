@@ -1,0 +1,13 @@
+{
+  "result": "pass",
+  "candidate": "ebc08c7a313fe45a505aa9531270c9e2e49cef7d",
+  "functionVersion": 29,
+  "status": "ACTIVE",
+  "ezbrSHA256": "6afa404a7a166d1d06684d5a90f150e5f841e6e4ab1f2f53d4f2a7a00f7f9f8c",
+  "filesCompared": 77,
+  "allRetrievedBytesMatchCandidate": true,
+  "unreachableClientFilesOmitted": [
+    "src/repertoire-entry-fields.ts",
+    "src/study-time.ts"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "result": "pass",
+  "syntheticAuthAccountsRemoved": 1,
+  "syntheticProfilesRemoved": 1,
+  "pendingFiles": 0,
+  "realHolderTouched": false,
+  "oauthClientRemoval": "Exact ID, name and redirect checked; SQL returned one removed client"
+}

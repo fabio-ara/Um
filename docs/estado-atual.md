@@ -1,5 +1,15 @@
 # Estado atual
 
+**10 de dezembro de 2026 — Um 0.9.5 publicado na web, no backend/MCP e no Android.** A revisão retira da edição cotidiana a introdução antiga cuja repetição foi conferida, mantendo o original no histórico. O catálogo inteiro foi revisado: 57 títulos e 50 agrupamentos de assuntos foram corrigidos. Campos novos vazios deixam de repetir contextos antigos; personagens e vozes das obras ficam separados das relações pessoais.
+
+Fonte distribuída `ebc08c7a313fe45a505aa9531270c9e2e49cef7d`, backend v29, APK código 27. [CI](https://github.com/fabio-ara/Um/actions/runs/48679038370) e [Pages](https://github.com/fabio-ara/Um/actions/runs/48679171719) aprovados. Web, backend e APK público/instalado conferidos contra o código exato.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.9.5](https://github.com/fabio-ara/Um/releases/tag/v0.9.5) · [Guia](repertorio-natural.md) · [Antes/depois, provas e limites](repertorio-coerente-0.9.5.md).
+
+270 testes de domínio/integração e 75 cenários de navegador verificados; zero regressões observadas nesse alcance. Reconciliação de 3.051 registros originais em 85 tabelas sem divergências de conteúdo, versões, direitos ou histórico. **Aceite obrigatório de compreensão humana pendente**; sem aparelho físico ou auditoria integral de leitor de tela.
+
+## Histórico — repertório semântico 0.9.4
+
 **10 de dezembro de 2026 — Um 0.9.4 publicado na web, no backend/MCP e no Android.** A edição das respostas antigas passa a usar campos específicos, reunidos em grupos legíveis. Respostas gerais ficam em **Minha relação com este tema**, com redistribuição física no banco. Textos, versões, histórico e autorizações foram preservados. O cadastro novo mantém os três campos naturais e um Salvar.
 
 Artefatos: `0a9f1d1d453ac5cd28ba3b850b6c96893cc2a28f`; backend v28; APK código 26, assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/48665216755) e [Pages](https://github.com/fabio-ara/Um/actions/runs/48666146940) aprovados. Web, backend, APK público e instalação foram conferidos contra a candidata.

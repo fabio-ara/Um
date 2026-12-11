@@ -1,0 +1,27 @@
+{
+  "commit": "ebc08c7a313fe45a505aa9531270c9e2e49cef7d",
+  "domain": {
+    "passed": 270,
+    "method": "267 full suite + 2 explicitly enabled Storage/demo + 1 additional subject-section regression; six affected domain cases rerun"
+  },
+  "browser": {
+    "passed": 75,
+    "method": "73 full-batch cases + two unchanged isolated cases; affected subject/context cases rechecked separately",
+    "observations": [
+      "Legacy offline poll exceeded 5000ms during Android build; unchanged isolated case passed",
+      "One new-music setup reloaded during live Vite source changes; unchanged isolated case passed"
+    ],
+    "unresolvedFailures": 0
+  },
+  "typecheck": "pass",
+  "build": "pass",
+  "independentReview": "resolved",
+  "visual": "Synthetic populated food and all themes inspected at 390px; corrected lyric/character grouping and duplicate empty context from visual findings",
+  "humanParticipant": false,
+  "publicHygiene": {
+    "checkedFiles": 24,
+    "privateValueMatches": 0
+  },
+  "hosted": "pass",
+  "android": "pass"
+}

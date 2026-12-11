@@ -6,9 +6,9 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Um 0.9.4 publicado na web, no backend e no Android em 10/12/2026.** As respostas antigas do repertório têm campos com nomes específicos e grupos legíveis. Respostas gerais do tema ficam separadas do item, inclusive na organização física dos dados. Textos e autorizações foram preservados. Para cadastrar uma comida, continuam bastando nome, contexto opcional e uma lembrança livre, com um Salvar.
+**Um 0.9.5 publicado na web, no backend e no Android em 10/12/2026.** Repetições conferidas saem da edição cotidiana e permanecem no histórico. O catálogo completo foi revisado: 57 títulos e 50 agrupamentos corrigidos, com contexto sem perguntas duplicadas. Os relatos e suas autorizações foram preservados; o cadastro novo continua curto e opcional além do nome.
 
-[Guia](docs/repertorio-natural.md) · [Antes/depois, provas e limites](docs/repertorio-semantico-0.9.4.md) · [APK 0.9.4](https://github.com/fabio-ara/Um/releases/tag/v0.9.4). **O aceite obrigatório de compreensão com uma pessoa permanece pendente.**
+[Guia](docs/repertorio-natural.md) · [Antes/depois, provas e limites](docs/repertorio-coerente-0.9.5.md) · [APK 0.9.5](https://github.com/fabio-ara/Um/releases/tag/v0.9.5). **O aceite obrigatório de compreensão com uma pessoa permanece pendente.**
 
 ## Como o Um procura ensinar
 

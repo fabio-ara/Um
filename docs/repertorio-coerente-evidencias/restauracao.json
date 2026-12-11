@@ -1,0 +1,16 @@
+{
+  "result": "pass",
+  "restricted": true,
+  "restoredFromActualSnapshot": true,
+  "auth": "ID-only placeholders; no credentials or Auth data copied",
+  "apiExposed": false,
+  "originalTables": 85,
+  "rows": 3051,
+  "foreignKeysChecked": 174,
+  "rollbackEqual": true,
+  "allOriginalRowHashesEqual": true,
+  "postCommitRollbackEqual": true,
+  "exactPromotionWrapperReplayed": true,
+  "postCommitRollbackLimit": "Before new application writes; four reversible maps archived privately. Later changes require preservation and forward repair.",
+  "isolatedDatabaseRemoved": true
+}
