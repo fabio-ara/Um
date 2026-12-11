@@ -111,7 +111,9 @@ As migrações são aplicadas em transação e a restauração/reversão é ensa
 
 ## Revisão dos campos e repetições — 0.9.5
 
-O catálogo de classificação passa à versão 3: 732 definições revisadas, com 57 títulos ajustados nos dez temas e em Outros. Os contratos originais, valores, tipos e opções permanecem inalterados. Por exemplo, as vozes e personagens de uma letra não são confundidos com seus intérpretes. Nenhuma proximidade entre títulos permite fundir respostas.
+O catálogo de classificação passa à versão 3: 732 definições revisadas, com 57 títulos e 50 agrupamentos ajustados nos dez temas e em Outros. Os contratos originais, valores, tipos e opções permanecem inalterados. Vozes e personagens de uma letra não são confundidos com seus intérpretes nem com as relações pessoais do estudante. Nenhuma proximidade entre títulos permite fundir respostas.
+
+O editor reconhece equivalências declaradas entre perguntas antigas e campos de contexto: por exemplo, como se conhece uma pessoa, finalidade de um procedimento ou obra de um personagem. Havendo resposta antiga preenchida, não abre um segundo campo vazio sobre o mesmo assunto. O campo antigo continua editável no ID original. Um campo novo que já tem valor ou rascunho não é ocultado; valores diferentes não são fundidos automaticamente.
 
 `repertoire_fragments.coverage` guarda a decisão conferida de que um trecho já está contemplado por valores originais do mesmo item. Contém a revisão da origem, o método e os IDs/revisões dos valores que a cobrem. É metadado físico; o texto original permanece no registro auditável. Essa decisão só vale enquanto todas as revisões, estados ativos, escopo e pertencimento ao mesmo item/perfil permanecem válidos. Uma referência excluída ou fora do percurso visível não cobre outra. Dependências encadeadas são recusadas conservadoramente.
 

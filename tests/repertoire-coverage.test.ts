@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {applyContentCoverage} from '../src/repertoire-coverage.ts';
-import {isOrdinaryFragment} from '../src/repertoire-semantics.ts';
+import {isOrdinaryFragment,semanticField} from '../src/repertoire-semantics.ts';
 import {readRepertoire} from '../src/repertoire-reading.ts';
 import {guidedBank} from '../src/guided-bank.ts';
 
@@ -33,4 +33,9 @@ test('a reference outside the supported route cannot cover a visible original',a
  const tables:any={guided_references:[{id:'old-ref',bank_id:guidedBank.bank_id,theme_id:'cozinha'},{id:'unsupported-ref',bank_id:'unknown',collection_id:'unsupported',theme_id:'cozinha'}],memory_items:items,repertoire_read_links:[],repertoire_entries:[{id:'entry',primary_reference_id:'old-ref',kind:'earlier'}],repertoire_sources:[{entry_id:'entry',source_reference_id:'old-ref'},{entry_id:'entry',source_reference_id:'unsupported-ref'}],repertoire_fragments:[{item_id:'old',profile_id:'p',entry_id:'entry',coverage:{version:1,sourceRevision:1,method:'same_value',by:[{itemId:'target',revision:1}]}},{item_id:'target',profile_id:'p',entry_id:'entry'}],repertoire_moves:[]};
  const result=await readRepertoire({query:async(sql:string)=>({rows:tables[sql.match(/from um\.([a-z_]+)/)![1]]})} as any,'p');
  assert.equal(result.references.length,1);assert.ok(result.groups[0].fragments.some(i=>i.id==='old'&&isOrdinaryFragment(i)));
+});
+
+test('voices and characters belong to the work; personal listening company stays separate',()=>{
+ for(const fieldId of ['mus_faixas.voz.nomes','liv_obras.personagens.acao','fil_personagens.relacoes.relacao','ide_textos.pessoas.nomes'])assert.equal(semanticField({provenance:{fieldId}}).section,'about');
+ assert.equal(semanticField({provenance:{fieldId:'mus_faixas.escuta.companhia'}}).section,'connections');
 });

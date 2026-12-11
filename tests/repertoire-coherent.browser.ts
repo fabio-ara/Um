@@ -36,6 +36,8 @@ for(const [collectionId,fieldId]of themeCases)test('theme '+collectionId+': save
    const theme=concreteBank.themes.find(t=>t.id===c.theme_id),label=semanticField({provenance:{fieldId}}).label;
    await page.getByRole('button',{name:theme?.label??'Outras coisas',exact:true}).click();await page.getByRole('button',{name,exact:true}).click();await edit(page);
    await expect(page.getByLabel(label,{exact:true})).toHaveValue('Resposta inteiramente fictícia para este teste.');
+   if(collectionId==='mus_faixas')await expect(page.getByLabel(label,{exact:true}).locator('xpath=ancestor::section[1]').getByRole('heading',{name:'O que conheço',exact:true})).toBeVisible();
+   if(collectionId==='pes_pessoas')await expect(page.locator('[data-entry-field="pessoa.facet.contato"]')).toHaveCount(0);
    await expect(page.getByLabel('Seu relato',{exact:true})).toHaveCount(0);await expect(page.getByText('Como registrei este item',{exact:true})).toHaveCount(0);
    await expect(page.locator('.natural-reading details')).toHaveCount(0);
    await page.getByLabel(label,{exact:true}).fill('Resposta fictícia revisada.');await save(page);await list(page);

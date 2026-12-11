@@ -12,7 +12,7 @@ O formulário anterior ainda transformava uma introdução antiga em um campo so
 | Exemplo de culinária parecido com valor salvo | Exemplo identificado por “Ex.:” |
 | Cadastro de Outros pede tema adicional | Nome ou descrição e uma lembrança opcional |
 
-O catálogo contém 732 definições; 57 títulos foram ajustados. A origem de cada valor, sua literalidade e seus direitos são mantidos. Uma alteração nos valores que cobrem uma repetição faz o original reaparecer. Uma edição antiga em rascunho continua recuperável.
+O catálogo contém 732 definições; 57 títulos e o agrupamento de 50 assuntos foram ajustados. Personagens, vozes da letra, créditos e ações de uma obra ficam no assunto da obra; companhia de leitura ou escuta permanece entre relações pessoais. Quando uma resposta antiga já informa o contexto, o editor não acrescenta outro campo vazio pedindo a mesma coisa. A origem de cada valor, sua literalidade e seus direitos são mantidos. Uma alteração nos valores que cobrem uma repetição faz o original reaparecer. Uma edição antiga em rascunho continua recuperável.
 
 Revisão independente por DeepSeek na rota direta `deepseek/deepseek-flash`, com código público e exemplos fictícios. O sufixo comercial V4.1 não é atestado separadamente pela ferramenta. Nenhum relato pessoal foi enviado ao worker.
 

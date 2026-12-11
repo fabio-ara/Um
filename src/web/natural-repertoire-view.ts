@@ -1,5 +1,5 @@
 import {semanticField,semanticSections,isOrdinaryFragment} from '../repertoire-semantics.ts';
-import {entryFields} from '../repertoire-entry-fields.ts';
+import {entryFields,earlierContextFields} from '../repertoire-entry-fields.ts';
 import {guidedQuestion,choicesOf} from '../guided-bank.ts';
 import {naturalViewBank as concreteBank,naturalCollection as concreteCollection,naturalFields,normalizeNaturalDetails as normalizeConcreteDetails,normalizeNaturalInventory as normalizeConcreteInventory,type NaturalDetails as ConcreteDetails,type NaturalField as ConcreteField,type NaturalValue,type NaturalRow} from '../natural-bank.ts';
 import {escapeHtml as esc,confirmRemoval,type StudyApi} from './dom.ts';
@@ -196,7 +196,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   return `<label class="field">${esc(label)}${multiline?`<textarea aria-label="${esc(label)}" ${attr} rows="5" maxlength="20000" placeholder="${esc(placeholder)}">${esc(value??'')}</textarea>`:`<input ${attr} maxlength="20000" value="${esc(value??'')}" placeholder="${esc(placeholder)}">`}</label>`;
  }
  function entryForm(adding=false){
-  const detail=d(),basic=entryFields(c().id),row=adding?currentRow():null;
+  const detail=d(),row=adding?currentRow():null,basic=entryFields(c().id).filter(meta=>adding||meta.purpose!=='context'||detail.value.fields[meta.sourceFieldId]!==undefined||detail.baseline.fields[meta.sourceFieldId]!==undefined||!extraPieces().some(i=>isOrdinaryFragment(i)&&i.semantic_state==='answered'&&i.guided_active!==false&&earlierContextFields[meta.sourceFieldId]?.includes(i.provenance?.fieldId)));
   return basic.filter(meta=>adding||meta.purpose!=='story'||!ordinaryPieces().length).map(meta=>meta.purpose==='identity'?`<label class="field">${esc(meta.label)}<input ${adding?`data-row="${esc(row!.id)}"`:'data-name'} maxlength="20000" value="${esc(adding?row!.label:detail.nameDraft??detail.label)}" placeholder="${esc(c().recipeId==='comida'?'Ex.: Espaguete ao molho sugo':'')}"></label>`:simpleField(naturalFields(c().id).find(f=>f.id===meta.sourceFieldId)!,meta.label,detail.value.fields[meta.sourceFieldId],c().recipeId==='comida'&&meta.purpose==='context'?'Ex.: Italiana':'',meta.multiline)).join('');
  }
  function inventoryRowsHtml(){return entryForm(true);}

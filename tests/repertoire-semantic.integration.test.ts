@@ -16,7 +16,7 @@ test('semantic slots: physical theme ownership, literal ledger, permissions, ide
  const before=await snapshot(),mapping=(await ctx.admin.query('select * from um.repertoire_fragments where profile_id=$1 order by item_id',[profileId])).rows;
  const theme=mapping.find(m=>m.item_id===ids.theme);assert.equal(theme.entry_id,ids.theme);assert.equal(theme.original_entry_id,ids.old);assert.equal(theme.semantic.scope,'theme');
  assert.ok(mapping.every(m=>m.semantic.version===3));
- await ctx.admin.query('begin');try{await ctx.admin.query(await readFile('supabase/migrations/20261210235000_repertoire_field_language.sql','utf8'));await ctx.admin.query('commit');}catch(e){await ctx.admin.query('rollback');throw e;}
+ await ctx.admin.query('begin');try{await ctx.admin.query(await readFile('supabase/migrations/20261211000500_repertoire_subject_sections.sql','utf8'));await ctx.admin.query('commit');}catch(e){await ctx.admin.query('rollback');throw e;}
  assert.equal(await snapshot(),before);assert.deepEqual((await ctx.admin.query('select * from um.repertoire_fragments where profile_id=$1 order by item_id',[profileId])).rows,mapping);
  const detail=await get(),parts=detail.storyFragments.filter(isOrdinaryFragment);
  assert.ok(parts.some((i:any)=>semanticField(i).label==='Sabor e textura'));assert.ok(parts.every((i:any)=>semanticField(i).scope==='item'));

@@ -17,6 +17,20 @@ type RecipeLabels = readonly [
   contexts: readonly ContextSpec[],
 ];
 
+// Same question contracts across generations, not guesses from answer text.
+// A populated former answer already serves this context: don't ask it again
+// in a new empty field. Its original editor, ID, revision and rights stay intact.
+export const earlierContextFields: Record<string, readonly string[]> = {
+  'pessoa.facet.contato': ['pes_pessoas.contato.contexto'],
+  'lugar.facet.fonte': ['lug_espacos.fonte.origem', 'lug_lugares.outras_fontes.origem'],
+  'atividade.facet.objetivo': ['ati_rotinas.objetivo.objetivo'],
+  'procedimento.facet.finalidade': ['est_procedimentos.finalidade.uso'],
+  'situacao_jogo.facet.jogo': ['jog_situacoes.jogo.nome'],
+  'elemento_jogo.facet.jogo': ['jog_elementos.jogo.nome'],
+  'personagem.facet.obras': ['liv_personagens.obra.nomes', 'fil_personagens.obra.nomes'],
+  'parte_obra.facet.obras': ['liv_passagens.obra.origem', 'fil_cenas.obra.nomes'],
+};
+
 const recipeLabels: Record<string, RecipeLabels> = {
   comida: ["Nome do prato", "O que você conhece ou lembra dessa comida? (opcional)", [["comida.facet.culinarias", "Culinária ou modo de cozinhar (opcional)"]]],
   preparo: ["Receita ou modo de preparar", "O que você quer contar? (opcional)", [["preparo.facet.prato", "Prato ou comida (opcional)"]]],
