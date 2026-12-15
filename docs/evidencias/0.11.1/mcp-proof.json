@@ -1,0 +1,16 @@
+{
+  "result": "pass",
+  "version": "0.11.1",
+  "transport": "real HTTPS MCP with OAuth/PKCE",
+  "previewExactlyMatchesUi": true,
+  "privateCanariesAbsent": true,
+  "privateMethodsDenied": true,
+  "paginationStable": true,
+  "editSingleEffect": true,
+  "originalPreserved": true,
+  "dependentDisclosureWithdrawn": true,
+  "unauthenticatedDenied": true,
+  "synthetic": true,
+  "realCoursePublished": false,
+  "humanAcceptance": false
+}

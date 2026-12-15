@@ -1,0 +1,28 @@
+{
+  "result": "pass",
+  "version": "0.11.1",
+  "versionCode": 31,
+  "mode": "fresh",
+  "signedRelease": true,
+  "priorSessionPreserved": false,
+  "nativeTypingAndSave": true,
+  "freshHierarchyAfterRestart": true,
+  "serverSingleEntry": true,
+  "synthetic": true,
+  "physicalDevice": false,
+  "humanAcceptance": false,
+  "environment": "new isolated Android 16 emulator; app absent before installation",
+  "normalPasswordLogin": true,
+  "viewport": {
+    "width": 360,
+    "height": 800,
+    "densityDpi": 160
+  },
+  "savedAfterVisualNativeTap": true,
+  "instrumentationLimitations": [
+    "Secondary Android user stalled during switching; a separate fresh emulator was used.",
+    "System UI ANR during first boot; cold restart preserved application data.",
+    "UIAutomator temporarily omitted the app subtree after editing. Save was tapped using the observed screenshot; receipt was inspected visually and read back by the normal owner API. Fresh hierarchy was available after app restart."
+  ],
+  "productReset": false
+}

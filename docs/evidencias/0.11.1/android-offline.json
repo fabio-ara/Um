@@ -1,0 +1,33 @@
+{
+  "environment": "local-synthetic",
+  "package": "com.fabioara.um.debug",
+  "appMode": "local",
+  "apiBase": "http://localhost:4417",
+  "installed": {
+    "versionName": "0.11.1-debug",
+    "versionCode": "31"
+  },
+  "physicalDevice": false,
+  "android": "16",
+  "proofText": "Pao de milho ficticio 0111",
+  "proofEditAppend": " com molho",
+  "pendingStatusBeforeReconnect": "Pao de milho ficticio 0111Envio pendenteNome ou descrição da comidaPao de milho ficticio 0111 com molhoSalvarVincularOcasião e contextoOcasiãoSem ocasião separadaOutra ocasiãoÉpoca, como você lembraDetalhar a épocaForma de registrarEm palavrasNão lembro quandoData conhecidaIntervaloIdadeEm relação a uma faseDuraçãoFrequênciaAproximadoOrigem do que está contandoLembrançaHipóteseRelato de outra pessoaMinha interpretaçãoSem classificaçãoO que está incerto, se quiser indicarContinua qual resposta?NenhumaMudança em relação aNenhumaEstado da respostaRespondidaNão sei ou não lembroPrefiro pularAinda não respondiConferir envio pendente",
+  "targetQuestionId": "identity.label",
+  "singleAnswerCount": 1,
+  "receiptConfirmed": true,
+  "result": "pass",
+  "journeys": [
+    "first-touch",
+    "choose-family",
+    "choose-type",
+    "native-keyboard-type",
+    "native-back",
+    "server-readback",
+    "draft-change",
+    "offline-force-stop",
+    "reopen-draft",
+    "reconnect-save",
+    "receipt-exactly-once"
+  ],
+  "humanAcceptance": false
+}

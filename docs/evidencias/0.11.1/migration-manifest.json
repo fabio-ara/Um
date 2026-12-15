@@ -1,0 +1,35 @@
+{
+  "candidate": "20471760a88e00f8f3b37ee14daf29f59617c8ce",
+  "files": [
+    {
+      "name": "20261215210000_repertoire_ficha.sql",
+      "sha256": "b84cadf741249643d6f2ce1a1599911aef7403695176658fa42fe0bb7279aa7e"
+    },
+    {
+      "name": "20261215213000_ficha_compatibility_integrity.sql",
+      "sha256": "b90e303cf99345f792d29a5565066e22071d901b1ab088a31f2fc40d87f80ec2"
+    },
+    {
+      "name": "20261215214500_ficha_legacy_links_sources.sql",
+      "sha256": "98f25d2afe59067d1ab632e33accdc0a8b44097b7e3d9910ad34e35294a8a2f7"
+    },
+    {
+      "name": "20261215220000_ficha_recoverable_occasions.sql",
+      "sha256": "d8e891d29c58dcbd672fe3b24645fc3ab62ebc335fc95d3e01f9def7481e23a3"
+    },
+    {
+      "name": "20261215221000_ficha_profile_erasure.sql",
+      "sha256": "71dd3a1827090563feca99817e1e9e03f4002f68807a235d5095f4f7816e06d1"
+    },
+    {
+      "name": "20261216010000_ficha_retirement_consents.sql",
+      "sha256": "b9c5f534119ff0f8a5fbe3d1608793570fbd60ce4a192eacaadb50e2473c1953"
+    },
+    {
+      "name": "20261216012000_ficha_legacy_tombstones.sql",
+      "sha256": "796e9d0e04fa8576fa4aceeab81fbfed40acdfcc5b25b87ee22e5c7f11488606"
+    }
+  ],
+  "querySha256": "a8a01eb9c0f84481da5c8049a4f6bc973e280608030963fe4637e08de55aa4f0",
+  "preservation": "Transaction acquires NOWAIT exclusive locks on original Um tables; aborts immediately on activity, compares every original column count/hash, commits only unchanged."
+}

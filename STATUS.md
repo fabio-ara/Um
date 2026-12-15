@@ -1,5 +1,15 @@
 # Status da entrega do Um
 
+**15 de dezembro de 2026 — Um 0.11.1 publicado na web, no backend/MCP e no Android.** Ficha guiada sem IA no preenchimento, perguntas próprias, respostas e ocasiões independentes, referências reutilizáveis, originais, rascunhos e conflitos. A entrada, as abas, a coleção e a autorização revogável por curso permanecem. O patch conserva a digitação rápida na busca Android.
+
+Fonte distribuída `ff463277d462fc660406cc51f8d585c1baa6f49e`, backend v33, APK código 31 e assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/49663873151) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49664839006) aprovados. A migração preservou os 3.126 registros nas 93 tabelas anteriores. Sem reset ou importação pessoal.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.11.1](https://github.com/fabio-ara/Um/releases/tag/v0.11.1) · [Mudanças e jornadas](docs/ficha-guiada-0.11.0.md) · [Continuidade para a próxima revisão](docs/continuidade-0.11.1.md).
+
+301 testes de domínio/integração e 41 cenários selecionados de navegador aprovados, além das provas hospedadas de web/MCP e do Android 16 em emulador. **Sem aceite humano**, aparelho físico ou auditoria integral de leitor de tela. Cursos comparativos publicados somente no ambiente local fictício.
+
+## Histórico — simplificação 0.10.1
+
 **15 de dezembro de 2026 — Um 0.10.1 publicado na web, no backend/MCP e no Android.** Entrada direta, abas Estudar e Meu repertório, escrita livre junto da coleção e comandos com nomes visíveis. Autorização de exemplos continua específica e revogável.
 
 Fonte distribuída `8daa091dc2dd23775fc3820a5ad407c260faeeb7`, backend v31, APK código 29, assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/49633464101) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49634583714) aprovados. Sem migrations, reset ou importação pessoal nesta atualização.

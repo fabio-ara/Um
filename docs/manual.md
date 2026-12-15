@@ -1,6 +1,6 @@
 # Manual do Um
 
-Este guia descreve a versão publicada **Um 0.11.0**; veja [ficha guiada e provas](ficha-guiada-0.11.0.md). Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve a versão publicada **Um 0.11.1**; veja [ficha guiada e provas](ficha-guiada-0.11.0.md). Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 A entrada mostra **E-mail**, **Senha** e **Entrar**, com **Criar conta** e **Usar código** logo abaixo. Depois de entrar, **Estudar** reúne os cursos, projetos, preparações e questionários pelo nome. **Meu repertório** abre a escolha guiada no perfil vazio ou a coleção com **Adicionar**. **Conta** fica em segundo plano. A ficha conserva respostas, ocasiões, referências, rascunhos e autorizações.
 

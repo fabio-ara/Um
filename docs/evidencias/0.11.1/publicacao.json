@@ -1,0 +1,74 @@
+{
+  "version": "0.11.1",
+  "applicationCommit": "ff463277d462fc660406cc51f8d585c1baa6f49e",
+  "featureCommit": "20471760a88e00f8f3b37ee14daf29f59617c8ce",
+  "baseCommit": "8daa091dc2dd23775fc3820a5ad407c260faeeb7",
+  "startCommit": "8fe43f45d63c710e78f8fb2b8d8719a11c36680b",
+  "ci": 49663873151,
+  "pages": 49664839006,
+  "backend": {
+    "function": "um-api",
+    "revision": 33,
+    "productVersion": "0.11.1",
+    "otherFunctionsUnchanged": true
+  },
+  "android": {
+    "identity": {
+      "product": "Um",
+      "package": "com.fabioara.um",
+      "head": "ff463277d462fc660406cc51f8d585c1baa6f49e",
+      "dirty": false,
+      "kind": "release",
+      "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+    },
+    "apk_sha256": "b6ef291330399c6f20e87589adfd6ac2949c53ae1914779fd583b88de87c3bff",
+    "bytes": 4198769,
+    "certificate_sha256": "c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e"
+  },
+  "migration": {
+    "remoteVersion": "20261215222600",
+    "name": "um_ficha_guiada_0110",
+    "originalTables": 93,
+    "originalRows": 3126,
+    "afterTables": 100,
+    "afterRowsBeforeSyntheticProofs": 3126,
+    "originalColumnHashesEqual": true,
+    "lockMode": "ACCESS EXCLUSIVE NOWAIT; abort if busy",
+    "newTablesRlsEnabled": true,
+    "anonymousSelect": false,
+    "rollbackAndRestoreRehearsal": "pass",
+    "restoredRowsEqual": true
+  },
+  "gates": {
+    "domainAndIntegration": {
+      "passed": 301,
+      "optionalPreexistingSkipped": 2,
+      "catalogIsolatedRerun": "pass after coordinator lock rehearsal interference"
+    },
+    "browser": {
+      "uniqueSelectedPassed": 41,
+      "fullHistoricalSuiteClaimed": false,
+      "obsoleteNavigationTestsUpdated": true,
+      "patchAffectedScenarios": 10,
+      "oneViteReloadDuringWorktreeCreation": "isolated rerun passed"
+    },
+    "typecheck": "pass",
+    "webBuild": "pass",
+    "deno": "pass",
+    "androidNativeOffline": "pass on 0.11.1",
+    "signedReleaseUpgrade": "pass",
+    "freshAndroidAppStorage": "pass: signed release installed on new isolated emulator; normal login, native save, restart and server readback",
+    "androidDynamicAccessibility": "UIAutomator subtree temporarily absent after editing; visual native Save and restart hierarchy verified; full screen-reader audit remains pending"
+  },
+  "workers": {
+    "provider": "DeepSeek official API",
+    "model": "DeepSeek 4.1 Flash (deepseek-flash)",
+    "sharedInput": "public code and synthetic cases only",
+    "humanAcceptance": false
+  },
+  "realPersonalDataImported": false,
+  "realCoursePublished": false,
+  "humanAcceptance": false,
+  "physicalDevice": false,
+  "fullScreenReaderAudit": false
+}

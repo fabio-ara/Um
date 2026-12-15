@@ -1,0 +1,1238 @@
+{
+  "environment": "local-synthetic",
+  "publishedInProduction": false,
+  "proofs": [
+    {
+      "case": "figurinhas",
+      "inputJourney": "real-browser-guided-answer-and-per-course-consent",
+      "previewText": "Texto que chegará ao autor\n\nEu trocava figurinhas de aves de papel",
+      "authorship": "Deterministic synthetic course composition, not model generation or learning evidence",
+      "syntheticTopic": "aves de papel",
+      "context": [
+        "Eu trocava figurinhas de aves de papel"
+      ],
+      "screens": [
+        {
+          "id": "003bd9f8-850d-4e8b-bf2b-907930ddff50",
+          "title": "Aplicar em outro contexto",
+          "blocks": [],
+          "topicId": "9c017d70-71b0-4f63-a407-195a268dd124",
+          "activity": {
+            "id": "f5fcfcd9-07bc-4e3a-bdb5-00da15e729cb",
+            "kind": "application",
+            "prompt": "Um cadastro de sensores contém os códigos 3, 3, 9 e 9. Você consulta apenas os códigos sem repetição. Quantos códigos aparecem e quantos registros continuam no cadastro?",
+            "options": [
+              {
+                "id": "distinct",
+                "text": "Dois códigos; quatro registros.",
+                "feedback": "São os códigos 3 e 9; os quatro registros permanecem no cadastro."
+              },
+              {
+                "id": "delete",
+                "text": "Dois códigos; dois registros.",
+                "feedback": "A consulta não exclui registros da origem."
+              },
+              {
+                "id": "all",
+                "text": "Quatro códigos; quatro registros.",
+                "feedback": "A consulta solicitou os códigos sem repetição."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "aa509278-023a-430d-b9d9-412152e98d21",
+            "correctOptionId": "distinct"
+          },
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "fd28739a-70f4-4ef7-809a-49ef7bfcf2e2",
+              "elementId": "7cc6ad31-05db-46ed-be8d-a641ec2064b4",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "aa509278-023a-430d-b9d9-412152e98d21"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "1ba4ecb3-f387-4794-a7a0-0d3c33239ed2",
+          "title": "Uma coluna ou mais",
+          "blocks": [
+            {
+              "text": "Se cada registro tiver um id diferente, SELECT DISTINCT id, numero compara pares: os três pares podem ser diferentes. A comparação depende das colunas selecionadas.",
+              "type": "text"
+            }
+          ],
+          "topicId": "9c017d70-71b0-4f63-a407-195a268dd124",
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "fd28739a-70f4-4ef7-809a-49ef7bfcf2e2",
+              "elementId": "7cc6ad31-05db-46ed-be8d-a641ec2064b4",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "aa509278-023a-430d-b9d9-412152e98d21"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "9daed898-ff77-4e93-999b-1403f055f650",
+          "title": "Lembrar sem o exemplo",
+          "blocks": [],
+          "topicId": "9c017d70-71b0-4f63-a407-195a268dd124",
+          "activity": {
+            "id": "10d1852c-93cc-4560-b28f-81739c55ce1b",
+            "kind": "recall",
+            "prompt": "Uma consulta pede valores sem repetição de numero. Em uma tabela com 7, 7 e 12, qual é a relação entre resultado e origem?",
+            "options": [
+              {
+                "id": "distinct",
+                "text": "Dois valores no resultado; três registros na origem.",
+                "feedback": "7 e 12 são os dois valores distintos. Os três registros continuam na origem."
+              },
+              {
+                "id": "delete",
+                "text": "Dois valores no resultado; dois registros na origem.",
+                "feedback": "Consultar com DISTINCT não apaga o registro repetido da origem."
+              },
+              {
+                "id": "all",
+                "text": "Três valores no resultado; três registros na origem.",
+                "feedback": "O resultado de DISTINCT apresenta o valor 7 uma vez, junto com 12."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "aa509278-023a-430d-b9d9-412152e98d21",
+            "correctOptionId": "distinct"
+          },
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "fd28739a-70f4-4ef7-809a-49ef7bfcf2e2",
+              "elementId": "7cc6ad31-05db-46ed-be8d-a641ec2064b4",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "aa509278-023a-430d-b9d9-412152e98d21"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "b5512867-25ba-4e5b-9319-e8032e3501ea",
+          "title": "Aplicar com apoio",
+          "blocks": [
+            {
+              "text": "Compare a quantidade de valores diferentes no resultado com a quantidade de registros preservados na origem.",
+              "type": "text"
+            }
+          ],
+          "topicId": "9c017d70-71b0-4f63-a407-195a268dd124",
+          "activity": {
+            "id": "2d09d717-d2f7-489e-a834-a17f62c6fc57",
+            "kind": "application",
+            "prompt": "Com os números 7, 7 e 12, o que fica no resultado de SELECT DISTINCT numero e o que fica na origem?",
+            "options": [
+              {
+                "id": "distinct",
+                "text": "Dois valores no resultado; três registros na origem.",
+                "feedback": "7 e 12 são os dois valores distintos. Os três registros continuam na origem."
+              },
+              {
+                "id": "delete",
+                "text": "Dois valores no resultado; dois registros na origem.",
+                "feedback": "Consultar com DISTINCT não apaga o registro repetido da origem."
+              },
+              {
+                "id": "all",
+                "text": "Três valores no resultado; três registros na origem.",
+                "feedback": "O resultado de DISTINCT apresenta o valor 7 uma vez, junto com 12."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "aa509278-023a-430d-b9d9-412152e98d21",
+            "correctOptionId": "distinct"
+          },
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "fd28739a-70f4-4ef7-809a-49ef7bfcf2e2",
+              "elementId": "7cc6ad31-05db-46ed-be8d-a641ec2064b4",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "aa509278-023a-430d-b9d9-412152e98d21"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "cae1c83c-0ac7-4dac-bc61-667f26c7215a",
+          "title": "Valores distintos e registros",
+          "blocks": [
+            {
+              "text": "Eu trocava figurinhas de aves de papel",
+              "type": "callout",
+              "title": "Relação escolhida"
+            },
+            {
+              "text": "Imagine três figurinhas fictícias: 7, 7 e 12. Cada figurinha é um registro; numero é o valor escrito nela. SELECT DISTINCT numero FROM figurinhas devolve dois valores, 7 e 12. Os dois registros com numero 7 contribuem com um único valor no resultado. As três figurinhas continuam na coleção: consultar não apaga registros.",
+              "type": "text"
+            },
+            {
+              "code": "SELECT DISTINCT numero FROM figurinhas;\n-- valores: 7 e 12; origem: três registros",
+              "type": "code",
+              "language": "sql"
+            },
+            {
+              "text": "A comparação termina nos valores exibidos. A consulta não troca, move ou descarta figurinhas. DISTINCT considera todas as colunas selecionadas: incluir um identificador diferente pode produzir três linhas. Sem ORDER BY, a ordem do resultado não é garantida.",
+              "type": "callout",
+              "title": "Onde a comparação termina"
+            }
+          ],
+          "topicId": "9c017d70-71b0-4f63-a407-195a268dd124",
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "fd28739a-70f4-4ef7-809a-49ef7bfcf2e2",
+              "elementId": "7cc6ad31-05db-46ed-be8d-a641ec2064b4",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "aa509278-023a-430d-b9d9-412152e98d21"
+          ],
+          "learningRevision": 1
+        }
+      ],
+      "hashes": {
+        "003bd9f8-850d-4e8b-bf2b-907930ddff50": "40abdb419a7fa046275b03c465aa9366180a2889a7a87c5340503fb09013c0b5",
+        "1ba4ecb3-f387-4794-a7a0-0d3c33239ed2": "eb610d132063b27a904559f154fb64183f2457cb62b379fb71604e549410570e",
+        "9daed898-ff77-4e93-999b-1403f055f650": "ec0c8bf9b95024f7223d84c9a1bf5e01f66ffb05b4ec9a7688787e8d519db6e9",
+        "b5512867-25ba-4e5b-9319-e8032e3501ea": "862924adadafee7a4b06ab1b48a0fb9de19201573c490587eb19dcd3e6855a2d",
+        "cae1c83c-0ac7-4dac-bc61-667f26c7215a": "004964ea0d0db201dc8e7183b054185eecc18bcd2745ac392448f0b041b44537"
+      },
+      "attempts": [
+        {
+          "id": "5a620c57-61c6-4693-a641-3599d3c63a01",
+          "edition_id": "0e7d8ceb-e248-437e-97be-07c4f03b7791",
+          "publication_revision": 1,
+          "screen_id": "b5512867-25ba-4e5b-9319-e8032e3501ea",
+          "knowledge_id": "aa509278-023a-430d-b9d9-412152e98d21",
+          "activity_id": "2d09d717-d2f7-489e-a834-a17f62c6fc57",
+          "activity_revision": 1,
+          "option_ids": [
+            "delete"
+          ],
+          "support": "explanation_available",
+          "correct": false,
+          "review": false,
+          "created_at": "2026-12-15T21:48:43.990Z"
+        },
+        {
+          "id": "aa6d1dbe-bf6b-430e-8196-227315f2476b",
+          "edition_id": "0e7d8ceb-e248-437e-97be-07c4f03b7791",
+          "publication_revision": 1,
+          "screen_id": "b5512867-25ba-4e5b-9319-e8032e3501ea",
+          "knowledge_id": "aa509278-023a-430d-b9d9-412152e98d21",
+          "activity_id": "2d09d717-d2f7-489e-a834-a17f62c6fc57",
+          "activity_revision": 1,
+          "option_ids": [
+            "distinct"
+          ],
+          "support": "feedback_exposed",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-15T21:48:44.074Z"
+        },
+        {
+          "id": "fb5b8287-d65a-4d23-8192-8d602ceb809c",
+          "edition_id": "0e7d8ceb-e248-437e-97be-07c4f03b7791",
+          "publication_revision": 1,
+          "screen_id": "9daed898-ff77-4e93-999b-1403f055f650",
+          "knowledge_id": "aa509278-023a-430d-b9d9-412152e98d21",
+          "activity_id": "10d1852c-93cc-4560-b28f-81739c55ce1b",
+          "activity_revision": 1,
+          "option_ids": [
+            "distinct"
+          ],
+          "support": "independent",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-15T21:48:44.187Z"
+        },
+        {
+          "id": "08f0cc8b-3f65-4d1d-8a8e-677be84edfa6",
+          "edition_id": "0e7d8ceb-e248-437e-97be-07c4f03b7791",
+          "publication_revision": 1,
+          "screen_id": "003bd9f8-850d-4e8b-bf2b-907930ddff50",
+          "knowledge_id": "aa509278-023a-430d-b9d9-412152e98d21",
+          "activity_id": "f5fcfcd9-07bc-4e3a-bdb5-00da15e729cb",
+          "activity_revision": 1,
+          "option_ids": [
+            "distinct"
+          ],
+          "support": "explanation_available",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-15T21:48:44.273Z"
+        }
+      ],
+      "nextEdition": {
+        "withoutEvidence": [
+          {
+            "id": "ebb4b645-a1d9-43ec-8338-ce4da05c255d",
+            "body": {
+              "id": "ebb4b645-a1d9-43ec-8338-ce4da05c255d",
+              "title": "Valores sem repetição",
+              "blocks": [
+                {
+                  "text": "Uma consulta sem repetição mostra valores diferentes da coluna selecionada. Os registros de origem não são apagados.",
+                  "type": "text"
+                }
+              ],
+              "topicId": "423c836a-1b7b-4ce4-8702-90e5a51d844c",
+              "references": [
+                {
+                  "end": 3,
+                  "exact": "SQL",
+                  "start": 0,
+                  "prefix": "",
+                  "suffix": "",
+                  "sourceId": "fd28739a-70f4-4ef7-809a-49ef7bfcf2e2",
+                  "elementId": "7cc6ad31-05db-46ed-be8d-a641ec2064b4",
+                  "sourceRevision": 1
+                }
+              ],
+              "knowledgeIds": [
+                "f96bf225-cd07-4279-a02a-8c19705fbe45"
+              ],
+              "learningRevision": 1
+            },
+            "hash": "ced5ff110a0e0f1180534489800c28c58b3574e4f67be3ed5585d13a89efe78c"
+          },
+          {
+            "id": "f7ee174c-4289-4571-ab67-935fcc35425e",
+            "body": {
+              "id": "f7ee174c-4289-4571-ab67-935fcc35425e",
+              "title": "Aplicar em uma coluna",
+              "blocks": [],
+              "topicId": "423c836a-1b7b-4ce4-8702-90e5a51d844c",
+              "activity": {
+                "id": "a64a3b7d-3899-4aa9-a630-6bf0f4608ed9",
+                "kind": "recall",
+                "prompt": "Uma consulta pede valores sem repetição de numero. Em uma tabela com 7, 7 e 12, qual é a relação entre resultado e origem?",
+                "options": [
+                  {
+                    "id": "distinct",
+                    "text": "Dois valores no resultado; três registros na origem.",
+                    "feedback": "7 e 12 são os dois valores distintos. Os três registros continuam na origem."
+                  },
+                  {
+                    "id": "delete",
+                    "text": "Dois valores no resultado; dois registros na origem.",
+                    "feedback": "Consultar com DISTINCT não apaga o registro repetido da origem."
+                  },
+                  {
+                    "id": "all",
+                    "text": "Três valores no resultado; três registros na origem.",
+                    "feedback": "O resultado de DISTINCT apresenta o valor 7 uma vez, junto com 12."
+                  }
+                ],
+                "revision": 1,
+                "knowledgeId": "f96bf225-cd07-4279-a02a-8c19705fbe45",
+                "correctOptionId": "distinct"
+              },
+              "references": [
+                {
+                  "end": 3,
+                  "exact": "SQL",
+                  "start": 0,
+                  "prefix": "",
+                  "suffix": "",
+                  "sourceId": "fd28739a-70f4-4ef7-809a-49ef7bfcf2e2",
+                  "elementId": "7cc6ad31-05db-46ed-be8d-a641ec2064b4",
+                  "sourceRevision": 1
+                }
+              ],
+              "knowledgeIds": [
+                "f96bf225-cd07-4279-a02a-8c19705fbe45"
+              ],
+              "learningRevision": 1
+            },
+            "hash": "d8115172e6574ca52957b09bec3344d26b81d13b82c1e815c0d4efc5e2c29fd8"
+          }
+        ],
+        "withEvidence": [
+          {
+            "id": "ebb4b645-a1d9-43ec-8338-ce4da05c255d",
+            "body": {
+              "id": "ebb4b645-a1d9-43ec-8338-ce4da05c255d",
+              "title": "Consulta e origem",
+              "blocks": [
+                {
+                  "text": "Um cadastro fictício contém os códigos 4, 4 e 8. Uma consulta sem repetição mostra 4 e 8. São dois valores no resultado e três registros preservados. Para apagar registros seria necessário um comando de alteração separado; SELECT DISTINCT não faz isso.",
+                  "type": "text"
+                }
+              ],
+              "topicId": "423c836a-1b7b-4ce4-8702-90e5a51d844c",
+              "references": [
+                {
+                  "end": 3,
+                  "exact": "SQL",
+                  "start": 0,
+                  "prefix": "",
+                  "suffix": "",
+                  "sourceId": "fd28739a-70f4-4ef7-809a-49ef7bfcf2e2",
+                  "elementId": "7cc6ad31-05db-46ed-be8d-a641ec2064b4",
+                  "sourceRevision": 1
+                }
+              ],
+              "knowledgeIds": [
+                "f96bf225-cd07-4279-a02a-8c19705fbe45"
+              ],
+              "learningRevision": 1
+            },
+            "hash": "3145c032fd5221a888272d6ab5401022157f91ff0b36f192b876225ac8c1e09c"
+          },
+          {
+            "id": "f7ee174c-4289-4571-ab67-935fcc35425e",
+            "body": {
+              "id": "f7ee174c-4289-4571-ab67-935fcc35425e",
+              "title": "Aplicar sem apoio",
+              "blocks": [],
+              "topicId": "423c836a-1b7b-4ce4-8702-90e5a51d844c",
+              "activity": {
+                "id": "a64a3b7d-3899-4aa9-a630-6bf0f4608ed9",
+                "kind": "recall",
+                "prompt": "Consulte valores únicos em 2, 2, 6 e 6. Quantos valores aparecem e quantos registros permanecem?",
+                "options": [
+                  {
+                    "id": "distinct",
+                    "text": "Dois códigos; quatro registros.",
+                    "feedback": "São os códigos 3 e 9; os quatro registros permanecem no cadastro."
+                  },
+                  {
+                    "id": "delete",
+                    "text": "Dois códigos; dois registros.",
+                    "feedback": "A consulta não exclui registros da origem."
+                  },
+                  {
+                    "id": "all",
+                    "text": "Quatro códigos; quatro registros.",
+                    "feedback": "A consulta solicitou os códigos sem repetição."
+                  }
+                ],
+                "revision": 1,
+                "knowledgeId": "f96bf225-cd07-4279-a02a-8c19705fbe45",
+                "correctOptionId": "distinct"
+              },
+              "references": [
+                {
+                  "end": 3,
+                  "exact": "SQL",
+                  "start": 0,
+                  "prefix": "",
+                  "suffix": "",
+                  "sourceId": "fd28739a-70f4-4ef7-809a-49ef7bfcf2e2",
+                  "elementId": "7cc6ad31-05db-46ed-be8d-a641ec2064b4",
+                  "sourceRevision": 1
+                }
+              ],
+              "knowledgeIds": [
+                "f96bf225-cd07-4279-a02a-8c19705fbe45"
+              ],
+              "learningRevision": 1
+            },
+            "hash": "fe3c8419bde897c0eb4226aae9b0433faf3e8793077b44b89621e39c6d15547a"
+          }
+        ],
+        "authorizedAttemptIds": [
+          "5a620c57-61c6-4693-a641-3599d3c63a01",
+          "aa6d1dbe-bf6b-430e-8196-227315f2476b",
+          "fb5b8287-d65a-4d23-8192-8d602ceb809c",
+          "08f0cc8b-3f65-4d1d-8a8e-677be84edfa6"
+        ],
+        "published": false
+      },
+      "adaptation": "O acerto após retorno não prova recuperação independente. As duas oportunidades sem o exemplo fornecem evidência específica desta relação; não inferir domínio geral.",
+      "mcpCalls": [
+        {
+          "name": "preparation_context",
+          "ok": true
+        },
+        {
+          "name": "preparation_define",
+          "ok": true
+        },
+        {
+          "name": "course_draft_save",
+          "ok": true
+        },
+        {
+          "name": "course_items",
+          "ok": true
+        },
+        {
+          "name": "course_production_complete",
+          "ok": true
+        },
+        {
+          "name": "course_review_read",
+          "ok": true
+        },
+        {
+          "name": "course_inspect",
+          "ok": true
+        },
+        {
+          "name": "course_publish",
+          "ok": true
+        },
+        {
+          "name": "course_attempts",
+          "ok": false,
+          "code": "FORBIDDEN"
+        },
+        {
+          "name": "preparation_define",
+          "ok": true
+        },
+        {
+          "name": "course_draft_save",
+          "ok": true
+        },
+        {
+          "name": "course_items",
+          "ok": true
+        },
+        {
+          "name": "course_attempts",
+          "ok": true
+        },
+        {
+          "name": "course_draft_save",
+          "ok": true
+        },
+        {
+          "name": "course_items",
+          "ok": true
+        },
+        {
+          "name": "course_attempts",
+          "ok": false,
+          "code": "FORBIDDEN"
+        }
+      ],
+      "humanAcceptance": false
+    },
+    {
+      "case": "bilhetes",
+      "inputJourney": "real-browser-guided-answer-and-per-course-consent",
+      "previewText": "Texto que chegará ao autor\n\nGuardo bilhetes de ônibus",
+      "authorship": "Deterministic synthetic course composition, not model generation or learning evidence",
+      "syntheticTopic": "aves de papel",
+      "context": [
+        "Guardo bilhetes de ônibus"
+      ],
+      "screens": [
+        {
+          "id": "0a12c2b0-c2c0-4052-8774-881ef80e2757",
+          "title": "Aplicar em outro contexto",
+          "blocks": [],
+          "topicId": "03c23dc8-db2a-41d8-90f9-bac252d3ea0a",
+          "activity": {
+            "id": "dbc37ffb-bab5-46fb-9ab1-8a4afec35e7d",
+            "kind": "application",
+            "prompt": "Um cadastro de sensores contém os códigos 3, 3, 9 e 9. Você consulta apenas os códigos sem repetição. Quantos códigos aparecem e quantos registros continuam no cadastro?",
+            "options": [
+              {
+                "id": "distinct",
+                "text": "Dois códigos; quatro registros.",
+                "feedback": "São os códigos 3 e 9; os quatro registros permanecem no cadastro."
+              },
+              {
+                "id": "delete",
+                "text": "Dois códigos; dois registros.",
+                "feedback": "A consulta não exclui registros da origem."
+              },
+              {
+                "id": "all",
+                "text": "Quatro códigos; quatro registros.",
+                "feedback": "A consulta solicitou os códigos sem repetição."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "71f8e60c-544d-4ef9-8255-10d31b39003c",
+            "correctOptionId": "distinct"
+          },
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "5c464b68-6520-4af4-a65d-4c2b32e26c69",
+              "elementId": "716b0f2b-0eec-4966-89bf-24d550e4830d",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "71f8e60c-544d-4ef9-8255-10d31b39003c"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "4c2a0441-881a-45a6-9893-176ad256a739",
+          "title": "Aplicar com apoio",
+          "blocks": [
+            {
+              "text": "Compare a quantidade de valores diferentes no resultado com a quantidade de registros preservados na origem.",
+              "type": "text"
+            }
+          ],
+          "topicId": "03c23dc8-db2a-41d8-90f9-bac252d3ea0a",
+          "activity": {
+            "id": "b5492a89-9dc9-4e32-a7f8-fd3c09207d8f",
+            "kind": "application",
+            "prompt": "Com os números 7, 7 e 12, o que fica no resultado de SELECT DISTINCT numero e o que fica na origem?",
+            "options": [
+              {
+                "id": "distinct",
+                "text": "Dois valores no resultado; três registros na origem.",
+                "feedback": "7 e 12 são os dois valores distintos. Os três registros continuam na origem."
+              },
+              {
+                "id": "delete",
+                "text": "Dois valores no resultado; dois registros na origem.",
+                "feedback": "Consultar com DISTINCT não apaga o registro repetido da origem."
+              },
+              {
+                "id": "all",
+                "text": "Três valores no resultado; três registros na origem.",
+                "feedback": "O resultado de DISTINCT apresenta o valor 7 uma vez, junto com 12."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "71f8e60c-544d-4ef9-8255-10d31b39003c",
+            "correctOptionId": "distinct"
+          },
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "5c464b68-6520-4af4-a65d-4c2b32e26c69",
+              "elementId": "716b0f2b-0eec-4966-89bf-24d550e4830d",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "71f8e60c-544d-4ef9-8255-10d31b39003c"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "8d7ec048-c627-431d-ab0d-08bcec375425",
+          "title": "Uma coluna ou mais",
+          "blocks": [
+            {
+              "text": "Se cada registro tiver um id diferente, SELECT DISTINCT id, numero compara pares: os três pares podem ser diferentes. A comparação depende das colunas selecionadas.",
+              "type": "text"
+            }
+          ],
+          "topicId": "03c23dc8-db2a-41d8-90f9-bac252d3ea0a",
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "5c464b68-6520-4af4-a65d-4c2b32e26c69",
+              "elementId": "716b0f2b-0eec-4966-89bf-24d550e4830d",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "71f8e60c-544d-4ef9-8255-10d31b39003c"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "97af04ea-479b-477b-9030-50d438c85880",
+          "title": "Lembrar sem o exemplo",
+          "blocks": [],
+          "topicId": "03c23dc8-db2a-41d8-90f9-bac252d3ea0a",
+          "activity": {
+            "id": "cfbee21e-d3ba-48bf-92fa-50474354acdb",
+            "kind": "recall",
+            "prompt": "Uma consulta pede valores sem repetição de numero. Em uma tabela com 7, 7 e 12, qual é a relação entre resultado e origem?",
+            "options": [
+              {
+                "id": "distinct",
+                "text": "Dois valores no resultado; três registros na origem.",
+                "feedback": "7 e 12 são os dois valores distintos. Os três registros continuam na origem."
+              },
+              {
+                "id": "delete",
+                "text": "Dois valores no resultado; dois registros na origem.",
+                "feedback": "Consultar com DISTINCT não apaga o registro repetido da origem."
+              },
+              {
+                "id": "all",
+                "text": "Três valores no resultado; três registros na origem.",
+                "feedback": "O resultado de DISTINCT apresenta o valor 7 uma vez, junto com 12."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "71f8e60c-544d-4ef9-8255-10d31b39003c",
+            "correctOptionId": "distinct"
+          },
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "5c464b68-6520-4af4-a65d-4c2b32e26c69",
+              "elementId": "716b0f2b-0eec-4966-89bf-24d550e4830d",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "71f8e60c-544d-4ef9-8255-10d31b39003c"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "fc6285e8-0cf6-4ba0-a614-170ec7f253ac",
+          "title": "Valores distintos e registros",
+          "blocks": [
+            {
+              "text": "Guardo bilhetes de ônibus",
+              "type": "callout",
+              "title": "Relação escolhida"
+            },
+            {
+              "text": "Imagine três bilhetes fictícios para as linhas 7, 7 e 12. Os bilhetes são registros separados, embora dois mostrem o mesmo número. SELECT DISTINCT numero FROM bilhetes apresenta os dois números de linha, 7 e 12, sem repetir 7. A pasta ainda guarda os três bilhetes. Contar documentos e contar valores distintos responde a perguntas diferentes.",
+              "type": "text"
+            },
+            {
+              "code": "SELECT DISTINCT numero FROM bilhetes;\n-- valores: 7 e 12; origem: três registros",
+              "type": "code",
+              "language": "sql"
+            },
+            {
+              "text": "A comparação termina nos números mostrados. A consulta não valida, rasga ou reutiliza bilhetes. DISTINCT elimina repetições do resultado para as colunas escolhidas; não promete ordem nem remove registros da tabela.",
+              "type": "callout",
+              "title": "Onde a comparação termina"
+            }
+          ],
+          "topicId": "03c23dc8-db2a-41d8-90f9-bac252d3ea0a",
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "5c464b68-6520-4af4-a65d-4c2b32e26c69",
+              "elementId": "716b0f2b-0eec-4966-89bf-24d550e4830d",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "71f8e60c-544d-4ef9-8255-10d31b39003c"
+          ],
+          "learningRevision": 1
+        }
+      ],
+      "hashes": {
+        "0a12c2b0-c2c0-4052-8774-881ef80e2757": "6ec595fe2f4663c8b5f869ebf2cc74e995e8573c9c6b2cc501bdd1b6ad2082c6",
+        "4c2a0441-881a-45a6-9893-176ad256a739": "e87961a6a48aed2236239d71fee070b6d7cf48c6e59e74e9560d80f9c7b0f865",
+        "8d7ec048-c627-431d-ab0d-08bcec375425": "b18770f7e0150e836b5068275760c53dee9c41ade24009bc5d2e9f5997b01728",
+        "97af04ea-479b-477b-9030-50d438c85880": "f6609c088135aa3d175f46c635b6d378e0b23b1a1c3d7397b073b9fdcb6d3bf1",
+        "fc6285e8-0cf6-4ba0-a614-170ec7f253ac": "f01dae249529e3df270f5c673fe2a62befb6a0c2ab4250e273cbe5f0d10619a8"
+      },
+      "attempts": [
+        {
+          "id": "9068c257-b99b-4a01-a728-ac3be569c332",
+          "edition_id": "b2719c68-36ac-46e9-9046-7fa79035a24a",
+          "publication_revision": 1,
+          "screen_id": "4c2a0441-881a-45a6-9893-176ad256a739",
+          "knowledge_id": "71f8e60c-544d-4ef9-8255-10d31b39003c",
+          "activity_id": "b5492a89-9dc9-4e32-a7f8-fd3c09207d8f",
+          "activity_revision": 1,
+          "option_ids": [
+            "delete"
+          ],
+          "support": "explanation_available",
+          "correct": false,
+          "review": false,
+          "created_at": "2026-12-15T21:49:07.788Z"
+        },
+        {
+          "id": "2daec96e-df8b-42dc-8e3b-c08b9c97e161",
+          "edition_id": "b2719c68-36ac-46e9-9046-7fa79035a24a",
+          "publication_revision": 1,
+          "screen_id": "4c2a0441-881a-45a6-9893-176ad256a739",
+          "knowledge_id": "71f8e60c-544d-4ef9-8255-10d31b39003c",
+          "activity_id": "b5492a89-9dc9-4e32-a7f8-fd3c09207d8f",
+          "activity_revision": 1,
+          "option_ids": [
+            "distinct"
+          ],
+          "support": "feedback_exposed",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-15T21:49:07.879Z"
+        },
+        {
+          "id": "e887b25b-d266-4e29-9b0f-61624a3dc6bd",
+          "edition_id": "b2719c68-36ac-46e9-9046-7fa79035a24a",
+          "publication_revision": 1,
+          "screen_id": "97af04ea-479b-477b-9030-50d438c85880",
+          "knowledge_id": "71f8e60c-544d-4ef9-8255-10d31b39003c",
+          "activity_id": "cfbee21e-d3ba-48bf-92fa-50474354acdb",
+          "activity_revision": 1,
+          "option_ids": [
+            "distinct"
+          ],
+          "support": "independent",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-15T21:49:07.965Z"
+        },
+        {
+          "id": "33e8f5c5-3ccc-423b-b069-dd1b6717869f",
+          "edition_id": "b2719c68-36ac-46e9-9046-7fa79035a24a",
+          "publication_revision": 1,
+          "screen_id": "0a12c2b0-c2c0-4052-8774-881ef80e2757",
+          "knowledge_id": "71f8e60c-544d-4ef9-8255-10d31b39003c",
+          "activity_id": "dbc37ffb-bab5-46fb-9ab1-8a4afec35e7d",
+          "activity_revision": 1,
+          "option_ids": [
+            "distinct"
+          ],
+          "support": "explanation_available",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-15T21:49:08.044Z"
+        }
+      ],
+      "nextEdition": null,
+      "adaptation": "O acerto após retorno não prova recuperação independente. As duas oportunidades sem o exemplo fornecem evidência específica desta relação; não inferir domínio geral.",
+      "mcpCalls": [
+        {
+          "name": "preparation_context",
+          "ok": true
+        },
+        {
+          "name": "preparation_define",
+          "ok": true
+        },
+        {
+          "name": "course_draft_save",
+          "ok": true
+        },
+        {
+          "name": "course_items",
+          "ok": true
+        },
+        {
+          "name": "course_production_complete",
+          "ok": true
+        },
+        {
+          "name": "course_review_read",
+          "ok": true
+        },
+        {
+          "name": "course_inspect",
+          "ok": true
+        },
+        {
+          "name": "course_publish",
+          "ok": true
+        },
+        {
+          "name": "course_attempts",
+          "ok": false,
+          "code": "FORBIDDEN"
+        },
+        {
+          "name": "course_attempts",
+          "ok": true
+        }
+      ],
+      "humanAcceptance": false
+    },
+    {
+      "case": "sem-repertorio",
+      "inputJourney": "real-browser-guided-answer-and-per-course-consent",
+      "previewText": "",
+      "authorship": "Deterministic synthetic course composition, not model generation or learning evidence",
+      "syntheticTopic": "aves de papel",
+      "context": [],
+      "screens": [
+        {
+          "id": "14c8d2ae-73b9-4a2f-b728-ac9f342a03b9",
+          "title": "Aplicar em outro contexto",
+          "blocks": [],
+          "topicId": "ccbae258-6144-4385-842c-092ae3b71caa",
+          "activity": {
+            "id": "587eea3d-c98c-4b7a-abd8-c127a8e4b7aa",
+            "kind": "application",
+            "prompt": "Um cadastro de sensores contém os códigos 3, 3, 9 e 9. Você consulta apenas os códigos sem repetição. Quantos códigos aparecem e quantos registros continuam no cadastro?",
+            "options": [
+              {
+                "id": "distinct",
+                "text": "Dois códigos; quatro registros.",
+                "feedback": "São os códigos 3 e 9; os quatro registros permanecem no cadastro."
+              },
+              {
+                "id": "delete",
+                "text": "Dois códigos; dois registros.",
+                "feedback": "A consulta não exclui registros da origem."
+              },
+              {
+                "id": "all",
+                "text": "Quatro códigos; quatro registros.",
+                "feedback": "A consulta solicitou os códigos sem repetição."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f",
+            "correctOptionId": "distinct"
+          },
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "704b9641-f17e-4169-8201-942dde9c251d",
+              "elementId": "d542e30f-6a20-46b3-8947-238e75ea10f2",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "5da53c11-106e-4ac2-8e61-24da73f5d9f3",
+          "title": "Uma coluna ou mais",
+          "blocks": [
+            {
+              "text": "Se cada registro tiver um id diferente, SELECT DISTINCT id, numero compara pares: os três pares podem ser diferentes. A comparação depende das colunas selecionadas.",
+              "type": "text"
+            }
+          ],
+          "topicId": "ccbae258-6144-4385-842c-092ae3b71caa",
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "704b9641-f17e-4169-8201-942dde9c251d",
+              "elementId": "d542e30f-6a20-46b3-8947-238e75ea10f2",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "6e279aee-d4bb-448c-978b-12429452cd4c",
+          "title": "Aplicar com apoio",
+          "blocks": [
+            {
+              "text": "Compare a quantidade de valores diferentes no resultado com a quantidade de registros preservados na origem.",
+              "type": "text"
+            }
+          ],
+          "topicId": "ccbae258-6144-4385-842c-092ae3b71caa",
+          "activity": {
+            "id": "2a4d53a4-7675-497d-93e4-7645929df251",
+            "kind": "application",
+            "prompt": "Com os números 7, 7 e 12, o que fica no resultado de SELECT DISTINCT numero e o que fica na origem?",
+            "options": [
+              {
+                "id": "distinct",
+                "text": "Dois valores no resultado; três registros na origem.",
+                "feedback": "7 e 12 são os dois valores distintos. Os três registros continuam na origem."
+              },
+              {
+                "id": "delete",
+                "text": "Dois valores no resultado; dois registros na origem.",
+                "feedback": "Consultar com DISTINCT não apaga o registro repetido da origem."
+              },
+              {
+                "id": "all",
+                "text": "Três valores no resultado; três registros na origem.",
+                "feedback": "O resultado de DISTINCT apresenta o valor 7 uma vez, junto com 12."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f",
+            "correctOptionId": "distinct"
+          },
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "704b9641-f17e-4169-8201-942dde9c251d",
+              "elementId": "d542e30f-6a20-46b3-8947-238e75ea10f2",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "9166d473-bfcf-498c-bdbf-a8c0922efff2",
+          "title": "Valores distintos e registros",
+          "blocks": [
+            {
+              "text": "A tabela fictícia leituras contém três registros com numero 7, 7 e 12. SELECT numero devolve três valores, incluindo a repetição. SELECT DISTINCT numero devolve dois valores: 7 e 12. Nenhuma linha é apagada da tabela. A quantidade de registros e a quantidade de valores distintos podem ser diferentes.",
+              "type": "text"
+            },
+            {
+              "code": "SELECT DISTINCT numero FROM leituras;\n-- valores: 7 e 12; origem: três registros",
+              "type": "code",
+              "language": "sql"
+            },
+            {
+              "text": "O exemplo trata uma única coluna de inteiros. DISTINCT compara as colunas selecionadas. Não trata valores nulos ou regras de comparação de texto; sem ORDER BY não há ordem garantida.",
+              "type": "callout",
+              "title": "Onde a comparação termina"
+            }
+          ],
+          "topicId": "ccbae258-6144-4385-842c-092ae3b71caa",
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "704b9641-f17e-4169-8201-942dde9c251d",
+              "elementId": "d542e30f-6a20-46b3-8947-238e75ea10f2",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "deb58e54-da62-42a2-833b-337a32fe689e",
+          "title": "Lembrar sem o exemplo",
+          "blocks": [],
+          "topicId": "ccbae258-6144-4385-842c-092ae3b71caa",
+          "activity": {
+            "id": "aa1e9d7e-5fd5-4c0e-94a8-6027c086b5fb",
+            "kind": "recall",
+            "prompt": "Uma consulta pede valores sem repetição de numero. Em uma tabela com 7, 7 e 12, qual é a relação entre resultado e origem?",
+            "options": [
+              {
+                "id": "distinct",
+                "text": "Dois valores no resultado; três registros na origem.",
+                "feedback": "7 e 12 são os dois valores distintos. Os três registros continuam na origem."
+              },
+              {
+                "id": "delete",
+                "text": "Dois valores no resultado; dois registros na origem.",
+                "feedback": "Consultar com DISTINCT não apaga o registro repetido da origem."
+              },
+              {
+                "id": "all",
+                "text": "Três valores no resultado; três registros na origem.",
+                "feedback": "O resultado de DISTINCT apresenta o valor 7 uma vez, junto com 12."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f",
+            "correctOptionId": "distinct"
+          },
+          "references": [
+            {
+              "end": 3,
+              "exact": "SQL",
+              "start": 0,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "704b9641-f17e-4169-8201-942dde9c251d",
+              "elementId": "d542e30f-6a20-46b3-8947-238e75ea10f2",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f"
+          ],
+          "learningRevision": 1
+        }
+      ],
+      "hashes": {
+        "14c8d2ae-73b9-4a2f-b728-ac9f342a03b9": "729cae39c9b4b15a9a7d51a1203dfb5a5200e19411d160e58e1affbe803ecff0",
+        "5da53c11-106e-4ac2-8e61-24da73f5d9f3": "6627000a796532865336ce73f75c62182b4ae591267e2a97177963127a782d49",
+        "6e279aee-d4bb-448c-978b-12429452cd4c": "65b08198af6789f8d14038079a859594e58a123d9af90010c7555b5d37cebbe4",
+        "9166d473-bfcf-498c-bdbf-a8c0922efff2": "e5bec26c56b1a239a87c8ce4330c6862562d7910968d2f4254130886406104d5",
+        "deb58e54-da62-42a2-833b-337a32fe689e": "442b726a758e96f1e538c1c98968b523422f1c93ab0c8f604d8c20fdf93c7271"
+      },
+      "attempts": [
+        {
+          "id": "075cbb0f-74d8-4f02-93bb-102caad47b21",
+          "edition_id": "a538cebd-2217-42d8-8bab-8b33b8c6a47a",
+          "publication_revision": 1,
+          "screen_id": "6e279aee-d4bb-448c-978b-12429452cd4c",
+          "knowledge_id": "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f",
+          "activity_id": "2a4d53a4-7675-497d-93e4-7645929df251",
+          "activity_revision": 1,
+          "option_ids": [
+            "delete"
+          ],
+          "support": "explanation_available",
+          "correct": false,
+          "review": false,
+          "created_at": "2026-12-15T21:49:17.840Z"
+        },
+        {
+          "id": "1e9bcee9-6a50-4a2d-b21d-7d847a766eb8",
+          "edition_id": "a538cebd-2217-42d8-8bab-8b33b8c6a47a",
+          "publication_revision": 1,
+          "screen_id": "6e279aee-d4bb-448c-978b-12429452cd4c",
+          "knowledge_id": "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f",
+          "activity_id": "2a4d53a4-7675-497d-93e4-7645929df251",
+          "activity_revision": 1,
+          "option_ids": [
+            "distinct"
+          ],
+          "support": "feedback_exposed",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-15T21:49:17.928Z"
+        },
+        {
+          "id": "7fb36ea1-76f1-40e2-94da-9a812d287ccd",
+          "edition_id": "a538cebd-2217-42d8-8bab-8b33b8c6a47a",
+          "publication_revision": 1,
+          "screen_id": "deb58e54-da62-42a2-833b-337a32fe689e",
+          "knowledge_id": "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f",
+          "activity_id": "aa1e9d7e-5fd5-4c0e-94a8-6027c086b5fb",
+          "activity_revision": 1,
+          "option_ids": [
+            "distinct"
+          ],
+          "support": "independent",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-15T21:49:18.021Z"
+        },
+        {
+          "id": "ca84f60e-ea4f-40aa-a1d8-775d16fc0bde",
+          "edition_id": "a538cebd-2217-42d8-8bab-8b33b8c6a47a",
+          "publication_revision": 1,
+          "screen_id": "14c8d2ae-73b9-4a2f-b728-ac9f342a03b9",
+          "knowledge_id": "49feab82-4bbd-4d8d-9ed5-3707e9fdc65f",
+          "activity_id": "587eea3d-c98c-4b7a-abd8-c127a8e4b7aa",
+          "activity_revision": 1,
+          "option_ids": [
+            "distinct"
+          ],
+          "support": "explanation_available",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-15T21:49:18.122Z"
+        }
+      ],
+      "nextEdition": null,
+      "adaptation": "O acerto após retorno não prova recuperação independente. As duas oportunidades sem o exemplo fornecem evidência específica desta relação; não inferir domínio geral.",
+      "mcpCalls": [
+        {
+          "name": "preparation_context",
+          "ok": true
+        },
+        {
+          "name": "preparation_define",
+          "ok": true
+        },
+        {
+          "name": "course_draft_save",
+          "ok": true
+        },
+        {
+          "name": "course_items",
+          "ok": true
+        },
+        {
+          "name": "course_production_complete",
+          "ok": true
+        },
+        {
+          "name": "course_review_read",
+          "ok": true
+        },
+        {
+          "name": "course_inspect",
+          "ok": true
+        },
+        {
+          "name": "course_publish",
+          "ok": true
+        },
+        {
+          "name": "course_attempts",
+          "ok": false,
+          "code": "FORBIDDEN"
+        },
+        {
+          "name": "course_attempts",
+          "ok": true
+        }
+      ],
+      "humanAcceptance": false
+    }
+  ]
+}

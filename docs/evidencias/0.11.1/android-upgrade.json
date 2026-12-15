@@ -1,0 +1,14 @@
+{
+  "result": "pass",
+  "version": "0.11.1",
+  "versionCode": 31,
+  "mode": "upgrade",
+  "signedRelease": true,
+  "priorSessionPreserved": true,
+  "nativeTypingAndSave": true,
+  "freshHierarchyAfterRestart": true,
+  "serverSingleEntry": true,
+  "synthetic": true,
+  "physicalDevice": false,
+  "humanAcceptance": false
+}

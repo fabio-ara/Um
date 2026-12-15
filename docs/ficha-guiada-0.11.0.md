@@ -42,4 +42,4 @@ O ensaio Android usa emulador Android 16/API 36. Digitação, teclado, Voltar e 
 
 Workers DeepSeek 4.1 Flash receberam somente arquivos de código e casos inventados, sem ferramentas ou contexto herdado, pela API oficial. O coordenador verificou as propostas, corrigiu erros e executou os testes. Revisão automática e interação automatizada não são aceite humano. Avaliação com participantes, aparelho físico e auditoria integral por leitor de tela permanecem pendentes.
 
-Este documento descreve a implementação. A identidade distribuída, os resultados finais dos gates e os canais efetivamente atualizados serão registrados na continuidade e no recibo de publicação; build local não comprova publicação.
+A versão final distribuída é a 0.11.1. A conferência nativa levou à preservação do campo de busca durante a digitação; o teclado deixa de perder letras quando os resultados mudam. A [continuidade](continuidade-0.11.1.md) e o [recibo](evidencias/0.11.1/publicacao.json) registram identidades, gates, canais publicados e limites.

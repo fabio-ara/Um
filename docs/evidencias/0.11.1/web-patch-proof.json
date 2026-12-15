@@ -1,0 +1,21 @@
+{
+  "result": "pass",
+  "version": "0.11.1",
+  "identity": {
+    "product": "Um",
+    "head": "ff463277d462fc660406cc51f8d585c1baa6f49e",
+    "dirty": false,
+    "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+  },
+  "normalLogin": true,
+  "rapidKeyboardInputPreserved": true,
+  "oldFichaPreserved": true,
+  "savedSingleEntry": true,
+  "sessionResumed": true,
+  "widths": [
+    360,
+    1440
+  ],
+  "synthetic": true,
+  "humanAcceptance": false
+}

@@ -1,0 +1,23 @@
+{
+  "result": "pass",
+  "identity": {
+    "product": "Um",
+    "head": "20471760a88e00f8f3b37ee14daf29f59617c8ce",
+    "dirty": false,
+    "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+  },
+  "hostedLogin": true,
+  "emptyProfile": true,
+  "firstRepertoireTouch": true,
+  "guidedSave": true,
+  "customQuestion": true,
+  "referenceRole": true,
+  "serverReadback": true,
+  "courseConsentViaUi": true,
+  "widths": [
+    360,
+    1440
+  ],
+  "synthetic": true,
+  "humanAcceptance": false
+}
