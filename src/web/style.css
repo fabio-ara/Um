@@ -102,3 +102,23 @@ button[data-action=submit]{background:var(--action-primary);color:var(--text-on-
 .collection-filters button{flex:1 0 auto}.collection-filters button:nth-child(2){flex:2 0 135px}.collection-filters .icon-button__label{overflow-wrap:normal;word-break:normal}.story-card>.toolbar{flex-shrink:0}.story-view .story-card>div:first-child{flex:1}
 .primary-tabs button{flex:1 1 9em;min-width:min(100%,9em)}.primary-tabs .icon-button__label{overflow-wrap:normal}.story-details{margin-top:16px;border-top:1px solid var(--border);padding-top:8px}
 @media(max-width:600px){.topbar:has(.top-actions>:nth-child(2)){height:auto;min-height:64px}.topbar:has(.top-actions>:nth-child(2)) .top-actions{grid-column:1/-1;flex-wrap:wrap;padding-bottom:8px}}
+/* A single guided editor, also used by the Android WebView. */
+.ficha-view{max-width:52rem;margin:0 auto;overflow-wrap:anywhere}
+.ficha-view button,.ficha-view select,.ficha-view input{min-height:44px}
+.ficha-view textarea{min-height:7rem;resize:vertical}
+.ficha-families,.ficha-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.65rem;margin:1rem 0}
+.ficha-families button,.ficha-types button{display:flex;flex-direction:column;gap:.35rem;align-items:flex-start;text-align:left;padding:1rem}
+.ficha-families button,.ficha-types button{border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface)}
+.ficha-families button[aria-pressed=true]{background:var(--surface-selection);border-color:var(--accent)}
+@media(max-width:600px){.ficha-families{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.ficha-families button{padding:.7rem}.ficha-families button span{font-size:.8rem}}
+.ficha-families button span,.ficha-types button span{font-size:.9rem;font-weight:normal}
+.ficha-view .card{margin:1rem 0;padding:1rem}
+.ficha-view .field{margin:.7rem 0}
+.ficha-editor-fields{border:0;padding:0;min-width:0}
+.ficha-suggestions>div{margin:.6rem 0}
+.ficha-link,.ficha-row{padding:.8rem;margin:.8rem 0;border:1px solid var(--border,#8b8b8b);border-radius:.6rem}
+.ficha-view details{margin:.8rem 0}
+.ficha-view summary{padding:.5rem 0;min-height:44px;cursor:pointer}
+.ficha-view .toolbar{flex-wrap:wrap}
+.ficha-view button:focus-visible{outline:3px solid var(--accent,#2765bc);outline-offset:3px}
+.ficha-view [data-ficha-status]{min-height:1.5rem;margin-top:1rem}

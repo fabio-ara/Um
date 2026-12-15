@@ -30,10 +30,11 @@ export const storyReadTasks=new Set(['story_list','story_get','story_reference_l
 export const storyAppOnly=Object.keys(storySchemas) as (keyof typeof storySchemas)[];
 const epoch=async(db:Transaction,p:string,lock=false)=>Number((await db.query('select um.memory_epoch($1,$2) as epoch',[p,lock])).rows[0].epoch);
 const fold=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('pt-BR');
-async function references(db:Transaction,p:string){return (await db.query(`select r.*,coalesce(m.value#>>'{}','') as label,d.kind,d.aliases,d.description,d.metadata,d.revision as detail_revision from um.guided_references r
+export async function storyReferences(db:Transaction,p:string){return (await db.query(`select r.*,coalesce(m.value#>>'{}','') as label,d.kind,d.aliases,d.description,d.metadata,d.revision as detail_revision from um.guided_references r
  left join lateral (select value from um.memory_items where guided_reference_id=r.id and profile_id=r.profile_id and provenance->>'questionId' in ('identity.label','RGC-001') and guided_active and semantic_state='answered' order by updated_at desc,id limit 1) m on true
  left join um.repertoire_reference_details d on d.reference_id=r.id where r.profile_id=$1 and r.deleted_at is null order by r.created_at,r.id`,[p])).rows;}
-async function saveReference(db:Transaction,p:string,r:any){
+const references=storyReferences;
+export async function saveStoryReference(db:Transaction,p:string,r:any){
  const old=(await db.query('select * from um.guided_references where id=$1 and profile_id=$2 for update',[r.id,p])).rows[0];
  ensure(!old?.deleted_at&&Number(old?.reference_revision??0)===r.expectedRevision,'CONFLICT','A referência mudou. Confira as duas versões.',409);
  const c=naturalCollection(old?(old.collection_id?naturalRoute(old.collection_id,old.theme_id).collectionId:naturalBank.themes.find(t=>t.id===old.theme_id)?.id+'.'+naturalBank.themes.find(t=>t.id===old.theme_id)?.primary_recipe_id):r.collectionId);
@@ -46,12 +47,13 @@ async function saveReference(db:Transaction,p:string,r:any){
  // A new private note never changes rights or replaces the description of an existing declaration.
  if(label?.value!==r.label){if(label)await db.query('select um.withdraw_memory_derivatives($1)',[label.id]);
   await db.query(`insert into um.memory_items(id,profile_id,question_key,bank_version,kind,semantic_state,value,provenance,private_only,guided_reference_id,guided_active)
-  values($1,$2,$3,'1','repertoire','answered',$4,$5,true,$6,true) on conflict(id) do update set value=excluded.value,revision=um.memory_items.revision+1,updated_at=now()`,[label?.id??randomUUID(),p,label?.question_key??`RN:${r.id}:identity.label:1`,JSON.stringify(r.label),JSON.stringify({origin:'holder_app',naturalVersion:1,questionId:'identity.label',referenceId:r.id,themeId:c.theme_id,collectionId:c.id,bankId:naturalBank.bank_id,bankVersion:1}),r.id]);
+  values($1,$2,$3,'1','repertoire','answered',$4,$5,true,$6,true) on conflict(id) do update set value=excluded.value,revision=um.memory_items.revision+1,updated_at=now()`,[label?.id??r.labelItemId??randomUUID(),p,label?.question_key??`RN:${r.id}:identity.label:1`,JSON.stringify(r.label),JSON.stringify({origin:'holder_app',naturalVersion:1,questionId:'identity.label',referenceId:r.id,themeId:c.theme_id,collectionId:c.id,bankId:naturalBank.bank_id,bankVersion:1}),r.id]);
  }
  await db.query(`insert into um.repertoire_reference_details(profile_id,reference_id,kind,aliases,description,metadata) values($1,$2,$3,$4,$5,$6) on conflict(reference_id) do update set kind=excluded.kind,aliases=excluded.aliases,description=excluded.description,metadata=excluded.metadata,revision=um.repertoire_reference_details.revision+1`,[p,r.id,r.kind,JSON.stringify(r.aliases),r.description,JSON.stringify(metadata)]);
  const out=(await db.query('update um.guided_references set reference_revision=reference_revision+1 where id=$1 returning reference_revision',[r.id])).rows[0];
  await db.query('select um.reconcile_repertoire_entries($1)',[p]);return {referenceId:r.id,revision:out.reference_revision,unchanged:false};
 }
+const saveReference=saveStoryReference;
 async function importPlan(db:Transaction,p:string,input:any){
  const doc=validatePrivateInput(input.document),documentKey=contentHash(doc.fontes.map(f=>({id:f.id,sha256:f.sha256}))),prior=(await db.query('select id,revision,undone_at,manifest from um.repertoire_imports where profile_id=$1 and document_key=$2',[p,documentKey])).rows[0];
  const existing=await references(db,p),matches:Record<string,any>={},ambiguities:any[]=[];
@@ -106,15 +108,15 @@ export async function storyTask(identity:Identity,task:keyof typeof storySchemas
     const links=[];for(const l of a.links){const target=(await db.query('select id from um.guided_references where profile_id=$1 and id=$2 and deleted_at is null',[a.profileId,l.referenceId])).rows[0];ensure(target,'NOT_FOUND','Referência indisponível neste perfil.',404);
      let bound=l.anchor;const prior=previous.find(v=>v.id===l.id);if(old&&prior?.anchor&&contentHash(bound)===contentHash(prior.anchor))bound=reconcileAnchor(old.body,a.body,bound);
      if(bound?.state==='linked')ensure(Array.from(a.body).slice(bound.start,bound.end).join('')===bound.quote,'ANCHOR','O trecho mudou. Escolha novamente onde vincular.');
-     links.push({...l,anchor:bound,state:bound?.state??l.state});
+     links.push({...l,anchor:bound,state:bound?.state??l.state,direction:prior?.direction??'with',time:prior?.time??{expression:''}});
     }
     const simplified=(rows:any[])=>rows.map(l=>({id:l.id,referenceId:l.reference_id??l.referenceId,role:l.role,expression:l.expression,anchor:l.anchor,state:l.state})).sort((x,y)=>x.id.localeCompare(y.id));
     const annotations=(a.annotations??old?.metadata?.annotations??[]).map((v:any)=>{const prior=old?.metadata?.annotations?.find((p:any)=>p.id===v.id);const bound=old&&prior&&contentHash(prior.anchor)===contentHash(v.anchor)?reconcileAnchor(old.body,a.body,v.anchor):v.anchor;if(bound.state==='linked')ensure(Array.from(a.body).slice(bound.start,bound.end).join('')===bound.quote,'ANCHOR','O trecho mudou. Confira a procedência antes de salvar.');return {...v,anchor:bound};});
     ensure(new Set(annotations.map((v:any)=>v.id)).size===annotations.length,'VALIDATION','Trecho repetido.');
-    const metadata={...old?.metadata,annotations};
+    const metadata={...old?.metadata,annotations,...(old?.metadata?.fichaTime?{fichaTime:{...old.metadata.fichaTime,expression:a.timeExpression}}:{})};
     const same=old&&old.title===a.title&&old.body===a.body&&old.nature===a.nature&&old.time_expression===a.timeExpression&&contentHash(simplified(previous))===contentHash(simplified(links))&&contentHash(old.metadata)===contentHash(metadata);
     if(!same){await db.query(`insert into um.repertoire_stories(id,profile_id,title,body,original,nature,time_expression,metadata) values($1,$2,$3,$4,$4,$5,$6,$7) on conflict(id) do update set title=excluded.title,body=excluded.body,nature=excluded.nature,time_expression=excluded.time_expression,metadata=excluded.metadata,revision=um.repertoire_stories.revision+1,updated_at=now()`,[a.storyId,a.profileId,a.title,a.body,a.nature,a.timeExpression,JSON.stringify(metadata)]);
-     await db.query('delete from um.repertoire_story_links where story_id=$1',[a.storyId]);for(const l of links)await db.query('insert into um.repertoire_story_links(id,profile_id,story_id,reference_id,role,expression,anchor,state) values($1,$2,$3,$4,$5,$6,$7,$8)',[l.id,a.profileId,a.storyId,l.referenceId,l.role,l.expression,l.anchor,l.state]);
+     await db.query('delete from um.repertoire_story_links where story_id=$1',[a.storyId]);for(const l of links)await db.query('insert into um.repertoire_story_links(id,profile_id,story_id,reference_id,role,expression,anchor,state,direction,time) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',[l.id,a.profileId,a.storyId,l.referenceId,l.role,l.expression,l.anchor,l.state,l.direction,JSON.stringify(l.time)]);
     }result={storyId:a.storyId,revision:a.expectedRevision+(same?0:1),unchanged:Boolean(same),links,annotations};
    }
    if(task==='story_delete'){const r=await db.query('update um.repertoire_stories set deleted_at=now(),revision=revision+1 where id=$1 and profile_id=$2 and revision=$3 and deleted_at is null returning revision',[a.storyId,a.profileId,a.expectedRevision]);ensure(r.rowCount,'CONFLICT','A lembrança mudou.',409);result={storyId:a.storyId,revision:r.rows[0].revision,deleted:true};}

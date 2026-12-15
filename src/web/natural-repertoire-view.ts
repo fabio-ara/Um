@@ -1,5 +1,6 @@
 import {mountRepertoire as mountLegacyResponses} from './repertoire-view.ts';
 import {mountStories} from './story-view.ts';
+import {mountFicha} from './ficha-view.ts';
 import {semanticField,semanticSections,isOrdinaryFragment} from '../repertoire-semantics.ts';
 import {entryFields,earlierContextFields} from '../repertoire-entry-fields.ts';
 import {guidedQuestion,choicesOf} from '../guided-bank.ts';
@@ -452,11 +453,12 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  root.innerHTML=`<p class="profile-in-use">Perfil: ${esc(o.profileLabel??'Meu perfil')}</p><div data-repertoire-home></div><div data-repertoire-detail hidden></div>`;
  const home=root.querySelector<HTMLElement>('[data-repertoire-home]')!,detail=root.querySelector<HTMLElement>('[data-repertoire-detail]')!;
  const scroller=root.closest<HTMLElement>('.shell')??root;
- const homeDispose=await mountStories(home,{...o,home:true,onLegacy:async(item:any)=>{
+ const homeDispose=await mountFicha(home,{...o,onLegacy:async(item:any)=>{
   const scroll=scroller.scrollTop;home.hidden=true;detail.hidden=false;
   const initialRoute:Route=item.target==='theme'?{view:'list',collectionId:item.collectionId}:item.target==='response'?{view:'response',itemId:item.id,panel:'edit'}:item.target==='draft'?item.route:{view:'detail',referenceId:item.id,collectionId:item.collectionId,panel:'edit'};
   const onExit=()=>{childDispose?.();childDispose=undefined;detail.innerHTML='';detail.hidden=true;home.hidden=false;home.dispatchEvent(new CustomEvent('um-collection-return'));scroller.scrollTop=scroll;};
-  if(item.target==='concrete-draft')childDispose=await mountPrevious(detail,{...o,initialRoute:item.route,onExit});
+  if(item.target==='import'||item.target==='story-draft'||item.target==='story')childDispose=await mountStories(detail,{...o,initialPanel:item.target==='import'?'import':undefined,resumeId:item.target!=='import'?item.id:undefined,onExit});
+  else if(item.target==='concrete-draft')childDispose=await mountPrevious(detail,{...o,initialRoute:item.route,onExit});
   else if(item.target==='guided-draft'){const {mountRepertoire}=await import('./guided-repertoire-view.ts');childDispose=await mountRepertoire(detail,{...o,initialRoute:item.route,onExit});}
   else childDispose=item.target==='history'||item.target==='legacy-answer'?await mountLegacyResponses(detail,{...o,initialView:'history',initialQuestion:item.questionKey,onExit}):await mountDetails(detail,{...o,initialRoute,onExit});
   if(disposed)childDispose?.();

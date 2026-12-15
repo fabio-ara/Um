@@ -5,6 +5,7 @@ import {readRepertoire,readingPreview} from './repertoire-reading.ts';
 import {concisePreview} from './repertoire-text.ts';
 import {isIdentity} from './repertoire-presentation.ts';
 import {semanticField} from './repertoire-semantics.ts';
+import {repertoireType} from './repertoire-question-bank.ts';
 
 const fold=(v:string)=>v.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('pt-BR');
 const plain=(v:unknown):string=>typeof v==='string'?v:Array.isArray(v)?v.map(plain).join(' '):v&&typeof v==='object'?Object.values(v).map(plain).join(' '):'';
@@ -43,6 +44,19 @@ export async function repertoireCollection(db:Transaction,identity:Identity,a:an
   const text=plain(i.value);rows.push({key:'response:'+i.id,id:i.id,target:'response',kind:'response',label:text?concisePreview(text):i.provenance?.questionPrompt||'Resposta anterior',preview:'',themeId:i.provenance?.themeId,updated:new Date(i.updated_at??i.created_at).toISOString(),search:text});
  }
  if(holder)for(const s of (await db.query('select * from um.repertoire_stories where profile_id=$1 and deleted_at is null',[a.profileId])).rows)rows.push({key:'story:'+s.id,id:s.id,target:'story',kind:'story',label:s.title||concisePreview(s.body),preview:s.title?concisePreview(s.body):'',updated:new Date(s.updated_at).toISOString(),search:[s.title,s.body,s.time_expression].join(' ')});
+ if(holder){
+  const fichas=(await db.query('select * from um.repertoire_fichas where profile_id=$1',[a.profileId])).rows;
+  const answers=(await db.query('select * from um.repertoire_answers where profile_id=$1 and deleted_at is null order by created_at,id',[a.profileId])).rows;
+  const occasions=(await db.query('select * from um.repertoire_occasions where profile_id=$1 and deleted_at is null',[a.profileId])).rows;
+  const questions=(await db.query('select * from um.repertoire_questions where profile_id=$1 and not archived',[a.profileId])).rows;
+  for(const f of fichas){
+   const at=rows.findIndex(r=>f.origin==='reference'?(r.referenceId??r.id)===f.source_id:r.key===`${f.origin==='memory'?'response':f.origin}:${f.source_id}`);
+   const old=at>=0?rows.splice(at,1)[0]:null;if(f.deleted_at)continue;
+   const type=repertoireType(f.type_id),values=answers.filter(v=>v.ficha_id===f.id),moments=occasions.filter(v=>v.ficha_id===f.id),ownQuestions=questions.filter(q=>q.ficha_id===f.id);
+   const latest=[f.updated_at,...values.map(v=>v.updated_at),...moments.map(v=>v.updated_at)].map(t=>new Date(t).toISOString()).sort().at(-1)??'';
+   rows.push({...old,key:'ficha:'+f.id,id:f.id,referenceId:f.id,target:'ficha',origin:f.origin,typeId:f.type_id,kind:old?.kind??type.kind,themeId:old?.themeId??type.collectionId.split('.')[0],label:old?.label??(f.origin==='self'?'Sobre mim':concisePreview(plain(values[0]?.value))||ownQuestions[0]?.prompt||type.label),preview:old?.preview??'',updated:latest,search:[old?.search??'',...values.map(v=>plain(v.value)+' '+v.question_snapshot.prompt+' '+plain(v.time)),...moments.map(v=>v.label+' '+plain(v.time)),...ownQuestions.map(q=>q.prompt)].join(' ')});
+  }
+ }
  const query=fold(a.search),selected=rows.filter(r=>(a.filter==='all'||a.filter==='people'&&['pessoa','personagem','animal','grupo'].includes(r.kind)||a.filter==='places'&&r.kind==='lugar')&&(!a.themeId||r.themeId===a.themeId)&&(!query||fold(r.search).includes(query))).sort((x,y)=>y.updated.localeCompare(x.updated)||x.key.localeCompare(y.key));
  ensure(Number((await db.query('select um.memory_epoch($1) epoch',[a.profileId])).rows[0].epoch)===epoch,'COLLECTION_CHANGED','A coleção mudou durante a leitura. Atualize a busca.',409);
  return {items:selected.slice(a.offset,a.offset+a.limit).map(({search,...r})=>r),total:selected.length,epoch,nextOffset:a.offset+a.limit<selected.length?a.offset+a.limit:null,privateStories:holder};

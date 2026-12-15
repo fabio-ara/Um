@@ -11,8 +11,8 @@ test('trecho escolhido, prévia exata, autorização por curso e revogação',as
   const prep=(await call('preparation_request',{profileId,operationId:uuid(),title:'Números distintos',objective:{purpose:'contest',contest:'Ensaio',role:'Estudo',discipline:'SQL',noticeUrl:'',goal:'Distinguir valores e registros'}})).result.preparationId;
   await page.addInitScript(session=>localStorage.setItem('um-auth-v1',JSON.stringify(session)),account.session);await page.goto('/');
   await page.getByRole('button',{name:'Abrir preparação e respostas',exact:true}).click();await page.getByRole('button',{name:'Usar exemplos do meu repertório',exact:true}).click();
-  await page.getByRole('button',{name:'Escolher ou adaptar um trecho',exact:true}).click();await page.getByRole('button',{name:'Ver história e adaptar trecho',exact:true}).click();
-  await expect(page.getByLabel('Trecho adaptado para este curso',{exact:true})).toHaveValue('');await page.getByLabel('Trecho adaptado para este curso',{exact:true}).fill('Eu trocava figurinhas');
+  await page.getByRole('button',{name:'Escolher ou adaptar um trecho',exact:true}).click();await page.getByRole('button',{name:'Escolher respostas',exact:true}).click();
+  await page.getByRole('checkbox',{name:'O que aconteceu?',exact:true}).check();await expect(page.getByLabel('Texto que chegará ao autor',{exact:true})).toHaveValue('');await page.getByLabel('Texto que chegará ao autor',{exact:true}).fill('Eu trocava figurinhas');
   await page.getByRole('button',{name:'Guardar versão',exact:true}).click();await expect(page.getByRole('button',{name:'Ver texto que chegará ao autor',exact:true})).toBeVisible();
   expect((await call('preparation_get',{preparationId:prep})).preparation.author_allowed).toBe(false);
   await page.getByRole('checkbox',{name:'Permitir que este autor prepare o estudo',exact:true}).check();

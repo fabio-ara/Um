@@ -13,12 +13,12 @@ test('coleção encontra resposta antiga e respeita escolha explícita entre per
   await page.addInitScript(session=>localStorage.setItem('um-auth-v1',JSON.stringify(session)),account.session);await page.goto('/');
   await expect(page.getByLabel('Perfil em uso',{exact:true})).toHaveValue('');await page.getByLabel('Perfil em uso',{exact:true}).selectOption(ids[0]);
   await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('searchbox',{name:'Buscar em todo o repertório',exact:true}).fill('abóbora');await page.getByRole('button',{name:'Buscar',exact:true}).click();
-  await page.locator('.story-card').filter({hasText:'Eu anotava receitas'}).getByRole('button',{name:'Abrir',exact:true}).click();
-  await expect(page.getByRole('textbox',{name:'Seu relato',exact:true})).toHaveValue('Eu anotava receitas de abóbora no caderno.');await page.getByRole('textbox',{name:'Seu relato',exact:true}).fill('Eu anotava receitas de abóbora e milho.');
-  await page.getByRole('button',{name:'Salvar',exact:true}).click();await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();
+  await page.locator('.ficha-collection .card').filter({hasText:'Eu anotava receitas'}).getByRole('button',{name:'Abrir',exact:true}).click();
+  await page.getByRole('button',{name:'Editar resposta',exact:true}).click();await expect(page.locator('[data-field="value"]')).toHaveValue('Eu anotava receitas de abóbora no caderno.');await page.locator('[data-field="value"]').fill('Eu anotava receitas de abóbora e milho.');
+  await page.getByRole('button',{name:'Salvar',exact:true}).click();await expect(page.locator('[data-ficha-status]')).toContainText('Gravação confirmada');await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();
   await expect(page.getByRole('searchbox',{name:'Buscar em todo o repertório',exact:true})).toHaveValue('abóbora');await expect(page.locator('main')).not.toContainText('segundo perfil');
   await page.getByRole('button',{name:'Estudar',exact:true}).click();await page.getByLabel('Perfil em uso',{exact:true}).selectOption(ids[1]);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();
-  await expect(page.locator('.repertoire-collection')).toContainText('Cena reservada do segundo perfil.');await expect(page.locator('.repertoire-collection')).not.toContainText('abóbora');await expect(page.locator('.profile-in-use')).toContainText('Perfil Dois');
+  await expect(page.locator('.ficha-collection')).toContainText('Cena reservada do segundo perfil.');await expect(page.locator('.ficha-collection')).not.toContainText('abóbora');await expect(page.locator('.profile-in-use')).toContainText('Perfil Dois');
  }finally{await ctx.close();}
 });
 test('código restrito não oferece repertório ou novas preparações',async({page})=>{

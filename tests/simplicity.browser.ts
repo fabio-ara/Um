@@ -4,7 +4,7 @@ import {localContext} from './local-context.ts';
 import {execute} from '../src/service.ts';
 import {exitRepertoire} from './navigation-helpers.ts';
 test.use({actionTimeout:15000});
-const openPrevious=async(page:any)=>{await page.locator('.repertoire-tools summary').click();await page.getByRole('button',{name:'Respostas e privacidade',exact:true}).click();await expect(page.getByRole('heading',{name:'Minhas respostas',exact:true})).toBeVisible();};
+const openPrevious=async(page:any)=>{await page.locator('.ficha-view > details > summary').click();await page.getByRole('button',{name:'Histórico e privacidade',exact:true}).click();await expect(page.getByRole('heading',{name:'Minhas respostas',exact:true})).toBeVisible();};
 test('pedido, edição histórica e autorizações partem de Estudar e retornam à origem',async({page})=>{
  test.setTimeout(120000);const ctx=await localContext({closePool:false}),owner=await ctx.account();
  const call=(task:any,args:any)=>execute(task,args,owner,'app') as Promise<any>;

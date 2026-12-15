@@ -6,6 +6,13 @@ import {getFile} from './files.ts';
 import {coursePackage} from './courses.ts';
 
 const sections={
+ fichas:'select * from um.repertoire_fichas where profile_id=$1',
+ fichaQuestions:'select * from um.repertoire_questions where profile_id=$1',
+ fichaOccasions:'select * from um.repertoire_occasions where profile_id=$1',
+ fichaAnswers:'select * from um.repertoire_answers where profile_id=$1',
+ fichaParticipations:'select * from um.repertoire_participations where profile_id=$1',
+ fichaHistory:"select kind||':'||record_id::text||':'||revision::text as id,* from um.repertoire_ficha_history where profile_id=$1",
+ fichaSources:"select item_id::text||':'||source_kind||':'||source_id::text as id,* from um.repertoire_ficha_excerpt_sources where profile_id=$1",
  stories:'select * from um.repertoire_stories where profile_id=$1',
  storySources:'select * from um.repertoire_story_sources where profile_id=$1',
  referenceRelations:'select * from um.repertoire_reference_relations where profile_id=$1',

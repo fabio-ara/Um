@@ -1,0 +1,12 @@
+/** Shared application contract. These private operations are never exposed by MCP. */
+export const fichaReadTasks=['ficha_get','ficha_questions','ficha_impact','ficha_export','ficha_sources'] as const;
+export const fichaWriteTasks=['ficha_answer_save','ficha_question_save','ficha_occasion_save','ficha_remove'] as const;
+export type FichaOrigin='reference'|'story'|'memory'|'self';
+export type FichaTime={expression:string;kind?:'expression'|'unknown'|'date'|'interval'|'age'|'relative'|'duration'|'frequency';start?:string;end?:string;ageStart?:number;ageEnd?:number;approximate?:boolean;certainty?:string;frequency?:string;duration?:string;relation?:'before'|'after'|'during';milestoneId?:string};
+export type FichaReference={id:string;label:string;kind:string;collectionId:string;aliases:string[];description:string;expectedRevision:number};
+export type FichaLink={id:string;referenceId:string;role:string;direction:'to'|'from'|'with';expression:string;time:FichaTime;anchor?:{start:number;end:number;quote:string;state:'linked'|'uncertain'}|null;revision:number;label?:string};
+export type FichaAnswer={id:string;fichaId:string;questionId:string;questionVersion:number;prompt:string;type:string;value:unknown;original:unknown;state:'answered'|'unknown'|'skipped'|'unanswered';occasionId:string|null;parentId:string|null;predecessorId:string|null;nature:string;certainty:string;time:FichaTime;revision:number;links:FichaLink[];legacy?:{kind:'story'|'memory';id:string};history?:unknown[];question?:FichaQuestion};
+export type FichaOccasion={id:string;fichaId:string;label:string;kind:'event'|'habit'|'phase'|'change';time:FichaTime;parentId:string|null;revision:number};
+export type FichaQuestion={id:string;version:number;prompt:string;type:'text'|'time'|'reference'|'choices'|'rows'|'ordered';options?:{id:string;label:string}[];columns?:{key:string;label:string}[];referenceKind?:string;roles?:Record<string,string>;defaultRole?:string;sourceFieldId?:string;group?:string;hint?:string;private?:boolean;scope?:'focus'|'ficha'|'type'|'profile';occasionId?:string|null;archived?:boolean};
+export type Ficha={id:string;origin:FichaOrigin;sourceId:string;typeId:string;variant:string|null;label:string;revision:number;reference?:any;answers:FichaAnswer[];occasions:FichaOccasion[];questions:FichaQuestion[];incoming:{fichaId:string;answerId:string;label:string;role:string;linkId:string}[];epoch:number};
+export type FichaSource={kind:'answer'|'occasion'|'question'|'reference'|'story'|'memory';id:string;revision:number};

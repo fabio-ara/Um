@@ -19,9 +19,10 @@ export async function openStudies(page:Page){
 // Historical QFP/RG forms remain reachable from the new concrete repertoire.
 // Tests follow that explicit history entry rather than mounting hidden forms.
 export async function repertoireHistory(page:Page){
- await expect(page.locator('.repertoire-tools:visible,.repertoire-view:visible').first()).toBeVisible();
+ await expect(page.locator('.ficha-view:visible,.repertoire-tools:visible,.repertoire-view:visible').first()).toBeVisible();
  if(await page.getByRole('heading',{name:'Minhas respostas',exact:true}).isVisible())return;
- if(await page.locator('.repertoire-tools').isVisible()){
+ if(await page.locator('.ficha-view').isVisible()){await page.locator('.ficha-view > details > summary').click();await page.getByRole('button',{name:'Histórico e privacidade',exact:true}).click();}
+ else if(await page.locator('.repertoire-tools').isVisible()){
   if(!await page.locator('.repertoire-tools').evaluate(e=>e.hasAttribute('open')))await page.locator('.repertoire-tools summary').click();
   await page.getByRole('button',{name:'Respostas e privacidade',exact:true}).click();
  }else{
@@ -36,10 +37,10 @@ export async function editRepertoire(page:Page,key:string){
  await repertoireHistory(page);await page.locator('[data-action=edit-record][data-question="'+key+'"]').click();await expect(q).toBeVisible();return q;
 }
 export async function exitRepertoire(page:Page){
- for(let n=0;n<8&&await page.locator('.repertoire-view:visible,.guided-repertoire:visible').count();n++){
+ for(let n=0;n<8&&await page.locator('.ficha-view:visible,.repertoire-view:visible,.guided-repertoire:visible').count();n++){
   const before=await page.locator('main').innerText();
   await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();
   await expect.poll(()=>page.locator('main').innerText()).not.toBe(before);
  }
- await expect(page.locator('.repertoire-view:visible,.guided-repertoire:visible')).toHaveCount(0);
+ await expect(page.locator('.ficha-view:visible,.repertoire-view:visible,.guided-repertoire:visible')).toHaveCount(0);
 }

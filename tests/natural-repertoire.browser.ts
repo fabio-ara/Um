@@ -2,63 +2,59 @@ import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {mkdir} from 'node:fs/promises';
 import {naturalBank} from '../src/natural-bank.ts';
-import {fixture,save,add,edit,list,themes,more} from './repertoire-browser-fixture.ts';
+import {localContext} from './local-context.ts';
+import {execute} from '../src/service.ts';
+
 test.setTimeout(120000);test.use({actionTimeout:15000});
+async function fixture(page:any){
+ const ctx=await localContext({closePool:false}),account=await ctx.accountSession(),call=(t:any,a:any)=>execute(t,a,account.identity,'app') as Promise<any>;
+ const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Perfil fictício do catálogo'}})).result.profileId;
+ const epoch=async()=>(await call('memory_epoch_get',{profileId})).epoch;
+ await mkdir('.local/natural-browser',{recursive:true});await page.addInitScript((s:any)=>localStorage.setItem('um-auth-v1',JSON.stringify(s)),account.session);await page.goto('/');await page.getByRole('button',{name:'Meu repertório',exact:true}).click();return {ctx,profileId,call,epoch};
+}
+async function start(page:any,type:string){await page.getByLabel('Buscar um assunto',{exact:true}).fill(type);await page.locator(`[data-action=type][data-id="${type}"]`).click();}
+async function save(page:any){await page.getByRole('button',{name:'Salvar',exact:true}).click();await expect(page.locator('[data-ficha-status]')).toContainText('Gravação confirmada');await expect(page.locator('.ficha-root')).toHaveAttribute('aria-busy','false');}
+async function question(page:any,id:string){if(await page.getByRole('button',{name:'Mais perguntas',exact:true}).isVisible())await page.getByRole('button',{name:'Mais perguntas',exact:true}).click();await page.locator(`[data-action=answer][data-id="${id}"]`).click();}
 
-test('espaguete: três campos, um Salvar, leitura sem duplicação e retorno em 390 px',async({page})=>{
+test('comida: identidade e detalhes independentes conservam uma ficha e o texto original',async({page})=>{
  const f=await fixture(page);try{
-  await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await expect(page.locator('[data-repertoire-detail] input,[data-repertoire-detail] textarea,[data-repertoire-detail] select')).toHaveCount(0);
-  await page.getByRole('button',{name:'Adicionar',exact:true}).click();await expect(page.locator('[data-repertoire-detail] input,[data-repertoire-detail] textarea')).toHaveCount(3);await expect(page.getByRole('combobox',{name:'Tipo',exact:true})).toBeVisible();await expect(page.locator('.natural-reading details')).toHaveCount(0);
-  await expect(page.locator('main')).not.toContainText(/Nome digitado|Usar um nome já salvo|Retirar ligação|Adicionar linha|nomes marcados|Informações opcionais sobre este nome/);
-  await page.getByLabel('Nome do prato',{exact:true}).fill('Espaguete ao molho sugo');await page.getByLabel('Culinária ou modo de cozinhar (opcional)',{exact:true}).fill('Italiana');
-  const story='Aprendi esta comida numa tarde tranquila. Lembro do cheiro do molho e de esperar à mesa; para mim, esse tempo importa.';await page.getByLabel('O que você conhece ou lembra dessa comida? (opcional)',{exact:true}).fill(story);
-  await mkdir('.local/simple-browser',{recursive:true});await page.screenshot({path:'.local/simple-browser/spaghetti-add-390.png',fullPage:true});await save(page);await expect(page.locator('.natural-saved-card')).toHaveCount(1);
-  await page.getByRole('button',{name:'Espaguete ao molho sugo',exact:true}).click();await expect(page.locator('[data-entry-field="comida.facet.culinarias"]')).toHaveValue('Italiana');await expect(page.locator('[data-entry-field="comida.detail"]')).toHaveValue(story);await expect(page.locator('[data-repertoire-detail] input,[data-repertoire-detail] textarea')).toHaveCount(3);await page.screenshot({path:'.local/simple-browser/spaghetti-read-390.png',fullPage:true});
-  await edit(page);await expect(page.locator('[data-repertoire-detail] input,[data-repertoire-detail] textarea,[data-repertoire-detail] select')).toHaveCount(3);await expect(page.getByLabel('Nome do prato',{exact:true})).toHaveValue('Espaguete ao molho sugo');await expect(page.getByLabel('Culinária ou modo de cozinhar (opcional)',{exact:true})).toHaveValue('Italiana');await save(page);await more(page,'Histórico');await expect(page.locator('main')).toContainText(story);
+  await start(page,'comida');await page.locator('[data-field=value]').fill('Espaguete ao molho sugo');await save(page);
+  for(const [id,value]of [['comida.facet.culinarias','Italiana'],['comida.detail','Lembro do cheiro do molho e de esperar à mesa.']]){await question(page,id);await page.locator('[data-field=value]').fill(value);await save(page);}
+  await page.locator('[data-answer]').filter({hasText:'Lembro do cheiro'}).getByRole('button',{name:'Editar resposta',exact:true}).click();await page.locator('[data-field=value]').fill('Lembro do cheiro do molho na tarde inventada.');await save(page);
+  const list=await f.call('repertoire_collection_list',{profileId:f.profileId});expect(list.total).toBe(1);const saved=await f.call('ficha_get',{profileId:f.profileId,fichaId:list.items[0].id});expect(saved.answers).toHaveLength(3);expect(saved.answers[0].value).toBe('Espaguete ao molho sugo');expect(saved.answers[1].value).toBe('Italiana');expect(saved.answers[2].original).toBe('Lembro do cheiro do molho e de esperar à mesa.');expect(saved.answers[2].history.length).toBeGreaterThan(0);
  }finally{await f.ctx.close();}
 });
 
-test('celular: 320/360/390/430, 200%, foco, toque e desktop conservam a largura e o texto',async({page})=>{
+test('escolha e pergunta em 320/360/390/1440, escuro, 200%, teclado e alvos de toque',async({page})=>{
  const f=await fixture(page);try{
-  await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await page.getByRole('button',{name:'Adicionar',exact:true}).click();await page.getByLabel('Nome do prato',{exact:true}).fill('Prato sintético de nome comprido');
-  await mkdir('.local/simple-browser',{recursive:true});
-  for(const width of [320,360,390,430,768,1440]){await page.setViewportSize({width,height:850});await page.evaluate(()=>document.documentElement.style.fontSize='200%');
-   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await expect(page.getByLabel('Nome do prato',{exact:true})).toHaveAccessibleName('Nome do prato');
-   await page.getByLabel('Nome do prato',{exact:true}).focus();await page.keyboard.press('Tab');await expect(page.getByLabel('Culinária ou modo de cozinhar (opcional)',{exact:true})).toBeFocused();
-   expect(await page.locator('input,textarea,button').evaluateAll(els=>els.filter(e=>(e as HTMLElement).offsetParent!==null).every(e=>e.getBoundingClientRect().height>=44))).toBe(true);
-   await page.screenshot({path:`.local/simple-browser/form-${width}-200.png`,fullPage:true});await page.evaluate(()=>document.documentElement.style.fontSize='');
-  }
-  await save(page);await expect(page.getByRole('button',{name:'Prato sintético de nome comprido',exact:true})).toBeVisible();
+  for(const width of [320,360,390,1440]){await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:'dark'});await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`.local/natural-browser/choice-${width}-dark-200.png`,fullPage:true});}
+  await page.evaluate(()=>document.documentElement.style.fontSize='');await start(page,'lugar');await page.locator('[data-field=value]').fill('Casa perto do clube inventado');
+  for(const width of [320,360,390,1440]){await page.setViewportSize({width,height:900});await page.evaluate(()=>document.documentElement.style.fontSize='200%');await page.locator('[data-field=value]').focus();await page.keyboard.press('Tab');await expect(page.getByRole('button',{name:'Salvar',exact:true})).toBeFocused();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await page.locator('button:visible,input:visible,textarea:visible,select:visible').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().height>=44))).toBe(true);await page.screenshot({path:`.local/natural-browser/question-${width}-dark-200.png`,fullPage:true});}
+  await page.evaluate(()=>document.documentElement.style.fontSize='');await page.emulateMedia({colorScheme:'light'});await save(page);
  }finally{await f.ctx.close();}
 });
 
-test('cadastro offline e edição posterior conservam rascunho e uma única identidade',async({page,context})=>{
+test('colunas e lista ordenada editam linhas sem perder identidade, ordem ou repetição',async({page})=>{
  const f=await fixture(page);try{
-  await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await context.setOffline(true);await add(page,['Comida offline sintética']);await page.getByRole('button',{name:'Comida offline sintética',exact:true}).click();await edit(page);
-  await page.locator('[data-entry-field="comida.detail"]').fill('Texto guardado sem conexão');await list(page);await page.getByRole('button',{name:'Comida offline sintética',exact:true}).click();await context.setOffline(false);
-  await expect.poll(async()=>(await f.call('natural_reference_list',{profileId:f.profileId})).total,{timeout:30000}).toBe(1);await edit(page);await expect(page.locator('[data-entry-field="comida.detail"]')).toHaveValue('Texto guardado sem conexão');await save(page);await expect(page.locator('[data-entry-field="comida.detail"]')).toHaveValue('Texto guardado sem conexão');
-  await list(page);await page.reload();await expect(page.locator('.study-home')).toBeVisible();await f.open();await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await expect(page.locator('.natural-saved-card')).toHaveCount(1);
- }finally{await context.setOffline(false);await f.ctx.close();}
+  await start(page,'musica');await page.locator('[data-field=value]').fill('Canção fictícia');await save(page);await question(page,'musica.action.letra.vozes');
+  for(const [name,action]of [['Lua','Pergunta'],['Sol','Responde']]){await page.getByRole('button',{name:'Adicionar linha',exact:true}).click();await page.getByLabel('Voz ou personagem',{exact:true}).last().fill(name);await page.getByLabel('O que diz ou faz',{exact:true}).last().fill(action);}await save(page);
+  await page.getByRole('button',{name:'Criar minha pergunta',exact:true}).click();await page.getByLabel('Sua pergunta',{exact:true}).fill('Qual é a ordem da seleção?');await page.getByLabel('Como responder',{exact:true}).selectOption('ordered');await page.getByRole('button',{name:'Salvar pergunta',exact:true}).click();if(await page.getByRole('button',{name:'Mais perguntas',exact:true}).isVisible())await page.getByRole('button',{name:'Mais perguntas',exact:true}).click();await page.getByRole('button',{name:'Qual é a ordem da seleção?',exact:true}).click();
+  for(const [i,value]of ['Faixa A','Faixa B','Faixa A'].entries()){await page.getByRole('button',{name:'Adicionar item',exact:true}).click();await page.getByLabel(`Item ${i+1}`,{exact:true}).fill(value);}await save(page);
+  const list=await f.call('repertoire_collection_list',{profileId:f.profileId}),saved=await f.call('ficha_get',{profileId:f.profileId,fichaId:list.items[0].id});const rows=saved.answers.find((a:any)=>a.questionId==='musica.action.letra.vozes').value;expect(rows.map((r:any)=>r.nome)).toEqual(['Lua','Sol']);expect(new Set(rows.map((r:any)=>r.id)).size).toBe(2);expect(saved.answers.find((a:any)=>a.prompt==='Qual é a ordem da seleção?').value).toEqual(['Faixa A','Faixa B','Faixa A']);
+ }finally{await f.ctx.close();}
 });
 
-test('sem transporte com indicador online: item pendente aparece e confirmação retira aviso antigo',async({page})=>{
+test('rascunho de pergunta pertence ao assunto de origem e volta por uma ação',async({page})=>{
  const f=await fixture(page);try{
-  await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();
-  await page.route('**/api/**',route=>route.abort());expect(await page.evaluate(()=>navigator.onLine)).toBe(true);
-  await add(page,['Prato sintético sem transporte']);await expect(page.locator('.natural-saved-card')).toHaveCount(1);
-  await expect(page.locator('.natural-saved-card')).toContainText('Aguardando sincronização');
-  await page.unroute('**/api/**');await page.evaluate(()=>window.dispatchEvent(new Event('online')));
-  await expect.poll(async()=>(await f.call('natural_reference_list',{profileId:f.profileId})).total,{timeout:30000}).toBe(1);
-  await expect(page.locator('[data-concrete-status]')).toHaveText('Alterações confirmadas.');await expect(page.locator('[data-concrete-error]')).toBeEmpty();
-  await expect(page.locator('.natural-saved-card')).toHaveCount(1);
- }finally{await page.unroute('**/api/**');await f.ctx.close();}
+  await start(page,'lugar');await page.locator('[data-field=value]').fill('Lugar sintético A');await save(page);await page.getByRole('button',{name:'Criar minha pergunta',exact:true}).click();await page.getByLabel('Sua pergunta',{exact:true}).fill('Pergunta pendente só do lugar A');await page.getByRole('button',{name:'Fechar',exact:true}).click();await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();
+  await page.getByRole('button',{name:'Adicionar',exact:true}).click();await start(page,'pessoa');await page.locator('[data-field=value]').fill('Pessoa sintética B');await save(page);await page.getByRole('button',{name:'Criar minha pergunta',exact:true}).click();await expect(page.getByLabel('Sua pergunta',{exact:true})).toHaveValue('');await page.getByRole('button',{name:'Fechar',exact:true}).click();await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();await page.getByRole('button',{name:'Continuar pergunta',exact:true}).click();await expect(page.getByLabel('Sua pergunta',{exact:true})).toHaveValue('Pergunta pendente só do lugar A');await expect(page.getByRole('heading',{name:'Lugar sintético A',exact:true})).toBeVisible();
+ }finally{await f.ctx.close();}
 });
-
 test('duas autorias e papéis já informados sobrevivem à edição única sem pedir ligação',async({page})=>{
  const f=await fixture(page);try{
   const id=uuid(),authors=[{id:uuid(),text:'Autora sintética A',role:'author'},{id:uuid(),text:'Autor sintético B',role:'coauthor'}];
   await f.call('natural_inventory_save',{operationId:uuid(),profileId:f.profileId,expectedEpoch:await f.epoch(),bankId:naturalBank.bank_id,bankVersion:1,collectionId:'livros.obra_escrita',rows:[{id,label:'Livro com coautoria',expectedRevision:0,details:{selected:[],fields:{'obra_escrita.facet.autoria':authors},common:{}}}]});
-  await page.getByRole('button',{name:'Livros e histórias',exact:true}).click();await page.getByRole('button',{name:'Livro com coautoria',exact:true}).click();await edit(page);await expect(page.locator('[data-entry-field="obra_escrita.facet.autoria"]')).toHaveCount(2);await page.locator('[data-name]').fill('Livro com coautoria — edição lembrada');await save(page);
+  await page.getByRole('button',{name:'Estudar',exact:true}).click();await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.locator('.ficha-collection .card').filter({hasText:'Livro com coautoria'}).getByRole('button',{name:'Abrir',exact:true}).click();await page.locator('[data-answer]').filter({hasText:'Livro com coautoria'}).getByRole('button',{name:'Editar resposta',exact:true}).click();await page.locator('[data-field=value]').fill('Livro com coautoria — edição lembrada');await save(page);
   expect((await f.call('natural_reference_get',{profileId:f.profileId,referenceId:id})).details.fields['obra_escrita.facet.autoria']).toEqual(authors);await expect(page.locator('main')).not.toContainText('Ligação não informada');
  }finally{await f.ctx.close();}
 });
