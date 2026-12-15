@@ -1,6 +1,6 @@
 # Repertório: histórias, referências e autorização
 
-Implementação local de 15/12/2026, ainda não publicada. A versão hospedada e o APK de distribuição continuam independentes desta candidata. Este documento não contém um relato pessoal nem certifica aceite humano.
+Um 0.10.0 publicado na web, no backend/MCP e no APK em 15/12/2026. A [conferência de cada canal](repertorio-historias-v2-provas.md) identifica a fonte exata e os limites. Este documento não contém um relato pessoal nem certifica aceite humano.
 
 ## Escrever e reencontrar
 

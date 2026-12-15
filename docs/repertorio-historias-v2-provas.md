@@ -45,20 +45,30 @@ Os identificadores abaixo agrupam requisitos do caderno de provas. “Coberto”
 | U06–U07 | Geometria, ampliação e fluxos adjacentes testados localmente. Não certifica todo aparelho ou tecnologia assistiva. |
 | C01–C05 | Vínculo, identidade, expressão local, âncora e transação offline cobertos. A aplicação não deduz equivalência entre homônimos. |
 | C06, D01–D04 | Revisões, gerações, migração, recuperação, omissão versus exclusão e ciclo de vida cobertos. Nenhum reset ou descarte foi feito em dados reais. |
-| M01–M05 | Contratos públicos, prévia, revogação, segregação do original e autoria paginada cobertos no servidor e no MCP local. Canal MCP hospedado não atualizado. |
+| M01–M05 | Contratos públicos, prévia, revogação, segregação do original e autoria paginada cobertos no servidor e no MCP local. MCP hospedado atualizado e conferido por HTTP/OAuth e pelo conector de capacidades, sem conteúdo pessoal. |
 | P01–P06 | Três cursos e próxima preparação demonstrados em ambiente isolado. Nenhuma alegação de aprendizagem, eficácia ou aceite humano. |
-| A01 | Emulador Android real com APK debug e servidor local. Sem prova em aparelho físico. |
+| A01 | Emulador Android com APK debug/local e release assinado/servidor hospedado. Sem aparelho físico. |
 | A02 | **Pendente: observação de compreensão com uma pessoa.** Automação não substitui esse aceite. |
 | B01–B06 | Escrita livre, texto longo, períodos incertos, procedência, tipos de referência e vínculo sem seleção implementados e ensaiados. |
 | L01–L04 | Descrição livre, identidade por ID, relações dirigidas e privacidade preservadas; nenhum endereço é enviado a serviço externo nem há inferência de visita. |
-| I01–I05 | Fluxo do titular e ensaio sintético concluídos. **Incorporação real pendente de sessão legítima acessível e versão hospedada compatível.** Não houve reconciliação com referências atuais da conta real. |
+| I01–I05 | Fluxo do titular e ensaio sintético concluídos. **Incorporação real pendente de sessão legítima acessível do titular; versão hospedada compatível já publicada.** Não houve reconciliação com referências atuais da conta real. |
 | X01–X02 | Categoria pessoal livre, pesquisa por categoria e preservação de tipo desconhecido; o catálogo público continua versionado. |
 | P07 | Versão escolhida separada da fonte privada, sem concessão implícita; fonte alterada retira o uso derivado. |
 | P08–P09 | O modelo preserva identidades, preferências e desempenho distintos. Os três cursos demonstrados usam filtragem SQL; não foi executado um curso adicional dedicado a homônimos nem um ensaio humano de recusa de analogia. Não afirmar esses dois roteiros completos como prova realizada. |
 
 ## Canais e incorporação
 
-Código, migrations e testes foram integrados no checkout local. API e web de ensaio foram atualizadas localmente; o Android de ensaio é `com.fabioara.um.debug`. Web pública, backend hospedado, MCP hospedado e APK de distribuição não receberam esta candidata. Não houve push, deploy ou publicação de curso real.
+A fonte `251c73b354a5567e850063f01cd584c7ba8be9fd` foi publicada em 15/12/2026: web 0.10.0, função `um-api` v30 e APK 0.10.0/código 28, com assinatura própria existente. [CI exato](https://github.com/fabio-ara/Um/actions/runs/49566252363), [Pages](https://github.com/fabio-ara/Um/actions/runs/49567470735) e [release](https://github.com/fabio-ara/Um/releases/tag/v0.10.0). O APK público foi obtido pela API, sem interface de download, e seu SHA-256 corresponde ao instalado: `37ee256bd68642ee65b6f8009b9ca646fe0955630c44f3ddd0ee08542a22c358`.
+
+A instalação limpa revelou 27 entradas extraneous no lockfile. O npm as removeu sem mudar qualquer versão ou entrada do grafo utilizado. A candidata limpa foi construída e aprovada no CI. Deno local executou o bundle exato, com importação, leitura, recibo repetido e negativa sem autenticação.
+
+Antes da implantação, a cópia restrita do schema Um foi restaurada em banco isolado, sem API e sem credenciais de Auth (somente placeholders de IDs para conferir FKs). Foram verificadas 174 chaves estrangeiras, rollback e repetição do wrapper das cinco migrações. A aplicação remota comparou os 3.069 registros nas 85 tabelas existentes dentro da transação. A comparação posterior preservou conteúdo, histórico, versões e direitos; uma solicitação OAuth expirada em 10/12 foi retirada pela rotina já existente de expiração superior a um dia. Cifras de sessão e uso de tokens foram avaliados separadamente. Não houve reset, alteração de outras contas ou migração de outros schemas.
+
+As provas hospedadas usaram uma conta fictícia própria: importação, leitura, repetição sem duplicação, igualdade entre prévia e contexto MCP, canário privado ausente e retirada da autorização derivada após editar o original. A web publicada passou pelo login normal, primeiro toque em Meu repertório e escrita com conferência no servidor a 390 px. O APK release foi instalado sem reset, entrou pela autenticação normal, gravou pela interface nativa e manteve acesso após reinício; o texto foi conferido uma única vez no servidor. Capturas sintéticas foram inspecionadas visualmente. A conta, o perfil e o cliente OAuth do ensaio foram removidos depois da conferência, com verificação de sua identidade sintética.
+
+O conector Um confirma `UM-REPERTORIO-HISTORIAS-20261215` e `um-entrada-privada/2; holder app only`. O exame de segurança não apontou falhas nas oito tabelas novas, todas com RLS e políticas do titular. Os avisos informativos anteriores de tabelas internas sem política continuam deliberadamente fechados. As provas de autoria/estudo de três cursos permanecem locais e isoladas; nenhum curso real foi publicado.
+
+A incorporação pessoal permanece uma operação independente, dependente da sessão legítima e da confirmação no aplicativo. A publicação do software não executa essa operação automaticamente.
 
 O material pessoal foi trabalhado separadamente pelo coordenador, fora dos dois diretórios de projeto, com acesso restrito. O arquivo validado e a conferência privada não fazem parte desta documentação ou do Git. Contagens e pendência da operação real são entregues ao titular à parte. Nenhum conteúdo pessoal foi usado como fixture, enviado aos workers ou ao MCP.
 

@@ -6,11 +6,10 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Um 0.9.5 publicado na web, no backend e no Android em 10/12/2026.** Repetições conferidas saem da edição cotidiana e permanecem no histórico. O catálogo completo foi revisado: 57 títulos e 50 agrupamentos corrigidos, com contexto sem perguntas duplicadas. Os relatos e suas autorizações foram preservados; o cadastro novo continua curto e opcional além do nome.
+**Um 0.10.0 publicado na web, no backend/MCP e no Android em 15/12/2026.** Guarde uma frase ou uma história inteira, ligue referências durante a escrita e retorne ao trecho exato. Original, procedência, alterações e rascunhos offline são preservados. O importador privado exige sessão legítima do titular, prévia e confirmação no aplicativo.
 
-[Guia](docs/repertorio-natural.md) · [Antes/depois, provas e limites](docs/repertorio-coerente-0.9.5.md) · [APK 0.9.5](https://github.com/fabio-ara/Um/releases/tag/v0.9.5). **O aceite obrigatório de compreensão com uma pessoa permanece pendente.**
+[Manual](docs/repertorio-historias-v2.md) · [Provas e limites](docs/repertorio-historias-v2-provas.md) · [APK 0.10.0](https://github.com/fabio-ara/Um/releases/tag/v0.10.0). **O aceite de compreensão com uma pessoa permanece pendente.**
 
-**Candidata local, ainda não publicada:** escrita livre de lembranças, referências durante a escrita, original e procedência por trecho, importação privada do titular e seleção de versões para cursos. [Como usar](docs/repertorio-historias-v2.md) · [Provas e limites](docs/repertorio-historias-v2-provas.md). A incorporação de dados pessoais depende de sessão legítima e servidor compatível; a implementação não autoriza implantação.
 
 ## Como o Um procura ensinar
 
@@ -56,7 +55,7 @@ O [guia de preparação](docs/preparar-cursos.md) acompanha a produção, a revi
 
 ## O que está disponível
 
-A web publica a versão **0.9.3**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
+A web publica a versão **0.10.0**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
 
 O APK público 0.9.3 foi instalado por atualização, com a assinatura existente, no emulador Android 15. A consolidação inclui recuperação offline, questionários retomáveis, exportação das discursivas e posições de estudo conjunto calibradas com o banco. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
 

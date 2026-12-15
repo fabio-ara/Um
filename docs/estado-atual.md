@@ -1,5 +1,15 @@
 # Estado atual
 
+**15 de dezembro de 2026 — Um 0.10.0 publicado na web, no backend/MCP e no Android.** Escrita livre de lembranças, referências durante a escrita, preservação do original e da procedência, fila offline, conflitos e importação privada com prévia e confirmação. Conta → Meu repertório abre diretamente os temas, com retomada explícita.
+
+Fonte distribuída `251c73b354a5567e850063f01cd584c7ba8be9fd`, backend v30, APK código 28. [CI](https://github.com/fabio-ara/Um/actions/runs/49566252363) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49567470735) aprovados. APK público conferido por SHA-256 e instalado no emulador com a assinatura própria existente.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.10.0](https://github.com/fabio-ara/Um/releases/tag/v0.10.0) · [Manual](repertorio-historias-v2.md) · [Provas e limites](repertorio-historias-v2-provas.md).
+
+280 testes aprovados, zero falhas e duas dispensas opcionais; 43 cenários locais de navegador. Provas adicionais na web publicada, MCP HTTP/OAuth hospedado e APK release com conta fictícia. Cinco migrações ensaiadas em restauração restrita e aplicadas com comparação transacional dos 3.069 registros de 85 tabelas anteriores. Conferência posterior sem divergências de conteúdo, versões e direitos; expiração operacional OAuth registrada separadamente. **Aceite humano pendente**; sem aparelho físico ou auditoria integral de leitor de tela. Nenhum curso real foi publicado e a instalação não incorpora automaticamente relatos pessoais.
+
+## Histórico — repertório coerente 0.9.5
+
 **10 de dezembro de 2026 — Um 0.9.5 publicado na web, no backend/MCP e no Android.** A revisão retira da edição cotidiana a introdução antiga cuja repetição foi conferida, mantendo o original no histórico. O catálogo inteiro foi revisado: 57 títulos e 50 agrupamentos de assuntos foram corrigidos. Campos novos vazios deixam de repetir contextos antigos; personagens e vozes das obras ficam separados das relações pessoais.
 
 Fonte distribuída `ebc08c7a313fe45a505aa9531270c9e2e49cef7d`, backend v29, APK código 27. [CI](https://github.com/fabio-ara/Um/actions/runs/48679038370) e [Pages](https://github.com/fabio-ara/Um/actions/runs/48679171719) aprovados. Web, backend e APK público/instalado conferidos contra o código exato.

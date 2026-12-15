@@ -1,0 +1,53 @@
+{
+  "version": "0.10.0",
+  "candidate": "251c73b354a5567e850063f01cd584c7ba8be9fd",
+  "publishedAt": "2026-12-15",
+  "web": {
+    "url": "https://fabio-ara.github.io/Um/",
+    "headVerified": true,
+    "pages": "https://github.com/fabio-ara/Um/actions/runs/49567470735",
+    "normalLoginAndWriteReadback": true
+  },
+  "backend": {
+    "function": "um-api",
+    "version": 30,
+    "evolution": "UM-REPERTORIO-HISTORIAS-20261215",
+    "privateInput": "um-entrada-privada/2; holder app only",
+    "mcpExactPreviewAndWithdrawal": true
+  },
+  "android": {
+    "versionCode": 28,
+    "release": "https://github.com/fabio-ara/Um/releases/tag/v0.10.0",
+    "sha256": "37ee256bd68642ee65b6f8009b9ca646fe0955630c44f3ddd0ee08542a22c358",
+    "certificateSha256": "c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e",
+    "downloadMatchesInstalled": true,
+    "nativeLoginWriteReadbackAndRestart": true,
+    "physicalDevice": false
+  },
+  "ci": "https://github.com/fabio-ara/Um/actions/runs/49566252363",
+  "migration": {
+    "files": 5,
+    "originalTables": 85,
+    "originalRowsCheckedInTransaction": 3069,
+    "foreignKeysCheckedInRestoration": 174,
+    "rollback": true,
+    "wrapperReplay": true,
+    "postPublicationDomainDivergences": 0,
+    "expiredOAuthRequestsRemovedByExistingHousekeeping": 1,
+    "reset": false
+  },
+  "localProofs": {
+    "tests": 282,
+    "passed": 280,
+    "failed": 0,
+    "optionalSkips": 2,
+    "browserDistinct": 43,
+    "isolatedCourseEditions": 3
+  },
+  "hostedProofFixture": {
+    "synthetic": true,
+    "cleaned": true
+  },
+  "realCoursePublished": false,
+  "humanAcceptance": false
+}

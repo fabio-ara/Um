@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 0.10.0 — 15 de dezembro de 2026
+
+Escrita livre, história única em todos os caminhos, vínculo contextual com retorno à seleção e à rolagem, original e procedência por trecho. Conta → Meu repertório abre diretamente os temas, sem retomada involuntária. Comandos por ícones acessíveis preservam conteúdo e rótulos. Importação privada com prévia, repetição idempotente e desfazer conservador; edição offline, conflitos e migração aditiva. O autor recebe somente a versão e finalidade autorizadas, com retirada de derivados após alteração da fonte. [Identidade publicada e provas](docs/repertorio-historias-v2-provas.md).
+
 ## 0.8.1 — recuperação de erro ao trocar de categoria
 
 Uma falha temporária de consulta não pode apresentar referências da categoria anterior sob um título novo. A lista agora informa que não pôde ser consultada e permite tentar novamente, sem apagar referências ou rascunhos. A correção também evita reapresentar histórico de outro detalhe durante uma falha. Duas regressões verificam o erro na consulta de versão e na consulta da lista, além da recuperação.
