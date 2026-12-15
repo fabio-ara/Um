@@ -13,7 +13,7 @@ export async function fixture(page:Page){
 }
 export async function save(page:Page){await page.getByRole('button',{name:'Salvar',exact:true}).click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');await expect(page.locator('[data-concrete-error]')).toBeEmpty();}
 export async function add(page:Page,labels:string[]){for(const label of labels){await page.getByRole('button',{name:'Adicionar',exact:true}).click();await page.locator('[data-row]').fill(label);await save(page);}}
-export async function edit(page:Page){await page.getByRole('button',{name:'Editar',exact:true}).click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');}
-export async function more(page:Page,label:string){await page.getByText('Mais opções',{exact:true}).click();await page.getByRole('button',{name:label,exact:true}).click();}
+export async function edit(page:Page){await expect(page.locator('[data-name]')).toBeVisible();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');}
+export async function more(page:Page,label:string){await page.getByRole('button',{name:label,exact:true}).click();}
 export async function list(page:Page){await page.getByRole('button',{name:'Voltar à lista',exact:true}).click();await expect(page.locator('main')).toHaveAttribute('aria-busy','false');}
 export async function themes(page:Page){await list(page);await page.getByRole('button',{name:'Voltar aos temas',exact:true}).click();}

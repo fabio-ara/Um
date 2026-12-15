@@ -1,3 +1,4 @@
+import {renderUiIcon as commandIcon} from './icons.js';
 import { escapeHtml, iconButton, type StudyApi } from './dom.ts';
 import './explore-view.css';
 import type { LibraryEntity, LibraryRelation } from '../contracts.ts';
@@ -487,7 +488,7 @@ export async function mountExplore(root: HTMLElement, api: StudyApi): Promise<()
       const dates = location.dates ?? (entity ? formatDates(entity.dates) : 'Datas não informadas');
       const approximate = !!entity?.dates?.approximate;
       return `<li class="explore-location">
-        <button type="button" class="explore-location-open" data-action="open" data-id="${escapeHtml(location.entityId)}">Abrir ficha de ${escapeHtml(label)}</button>
+        <button type="button" class="explore-location-open icon-button" data-action="open" data-id="${escapeHtml(location.entityId)}" aria-label="Abrir ficha de ${escapeHtml(label)}">${commandIcon('edit')}</button>
         <p><span class="explore-badge">${escapeHtml(roleLabel(role))}</span> ${escapeHtml(`${location.lat}, ${location.lon}`)}</p>
         <p class="explore-evidence">Evidência: ${escapeHtml(location.evidence)}</p>
         <p class="explore-meta">Datas: ${escapeHtml(dates)}${approximate ? ' · datação aproximada' : ''}</p>

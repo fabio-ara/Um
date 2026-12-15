@@ -61,7 +61,7 @@ const recipeLabels: Record<string, RecipeLabels> = {
 
 export function entryFields(
   collectionId: string,
-  _variant?: string,
+  variant?: string,
 ): EntryFieldMetadata[] {
   const collection = naturalCollection(collectionId);
   const spec = recipeLabels[collection.recipeId];
@@ -82,7 +82,11 @@ export function entryFields(
     return fieldId;
   };
 
-  const [identityLabel, storyLabel, contexts] = spec;
+  const [defaultIdentity, defaultStory, contexts] = spec;
+  const variantInfo=variant?collection.variants?.[variant]:undefined;
+  const identityLabel=variant===Object.keys(collection.variants??{})[0]?defaultIdentity:variantInfo?.identity_prompt??variantInfo?.label??defaultIdentity;
+  const prompt=collection.initial_detail.variant_prompts?.[variant??'']??collection.initial_detail.prompt;
+  const storyLabel=collection.recipeId==='comida'?defaultStory:prompt.replaceAll('{name}','esta referência')+' (opcional)';
 
   const identityField: EntryFieldMetadata = {
     sourceFieldId: "identity.label",

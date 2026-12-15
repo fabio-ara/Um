@@ -1,0 +1,112 @@
+{
+  "formato": "um-entrada-privada/2",
+  "versao": 1,
+  "politica": {
+    "privadoPorPadrao": true,
+    "concederAcesso": false,
+    "enviarParaAutoria": false,
+    "fundirPorNome": false,
+    "alterarPerfilAutomaticamente": false
+  },
+  "fases": [],
+  "referencias": [
+    {
+      "id": "a",
+      "tipo": "lugar",
+      "rotulo": "A oficina na curva",
+      "origem": [
+        "x2"
+      ]
+    },
+    {
+      "id": "b",
+      "tipo": "animal",
+      "rotulo": "Pipa",
+      "apelidos": [
+        "Pipoca"
+      ],
+      "origem": [
+        "x2"
+      ]
+    },
+    {
+      "id": "c",
+      "tipo": "lugar",
+      "rotulo": "Loja da Estação",
+      "acao": "conferir_existente_sem_criar",
+      "origem": [
+        "x3"
+      ]
+    }
+  ],
+  "relacoes": [],
+  "registros": [
+    {
+      "id": "x1",
+      "leitura": "Cheiro de tinta. 🎨",
+      "fase": null,
+      "acao": "incorporar_privado",
+      "trecho": {
+        "fonte": "s",
+        "de": 0,
+        "ate": 19
+      },
+      "vinculos": []
+    },
+    {
+      "id": "x2",
+      "leitura": "Talvez fosse aos sábados que eu via Pipa, também chamada de Pipoca, perto da oficina na curva.",
+      "fase": null,
+      "acao": "incorporar_privado",
+      "trecho": {
+        "fonte": "s",
+        "de": 19,
+        "ate": 113
+      },
+      "vinculos": [
+        {
+          "ref": "a",
+          "papel": "perto de"
+        },
+        {
+          "ref": "b",
+          "papel": "animal observado"
+        }
+      ]
+    },
+    {
+      "id": "x3",
+      "leitura": "A Loja da Estação é só um exemplo.",
+      "fase": null,
+      "acao": "somente_contexto",
+      "trecho": {
+        "fonte": "s",
+        "de": 113,
+        "ate": 148
+      },
+      "vinculos": [
+        {
+          "ref": "c",
+          "papel": "exemplo"
+        }
+      ]
+    }
+  ],
+  "gruposDeLeitura": [
+    {
+      "id": "g",
+      "ordem": [
+        "x1",
+        "x2"
+      ],
+      "titulo": "Recordações avulsas"
+    }
+  ],
+  "fontes": [
+    {
+      "id": "s",
+      "texto": "Cheiro de tinta. 🎨\nTalvez fosse aos sábados que eu via Pipa, também chamada de Pipoca, perto da oficina na curva. A Loja da Estação é só um exemplo.",
+      "sha256": "9e2886980367c0b41456e63946999ebb6c814f97ab1038278cbf00e4b22be0c2"
+    }
+  ]
+}

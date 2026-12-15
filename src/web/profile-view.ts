@@ -1,3 +1,4 @@
+import {renderUiIcon as commandIcon} from './icons.js';
 import './profile-view.css';
 import {renderUiIcon} from './icons.js';
 import type {Profile} from '../contracts.ts';
@@ -269,8 +270,8 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
         <p class="muted">Altere apenas as informações que deseja atualizar.</p>
         ${fields}
         <div class="profile-form-actions">
-          <button type="submit" class="profile-button primary">Salvar alterações</button>
-          <button type="button" class="profile-button" data-action="profile-cancel">Cancelar</button>
+          <button type="submit" class="profile-button primary icon-button" aria-label="Salvar alterações">${commandIcon('ready-state')}</button>
+          <button type="button" class="profile-button icon-button" data-action="profile-cancel" aria-label="Cancelar">${commandIcon('close')}</button>
         </div>
       </fieldset>
     </form>`;
@@ -280,8 +281,8 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
     <p><strong>Excluir “${esc(nickname(profile))}”?</strong></p>
     <p>Esta ação exclui o perfil deste serviço e interrompe o acesso a ele. Não é possível desfazer. Cópias que você exportou para fora do Um não são recolhidas.</p>
     <div class="profile-form-actions">
-      <button type="button" class="profile-button danger" data-action="profile-delete-confirm" data-profile="${ref}">Excluir definitivamente</button>
-      <button type="button" class="profile-button" data-action="profile-delete-cancel">Cancelar</button>
+      <button type="button" class="profile-button danger icon-button" data-action="profile-delete-confirm" data-profile="${ref}" aria-label="Excluir definitivamente">${commandIcon('trash')}</button>
+      <button type="button" class="profile-button icon-button" data-action="profile-delete-cancel" aria-label="Cancelar">${commandIcon('close')}</button>
     </div>
   </div>`;
 
@@ -293,8 +294,8 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
         <p class="profile-error" role="alert">${esc(error)}</p>
         <p class="muted">Somente este perfil. Inclui os dados pessoais vinculados a este perfil.</p>
         <div class="profile-form-actions">
-          <button type="button" class="profile-button" data-action="profile-export" data-profile="${ref}">Tentar novamente</button>
-          <button type="button" class="profile-button" data-action="profile-close-export">Fechar</button>
+          <button type="button" class="profile-button icon-button" data-action="profile-export" data-profile="${ref}" aria-label="Tentar novamente">${commandIcon('reset')}</button>
+          <button type="button" class="profile-button icon-button" data-action="profile-close-export" aria-label="Fechar">${commandIcon('close')}</button>
         </div>
       </div>`;
     }
@@ -312,8 +313,8 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
       ${(exportFiles.get(profile.id)||[]).map((f,i)=>`<p>Arquivo ${i+1} · ${esc(f.media_type)} · ${esc(f.bytes)} bytes${f.offline_allowed?iconButton('book-open',`Exibir conteúdo do arquivo ${i+1}`,'profile-export-file',`data-profile="${ref}" data-file-index="${i}"`):' · cópia não autorizada pelos direitos registrados'}</p>`).join('')}
       <textarea readonly rows="16" aria-label="Conteúdo JSON da exportação deste perfil">${esc(json)}</textarea>
       <div class="profile-form-actions">
-        <button type="button" class="profile-button primary" data-action="profile-copy" data-profile="${ref}">Copiar JSON</button>
-        <button type="button" class="profile-button" data-action="profile-close-export">Fechar</button>
+        <button type="button" class="profile-button primary icon-button" data-action="profile-copy" data-profile="${ref}" aria-label="Copiar JSON">${commandIcon('copy')}</button>
+        <button type="button" class="profile-button icon-button" data-action="profile-close-export" aria-label="Fechar">${commandIcon('close')}</button>
       </div>
       <p class="muted">Copiar coloca o JSON na área de transferência. Nenhum download é iniciado.</p>
     </div>`;
@@ -371,11 +372,11 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
       </div>
     </div>
     <p class="profile-status" data-status role="status" aria-live="polite">${esc(statusMessage)}</p>
-    ${loadError ? `<div class="profile-load-error" role="alert"><p>${esc(loadError)}</p><button type="button" class="profile-button" data-action="profile-reload">Tentar novamente</button></div>` : ''}
+    ${loadError ? `<div class="profile-load-error" role="alert"><p>${esc(loadError)}</p><button type="button" class="profile-button icon-button" data-action="profile-reload" aria-label="Tentar novamente">${commandIcon('reset')}</button></div>` : ''}
     ${!loaded && !loadError ? '<p class="profile-empty" role="status">Carregando perfis…</p>' : ''}
     <div class="profile-list">${profiles.map(card).join('')}</div>
     ${loaded && !profiles.length && !loadError ? '<p class="profile-empty">Nenhum perfil próprio ou autorizado nesta conta.</p>' : ''}`;
-    for(const button of view.querySelectorAll<HTMLButtonElement>('button.profile-button')){const label=button.textContent?.trim()||'Ação';button.setAttribute('aria-label',label);button.title=label;button.classList.add('icon-button');const action=button.dataset.action||'';button.innerHTML=renderUiIcon(button.type==='submit'?'save':action.includes('delete-confirm')?'trash':action.includes('copy')?'copy':action.includes('reload')?'reset':action.includes('export')?'book-open':'remove-state');}
+    for(const button of view.querySelectorAll<HTMLButtonElement>('button.profile-button')){const label=button.getAttribute('aria-label')||button.textContent?.trim()||'Ação';button.setAttribute('aria-label',label);button.title=label;button.classList.add('icon-button');const action=button.dataset.action||'';button.innerHTML=renderUiIcon(button.type==='submit'?'save':action.includes('delete-confirm')?'trash':action.includes('copy')?'copy':action.includes('reload')?'reset':action.includes('export')?'book-open':'remove-state');}
   };
 
   const rebuildIndex = () => {

@@ -6,6 +6,14 @@ import {getFile} from './files.ts';
 import {coursePackage} from './courses.ts';
 
 const sections={
+ stories:'select * from um.repertoire_stories where profile_id=$1',
+ storySources:'select * from um.repertoire_story_sources where profile_id=$1',
+ referenceRelations:'select * from um.repertoire_reference_relations where profile_id=$1',
+ storyLinks:'select * from um.repertoire_story_links where profile_id=$1',
+ storyHistory:"select story_id::text||':'||revision::text as id,* from um.repertoire_story_history where profile_id=$1",
+ referenceDetails:'select reference_id as id,* from um.repertoire_reference_details where profile_id=$1',
+ privateImports:'select * from um.repertoire_imports where profile_id=$1',
+
  memoryPlans:'select preparation_id as id,* from um.memory_plans where profile_id=$1',
  memoryPlanHistory:"select preparation_id::text||':'||revision as id,* from um.memory_plan_history where profile_id=$1",
  memoryPlanRecords:"select preparation_id::text||':'||kind||':'||id::text as id,id as record_id,preparation_id,profile_id,kind,revision,plan_revision,body,context,created_at,updated_at from um.memory_plan_records where profile_id=$1",

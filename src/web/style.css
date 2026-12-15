@@ -71,3 +71,7 @@ button[data-action=submit]{background:var(--action-primary);color:var(--text-on-
 .natural-reading details.natural-secondary-actions{display:block}
 .natural-reading details.natural-secondary-actions>button{margin:8px 8px 0 0}
 @media(min-width:900px){.natural-reading .natural-saved-list{grid-template-columns:repeat(2,minmax(0,1fr))}.natural-reading .guided-themes{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Native narrative editing keeps the text visible as it grows. */
+.story-view .section-title{flex-wrap:wrap;gap:.5rem}.story-view .section-title h1{min-width:0;overflow-wrap:anywhere}.story-view .toolbar{flex-wrap:wrap}.story-view .story-card>div{min-width:0;overflow-wrap:anywhere}
+.story-view{max-width:56rem;margin-inline:auto}.story-view textarea{width:100%;resize:vertical;line-height:1.6;white-space:pre-wrap}.story-card{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border,#8884)}.story-card h2{font-size:1.05rem;margin:0}.story-context{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.story-link{display:inline-flex;align-items:center;gap:.3rem;flex-wrap:wrap}.story-view .icon-button{min-width:44px;min-height:44px}.story-view .memory-answer{white-space:pre-wrap;overflow-wrap:anywhere}.natural-reading textarea{field-sizing:content;min-height:6rem;max-height:none;overflow-y:hidden}.natural-reading .icon-button{min-width:44px;min-height:44px}

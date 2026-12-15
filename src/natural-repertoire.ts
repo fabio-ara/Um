@@ -24,10 +24,10 @@ export const naturalSchemas={
  natural_earlier_get:z.strictObject({profileId:id,itemId:id}),
  natural_theme_answer_save:z.strictObject({profileId:id,itemId:id,operationId:id,expectedEpoch:rev,itemRevision:rev,value:z.unknown(),privateOnly:z.boolean(),privacyOnly:z.boolean().default(false),deleted:z.boolean().default(false)}),
  natural_presentation_save:z.strictObject({profileId:id,operationId:id,expectedEpoch:rev,sourceItemId:id,sourceRevision:rev,targetReferenceId:id.nullable(),targetLabelRevision:rev.nullable(),expectedRevision:rev,decision:z.enum(['together','separate'])}),
- natural_inventory_save:z.strictObject({profileId:id,operationId:id,expectedEpoch:rev,...bank,collectionId:z.string().max(100),rows:z.array(z.strictObject({id,label:z.string().max(20000),expectedRevision:rev,details:details.optional(),privateFields:z.array(z.string().max(200)).max(200).optional()})).max(100)}),
+ natural_inventory_save:z.strictObject({profileId:id,operationId:id,expectedEpoch:rev,...bank,collectionId:z.string().max(100),rows:z.array(z.strictObject({id,variant:z.string().max(100).optional(),label:z.string().max(20000),expectedRevision:rev,details:details.optional(),privateFields:z.array(z.string().max(200)).max(200).optional()})).max(100)}),
  natural_details_save:z.strictObject({...scope,operationId:id,expectedEpoch:rev,expectedRevision:rev,...bank,collectionId:z.string().max(100),details,privateFields:z.array(z.string().max(200)).max(200),legacyPrivacy:z.array(z.strictObject({itemId:id,itemRevision:rev,privateOnly:z.boolean()})).max(200).default([])}),
  natural_legacy_save:z.strictObject({...scope,operationId:id,itemId:id,expectedEpoch:rev,expectedRevision:rev,itemRevision:rev,value:z.union([z.string().max(20000),z.array(z.string().max(20000)).max(200),z.strictObject({choices:z.array(z.string()).max(200),custom:z.string().max(2000)})]),privateOnly:z.boolean()}),
- natural_entry_save:z.strictObject({...scope,sourceOnly:z.boolean().default(false),operationId:id,expectedEpoch:rev,expectedRevision:rev,...bank,collectionId:z.string().max(100),label:z.string().min(1).max(20000),details,newMemory:z.string().max(20000).optional(),fragmentEdits:z.array(z.strictObject({itemId:id,itemRevision:rev,value:z.union([z.string().max(20000),z.array(z.string().max(20000)).max(200),z.array(row).max(200),row,z.strictObject({choices:z.array(z.string()).max(200),custom:z.string().max(2000)})])})).max(200).default([])}),
+ natural_entry_save:z.strictObject({...scope,sourceOnly:z.boolean().default(false),operationId:id,expectedEpoch:rev,expectedRevision:rev,...bank,collectionId:z.string().max(100),label:z.string().max(20000),details,detailsMode:z.enum(['replace','patch']).default('replace'),newMemory:z.string().max(20000).optional(),fragmentEdits:z.array(z.strictObject({itemId:id,itemRevision:rev,value:z.union([z.string().max(20000),z.array(z.string().max(20000)).max(200),z.array(row).max(200),row,z.strictObject({choices:z.array(z.string()).max(200),custom:z.string().max(2000)})])})).max(200).default([])}),
  natural_entry_privacy:z.strictObject({...scope,operationId:id,expectedEpoch:rev,expectedRevision:rev,items:z.array(z.strictObject({itemId:id,itemRevision:rev,privateOnly:z.boolean()})).max(500)}),
  natural_entry_delete:z.strictObject({...scope,operationId:id,expectedEpoch:rev,expectedRevision:rev}),
 };
@@ -60,7 +60,7 @@ async function writeItem(db:Transaction,identity:Identity,r:any,p:Piece,old:any)
 }
 async function writeDetails(db:Transaction,identity:Identity,r:any,a:any,all:any[]){
  let changed=false;
-    let normalized:NaturalDetails;try{normalized=normalizeNaturalDetails(a.collectionId,a.details);}catch(e){ensure(false,'INVALID_ARGUMENT',(e as Error).message);}const pieces:Piece[]=[];
+    let normalized:NaturalDetails;try{normalized=normalizeNaturalDetails(a.collectionId,a.detailsMode==='patch'?{...a.details,fields:{...stateFrom(all).fields,...a.details.fields}}:a.details);}catch(e){ensure(false,'INVALID_ARGUMENT',(e as Error).message);}const pieces:Piece[]=[];
     for(const [key,value]of Object.entries(normalized.fields)){
      const field=naturalFields(a.collectionId).find(f=>f.id===key)!;
      if(['relation_list','row_list'].includes(field.type))for(const [position,valueRow] of (value as any[]).entries()){
@@ -171,7 +171,9 @@ export async function naturalTask(identity:Identity,task:keyof typeof naturalSch
      ensure(!r||!r.deleted_at,'GONE','Esta referência foi excluída.',409);
      ensure(!r||[naturalBank.bank_id,concreteBank.bank_id,guidedBank.bank_id].includes(r.bank_id)&&presentation(r).collection_id===c.id,'CONFLICT','A referência pertence a outro contexto.',409);
      ensure(Number(r?.reference_revision??0)===expected,'CONFLICT','A referência mudou. Compare sua edição com a versão atual.',409);
+     const chosen=a.rows.find((v:any)=>v.id===row.id).variant;if(chosen!==undefined)ensure(!chosen||Object.hasOwn(c.variants??{},chosen),'INVALID_ARGUMENT','Tipo não pertence a esta coleção.');
      if(!r){const created=await db.query('insert into um.guided_references(id,profile_id,theme_id,bank_id,bank_version,collection_id,reference_revision,created_at) values($1,$2,$3,$4,1,$5,0,clock_timestamp()) on conflict(id) do nothing returning *',[row.id,a.profileId,c.theme_id,naturalBank.bank_id,c.id]);ensure(created.rowCount,'CONFLICT','Identificador indisponível.',409);r=created.rows[0];}
+     if(chosen!==undefined&&r.variant!==chosen){await db.query('update um.guided_references set variant=$2 where id=$1',[r.id,chosen||null]);r.variant=chosen;}
      const all=await items(db,r.id),old=all.find(i=>labelOf(i)),input=a.rows.find((v:any)=>v.id===row.id);
      ensure(input.details!==undefined||input.privateFields===undefined||input.privateFields.every((key:string)=>key===labelKey),'INVALID_ARGUMENT','Envie os campos ao alterar a privacidade deles.');
      const labelPrivate=input.privateFields===undefined?old?.private_only??false:input.privateFields.includes(labelKey);
@@ -206,7 +208,7 @@ export async function naturalTask(identity:Identity,task:keyof typeof naturalSch
      }
     }else{
      ensure(presentation(r).collection_id===a.collectionId,'CONFLICT','O item pertence a outro tema.',409);
-     ensure(a.label.trim(),'INVALID_ARGUMENT','Informe um nome.');
+     ensure(a.label.trim()||Object.values(a.details.fields).some((v:any)=>typeof v==='string'?v.trim():Array.isArray(v)&&v.length),'INVALID_ARGUMENT','Escreva um nome ou uma frase.');
      const label=all.find(i=>active(i)&&labelOf(i));ensure(label,'CONFLICT','A identificação mudou.',409);
      if(await writeItem(db,identity,r,{key:labelKey,value:a.label,privateOnly:label.private_only},label)){
       changed=true;changedRefs.add(r.id);for(const item of all.filter(i=>i.id!==label.id))await db.query('select um.withdraw_memory_derivatives($1)',[item.id]);

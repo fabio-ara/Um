@@ -10,6 +10,8 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Guia](docs/repertorio-natural.md) · [Antes/depois, provas e limites](docs/repertorio-coerente-0.9.5.md) · [APK 0.9.5](https://github.com/fabio-ara/Um/releases/tag/v0.9.5). **O aceite obrigatório de compreensão com uma pessoa permanece pendente.**
 
+**Candidata local, ainda não publicada:** escrita livre de lembranças, referências durante a escrita, original e procedência por trecho, importação privada do titular e seleção de versões para cursos. [Como usar](docs/repertorio-historias-v2.md) · [Provas e limites](docs/repertorio-historias-v2-provas.md). A incorporação de dados pessoais depende de sessão legítima e servidor compatível; a implementação não autoriza implantação.
+
 ## Como o Um procura ensinar
 
 O percurso é organizado pelas relações que precisam ser compreendidas. Um exemplo apresenta uma situação; a explicação mostra o que acontece e por quê; a terminologia técnica nomeia o que foi construído; uma formulação mais geral permite reconhecer o conceito em outro contexto. Essa sequência orienta a autoria, sem impor o mesmo molde a todas as telas.

@@ -1,0 +1,35 @@
+import {test,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID as uuid} from 'node:crypto';
+import {localContext} from './local-context.ts';
+import {execute} from '../src/service.ts';
+import {connectLocalMcp} from '../scripts/local-mcp-client.ts';
+const ctx=await localContext();after(ctx.close);
+test('MCP HTTP/OAuth recebe só a versão conferida; mudança do original retira a autorização',async()=>{
+ const owner=await ctx.accountSession(),call=(n:any,a:any)=>execute(n,a,owner.identity,'app') as Promise<any>;
+ const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Titular de ensaio'}})).result.profileId;
+ const preparationId=(await call('preparation_request',{operationId:uuid(),profileId,title:'Filtro e condição',objective:{purpose:'personal_integration',goal:'Distinguir selecionar linhas de ordenar.'}})).result.preparationId;
+ const epoch=async()=>Number((await call('memory_epoch_get',{profileId})).epoch),storyId=uuid();
+ await call('story_save',{profileId,operationId:uuid(),expectedEpoch:await epoch(),storyId,expectedRevision:0,body:'SEGREDO SINTÉTICO. Na oficina, separo peças pela medida.',links:[]});
+ const itemId=uuid(),chosen='Na oficina, separo peças pela medida.';
+ await call('story_excerpt_save',{profileId,operationId:uuid(),expectedEpoch:await epoch(),storyId,storyRevision:1,preparationId,itemId,expectedRevision:0,text:chosen});
+ const selection={preparationId,expectedRevision:1,authorAllowed:true,items:[{itemId,revision:1}]},preview=await call('preparation_preview',selection);assert.equal(preview.items[0].value,chosen);assert.ok(!JSON.stringify(preview).includes('SEGREDO'));
+ await assert.rejects(call('preparation_authorize',{...selection,operationId:uuid(),recipient:'chatgpt',understandsDisclosure:true}),{code:'PREVIEW_REQUIRED'});
+ await call('preparation_authorize',{...selection,previewHash:preview.previewHash,operationId:uuid(),recipient:'chatgpt',understandsDisclosure:true});
+ const mcp=await connectLocalMcp(owner.session),context=await mcp.call('preparation_context',{preparationId});assert.deepEqual(context.items,preview.items);
+ assert.ok(!JSON.stringify(context).includes(storyId));assert.ok(!JSON.stringify(context).includes('SEGREDO'));assert.ok(!mcp.proof.tools.some((t:any)=>t.name==='story_get'));
+ await call('story_save',{profileId,operationId:uuid(),expectedEpoch:await epoch(),storyId,expectedRevision:1,body:'Original corrigido pelo titular.',links:[]});
+ assert.deepEqual((await mcp.call('preparation_context',{preparationId})).items,[]);
+ const after=await call('preparation_preview',{...selection,expectedRevision:2});assert.equal(after.items.length,0);
+ await assert.rejects(call('preparation_authorize',{...selection,expectedRevision:2,previewHash:preview.previewHash,operationId:uuid(),recipient:'chatgpt',understandsDisclosure:true}),{code:'PREVIEW_CHANGED'});
+});
+test('prévia elimina dependência fora da finalidade e toda a cadeia transitiva',async()=>{
+ const owner=await ctx.account(),call=(n:any,a:any)=>execute(n,a,owner,'app') as Promise<any>;
+ const profileId=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Cadeia sintética'}})).result.profileId;
+ const create=async()=>(await call('preparation_request',{operationId:uuid(),profileId,title:'Ensaio',objective:{purpose:'personal_integration',goal:'Conferir dependências autorizadas.'}})).result.preparationId;
+ const preparationId=await create(),other=await create(),ids=[uuid(),uuid(),uuid()];
+ for(let i=2;i>=0;i--)await ctx.admin.query("insert into um.memory_items(id,profile_id,question_key,kind,semantic_state,value,provenance,private_only) values($1,$2,$3,'repertoire','answered',$4,$5,false)",[ids[i],profileId,'test-dependency-'+i,JSON.stringify('Trecho sintético '+i),JSON.stringify(i===2?{purpose:'explanation_preferences',preparationId:other}:{contextDependencies:[{itemId:ids[i+1],revision:1}]})]);
+ const input={preparationId,expectedRevision:1,authorAllowed:true,items:ids.map(itemId=>({itemId,revision:1}))};assert.deepEqual((await call('preparation_preview',input)).items,[]);
+ await ctx.admin.query("update um.memory_items set provenance='{}' where id=$1",[ids[2]]);assert.equal((await call('preparation_preview',input)).items.length,3);
+ assert.deepEqual((await call('preparation_preview',{...input,items:input.items.slice(0,2)})).items,[]);
+});

@@ -46,8 +46,8 @@ export function normalizeNaturalDetails(collectionId:string,details:NaturalDetai
  }
  return {selected:[],fields,common:{}};
 }
-export function normalizeNaturalInventory(rows:{id:string;label:string}[]){
+export function normalizeNaturalInventory(rows:{id:string;label:string;details?:NaturalDetails}[]){
  if(rows.length>100||new Set(rows.map(r=>r.id.toLowerCase())).size!==rows.length)throw Error('Lista inválida ou identidades repetidas.');
  for(const r of rows)if(!uuid.test(r.id)||typeof r.label!=='string'||r.label.length>20000)throw Error('Identificação inválida. Use até 20.000 caracteres por referência.');
- return rows.filter(r=>r.label.trim()).map(r=>({...r,label:r.label}));
+ return rows.filter(r=>r.label.trim()||Object.values(r.details?.fields??{}).some(v=>typeof v==='string'?v.trim():v.length)).map(r=>({...r,label:r.label}));
 }

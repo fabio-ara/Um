@@ -64,7 +64,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  history.replaceState({umGuided:tag,route},'');
  const valueFor=(qid:string)=>workspace.drafts[draftKey(qid)]?.value??current(qid)?.value??(guidedQuestion(qid)?.type==='multi'?[]:'');
  const updateDraft=(qid:string,value:unknown)=>{const key=draftKey(qid),old=workspace.drafts[key],q=presentedQuestion(qid,route.themeId??null,allAnswers(),route.referenceId!);workspace.drafts[key]={itemId:old?.itemId??current(qid)?.id??crypto.randomUUID(),value,baseRevision:old?.baseRevision??current(qid)?.revision??0,variantId:old?.variantId??q.variantId,updatedAt:new Date().toISOString()};void saveWorkspace().then(()=>status('Rascunho guardado neste aparelho.')).catch(draftError);};
- const button=(label:string,action:string,extra='')=>`<button type="button" data-action="${action}" ${extra}>${esc(label)}</button>`;
+ const button=(label:string,action:string,extra='')=>action==='rg-theme'?`<button type="button" data-action="${action}" ${extra}>${esc(label)}</button>`:`<button type="button" class="icon-button" ${extra.includes('aria-label=')?'':`aria-label="${esc(label)}"`} data-action="${action}" ${extra}>${renderUiIcon(action.includes('delete')?'trash':action.includes('save')?'ready-state':action.includes('back')?'arrow-left':'more')}</button>`;
  function questionHtml(){
   const qid=route.plan![route.step??0],q=presentedQuestion(qid,route.themeId??null,allAnswers(),route.referenceId!),value=valueFor(qid),old=current(qid),disabled=isPending(qid)||busy?'disabled':'';
   let fields='';

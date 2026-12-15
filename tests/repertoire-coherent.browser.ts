@@ -19,11 +19,11 @@ test('redundant introduction stays in history; editing its covering value restor
   await expect(page.getByLabel('Ingredientes e componentes',{exact:true})).toHaveValue('Abóbora\nErvilhas');
   await expect(page.getByLabel('Culinária ou modo de cozinhar (opcional)',{exact:true})).toHaveAttribute('placeholder','Ex.: Italiana');
   await mkdir('.local/coherent-proof',{recursive:true});await writeFile('.local/coherent-proof/food-390.png',await page.screenshot({fullPage:true}));
-  await page.getByRole('button',{name:'Voltar ao relato',exact:true}).click();await more(page,'Histórico');
+  await more(page,'Histórico');
   await expect(page.getByText(source.value,{exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Voltar ao relato',exact:true}).click();await edit(page);
+  await page.getByRole('button',{name:'Voltar à edição',exact:true}).click();await edit(page);
   await page.getByLabel('Ingredientes e componentes',{exact:true}).fill('Ervilhas');await save(page);
-  await expect(page.getByText(source.value,{exact:true})).toBeVisible();
+  await expect(page.getByLabel('O que você contou',{exact:true})).toHaveValue(source.value);
  }finally{await f.ctx.close();}
 });
 
@@ -41,8 +41,8 @@ for(const [collectionId,fieldId]of themeCases)test('theme '+collectionId+': save
    await expect(page.getByLabel('Seu relato',{exact:true})).toHaveCount(0);await expect(page.getByText('Como registrei este item',{exact:true})).toHaveCount(0);
    await expect(page.locator('.natural-reading details')).toHaveCount(0);
    await page.getByLabel(label,{exact:true}).fill('Resposta fictícia revisada.');await save(page);await list(page);
-   await page.getByRole('button',{name,exact:true}).click();await expect(page.getByText('Resposta fictícia revisada.',{exact:true})).toBeVisible();await edit(page);
+   await page.getByRole('button',{name,exact:true}).click();await expect(page.getByLabel(label,{exact:true})).toHaveValue('Resposta fictícia revisada.');await edit(page);
    await mkdir('.local/coherent-proof',{recursive:true});await writeFile('.local/coherent-proof/'+c.theme_id+'-390.png',await page.screenshot({fullPage:true}));
-   await page.getByRole('button',{name:'Voltar ao relato',exact:true}).click();await list(page);await page.getByRole('button',{name:'Voltar aos temas',exact:true}).click();
+   await list(page);await page.getByRole('button',{name:'Voltar aos temas',exact:true}).click();
  }finally{await f.ctx.close();}
 });

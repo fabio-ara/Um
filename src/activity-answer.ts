@@ -17,7 +17,9 @@ export function responseSelection(q:CourseActivity,answer:ActivityAnswer){return
 /** One reducer preserves answer and support semantics offline and on replay. */
 export function applyActivityAnswer(data:any,pkg:CoursePackage,q:CourseActivity,event:ActivityAnswer&{screenId:string;support?:string}){
  const key=`${event.screenId}:${pkg.screenHashes[event.screenId]}:${q.id}`,graded=gradeActivity(q,event);
- const helpExposed=pkg.screens.flatMap(s=>s.retrievalVariants??[]).some(v=>v.knowledgeId===q.knowledgeId&&data.retrievalDecisions?.[v.id]?.action==='help');
+ const decision=data.retrievalDecisions?.[q.id];
+ const helpExposed=decision?.action==='help'&&decision.screenId===event.screenId&&(decision.revision===undefined||decision.revision===pkg.revision)&&(decision.screenHash===undefined||decision.screenHash===pkg.screenHashes[event.screenId]);
+ if(helpExposed){decision.revision??=pkg.revision;decision.screenHash??=pkg.screenHashes[event.screenId];}
  const support=data.responses?.[key]||helpExposed?'feedback_exposed':q.kind==='application'?'explanation_available':event.support??'independent';
  data.responses??={};data.review??={};data.responses[key]={...responseSelection(q,event),correct:graded.correct,support};
  const pending=data.review[q.knowledgeId];

@@ -25,6 +25,7 @@ def rowsets(db,normalize=False):
     for schema,table in tables:
         if normalize and table=='schema_migrations':continue
         expr="to_jsonb(t)-'memory_planning_required'" if normalize and schema=='um' and table=='preparations' else 'to_jsonb(t)'
+        if normalize and schema=='um' and table=='guided_references':expr="to_jsonb(t)-'variant'"
         where=" where revision<=8" if normalize and schema=='um' and table=='course_prompt_templates' else ""
         result[schema+'.'+table]=json.loads(sql(db,f"select json_build_object('rows',count(*),'sha256',encode(sha256(convert_to(coalesce(string_agg(({expr})::text,E'\\n' order by ({expr})::text),''),'UTF8')),'hex')) from \"{schema}\".\"{table}\" t{where if normalize else ''}"))
     return result
@@ -83,7 +84,7 @@ before=rowsets(baseline,True);other_before=metadata(baseline)
 pending=[p for p in paths if p.name>='20261209231616']
 # Execute the exact migration bytes and roll back the entire schema transaction.
 # This database contains only records created above; never point at the host.
-sql(baseline,'begin;\n'+'\n'.join(p.read_text(encoding='utf8') for p in pending)+'\nrollback;')
+sql(baseline,'begin;\n'+'\nset constraints all immediate;\nset constraints all deferred;\n'.join(p.read_text(encoding='utf8') for p in pending)+'\nrollback;')
 assert rowsets(baseline,True)==before,'Dry-run rollback differs'
 applied=[]
 for p in paths:
@@ -91,6 +92,7 @@ for p in paths:
     sql(baseline,'begin;\n'+p.read_text(encoding='utf8')+'\ncommit;')
     applied.append({'name':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
 after=rowsets(baseline,True)
+(proof/'preservation-comparison.json').write_text(json.dumps({'before':before,'after':after},indent=2)+'\n',encoding='utf8')
 assert {k:after[k] for k in before}==before,'Legacy rows changed'
 assert metadata(baseline)==other_before,'Other schemas changed'
 assert sql(baseline,"select um.guided_memory_eligible('cbbbbbbb-0000-4000-8000-000000000006')")==eligible_before=='t'

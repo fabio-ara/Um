@@ -13,8 +13,8 @@ type Options={profileId:string;api:StudyApi;store:OfflineStore;onExit:()=>void;o
 const workspaceKey='concrete-workspace:2';
 const empty=():ConcreteDetails=>({selected:[],fields:{},common:{}});
 const icons:Record<string,string>={cozinha:'recipe',musica:'audio',livros:'book-open',filmes:'film',jogos:'game',ideias:'idea',atividades:'clipboard-list',lugares:'landmark',pessoas:'account',estudos:'book-text'};
-const button=(text:string,action:string,extra='')=>`<button type="button" data-concrete="${action}" ${extra}>${esc(text)}</button>`;
-const continueButton=()=>`<button type="button" data-concrete="continue">${renderUiIcon('arrow-right')}<span>Continuar</span></button>`;
+const button=(text:string,action:string,extra='')=>['theme','add-type'].includes(action)?`<button type="button" data-concrete="${action}" ${extra}>${esc(text)}</button>`:`<button type="button" class="icon-button" aria-label="${esc(text)}" data-concrete="${action}" ${extra}>${renderUiIcon(action.includes('delete')?'trash':action.includes('save')?'ready-state':action==='back'?'arrow-left':'more')}</button>`;
+const continueButton=()=>`<button type="button" class="icon-button" aria-label="Continuar" data-concrete="continue">${renderUiIcon('arrow-right')}</button>`;
 const equal=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 
 export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>void>{

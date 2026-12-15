@@ -25,7 +25,7 @@ export function applyRetrieval(data:any,pkg:CoursePackage,event:any){
   ensure(variant,'RETRIEVAL_UNAVAILABLE','Esta retomada não está disponível neste ponto.',409);
   const graded=event.action==='answer'?gradeActivity(variant,event):null;
   state=recordRetrievalAttempt(state,variant.knowledgeId,variant.id);
-  data.retrievalDecisions={...data.retrievalDecisions,[variant.id]:{action:event.action,screenId:event.screenId,logicalDistance:state.traversed.length,...(graded?{...responseSelection(variant,event),correct:graded.correct}:{})}};
+  data.retrievalDecisions={...data.retrievalDecisions,[variant.id]:{action:event.action,screenId:event.screenId,logicalDistance:state.traversed.length,revision:pkg.revision,screenHash:pkg.screenHashes[event.screenId],...(graded?{...responseSelection(variant,event),correct:graded.correct}:{})}};
  }
  data.retrieval=state;
 }

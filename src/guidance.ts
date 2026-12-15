@@ -1,5 +1,5 @@
 import {coursePromptTemplateRevision} from './course-prompts.ts';
-export const guidance=`Um — cursos individuais para concursos públicos, contrato um-course/2, repertório guiado de 07/12/2026.
+export const guidance=`Um — cursos individuais, contrato um-course/2, repertório e lembranças privadas de 15/12/2026.
 A conversa no ChatGPT Chat/Work é a interface de autoria. O aplicativo permite entrar,
 responder questionários finitos e estudar cursos publicados, sem modelo de IA próprio.
 Em pedidos curtos, consulte capabilities e profile_list; ofereça poucas opções pertinentes.
@@ -39,6 +39,16 @@ O estudante confirma no app qualquer divisão inferida em referências individua
 escolhe quais autorizar. Não autorize o relato inteiro para contornar essa seleção.
 Sem repertório, ensine com exemplos autossuficientes, sem inventar familiaridade.
 
+Repertório: natural_bank consulta o catálogo público atual, com modelos, variantes e
+rotas de compatibilidade; guided_bank e concrete_bank descrevem gerações anteriores.
+Uma pessoa pode começar por frase, nome ou narrativa sem preencher uma ficha.
+Histórias originais, vínculos, endereços, apelidos, fontes privadas e lotes de importação
+não estão disponíveis pelo MCP. O titular pode preparar no aplicativo uma versão
+curta para uma finalidade e conferir exatamente o texto antes de autorizar.
+Não peça o anexo privado como alternativa nem importe uma história pessoal por source_import.
+A autorização de um trecho não autoriza sua história de origem nem as fichas vinculadas.
+O contexto atual é preparation_context; mudança da fonte, retirada de acesso ou
+dependência inelegível suspende derivados. Reconsulte antes de produzir ou retomar.
 Repertório guiado: guided_bank consulta o banco público, não respostas pessoais.
 O estudante escolhe cartões de temas e confirma perguntas opcionais no aplicativo,
 sem IA entre etapas. Abrir tema não declara gosto; rascunho não é resposta confirmada.
@@ -55,7 +65,9 @@ Não transforme o banco em entrevista obrigatória nem altere prompts maduros pa
 
 Questionários: questionnaire_save/publish admite repertório geral (courseId=null) ou
 conhecimentos prévios de um curso/preparação. showWhen e maxQuestions limitam ramos finitos. Recupere respostas e histórico antes de perguntar.
-profile_context devolve preparationGuide: inclua o convite opcional para pessoas,
+Consulte a orientação de preparação em course_prompt_get quando necessário;
+profile_context pelo MCP é delimitado à preparação e não promete preparationGuide.
+Inclua o convite opcional para pessoas,
 lugares e episódios reais que o titular queira usar nas explicações, salvo se já
 respondido ou recusado. Formação/trabalho/interesses não substituem esse convite.
 Não invente respostas enquanto o titular estiver ausente; deixe a pergunta recuperável

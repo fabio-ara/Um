@@ -1,3 +1,4 @@
+import {concisePreview} from './repertoire-text.ts';
 import type {Transaction} from './db.ts';
 import {isIdentity,isStory,type ReadingReference,type ReadingItem,type ReadingLink} from './repertoire-presentation.ts';
 import {naturalBank,naturalRoute,naturalCollections,naturalFields} from './natural-bank.ts';
@@ -7,7 +8,7 @@ import {applyContentCoverage} from './repertoire-coverage.ts';
 export function readingReference(r:any):ReadingReference{
  const theme=naturalBank.themes.find(t=>t.id===r.theme_id);
  const route=r.bank_id===guidedBank.bank_id?{collectionId:theme?theme.id+'.'+theme.primary_recipe_id:'common.livre',variant:null}:naturalRoute(r.collection_id,r.theme_id);
- return {...r,origin_collection_id:r.collection_id,...route,collection_id:route.collectionId};
+ return {...r,origin_collection_id:r.collection_id,...route,variant:r.variant??route.variant,collection_id:route.collectionId};
 }
 export async function readRepertoire(db:Transaction,profileId:string){
  const references=(await db.query('select * from um.guided_references where profile_id=$1 and deleted_at is null order by created_at,id',[profileId])).rows;
@@ -47,5 +48,5 @@ export async function readRepertoire(db:Transaction,profileId:string){
 }
 export function readingPreview(fragments:ReadingItem[]){
  const plain=fragments.find(i=>isOrdinaryFragment(i)&&typeof i.value==='string');
- return plain?plain.value.replace(/\s+/gu,' ').slice(0,140):fragments.length?'Relato salvo':'';
+ return plain?concisePreview(plain.value):fragments.length?'Relato salvo':'';
 }
