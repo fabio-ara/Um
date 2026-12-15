@@ -6,12 +6,13 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**Um 0.10.0 publicado na web, no backend/MCP e no Android em 15/12/2026.** Guarde uma frase ou uma história inteira, ligue referências durante a escrita e retorne ao trecho exato. Original, procedência, alterações e rascunhos offline são preservados. O importador privado exige sessão legítima do titular, prévia e confirmação no aplicativo.
+**15 de dezembro de 2026 — Um 0.10.1 publicado na web, no backend/MCP e no Android.** Entrada direta, abas Estudar e Meu repertório, escrita livre junto da coleção e comandos com nomes visíveis. Autorização de exemplos continua específica e revogável.
 
-[Manual](docs/repertorio-historias-v2.md) · [Provas e limites](docs/repertorio-historias-v2-provas.md) · [APK 0.10.0](https://github.com/fabio-ara/Um/releases/tag/v0.10.0). **O aceite de compreensão com uma pessoa permanece pendente.**
+Fonte distribuída `8daa091dc2dd23775fc3820a5ad407c260faeeb7`, backend v31, APK código 29, assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/49633464101) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49634583714) aprovados. Sem migrations, reset ou importação pessoal nesta atualização.
 
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.10.1](https://github.com/fabio-ara/Um/releases/tag/v0.10.1) · [Mudanças e provas](docs/simplificacao-0.10.1.md) · [Continuidade para a próxima revisão](docs/continuidade-0.10.1.md).
 
-**Candidata local 0.10.1:** entrada direta, abas Estudar e Meu repertório, escrita e coleção na mesma área, comandos com nomes visíveis e escolha revogável de exemplos. [Mudanças, provas e disponibilidade](docs/simplificacao-0.10.1.md). A distribuição acima continua na 0.10.0.
+281 testes de domínio/integração e 59 cenários selecionados de navegador aprovados. Conferência adicional na web publicada, MCP HTTP/OAuth hospedado e Android 16 em emulador, exclusivamente com dados fictícios. **Sem aceite humano**, aparelho físico ou auditoria integral de leitor de tela. Nenhum curso real foi publicado.
 
 ## Como o Um procura ensinar
 
@@ -35,7 +36,7 @@ Veja [perfis e questionários](docs/perfis-questionarios.md).
 
 ## Como estudar
 
-Na candidata 0.10.1, entre na conta ou use o código recebido; escolha um perfil somente quando houver mais de um. **Estudar** apresenta cursos, preparações e questionários diretamente. Abrir o cartão de uma edição pronta mostra seu índice. Um assunto retoma a posição registrada e abre em uma aba; assuntos e fontes podem permanecer abertos para consulta.
+Entre na conta ou use o código recebido; escolha um perfil somente quando houver mais de um. **Estudar** apresenta cursos, preparações e questionários diretamente. Abrir o cartão de uma edição pronta mostra seu índice. Um assunto retoma a posição registrada e abre em uma aba; assuntos e fontes podem permanecer abertos para consulta.
 
 Três registros ajudam a organizar o estudo e têm significados diferentes:
 
@@ -57,9 +58,7 @@ O [guia de preparação](docs/preparar-cursos.md) acompanha a produção, a revi
 
 ## O que está disponível
 
-A web publica a versão **0.10.0**, com edições de progresso próprio, preparação retomável e consentida, repertório opcional, recuperação sem rede, estudo conjunto por blocos e atividades discursivas configuráveis. A área ativa da entrada é **Concursos**. As outras áreas visíveis ainda não oferecem novos percursos por essa entrada; sua presença não anuncia métodos já implementados. Estudos antigos preservados têm um caminho próprio na Conta.
-
-O APK público 0.9.3 foi instalado por atualização, com a assinatura existente, no emulador Android 15. A consolidação inclui recuperação offline, questionários retomáveis, exportação das discursivas e posições de estudo conjunto calibradas com o banco. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
+A web e o APK público oferecem a versão **0.10.1**. **Estudar** reúne cursos, projetos, preparações e questionários. **Meu repertório** permite escrever imediatamente, localizar entradas antigas e manter pessoas, personagens e lugares na mesma coleção. O APK assinado foi conferido em atualização no emulador Android 16. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
 
 O [estado atual](docs/estado-atual.md) identifica a versão web publicada, o backend, o APK público, as condições de uso e os limites. A documentação não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
 

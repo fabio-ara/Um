@@ -1,6 +1,6 @@
 # Repertório: histórias, referências e autorização
 
-Guia do repertório atualizado para a candidata 0.10.1. A [simplificação e suas provas](simplificacao-0.10.1.md) distinguem a implementação local da 0.10.0 publicada. Este documento não contém um relato pessoal nem certifica aceite humano.
+Guia do repertório atualizado para a versão publicada 0.10.1. Veja a [simplificação e suas provas](simplificacao-0.10.1.md). Este documento não contém um relato pessoal nem certifica aceite humano.
 
 ## Escrever e reencontrar
 

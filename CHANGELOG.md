@@ -1,6 +1,6 @@
 # Histórico de mudanças
 
-## 0.10.1 — candidata local, 15 de dezembro de 2026
+## 0.10.1 — publicada em 15 de dezembro de 2026
 
 Entrada direta, abas Estudar e Meu repertório e ações com nomes visíveis. Escrita livre junto da coleção, busca autorizada com paginação consistente, catálogos acessíveis vazios, vínculos contextuais e retomada explícita. Preparação com escolha/adaptação de trecho, prévia exata e revogação. Preservação de legado, histórico, conflitos e offline. [Provas e disponibilidade](docs/simplificacao-0.10.1.md).
 

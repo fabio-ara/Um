@@ -1,8 +1,14 @@
 # Status da entrega do Um
 
-**15/12/2026 — candidata 0.10.1: simplificação da entrada, estudo e repertório.** Implementação e provas locais em [simplificação 0.10.1](docs/simplificacao-0.10.1.md). Esta correção não foi publicada; web, backend/MCP e APK públicos continuam na 0.10.0 descrita abaixo. Nenhum dado pessoal foi aberto ou importado nesta execução.
+**15 de dezembro de 2026 — Um 0.10.1 publicado na web, no backend/MCP e no Android.** Entrada direta, abas Estudar e Meu repertório, escrita livre junto da coleção e comandos com nomes visíveis. Autorização de exemplos continua específica e revogável.
 
-## Última versão publicada
+Fonte distribuída `8daa091dc2dd23775fc3820a5ad407c260faeeb7`, backend v31, APK código 29, assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/49633464101) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49634583714) aprovados. Sem migrations, reset ou importação pessoal nesta atualização.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.10.1](https://github.com/fabio-ara/Um/releases/tag/v0.10.1) · [Mudanças e provas](docs/simplificacao-0.10.1.md) · [Continuidade para a próxima revisão](docs/continuidade-0.10.1.md).
+
+281 testes de domínio/integração e 59 cenários selecionados de navegador aprovados. Conferência adicional na web publicada, MCP HTTP/OAuth hospedado e Android 16 em emulador, exclusivamente com dados fictícios. **Sem aceite humano**, aparelho físico ou auditoria integral de leitor de tela. Nenhum curso real foi publicado.
+
+## Histórico — repertório de histórias 0.10.0
 
 **15 de dezembro de 2026 — Um 0.10.0 publicado na web, no backend/MCP e no Android.** Escrita livre de lembranças, referências durante a escrita, preservação do original e da procedência, fila offline, conflitos e importação privada com prévia e confirmação. Conta → Meu repertório abre diretamente os temas, com retomada explícita.
 

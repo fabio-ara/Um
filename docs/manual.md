@@ -1,6 +1,6 @@
 # Manual do Um
 
-Este guia descreve a candidata **Um 0.10.1**. A versão corrigida ainda é local; veja [simplificação e provas](simplificacao-0.10.1.md). Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve a versão publicada **Um 0.10.1**; veja [simplificação e provas](simplificacao-0.10.1.md). Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 A entrada mostra **E-mail**, **Senha** e **Entrar**, com **Criar conta** e **Usar código** logo abaixo. Depois de entrar, **Estudar** reúne os cursos, projetos, preparações e questionários pelo nome. **Meu repertório** abre um campo para escrever e a coleção na mesma área. **Conta** fica em segundo plano. O [guia do repertório](repertorio-historias-v2.md) explica referências, rascunhos, opções e autorizações.
 

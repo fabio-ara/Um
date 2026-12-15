@@ -1,6 +1,6 @@
-# Simplificação do Um — candidata 0.10.1
+# Simplificação do Um — 0.10.1 publicada
 
-Correção sobre `ceb7170bd156ef4eddfa0fb5d146d603de9eb9af`, de 15/12/2026. Implementação local na web e no Android; a distribuição pública continua na 0.10.0. Nenhum pacote privado ou dado pessoal foi aberto, importado ou enviado nesta execução. Todos os ensaios usam contas e situações sintéticas.
+Correção sobre `ceb7170bd156ef4eddfa0fb5d146d603de9eb9af`, de 15/12/2026. Publicada na web, no backend/MCP e no Android; fonte dos artefatos `8daa091dc2dd23775fc3820a5ad407c260faeeb7`. Nenhum pacote privado ou dado pessoal foi aberto, importado ou enviado nesta execução. Todos os ensaios usam contas e situações sintéticas.
 
 ## Comportamento
 
@@ -44,7 +44,7 @@ Suíte de domínio/integração: **283 testes, 281 aprovados, zero falhas, duas 
 
 Workers DeepSeek 4.1 Flash, via `deepseek/deepseek-flash` do provedor direto, trabalharam sem contexto herdado, somente com código público e casos fictícios. O coordenador integrou as alterações e executou as provas. Revisões independentes identificaram riscos de persistência do trecho e paginação, tratados com rascunho durável, recibo e geração. A revisão de pixels, sem legenda explicativa, apontou a proximidade entre “Detalhar” e “Detalhes”; as ações passaram a “Responder uma pergunta” e “Opções da lembrança”, e Salvar ganhou destaque. Uma captura vazia da entrada foi rejeitada e refeita após esperar a tela. A revisão seguinte motivou destaque em Entrar e a colocação do estado de rascunho antes da coleção, ao lado da escrita. Os alvos foram medidos em pelo menos 44 px; a estimativa visual de tamanho menor não se confirmou. A revisão da recuperação motivou uma lista local por carregamento, comparação independente da ordem das propriedades e distinção de versão local ainda não conferida offline.
 
-Não houve observação por uma pessoa, aparelho Android físico nem auditoria integral com leitor de tela. O aviso preexistente de tamanho do bundle continua. Esta correção não atualizou GitHub Pages, backend/MCP hospedado ou APK público; não publicou curso real e não repetiu incorporação pessoal. O APK debug e a web local são os canais de conferência desta candidata.
+Não houve observação por uma pessoa, aparelho Android físico nem auditoria integral com leitor de tela. O aviso preexistente de tamanho do bundle continua. Esta correção atualizou GitHub Pages, backend/MCP hospedado e APK público. Não publicou curso real e não repetiu incorporação pessoal. A publicação foi autorizada posteriormente pelo titular e conferida com conta e dados fictícios. Identidades, canais, provas hospedadas e ponto de continuidade estão em [continuidade 0.10.1](continuidade-0.10.1.md).
 
 ## Conferência local
 

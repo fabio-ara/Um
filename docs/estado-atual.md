@@ -1,5 +1,15 @@
 # Estado atual
 
+**15 de dezembro de 2026 — Um 0.10.1 publicado na web, no backend/MCP e no Android.** Entrada direta, abas Estudar e Meu repertório, escrita livre junto da coleção e comandos com nomes visíveis. Autorização de exemplos continua específica e revogável.
+
+Fonte distribuída `8daa091dc2dd23775fc3820a5ad407c260faeeb7`, backend v31, APK código 29, assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/49633464101) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49634583714) aprovados. Sem migrations, reset ou importação pessoal nesta atualização.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.10.1](https://github.com/fabio-ara/Um/releases/tag/v0.10.1) · [Mudanças e provas](simplificacao-0.10.1.md) · [Continuidade para a próxima revisão](continuidade-0.10.1.md).
+
+281 testes de domínio/integração e 59 cenários selecionados de navegador aprovados. Conferência adicional na web publicada, MCP HTTP/OAuth hospedado e Android 16 em emulador, exclusivamente com dados fictícios. **Sem aceite humano**, aparelho físico ou auditoria integral de leitor de tela. Nenhum curso real foi publicado.
+
+## Histórico — repertório de histórias 0.10.0
+
 **15 de dezembro de 2026 — Um 0.10.0 publicado na web, no backend/MCP e no Android.** Escrita livre de lembranças, referências durante a escrita, preservação do original e da procedência, fila offline, conflitos e importação privada com prévia e confirmação. Conta → Meu repertório abre diretamente os temas, com retomada explícita.
 
 Fonte distribuída `251c73b354a5567e850063f01cd584c7ba8be9fd`, backend v30, APK código 28. [CI](https://github.com/fabio-ara/Um/actions/runs/49566252363) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49567470735) aprovados. APK público conferido por SHA-256 e instalado no emulador com a assinatura própria existente.

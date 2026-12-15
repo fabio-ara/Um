@@ -1,0 +1,93 @@
+{
+  "version": "0.10.1",
+  "artifactCommit": "8daa091dc2dd23775fc3820a5ad407c260faeeb7",
+  "publishedAt": "2026-12-15T20:05:39.754894+00:00",
+  "ci": "https://github.com/fabio-ara/Um/actions/runs/49633464101",
+  "pages": "https://github.com/fabio-ara/Um/actions/runs/49634583714",
+  "release": "https://github.com/fabio-ara/Um/releases/tag/v0.10.1",
+  "backendFunctionVersion": 31,
+  "apk": {
+    "identity": {
+      "product": "Um",
+      "package": "com.fabioara.um",
+      "head": "8daa091dc2dd23775fc3820a5ad407c260faeeb7",
+      "dirty": false,
+      "kind": "release",
+      "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+    },
+    "apk_sha256": "3ba4f0e01682e57d67b29d044d330175b7d5ce29965b5e8fd2dbc2614d7882cb",
+    "bytes": 4182657,
+    "certificate_sha256": "c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e"
+  },
+  "publicDownloadHashMatches": true,
+  "localProofs": {
+    "domainIntegrationPassed": 281,
+    "failed": 0,
+    "optionalSkipped": 2,
+    "selectedBrowserCasesPassed": 59
+  },
+  "hostedProofs": {
+    "web": {
+      "result": "pass",
+      "identity": {
+        "product": "Um",
+        "head": "8daa091dc2dd23775fc3820a5ad407c260faeeb7",
+        "dirty": false,
+        "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+      },
+      "hostedLogin": true,
+      "firstRepertoireTouch": true,
+      "noContestDiversion": true,
+      "directWrite": true,
+      "serverReadback": true,
+      "resumeValidSession": true,
+      "widths": [
+        360,
+        1440
+      ],
+      "synthetic": true,
+      "humanAcceptance": false
+    },
+    "backendMcp": {
+      "result": "pass",
+      "version": "0.10.1",
+      "environment": "hosted synthetic account only",
+      "collectionPagination": true,
+      "searchAndFilters": true,
+      "replaySingleEffect": true,
+      "exactPreviewEqualsMcp": true,
+      "privateDetailsAbsent": true,
+      "privateTasksAbsentFromMcp": true,
+      "sourceEditWithdrawsDisclosure": true,
+      "unauthenticatedDenied": true,
+      "mcpVersion": "0.10.1",
+      "realCoursePublished": false,
+      "humanAcceptance": false
+    },
+    "android": {
+      "result": "pass",
+      "version": "0.10.1",
+      "versionCode": 29,
+      "signedRelease": true,
+      "normalAccountLogin": true,
+      "nativeWriteAndSave": true,
+      "processRestart": true,
+      "synthetic": true,
+      "physicalDevice": false,
+      "humanAcceptance": false,
+      "freshHierarchyAfterRestart": true,
+      "installedVersionConfirmed": true,
+      "hostedReadbackSingleEntry": true
+    }
+  },
+  "personalDataUsed": false,
+  "schemaMigration": false,
+  "realCoursePublished": false,
+  "humanAcceptance": false,
+  "screenshots": {
+    "android-published.png": "1a1e96f3c29b46d14d133741e7e9a0d861505d6b64751f5178113feace893aa3",
+    "entry-360.png": "dd611932973a5b85ff1cce0f07a72d8573261321bb1923bbe66c558fe9e82a57",
+    "repertoire-1440.png": "92812315c6a6c77a3b04bd0c4661f5fed59f240562878350ece7bcce359686f0",
+    "repertoire-360.png": "26b7c782225af606d0b80bb2d0031304576324714a75c24ce3289b0f55a56ce5"
+  }
+}
