@@ -153,7 +153,9 @@ try{
   await c.wait('!!document.querySelector("[data-action=repertoire]")');
   await c.click('[data-action=repertoire]');
   await c.wait('!!document.querySelector("[data-action=family]")');
-  await c.click('[data-action=family][data-id=interests]');
+  await c.evaluate('document.querySelector("[data-field=type-search]").focus()');
+  typeNative('comida');
+  await c.wait('document.querySelector("[data-field=type-search]").value==="comida"');
   await c.wait('!!document.querySelector("[data-action=type][data-id=comida]")');
   await c.click('[data-action=type][data-id=comida]');
 

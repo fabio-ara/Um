@@ -74,3 +74,13 @@ test('preferências: trecho opcional, confirmação explícita e fila offline se
   await page.setViewportSize({width:320,height:850});await page.locator('[data-style="preferences"]').focus();await page.keyboard.press('Tab');expect(await page.locator('[data-style="mode"]').evaluate(e=>document.activeElement===e)).toBe(true);await page.screenshot({path:'.local/natural-browser/preferences-mobile.png',fullPage:true});
  }finally{await context.setOffline(false);await f.ctx.close();}
 });
+
+
+test('buscar assunto mantém o editor ativo durante digitação rápida e composição',async({page})=>{
+ const f=await fixture(page);try{
+  const search=page.getByLabel('Buscar um assunto',{exact:true});await search.focus();await search.evaluate(el=>{(window as any).__searchInput=el;el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));});
+  await page.keyboard.type('comida',{delay:0});await expect(search).toHaveValue('comida');await expect(search).toBeFocused();
+  expect(await search.evaluate(el=>el===(window as any).__searchInput)).toBe(true);
+  await search.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'comida'})));await expect(page.locator('[data-action="type"][data-id="comida"]')).toBeVisible();
+ }finally{await f.ctx.close();}
+});

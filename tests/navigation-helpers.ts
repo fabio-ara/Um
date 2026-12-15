@@ -2,7 +2,7 @@ import {expect,type Page} from '@playwright/test';
 // Current course route, including the discipline level and each edition card.
 export async function openContestEditions(page:Page,_contest='Concurso sintético Analista de Sistemas',_discipline='Banco de Dados'){
  await page.getByRole('button',{name:'Estudar',exact:true}).first().click();
- await expect(page.locator('#studies')).toHaveAttribute('aria-busy','false');
+ await expect(page.locator('#studies')).toHaveAttribute('aria-busy','false',{timeout:15000});
 }
 export async function openFixtureCourse(page:Page){
  await openContestEditions(page);

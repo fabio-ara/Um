@@ -1,8 +1,8 @@
 # Manual do Um
 
-Este guia descreve a versão publicada **Um 0.10.1**; veja [simplificação e provas](simplificacao-0.10.1.md). Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve a versão publicada **Um 0.11.0**; veja [ficha guiada e provas](ficha-guiada-0.11.0.md). Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
-A entrada mostra **E-mail**, **Senha** e **Entrar**, com **Criar conta** e **Usar código** logo abaixo. Depois de entrar, **Estudar** reúne os cursos, projetos, preparações e questionários pelo nome. **Meu repertório** abre um campo para escrever e a coleção na mesma área. **Conta** fica em segundo plano. O [guia do repertório](repertorio-historias-v2.md) explica referências, rascunhos, opções e autorizações.
+A entrada mostra **E-mail**, **Senha** e **Entrar**, com **Criar conta** e **Usar código** logo abaixo. Depois de entrar, **Estudar** reúne os cursos, projetos, preparações e questionários pelo nome. **Meu repertório** abre a escolha guiada no perfil vazio ou a coleção com **Adicionar**. **Conta** fica em segundo plano. A ficha conserva respostas, ocasiões, referências, rascunhos e autorizações.
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 
@@ -36,19 +36,25 @@ O **repertório é facultativo**. Respostas privadas guardadas no Um não autori
 
 A autorização é por referência confirmada: escolher um tema não autoriza todos os itens, e guardar uma resposta no Um não a envia ao ChatGPT. Cada referência pode ser autorizada ou mantida apenas para si; familiaridade declarada não equivale a domínio. Perguntas facultativas podem ser puladas, respondidas como “não sei ou não lembro”, deixadas sem informação por escolha da pessoa ou excluídas, e nenhuma opção vem pré-selecionada. Uma resposta antiga com vários nomes só se divide em referências após confirmação explícita do titular.
 
-O [guia de perfis e questionários](perfis-questionarios.md) explica como distinguir declaração, diagnóstico, relato de terceiro e inferência. O [guia do repertório](repertorio-natural.md) descreve o caminho atual para guardar, ler e editar seus relatos.
+O [guia de perfis e questionários](perfis-questionarios.md) explica como distinguir declaração, diagnóstico, relato de terceiro e inferência. O [registro da ficha guiada](ficha-guiada-0.11.0.md) descreve a implementação e suas provas.
 
-## Repertório natural e memória planejada
+## Guardar e reencontrar na ficha guiada
 
-O repertório reúne dez temas e uma entrada livre. Guarde um item de cada vez, com um nome e somente o contexto que desejar. Uma comida pede nome do prato, culinária opcional e uma lembrança livre opcional. Música, livro, jogo, pessoa e os outros temas adaptam os campos essenciais. Não existe cota de nomes, palavras ou pontuação de perfil completo.
+Em **Meu repertório**, escolha um assunto ou use **Buscar um assunto**. Você pode começar por uma descrição curta de pessoa, personagem, lugar, experiência, gosto ou habilidade. Não precisa descobrir nomes completos nem informar uma data. Não há IA completando as respostas. No perfil já preenchido, **Adicionar** leva à mesma escolha; busca, temas e filtros ajudam a reencontrar os itens anteriores.
 
-Abra a ficha para ler os relatos antigos e novos. **Editar** reúne os campos pertinentes num único formulário; **Acrescentar lembrança** guarda outro relato sem substituir os anteriores. Ocasião, interpretação e significado podem permanecer na mesma narrativa. **Mais opções** contém privacidade, histórico e, quando já informadas, preferências de estudo. As respostas antigas aparecem sob seus assuntos, como sabor, preparo, lembranças, pessoas e lugares, com campos nomeados pelo que você contou. Respostas gerais sobre o tema ficam em **Minha relação com este tema**, na lista, sem reaparecer em cada item. A organização interna conserva fontes e direitos por informação, sem exigir que o estudante administre vínculos entre registros.
+Salve a primeira resposta e pare quando quiser. A ficha oferece poucas perguntas por vez e **Mais perguntas**. **Criar minha pergunta** permite escrever um enunciado, escolher o formato e decidir onde oferecê-lo. Você pode criá-la sem responder naquele momento. Cada resposta tem sua própria edição, original e histórico. Alterar uma pergunta conserva o contexto em que as respostas anteriores foram dadas.
 
-No repertório, uma introdução antiga já contemplada por outras informações da ficha pode ficar apenas em **Mais opções → Histórico**, após conferência. Não há campo obrigatório sobre como o item foi cadastrado. O original continua recuperável, com seus direitos preservados; alterações nos textos que o substituem fazem a introdução reaparecer. Veja o [guia do repertório](repertorio-natural.md).
+Use **Outra ocasião** quando o mesmo assunto acontecer novamente. A ocasião começa sem copiar participantes ou época da anterior. **Editar resposta**, **Registrar mudança** e **Excluir resposta** têm efeitos diferentes: corrigir conserva o original; registrar mudança acrescenta outra resposta; excluir só retira o registro escolhido. É possível informar uma época vaga, frequência, incerteza ou relação com outro acontecimento. Não é necessário impor uma cronologia completa.
+
+**Vincular** busca ou cria pessoas, personagens, lugares, animais e grupos. A seleção de palavras é opcional. Informe o papel daquela referência na resposta; a mesma pessoa pode ter papéis diferentes em ocasiões diferentes. Homônimos permanecem separados. Ao editar uma ficha compartilhada, a descrição é atualizada em todos os vínculos, mas o texto original das respostas permanece. **Voltar** retorna à origem e à posição de escrita.
+
+**Rascunho local**, **Envio pendente** e **Gravação confirmada** distinguem o que está só no aparelho do que o serviço confirmou. Rascunhos anteriores continuam acessíveis junto à coleção. Se dois aparelhos alterarem a mesma resposta, confira as versões antes de salvar. Em **Mais opções**, **Histórico e privacidade** e **Incorporar relato privado** preservam os caminhos anteriores.
+
+Na preparação de um curso, **Usar exemplos do meu repertório** permite escolher respostas ou uma ocasião e escrever uma versão do trecho. **Ver texto que chegará ao autor** mostra a projeção exata. **Salvar autorização** confirma o uso para aquele curso; você também pode seguir sem repertório ou retirar a autorização. Alterações pertinentes nas fontes invalidam os usos anteriores. O autor não recebe acesso à coleção privada.
 
 Antes de produzir telas de um curso novo, a autoria deve salvar no servidor uma matriz do conteúdo e um plano global de alvos, fontes, versões, apoios e recuperação. O estudante não preenche essa matriz. A preparação pode usar uma referência autorizada quando ela ensina uma relação; também pode usar explicação, contraste ou exercício autossuficiente quando o repertório não ajuda. A escolha é feita para a finalidade, a disciplina e o objetivo, e não por uma classificação fixa da pessoa.
 
-O guia [Seu repertório natural e a memória planejada](repertorio-natural.md) resume o uso e a privacidade. Os termos de integração, migração e versão estão no [contrato do repertório natural](repertorio-natural-contrato.md); a matriz, os alvos exatos e a paginação do servidor estão no [contrato do plano de memória](plano-memoria-contrato.md).
+A [ficha guiada](ficha-guiada-0.11.0.md) registra o modelo atual e a compatibilidade com os dados anteriores; a matriz, os alvos exatos e a paginação do servidor estão no [contrato do plano de memória](plano-memoria-contrato.md).
 
 ## O que esperar das explicações
 
