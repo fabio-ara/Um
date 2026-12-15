@@ -91,3 +91,15 @@ test('referência de tipo extensível mantém edição offline fora da história
   await expect.poll(async()=>(await call('story_reference_list',{profileId,referenceId})).items[0].description).toBe('Descrição corrigida sem conexão.');expect((await call('story_reference_list',{profileId,referenceId})).items[0].kind).toBe('costume-local');
  }finally{await context.setOffline(false);await ctx.close();}
 });
+
+test('história longa volta à seleção e à rolagem depois de cancelar o vínculo',async({page})=>{
+ const ctx=await localContext({closePool:false}),account=await ctx.accountSession();
+ try{
+  await execute('profile_create',{operationId:uuid(),self:true,fields:{name:'Ensaio de texto longo'}},account.identity,'app');await page.setViewportSize({width:390,height:844});await page.addInitScript(session=>localStorage.setItem('um-auth-v1',JSON.stringify(session)),account.session);await page.goto('/#invite=');await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Guardar uma lembrança',exact:true}).click();
+  const body=page.locator('[data-story-body]'),text=Array.from({length:800},(_,i)=>`Cena fictícia ${i}: o vento mexia nas folhas. 🎨`).join('\n');await body.fill(text);
+  await body.evaluate((el:HTMLTextAreaElement)=>{el.focus();el.setSelectionRange(13000,13025);el.scrollTop=1000;});await page.getByRole('button',{name:'Vincular à lembrança',exact:true}).scrollIntoViewIfNeeded();
+  const before=await body.evaluate((el:HTMLTextAreaElement)=>({start:el.selectionStart,end:el.selectionEnd,textScroll:el.scrollTop,pageScroll:el.closest('.shell')!.scrollTop}));expect(before.textScroll).toBeGreaterThan(0);
+  await page.getByRole('button',{name:'Vincular à lembrança',exact:true}).click();await page.getByRole('button',{name:'Cancelar vínculo e voltar à frase',exact:true}).click();await expect(body).toBeFocused();
+  expect(await body.evaluate((el:HTMLTextAreaElement)=>({start:el.selectionStart,end:el.selectionEnd,textScroll:el.scrollTop,pageScroll:el.closest('.shell')!.scrollTop}))).toEqual(before);await expect(body).toHaveValue(text);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }finally{await ctx.close();}
+});

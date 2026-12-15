@@ -31,7 +31,7 @@ Revisões independentes verificaram âncoras Unicode, classificação de apoio n
 
 Os artefatos integrais locais ficam em `.local/v2-proofs/` e `.local/proofs/natural-migration/`, ignorados pelo Git. Os scripts e fixtures sintéticas são versionados. Capturas foram obtidas por Playwright/ADB nativos; não houve download ou salvamento por interface de navegador.
 
-Gate completo final: **282 testes, 280 aprovados, zero falhas, duas dispensas opcionais preexistentes** (demonstração já publicada e Storage real). Na seleção de regressão, **42 cenários distintos de navegador passaram**, incluindo sete do novo fluxo de histórias. TypeScript, build web e build Android debug aprovados. Os testes adicionais de navegador confirmaram conflito offline com comparação explícita e edição de referência de tipo extensível sem rede. O aviso de tamanho do bundle web permanece; não é falha de compilação.
+Gate completo final: **282 testes, 280 aprovados, zero falhas, duas dispensas opcionais preexistentes** (demonstração já publicada e Storage real). Na seleção de regressão, **43 cenários distintos de navegador passaram**, incluindo oito do novo fluxo de histórias. TypeScript, build web e build Android debug aprovados. Os testes adicionais de navegador confirmaram conflito offline com comparação explícita e edição de referência de tipo extensível sem rede. O aviso de tamanho do bundle web permanece; não é falha de compilação.
 
 ## Cobertura dos critérios
 

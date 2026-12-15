@@ -5,7 +5,8 @@ import {naturalCollections,naturalCollection} from '../natural-bank.ts';
 type Options={profileId:string;api:StudyApi;store:OfflineStore;onExit:()=>void;onBackChange?:(back:()=>void)=>void;referenceId?:string;create?:boolean};
 type Draft={id:string;revision:number;title:string;body:string;nature:string;timeExpression:string;links:any[];references:any[];annotations?:any[];epoch:number;pending?:any;conflict?:any};
 export async function mountStories(root:HTMLElement,o:Options){
- const controller=new AbortController(),signal=controller.signal;let disposed=false,busy=false,notice='',view='list',draft:Draft|null=null,items:any[]=[],refs:any[]=[],query='',details=false,refOffset=0,refNext:number|null=null,linkSearch='',selection={start:0,end:0,scroll:0,focused:false},panel='',reference:any=null,documentInput:any=null,preview:any=null,matches:Record<string,any>={},exclude:string[]=[],offset=0,next:number|null=null;
+ const controller=new AbortController(),signal=controller.signal;let disposed=false,busy=false,notice='',view='list',draft:Draft|null=null,items:any[]=[],refs:any[]=[],query='',details=false,refOffset=0,refNext:number|null=null,linkSearch='',selection={start:0,end:0,scroll:0,textScroll:0,focused:false},panel='',reference:any=null,documentInput:any=null,preview:any=null,matches:Record<string,any>={},exclude:string[]=[],offset=0,next:number|null=null;
+ const scroller=root.closest<HTMLElement>('.shell')??root;
  const key='story-workspace:1',stored=(await o.store.record(key) as any)??{drafts:{}};stored.drafts??={};
  stored.referenceDrafts??={};
  let saving=Promise.resolve();const saveLocal=()=>{if(draft)stored.drafts[draft.id]=structuredClone(draft);const snapshot=structuredClone(stored);saving=saving.catch(()=>{}).then(()=>o.store.putRecord(key,snapshot));return saving;};
@@ -27,8 +28,8 @@ export async function mountStories(root:HTMLElement,o:Options){
   }catch(e){if(!local)throw e;draft=local;}
   view='edit';panel='';details=false;await saveLocal();render();
  }
- function rememberSelection(){const t=root.querySelector<HTMLTextAreaElement>('[data-story-body]');if(t)selection={start:t.selectionStart,end:t.selectionEnd,scroll:root.scrollTop,focused:true};}
- function restoreSelection(){panel='';render();const t=root.querySelector<HTMLTextAreaElement>('[data-story-body]');if(t){if(selection.focused)t.focus({preventScroll:true});t.setSelectionRange(selection.start,selection.end);root.scrollTop=selection.scroll;}}
+ function rememberSelection(){const t=root.querySelector<HTMLTextAreaElement>('[data-story-body]');if(t)selection={start:t.selectionStart,end:t.selectionEnd,scroll:scroller.scrollTop,textScroll:t.scrollTop,focused:true};}
+ function restoreSelection(){panel='';render();const t=root.querySelector<HTMLTextAreaElement>('[data-story-body]');if(t){if(selection.focused)t.focus({preventScroll:true});t.setSelectionRange(selection.start,selection.end);t.scrollTop=selection.textScroll;scroller.scrollTop=selection.scroll;}}
  const labelFor=(id:string)=>draft?.references.find(r=>r.id===id)?.label??refs.find(r=>r.id===id)?.label??'Referência vinculada';
  const natures:Record<string,string>={memory:'Lembrança',hypothesis:'Hipótese',reported:'Relato de outra pessoa',interpretation:'Interpretação',unspecified:'Não informado'};
  const provenance=(r:any)=>(Array.isArray(r.naturezasPresentes)?r.naturezasPresentes:[r.natureza??'unspecified']).map((k:string)=>natures[k]??'Não informado').join(' · ');
