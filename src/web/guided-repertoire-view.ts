@@ -8,7 +8,7 @@ import {mountRepertoire as mountLegacyRepertoire} from './repertoire-view.ts';
 type Route={view:'themes'|'question'|'reference'|'history'|'more';referenceId?:string;themeId?:string|null;plan?:string[];step?:number;fromHistory?:boolean;group?:string;scrollTop?:number;};
 type Draft={itemId:string;value:unknown;baseRevision:number;variantId:string|null;updatedAt:string;pendingOperationId?:string};
 type Workspace={route:Route;drafts:Record<string,Draft>;localReferences:Record<string,{id:string;theme_id:string|null}>;search:string;themeFilter:string;page:number;needsReconciliation?:boolean;paused?:Route;visitAnswers?:string[]};
-type Options={profileId:string;api:StudyApi;store:OfflineStore;onExit:()=>void;onBackChange?:(back:()=>void)=>void};
+type Options={initialRoute?:Route;profileId:string;api:StudyApi;store:OfflineStore;onExit:()=>void;onBackChange?:(back:()=>void)=>void};
 const stateLabels:Record<string,string>={answered:'Respondido',skipped:'Pulado',dont_know:'Não sei',dont_remember:'Não lembro',refused:'Prefiro não informar',deleted:'Resposta excluída'};
 const themeIcons:Record<string,string>={cozinha:'recipe',musica:'audio',livros:'book-open',filmes:'film',jogos:'game',ideias:'idea',atividades:'clipboard-list',lugares:'landmark',pessoas:'account',estudos:'book-text'};
 const answerOf=(m:any):GuidedAnswer=>({referenceId:m.guided_reference_id,questionId:m.provenance.questionId,questionVersion:m.provenance.questionVersion,state:m.semantic_state,value:m.value,variantId:m.provenance.variantId,themeId:m.provenance.themeId});
@@ -19,7 +19,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  const scroller=root.closest<HTMLElement>('.shell')??root;
  let chain:Promise<unknown>=Promise.resolve(),routeStack:Route[]=[];
  const workspace:Workspace=(await o.store.record('guided-workspace') as Workspace|null)??{route:{view:'themes'},drafts:{},localReferences:{},search:'',themeFilter:'',page:0};
- let route=workspace.route;
+ let route=o.initialRoute??workspace.route;
  const draftKey=(qid:string,ref=route.referenceId)=>`${ref}:${qid}:1`;
  const forgetReference=(id:string)=>{for(const key of Object.keys(workspace.drafts))if(key.startsWith(id+':'))delete workspace.drafts[key];delete workspace.localReferences[id];if(workspace.paused?.referenceId===id)delete workspace.paused;};
  const current=(qid:string)=>items.find(i=>i.provenance?.questionId===qid);
@@ -59,12 +59,12 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  }
  let leaving=false;
  const leave=async()=>{if(leaving)return;leaving=true;try{await saveWorkspace();o.onExit();}catch(e){leaving=false;throw e;}};
- const back=()=>{if(menu){menu=false;render(false);root.querySelector<HTMLElement>('[data-action=rg-menu]')?.focus();return;}if(route.view==='themes'){void leave().catch(draftError);return;}if(routeStack.length){history.back();return;}if(route.view==='question'||route.view==='more')void navigate({view:'reference',referenceId:route.referenceId,themeId:route.themeId,fromHistory:route.fromHistory},false);else if(route.view==='reference')void navigate({view:route.fromHistory?'history':'themes'},false);else if(route.view==='history')void navigate({view:'themes'},false);else void leave().catch(draftError);};
+ const back=()=>{if(o.initialRoute&&route.view===o.initialRoute.view&&route.referenceId===o.initialRoute.referenceId){void leave().catch(draftError);return;}if(menu){menu=false;render(false);root.querySelector<HTMLElement>('[data-action=rg-menu]')?.focus();return;}if(route.view==='themes'){void leave().catch(draftError);return;}if(routeStack.length){history.back();return;}if(route.view==='question'||route.view==='more')void navigate({view:'reference',referenceId:route.referenceId,themeId:route.themeId,fromHistory:route.fromHistory},false);else if(route.view==='reference')void navigate({view:route.fromHistory?'history':'themes'},false);else if(route.view==='history')void navigate({view:'themes'},false);else void leave().catch(draftError);};
  o.onBackChange?.(back);
  history.replaceState({umGuided:tag,route},'');
  const valueFor=(qid:string)=>workspace.drafts[draftKey(qid)]?.value??current(qid)?.value??(guidedQuestion(qid)?.type==='multi'?[]:'');
  const updateDraft=(qid:string,value:unknown)=>{const key=draftKey(qid),old=workspace.drafts[key],q=presentedQuestion(qid,route.themeId??null,allAnswers(),route.referenceId!);workspace.drafts[key]={itemId:old?.itemId??current(qid)?.id??crypto.randomUUID(),value,baseRevision:old?.baseRevision??current(qid)?.revision??0,variantId:old?.variantId??q.variantId,updatedAt:new Date().toISOString()};void saveWorkspace().then(()=>status('Rascunho guardado neste aparelho.')).catch(draftError);};
- const button=(label:string,action:string,extra='')=>action==='rg-theme'?`<button type="button" data-action="${action}" ${extra}>${esc(label)}</button>`:`<button type="button" class="icon-button" ${extra.includes('aria-label=')?'':`aria-label="${esc(label)}"`} data-action="${action}" ${extra}>${renderUiIcon(action.includes('delete')?'trash':action.includes('save')?'ready-state':action.includes('back')?'arrow-left':'more')}</button>`;
+ const button=(label:string,action:string,extra='')=>action==='rg-theme'?`<button type="button" data-action="${action}" ${extra}>${esc(label)}</button>`:`<button type="button" class="icon-button icon-button--labeled" ${extra.includes('aria-label=')?'':`aria-label="${esc(label)}"`} data-action="${action}" ${extra}>${renderUiIcon(action.includes('delete')?'trash':action.includes('save')?'ready-state':action.includes('back')?'arrow-left':'more')}<span class="icon-button__label">${esc(label)}</span></button>`;
  function questionHtml(){
   const qid=route.plan![route.step??0],q=presentedQuestion(qid,route.themeId??null,allAnswers(),route.referenceId!),value=valueFor(qid),old=current(qid),disabled=isPending(qid)||busy?'disabled':'';
   let fields='';

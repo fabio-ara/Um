@@ -14,7 +14,7 @@ test('revisão conserva os dados da aplicação e oculta a explicação da recup
   f.screens[1].blocks=[{type:'concept',term:'Cláusula WHERE',definition:'WHERE seleciona as linhas que satisfazem uma condição.'}];
   await f.call('course_draft_save',{operationId:uuid(),draftId:f.draftId,expectedRevision:2,screens:f.screens,nextStep:'Conferir aplicação com tabela e recuperação sem antecipar definição.'});await f.publish(3);
   const code=(await f.call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId],questionnaireIds:[]})).code;
-  await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await openFixtureCourse(page);
+  await page.goto('/');await page.getByRole('button',{name:'Usar código',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await openFixtureCourse(page);
   await page.getByRole('button',{name:'Consultas SQL 0%',exact:true}).click();await expect(page.getByRole('cell',{name:'Concluído',exact:true})).toBeVisible();
   await page.getByLabel('23 minutos',{exact:true}).check();await page.getByRole('button',{name:'Responder atividade',exact:true}).click();await expect(page.getByRole('heading',{name:'Confira as alternativas'})).toBeVisible();
   await page.getByRole('button',{name:'Próxima tela',exact:true}).click();await expect(page.getByRole('heading',{name:'Recuperação de memória'})).toBeVisible();await expect(page.getByText('WHERE seleciona as linhas que satisfazem uma condição.',{exact:true})).toHaveCount(0);

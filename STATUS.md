@@ -1,5 +1,9 @@
 # Status da entrega do Um
 
+**15/12/2026 — candidata 0.10.1: simplificação da entrada, estudo e repertório.** Implementação e provas locais em [simplificação 0.10.1](docs/simplificacao-0.10.1.md). Esta correção não foi publicada; web, backend/MCP e APK públicos continuam na 0.10.0 descrita abaixo. Nenhum dado pessoal foi aberto ou importado nesta execução.
+
+## Última versão publicada
+
 **15 de dezembro de 2026 — Um 0.10.0 publicado na web, no backend/MCP e no Android.** Escrita livre de lembranças, referências durante a escrita, preservação do original e da procedência, fila offline, conflitos e importação privada com prévia e confirmação. Conta → Meu repertório abre diretamente os temas, com retomada explícita.
 
 Fonte distribuída `251c73b354a5567e850063f01cd584c7ba8be9fd`, backend v30, APK código 28. [CI](https://github.com/fabio-ara/Um/actions/runs/49566252363) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49567470735) aprovados. APK público conferido por SHA-256 e instalado no emulador com a assinatura própria existente.

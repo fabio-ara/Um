@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 0.10.1 — candidata local, 15 de dezembro de 2026
+
+Entrada direta, abas Estudar e Meu repertório e ações com nomes visíveis. Escrita livre junto da coleção, busca autorizada com paginação consistente, catálogos acessíveis vazios, vínculos contextuais e retomada explícita. Preparação com escolha/adaptação de trecho, prévia exata e revogação. Preservação de legado, histórico, conflitos e offline. [Provas e disponibilidade](docs/simplificacao-0.10.1.md).
+
 ## 0.10.0 — 15 de dezembro de 2026
 
 Escrita livre, história única em todos os caminhos, vínculo contextual com retorno à seleção e à rolagem, original e procedência por trecho. Conta → Meu repertório abre diretamente os temas, sem retomada involuntária. Comandos por ícones acessíveis preservam conteúdo e rótulos. Importação privada com prévia, repetição idempotente e desfazer conservador; edição offline, conflitos e migração aditiva. O autor recebe somente a versão e finalidade autorizadas, com retirada de derivados após alteração da fonte. [Identidade publicada e provas](docs/repertorio-historias-v2-provas.md).

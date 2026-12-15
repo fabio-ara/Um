@@ -11,7 +11,7 @@ async function fixture(page:Page){
  const call=(task:any,args:any)=>execute(task,args,owner,'app') as Promise<any>;
  const profileId=(await call('profile_create',{operationId:uuid(),self:false,fields:{name:'Pessoa sintética guiada'}})).result.profileId;
  const code=await call('study_code_create',{operationId:uuid(),profileId,courseIds:[],questionnaireIds:[],repertoireAccess:true});
- await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();
+ await page.goto('/');await page.getByRole('button',{name:'Usar código',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-home')).toBeVisible();
  await openStudies(page);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();await page.getByRole('button',{name:'Respostas e rascunhos anteriores',exact:true}).click();await expect(page.getByRole('heading',{name:'Seu repertório',exact:true})).toBeVisible();
  const rows=async()=> (await ctx.admin.query('select * from um.memory_items where profile_id=$1 order by created_at,id',[profileId])).rows;
  return {ctx,owner,profileId,rows,code:code.code};
@@ -53,7 +53,7 @@ test('rascunho durável, pausa, reload, foco e geometrias sem corte',async({page
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');await page.setViewportSize({width:320,height:850});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.getByRole('button',{name:'Outras opções desta pergunta',exact:true}).click();await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'Outras opções desta pergunta',exact:true})).toBeFocused();
   await page.getByRole('button',{name:'Outras opções desta pergunta',exact:true}).click();await page.getByRole('button',{name:'Pausar e voltar aos temas',exact:true}).click();await expect(page.getByRole('button',{name:'Retomar minha sessão',exact:true})).toBeVisible();
-  await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();await page.getByRole('button',{name:'Respostas e rascunhos anteriores',exact:true}).click();await page.getByRole('button',{name:'Retomar minha sessão',exact:true}).click();await expect(page.getByLabel('Sua resposta (opcional)',{exact:true})).toHaveValue('Um apelido que ainda estou conferindo');expect(await f.rows()).toHaveLength(0);
+  await page.reload();await expect(page.locator('.study-home')).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();await page.getByRole('button',{name:'Respostas e rascunhos anteriores',exact:true}).click();await page.getByRole('button',{name:'Retomar minha sessão',exact:true}).click();await expect(page.getByLabel('Sua resposta (opcional)',{exact:true})).toHaveValue('Um apelido que ainda estou conferindo');expect(await f.rows()).toHaveLength(0);
   await confirm(page,'O que você consegue lembrar desta referência agora?');expect(await f.rows()).toHaveLength(1);
  }finally{await f.ctx.close();}
 });
@@ -72,7 +72,7 @@ test('três respostas offline na mesma referência avançam e sincronizam uma ve
 });
 
 async function openExisting(page:Page,code:string){
- await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();await page.getByRole('button',{name:'Respostas e rascunhos anteriores',exact:true}).click();
+ await page.goto('/');await page.getByRole('button',{name:'Usar código',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-home')).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();await page.getByRole('button',{name:'Respostas e rascunhos anteriores',exact:true}).click();
 }
 async function openFirstReference(page:Page){
  await page.getByRole('button',{name:'Consultar minhas referências',exact:true}).click();await page.getByRole('button',{name:/^Abrir referência 1:/}).click();await page.getByRole('button',{name:'Consultar respostas e outras opções',exact:true}).click();await page.getByRole('button',{name:'Consultar ou editar',exact:true}).first().click();
@@ -110,7 +110,7 @@ test('fila offline sobrevive ao reinício e recupera recibo perdido sem duplicar
   await page.getByRole('button',{name:'Outras opções desta pergunta',exact:true}).click();await page.getByRole('button',{name:'Pausar e voltar aos temas',exact:true}).click();await page.getByRole('button',{name:'Outra referência',exact:true}).click();await page.getByLabel('Sua resposta (opcional)',{exact:true}).fill('Outra intenção offline');await confirm(page,'O que você consegue lembrar desta referência agora?');
   let lost=false,lostId='';await page.route('**/api/guided_answer_save',async route=>{const response=await route.fetch();if(!lost){lost=true;lostId=route.request().postDataJSON().operationId;await route.abort('failed');}else await route.fulfill({response});});
   await context.setOffline(false);await expect.poll(async()=> (await f.rows()).length).toBeGreaterThanOrEqual(1);
-  await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();await page.getByRole('button',{name:'Respostas e rascunhos anteriores',exact:true}).click();await expect.poll(async()=> (await f.rows()).length).toBe(4);
+  await page.reload();await expect(page.locator('.study-home')).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Recuperar rascunhos anteriores',exact:true}).click();await page.getByRole('button',{name:'Respostas e rascunhos anteriores',exact:true}).click();await expect.poll(async()=> (await f.rows()).length).toBe(4);
   expect(lost).toBe(true);expect((await f.rows()).every(r=>r.revision===1)).toBe(true);
   const receipt=(await f.ctx.admin.query('select id,result from um.study_operations where id=$1 and profile_id=$2',[lostId,f.profileId])).rows;expect(receipt).toHaveLength(1);expect(receipt[0].result.revision).toBe(1);
  }finally{await context.setOffline(false);await f.ctx.close();}
@@ -202,7 +202,7 @@ test('exclusão remota retira rascunho local da referência e impede sua ressurr
   await execute('guided_reference_delete',{operationId:uuid(),profileId:f.profileId,referenceId:row.guided_reference_id,expectedEpoch:epoch},student,'app');
   await context.setOffline(false);await expect(page.getByRole('heading',{name:'Minhas referências',exact:true})).toBeVisible();
   const retained=await page.evaluate(ref=>new Promise<boolean>((resolve,reject)=>{const r=indexedDB.open('um-offline-v1');r.onsuccess=()=>{const db=r.result,q=db.transaction('records').objectStore('records').getAll();q.onsuccess=()=>{db.close();resolve(q.result.some(v=>String(v.key).endsWith('guided-workspace')&&Object.keys(v.value?.drafts??{}).some(k=>k.startsWith(ref+':'))));};q.onerror=()=>reject(q.error);};}),row.guided_reference_id);expect(retained).toBe(false);
-  expect((await f.rows())[0].value).toBeNull();await page.reload();await expect(page.locator('.study-areas')).toBeVisible();expect((await f.rows())[0].value).toBeNull();
+  expect((await f.rows())[0].value).toBeNull();await page.reload();await expect(page.locator('.study-home')).toBeVisible();expect((await f.rows())[0].value).toBeNull();
  }finally{await context.setOffline(false);await f.ctx.close();}
 });
 

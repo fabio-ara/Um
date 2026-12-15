@@ -2,7 +2,7 @@
 export function installIconHints(){
  const tip=document.createElement('div');tip.className='icon-hint';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);
  let owner:HTMLElement|null=null,timer:ReturnType<typeof setTimeout>|undefined,pressed:HTMLElement|null=null,suppress:HTMLElement|null=null,pinned=false,start={x:0,y:0};
- const control=(target:EventTarget|null)=>target instanceof Element?target.closest<HTMLElement>('.icon-button[aria-label]'):null;
+ const control=(target:EventTarget|null)=>target instanceof Element?target.closest<HTMLElement>('.icon-button--icon-only[aria-label]'):null;
  const cancel=()=>{clearTimeout(timer);timer=undefined;pressed=null;};
  const hide=()=>{tip.hidden=true;owner=null;pinned=false;};
  const show=(button:HTMLElement)=>{

@@ -14,10 +14,10 @@ async function setupCachedCodeStudy(page:import('@playwright/test').Page){
    questionnaireIds:[],repertoireAccess:true,
   });
   await page.goto('/');
-  await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
+  await page.getByRole('button',{name:'Usar código',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(issued.code);
   await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Verificando acesso ao código',exact:true})).toHaveCount(0);
   await expect(page.locator('main')).not.toBeEmpty();
   await openContestEditions(page);
@@ -26,7 +26,7 @@ async function setupCachedCodeStudy(page:import('@playwright/test').Page){
   await open.click();
   await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Início',exact:true}).click();
-  await expect(page.locator('.study-areas')).toBeVisible();
+  await expect(page.locator('.study-home')).toBeVisible();
   return {ctx,fixture,issued};
  }catch(error){
   await ctx.close();
@@ -54,7 +54,7 @@ test('código com validação pendente mostra carregamento e preserva conteúdo 
   expect(await page.evaluate(()=>localStorage.getItem('um-study-session-v2'))).not.toBeNull();
   await page.unroute(validation);
   await page.evaluate(()=>window.dispatchEvent(new Event('online')));
-  await expect(page.getByRole('button',{name:'Usar código de acesso',exact:true})).toBeVisible({timeout:5000});
+  await expect(page.getByRole('button',{name:'Usar código',exact:true})).toBeVisible({timeout:5000});
   await expect(page.getByText('O acesso por código não está mais disponível.',{exact:false})).toBeVisible();
   expect(await page.evaluate(()=>localStorage.getItem('um-study-session-v2'))).toBeNull();
  }finally{await setup.ctx.close();}
@@ -70,7 +70,7 @@ test('retorno 403 limpa sessão e cache sem deixar a área principal vazia',asyn
    expectedRevision:1,courseIds:[fixture.courseId],questionnaireIds:[],repertoireAccess:true,revoked:true,
   });
   await page.reload();
-  await expect(page.getByRole('button',{name:'Usar código de acesso',exact:true})).toBeVisible({timeout:10000});
+  await expect(page.getByRole('button',{name:'Usar código',exact:true})).toBeVisible({timeout:10000});
   await expect(page.getByText('O acesso por código não está mais disponível.',{exact:false})).toBeVisible();
   await expect(page.locator('main')).not.toBeEmpty();
   expect(await page.evaluate(()=>localStorage.getItem('um-study-session-v2'))).toBeNull();
@@ -121,16 +121,16 @@ test('resposta tardia do código anterior não encerra o novo acesso',async({pag
   await expect.poll(()=>held).toBe(true);
   await page.getByRole('button',{name:'Conta',exact:true}).click();
   await page.getByRole('button',{name:'Sair do acesso por código',exact:true}).click();
-  await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
+  await page.getByRole('button',{name:'Usar código',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(second.code);
   await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toBeVisible();
   const current=await page.evaluate(()=>JSON.parse(localStorage.getItem('um-study-session-v2')||'null')?.sessionId);
   expect(current).toBeTruthy();
   release();
   await page.waitForTimeout(1000);
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('um-study-session-v2')||'null')?.sessionId)).toBe(current);
-  await expect(page.getByRole('button',{name:'Usar código de acesso',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Usar código',exact:true})).toHaveCount(0);
  }finally{await setup.ctx.close();}
 });
 
@@ -155,15 +155,15 @@ test('revogação atrasada disparada por online não encerra o novo acesso',asyn
   await expect.poll(()=>held).toBe(true);
   await page.getByRole('button',{name:'Conta',exact:true}).click();
   await page.getByRole('button',{name:'Sair do acesso por código',exact:true}).click();
-  await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
+  await page.getByRole('button',{name:'Usar código',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(second.code);
   await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toBeVisible();
   const current=await page.evaluate(()=>JSON.parse(localStorage.getItem('um-study-session-v2')||'null')?.sessionId);
   release();
   await page.waitForTimeout(1000);
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('um-study-session-v2')||'null')?.sessionId)).toBe(current);
-  await expect(page.getByRole('button',{name:'Usar código de acesso',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Usar código',exact:true})).toHaveCount(0);
  }finally{await setup.ctx.close();}
 });
 

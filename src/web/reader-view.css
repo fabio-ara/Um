@@ -32,6 +32,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
   padding: 10px 12px 8px;
   background: var(--reader-surface);
@@ -54,7 +55,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.reader-head-actions { display: flex; gap: 4px; flex: 0 0 auto; }
+.reader-head-actions { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; max-width: 100%; }
 
 .reader-status {
   flex: 0 0 auto;

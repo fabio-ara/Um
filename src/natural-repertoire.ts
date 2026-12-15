@@ -1,3 +1,4 @@
+import {repertoireCollection} from './repertoire-collection.ts';
 import {guidedBank,guidedQuestion,normalizeGuidedValue} from './guided-bank.ts';
 import {refreshEligibility} from './guided-repertoire.ts';
 import {randomUUID} from 'node:crypto';
@@ -18,6 +19,7 @@ const details=z.strictObject({selected:z.array(z.string()).max(0),fields:z.recor
 const bank={bankId:z.literal(naturalBank.bank_id),bankVersion:z.literal(1)};
 export const naturalSchemas={
  natural_bank:z.strictObject({}),
+ repertoire_collection_list:z.strictObject({profileId:id,search:z.string().max(500).default(''),filter:z.enum(['all','people','places']).default('all'),themeId:z.string().max(100).optional(),offset:rev.default(0),limit:z.number().int().min(1).max(50).default(20),epoch:rev.optional()}),
  natural_reference_list:z.strictObject({profileId:id,collectionId:z.string().max(100).optional(),themeId:z.string().max(100).optional(),search:z.string().max(500).default(''),offset:rev.default(0),limit:z.number().int().min(1).max(50).default(20)}),
  natural_reference_get:z.strictObject({...scope,sourceOnly:z.boolean().default(false)}),
  natural_earlier_list:z.strictObject({profileId:id,themeId:z.string().max(100).optional(),offset:rev.default(0),limit:z.number().int().min(1).max(50).default(20)}),
@@ -31,7 +33,7 @@ export const naturalSchemas={
  natural_entry_privacy:z.strictObject({...scope,operationId:id,expectedEpoch:rev,expectedRevision:rev,items:z.array(z.strictObject({itemId:id,itemRevision:rev,privateOnly:z.boolean()})).max(500)}),
  natural_entry_delete:z.strictObject({...scope,operationId:id,expectedEpoch:rev,expectedRevision:rev}),
 };
-export const naturalReadTasks=new Set(['natural_bank','natural_reference_list','natural_reference_get','natural_earlier_list','natural_earlier_get']);
+export const naturalReadTasks=new Set(['repertoire_collection_list','natural_bank','natural_reference_list','natural_reference_get','natural_earlier_list','natural_earlier_get']);
 export const naturalAppOnly=(Object.keys(naturalSchemas) as (keyof typeof naturalSchemas)[]).filter(k=>k!=='natural_bank');
 const labelOf=(i:any)=>['identity.label','RGC-001'].includes(i.provenance.questionId);
 const labelKey='identity.label';
@@ -112,6 +114,7 @@ export async function naturalTask(identity:Identity,task:keyof typeof naturalSch
  const a=naturalSchemas[task].parse(input) as any;if(task==='natural_bank')return {...naturalBank,collections:naturalCollections};
  return transaction(identity,async db=>{
   ensure((await db.query('select um.student_memory_access($1) as ok',[a.profileId])).rows[0].ok,'FORBIDDEN','Este controle pertence ao estudante no aplicativo.',403);
+  if(task==='repertoire_collection_list')return repertoireCollection(db,identity,a);
   if(task==='natural_reference_list'){
    if(a.collectionId)naturalCollection(a.collectionId);
    const reading=await readRepertoire(db,a.profileId),query=a.search.toLocaleLowerCase('pt-BR');

@@ -8,7 +8,7 @@ test('resposta HTTP antiga não desfaz escrita confirmada e paginação conserva
  test.setTimeout(60000);const ctx=await localContext({closePool:false}),account=await ctx.accountSession();let release=()=>{},releaseWrite=()=>{};
  try{
   const f=await personalStudyFixture(account.identity),scope={projectId:f.projectId,profileId:f.profileId};
-  await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();await openStudies(page);
+  await page.goto('/');await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Estudar',exact:true})).toBeVisible();await openStudies(page);
   await page.evaluate(async args=>{const url='/src/web/study-api.ts';const {studyClient}=await import(url);(window as any).__lateClient=await studyClient(args.accountId,args.profileId,args.projectId);},{accountId:account.identity.id,...scope});
   const invoke=(task:string,args:any)=>page.evaluate(async({task,args})=>(window as any).__lateClient.api(task,args),{task,args});
   const records={...scope,kind:'note',limit:100};
@@ -50,7 +50,7 @@ test('formulário atrasado não sobrescreve edição ou invalidação entre leit
  const ctx=await localContext({closePool:false}),account=await ctx.accountSession();
  try{
   const f=await personalStudyFixture(account.identity);
-  await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();
+  await page.goto('/');await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Estudar',exact:true})).toBeVisible();
   const proof=await page.evaluate(async args=>{
    const url='/src/web/study-api.ts',module=await import(url),client=await module.studyClient(args.accountId,args.profileId,args.projectId),store=client.store;
    await client.api('form_get',{formId:args.formId});

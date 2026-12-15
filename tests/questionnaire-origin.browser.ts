@@ -12,8 +12,8 @@ test('questionário mantém a origem e aguarda o rascunho ao voltar pelo formul�
   await call('preparation_authorize',{operationId:uuid(),preparationId,expectedRevision:1,authorAllowed:true,items:[],recipient:'chatgpt',understandsDisclosure:true});
   const questionnaireId=uuid();await call('questionnaire_save',{operationId:uuid(),profileId,questionnaireId,preparationId,courseId:null,contextIds:[],expectedRevision:0,questions:[{id:'context',type:'text',prompt:'Qual situação você deseja explicar?',required:false}],purposeByQuestion:{context:'Selecionar uma relação para a explicação'},planningReference:'Regressão de retorno à preparação.'});
   await call('questionnaire_publish',{operationId:uuid(),questionnaireId,expectedRevision:1});
-  await page.goto('/');await page.getByRole('button',{name:'Entrar na conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
-  await page.getByRole('button',{name:'Concursos',exact:true}).click();await page.getByRole('button',{name:/Concurso sintético/}).click();await page.locator('[data-action=discipline]').click();await page.getByRole('button',{name:'Abrir perguntas e preparação de Informática',exact:true}).click();
+  await page.goto('/');await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
+  await page.getByRole('button',{name:'Estudar',exact:true}).click();await page.getByRole('button',{name:'Abrir perguntas e preparação de Informática',exact:true}).click();
   for(const exit of ['form','header']){
    await page.getByRole('button',{name:'Consultar ou responder perguntas',exact:true}).click();
    const text='Rascunho sintético pela saída '+exit;await page.getByRole('textbox').fill(text);

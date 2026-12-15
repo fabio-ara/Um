@@ -1,12 +1,12 @@
 # Manual do Um
 
-Este guia descreve o **Um 0.9.5**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve a candidata **Um 0.10.1**. A versão corrigida ainda é local; veja [simplificação e provas](simplificacao-0.10.1.md). Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
-O repertório começa pela lista dos itens salvos. Abra **Conta → Meu repertório → tema**, use **Adicionar** para guardar um item e toque no nome para ler **O que você contou**. **Editar** salva o formulário completo; **Acrescentar lembrança** preserva os relatos anteriores. **Privacidade** e **Histórico** ficam em **Mais opções**. Consulte o [guia](repertorio-natural.md) e [Estado atual](estado-atual.md) para a versão efetivamente publicada. Não é necessário refazer suas respostas.
+A entrada mostra **E-mail**, **Senha** e **Entrar**, com **Criar conta** e **Usar código** logo abaixo. Depois de entrar, **Estudar** reúne os cursos, projetos, preparações e questionários pelo nome. **Meu repertório** abre um campo para escrever e a coleção na mesma área. **Conta** fica em segundo plano. O [guia do repertório](repertorio-historias-v2.md) explica referências, rascunhos, opções e autorizações.
 
 O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
 
-O edital e suas retificações definem a cobertura exigida. A ordem de ensino considera dependências entre conceitos: aquilo que uma explicação pressupõe precisa ter sido desenvolvido antes ou estar suficientemente demonstrado no conhecimento do estudante. A ordem dos itens do edital não precisa ser copiada mecanicamente para a ordem das telas. O processo não se limita a Informática, CETESB ou a um exemplo já produzido; outras disciplinas podem seguir o mesmo percurso. Isso é diferente de métodos de outras áreas da tela inicial, que permanecem desativados nesta entrada.
+O edital e suas retificações definem a cobertura exigida. A ordem de ensino considera dependências entre conceitos: aquilo que uma explicação pressupõe precisa ter sido desenvolvido antes ou estar suficientemente demonstrado no conhecimento do estudante. A ordem dos itens do edital não precisa ser copiada mecanicamente para a ordem das telas. O processo não se limita a Informática, CETESB ou a um exemplo já produzido; outras disciplinas podem seguir o mesmo percurso. A finalidade é escolhida ao preparar: um estudo de concurso ou a opção facultativa **Relacionar ideias**.
 
 ## Preparar e estudar são momentos diferentes
 
@@ -22,7 +22,7 @@ No estudo, o aplicativo apresenta esse material. Não há tutor de IA respondend
 
 Você pode entrar com sua conta ou usar um código de acesso fornecido por quem preparou seu estudo. A conta permite acessar e, conforme seus direitos, administrar perfis. O código abre um acesso limitado ao estudo compartilhado, sem criar uma conta administrativa.
 
-Se estiver começando com uma conta, crie seu perfil próprio quando a opção aparecer. A conversa conectada também pode criar e organizar perfis. Quando houver mais de um, confira qual está selecionado antes de abrir os cursos.
+Se a conta ainda não tiver perfil, o aplicativo prepara o perfil próprio. A conversa conectada também pode criar e organizar perfis. Quando houver mais de um, confira qual está selecionado antes de abrir os cursos.
 
 O perfil reúne informações duráveis sobre a pessoa. Seus cursos, respostas e histórico se referem a esse perfil. Um perfil de outra pessoa não deve ser usado como se fosse o seu, mesmo que ambos estudem para o mesmo concurso.
 
@@ -60,9 +60,9 @@ O [guia pedagógico](pedagogia-compreensao.md) apresenta exemplos de desenvolvim
 
 ## Percorrer o curso
 
-Na tela inicial, siga por **Concursos**, escolha o concurso e cargo e abra a disciplina. O curso abre pelo **índice**. Escolha um assunto para começar ou retomar a posição registrada.
+Na aba **Estudar**, abra o curso desejado pelo nome. O curso abre pelo **índice**. Escolha um assunto para começar ou retomar a posição registrada.
 
-O caminho de estudo é: **Início**, **Concursos**, concurso e cargo, disciplina, edições e índice. A preparação da disciplina fica dentro dela; a retomada do estudo acontece no Um, e a autoria, na conversa conectada. O cartão de uma edição publicada abre o estudo; os controles de preparação e autorização ficam no contexto da disciplina.
+O caminho principal é **Estudar → curso → índice**. Preparações e questionários aparecem na mesma aba. A retomada do estudo acontece no Um, e a autoria, na conversa conectada. Os links antigos continuam abrindo seus conteúdos.
 
 O assunto aparece em uma aba. A mesma área pode manter assuntos de cursos diferentes do perfil selecionado e fontes abertas para consulta. O título, a página e a identificação do curso ajudam a distinguir as abas. Cada clique em um assunto pelo índice abre outra aba; selecionar uma aba existente volta àquela instância.
 

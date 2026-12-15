@@ -22,6 +22,9 @@ async function rawCodeRemote(task:string,args:Record<string,unknown>){
 }
 export async function codeRemote(task:string,args:Record<string,unknown>){
  const session=getCodeSession();if(!session)throw new AppError('UNAUTHENTICATED','Use seu código de acesso.',401);
+ // Session validation does not read profile content or mutate data. Check it
+ // directly so a slow generation probe cannot postpone revocation handling.
+ if(task==='study_session_get')return rawCodeRemote(task,args);
  return epochRequest('code:'+session.sessionId,task,args,rawCodeRemote);
 }
 export async function enterCode(code:string){

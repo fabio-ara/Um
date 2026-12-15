@@ -14,7 +14,7 @@ test('redundant introduction stays in history; editing its covering value restor
   await f.ctx.admin.query('update um.repertoire_fragments set coverage=$2 where item_id=$1',[source.id,{version:1,sourceRevision:source.revision,method:'reviewed_overlap',by:targets.map((i:any)=>({itemId:i.id,revision:i.revision}))}]);
   await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await page.getByRole('button',{name:'Sopa da vila fictícia',exact:true}).click();
   await expect(page.getByText(source.value,{exact:true})).toHaveCount(0);await edit(page);
-  await expect(page.getByText('Como registrei este item',{exact:true})).toHaveCount(0);
+  await expect(page.getByText('Como você registrou',{exact:true})).toHaveCount(0);
   await expect(page.getByLabel('O que você contou',{exact:true})).toHaveCount(0);
   await expect(page.getByLabel('Ingredientes e componentes',{exact:true})).toHaveValue('Abóbora\nErvilhas');
   await expect(page.getByLabel('Culinária ou modo de cozinhar (opcional)',{exact:true})).toHaveAttribute('placeholder','Ex.: Italiana');
@@ -34,15 +34,16 @@ for(const [collectionId,fieldId]of themeCases)test('theme '+collectionId+': save
    await f.call('concrete_inventory_save',{profileId:f.profileId,operationId:uuid(),expectedEpoch:await f.epoch(),bankId:concreteBank.bank_id,bankVersion:concreteBank.version,collectionId,rows:[{id,label:name,expectedRevision:0}]});
    await f.call('concrete_details_save',{profileId:f.profileId,referenceId:id,operationId:uuid(),expectedEpoch:await f.epoch(),expectedRevision:1,bankId:concreteBank.bank_id,bankVersion:concreteBank.version,collectionId,details:{selected:[a.id],fields:{[fieldId]:'Resposta inteiramente fictícia para este teste.'},common:{}},privateFields:[]});
    const theme=concreteBank.themes.find(t=>t.id===c.theme_id),label=semanticField({provenance:{fieldId}}).label;
-   await page.getByRole('button',{name:theme?.label??'Outras coisas',exact:true}).click();await page.getByRole('button',{name,exact:true}).click();await edit(page);
+   await f.open();const openItem=()=>page.locator('.repertoire-collection .story-card').filter({hasText:name}).getByRole('button',{name:'Abrir',exact:true}).click();await openItem();await edit(page);
    await expect(page.getByLabel(label,{exact:true})).toHaveValue('Resposta inteiramente fictícia para este teste.');
    if(collectionId==='mus_faixas')await expect(page.getByLabel(label,{exact:true}).locator('xpath=ancestor::section[1]').getByRole('heading',{name:'O que conheço',exact:true})).toBeVisible();
    if(collectionId==='pes_pessoas')await expect(page.locator('[data-entry-field="pessoa.facet.contato"]')).toHaveCount(0);
-   await expect(page.getByLabel('Seu relato',{exact:true})).toHaveCount(0);await expect(page.getByText('Como registrei este item',{exact:true})).toHaveCount(0);
+   await expect(page.getByLabel('Seu relato',{exact:true})).toHaveCount(0);await expect(page.getByText('Como você registrou',{exact:true})).toHaveCount(0);
    await expect(page.locator('.natural-reading details')).toHaveCount(0);
-   await page.getByLabel(label,{exact:true}).fill('Resposta fictícia revisada.');await save(page);await list(page);
-   await page.getByRole('button',{name,exact:true}).click();await expect(page.getByLabel(label,{exact:true})).toHaveValue('Resposta fictícia revisada.');await edit(page);
+   await page.getByLabel(label,{exact:true}).fill('Resposta fictícia revisada.');await save(page);await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();
+   await openItem();await expect(page.getByLabel(label,{exact:true})).toHaveValue('Resposta fictícia revisada.');await edit(page);
    await mkdir('.local/coherent-proof',{recursive:true});await writeFile('.local/coherent-proof/'+c.theme_id+'-390.png',await page.screenshot({fullPage:true}));
-   await list(page);await page.getByRole('button',{name:'Voltar aos temas',exact:true}).click();
+   await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();
+   await expect(page.getByRole('heading',{name:'Meu repertório',exact:true})).toBeVisible();await expect(page.locator('.repertoire-collection')).toBeVisible();
  }finally{await f.ctx.close();}
 });

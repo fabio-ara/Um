@@ -9,7 +9,7 @@ test('biblioteca por código conserva cursos e repertório durante falha de rede
  try{
   await f.publish();
   const issued=await f.call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId],questionnaireIds:[],repertoireAccess:true});
-  await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
+  await page.goto('/');await page.getByRole('button',{name:'Usar código',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(issued.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
   await openStudies(page);await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Início',exact:true}).click();await openContestEditions(page);
@@ -23,7 +23,7 @@ test('biblioteca por código conserva cursos e repertório durante falha de rede
   await open().click();await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
   await page.unroute('**/api/**');
   await f.call('study_code_update',{operationId:uuid(),profileId:f.profileId,codeId:issued.result.codeId,expectedRevision:1,courseIds:[],questionnaireIds:[],repertoireAccess:false,revoked:true});
-  await page.reload();await expect(page.getByRole('button',{name:'Usar código de acesso',exact:true})).toBeVisible();
+  await page.reload();await expect(page.getByRole('button',{name:'Usar código',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>localStorage.getItem('um-study-session-v2'))).toBeNull();
  }finally{await ctx.close();}
 });
@@ -34,11 +34,11 @@ test('edição não carregada e questionários sem cache não escondem cursos di
   const other=await courseFixture(owner,false,{profileId:f.profileId,preparationId:undefined as any,contextIds:[],contest:'Outro concurso sintético'});
   await f.publish();await other.publish();
   const issued=await f.call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId,other.courseId],questionnaireIds:[],repertoireAccess:true});
-  await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();
+  await page.goto('/');await page.getByRole('button',{name:'Usar código',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(issued.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await page.getByRole('button',{name:'Concursos',exact:true}).click();
+  await page.getByRole('button',{name:'Estudar',exact:true}).click();
   await page.getByRole('button',{name:'Concurso sintético Analista de Sistemas',exact:true}).click();
-  await page.locator('[data-action=discipline][data-discipline="Banco de Dados"]').click();
+
   await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
   await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
   await page.route('**/api/**',route=>route.abort('failed'));await page.reload();
@@ -63,11 +63,11 @@ test('edição não carregada e questionários sem cache não escondem cursos di
 test('conta abre curso salvo sem exigir cache prévio de projetos anteriores',async({page})=>{
  const ctx=await localContext({closePool:false}),account=await ctx.accountSession(),f=await courseFixture(account.identity);
  try{
-  await f.publish();await page.goto('/');await page.getByRole('button',{name:'Entrar na conta',exact:true}).click();
+  await f.publish();await page.goto('/');
   await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
-  await page.getByRole('button',{name:'Concursos',exact:true}).click();
+  await page.getByRole('button',{name:'Estudar',exact:true}).click();
   await page.getByRole('button',{name:'Concurso sintético Analista de Sistemas',exact:true}).click();
-  await page.locator('[data-action=discipline][data-discipline="Banco de Dados"]').click();
+
   await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
   await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
   await page.route('**/api/**',route=>route.abort('failed'));await page.reload();

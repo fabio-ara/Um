@@ -13,27 +13,32 @@ test('moldura pintada e controles permanecem no lugar em todos os estados de lei
  test.setTimeout(180000);const ctx=await localContext({closePool:false}),f=await navigationFixture(await ctx.account());
  const baseline=new Map<string,any>(),tabSizes=new Map<string,any>(),pagers=new Map<string,any>(),rows:any[]=[];
  async function verify(state:string){for(const config of configurations){
-  await page.setViewportSize({width:config.width,height:config.height});await page.evaluate(font=>document.documentElement.style.fontSize=font+'%',config.font);
+  await page.setViewportSize({width:config.width,height:config.height});await page.evaluate(font=>{document.documentElement.style.fontSize=font+'%';document.querySelector('.course-workspace')!.scrollTop=0;},config.font);
   const measured=await page.evaluate(selectors=>{
    const fixed=selectors.map(selector=>{const r=document.querySelector(selector)!.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};});
    const r=document.querySelector('.course-content')!.getBoundingClientRect();
    const outside=['.course-header','.course-tabbar','.course-footer'].map(s=>{const c=getComputedStyle(document.querySelector(s)!);return {background:c.backgroundColor,borders:[c.borderTopWidth,c.borderRightWidth,c.borderBottomWidth,c.borderLeftWidth]};});
    const tabs=[...document.querySelectorAll('.course-tab')].map(e=>{const r=e.getBoundingClientRect();return {y:r.y,width:r.width,height:r.height};});
    const input=document.querySelector('#course-page')?.getBoundingClientRect(),jump=document.querySelector('[data-action=c-jump]')?.getBoundingClientRect();
-   return {fixed,content:{x:r.x,width:r.width},outside,tabs,pager:input&&jump?{inputX:input.x,inputY:input.y,inputHeight:input.height,jumpX:jump.x,jumpY:jump.y,jumpWidth:jump.width,jumpHeight:jump.height}:null,overflow:document.documentElement.scrollWidth>innerWidth,bodyScroll:scrollY,readingHeight:document.querySelector('.course-reading')!.clientHeight};
+   return {fixed,content:{x:r.x,width:r.width},outside,tabs,pager:input&&jump?{inputX:input.x,inputY:input.y,inputHeight:input.height,jumpX:jump.x,jumpY:jump.y,jumpWidth:jump.width,jumpHeight:jump.height}:null,overflow:document.documentElement.scrollWidth>innerWidth,workspaceHeight:document.querySelector('.course-workspace')!.scrollHeight,bodyScroll:scrollY,readingHeight:document.querySelector('.course-reading')!.clientHeight};
   },rectSelectors);
   const key=JSON.stringify(config);
   if(baseline.has(key))expect(measured.fixed,state+' '+key).toEqual(baseline.get(key));else baseline.set(key,measured.fixed);
   for(const i of [0,1,3]){expect(measured.fixed[i].x).toBe(measured.content.x);expect(measured.fixed[i].width).toBe(measured.content.width);}
   for(const outer of measured.outside){expect(outer.background).toBe('rgba(0, 0, 0, 0)');expect(outer.borders).toEqual(['0px','0px','0px','0px']);}
-  expect(measured.fixed[3].y+measured.fixed[3].height).toBeLessThanOrEqual(config.height);expect(measured.readingHeight).toBeGreaterThanOrEqual(44);expect(measured.overflow).toBe(false);expect(measured.bodyScroll).toBe(0);
+  expect(measured.fixed[3].y+measured.fixed[3].height).toBeLessThanOrEqual(Math.max(config.height,measured.workspaceHeight)+1);expect(measured.readingHeight).toBeGreaterThanOrEqual(44);expect(measured.overflow).toBe(false);expect(measured.bodyScroll).toBe(0);
   for(const tab of measured.tabs){if(tabSizes.has(key))expect(tab).toEqual(tabSizes.get(key));else tabSizes.set(key,tab);expect(tab.height).toBe(measured.fixed[rectSelectors.indexOf('[data-action=c-index]')].height);}
   if(measured.pager){if(pagers.has(key))expect(measured.pager).toEqual(pagers.get(key));else pagers.set(key,measured.pager);}
+  for(const index of [5,6,7,8]){const button=measured.fixed[index],header=measured.fixed[0];expect(button.y,state+' header button').toBeGreaterThanOrEqual(header.y);expect(button.y+button.height,state+' complete header button').toBeLessThanOrEqual(header.y+header.height);}
+  const next=page.locator('[data-action=c-next]');if(await next.isVisible()){await next.scrollIntoViewIfNeeded();await expect(next).toBeInViewport();
+  const hit=await next.evaluate(e=>{const r=e.getBoundingClientRect(),target=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {reachable:e.contains(target),rect:{y:r.y,height:r.height},target:target?.outerHTML.slice(0,200)};});if(!hit.reachable)await page.screenshot({path:dir+'/footer-failure.png'});expect(hit.reachable,state+' '+key+' footer reachable '+JSON.stringify(hit)).toBe(true);
+  if(config.width===480&&config.font===200&&state==='short')await page.screenshot({path:dir+'/short-footer-480-200.png'});
+  await page.locator('.course-workspace').evaluate(e=>{e.scrollTop=0;});}
   rows.push({state,config,...measured});
   if(config.width===1920&&config.font===100||config.width===480&&config.font===200)await page.screenshot({path:`${dir}/${state}-${config.width}-${config.height}-${config.font}.png`});
  }}
  try{
-  await mkdir(dir,{recursive:true});await page.goto('/');await action(page,'use-code');await page.getByLabel('Código de acesso',{exact:true}).fill(f.code);await action(page,'code-submit');await expect(page.locator('.study-areas')).toBeVisible();await action(page,'contests');await action(page,'contest');await action(page,'discipline');await action(page,'open-course');await expect(page.locator('.course-index')).toBeVisible();await expect(page.locator('.course-header-controls button')).toHaveCount(4);await expect(page.locator('.course-content [data-action=c-review]')).toBeVisible();await expect(page.locator('.course-content [data-action=c-marks]')).toBeVisible();await verify('index');
+  await mkdir(dir,{recursive:true});await page.goto('/');await action(page,'use-code');await page.getByLabel('Código de acesso',{exact:true}).fill(f.code);await action(page,'code-submit');await expect(page.locator('.study-home')).toBeVisible();await page.getByRole('button',{name:/^Abrir Banco de Dados — /}).click();await expect(page.locator('.course-index')).toBeVisible();await expect(page.locator('.course-header-controls button')).toHaveCount(4);await expect(page.locator('.course-content [data-action=c-review]')).toBeVisible();await expect(page.locator('.course-content [data-action=c-marks]')).toBeVisible();await verify('index');
   await action(page,'c-topic');await verify('short');await action(page,'c-next');await verify('long');await page.locator('.course-reading').evaluate(e=>{e.scrollTop=e.scrollHeight;});await verify('scrolled');
   await action(page,'c-bookmark');await action(page,'c-marks');await verify('marks');await action(page,'c-review');await verify('review');
   await action(page,'c-index');await page.locator('[data-action=c-topic]').last().click();await idle(page);await page.getByLabel('FROM',{exact:true}).check();await action(page,'c-answer');await expect(page.locator('.course-feedback')).toBeVisible();await verify('feedback');await action(page,'c-source');await expect(page.locator('#course-page')).toHaveCount(0);await verify('source');

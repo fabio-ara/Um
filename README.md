@@ -11,6 +11,8 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 [Manual](docs/repertorio-historias-v2.md) · [Provas e limites](docs/repertorio-historias-v2-provas.md) · [APK 0.10.0](https://github.com/fabio-ara/Um/releases/tag/v0.10.0). **O aceite de compreensão com uma pessoa permanece pendente.**
 
 
+**Candidata local 0.10.1:** entrada direta, abas Estudar e Meu repertório, escrita e coleção na mesma área, comandos com nomes visíveis e escolha revogável de exemplos. [Mudanças, provas e disponibilidade](docs/simplificacao-0.10.1.md). A distribuição acima continua na 0.10.0.
+
 ## Como o Um procura ensinar
 
 O percurso é organizado pelas relações que precisam ser compreendidas. Um exemplo apresenta uma situação; a explicação mostra o que acontece e por quê; a terminologia técnica nomeia o que foi construído; uma formulação mais geral permite reconhecer o conceito em outro contexto. Essa sequência orienta a autoria, sem impor o mesmo molde a todas as telas.
@@ -33,7 +35,7 @@ Veja [perfis e questionários](docs/perfis-questionarios.md).
 
 ## Como estudar
 
-Na entrada, escolha seu perfil e siga por **Início → Concursos → concurso e cargo → disciplina → edições**. A preparação e as perguntas ficam no contexto da disciplina. Abrir o cartão de uma edição pronta mostra seu índice. Um assunto retoma a posição registrada e abre em uma aba; assuntos e fontes podem permanecer abertos para consulta.
+Na candidata 0.10.1, entre na conta ou use o código recebido; escolha um perfil somente quando houver mais de um. **Estudar** apresenta cursos, preparações e questionários diretamente. Abrir o cartão de uma edição pronta mostra seu índice. Um assunto retoma a posição registrada e abre em uma aba; assuntos e fontes podem permanecer abertos para consulta.
 
 Três registros ajudam a organizar o estudo e têm significados diferentes:
 

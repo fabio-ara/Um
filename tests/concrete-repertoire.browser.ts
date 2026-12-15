@@ -11,7 +11,7 @@ async function fixture(page:Page){
  const ctx=await localContext({closePool:false}),owner=await ctx.account(),call=(task:any,args:any)=>execute(task,args,owner,'app') as Promise<any>;
  const profileId=(await call('profile_create',{operationId:uuid(),self:false,fields:{name:'Pessoa fictícia — repertório concreto'}})).result.profileId;
  const code=await call('study_code_create',{operationId:uuid(),profileId,courseIds:[],questionnaireIds:[],repertoireAccess:true});
- await page.goto('/');await page.getByRole('button',{name:'Usar código de acesso',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-areas')).toBeVisible();
+ await page.goto('/');await page.getByRole('button',{name:'Usar código',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();await expect(page.locator('.study-home')).toBeVisible();
  await open(page);
  const refs=async()=> (await ctx.admin.query('select * from um.guided_references where profile_id=$1 order by created_at,id',[profileId])).rows;
  const items=async()=> (await ctx.admin.query('select * from um.memory_items where profile_id=$1 order by created_at,id',[profileId])).rows;
@@ -34,7 +34,7 @@ test('lista plural, última linha, campos inline, vazio, no-op, retorno e medida
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');await page.setViewportSize({width:320,height:850});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await next(page);await expect(page.getByRole('heading',{name:'Pratos e comidas',exact:true})).toBeVisible();
   const before=await f.items();expect(before.find(i=>i.provenance.questionId==='coz_pratos.preparo').value).toBe('selected_without_detail');
   await page.getByRole('button',{name:'Abrir referência 1: Bolo, com milho',exact:true}).click();await next(page);expect(await f.items()).toEqual(before);
-  await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await open(page);await page.getByRole('button',{name:'Abrir referência 1: Bolo, com milho',exact:true}).click();await expect(check).toBeChecked();await expect(page.locator('[data-concrete-field="coz_pratos.componentes.nomes"]')).toHaveValue('milho\novos');
+  await page.reload();await expect(page.locator('.study-home')).toBeVisible();await open(page);await page.getByRole('button',{name:'Abrir referência 1: Bolo, com milho',exact:true}).click();await expect(check).toBeChecked();await expect(page.locator('[data-concrete-field="coz_pratos.componentes.nomes"]')).toHaveValue('milho\novos');
   await check.uncheck();await page.getByRole('checkbox',{name:'Sei como é preparado ou já acompanhei o preparo.',exact:true}).uncheck();await next(page);expect((await f.items()).filter(i=>i.guided_active)).toHaveLength(3);
   await page.getByRole('button',{name:'Abrir referência 1: Bolo, com milho',exact:true}).click();await check.check();await expect(page.locator('[data-concrete-field="coz_pratos.componentes.nomes"]')).toHaveValue('milho\novos');
  }finally{await f.ctx.close();}
@@ -50,7 +50,7 @@ test('falhas locais e sessão expirada mantêm texto; recibo perdido não duplic
   await page.route('**/api/data_epoch_get',r=>r.fulfill({status:401,contentType:'application/json',body:JSON.stringify({ok:false,error:{code:'UNAUTHENTICATED',message:'Sessão expirada. Entre novamente para confirmar.'}})}));
   await next(page);await expect(page.locator('[data-concrete-error]')).toContainText('Sessão expirada');await expect(page.locator('[data-row]').first()).toHaveValue('Rascunho preservado');expect(await f.refs()).toHaveLength(0);await page.unroute('**/api/data_epoch_get');
   let lostId='';await page.route('**/api/concrete_inventory_save',async route=>{const response=await route.fetch();if(!lostId){lostId=route.request().postDataJSON().operationId;await route.abort('failed');}else await route.fulfill({response});});
-  await next(page);await expect(page.getByRole('heading',{name:'Pratos e comidas',exact:true})).toBeVisible();await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await open(page);
+  await next(page);await expect(page.getByRole('heading',{name:'Pratos e comidas',exact:true})).toBeVisible();await page.reload();await expect(page.locator('.study-home')).toBeVisible();await open(page);
   await expect(page.getByRole('button',{name:'Abrir referência 1: Rascunho preservado',exact:true})).toBeVisible();expect(await f.refs()).toHaveLength(1);expect(lostId).not.toBe('');expect((await f.ctx.admin.query('select id from um.study_operations where id=$1 and profile_id=$2',[lostId,f.profileId])).rows).toHaveLength(1);
  }finally{await f.ctx.close();}
 });
@@ -114,7 +114,7 @@ test('lista vazia, coleção livre, nomes longos seguros, paginação e busca',a
   await page.getByLabel('Buscar nesta lista').fill('<script>');await page.getByLabel('Buscar nesta lista').press('Tab');await page.getByRole('button',{name:/^Abrir referência 1:/}).click();expect(await page.evaluate(()=>(globalThis as any).concreteInjected)).toBeUndefined();
   const col=concreteBank.collections.find(c=>c.id===concreteBank.other_collection_id)!;for(const a of col.aspects){await page.locator(`[data-aspect="${a.id}"]`).check();for(const field of a.fields)await expect(page.locator(`[data-concrete-field="${field.id}"]`).first()).toBeVisible();}await next(page);expect(await f.refs()).toHaveLength(25);
   await expect(page.getByLabel('Buscar nesta lista')).toHaveValue('<script>');await expect(page.locator('.concrete-list article')).toHaveCount(1);await expect(page.getByRole('button',{name:/^Abrir referência 1:/})).toBeFocused();
-  await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await open(page);await expect(page.getByLabel('Buscar nesta lista')).toHaveValue('<script>');await expect(page.locator('.concrete-list article')).toHaveCount(1);
+  await page.reload();await expect(page.locator('.study-home')).toBeVisible();await open(page);await expect(page.getByLabel('Buscar nesta lista')).toHaveValue('<script>');await expect(page.locator('.concrete-list article')).toHaveCount(1);
  }finally{await f.ctx.close();}
 });
 
@@ -127,7 +127,7 @@ test('exclusão remota durante edição offline retira cache e impede replay ant
   const session=await exchangeStudyCode({code:f.code}),student=studyIdentity('Bearer '+session.token)!;
   const epoch=await execute('memory_epoch_get',{profileId:f.profileId},student,'app') as any;await execute('guided_reference_delete',{operationId:uuid(),profileId:f.profileId,referenceId:ref.id,expectedEpoch:epoch.epoch},student,'app');
   let staleWrites=0;page.on('request',r=>{if(r.url().endsWith('/api/concrete_details_save'))staleWrites++;});await context.setOffline(false);await expect(page.locator('.concrete-list article')).toHaveCount(0);expect(staleWrites).toBe(0);expect((await f.items()).every(i=>i.value===null)).toBe(true);
-  await next(page);await expect(page.getByRole('button',{name:'Retomar uma referência',exact:true})).toHaveCount(0);await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await open(page);await expect(page.locator('main')).not.toContainText('Não ressuscitar');
+  await next(page);await expect(page.getByRole('button',{name:'Retomar uma referência',exact:true})).toHaveCount(0);await page.reload();await expect(page.locator('.study-home')).toBeVisible();await open(page);await expect(page.locator('main')).not.toContainText('Não ressuscitar');
  }finally{await context.setOffline(false);await f.ctx.close();}
 });
 

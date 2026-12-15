@@ -16,7 +16,7 @@ test('pilotos v3: leitura das 67 telas, dois perfis, retomada, fontes e geometri
  const reads=await Promise.all([0,1,2].map(async i=>JSON.parse(await readFile(`.local/proofs/contest-v3/read-${i}.json`,'utf8'))));
  const proof:any={at:new Date().toISOString(),kind:'Chrome real, pilotos sintéticos locais',screens:[],geometry:[],recall:[]};
  await page.setViewportSize({width:390,height:844});await page.goto('/');await expect(page.getByRole('heading',{name:'Entrar no Um'})).toBeVisible();await page.screenshot({path:dir+'/entry.png'});
- await page.getByRole('button',{name:'Entrar na conta',exact:true}).click();await page.getByLabel('E-mail',{exact:true}).fill(demo.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(demo.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
+ await page.getByLabel('E-mail',{exact:true}).fill(demo.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(demo.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
  await openStudies(page);await expect(page.locator('#profile')).toBeVisible();
  for(const i of [0,2,1]){
   const c=demo.courses[i],read=reads[i],byId=new Map<string,any>(read.items.map((x:any)=>[x.id,x.body]));

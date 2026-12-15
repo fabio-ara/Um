@@ -1,3 +1,4 @@
+import {mountRepertoire as mountLegacyResponses} from './repertoire-view.ts';
 import {mountStories} from './story-view.ts';
 import {semanticField,semanticSections,isOrdinaryFragment} from '../repertoire-semantics.ts';
 import {entryFields,earlierContextFields} from '../repertoire-entry-fields.ts';
@@ -16,17 +17,17 @@ type LegacyValue=any;
 type LegacyPending={id:string;itemId:string;itemRevision:number;value:LegacyValue};
 type Detail={needsHydration?:boolean;entryKind?:string;sourceOnly?:boolean;newMemory?:string;primaryReferenceId?:string;collectionId:string;label:string;nameDraft?:string;pendingName?:{id:string;label:string};baseRevision:number;value:ConcreteDetails;baseline:ConcreteDetails;privateFields:string[];baselinePrivate:string[];pending?:{id:string;value:ConcreteDetails;privateFields:string[];legacyPrivacy?:Record<string,boolean>;label?:string;newMemory?:string;fragmentEdits?:Record<string,any>};conflict?:boolean;organizationHistory?:any[];legacy?:any[];legacyDrafts?:Record<string,LegacyValue>;legacyPending?:LegacyPending;legacyNeedsRefresh?:boolean;incomingRelations?:any[];history?:any[];fragments?:any[];originals?:any[];sourceReferences?:any[];readingLinks?:any[];ambiguousTargetIds?:string[];legacyPrivateDrafts?:Record<string,boolean>;legacyBaseRevisions?:Record<string,number>};
 type Workspace={lastRoute?:Route;themeAnswers?:Record<string,boolean>;inlineReferenceId?:string;contextTargets?:string[];showEntryDetails?:boolean;hiddenReferenceIds?:string[];earlier?:any[];responses?:Record<string,{item:any;draft?:any;pending?:{id:string;value:any;state?:string;privateOnly?:boolean};conflict?:boolean;remote?:any;privateDraft?:boolean;history?:any[];readingLink?:any}>;route:Route;inventories:Record<string,Row[]>;details:Record<string,Detail>;references:Record<string,any>;needsReconciliation?:boolean;lastReferenceId?:string};
-type Options={privateStories?:boolean;profileId:string;api:StudyApi;store:OfflineStore;onExit:()=>void;onBackChange?:(back:()=>void)=>void};
+type Options={profileLabel?:string;privateStories?:boolean;profileId:string;api:StudyApi;store:OfflineStore;onExit:()=>void;onBackChange?:(back:()=>void)=>void;initialRoute?:Route};
 const workspaceKey='natural-workspace:1';
 const empty=():ConcreteDetails=>({selected:[],fields:{},common:{}});
 const icons:Record<string,string>={cozinha:'recipe',musica:'audio',livros:'book-open',filmes:'film',jogos:'game',ideias:'idea',atividades:'clipboard-list',lugares:'landmark',pessoas:'account',estudos:'book-text'};
-const button=(text:string,action:string,extra='')=>['theme','add-type'].includes(action)?`<button type="button" data-concrete="${action}" ${extra}>${esc(text)}</button>`:`<button type="button" class="icon-button" aria-label="${esc(text)}" data-concrete="${action}" ${extra}>${renderUiIcon(action==='story-new'?'plus':action==='stories'?'search':/save|continue/.test(action)?'ready-state':/back|exit|previous/.test(action)?'arrow-left':/delete|remove/.test(action)?'trash':/add|inventory/.test(action)?'plus':/privacy/.test(action)?'key':/history/.test(action)?'history':/edit/.test(action)?'edit':/search/.test(action)?'search':'arrow-right')}</button>`;
+const button=(text:string,action:string,extra='')=>`<button type="button" class="icon-button icon-button--labeled" aria-label="${esc(text)}" data-concrete="${action}" ${extra}><span>${esc(text)}</span></button>`;
 const equal=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 
-export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>void>{
+async function mountDetails(root:HTMLElement,o:Options):Promise<()=>void>{
  const controller=new AbortController(),tag=crypto.randomUUID();const scroller=root.closest<HTMLElement>('.shell')??root;let disposed=false,busy=false,epoch=0,notice='',error='',page=0,search='',server:any=null,previousDispose:(()=>void)|undefined;
  const workspace:Workspace=(await o.store.record(workspaceKey) as Workspace|null)??{route:{view:'themes'},inventories:{},details:{},references:{}};
- workspace.lastRoute??=workspace.route.view!=='themes'?structuredClone(workspace.route):undefined;let route:Route={view:'themes'};if(route.collectionId)workspace.inventories[route.collectionId]??=[{id:crypto.randomUUID(),label:'',expectedRevision:0}];page=route.page??0;search=route.search??'';history.replaceState({...history.state,umConcrete:tag,route},'');let refs:any[]=[],listUnavailable=false,total=0,hasNext=false,showSearch=false,chain:Promise<unknown>=Promise.resolve();const stack:Route[]=[];let focusAfterBusy:string|undefined;let showTypes=false;
+ workspace.lastRoute??=workspace.route.view!=='themes'?structuredClone(workspace.route):undefined;let route:Route=o.initialRoute??{view:'themes'};if(route.collectionId)workspace.inventories[route.collectionId]??=[{id:crypto.randomUUID(),label:'',expectedRevision:0}];page=route.page??0;search=route.search??'';history.replaceState({...history.state,umConcrete:tag,route},'');let refs:any[]=[],listUnavailable=false,total=0,hasNext=false,showSearch=false,chain:Promise<unknown>=Promise.resolve();const stack:Route[]=[];let focusAfterBusy:string|undefined;let showTypes=false;
  const scope=()=>({profileId:o.profileId,referenceId:route.referenceId!});
  const newRow=():Row=>({id:crypto.randomUUID(),label:'',expectedRevision:0});
  const save=()=>{workspace.route=route;if(route.view!=='themes')workspace.lastRoute=structuredClone(route);const snapshot=structuredClone(workspace);const next=chain.then(()=>o.store.putRecord(workspaceKey,snapshot));chain=next.catch(()=>{});return next;};
@@ -151,7 +152,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   }
   if(route.view==='inventory'){let row=currentRow();if(!row){row=newRow();workspace.inventories[c().id].push(row);}route.itemId=row.id;await prepareInline(row.id);workspace.inlineReferenceId=row.id;}
   if(route.view==='earlier'){const result=await o.api('natural_earlier_list',{profileId:o.profileId,themeId:route.themeId,offset:page*20,limit:20});workspace.earlier=result.items;hasNext=result.nextOffset!==null;epoch=result.epoch;}
-  if(route.view==='response'){workspace.responses??={};const result=await o.api('natural_earlier_get',{profileId:o.profileId,itemId:route.itemId});const known=workspace.responses[route.itemId!];if((known?.draft!==undefined||known?.privateDraft!==undefined)&&known.item.revision!==result.item.revision){known.conflict=true;known.remote=result.item;}else if(!known?.pending){workspace.responses[route.itemId!]={...known,item:result.item,history:result.history,readingLink:result.readingLink};}epoch=result.epoch;}
+  if(route.view==='response'){workspace.responses??={};const result=await o.api('natural_earlier_get',{profileId:o.profileId,itemId:route.itemId});const known=workspace.responses[route.itemId!];if((known?.draft!==undefined||known?.privateDraft!==undefined)&&known.item.revision!==result.item.revision){known.conflict=true;known.remote=result.item;}else if(!known?.pending){workspace.responses[route.itemId!]={...known,item:result.item,history:result.history,readingLink:result.readingLink};}epoch=result.epoch;if(route.panel==='edit'&&workspace.responses[route.itemId!].draft===undefined)workspace.responses[route.itemId!].draft=structuredClone(result.item.value);}
  }
  async function navigate(next:Route,push=true,nextNotice=''){
   delete workspace.inlineReferenceId;
@@ -162,7 +163,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
   await save();render(true);if(!push||route.focusReferenceId){scroller.scrollTop=route.scrollTop??0;focusAfterBusy=route.focusReferenceId;restoreReferenceFocus();}
  }
  async function leave(){await save();o.onExit();}
- const back=async()=>{if(previousDispose){previousDispose();previousDispose=undefined;render(true);o.onBackChange?.(back);return;}if(route.panel&&route.panel!=='edit'){if(route.returnReferenceId){await navigate({view:'detail',referenceId:route.returnReferenceId,collectionId:route.collectionId},false);return;}delete route.panel;if(route.view==='detail')delete route.itemId;delete route.fieldId;delete route.editName;await save();render(true);return;}if(route.view==='themes')await leave();else if(route.view==='detail'||route.view==='inventory')await navigate(returnList(),false);else if(route.view==='response')await navigate({view:'earlier',themeId:route.themeId},false);else await navigate({view:'themes'},false);};
+ const back=async()=>{if(previousDispose){previousDispose();previousDispose=undefined;render(true);o.onBackChange?.(back);return;}if(route.panel&&route.panel!=='edit'){if(route.returnReferenceId){await navigate({view:'detail',referenceId:route.returnReferenceId,collectionId:route.collectionId},false);return;}delete route.panel;if(route.view==='detail')delete route.itemId;delete route.fieldId;delete route.editName;await save();render(true);return;}if(o.initialRoute&&route.view===o.initialRoute.view||route.view==='themes')await leave();else if(route.view==='detail'||route.view==='inventory')await navigate(returnList(),false);else if(route.view==='response')await navigate({view:'earlier',themeId:route.themeId},false);else await navigate({view:'themes'},false);};
  o.onBackChange?.(back);
  function confirmInlineContext(row:Row,revision:number){
   const detail=workspace.details[row.id];if(!detail)return;detail.baseRevision=revision;if(row.pendingContext){detail.baseline=structuredClone(row.pendingContext.value);detail.baselinePrivate=[...row.pendingContext.privateFields];delete row.pendingContext;}
@@ -424,7 +425,7 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
    if(action==='delete'&&await confirmRemoval('Excluir esta referência, seu histórico e os conteúdos que dependem dela?',el,controller.signal)){
     const receipt=await o.api('natural_entry_delete',{...scope(),operationId:crypto.randomUUID(),expectedEpoch:epoch,expectedRevision:d().baseRevision});if(receipt.status!=='confirmed')throw Error('A exclusão aguarda sincronização. Não há confirmação de exclusão no servidor ainda.');forget(route.referenceId!);await navigate({view:'list',collectionId:c().id});
    }
-   if(action==='previous'){await save();previousDispose=await mountPrevious(root,{...o,onExit:()=>void leave().catch(fail)});}
+   if(action==='previous'){await save();previousDispose=await mountPrevious(root,{...o,initialRoute:undefined,onExit:()=>void leave().catch(fail)});}
   }catch(e){fail(e);}finally{busy=false;reflectBusy();}
  },{signal:controller.signal});
  const refresh=async()=>{if(busy||disposed||previousDispose)return;busy=true;reflectBusy();const active=document.activeElement as HTMLInputElement|null,selection=active?.selectionStart,selectionEnd=active?.selectionEnd,scroll=scroller.scrollTop;
@@ -443,4 +444,22 @@ export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>vo
  window.addEventListener('popstate',event=>{if(disposed||previousDispose)return;if(event.state?.umConcrete===tag){stack.pop();void navigate(event.state.route,false).catch(fail);}else void leave().catch(fail);},{signal:controller.signal});
  try{await load();}catch(e){fail(e);}render();
  return()=>{disposed=true;controller.abort();previousDispose?.();};
+}
+
+/** The writing surface owns the collection; older editors are optional details. */
+export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>void>{
+ let disposed=false,childDispose:(()=>void)|undefined;
+ root.innerHTML=`<p class="profile-in-use">Perfil: ${esc(o.profileLabel??'Meu perfil')}</p><div data-repertoire-home></div><div data-repertoire-detail hidden></div>`;
+ const home=root.querySelector<HTMLElement>('[data-repertoire-home]')!,detail=root.querySelector<HTMLElement>('[data-repertoire-detail]')!;
+ const scroller=root.closest<HTMLElement>('.shell')??root;
+ const homeDispose=await mountStories(home,{...o,home:true,onLegacy:async(item:any)=>{
+  const scroll=scroller.scrollTop;home.hidden=true;detail.hidden=false;
+  const initialRoute:Route=item.target==='theme'?{view:'list',collectionId:item.collectionId}:item.target==='response'?{view:'response',itemId:item.id,panel:'edit'}:item.target==='draft'?item.route:{view:'detail',referenceId:item.id,collectionId:item.collectionId,panel:'edit'};
+  const onExit=()=>{childDispose?.();childDispose=undefined;detail.innerHTML='';detail.hidden=true;home.hidden=false;home.dispatchEvent(new CustomEvent('um-collection-return'));scroller.scrollTop=scroll;};
+  if(item.target==='concrete-draft')childDispose=await mountPrevious(detail,{...o,initialRoute:item.route,onExit});
+  else if(item.target==='guided-draft'){const {mountRepertoire}=await import('./guided-repertoire-view.ts');childDispose=await mountRepertoire(detail,{...o,initialRoute:item.route,onExit});}
+  else childDispose=item.target==='history'||item.target==='legacy-answer'?await mountLegacyResponses(detail,{...o,initialView:'history',initialQuestion:item.questionKey,onExit}):await mountDetails(detail,{...o,initialRoute,onExit});
+  if(disposed)childDispose?.();
+ }});
+ return()=>{disposed=true;homeDispose();childDispose?.();};
 }

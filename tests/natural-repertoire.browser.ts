@@ -7,14 +7,14 @@ test.setTimeout(120000);test.use({actionTimeout:15000});
 
 test('espaguete: três campos, um Salvar, leitura sem duplicação e retorno em 390 px',async({page})=>{
  const f=await fixture(page);try{
-  await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await expect(page.locator('input,textarea,select')).toHaveCount(0);
-  await page.getByRole('button',{name:'Adicionar',exact:true}).click();await expect(page.locator('input,textarea')).toHaveCount(3);await expect(page.getByRole('combobox',{name:'Tipo',exact:true})).toBeVisible();await expect(page.locator('.natural-reading details')).toHaveCount(0);
+  await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await expect(page.locator('[data-repertoire-detail] input,[data-repertoire-detail] textarea,[data-repertoire-detail] select')).toHaveCount(0);
+  await page.getByRole('button',{name:'Adicionar',exact:true}).click();await expect(page.locator('[data-repertoire-detail] input,[data-repertoire-detail] textarea')).toHaveCount(3);await expect(page.getByRole('combobox',{name:'Tipo',exact:true})).toBeVisible();await expect(page.locator('.natural-reading details')).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText(/Nome digitado|Usar um nome já salvo|Retirar ligação|Adicionar linha|nomes marcados|Informações opcionais sobre este nome/);
   await page.getByLabel('Nome do prato',{exact:true}).fill('Espaguete ao molho sugo');await page.getByLabel('Culinária ou modo de cozinhar (opcional)',{exact:true}).fill('Italiana');
   const story='Aprendi esta comida numa tarde tranquila. Lembro do cheiro do molho e de esperar à mesa; para mim, esse tempo importa.';await page.getByLabel('O que você conhece ou lembra dessa comida? (opcional)',{exact:true}).fill(story);
   await mkdir('.local/simple-browser',{recursive:true});await page.screenshot({path:'.local/simple-browser/spaghetti-add-390.png',fullPage:true});await save(page);await expect(page.locator('.natural-saved-card')).toHaveCount(1);
-  await page.getByRole('button',{name:'Espaguete ao molho sugo',exact:true}).click();await expect(page.locator('[data-entry-field="comida.facet.culinarias"]')).toHaveValue('Italiana');await expect(page.locator('[data-entry-field="comida.detail"]')).toHaveValue(story);await expect(page.locator('input,textarea')).toHaveCount(3);await page.screenshot({path:'.local/simple-browser/spaghetti-read-390.png',fullPage:true});
-  await edit(page);await expect(page.locator('input,textarea,select')).toHaveCount(3);await expect(page.getByLabel('Nome do prato',{exact:true})).toHaveValue('Espaguete ao molho sugo');await expect(page.getByLabel('Culinária ou modo de cozinhar (opcional)',{exact:true})).toHaveValue('Italiana');await save(page);await more(page,'Histórico');await expect(page.locator('main')).toContainText(story);
+  await page.getByRole('button',{name:'Espaguete ao molho sugo',exact:true}).click();await expect(page.locator('[data-entry-field="comida.facet.culinarias"]')).toHaveValue('Italiana');await expect(page.locator('[data-entry-field="comida.detail"]')).toHaveValue(story);await expect(page.locator('[data-repertoire-detail] input,[data-repertoire-detail] textarea')).toHaveCount(3);await page.screenshot({path:'.local/simple-browser/spaghetti-read-390.png',fullPage:true});
+  await edit(page);await expect(page.locator('[data-repertoire-detail] input,[data-repertoire-detail] textarea,[data-repertoire-detail] select')).toHaveCount(3);await expect(page.getByLabel('Nome do prato',{exact:true})).toHaveValue('Espaguete ao molho sugo');await expect(page.getByLabel('Culinária ou modo de cozinhar (opcional)',{exact:true})).toHaveValue('Italiana');await save(page);await more(page,'Histórico');await expect(page.locator('main')).toContainText(story);
  }finally{await f.ctx.close();}
 });
 
@@ -37,7 +37,7 @@ test('cadastro offline e edição posterior conservam rascunho e uma única iden
   await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await context.setOffline(true);await add(page,['Comida offline sintética']);await page.getByRole('button',{name:'Comida offline sintética',exact:true}).click();await edit(page);
   await page.locator('[data-entry-field="comida.detail"]').fill('Texto guardado sem conexão');await list(page);await page.getByRole('button',{name:'Comida offline sintética',exact:true}).click();await context.setOffline(false);
   await expect.poll(async()=>(await f.call('natural_reference_list',{profileId:f.profileId})).total,{timeout:30000}).toBe(1);await edit(page);await expect(page.locator('[data-entry-field="comida.detail"]')).toHaveValue('Texto guardado sem conexão');await save(page);await expect(page.locator('[data-entry-field="comida.detail"]')).toHaveValue('Texto guardado sem conexão');
-  await list(page);await page.reload();await expect(page.locator('.study-areas')).toBeVisible();await f.open();await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await expect(page.locator('.natural-saved-card')).toHaveCount(1);
+  await list(page);await page.reload();await expect(page.locator('.study-home')).toBeVisible();await f.open();await page.getByRole('button',{name:'Cozinha e comida',exact:true}).click();await expect(page.locator('.natural-saved-card')).toHaveCount(1);
  }finally{await context.setOffline(false);await f.ctx.close();}
 });
 
@@ -47,7 +47,7 @@ test('sem transporte com indicador online: item pendente aparece e confirmação
   await page.route('**/api/**',route=>route.abort());expect(await page.evaluate(()=>navigator.onLine)).toBe(true);
   await add(page,['Prato sintético sem transporte']);await expect(page.locator('.natural-saved-card')).toHaveCount(1);
   await expect(page.locator('.natural-saved-card')).toContainText('Aguardando sincronização');
-  await page.unroute('**/api/**');await page.getByRole('button',{name:'Conexão e sincronização',exact:true}).click();
+  await page.unroute('**/api/**');await page.evaluate(()=>window.dispatchEvent(new Event('online')));
   await expect.poll(async()=>(await f.call('natural_reference_list',{profileId:f.profileId})).total,{timeout:30000}).toBe(1);
   await expect(page.locator('[data-concrete-status]')).toHaveText('Alterações confirmadas.');await expect(page.locator('[data-concrete-error]')).toBeEmpty();
   await expect(page.locator('.natural-saved-card')).toHaveCount(1);
@@ -66,7 +66,7 @@ test('preferências: trecho opcional, confirmação explícita e fila offline se
  const f=await fixture(page);
  try{
   const preparationId=(await f.call('preparation_request',{operationId:uuid(),profileId:f.profileId,objective:{purpose:'personal_integration',goal:'Ensaio sintético de preferências'}})).result.preparationId;
-  await page.getByRole('button',{name:'Conta',exact:true}).click();await page.getByRole('button',{name:'Estudos anteriores e integração pessoal',exact:true}).click();await page.locator(`[data-preparation="${preparationId}"]`).click();
+  await page.getByRole('button',{name:'Estudar',exact:true}).click();await page.locator(`[data-preparation="${preparationId}"]`).click();
   const open=()=>page.getByRole('button',{name:'Como prefiro as explicações (opcional)',exact:true}).click();await open();
   await page.locator('[data-style="preferences"]').fill('Prefiro um exemplo antes do termo.');await page.locator('[data-style="mode"]').selectOption('new');await page.locator('[data-style="text"]').fill('Eu comparo uma lista pequena antes de generalizar.');
   await page.getByRole('button',{name:'Guardar preferência',exact:true}).click();await expect(page.locator('[data-style-status]')).toContainText('Confirme que o trecho');

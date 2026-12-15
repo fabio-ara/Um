@@ -13,7 +13,7 @@ test('seleção grega e comparação preparada preservam âncora e origem',async
  await page.goto('/');await page.getByRole('button',{name:'Conta',exact:true}).click();
  await page.getByLabel('E-mail',{exact:true}).fill(student.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(student.credentials.password);
  await page.getByRole('button',{name:'Entrar',exact:true}).click();
- await expect(page.getByRole('button',{name:'Concursos',exact:true})).toBeVisible();await openStudies(page);
+ await expect(page.getByRole('button',{name:'Estudar',exact:true})).toBeVisible();await openStudies(page);
  await page.locator(`[data-action=reader][data-project="${demo.projectId}"]`).click();
  await expect(page.getByRole('region',{name:'Leitor de estudo'})).toBeVisible();
  await page.locator('.tab-list>summary').click();

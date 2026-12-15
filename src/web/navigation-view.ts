@@ -1,12 +1,6 @@
 import {escapeHtml as esc} from './dom.ts';
 import {renderUiIcon as icon} from './icons.js';
 
-export const studyAreas=[
- ['clipboard-list','Concursos'],['landmark','Humanidades e sociedade'],
- ['languages','Idiomas'],['palette','Artes'],
- ['atom','Ciências naturais e aplicações'],['sigma','Matemática e computação'],
-] as const;
-export function areaGrid(){return `<div class="study-areas" aria-label="Áreas de estudo">${studyAreas.map(([symbol,name],i)=>`<button type="button" class="study-area" ${i?'disabled':'data-action="contests"'}><span class="area-icon">${icon(symbol)}</span><span>${esc(name)}</span></button>`).join('')}</div>`;}
 export type ContestCourse={id:string;title:string;active_revision:number|null;metadata:{contest:string;role:string;discipline:string}};
 export function contestGroups(courses:ContestCourse[]){
  const groups=new Map<string,{key:string;title:string;role:string;courses:ContestCourse[]}>();

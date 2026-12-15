@@ -1,5 +1,7 @@
 # Provas e limites — repertório v2
 
+Registro histórico da 0.10.0. A correção [0.10.1](simplificacao-0.10.1.md) substitui **U01**: ações de destino ou alteração têm nome visível; ícones isolados apenas para efeitos claros. **N01** passa a exigir a área de escrita “O que você quer contar?” no primeiro toque. A grade de temas e a exigência universal de ícones não são critérios de aceite da versão corrigida.
+
 Data: 15/12/2026. Base: `bbf2d5ba5f7b0ea3b7a451d150268835daf5cdc5`. Os ensaios usam contas, referências, histórias e cursos fictícios, com Auth/Postgres/API locais. Esta evidência não é publicação em produção nem aceite de uma pessoa.
 
 ## Executor e revisão

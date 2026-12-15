@@ -1274,7 +1274,7 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
     const tabChanged = lastTabRendered !== activeTabId;
     const tab = activeTab();
     let body = '';
-    if (fatalError) body = `<section class="reader-card" role="alert"><h2>Leitor indisponível</h2><p>${h(fatalError)}</p><button type="button" class="control icon-button" data-action="exit" aria-label="Sair do leitor">${commandIcon('close')}</button></section>`;
+    if (fatalError) body = `<section class="reader-card" role="alert"><h2>Leitor indisponível</h2><p>${h(fatalError)}</p><button type="button" class="control icon-button icon-button--labeled" data-action="exit" aria-label="Sair do leitor">${commandIcon('close')}<span class="icon-button__label">Sair do leitor</span></button></section>`;
     else if (!booted) body = `<div class="reader-loading" role="status">Carregando leitor…</div>`;
     else if (!tab) body = `<div class="reader-loading">Nenhuma aba aberta.</div>`;
     else if (tab.kind === 'unit') body = renderUnit(tab);
@@ -1302,7 +1302,7 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
           <div class="reader-head-actions">
             ${originVisible ? iconButton('reposition', 'Voltar à origem', 'tab-origin') : ''}
             ${iconButton('arrow-left', 'Sair do leitor', 'exit')}
-            ${options.onUpdate?iconButton('reset','Conferir e atualizar este estudo','update-study'):''}
+            ${options.onUpdate?iconButton('reset','Conferir e atualizar este estudo','update-study','',{visibleLabel:'Atualizar estudo'}):''}
           </div>
         </header>
         <div class="reader-status" role="status" aria-live="polite">${h(statuses.join(' · '))}</div>
@@ -1312,7 +1312,7 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
     for(const el of rootEl.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>('input[data-field],textarea[data-field]')){const draft=inputDrafts.get(el.dataset.field!);if(draft&&!tabChanged){el.value=draft.value;if(draft.focused){el.focus({preventScroll:true});if(draft.start!==null&&draft.end!==null)el.setSelectionRange(draft.start,draft.end);}}}
 
     const actionIcons:Record<string,string>={'open-sources':'book-text','open-resource':'sparkles','practice-start':'play','practice-next':'arrow-right','open-record-source':'reposition','share-note':'upload','reply-comment':'prompt','save-reply':'save','toggle-context':'more','open-source':'book-open','capture-selection':'preview','source-prev':'arrow-left','source-next':'arrow-right','toggle-form':'edit','save-note':'save','save-term':'save','save-observation':'review','save-comment':'prompt','open-edition':'book-open','open-manual-source':'book-text','edit-note':'edit','edit-term':'edit','save-note-edit':'save','save-term-edit':'save','cancel-edit':'remove-state','ask-delete':'remove-state','confirm-delete':'remove-state','cancel-delete':'remove-state'};
-    for(const button of rootEl.querySelectorAll<HTMLButtonElement>('button.control')){const label=button.textContent?.trim()||'Abrir';button.setAttribute('aria-label',label);button.title=label;button.classList.remove('control');button.classList.add('icon-button');button.innerHTML=renderUiIcon(actionIcons[button.dataset.action||'']||'more');}
+    for(const button of rootEl.querySelectorAll<HTMLButtonElement>('button.control')){const label=button.textContent?.trim()||'Abrir';button.setAttribute('aria-label',label);button.title=label;button.classList.remove('control');button.classList.add('icon-button','icon-button--labeled');button.innerHTML=renderUiIcon(actionIcons[button.dataset.action||'']||'more')+'<span class="icon-button__label">'+escapeHtml(label)+'</span>';}
     if(reloadingComments)for(const button of rootEl.querySelectorAll<HTMLButtonElement>('button[data-comment],button[data-action="reload-comments"]'))button.disabled=true;
     const main = rootEl.querySelector('[data-role="main"]') as HTMLElement | null;
     if (main) {
@@ -1357,7 +1357,7 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
       <section class="reader-card">
         <div class="section-head"><h2>Referências documentais</h2><span class="count">${groups.length} passagem(ns)</span></div>
         <p class="muted">As passagens citadas ficam agrupadas por passagem na aba de fontes. Relações são apenas as declaradas.</p>
-        <button type="button" class="control icon-button" data-action="open-sources" data-unit="${h(unit.id)}" aria-label="Abrir fontes">${commandIcon('edit')}</button>
+        <button type="button" class="control icon-button icon-button--labeled" data-action="open-sources" data-unit="${h(unit.id)}" aria-label="Abrir fontes">${commandIcon('edit')}<span class="icon-button__label">Abrir fontes</span></button>
       </section>
       ${renderResourcesSection(unit)}
       ${renderPracticeSection()}
@@ -1394,7 +1394,7 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
       <div class="record-head"><h3>${h(resource.title)}</h3><span class="badge">${h(RESOURCE_TYPE[resource.type] || resource.type)}</span></div>
       <p class="muted">${h(resource.purpose)}</p>
       ${resource.inspection === 'pending' ? '<p class="warning">Inspeção pendente.</p>' : ''}
-      <button type="button" class="control icon-button" data-action="open-resource" data-resource="${h(resource.id)}" aria-label="Abrir recurso">${commandIcon('edit')}</button>
+      <button type="button" class="control icon-button icon-button--labeled" data-action="open-resource" data-resource="${h(resource.id)}" aria-label="Abrir recurso">${commandIcon('edit')}<span class="icon-button__label">Abrir recurso</span></button>
     </article>`).join('');
     return sectionWrap('resources', 'Recursos preparados', prepared.length, content);
   }
@@ -1404,8 +1404,8 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
     if (practiceLoading) content = `<p class="muted" role="status">Carregando prática…</p>`;
     else if (practice && practice.unitId === currentUnitId) content = renderPractice();
     else content = `<div class="button-row">
-      <button type="button" class="control icon-button" data-action="practice-start" data-errors="false" aria-label="Praticar todas">${commandIcon('ready-state')}</button>
-      <button type="button" class="control icon-button" data-action="practice-start" data-errors="true" aria-label="Refazer erros">${commandIcon('reset')}</button>
+      <button type="button" class="control icon-button icon-button--labeled" data-action="practice-start" data-errors="false" aria-label="Praticar todas">${commandIcon('ready-state')}<span class="icon-button__label">Praticar todas</span></button>
+      <button type="button" class="control icon-button icon-button--labeled" data-action="practice-start" data-errors="true" aria-label="Refazer erros">${commandIcon('reset')}<span class="icon-button__label">Refazer erros</span></button>
     </div><p class="muted">A prática é separada da leitura e não avança a unidade.</p>`;
     return sectionWrap('practice', 'Prática', practice?.questions.length || 0, content);
   }
@@ -1415,22 +1415,22 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
     if (practice.error) {
       return `<div class="practice-card" role="alert"><p class="warning">${h(practice.error)}</p>
         <div class="button-row">
-          <button type="button" class="control icon-button" data-action="practice-start" data-errors="${practice.errorsOnly}" aria-label="Tentar novamente">${commandIcon('reset')}</button>
-          <button type="button" class="control icon-button" data-action="practice-start" data-errors="false" aria-label="Praticar todas">${commandIcon('ready-state')}</button>
+          <button type="button" class="control icon-button icon-button--labeled" data-action="practice-start" data-errors="${practice.errorsOnly}" aria-label="Tentar novamente">${commandIcon('reset')}<span class="icon-button__label">Tentar novamente</span></button>
+          <button type="button" class="control icon-button icon-button--labeled" data-action="practice-start" data-errors="false" aria-label="Praticar todas">${commandIcon('ready-state')}<span class="icon-button__label">Praticar todas</span></button>
         </div></div>`;
     }
     if (practice.finished) {
       return `<div class="practice-card" data-role="practice-feedback" tabindex="-1"><h3>Sequência concluída</h3>
         <p class="muted">A unidade permanece na mesma posição.</p>
         <div class="button-row">
-          <button type="button" class="control icon-button" data-action="practice-start" data-errors="false" aria-label="Refazer todas">${commandIcon('reset')}</button>
-          <button type="button" class="control icon-button" data-action="practice-start" data-errors="true" aria-label="Refazer erros">${commandIcon('reset')}</button>
+          <button type="button" class="control icon-button icon-button--labeled" data-action="practice-start" data-errors="false" aria-label="Refazer todas">${commandIcon('reset')}<span class="icon-button__label">Refazer todas</span></button>
+          <button type="button" class="control icon-button icon-button--labeled" data-action="practice-start" data-errors="true" aria-label="Refazer erros">${commandIcon('reset')}<span class="icon-button__label">Refazer erros</span></button>
         </div></div>`;
     }
     const question = practice.questions[practice.index];
     if (!question) {
       return `<div class="practice-card"><p class="muted">${practice.errorsOnly ? 'Nenhum erro pendente nesta sequência.' : 'Nenhuma questão disponível para esta unidade.'}</p>
-        <button type="button" class="control icon-button" data-action="practice-start" data-errors="false" aria-label="Praticar todas">${commandIcon('ready-state')}</button></div>`;
+        <button type="button" class="control icon-button icon-button--labeled" data-action="practice-start" data-errors="false" aria-label="Praticar todas">${commandIcon('ready-state')}<span class="icon-button__label">Praticar todas</span></button></div>`;
     }
     const feedback = practice.feedback;
     return `<div class="practice-card" data-role="practice-question" tabindex="-1">
@@ -1481,8 +1481,8 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
             <label class="field-label" for="edit-note-${h(item.id)}">Texto da nota</label>
             <textarea id="edit-note-${h(item.id)}" class="field-input" data-field="edit-note-text" rows="4">${h(data.text || '')}</textarea>
             <div class="button-row">
-              <button type="button" class="control icon-button" data-action="save-note-edit" data-record="${h(item.id)}" aria-label="Salvar alterações">${commandIcon('ready-state')}</button>
-              <button type="button" class="control icon-button" data-action="cancel-edit" data-kind="note" aria-label="Cancelar">${commandIcon('close')}</button>
+              <button type="button" class="control icon-button icon-button--labeled" data-action="save-note-edit" data-record="${h(item.id)}" aria-label="Salvar alterações">${commandIcon('ready-state')}<span class="icon-button__label">Salvar alterações</span></button>
+              <button type="button" class="control icon-button icon-button--labeled" data-action="cancel-edit" data-kind="note" aria-label="Cancelar">${commandIcon('close')}<span class="icon-button__label">Cancelar</span></button>
             </div>
           </div>`
         : `<p class="record-text" dir="auto">${h(data.text || '')}</p>`;
@@ -1490,15 +1490,15 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
         ? `<div class="warning" role="alert">
             <p>Confirmar exclusão desta nota? A âncora e o texto serão removidos.</p>
             <div class="button-row">
-              <button type="button" class="control icon-button" data-action="confirm-delete" data-kind="note" data-record="${h(item.id)}" aria-label="Excluir definitivamente">${commandIcon('trash')}</button>
-              <button type="button" class="control icon-button" data-action="cancel-delete" data-kind="note" aria-label="Cancelar">${commandIcon('close')}</button>
+              <button type="button" class="control icon-button icon-button--labeled" data-action="confirm-delete" data-kind="note" data-record="${h(item.id)}" aria-label="Excluir definitivamente">${commandIcon('trash')}<span class="icon-button__label">Excluir definitivamente</span></button>
+              <button type="button" class="control icon-button icon-button--labeled" data-action="cancel-delete" data-kind="note" aria-label="Cancelar">${commandIcon('close')}<span class="icon-button__label">Cancelar</span></button>
             </div>
           </div>`
         : `<div class="button-row">
-            ${anchor ? `<button type="button" class="control icon-button" data-action="open-record-source" data-anchor="${anchorRef(anchor)}" aria-label="Ver no contexto">${commandIcon('book-open')}</button>` : ''}
-            <button type="button" class="control icon-button" data-action="edit-note" data-record="${h(item.id)}" aria-label="Editar">${commandIcon('edit')}</button>
-            <button type="button" class="control icon-button" data-action="ask-delete" data-kind="note" data-record="${h(item.id)}" aria-label="Excluir">${commandIcon('trash')}</button>
-            <button type="button" class="control icon-button" data-action="share-note" data-record="${h(item.id)}" data-revision="${Number(item.revision) || 0}" ${sharedNotes.has(item.id) ? 'disabled' : ''} aria-label="${sharedNotes.has(item.id) ? 'Compartilhada' : 'Compartilhar como comentário'}">${commandIcon('link')}</button>
+            ${anchor ? `<button type="button" class="control icon-button icon-button--labeled" data-action="open-record-source" data-anchor="${anchorRef(anchor)}" aria-label="Ver no contexto">${commandIcon('book-open')}<span class="icon-button__label">Ver no contexto</span></button>` : ''}
+            <button type="button" class="control icon-button icon-button--labeled" data-action="edit-note" data-record="${h(item.id)}" aria-label="Editar">${commandIcon('edit')}<span class="icon-button__label">Editar</span></button>
+            <button type="button" class="control icon-button icon-button--labeled" data-action="ask-delete" data-kind="note" data-record="${h(item.id)}" aria-label="Excluir">${commandIcon('trash')}<span class="icon-button__label">Excluir</span></button>
+            <button type="button" class="control icon-button icon-button--labeled" data-action="share-note" data-record="${h(item.id)}" data-revision="${Number(item.revision) || 0}" ${sharedNotes.has(item.id) ? 'disabled' : ''} aria-label="${sharedNotes.has(item.id) ? 'Compartilhada' : 'Compartilhar como comentário'}">${commandIcon('link')}<span class="icon-button__label">${sharedNotes.has(item.id) ? 'Compartilhada' : 'Compartilhar como comentário'}</span></button>
           </div>`;
       return `<article class="record-card">
         ${quotePreview(anchor?.exact)}
@@ -1535,8 +1535,8 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
             <label class="field-label" for="edit-definition-${h(item.id)}">Definição</label>
             <textarea id="edit-definition-${h(item.id)}" class="field-input" data-field="edit-definition" rows="4">${h(data.definition || '')}</textarea>
             <div class="button-row">
-              <button type="button" class="control icon-button" data-action="save-term-edit" data-record="${h(item.id)}" aria-label="Salvar alterações">${commandIcon('ready-state')}</button>
-              <button type="button" class="control icon-button" data-action="cancel-edit" data-kind="term" aria-label="Cancelar">${commandIcon('close')}</button>
+              <button type="button" class="control icon-button icon-button--labeled" data-action="save-term-edit" data-record="${h(item.id)}" aria-label="Salvar alterações">${commandIcon('ready-state')}<span class="icon-button__label">Salvar alterações</span></button>
+              <button type="button" class="control icon-button icon-button--labeled" data-action="cancel-edit" data-kind="term" aria-label="Cancelar">${commandIcon('close')}<span class="icon-button__label">Cancelar</span></button>
             </div>
           </div>`
         : `<p class="record-text" dir="auto">${h(data.definition || '')}</p>`;
@@ -1544,14 +1544,14 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
         ? `<div class="warning" role="alert">
             <p>Confirmar exclusão deste termo? A âncora e a definição serão removidas.</p>
             <div class="button-row">
-              <button type="button" class="control icon-button" data-action="confirm-delete" data-kind="term" data-record="${h(item.id)}" aria-label="Excluir definitivamente">${commandIcon('trash')}</button>
-              <button type="button" class="control icon-button" data-action="cancel-delete" data-kind="term" aria-label="Cancelar">${commandIcon('close')}</button>
+              <button type="button" class="control icon-button icon-button--labeled" data-action="confirm-delete" data-kind="term" data-record="${h(item.id)}" aria-label="Excluir definitivamente">${commandIcon('trash')}<span class="icon-button__label">Excluir definitivamente</span></button>
+              <button type="button" class="control icon-button icon-button--labeled" data-action="cancel-delete" data-kind="term" aria-label="Cancelar">${commandIcon('close')}<span class="icon-button__label">Cancelar</span></button>
             </div>
           </div>`
         : `<div class="button-row">
-            ${anchor ? `<button type="button" class="control icon-button" data-action="open-record-source" data-anchor="${anchorRef(anchor)}" aria-label="Ver no contexto">${commandIcon('book-open')}</button>` : ''}
-            <button type="button" class="control icon-button" data-action="edit-term" data-record="${h(item.id)}" aria-label="Editar">${commandIcon('edit')}</button>
-            <button type="button" class="control icon-button" data-action="ask-delete" data-kind="term" data-record="${h(item.id)}" aria-label="Excluir">${commandIcon('trash')}</button>
+            ${anchor ? `<button type="button" class="control icon-button icon-button--labeled" data-action="open-record-source" data-anchor="${anchorRef(anchor)}" aria-label="Ver no contexto">${commandIcon('book-open')}<span class="icon-button__label">Ver no contexto</span></button>` : ''}
+            <button type="button" class="control icon-button icon-button--labeled" data-action="edit-term" data-record="${h(item.id)}" aria-label="Editar">${commandIcon('edit')}<span class="icon-button__label">Editar</span></button>
+            <button type="button" class="control icon-button icon-button--labeled" data-action="ask-delete" data-kind="term" data-record="${h(item.id)}" aria-label="Excluir">${commandIcon('trash')}<span class="icon-button__label">Excluir</span></button>
           </div>`;
       return `<article class="record-card">
         <div class="record-head"><h3>${h(data.term || '')}</h3>${review ? '<span class="badge">Revisão pendente</span>' : ''}</div>
@@ -1758,8 +1758,8 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
         <p class="muted">${group.provenance.map(p => h(PROVENANCE[p?.kind] || p?.kind || 'Proveniência')).filter(Boolean).join(' · ')}</p>
         ${group.provenance.some(p => (p?.limitations || []).length) ? `<p class="muted">Limites: ${group.provenance.flatMap(p => p?.limitations || []).map(h).join('; ')}</p>` : ''}
         <div class="button-row">
-          <button type="button" class="control icon-button" data-action="toggle-context" data-group="${h(group.key)}" aria-expanded="${open}" aria-label="${open ? 'Recolher contexto' : 'Expandir contexto'}">${commandIcon('more')}</button>
-          <button type="button" class="control icon-button" data-action="open-source" data-anchor="${anchorRef(anchor)}" aria-label="Abrir fonte">${commandIcon('edit')}</button>
+          <button type="button" class="control icon-button icon-button--labeled" data-action="toggle-context" data-group="${h(group.key)}" aria-expanded="${open}" aria-label="${open ? 'Recolher contexto' : 'Expandir contexto'}">${commandIcon('more')}<span class="icon-button__label">${open ? 'Recolher contexto' : 'Expandir contexto'}</span></button>
+          <button type="button" class="control icon-button icon-button--labeled" data-action="open-source" data-anchor="${anchorRef(anchor)}" aria-label="Abrir fonte">${commandIcon('edit')}<span class="icon-button__label">Abrir fonte</span></button>
         </div>
         ${context}
       </article>`;
@@ -1779,7 +1779,7 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
             <div class="record-head"><h3>${h(meta.title)}</h3><span class="badge">${h(RELATION[target.relation] || target.relation)}</span></div>
             <p class="meta-line">${h(target.anchor.locator||"Passagem correspondente")}</p>
             <p class="quote" dir="auto">${h(target.anchor.exact)}</p>
-            <button type="button" class="control icon-button" data-action="open-edition" data-anchor="${anchorRef(target.anchor)}" aria-label="Abrir edição vinculada">${commandIcon('edit')}</button>
+            <button type="button" class="control icon-button icon-button--labeled" data-action="open-edition" data-anchor="${anchorRef(target.anchor)}" aria-label="Abrir edição vinculada">${commandIcon('edit')}<span class="icon-button__label">Abrir edição vinculada</span></button>
           </article>`;
         }).join('')
       : `<p class="muted">${hasAnchor ? 'Não há correspondência preparada com outra edição para esta passagem.' : 'Sem âncora verificada nesta fonte. A troca por vínculo está indisponível.'}</p>`;
@@ -1788,7 +1788,7 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
       ? `<div class="manual-source">
           <label class="field-label" for="manual-source">Navegar outra fonte manualmente</label>
           <select id="manual-source" class="field-select" data-role="manual-source">${manualOptions}</select>
-          <button type="button" class="control icon-button" data-action="open-manual-source" data-tab="${h(tab.id)}" aria-label="Abrir fonte manualmente">${commandIcon('edit')}</button>
+          <button type="button" class="control icon-button icon-button--labeled" data-action="open-manual-source" data-tab="${h(tab.id)}" aria-label="Abrir fonte manualmente">${commandIcon('edit')}<span class="icon-button__label">Abrir fonte manualmente</span></button>
           <p class="muted">A navegação manual abre a fonte na primeira página; nenhuma posição ou âncora é transferida.</p>
         </div>`
       : '<p class="muted">Nenhuma outra fonte identificada no índice.</p>';
@@ -1824,9 +1824,9 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
       ${renderEditionsSection(tab)}
       <div class="source-blocks">${blocks || '<p class="muted">Nenhum bloco nesta página.</p>'}</div>
       <div class="button-row">
-        <button type="button" class="control icon-button" data-action="capture-selection" aria-label="Usar seleção">${commandIcon('ready-state')}</button>
-        ${offset > 0 ? `<button type="button" class="control icon-button" data-action="source-prev" data-tab="${h(tab.id)}" data-offset="${Math.max(0, offset - SOURCE_LIMIT)}" aria-label="Anterior">${commandIcon('arrow-left')}</button>` : ''}
-        ${next !== null ? `<button type="button" class="control icon-button" data-action="source-next" data-tab="${h(tab.id)}" data-offset="${next}" aria-label="Próxima">${commandIcon('arrow-right')}</button>` : ''}
+        <button type="button" class="control icon-button icon-button--labeled" data-action="capture-selection" aria-label="Usar seleção">${commandIcon('ready-state')}<span class="icon-button__label">Usar seleção</span></button>
+        ${offset > 0 ? `<button type="button" class="control icon-button icon-button--labeled" data-action="source-prev" data-tab="${h(tab.id)}" data-offset="${Math.max(0, offset - SOURCE_LIMIT)}" aria-label="Anterior">${commandIcon('arrow-left')}<span class="icon-button__label">Anterior</span></button>` : ''}
+        ${next !== null ? `<button type="button" class="control icon-button icon-button--labeled" data-action="source-next" data-tab="${h(tab.id)}" data-offset="${next}" aria-label="Próxima">${commandIcon('arrow-right')}<span class="icon-button__label">Próxima</span></button>` : ''}
       </div>
       <p class="muted">Selecione texto com o mouse ou teclado dentro de um bloco. A seleção vira âncora com fonte, revisão e bloco.</p>
       ${renderSelectionPanel(tab)}
@@ -1840,16 +1840,16 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
       return `<article class="match-card">
         <div class="record-head"><h3>${h(resource?.title || 'Recurso')}</h3><span class="badge">${match.match === 'exact' ? 'exato' : 'contém'}</span></div>
         <p class="muted">${h(resource?.purpose || '')}</p>
-        <button type="button" class="control icon-button" data-action="open-resource" data-resource="${h(match.id)}" aria-label="Abrir recurso">${commandIcon('edit')}</button>
+        <button type="button" class="control icon-button icon-button--labeled" data-action="open-resource" data-resource="${h(match.id)}" aria-label="Abrir recurso">${commandIcon('edit')}<span class="icon-button__label">Abrir recurso</span></button>
       </article>`;
     }).join('');
     const formBlock = (name: string, body: string) => `<div class="selection-form" data-form-block>
       <p class="field-label">${h(name)}</p>${body}
-      <div class="button-row"><button type="button" class="control icon-button" data-action="toggle-form" data-form-name="${name}" aria-label="Fechar">${commandIcon('close')}</button></div>
+      <div class="button-row"><button type="button" class="control icon-button icon-button--labeled" data-action="toggle-form" data-form-name="${name}" aria-label="Fechar">${commandIcon('close')}<span class="icon-button__label">Fechar</span></button></div>
     </div>`;
     let form = '';
-    if (openForm === 'note') form = formBlock('Nota privada', `<label class="field-label" for="note-text">Texto da nota</label><textarea id="note-text" class="field-input" data-field="note-text" rows="4"></textarea><button type="button" class="control icon-button" data-action="save-note" aria-label="Salvar nota">${commandIcon('ready-state')}</button>`);
-    if (openForm === 'term') form = formBlock('Vocabulário', `<label class="field-label" for="term-field">Termo</label><input id="term-field" class="field-input" data-field="term"><label class="field-label" for="definition-field">Definição</label><textarea id="definition-field" class="field-input" data-field="definition" rows="4"></textarea><button type="button" class="control icon-button" data-action="save-term" aria-label="Salvar vocabulário">${commandIcon('ready-state')}</button>`);
+    if (openForm === 'note') form = formBlock('Nota privada', `<label class="field-label" for="note-text">Texto da nota</label><textarea id="note-text" class="field-input" data-field="note-text" rows="4"></textarea><button type="button" class="control icon-button icon-button--labeled" data-action="save-note" aria-label="Salvar nota">${commandIcon('ready-state')}<span class="icon-button__label">Salvar nota</span></button>`);
+    if (openForm === 'term') form = formBlock('Vocabulário', `<label class="field-label" for="term-field">Termo</label><input id="term-field" class="field-input" data-field="term"><label class="field-label" for="definition-field">Definição</label><textarea id="definition-field" class="field-input" data-field="definition" rows="4"></textarea><button type="button" class="control icon-button icon-button--labeled" data-action="save-term" aria-label="Salvar vocabulário">${commandIcon('ready-state')}<span class="icon-button__label">Salvar vocabulário</span></button>`);
     if (openForm === 'observation') form = formBlock('Observação', `<label class="field-label" for="observation-text">Observação</label><textarea id="observation-text" class="field-input" data-field="observation-text" rows="4"></textarea><div class="button-row">${iconButton('review', 'Registrar observação', 'save-observation')}</div>`);
     if (openForm === 'comment') form = formBlock('Comentário', `<label class="field-label" for="comment-text">Comentário</label><textarea id="comment-text" class="field-input" data-field="comment-text" rows="4"></textarea><div class="button-row">${iconButton('prompt', 'Enviar comentário', 'save-comment')}</div>`);
     return `<section class="selection-panel" aria-labelledby="selection-title">
@@ -1857,10 +1857,10 @@ export async function mountReader(root: HTMLElement, options: Options): Promise<
       <p class="quote" dir="auto">${h(selAnchor.exact)}</p>
       <p class="meta-line">Bloco ${h(selAnchor.elementId)} · posições ${selAnchor.start}–${selAnchor.end}</p>
       <div class="button-row">
-        <button type="button" class="control icon-button" data-action="toggle-form" data-form-name="note" aria-expanded="${openForm === 'note'}" aria-label="Nota privada">${commandIcon('edit')}</button>
-        <button type="button" class="control icon-button" data-action="toggle-form" data-form-name="term" aria-expanded="${openForm === 'term'}" aria-label="Vocabulário">${commandIcon('book-open')}</button>
-        <button type="button" class="control icon-button" data-action="toggle-form" data-form-name="observation" aria-expanded="${openForm === 'observation'}" aria-label="Observação">${commandIcon('edit')}</button>
-        <button type="button" class="control icon-button" data-action="toggle-form" data-form-name="comment" aria-expanded="${openForm === 'comment'}" aria-label="Comentário">${commandIcon('edit')}</button>
+        <button type="button" class="control icon-button icon-button--labeled" data-action="toggle-form" data-form-name="note" aria-expanded="${openForm === 'note'}" aria-label="Nota privada">${commandIcon('edit')}<span class="icon-button__label">Nota privada</span></button>
+        <button type="button" class="control icon-button icon-button--labeled" data-action="toggle-form" data-form-name="term" aria-expanded="${openForm === 'term'}" aria-label="Vocabulário">${commandIcon('book-open')}<span class="icon-button__label">Vocabulário</span></button>
+        <button type="button" class="control icon-button icon-button--labeled" data-action="toggle-form" data-form-name="observation" aria-expanded="${openForm === 'observation'}" aria-label="Observação">${commandIcon('edit')}<span class="icon-button__label">Observação</span></button>
+        <button type="button" class="control icon-button icon-button--labeled" data-action="toggle-form" data-form-name="comment" aria-expanded="${openForm === 'comment'}" aria-label="Comentário">${commandIcon('edit')}<span class="icon-button__label">Comentário</span></button>
       </div>
       ${form}
       <h4>Recursos correspondentes</h4>

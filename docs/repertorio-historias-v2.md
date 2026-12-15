@@ -1,24 +1,24 @@
 # Repertório: histórias, referências e autorização
 
-Um 0.10.0 publicado na web, no backend/MCP e no APK em 15/12/2026. A [conferência de cada canal](repertorio-historias-v2-provas.md) identifica a fonte exata e os limites. Este documento não contém um relato pessoal nem certifica aceite humano.
+Guia do repertório atualizado para a candidata 0.10.1. A [simplificação e suas provas](simplificacao-0.10.1.md) distinguem a implementação local da 0.10.0 publicada. Este documento não contém um relato pessoal nem certifica aceite humano.
 
 ## Escrever e reencontrar
 
-Em **Conta → Meu repertório**, a entrada abre os temas. O ícone de adicionar permite guardar uma palavra, uma frase ou uma história sem escolher um tipo de ficha. Título, data, nome de pessoa e endereço são facultativos. A busca de lembranças procura texto, título e expressão de período. Uma descrição pelos arredores já identifica um lugar; não há consulta automática a mapas.
+Na aba **Meu repertório**, a pergunta **O que você quer contar?** abre diretamente um campo para uma palavra, uma frase ou uma história. **Salvar** confirma a entrada. A coleção fica logo abaixo, com **Tudo**, **Pessoas e personagens** e **Lugares**; os dois catálogos permitem cadastrar mesmo vazios. A busca consulta todo o repertório autorizado, incluindo respostas antigas. **Detalhar por tema** conserva as perguntas específicas de comida, música, trabalho e demais assuntos. Título, data, nome de pessoa e endereço são facultativos. A busca de lembranças procura texto, título e expressão de período. Uma descrição pelos arredores já identifica um lugar; não há consulta automática a mapas.
 
-O texto é guardado como rascunho no aparelho durante a escrita. O ícone de confirmar grava a versão. “Aguardando envio” significa que a confirmação do servidor ainda não chegou. Retomar um rascunho ou o último ponto exige uma escolha explícita; entrar novamente no repertório não retoma involuntariamente a tela anterior.
+O texto é guardado como rascunho no aparelho durante a escrita. **Salvar** grava a versão. “Aguardando envio” significa que a confirmação do servidor ainda não chegou. Retomar um rascunho ou o último ponto exige uma escolha explícita; entrar novamente no repertório não retoma involuntariamente a tela anterior.
 
 Os itens dos temas abrem na edição. O cadastro de comida conserva nome, culinária e lembrança, com tipo quando aplicável. Selecionar ingrediente não cria uma pessoa. Os campos antigos preenchidos continuam editáveis; omitir um campo numa edição parcial não o apaga. Apagar explicitamente seu valor é uma decisão diferente.
 
-Os comandos usam ícones com nome acessível, foco, ajuda por teclado/toque prolongado e alvos de pelo menos 44 px. Nomes, opções, rótulos, texto de estudo e links para conteúdos conservam texto.
+As ações que mudam destino, salvam, compartilham ou excluem têm nome visível, nome acessível, foco e alvo de pelo menos 44 px. Ícones isolados ficam restritos a efeitos inequívocos, como fechar. Nenhuma ação exige passar o mouse ou segurar o dedo. Esta regra substitui U01 da V2. N01 exige a área de escrita no primeiro toque, inclusive durante a primeira sincronização.
 
 ## Vincular durante a escrita
 
-Selecione uma expressão e use o ícone de vínculo. Também é possível vincular a cena inteira sem seleção. Busque por nome, apelido, descrição ou categoria; escolha uma referência existente ou crie uma descrição ali. Ao voltar, a seleção e o ponto de escrita são restaurados.
+Selecione uma expressão e use **Marcar no texto**. O painel oferece **Pessoa**, **Personagem** e **Lugar**, com busca e criação ali mesmo. Também é possível vincular a cena inteira sem seleção. Busque por nome, apelido, descrição ou categoria; escolha uma referência existente ou crie uma descrição ali. Ao voltar, a seleção e o ponto de escrita são restaurados.
 
-Uma referência pode ser pessoa, personagem, animal, lugar, obra, grupo ou outro tipo. Categoria e apelidos são opcionais. Mesmo nome não significa mesma identidade. O tipo inicial é “Outra referência”; o aplicativo não deduz pessoas a partir de ingredientes, nomes de lugares ou palavras da cena. Tipos desconhecidos recebidos de uma versão mais nova são preservados.
+Uma referência pode ser pessoa, personagem, animal, lugar, obra, grupo ou outro tipo. Categoria e apelidos são opcionais. Mesmo nome não significa mesma identidade. O tipo é escolhido explicitamente; o aplicativo não deduz pessoas a partir de ingredientes, nomes de lugares ou palavras da cena. Tipos desconhecidos recebidos de uma versão mais nova são preservados.
 
-A história tem uma identidade única. “Também aparece em” e a lista de lembranças de uma referência abrem essa mesma história. Renomear uma referência não reescreve automaticamente a expressão usada no relato. Em Detalhes, a relação pode ser descrita em palavras próprias.
+A história tem uma identidade única. “Também aparece em” e a lista de lembranças de uma referência abrem essa mesma história. Renomear uma referência não reescreve automaticamente a expressão usada no relato. Em **Opções da lembrança**, a relação pode ser descrita em palavras próprias.
 
 Uma referência criada ou editada durante a escrita integra a confirmação da história. A operação é atômica: falha no vínculo não deixa uma referência órfã criada pela tentativa. A edição da referência fora de uma história tem recibo e rascunho próprios.
 
@@ -26,7 +26,7 @@ Uma referência criada ou editada durante a escrita integra a confirmação da h
 
 O primeiro texto confirmado permanece imutável em `original`. Alterações posteriores produzem histórico. O período é uma expressão livre, sem conversão compulsória em datas. Não se calcula uma cronologia ou um parentesco a partir de indícios.
 
-Em Detalhes, selecione **Organizar trechos e procedências** para marcar passagens como lembrança, hipótese, relato de outra pessoa, interpretação ou não informado. Cada marcação conserva a citação e pode receber uma leitura/correção. A ordem da leitura pode mudar sem alterar o original. A interpretação editorial de uma importação é apresentada como interpretação, separada da fonte literal.
+Em **Opções da lembrança**, selecione **Organizar trechos e procedências** para marcar passagens como lembrança, hipótese, relato de outra pessoa, interpretação ou não informado. Cada marcação conserva a citação e pode receber uma leitura/correção. A ordem da leitura pode mudar sem alterar o original. A interpretação editorial de uma importação é apresentada como interpretação, separada da fonte literal.
 
 Os intervalos usam pontos de código Unicode. Quando uma edição desloca um trecho de forma inequívoca, o vínculo acompanha o texto. Se a edição sobrepõe o trecho ou deixa ocorrências indistinguíveis, a marcação pede conferência; o sistema não adivinha qual ocorrência foi pretendida.
 
@@ -52,7 +52,7 @@ Desfazer requer confirmação no aplicativo. Retira somente registros criados pe
 
 ## Do relato ao curso
 
-Guardar uma história não compartilha nada. O titular escolhe uma passagem e prepara uma versão curta para uma finalidade. Essa versão pode omitir nomes e detalhes. Ela só chega ao autor depois da seleção e confirmação na preparação.
+Guardar uma história não compartilha nada. Na preparação, **Usar exemplos do meu repertório** permite escolher uma passagem e adaptar uma versão curta para aquela finalidade. **Continuar sem repertório** permite seguir sem selecionar referências. Essa versão pode omitir nomes e detalhes. Ela só chega ao autor depois da seleção e confirmação na preparação.
 
 ```mermaid
 flowchart LR
