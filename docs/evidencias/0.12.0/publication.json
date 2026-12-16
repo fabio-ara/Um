@@ -1,0 +1,57 @@
+{
+  "result": "pass",
+  "checkedAt": "2026-12-16T21:44:24.005911+00:00",
+  "version": "0.12.0",
+  "web": {
+    "product": "Um",
+    "head": "e6899cce956aa30d3b52e9a85f4f03dbfe386147",
+    "dirty": false,
+    "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+  },
+  "backend": {
+    "version": "0.12.0",
+    "revision": 34,
+    "source": "197b8e0d722650d643e0aeac8d3355192e839585",
+    "health": "ok",
+    "finalSourceRuntimeIdenticalFiles": 89
+  },
+  "android": {
+    "identity": {
+      "product": "Um",
+      "package": "com.fabioara.um",
+      "head": "e6899cce956aa30d3b52e9a85f4f03dbfe386147",
+      "dirty": false,
+      "kind": "release",
+      "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+    },
+    "apk_sha256": "d08023bae801d2a4e3d240e4305d236ef31af65274b96654deda18911f84861c",
+    "bytes": 4205473,
+    "certificate_sha256": "c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e",
+    "publicBytesEqual": true,
+    "publicChecksumEqual": true,
+    "installedFreshEqual": true,
+    "installedUpgradeEqual": true,
+    "versionCode": 32
+  },
+  "ci": {
+    "conclusion": "success",
+    "headSha": "e6899cce956aa30d3b52e9a85f4f03dbfe386147",
+    "url": "https://github.com/fabio-ara/Um/actions/runs/49909746107"
+  },
+  "pages": {
+    "conclusion": "success",
+    "headSha": "e6899cce956aa30d3b52e9a85f4f03dbfe386147",
+    "url": "https://github.com/fabio-ara/Um/actions/runs/49910819801"
+  },
+  "release": {
+    "isDraft": false,
+    "isPrerelease": false,
+    "tagName": "v0.12.0",
+    "targetCommitish": "e6899cce956aa30d3b52e9a85f4f03dbfe386147",
+    "url": "https://github.com/fabio-ara/Um/releases/tag/v0.12.0"
+  },
+  "schemaChanges": false,
+  "personalImport": false,
+  "realDataWritten": false,
+  "humanAcceptance": false
+}

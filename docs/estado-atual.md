@@ -1,5 +1,15 @@
 # Estado atual
 
+**16 de dezembro de 2026 — Um 0.12.0 publicado na web, no backend/MCP e no Android.** Coleção única, cadastro guiado compacto, leitura sem identificação duplicada e edição no próprio lugar. Perguntas progressivas, relações, tempo, originais e recuperação permanecem; listas não antecipam corpo privado. A autorização continua específica e revogável por curso.
+
+Web e APK: `e6899cce956aa30d3b52e9a85f4f03dbfe386147`. Backend v34: `197b8e0`, com os mesmos 89 arquivos de runtime da revisão final. APK código 32 e assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/49909746107) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49910819801) aprovados. Sem migração SQL, reset ou importação pessoal.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.12.0](https://github.com/fabio-ara/Um/releases/tag/v0.12.0) · [Antes/depois e jornadas](experiencia-0.12.0.md) · [Continuidade pública](continuidade-0.12.0.md).
+
+43 cenários selecionados de navegador e provas adicionais na web hospedada, MCP HTTPS/OAuth e Android 16 em emuladores, incluindo primeira instalação e atualização. Domínio, typecheck, build e CI conferidos no alcance da continuidade. **Sem aceite humano**, aparelho físico ou auditoria integral de leitor de tela; limitação da árvore dinâmica do UIAutomator documentada. Cursos comparativos somente no ambiente local fictício.
+
+## Histórico — ficha guiada 0.11.1
+
 **15 de dezembro de 2026 — Um 0.11.1 publicado na web, no backend/MCP e no Android.** Ficha guiada sem IA no preenchimento, perguntas próprias, respostas e ocasiões independentes, referências reutilizáveis, originais, rascunhos e conflitos. A entrada, as abas, a coleção e a autorização revogável por curso permanecem. O patch conserva a digitação rápida na busca Android.
 
 Fonte distribuída `ff463277d462fc660406cc51f8d585c1baa6f49e`, backend v33, APK código 31 e assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/49663873151) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49664839006) aprovados. A migração preservou os 3.126 registros nas 93 tabelas anteriores. Sem reset ou importação pessoal.

@@ -1,0 +1,33 @@
+{
+  "environment": "local-synthetic",
+  "package": "com.fabioara.um.debug",
+  "appMode": "local",
+  "apiBase": "http://127.0.0.1:4417",
+  "installed": {
+    "versionName": "0.12.0-debug",
+    "versionCode": "32"
+  },
+  "physicalDevice": false,
+  "android": "16",
+  "proofText": "Comida caseira de domingo",
+  "proofEditAppend": " com molho",
+  "pendingStatusBeforeReconnect": "Comida caseira de domingoEnvio pendenteNome ou descrição da comidaComida caseira de domingo com molhoSalvarConcluir depoisOcasião e contextoOcasiãoSem ocasião separadaOutra ocasiãoQuando, como você lembraPrecisar a época, se quiserNão lembro quandoUma fase ou ocasião já guardadaSem ligaçãoEm relação a esse marcoSem relação indicadaAntesDepoisDuranteIdade inicial, se souberIdade final, se souberFrequência, se quiserDuração, se quiserComeço conhecidoFim conhecidoAproximadoO que está incerto na época?Origem do que está contandoLembrançaHipóteseRelato de outra pessoaMinha interpretaçãoSem classificaçãoO que está incerto, se quiser indicarContinua qual resposta?NenhumaMudança em relação aNenhumaEstado da respostaRespondidaNão sei ou não lembroPrefiro pularAinda não respondiConferir envio pendente",
+  "targetQuestionId": "identity.label",
+  "singleAnswerCount": 1,
+  "receiptConfirmed": true,
+  "result": "pass",
+  "journeys": [
+    "first-touch",
+    "choose-family",
+    "choose-type",
+    "native-keyboard-type",
+    "native-back",
+    "server-readback",
+    "draft-change",
+    "offline-force-stop",
+    "reopen-draft",
+    "reconnect-save",
+    "receipt-exactly-once"
+  ],
+  "humanAcceptance": false
+}

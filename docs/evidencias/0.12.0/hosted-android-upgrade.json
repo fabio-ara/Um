@@ -1,0 +1,18 @@
+{
+  "result": "pass",
+  "version": "0.12.0",
+  "versionCode": 32,
+  "mode": "upgrade",
+  "signedRelease": true,
+  "priorSessionPreserved": true,
+  "nativeTypingAndSave": true,
+  "observedPixelFallback": true,
+  "dynamicAccessibilityTreeLost": true,
+  "freshHierarchyAfterRestart": true,
+  "serverSingleEntry": true,
+  "synthetic": true,
+  "physicalDevice": false,
+  "humanAcceptance": false,
+  "source": "197b8e0d722650d643e0aeac8d3355192e839585",
+  "phase": "initial upgrade candidate; final spacing patch verified separately"
+}

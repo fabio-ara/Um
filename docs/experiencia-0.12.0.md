@@ -37,6 +37,8 @@ As capturas usam somente dados fictícios e o retorno nativo do instrumento. As 
 | Corpo privado na resposta de listagem | Presente | Ausente; busca continua funcionando no servidor |
 | Abertura após coleção rolada | Título em y = −281,81 px | Título visível; voltar restaura rolagem e foco |
 
+Capturas comparáveis: cadastro [antes](evidencias/0.12.0/before-family-320.png) e [depois](evidencias/0.12.0/after-family-320.png); coleção [antes](evidencias/0.12.0/before-collection-360.png) e [depois](evidencias/0.12.0/after-collection-360.png); ficha antiga [antes](evidencias/0.12.0/before-legacy-top-360.png) e [depois](evidencias/0.12.0/after-legacy-360.png). [Oito itens em 320 px](evidencias/0.12.0/after-exact-eight-320.png) e [tema escuro com ampliação](evidencias/0.12.0/after-dark-200-390.png) completam a inspeção.
+
 As medidas reais da fixture substituem números ilustrativos anteriores. O JSON de evidências registra altura total, posição, rolagem e contagens; nenhum dado é cortado para reduzir a página. A coleção comparativa contém nove itens; provas separadas exercitam exatamente oito e 28.
 
 ## Dados, compatibilidade e autoria

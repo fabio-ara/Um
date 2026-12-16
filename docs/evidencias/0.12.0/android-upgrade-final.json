@@ -1,0 +1,22 @@
+{
+  "result": "pass",
+  "version": "0.12.0",
+  "versionCode": 32,
+  "mode": "upgrade",
+  "signedRelease": true,
+  "priorSessionPreserved": true,
+  "nativeTypingAndSave": false,
+  "existingEntryReadback": true,
+  "createdRecords": 0,
+  "source": "e6899cce956aa30d3b52e9a85f4f03dbfe386147",
+  "observedPixelFallback": true,
+  "dynamicAccessibilityTreeLost": true,
+  "freshHierarchyAfterRestart": true,
+  "serverSingleEntry": true,
+  "synthetic": true,
+  "physicalDevice": false,
+  "humanAcceptance": false,
+  "earlierVersion": "0.11.1 code31, via initial 0.12.0 candidate",
+  "finalApkHashVerified": true,
+  "noUninstallOrReset": true
+}

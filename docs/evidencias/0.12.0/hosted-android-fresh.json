@@ -1,0 +1,20 @@
+{
+  "result": "pass",
+  "version": "0.12.0",
+  "versionCode": 32,
+  "mode": "fresh",
+  "signedRelease": true,
+  "priorSessionPreserved": false,
+  "nativeTypingAndSave": true,
+  "observedPixelFallback": true,
+  "dynamicAccessibilityTreeLost": true,
+  "freshHierarchyAfterRestart": true,
+  "serverSingleEntry": true,
+  "synthetic": true,
+  "physicalDevice": false,
+  "humanAcceptance": false,
+  "source": "e6899cce956aa30d3b52e9a85f4f03dbfe386147",
+  "firstInstallAbsentPackageAsserted": true,
+  "normalPasswordLogin": true,
+  "bootSystemUiAnrObserved": true
+}

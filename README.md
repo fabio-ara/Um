@@ -6,11 +6,13 @@ A preparação acontece na conversa com o ChatGPT conectado ao Um. O assistente 
 
 [Abrir o Um](https://fabio-ara.github.io/Um/) · [APK para Android](https://github.com/fabio-ara/Um/releases/latest) · [Manual do Um](docs/manual.md)
 
-**15 de dezembro de 2026 — Um 0.11.1 publicado na web, no backend/MCP e no Android.** Ficha guiada sem IA no preenchimento, perguntas próprias, respostas e ocasiões independentes, referências reutilizáveis, originais, rascunhos e conflitos. A entrada, as abas, a coleção e a autorização revogável por curso permanecem. O patch conserva a digitação rápida na busca Android.
+**16 de dezembro de 2026 — Um 0.12.0 publicado na web, no backend/MCP e no Android.** Coleção única, cadastro guiado compacto, leitura sem identificação duplicada e edição no próprio lugar. Perguntas progressivas, relações, tempo, originais e recuperação permanecem; listas não antecipam corpo privado. A autorização continua específica e revogável por curso.
 
-Fonte distribuída `ff463277d462fc660406cc51f8d585c1baa6f49e`, backend v33, APK código 31 e assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/49663873151) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49664839006) aprovados. A migração preservou os 3.126 registros nas 93 tabelas anteriores. Sem reset ou importação pessoal.
+Web e APK: `e6899cce956aa30d3b52e9a85f4f03dbfe386147`. Backend v34: `197b8e0`, com os mesmos 89 arquivos de runtime da revisão final. APK código 32 e assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/49909746107) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49910819801) aprovados. Sem migração SQL, reset ou importação pessoal.
 
-[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.11.1](https://github.com/fabio-ara/Um/releases/tag/v0.11.1) · [Mudanças e jornadas](docs/ficha-guiada-0.11.0.md) · [Continuidade para a próxima revisão](docs/continuidade-0.11.1.md).
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.12.0](https://github.com/fabio-ara/Um/releases/tag/v0.12.0) · [Antes/depois e jornadas](docs/experiencia-0.12.0.md) · [Continuidade pública](docs/continuidade-0.12.0.md).
+
+43 cenários selecionados de navegador e provas adicionais na web hospedada, MCP HTTPS/OAuth e Android 16 em emuladores, incluindo primeira instalação e atualização. Domínio, typecheck, build e CI conferidos no alcance da continuidade. **Sem aceite humano**, aparelho físico ou auditoria integral de leitor de tela; limitação da árvore dinâmica do UIAutomator documentada. Cursos comparativos somente no ambiente local fictício.
 
 301 testes de domínio/integração e 41 cenários selecionados de navegador aprovados, além das provas hospedadas de web/MCP e do Android 16 em emulador. **Sem aceite humano**, aparelho físico ou auditoria integral de leitor de tela. Cursos comparativos publicados somente no ambiente local fictício.
 
@@ -58,7 +60,7 @@ O [guia de preparação](docs/preparar-cursos.md) acompanha a produção, a revi
 
 ## O que está disponível
 
-A web e o APK público oferecem a versão **0.10.1**. **Estudar** reúne cursos, projetos, preparações e questionários. **Meu repertório** permite escrever imediatamente, localizar entradas antigas e manter pessoas, personagens e lugares na mesma coleção. O APK assinado foi conferido em atualização no emulador Android 16. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
+A web e o APK público oferecem a versão **0.12.0**. **Estudar** reúne cursos, projetos, preparações e questionários. **Meu repertório** abre Minha coleção; **Adicionar** conduz por perguntas progressivas, sem IA no preenchimento. Cada resposta ou ocasião pode ser corrigida separadamente, com referências reutilizáveis, originais e rascunhos preservados. Consulte as identidades, provas e limites no [status da entrega](STATUS.md).
 
 O [estado atual](docs/estado-atual.md) identifica a versão web publicada, o backend, o APK público, as condições de uso e os limites. A documentação não promete aprendizagem garantida nem certifica automaticamente a qualidade de todo conteúdo produzido por IA.
 

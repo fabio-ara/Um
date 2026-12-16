@@ -1,0 +1,19 @@
+{
+  "result": "pass",
+  "identity": {
+    "product": "Um",
+    "head": "e6899cce956aa30d3b52e9a85f4f03dbfe386147",
+    "dirty": false,
+    "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+  },
+  "synthetic": true,
+  "existingDataReadback": true,
+  "createdRecords": 0,
+  "actionGap": 8,
+  "groupGap": 14,
+  "widths": [
+    360,
+    1440
+  ],
+  "humanAcceptance": false
+}
