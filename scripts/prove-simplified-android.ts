@@ -152,6 +152,8 @@ try{
   // Empty profile => Meu repertório => family => type
   await c.wait('!!document.querySelector("[data-action=repertoire]")');
   await c.click('[data-action=repertoire]');
+  await c.wait('!!document.querySelector("[data-action=add]")');
+  await c.click('[data-action=add]');
   await c.wait('!!document.querySelector("[data-action=family]")');
   await c.click('[data-action=family][data-id=interests]');
   await c.wait('!!document.querySelector("[data-action=type][data-id=comida]")');
@@ -198,7 +200,7 @@ try{
   const targetOccasionId=answersAfterSave[0].occasionId;
 
   // Draft change: edit a specific existing answer, change it, force-stop OFFLINE.
-  await c.click(`[data-answer="${targetAnswerId}"] [data-action=edit]`);
+  await c.click(`[data-action=edit][data-id="${targetAnswerId}"]`);
   await c.wait('!!document.querySelector("[data-field=value]")');
   await c.evaluate('document.querySelector("[data-field=value]").scrollIntoView({block:"center"})');
   await c.wait('!!document.querySelector("[data-field=value]")');

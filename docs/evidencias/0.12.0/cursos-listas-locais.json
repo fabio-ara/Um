@@ -1,0 +1,898 @@
+{
+  "environment": "local-synthetic",
+  "publishedInProduction": false,
+  "humanAcceptance": false,
+  "proofs": [
+    {
+      "case": "musica",
+      "goal": "Distinguir posição, ordem e repetição em listas",
+      "inputJourney": "real-browser-guided-answer-and-per-course-consent",
+      "context": [
+        "Ouço uma sequência de faixas e repito a primeira no final"
+      ],
+      "screens": [
+        {
+          "id": "daf00f51-8e4b-48b4-99fe-e7913ff87a96",
+          "title": "Listas guardam posições",
+          "blocks": [
+            {
+              "text": "Ouço uma sequência de faixas e repito a primeira no final",
+              "type": "callout",
+              "title": "Relação autorizada"
+            },
+            {
+              "text": "Sua sequência pode ser representada por [7, 12, 7]. Há três posições: a primeira contém 7, a segunda contém 12 e a terceira contém 7. A faixa repetida ocupa uma posição própria. [7, 7, 12] usa os mesmos números e repetições, mas muda a ordem. [7, 12] conserva os dois valores diferentes, porém perde a repetição final.",
+              "type": "text"
+            },
+            {
+              "text": "A comparação usa somente posições, ordem e repetição. O número identifica uma faixa fictícia; não descreve som, duração ou qualidade. Gravações diferentes não são iguais por terem o mesmo título.",
+              "type": "callout",
+              "title": "Onde a comparação termina"
+            }
+          ],
+          "topicId": "4b2b25a2-806a-49e6-9477-1c17bc46b6e4",
+          "references": [
+            {
+              "end": 93,
+              "exact": "uma lista finita tem posições ordenadas.",
+              "start": 53,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "39d84936-7c80-4a31-851e-81ce585b47c8",
+              "elementId": "e7309aa3-a2bc-41e8-901a-03d4fdc29f65",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "22442e63-c144-4650-bb14-3acc3ba67634"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "c5c623a5-cf43-4d28-84d0-d3230de586a5",
+          "title": "Conservar a sequência",
+          "blocks": [
+            {
+              "text": "Compare posição por posição: 7, depois 12, depois 7. A repetição pode ser intencional.",
+              "type": "text"
+            }
+          ],
+          "topicId": "4b2b25a2-806a-49e6-9477-1c17bc46b6e4",
+          "activity": {
+            "id": "e7f50c8f-8e62-4390-acd4-0c74c990f3c4",
+            "kind": "application",
+            "prompt": "Qual lista reproduz exatamente [7, 12, 7]?",
+            "options": [
+              {
+                "id": "exact",
+                "text": "[7, 12, 7]",
+                "feedback": "Conserva as três posições, seus valores e a repetição final."
+              },
+              {
+                "id": "reorder",
+                "text": "[7, 7, 12]",
+                "feedback": "Conserva valores e quantidades, mas troca a segunda e a terceira posições."
+              },
+              {
+                "id": "deduplicate",
+                "text": "[7, 12]",
+                "feedback": "Retira uma ocorrência de 7. A repetição fazia parte da lista."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "22442e63-c144-4650-bb14-3acc3ba67634",
+            "correctOptionId": "exact"
+          },
+          "references": [
+            {
+              "end": 93,
+              "exact": "uma lista finita tem posições ordenadas.",
+              "start": 53,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "39d84936-7c80-4a31-851e-81ce585b47c8",
+              "elementId": "e7309aa3-a2bc-41e8-901a-03d4fdc29f65",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "22442e63-c144-4650-bb14-3acc3ba67634"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "beb268f6-1f8d-48c2-9ad7-b37c9403f2c2",
+          "title": "Ordem e quantidade são perguntas diferentes",
+          "blocks": [
+            {
+              "text": "As listas [7,12,7] e [7,7,12] têm três posições e os mesmos valores com as mesmas quantidades. Ainda assim, não são a mesma lista. Duas contagens iguais não comprovam ordem igual.",
+              "type": "text"
+            }
+          ],
+          "topicId": "4b2b25a2-806a-49e6-9477-1c17bc46b6e4",
+          "references": [
+            {
+              "end": 93,
+              "exact": "uma lista finita tem posições ordenadas.",
+              "start": 53,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "39d84936-7c80-4a31-851e-81ce585b47c8",
+              "elementId": "e7309aa3-a2bc-41e8-901a-03d4fdc29f65",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "22442e63-c144-4650-bb14-3acc3ba67634"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "21ff492c-0379-4a45-bfd6-2a8785b46a21",
+          "title": "Recuperar sem o exemplo pessoal",
+          "blocks": [],
+          "topicId": "4b2b25a2-806a-49e6-9477-1c17bc46b6e4",
+          "activity": {
+            "id": "022a21fe-2ce7-4e8b-a473-8a9d613ec2d2",
+            "kind": "recall",
+            "prompt": "Guarde a sequência: 7 primeiro, 12 depois e 7 por último. Qual lista a representa?",
+            "options": [
+              {
+                "id": "exact",
+                "text": "[7, 12, 7]",
+                "feedback": "Conserva as três posições, seus valores e a repetição final."
+              },
+              {
+                "id": "reorder",
+                "text": "[7, 7, 12]",
+                "feedback": "Conserva valores e quantidades, mas troca a segunda e a terceira posições."
+              },
+              {
+                "id": "deduplicate",
+                "text": "[7, 12]",
+                "feedback": "Retira uma ocorrência de 7. A repetição fazia parte da lista."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "22442e63-c144-4650-bb14-3acc3ba67634",
+            "correctOptionId": "exact"
+          },
+          "references": [
+            {
+              "end": 93,
+              "exact": "uma lista finita tem posições ordenadas.",
+              "start": 53,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "39d84936-7c80-4a31-851e-81ce585b47c8",
+              "elementId": "e7309aa3-a2bc-41e8-901a-03d4fdc29f65",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "22442e63-c144-4650-bb14-3acc3ba67634"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "63c355ed-dc95-4704-833a-75b58128863f",
+          "title": "Aplicar em outro contexto",
+          "blocks": [],
+          "topicId": "4b2b25a2-806a-49e6-9477-1c17bc46b6e4",
+          "activity": {
+            "id": "b2a783ca-6fbf-4f2e-a7b6-bf7f50c83efb",
+            "kind": "application",
+            "prompt": "Um robô recebe, nesta ordem, os comandos direita, frente, direita. Qual lista conserva a instrução?",
+            "options": [
+              {
+                "id": "exact",
+                "text": "[direita, frente, direita]",
+                "feedback": "As três posições e a repetição permanecem na ordem recebida."
+              },
+              {
+                "id": "reorder",
+                "text": "[direita, direita, frente]",
+                "feedback": "O comando frente mudou de posição."
+              },
+              {
+                "id": "deduplicate",
+                "text": "[direita, frente]",
+                "feedback": "Falta o último comando direita."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "22442e63-c144-4650-bb14-3acc3ba67634",
+            "correctOptionId": "exact"
+          },
+          "references": [
+            {
+              "end": 93,
+              "exact": "uma lista finita tem posições ordenadas.",
+              "start": 53,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "39d84936-7c80-4a31-851e-81ce585b47c8",
+              "elementId": "e7309aa3-a2bc-41e8-901a-03d4fdc29f65",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "22442e63-c144-4650-bb14-3acc3ba67634"
+          ],
+          "learningRevision": 1
+        }
+      ],
+      "attempts": [
+        {
+          "id": "cd470aa6-a3c1-449f-a2cb-7693534fefb0",
+          "edition_id": "1b748e78-bedd-44b2-b893-fd9e29b1cd75",
+          "publication_revision": 1,
+          "screen_id": "c5c623a5-cf43-4d28-84d0-d3230de586a5",
+          "knowledge_id": "22442e63-c144-4650-bb14-3acc3ba67634",
+          "activity_id": "e7f50c8f-8e62-4390-acd4-0c74c990f3c4",
+          "activity_revision": 1,
+          "option_ids": [
+            "deduplicate"
+          ],
+          "support": "explanation_available",
+          "correct": false,
+          "review": false,
+          "created_at": "2026-12-16T21:05:27.487Z"
+        },
+        {
+          "id": "0f9ed1a3-af65-45ff-8850-96958a634615",
+          "edition_id": "1b748e78-bedd-44b2-b893-fd9e29b1cd75",
+          "publication_revision": 1,
+          "screen_id": "c5c623a5-cf43-4d28-84d0-d3230de586a5",
+          "knowledge_id": "22442e63-c144-4650-bb14-3acc3ba67634",
+          "activity_id": "e7f50c8f-8e62-4390-acd4-0c74c990f3c4",
+          "activity_revision": 1,
+          "option_ids": [
+            "exact"
+          ],
+          "support": "feedback_exposed",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-16T21:05:27.547Z"
+        },
+        {
+          "id": "78313d46-3d47-4994-b48b-a0f0ea823774",
+          "edition_id": "1b748e78-bedd-44b2-b893-fd9e29b1cd75",
+          "publication_revision": 1,
+          "screen_id": "21ff492c-0379-4a45-bfd6-2a8785b46a21",
+          "knowledge_id": "22442e63-c144-4650-bb14-3acc3ba67634",
+          "activity_id": "022a21fe-2ce7-4e8b-a473-8a9d613ec2d2",
+          "activity_revision": 1,
+          "option_ids": [
+            "exact"
+          ],
+          "support": "independent",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-16T21:05:27.631Z"
+        },
+        {
+          "id": "af4500f7-2aad-48e8-b6c4-b8094a0bd4df",
+          "edition_id": "1b748e78-bedd-44b2-b893-fd9e29b1cd75",
+          "publication_revision": 1,
+          "screen_id": "63c355ed-dc95-4704-833a-75b58128863f",
+          "knowledge_id": "22442e63-c144-4650-bb14-3acc3ba67634",
+          "activity_id": "b2a783ca-6fbf-4f2e-a7b6-bf7f50c83efb",
+          "activity_revision": 1,
+          "option_ids": [
+            "exact"
+          ],
+          "support": "explanation_available",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-16T21:05:27.711Z"
+        }
+      ],
+      "adaptation": {
+        "authorizedAttemptIds": [
+          "cd470aa6-a3c1-449f-a2cb-7693534fefb0",
+          "0f9ed1a3-af65-45ff-8850-96958a634615",
+          "78313d46-3d47-4994-b48b-a0f0ea823774",
+          "af4500f7-2aad-48e8-b6c4-b8094a0bd4df"
+        ],
+        "nextScreens": [
+          {
+            "id": "b120ebd0-2b78-47c8-a2ec-fd9ceab99be8",
+            "body": {
+              "id": "b120ebd0-2b78-47c8-a2ec-fd9ceab99be8",
+              "title": "Conferir uma cópia",
+              "blocks": [],
+              "topicId": "7f626d94-8761-4c96-b72b-fc7983aec704",
+              "activity": {
+                "id": "30857ce3-6185-4a9e-ad6d-56309ae36155",
+                "kind": "recall",
+                "prompt": "Qual cópia preserva [4,4,9]?",
+                "options": [
+                  {
+                    "id": "exact",
+                    "text": "[4,4,9]",
+                    "feedback": "As três ocorrências foram mantidas."
+                  },
+                  {
+                    "id": "short",
+                    "text": "[4,9]",
+                    "feedback": "Falta a segunda ocorrência de 4."
+                  },
+                  {
+                    "id": "order",
+                    "text": "[4,9,4]",
+                    "feedback": "A segunda e a terceira posições mudaram."
+                  }
+                ],
+                "revision": 1,
+                "knowledgeId": "19e2b746-270d-4e7f-8cbf-8cb58d386272",
+                "correctOptionId": "exact"
+              },
+              "references": [
+                {
+                  "end": 93,
+                  "exact": "uma lista finita tem posições ordenadas.",
+                  "start": 53,
+                  "prefix": "",
+                  "suffix": "",
+                  "sourceId": "39d84936-7c80-4a31-851e-81ce585b47c8",
+                  "elementId": "e7309aa3-a2bc-41e8-901a-03d4fdc29f65",
+                  "sourceRevision": 1
+                }
+              ],
+              "knowledgeIds": [
+                "19e2b746-270d-4e7f-8cbf-8cb58d386272"
+              ],
+              "learningRevision": 1
+            },
+            "hash": "85c5d78a8df2a0f6589615ec0e7da0e1c26f99360340977281594f273147cac3"
+          },
+          {
+            "id": "c679d3c2-3f57-434a-b09c-ab7878a1af93",
+            "body": {
+              "id": "c679d3c2-3f57-434a-b09c-ab7878a1af93",
+              "title": "Ocorrências ocupam posições",
+              "blocks": [
+                {
+                  "text": "A lista [4,4,9] tem três posições. Retirar o segundo 4 muda a lista. Compare a segunda posição antes de concluir que a cópia está completa.",
+                  "type": "text"
+                }
+              ],
+              "topicId": "7f626d94-8761-4c96-b72b-fc7983aec704",
+              "references": [
+                {
+                  "end": 93,
+                  "exact": "uma lista finita tem posições ordenadas.",
+                  "start": 53,
+                  "prefix": "",
+                  "suffix": "",
+                  "sourceId": "39d84936-7c80-4a31-851e-81ce585b47c8",
+                  "elementId": "e7309aa3-a2bc-41e8-901a-03d4fdc29f65",
+                  "sourceRevision": 1
+                }
+              ],
+              "knowledgeIds": [
+                "19e2b746-270d-4e7f-8cbf-8cb58d386272"
+              ],
+              "learningRevision": 1
+            },
+            "hash": "acfe76135babb8eca5b16b91b6accb454439873ebc97af9da962c27f43905484"
+          }
+        ],
+        "published": false
+      },
+      "previewExact": true,
+      "revoked": true,
+      "mcpCalls": [
+        {
+          "name": "preparation_context",
+          "ok": true
+        },
+        {
+          "name": "preparation_define",
+          "ok": true
+        },
+        {
+          "name": "course_draft_save",
+          "ok": true
+        },
+        {
+          "name": "course_items",
+          "ok": true
+        },
+        {
+          "name": "course_production_complete",
+          "ok": true
+        },
+        {
+          "name": "course_review_read",
+          "ok": true
+        },
+        {
+          "name": "course_inspect",
+          "ok": true
+        },
+        {
+          "name": "course_publish",
+          "ok": true
+        },
+        {
+          "name": "course_attempts",
+          "ok": false,
+          "code": "FORBIDDEN"
+        },
+        {
+          "name": "course_attempts",
+          "ok": true
+        },
+        {
+          "name": "preparation_define",
+          "ok": true
+        },
+        {
+          "name": "course_draft_save",
+          "ok": true
+        },
+        {
+          "name": "course_items",
+          "ok": true
+        },
+        {
+          "name": "preparation_context",
+          "ok": false,
+          "code": "NOT_FOUND"
+        },
+        {
+          "name": "course_attempts",
+          "ok": false,
+          "code": "NOT_FOUND"
+        }
+      ],
+      "transport": "HTTP com OAuth/PKCE; cliente local, não Chat/Work",
+      "generation": "deterministic synthetic composition",
+      "humanAcceptance": false
+    },
+    {
+      "case": "sem-repertorio",
+      "goal": "Distinguir posição, ordem e repetição em listas",
+      "inputJourney": "real-browser-guided-answer-and-per-course-consent",
+      "context": [],
+      "screens": [
+        {
+          "id": "10906c8a-25aa-4a8b-8203-3e3bc966f100",
+          "title": "Listas guardam posições",
+          "blocks": [
+            {
+              "text": "A lista [7, 12, 7] tem três posições. A primeira e a terceira contêm o mesmo valor, 7. Há dois valores diferentes, 7 e 12. [7, 7, 12] muda a ordem; [7, 12] elimina uma ocorrência. Para reproduzir a lista original é preciso conservar as posições, a ordem e a repetição.",
+              "type": "text"
+            },
+            {
+              "text": "Este exemplo usa listas finitas de números. Não define como ordenar valores nem presume que uma repetição seja um erro.",
+              "type": "callout",
+              "title": "Onde a comparação termina"
+            }
+          ],
+          "topicId": "38d69055-0406-45e4-92a8-a282b8f15552",
+          "references": [
+            {
+              "end": 93,
+              "exact": "uma lista finita tem posições ordenadas.",
+              "start": 53,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "dd304d1b-2012-47bc-bfd8-75d040d8af3c",
+              "elementId": "d5c7f7c2-23b6-4a65-9f14-297ea4de1a20",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "4c39968e-551f-4329-a4a0-f4d7f484159e",
+          "title": "Conservar a sequência",
+          "blocks": [
+            {
+              "text": "Compare posição por posição: 7, depois 12, depois 7. A repetição pode ser intencional.",
+              "type": "text"
+            }
+          ],
+          "topicId": "38d69055-0406-45e4-92a8-a282b8f15552",
+          "activity": {
+            "id": "209857bc-5b64-4454-849b-a40e59cb26a6",
+            "kind": "application",
+            "prompt": "Qual lista reproduz exatamente [7, 12, 7]?",
+            "options": [
+              {
+                "id": "exact",
+                "text": "[7, 12, 7]",
+                "feedback": "Conserva as três posições, seus valores e a repetição final."
+              },
+              {
+                "id": "reorder",
+                "text": "[7, 7, 12]",
+                "feedback": "Conserva valores e quantidades, mas troca a segunda e a terceira posições."
+              },
+              {
+                "id": "deduplicate",
+                "text": "[7, 12]",
+                "feedback": "Retira uma ocorrência de 7. A repetição fazia parte da lista."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71",
+            "correctOptionId": "exact"
+          },
+          "references": [
+            {
+              "end": 93,
+              "exact": "uma lista finita tem posições ordenadas.",
+              "start": 53,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "dd304d1b-2012-47bc-bfd8-75d040d8af3c",
+              "elementId": "d5c7f7c2-23b6-4a65-9f14-297ea4de1a20",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "3b19e819-5534-4e34-88a7-6a7a76e7937e",
+          "title": "Ordem e quantidade são perguntas diferentes",
+          "blocks": [
+            {
+              "text": "As listas [7,12,7] e [7,7,12] têm três posições e os mesmos valores com as mesmas quantidades. Ainda assim, não são a mesma lista. Duas contagens iguais não comprovam ordem igual.",
+              "type": "text"
+            }
+          ],
+          "topicId": "38d69055-0406-45e4-92a8-a282b8f15552",
+          "references": [
+            {
+              "end": 93,
+              "exact": "uma lista finita tem posições ordenadas.",
+              "start": 53,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "dd304d1b-2012-47bc-bfd8-75d040d8af3c",
+              "elementId": "d5c7f7c2-23b6-4a65-9f14-297ea4de1a20",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "43e988f1-ebf5-4662-81cd-ac937db9bae2",
+          "title": "Recuperar sem o exemplo pessoal",
+          "blocks": [],
+          "topicId": "38d69055-0406-45e4-92a8-a282b8f15552",
+          "activity": {
+            "id": "c8853e29-9ef4-4c0f-bf1b-eadab91744a5",
+            "kind": "recall",
+            "prompt": "Guarde a sequência: 7 primeiro, 12 depois e 7 por último. Qual lista a representa?",
+            "options": [
+              {
+                "id": "exact",
+                "text": "[7, 12, 7]",
+                "feedback": "Conserva as três posições, seus valores e a repetição final."
+              },
+              {
+                "id": "reorder",
+                "text": "[7, 7, 12]",
+                "feedback": "Conserva valores e quantidades, mas troca a segunda e a terceira posições."
+              },
+              {
+                "id": "deduplicate",
+                "text": "[7, 12]",
+                "feedback": "Retira uma ocorrência de 7. A repetição fazia parte da lista."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71",
+            "correctOptionId": "exact"
+          },
+          "references": [
+            {
+              "end": 93,
+              "exact": "uma lista finita tem posições ordenadas.",
+              "start": 53,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "dd304d1b-2012-47bc-bfd8-75d040d8af3c",
+              "elementId": "d5c7f7c2-23b6-4a65-9f14-297ea4de1a20",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71"
+          ],
+          "learningRevision": 1
+        },
+        {
+          "id": "41510b9c-afbe-4cde-869a-da99014b3eff",
+          "title": "Aplicar em outro contexto",
+          "blocks": [],
+          "topicId": "38d69055-0406-45e4-92a8-a282b8f15552",
+          "activity": {
+            "id": "e2cd6462-b04e-4022-9c49-c3ee7d4d39a9",
+            "kind": "application",
+            "prompt": "Um robô recebe, nesta ordem, os comandos direita, frente, direita. Qual lista conserva a instrução?",
+            "options": [
+              {
+                "id": "exact",
+                "text": "[direita, frente, direita]",
+                "feedback": "As três posições e a repetição permanecem na ordem recebida."
+              },
+              {
+                "id": "reorder",
+                "text": "[direita, direita, frente]",
+                "feedback": "O comando frente mudou de posição."
+              },
+              {
+                "id": "deduplicate",
+                "text": "[direita, frente]",
+                "feedback": "Falta o último comando direita."
+              }
+            ],
+            "revision": 1,
+            "knowledgeId": "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71",
+            "correctOptionId": "exact"
+          },
+          "references": [
+            {
+              "end": 93,
+              "exact": "uma lista finita tem posições ordenadas.",
+              "start": 53,
+              "prefix": "",
+              "suffix": "",
+              "sourceId": "dd304d1b-2012-47bc-bfd8-75d040d8af3c",
+              "elementId": "d5c7f7c2-23b6-4a65-9f14-297ea4de1a20",
+              "sourceRevision": 1
+            }
+          ],
+          "knowledgeIds": [
+            "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71"
+          ],
+          "learningRevision": 1
+        }
+      ],
+      "attempts": [
+        {
+          "id": "b2918ca0-bfc3-49e1-9788-d4f8a899bb9b",
+          "edition_id": "01b6dbbf-af52-4c66-b0ba-9bad34f2c20a",
+          "publication_revision": 1,
+          "screen_id": "4c39968e-551f-4329-a4a0-f4d7f484159e",
+          "knowledge_id": "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71",
+          "activity_id": "209857bc-5b64-4454-849b-a40e59cb26a6",
+          "activity_revision": 1,
+          "option_ids": [
+            "deduplicate"
+          ],
+          "support": "explanation_available",
+          "correct": false,
+          "review": false,
+          "created_at": "2026-12-16T21:05:35.034Z"
+        },
+        {
+          "id": "3b140718-8d35-45a8-b942-47ea61e75914",
+          "edition_id": "01b6dbbf-af52-4c66-b0ba-9bad34f2c20a",
+          "publication_revision": 1,
+          "screen_id": "4c39968e-551f-4329-a4a0-f4d7f484159e",
+          "knowledge_id": "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71",
+          "activity_id": "209857bc-5b64-4454-849b-a40e59cb26a6",
+          "activity_revision": 1,
+          "option_ids": [
+            "exact"
+          ],
+          "support": "feedback_exposed",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-16T21:05:35.101Z"
+        },
+        {
+          "id": "bb5040b8-24b9-48f0-b057-3dd5d778dd81",
+          "edition_id": "01b6dbbf-af52-4c66-b0ba-9bad34f2c20a",
+          "publication_revision": 1,
+          "screen_id": "43e988f1-ebf5-4662-81cd-ac937db9bae2",
+          "knowledge_id": "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71",
+          "activity_id": "c8853e29-9ef4-4c0f-bf1b-eadab91744a5",
+          "activity_revision": 1,
+          "option_ids": [
+            "exact"
+          ],
+          "support": "independent",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-16T21:05:35.167Z"
+        },
+        {
+          "id": "4a469dde-8d66-49bd-9cd3-7f3d4b28fa9a",
+          "edition_id": "01b6dbbf-af52-4c66-b0ba-9bad34f2c20a",
+          "publication_revision": 1,
+          "screen_id": "41510b9c-afbe-4cde-869a-da99014b3eff",
+          "knowledge_id": "6b1ff4fb-84fe-4f80-b84d-e16974ac1e71",
+          "activity_id": "e2cd6462-b04e-4022-9c49-c3ee7d4d39a9",
+          "activity_revision": 1,
+          "option_ids": [
+            "exact"
+          ],
+          "support": "explanation_available",
+          "correct": true,
+          "review": false,
+          "created_at": "2026-12-16T21:05:35.250Z"
+        }
+      ],
+      "adaptation": {
+        "authorizedAttemptIds": [
+          "b2918ca0-bfc3-49e1-9788-d4f8a899bb9b",
+          "3b140718-8d35-45a8-b942-47ea61e75914",
+          "bb5040b8-24b9-48f0-b057-3dd5d778dd81",
+          "4a469dde-8d66-49bd-9cd3-7f3d4b28fa9a"
+        ],
+        "nextScreens": [
+          {
+            "id": "4db21cf2-361a-4cca-8844-f097f45a9b26",
+            "body": {
+              "id": "4db21cf2-361a-4cca-8844-f097f45a9b26",
+              "title": "Conferir uma cópia",
+              "blocks": [],
+              "topicId": "eab0502c-8838-49d5-a01a-ae63bc3a1dbe",
+              "activity": {
+                "id": "a1face45-3089-4d2d-b677-38f9d1a79005",
+                "kind": "recall",
+                "prompt": "Qual cópia preserva [4,4,9]?",
+                "options": [
+                  {
+                    "id": "exact",
+                    "text": "[4,4,9]",
+                    "feedback": "As três ocorrências foram mantidas."
+                  },
+                  {
+                    "id": "short",
+                    "text": "[4,9]",
+                    "feedback": "Falta a segunda ocorrência de 4."
+                  },
+                  {
+                    "id": "order",
+                    "text": "[4,9,4]",
+                    "feedback": "A segunda e a terceira posições mudaram."
+                  }
+                ],
+                "revision": 1,
+                "knowledgeId": "040b1a36-63d4-4913-beac-0add5482a6bc",
+                "correctOptionId": "exact"
+              },
+              "references": [
+                {
+                  "end": 93,
+                  "exact": "uma lista finita tem posições ordenadas.",
+                  "start": 53,
+                  "prefix": "",
+                  "suffix": "",
+                  "sourceId": "dd304d1b-2012-47bc-bfd8-75d040d8af3c",
+                  "elementId": "d5c7f7c2-23b6-4a65-9f14-297ea4de1a20",
+                  "sourceRevision": 1
+                }
+              ],
+              "knowledgeIds": [
+                "040b1a36-63d4-4913-beac-0add5482a6bc"
+              ],
+              "learningRevision": 1
+            },
+            "hash": "de9b3c4f4a729eb52221ce973ba8d2fdd00657f2613fe9ac8b4dd4ff7a0ee0de"
+          },
+          {
+            "id": "b9fc5f15-eeda-4ebd-83de-dca85a8534ad",
+            "body": {
+              "id": "b9fc5f15-eeda-4ebd-83de-dca85a8534ad",
+              "title": "Ocorrências ocupam posições",
+              "blocks": [
+                {
+                  "text": "A lista [4,4,9] tem três posições. Retirar o segundo 4 muda a lista. Compare a segunda posição antes de concluir que a cópia está completa.",
+                  "type": "text"
+                }
+              ],
+              "topicId": "eab0502c-8838-49d5-a01a-ae63bc3a1dbe",
+              "references": [
+                {
+                  "end": 93,
+                  "exact": "uma lista finita tem posições ordenadas.",
+                  "start": 53,
+                  "prefix": "",
+                  "suffix": "",
+                  "sourceId": "dd304d1b-2012-47bc-bfd8-75d040d8af3c",
+                  "elementId": "d5c7f7c2-23b6-4a65-9f14-297ea4de1a20",
+                  "sourceRevision": 1
+                }
+              ],
+              "knowledgeIds": [
+                "040b1a36-63d4-4913-beac-0add5482a6bc"
+              ],
+              "learningRevision": 1
+            },
+            "hash": "d1ed64aa0ae34edbb526447572836d1e34967c9e2606a9305c59fc9a84b73289"
+          }
+        ],
+        "published": false
+      },
+      "previewExact": true,
+      "revoked": true,
+      "mcpCalls": [
+        {
+          "name": "preparation_context",
+          "ok": true
+        },
+        {
+          "name": "preparation_define",
+          "ok": true
+        },
+        {
+          "name": "course_draft_save",
+          "ok": true
+        },
+        {
+          "name": "course_items",
+          "ok": true
+        },
+        {
+          "name": "course_production_complete",
+          "ok": true
+        },
+        {
+          "name": "course_review_read",
+          "ok": true
+        },
+        {
+          "name": "course_inspect",
+          "ok": true
+        },
+        {
+          "name": "course_publish",
+          "ok": true
+        },
+        {
+          "name": "course_attempts",
+          "ok": false,
+          "code": "FORBIDDEN"
+        },
+        {
+          "name": "course_attempts",
+          "ok": true
+        },
+        {
+          "name": "preparation_define",
+          "ok": true
+        },
+        {
+          "name": "course_draft_save",
+          "ok": true
+        },
+        {
+          "name": "course_items",
+          "ok": true
+        },
+        {
+          "name": "preparation_context",
+          "ok": false,
+          "code": "NOT_FOUND"
+        },
+        {
+          "name": "course_attempts",
+          "ok": false,
+          "code": "NOT_FOUND"
+        }
+      ],
+      "transport": "HTTP com OAuth/PKCE; cliente local, não Chat/Work",
+      "generation": "deterministic synthetic composition",
+      "humanAcceptance": false
+    }
+  ]
+}

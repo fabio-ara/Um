@@ -450,13 +450,14 @@ async function mountDetails(root:HTMLElement,o:Options):Promise<()=>void>{
 /** The writing surface owns the collection; older editors are optional details. */
 export async function mountRepertoire(root:HTMLElement,o:Options):Promise<()=>void>{
  let disposed=false,childDispose:(()=>void)|undefined;
- root.innerHTML=`<p class="profile-in-use">Perfil: ${esc(o.profileLabel??'Meu perfil')}</p><div data-repertoire-home></div><div data-repertoire-detail hidden></div>`;
+ root.innerHTML=`<p class="profile-in-use">${esc(o.profileLabel??'Meu perfil')}</p><div data-repertoire-home></div><div data-repertoire-detail hidden></div>`;
  const home=root.querySelector<HTMLElement>('[data-repertoire-home]')!,detail=root.querySelector<HTMLElement>('[data-repertoire-detail]')!;
  const scroller=root.closest<HTMLElement>('.shell')??root;
- const homeDispose=await mountFicha(home,{...o,onLegacy:async(item:any)=>{
+ let homeBack:()=>void=o.onExit;
+ const homeDispose=await mountFicha(home,{...o,onBackChange:back=>{homeBack=back;o.onBackChange?.(back);},onLegacy:async(item:any)=>{
   const scroll=scroller.scrollTop;home.hidden=true;detail.hidden=false;
   const initialRoute:Route=item.target==='theme'?{view:'list',collectionId:item.collectionId}:item.target==='response'?{view:'response',itemId:item.id,panel:'edit'}:item.target==='draft'?item.route:{view:'detail',referenceId:item.id,collectionId:item.collectionId,panel:'edit'};
-  const onExit=()=>{childDispose?.();childDispose=undefined;detail.innerHTML='';detail.hidden=true;home.hidden=false;home.dispatchEvent(new CustomEvent('um-collection-return'));scroller.scrollTop=scroll;};
+  const onExit=()=>{childDispose?.();childDispose=undefined;detail.innerHTML='';detail.hidden=true;home.hidden=false;home.dispatchEvent(new CustomEvent('um-collection-return'));scroller.scrollTop=scroll;o.onBackChange?.(homeBack);};
   if(item.target==='import'||item.target==='story-draft'||item.target==='story')childDispose=await mountStories(detail,{...o,initialPanel:item.target==='import'?'import':undefined,resumeId:item.target!=='import'?item.id:undefined,onExit});
   else if(item.target==='concrete-draft')childDispose=await mountPrevious(detail,{...o,initialRoute:item.route,onExit});
   else if(item.target==='guided-draft'){const {mountRepertoire}=await import('./guided-repertoire-view.ts');childDispose=await mountRepertoire(detail,{...o,initialRoute:item.route,onExit});}

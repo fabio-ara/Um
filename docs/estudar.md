@@ -1,12 +1,12 @@
 # Estudar no Um
 
-Este guia acompanha o **Um 0.7.0, publicado em 7 de dezembro de 2026**. Consulte as provas e os limites em [Estado atual](estado-atual.md) e no [relatório desta entrega](repertorio-guiado-0.7.0.md).
+Este guia acompanha o **Um 0.12.0**. Consulte provas e limites em [Estado atual](estado-atual.md).
 
 O leitor apresenta um curso já preparado. Você pode acompanhar explicações, responder às atividades, consultar fontes e retomar o estudo sem manter uma conversa de IA aberta.
 
 ## Encontrar o curso
 
-Entre com sua conta ou com o código de acesso recebido. Quando houver mais de um perfil, confira a seleção em **Perfil**. Siga por **Início → Concursos → concurso e cargo → disciplina**, escolha o cartão da edição e abra o índice. As perguntas e a preparação ficam nessa mesma disciplina.
+Entre com sua conta ou com o código de acesso recebido. Quando houver mais de um perfil, confira a seleção em **Perfil em uso**. A aba **Estudar** mostra cursos, projetos, preparações e questionários pelo nome. Abra a edição desejada para ver o índice. Os links anteriores continuam funcionando.
 
 O curso abre pelo índice. Os assuntos mostram o percentual percorrido, e cada um abre na posição registrada para a retomada, quando existente. O índice permite escolher por onde continuar sem marcar automaticamente os assuntos não percorridos. As telas de um assunto são percorridas em sequência; blocos curriculares, quando existirem, são usados para verificar compatibilidade no estudo conjunto e não formam um nível separado do índice. O percentual do assunto não equivale a domínio de todos os conceitos.
 

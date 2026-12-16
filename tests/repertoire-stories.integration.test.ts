@@ -61,3 +61,15 @@ test('outro lote com fonte já incorporada é barrado antes de criar referência
  await assert.rejects(f.call('story_import_preview',{profileId:f.p,document:expanded}),{code:'IMPORT_OVERLAP'});assert.equal((await f.call('story_list',{profileId:f.p})).total,2);assert.equal((await f.call('story_reference_list',{profileId:f.p})).total,2);
  const fresh=await f.call('story_import_preview',{profileId:f.p,document:expanded,exclude:['x1','x2']});assert.equal(fresh.createdStories,1);assert.equal(fresh.createdReferences,0);
 });
+
+
+test('desfazer importação fictícia preserva referência usada depois por ficha ou participação',async()=>{
+ const f=await fixture(),input={profileId:f.p,document:doc,matches:{},exclude:[]};const preview=await f.call('story_import_preview',input);const committed=await f.call('story_import_commit',{...input,operationId:uuid(),expectedEpoch:preview.epoch,previewHash:preview.previewHash,confirmed:true});
+ const batch=(await f.call('story_import_get',{profileId:f.p,batchId:committed.result.batchId})).batch,refs=batch.manifest.references.filter((r:any)=>r.created);assert.equal(refs.length,2);
+ await f.call('ficha_question_save',{profileId:f.p,operationId:uuid(),expectedEpoch:await f.epoch(),fichaId:refs[0].id,questionId:uuid(),expectedRevision:0,prompt:'Pergunta posterior do ensaio',scope:'ficha'});
+ const own=uuid();await f.call('ficha_answer_save',{profileId:f.p,operationId:uuid(),expectedEpoch:await f.epoch(),fichaId:own,typeId:'livre',answerId:uuid(),expectedRevision:0,questionId:'identity.label',questionVersion:1,value:'Ficha posterior fictícia',newSubject:{id:own,label:'Ficha posterior fictícia',kind:'livre',collectionId:'common.livre'},links:{upsert:[{id:uuid(),referenceId:refs[1].id,role:'participou'}]}});
+ const undone=await f.call('story_import_undo',{profileId:f.p,batchId:batch.id,operationId:uuid(),expectedEpoch:await f.epoch(),expectedRevision:1,confirmed:true});assert.equal(undone.result.removedReferences,0);
+ for(const r of refs)assert.equal((await f.call('story_reference_list',{profileId:f.p,referenceId:r.id})).items.length,1);
+ assert.ok((await f.call('ficha_get',{profileId:f.p,fichaId:refs[0].id})).questions.some((q:any)=>q.prompt==='Pergunta posterior do ensaio'));
+ assert.equal((await f.call('ficha_get',{profileId:f.p,fichaId:own})).answers[0].links[0].referenceId,refs[1].id);
+});

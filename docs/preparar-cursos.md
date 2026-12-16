@@ -1,6 +1,6 @@
 # Preparar e revisar um curso pelo ChatGPT
 
-Este guia descreve o **Um 0.8.1**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve o **Um 0.12.0**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
 
 A preparação reúne informações sobre o estudante e a disciplina para produzir um curso integral. Ela acontece na conversa com o ChatGPT conectado ao Um. O aplicativo apresenta o material preparado e recebe os registros do estudo.
 
@@ -8,7 +8,11 @@ A preparação reúne informações sobre o estudante e a disciplina para produz
 
 A preparação é registrada no Um antes de existir um curso publicado. Ela tem perfil, título, finalidade, próximo passo, estado e revisão. Pode ficar em estados como perguntas, pronta, escrita, revisão, pausada ou publicada; o estado publicado só deve ser usado depois da revisão e integração previstas. O trabalho salvo pode ser retomado em outra conversa conectada à mesma conta. A retomada do estudo e das respostas é feita no Um; a autoria acontece na conversa conectada e exige autorização explícita do titular em **Uso das minhas referências**. É possível autorizar a autoria sem compartilhar repertório.
 
-Comece pela finalidade. Para um pedido novo, use **Preparar uma disciplina** em **Concursos**. Para retomar, entre no concurso e cargo e abra a preparação da disciplina. O curso completo exige cargo, disciplina, edital e versão confirmados pelo autor, com fontes pertinentes; a solicitação inicial pode anteceder essa investigação. A integração pessoal é facultativa, continua acessível na área de estudos anteriores e não recebe edital ou cargo fictícios. Confira o perfil correto em ambos os casos.
+Comece pela aba **Estudar** e confira **Perfil em uso**. **Estudar para concurso** inicia uma preparação de concurso; **Relacionar assuntos** inicia a integração pessoal facultativa, com finalidade explícita e sem edital ou cargo fictícios. Preparações existentes aparecem pelo nome. O curso completo exige cargo, disciplina, edital e versão confirmados pelo autor, com fontes pertinentes; a solicitação inicial pode anteceder essa investigação.
+
+**Usar exemplos do meu repertório** é opcional. A lista mostra identificações; **Conferir conteúdo** abre uma fonte específica. Escolha respostas ou ocasião, adapte a versão textual e use **Ver texto que chegará ao autor** antes de confirmar. A prévia é o mesmo contexto entregue pelo MCP. Guardar uma resposta não autoriza seu envio. É possível seguir sem repertório e revogar depois; uma alteração relevante da fonte invalida os derivados controlados pelo Um. O MCP não ganha acesso às fichas privadas.
+
+Apresente exemplos que ensinem uma relação específica e explicitem onde a comparação termina. Retire a pista pessoal e teste a relação em outro contexto. Só use tentativas de estudo autorizadas para adaptar a atividade seguinte; familiaridade e avanço não comprovam domínio. [A prova local de listas](experiencia-0.12.0.md) compara uma edição com trecho musical autorizado e outra sem repertório, sem publicar cursos reais.
 
 ## Definir a disciplina e o perfil
 

@@ -14,8 +14,8 @@ test('pedido, edição histórica e autorizações partem de Estudar e retornam 
   await call('memory_save',{operationId:uuid(),profileId,itemId:uuid(),expectedRevision:0,expectedEpoch:0,questionKey:'QFP-01',kind:'repertoire',state:'answered',value:'Registro anterior sintético de preparos.'});
   const code=(await call('study_code_create',{operationId:uuid(),profileId,courseIds:[],questionnaireIds:[],repertoireAccess:true})).code;
   await page.goto('/');await page.getByRole('button',{name:'Usar código',exact:true}).click();await page.getByLabel('Código de acesso',{exact:true}).fill(code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await expect(page.locator('.study-area')).toHaveCount(0);await expect(page.getByRole('heading',{name:'Estudar',exact:true})).toBeVisible();await expect(page.locator('main')).toContainText('Nenhum estudo disponível ainda.');
-  await page.getByRole('button',{name:'Preparar um estudo',exact:true}).click();
+  await expect(page.locator('.study-area')).toHaveCount(0);await expect(page.getByRole('heading',{name:'O que você quer estudar?',exact:true})).toBeVisible();await expect(page.locator('#studies')).toContainText('Nenhum estudo disponível ainda.');
+  await page.getByRole('button',{name:'Estudar para concurso',exact:true}).click();
   await expect(page.getByRole('textbox',{name:/Nome para/})).toHaveCount(0);
   await page.getByLabel('Concurso',{exact:true}).fill('Concurso sintético');await page.getByLabel('Cargo',{exact:true}).fill('Cargo sintético');await page.getByLabel('Disciplina',{exact:true}).fill('Informática');
   await page.getByRole('button',{name:'Salvar preparação',exact:true}).click();
@@ -29,11 +29,10 @@ test('pedido, edição histórica e autorizações partem de Estudar e retornam 
   await page.getByRole('button',{name:'Usar exemplos do meu repertório',exact:true}).click();
   await expect(page.locator('.preparation-author')).toContainText('@example.test');
   await expect(page.locator('.preparation-author')).not.toContainText(owner.id);
-  const referenceDetails=page.locator('.reference-choice details').last();
-  await referenceDetails.locator('summary').focus();await page.keyboard.press('Enter');
-  await expect(referenceDetails.locator('.memory-answer')).toBeVisible();
-  await page.keyboard.press('Enter');await expect(referenceDetails.locator('summary')).toBeFocused();
-  await expect(referenceDetails.locator('.memory-answer')).not.toBeVisible();
+  const referenceChoice=page.locator('.reference-choice').last();
+  await expect(referenceChoice.locator('.memory-answer')).toHaveCount(0);
+  await referenceChoice.getByRole('button',{name:'Conferir conteúdo',exact:true}).focus();await page.keyboard.press('Enter');
+  await expect(referenceChoice.locator('.memory-answer')).toBeVisible();
   await expect(page.locator('input:checked')).toHaveCount(0);
   await page.getByRole('checkbox',{name:'Permitir que este autor prepare o estudo',exact:true}).check();
   await expect(page.getByRole('checkbox',{name:'Permitir que este autor prepare o estudo',exact:true})).toBeFocused();
@@ -42,7 +41,7 @@ test('pedido, edição histórica e autorizações partem de Estudar e retornam 
   await page.getByRole('button',{name:'Salvar autorização',exact:true}).click();await expect(page.locator('.preparation-status')).toHaveText('Suas autorizações já estão salvas.');
   expect((await ctx.admin.query('select to_jsonb(p) as row from um.preparations p where profile_id=$1',[profileId])).rows).toEqual(before);
   await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();await expect(page.getByRole('heading',{name:'Informática',exact:true})).toBeVisible();
-  await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();await expect(page.getByRole('heading',{name:'Estudar',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Informática',exact:true})).toBeVisible();
+  await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();await expect(page.getByRole('heading',{name:'O que você quer estudar?',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Informática',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Abrir preparação e respostas',exact:true}).click();await page.getByRole('button',{name:'Usar exemplos do meu repertório',exact:true}).click();await page.getByRole('button',{name:'Abrir meu repertório',exact:true}).click();await openPrevious(page);await expect(page.getByRole('heading',{name:'Minhas respostas',exact:true})).toBeVisible();
   await page.getByText('Consultar respostas e controlar o uso',{exact:true}).click();await page.getByRole('button',{name:'Consultar minhas respostas',exact:true}).click();await expect(page.getByText(answer,{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Separar referências deste relato',exact:true}).click();

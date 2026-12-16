@@ -13,7 +13,7 @@ export async function openFixtureCourse(page:Page){
 // through the account area's entry instead of the superseded home tab bar.
 export async function openStudies(page:Page){
  await page.getByRole('button',{name:'Estudar',exact:true}).first().click();
- await expect(page.getByRole('heading',{name:'Estudar',exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'O que você quer estudar?',exact:true})).toBeVisible();
 }
 
 // Historical QFP/RG forms remain reachable from the new concrete repertoire.

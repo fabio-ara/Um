@@ -1,6 +1,6 @@
 import {concisePreview} from './repertoire-text.ts';
 import type {Transaction} from './db.ts';
-import {isIdentity,isStory,type ReadingReference,type ReadingItem,type ReadingLink} from './repertoire-presentation.ts';
+import {isIdentity,isStory,selectCanonicalIdentity,type ReadingReference,type ReadingItem,type ReadingLink} from './repertoire-presentation.ts';
 import {naturalBank,naturalRoute,naturalCollections,naturalFields} from './natural-bank.ts';
 import {guidedBank} from './guided-bank.ts';
 import {isOrdinaryFragment,semanticField} from './repertoire-semantics.ts';
@@ -14,7 +14,15 @@ export async function readRepertoire(db:Transaction,profileId:string){
  const references=(await db.query('select * from um.guided_references where profile_id=$1 and deleted_at is null order by created_at,id',[profileId])).rows;
  const items:ReadingItem[]=(await db.query('select * from um.memory_items where profile_id=$1 order by created_at,id',[profileId])).rows;
  const links:ReadingLink[]=(await db.query('select * from um.repertoire_read_links where profile_id=$1',[profileId])).rows;
- const labels=new Map(items.filter(i=>isIdentity(i)&&i.semantic_state==='answered'&&i.guided_active!==false).map(i=>[i.guided_reference_id,i]));
+ // One canonical label per reference, chosen by provenance (identity.label over
+ // RGC-001) and temporal provenance (created_at then id). A materialized
+ // identity never hides a distinct older narrative.
+ const labels=new Map<string,ReadingItem>();
+ for(const ref of references){
+  const candidates=items.filter(i=>isIdentity(i)&&i.semantic_state==='answered'&&i.guided_active!==false&&i.guided_reference_id===ref.id);
+  const chosen=selectCanonicalIdentity(candidates);
+  if(chosen)labels.set(ref.id,chosen);
+ }
  const shown=references.map(r=>readingReference({...r,label:String(labels.get(r.id)?.value??'Relato sem nome')})).filter(r=>naturalCollections.some(c=>c.id===r.collection_id));
  // Membership is physical and versioned. Reading never guesses or changes it.
  const entries=(await db.query('select * from um.repertoire_entries where profile_id=$1 order by created_at,id',[profileId])).rows;

@@ -59,8 +59,8 @@ const FAMILY_BY_KIND: Record<string, string> = {
 const COMMON_OCCASION_QUESTIONS: QuestionDefinition[] = [
   { id: 'occasion.what', version: QUESTION_VERSION, prompt: 'O que aconteceu?', type: 'text', group: 'occasion', hint: 'Conte como quiser; não é preciso dar um título.' },
   { id: 'occasion.when', version: QUESTION_VERSION, prompt: 'Quando aconteceu, se quiser contar?', type: 'time', group: 'occasion', hint: 'Pode ser aproximado; não é necessário informar uma data exata.' },
-  { id: 'occasion.who', version: QUESTION_VERSION, prompt: 'Quem estava envolvido, se você quiser dizer?', type: 'text', group: 'occasion' },
-  { id: 'occasion.where', version: QUESTION_VERSION, prompt: 'Onde aconteceu, se você quiser contar?', type: 'text', group: 'occasion' },
+  { id: 'occasion.who', version: QUESTION_VERSION, prompt: 'Com quem?', type: 'reference', referenceKind:'pessoa', group: 'occasion' },
+  { id: 'occasion.where', version: QUESTION_VERSION, prompt: 'Onde?', type: 'reference', referenceKind:'lugar', group: 'occasion' },
 ];
 
 function cloneQuestion(question: QuestionDefinition): QuestionDefinition {
@@ -251,7 +251,7 @@ const NEW_TYPES: RepertoireType[] = [
     examples: 'infância, adolescência, mudanças, períodos e fases',
     collectionId: 'common.livre',
     kind: 'fase',
-    initial: { id: 'identity.label', version: QUESTION_VERSION, prompt: 'Nome ou descrição da fase da vida', type: 'text' },
+    initial: { id: 'identity.label', version: QUESTION_VERSION, prompt: 'Que fase da vida você quer lembrar?', type: 'text' },
     questions: [
       { id: 'phase.what', version: QUESTION_VERSION, prompt: 'O que acontecia ou mudava nessa fase?', type: 'text' },
       { id: 'phase.when', version: QUESTION_VERSION, prompt: 'Em que época da vida essa fase aconteceu, se quiser contar?', type: 'text', hint: 'Pode ser descrita de modo aproximado; não é necessário informar datas exatas.' },
@@ -455,6 +455,8 @@ for (const recipe of naturalBank.recipes) {
 for (const type of NEW_TYPES) {
   aliasesByType.set(type.id, [type.id, type.kind, type.label, type.examples].map(fold));
 }
+
+for(const [id,words] of Object.entries({pessoa:['vizinha','vizinho','amigo','amiga'],fase:['mudança','infância'],musica:['canção'],atividade:['faculdade','universidade','escola','curso']}))aliasesByType.set(id,[...(aliasesByType.get(id)??[]),...words.map(fold)]);
 
 export function findRepertoireTypes(query: string): RepertoireType[] {
   const folded = fold(query);

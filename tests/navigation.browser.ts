@@ -17,7 +17,7 @@ test('navegação: áreas, instâncias, paginação estrita, progresso, persist�
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));let next=0;await page.route('**/api/**',async route=>{const at=Math.max(Date.now(),next);next=at+260;await new Promise(r=>setTimeout(r,Math.max(0,at-Date.now())));await route.continue();});
  try{
   await mkdir(dir,{recursive:true});await page.setViewportSize({width:390,height:844});await enter(page,f.code);
-  await expect(page.locator('.study-home h1')).toHaveText('Estudar');
+  await expect(page.locator('.study-home h1')).toHaveText('O que você quer estudar?');
   await expect(page.locator('.primary-tabs button')).toHaveCount(1);
   await expect(page.locator('.primary-tabs [data-action=studies]')).toHaveText('Estudar');
   await expect(page.locator('.primary-tabs [data-action=repertoire]')).toHaveCount(0);

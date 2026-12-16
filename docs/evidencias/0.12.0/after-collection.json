@@ -1,0 +1,34 @@
+{
+  "first": {
+    "x": 12,
+    "y": 520.375,
+    "width": 321,
+    "height": 44.390625
+  },
+  "add": {
+    "x": 207.984375,
+    "y": 189,
+    "width": 125.015625,
+    "height": 44
+  },
+  "filters": {
+    "x": 12,
+    "y": 245,
+    "width": 321,
+    "height": 96
+  },
+  "heading": {
+    "x": 12,
+    "y": 189,
+    "width": 241.21875,
+    "height": 29.125
+  },
+  "readingHeight": 4076,
+  "previousScroll": 120,
+  "afterScroll": 120,
+  "total": 9,
+  "answers": 21,
+  "visibleAnswers": 20,
+  "visibleButtons": 40,
+  "humanAcceptance": false
+}

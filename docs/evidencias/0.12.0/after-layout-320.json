@@ -1,0 +1,17 @@
+{
+  "width": 320,
+  "height": 640,
+  "add": {
+    "x": 12,
+    "y": 232.125,
+    "width": 125.015625,
+    "height": 44
+  },
+  "routine": {
+    "x": 12,
+    "y": 471.125,
+    "width": 281,
+    "height": 44
+  },
+  "humanAcceptance": false
+}

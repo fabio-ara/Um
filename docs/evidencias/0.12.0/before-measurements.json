@@ -1,0 +1,121 @@
+{
+  "base": "4cb129b",
+  "synthetic": true,
+  "phase": "before",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 640,
+      "family": {
+        "x": 12,
+        "y": 282,
+        "width": 136.5,
+        "height": 131.96875
+      },
+      "routine": {
+        "x": 12,
+        "y": 1211.859375,
+        "width": 281,
+        "height": 100.59375
+      },
+      "routineVisible": false
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "family": {
+        "x": 12,
+        "y": 251.1875,
+        "width": 156.5,
+        "height": 131.96875
+      },
+      "routine": {
+        "x": 12,
+        "y": 1121.046875,
+        "width": 321,
+        "height": 100.59375
+      },
+      "routineVisible": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "family": {
+        "x": 332.5,
+        "y": 230,
+        "width": 246.40625,
+        "height": 100.59375
+      },
+      "routine": {
+        "x": 332.5,
+        "y": 677.5625,
+        "width": 246.40625,
+        "height": 100.59375
+      },
+      "routineVisible": true
+    }
+  ],
+  "humanAcceptance": false,
+  "collection": {
+    "total": 9,
+    "first": {
+      "x": 12,
+      "y": 570.328125,
+      "width": 321,
+      "height": 158
+    },
+    "add": {
+      "x": 168.515625,
+      "y": 204.578125,
+      "width": 125.015625,
+      "height": 60
+    },
+    "filters": {
+      "x": 12,
+      "y": 264.578125,
+      "width": 321,
+      "height": 65.1875
+    },
+    "containsPrivateCanary": true
+  },
+  "legacy": {
+    "previousScroll": 487,
+    "heading": {
+      "x": 12,
+      "y": -281.8125,
+      "width": 321,
+      "height": 60
+    },
+    "height": 8098,
+    "answers": 21,
+    "buttons": 63,
+    "identityAnswers": 2,
+    "labels": [
+      "Nome ou descrição da comida",
+      "Nome ou descrição da comida",
+      "O que faz parte do seu contato com comida?",
+      "Detalhes sobre preparo",
+      "Detalhes sobre sabor",
+      "Detalhes sobre componentes",
+      "Detalhes sobre pessoas",
+      "Detalhes sobre lugares",
+      "Detalhes sobre ocasiao",
+      "Você tem interesse em lembrar mais?",
+      "Que parte do preparo você conhece?",
+      "Como você descreveria o sabor?",
+      "Quais são os componentes?",
+      "O que reconhece em {name}?",
+      "Como seu interesse por {name} mudou?",
+      "Quando você encontrou {name}?",
+      "O que mais quer lembrar sobre {name}?",
+      "Com quem?",
+      "Quais lugares?",
+      "O que você gosta nessa comida?",
+      "Que ocasião com essa comida você quer guardar?"
+    ],
+    "serverAnswers": 21
+  },
+  "removal": {
+    "text": "Conferir retirada\n\nRetirar 21 resposta(s)?\n\nCancelar\nRetirar"
+  }
+}

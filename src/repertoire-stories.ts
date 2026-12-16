@@ -8,7 +8,7 @@ import {validatePrivateInput,type PrivateInput} from './private-repertoire-input
 import {reconcileAnchor,concisePreview} from './repertoire-text.ts';
 import {privateStories} from './private-repertoire-plan.ts';
 const rev=z.number().int().nonnegative(),scope={profileId:id},write={...scope,operationId:id,expectedEpoch:rev};
-const reference=z.strictObject({id,label:z.string().trim().min(1).max(20000),collectionId:z.string().max(100).default('common.livre'),kind:z.string().trim().min(1).max(100).default('referencia'),aliases:z.array(z.string().max(500)).max(100).default([]),description:z.string().max(20000).default(''),category:z.string().max(500).optional(),expectedRevision:rev.default(0)});
+const reference=z.strictObject({id,label:z.string().trim().min(1).max(20000),collectionId:z.string().max(100).default('common.livre'),kind:z.string().trim().min(1).max(100).default('referencia'),aliases:z.array(z.string().max(500)).max(100).default([]),description:z.string().max(20000).default(''),category:z.string().max(500).optional(),chosenTitle:z.boolean().optional(),expectedRevision:rev.default(0)});
 const anchor=z.strictObject({start:rev,end:rev,quote:z.string().max(2000000),prefix:z.string().max(200).optional(),suffix:z.string().max(200).optional(),state:z.enum(['linked','uncertain'])});
 const link=z.strictObject({id,referenceId:id,role:z.string().max(500).default(''),expression:z.string().max(20000).default(''),anchor:anchor.nullable().default(null),state:z.enum(['linked','uncertain']).default('linked')});
 const annotation=z.strictObject({id,anchor,nature:z.enum(['memory','hypothesis','reported','interpretation','unspecified']),reading:z.string().max(2000000).default('')});
@@ -17,7 +17,7 @@ export const storySchemas={
  story_get:z.strictObject({...scope,storyId:id}),
  story_save:z.strictObject({...write,storyId:id,expectedRevision:rev,title:z.string().max(500).default(''),body:z.string().max(2000000),nature:z.enum(['memory','hypothesis','reported','interpretation','unspecified']).default('memory'),timeExpression:z.string().max(2000).default(''),links:z.array(link).max(500),references:z.array(reference).max(100).default([]),annotations:z.array(annotation).max(500).optional()}),
  story_delete:z.strictObject({...write,storyId:id,expectedRevision:rev}),
- story_reference_list:z.strictObject({kind:z.string().max(100).optional(),...scope,referenceId:id.optional(),search:z.string().max(500).default(''),offset:rev.default(0),limit:z.number().int().min(1).max(100).default(30)}),
+ story_reference_list:z.strictObject({epoch:rev.optional(),kind:z.string().max(100).optional(),...scope,referenceId:id.optional(),search:z.string().max(500).default(''),offset:rev.default(0),limit:z.number().int().min(1).max(100).default(30)}),
  story_reference_save:z.strictObject({...write,reference}),
  story_export:z.strictObject({...scope}),
  story_import_preview:z.strictObject({...scope,document:z.unknown(),matches:z.record(z.string().max(200),z.strictObject({referenceId:id,expectedRevision:rev})).default({}),exclude:z.array(z.string().max(200)).max(5000).default([])}),
@@ -31,7 +31,7 @@ export const storyAppOnly=Object.keys(storySchemas) as (keyof typeof storySchema
 const epoch=async(db:Transaction,p:string,lock=false)=>Number((await db.query('select um.memory_epoch($1,$2) as epoch',[p,lock])).rows[0].epoch);
 const fold=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('pt-BR');
 export async function storyReferences(db:Transaction,p:string){return (await db.query(`select r.*,coalesce(m.value#>>'{}','') as label,d.kind,d.aliases,d.description,d.metadata,d.revision as detail_revision from um.guided_references r
- left join lateral (select value from um.memory_items where guided_reference_id=r.id and profile_id=r.profile_id and provenance->>'questionId' in ('identity.label','RGC-001') and guided_active and semantic_state='answered' order by updated_at desc,id limit 1) m on true
+ left join lateral (select value from um.memory_items where guided_reference_id=r.id and profile_id=r.profile_id and provenance->>'questionId' in ('identity.label','RGC-001') and guided_active and semantic_state='answered' order by (provenance->>'questionId'='identity.label') desc,created_at,id limit 1) m on true
  left join um.repertoire_reference_details d on d.reference_id=r.id where r.profile_id=$1 and r.deleted_at is null order by r.created_at,r.id`,[p])).rows;}
 const references=storyReferences;
 export async function saveStoryReference(db:Transaction,p:string,r:any){
@@ -39,9 +39,14 @@ export async function saveStoryReference(db:Transaction,p:string,r:any){
  ensure(!old?.deleted_at&&Number(old?.reference_revision??0)===r.expectedRevision,'CONFLICT','A referência mudou. Confira as duas versões.',409);
  const c=naturalCollection(old?(old.collection_id?naturalRoute(old.collection_id,old.theme_id).collectionId:naturalBank.themes.find(t=>t.id===old.theme_id)?.id+'.'+naturalBank.themes.find(t=>t.id===old.theme_id)?.primary_recipe_id):r.collectionId);
  if(!old)await db.query('insert into um.guided_references(id,profile_id,theme_id,bank_id,bank_version,collection_id,reference_revision) values($1,$2,$3,$4,1,$5,0)',[r.id,p,c.theme_id,naturalBank.bank_id,c.id]);
- const label=(await db.query("select * from um.memory_items where guided_reference_id=$1 and provenance->>'questionId' in ('identity.label','RGC-001')",[r.id])).rows[0];
+ // Same temporal selector the readers use: identity.label first, then original
+ // created_at,id. A legacy RGC-001 row is never promoted or rewritten into the
+ // canonical identification; when saveStoryReference writes the canonical row
+ // it edits that same row rather than trading provenance.
+ const identityRows=(await db.query("select * from um.memory_items where guided_reference_id=$1 and provenance->>'questionId' in ('identity.label','RGC-001') and guided_active and semantic_state='answered' order by (provenance->>'questionId'='identity.label') desc,created_at,id",[r.id])).rows;
+ const label=identityRows.find(m=>m.provenance?.questionId==='identity.label')??identityRows[0]??null;
  const detail=(await db.query('select * from um.repertoire_reference_details where reference_id=$1',[r.id])).rows[0];
- const metadata={...detail?.metadata,...r.metadata,...(r.category!==undefined?{category:r.category}:{})};
+ const metadata={...detail?.metadata,...r.metadata,...(r.chosenTitle!==undefined?{chosenTitle:r.chosenTitle}:{}),...(r.category!==undefined?{category:r.category}:{})};
  const same=label?.value===r.label&&detail?.kind===r.kind&&contentHash(detail?.aliases)===contentHash(r.aliases)&&detail?.description===r.description&&contentHash(metadata)===contentHash(detail?.metadata??{});
  if(same)return {referenceId:r.id,revision:old.reference_revision,unchanged:true};
  // A new private note never changes rights or replaces the description of an existing declaration.
@@ -84,12 +89,12 @@ export async function storyTask(identity:Identity,task:keyof typeof storySchemas
  ensure(!identity.study&&!identity.clientId&&identity.channel==='app','FORBIDDEN','Este fluxo pertence ao titular no aplicativo.',403);
  return transaction(identity,async db=>{
   ensure((await db.query('select um.private_repertoire_access($1) as ok',[a.profileId])).rows[0].ok,'FORBIDDEN','Abra o perfil de titular nesta conta.',403);
-  if(task==='story_reference_list'){const all=(await references(db,a.profileId)).filter(r=>(!a.referenceId||r.id===a.referenceId)&&(!a.kind||(r.kind??({'pessoas.pessoa':'pessoa','livros.personagem':'personagem','filmes.personagem':'personagem','jogos.personagem':'personagem','lugares.lugar':'lugar'} as Record<string,string>)[r.collection_id])===a.kind)&&fold([r.label,...r.aliases??[],r.description??'',r.metadata?.category??''].join(' ')).includes(fold(a.search)));const relations=(await db.query('select * from um.repertoire_reference_relations where profile_id=$1',[a.profileId])).rows;return {items:all.slice(a.offset,a.offset+a.limit).map(r=>({...r,relations:relations.filter(l=>l.from_reference_id===r.id||l.to_reference_id===r.id)})),total:all.length,nextOffset:a.offset+a.limit<all.length?a.offset+a.limit:null,catalog:naturalCollections.map(c=>naturalCollection(c.id))};}
+  if(task==='story_reference_list'){const version=await epoch(db,a.profileId);ensure(a.offset===0||a.epoch!==undefined,'COLLECTION_CHANGED','Atualize a busca antes de continuar.',409);ensure(a.epoch===undefined||a.epoch===version,'COLLECTION_CHANGED','A coleção mudou. Atualize a busca.',409);const all=(await references(db,a.profileId)).filter(r=>(!a.referenceId||r.id===a.referenceId)&&(!a.kind||(r.kind??({'pessoas.pessoa':'pessoa','livros.personagem':'personagem','filmes.personagem':'personagem','jogos.personagem':'personagem','lugares.lugar':'lugar'} as Record<string,string>)[r.collection_id])===a.kind)&&fold([r.label,...r.aliases??[],r.description??'',r.metadata?.category??''].join(' ')).includes(fold(a.search)));const relations=(await db.query('select * from um.repertoire_reference_relations where profile_id=$1',[a.profileId])).rows;ensure(await epoch(db,a.profileId)===version,'COLLECTION_CHANGED','A coleção mudou durante a busca.',409);return {epoch:version,items:all.slice(a.offset,a.offset+a.limit).map(r=>a.referenceId?({...r,relations:relations.filter(l=>(l.from_reference_id===r.id||l.to_reference_id===r.id)&&!l.origin?.manual?.retiredAt)}):({id:r.id,label:r.label,kind:r.kind,collection_id:r.collection_id,reference_revision:r.reference_revision})),total:all.length,nextOffset:a.offset+a.limit<all.length?a.offset+a.limit:null,catalog:naturalCollections.map(c=>naturalCollection(c.id))};}
   if(task==='story_list'){
    const version=await epoch(db,a.profileId);ensure(a.epoch===undefined||a.epoch===version,'COLLECTION_CHANGED','A coleção mudou. Atualize a busca.',409);
    const all=(await db.query(`select distinct s.* from um.repertoire_stories s left join um.repertoire_story_links l on l.story_id=s.id where s.profile_id=$1 and s.deleted_at is null and ($2::uuid is null or l.reference_id=$2) order by s.updated_at desc,s.id`,[a.profileId,a.referenceId??null])).rows.filter(s=>fold(s.title+' '+s.body+' '+s.time_expression).includes(fold(a.search)));
    ensure(await epoch(db,a.profileId)===version,'COLLECTION_CHANGED','A coleção mudou durante a leitura. Atualize a busca.',409);
-   return {epoch:version,items:all.slice(a.offset,a.offset+a.limit).map(s=>({id:s.id,title:s.title,preview:concisePreview(s.body),revision:s.revision,nature:s.nature,timeExpression:s.time_expression})),total:all.length,nextOffset:a.offset+a.limit<all.length?a.offset+a.limit:null};
+   return {epoch:version,items:all.slice(a.offset,a.offset+a.limit).map(s=>({id:s.id,title:s.title,preview:'',revision:s.revision,nature:s.nature,timeExpression:s.time_expression})),total:all.length,nextOffset:a.offset+a.limit<all.length?a.offset+a.limit:null};
   }
   if(task==='story_get'){const story=(await db.query('select * from um.repertoire_stories where id=$1 and profile_id=$2 and deleted_at is null',[a.storyId,a.profileId])).rows[0];ensure(story,'NOT_FOUND','Lembrança indisponível.',404);return {story,links:(await db.query('select * from um.repertoire_story_links where story_id=$1',[story.id])).rows,sources:(await db.query('select record_key,original,interpretation,metadata from um.repertoire_story_sources where story_id=$1',[story.id])).rows,history:(await db.query('select revision,snapshot,recorded_at from um.repertoire_story_history where story_id=$1 order by revision',[story.id])).rows,epoch:await epoch(db,a.profileId)};}
   if(task==='story_import_preview'){const p=await importPlan(db,a.profileId,a);return {...p.plan,previewHash:p.previewHash};}
@@ -151,6 +156,8 @@ export async function storyTask(identity:Identity,task:keyof typeof storySchemas
     let removedReferences=0;for(const ref of b.manifest.references.filter((r:any)=>r.created)){const r=await db.query(`update um.guided_references r set deleted_at=now(),reference_revision=reference_revision+1 where r.id=$1 and r.profile_id=$2 and reference_revision=$3 and deleted_at is null
       and not exists(select 1 from um.repertoire_story_links l join um.repertoire_stories s on s.id=l.story_id where l.reference_id=r.id and s.deleted_at is null)
       and not exists(select 1 from um.repertoire_reference_relations l where l.from_reference_id=r.id or l.to_reference_id=r.id)
+      and not exists(select 1 from um.repertoire_fichas f where f.profile_id=r.profile_id and f.origin='reference' and f.source_id=r.id)
+      and not exists(select 1 from um.repertoire_participations l where l.profile_id=r.profile_id and l.reference_id=r.id)
       and not exists(select 1 from um.memory_items m where m.guided_reference_id=r.id and (m.provenance->>'questionId'<>'identity.label' or m.revision>1)) returning id`,[ref.id,a.profileId,ref.revision]);removedReferences+=r.rowCount??0;}
     await db.query('update um.repertoire_imports set undone_at=now(),revision=revision+1 where id=$1',[b.id]);result={batchId:b.id,removed,preserved,removedReferences,retainedReferences:b.manifest.references.length-removedReferences};
    }

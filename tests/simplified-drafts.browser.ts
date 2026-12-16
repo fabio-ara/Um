@@ -21,7 +21,7 @@ test('rascunhos dos três formatos anteriores abrem pelo trecho, sem menu de ver
   },{accountId:account.identity.id,profileId,referenceId:uuid(),rowId:uuid()});
   const open=async()=>{await page.getByRole('button',{name:'Estudar',exact:true}).first().click();await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await expect(page.locator('.ficha-view')).toBeVisible();};
   await open();await expect(page.getByRole('button',{name:'Continuar rascunho',exact:true})).toHaveCount(3);
-  const resume=async(text:string)=>page.locator('.ficha-view .card').filter({hasText:text}).getByRole('button',{name:'Continuar rascunho',exact:true}).click();
+  const resume=async(text:string)=>{await expect(page.locator('.ficha-view')).not.toContainText('Uma lembrança curta ainda local.');const index=text.startsWith('Uma')?2:text.startsWith('Nome')?1:0;await page.locator('.ficha-view [data-action=legacy-draft]').nth(index).click();};
   await resume('Uma lembrança curta');await expect(page.getByRole('textbox',{name:'Sua resposta (opcional)',exact:true})).toHaveValue('Uma lembrança curta ainda local.');
   await page.locator('.topbar').getByRole('button',{name:'Voltar',exact:true}).click();await expect(page.locator('.ficha-view')).toBeVisible();
   await resume('Nome guardado apenas');await expect(page.getByRole('textbox',{name:'Sua resposta (opcional)',exact:true})).toHaveValue('Nome guardado apenas no aparelho');
