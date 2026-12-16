@@ -33,7 +33,7 @@ As capturas usam somente dados fictícios e o retorno nativo do instrumento. As 
 | Primeira linha da mesma coleção em 360 px, topo / altura | 570,33 / 158 px | 520,38 / 44,39 px |
 | Separação entre Adicionar e filtros | 0 px | 12 px |
 | Ficha antiga com 21 registros | 21 linhas; 63 comandos; identificação duplicada | 20 respostas no corpo e identificação no título; 40 comandos contextuais |
-| Altura da mesma ficha antiga em 360 × 800 | 8.098 px | 4.076 px, sem cortar respostas |
+| Altura da mesma ficha antiga em 360 × 800 | 8.098 px | 4.098 px, sem cortar respostas |
 | Corpo privado na resposta de listagem | Presente | Ausente; busca continua funcionando no servidor |
 | Abertura após coleção rolada | Título em y = −281,81 px | Título visível; voltar restaura rolagem e foco |
 

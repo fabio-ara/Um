@@ -223,6 +223,7 @@ button[data-action=submit]{background:var(--action-primary);color:var(--text-on-
 .ficha-view .field{margin:.7rem 0}
 .ficha-editor-fields{border:0;padding:0;min-width:0}
 .ficha-suggestions>div{margin:.6rem 0}
+.ficha-suggestions,.ficha-relations{margin-bottom:var(--gap-group)}
 .ficha-view details{margin:.8rem 0}
 .ficha-view summary{padding:.5rem 0;min-height:var(--tap);cursor:pointer}
 .ficha-view [data-ficha-status]{min-height:1.5rem;margin-top:1rem}

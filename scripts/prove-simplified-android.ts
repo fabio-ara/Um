@@ -73,6 +73,7 @@ try{
 run(['reverse','tcp:4417','tcp:4417']);
 run(['shell','am','start','-n',pkg+'/com.fabioara.um.MainActivity']);
 
+let captureIndex=0;
 async function attach(){
   let pid='';
   for(let i=0;i<80;i++){
@@ -111,10 +112,13 @@ async function attach(){
   const wait=async(expression:string,timeout=20000)=>{
     const end=Date.now()+timeout;
     while(Date.now()<end){if(await evaluate(expression))return;await new Promise(r=>setTimeout(r,200));}
+    await capture('android-wait-timeout');
+    await writeFile(dir+'/android-wait-timeout.json',JSON.stringify({expression,body:await evaluate('document.body.innerText'),ready:await evaluate('document.readyState'),online:await evaluate('navigator.onLine')},null,2));
     throw Error('Condição não alcançada: '+expression);
   };
   const click=async(selector:string)=>{
     await wait(`!!document.querySelector(${JSON.stringify(selector)})`);
+    await capture('android-before-action-'+(++captureIndex));
     await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
     await wait('!document.querySelector("[aria-busy=true]")');
     await new Promise(r=>setTimeout(r,100));
@@ -163,6 +167,7 @@ try{
   await c.wait('!!document.querySelector("[data-field=value]")');
   await c.evaluate('document.activeElement?.blur()');if(imeShown())run(['shell','input','keyevent','4']);await waitIme(false);await new Promise(r=>setTimeout(r,300));
   const fullHeight=await c.evaluate('innerHeight');
+  await capture('android-before-editor-scroll');
   await c.evaluate('document.querySelector("[data-field=value]").scrollIntoView({block:"center"})');
   await c.cmd('Accessibility.enable');
   let editorNode:string|undefined;
@@ -185,7 +190,7 @@ try{
   await waitIme(false);
 
   await c.click('[data-action=save-answer]');
-  await c.wait('!!document.querySelector("[data-answer]")');
+  await c.wait(`document.querySelector('main h1')?.textContent.includes(${JSON.stringify(PROOF_TEXT)})`);
   await c.wait('document.querySelector("[data-ficha-status]")?.textContent.includes("Gravação confirmada")');
 
   // Server readback: repertoire_collection_list + ficha_get through the app identity.
@@ -202,6 +207,7 @@ try{
   // Draft change: edit a specific existing answer, change it, force-stop OFFLINE.
   await c.click(`[data-action=edit][data-id="${targetAnswerId}"]`);
   await c.wait('!!document.querySelector("[data-field=value]")');
+  await capture('android-before-editor-scroll');
   await c.evaluate('document.querySelector("[data-field=value]").scrollIntoView({block:"center"})');
   await c.wait('!!document.querySelector("[data-field=value]")');
   assert.equal(await c.evaluate('document.querySelector("[data-field=value]").value'),answersAfterSave[0].value,'Campo deve refletir o valor salvo, não texto duplicado no editor.');
@@ -239,6 +245,9 @@ try{
   run(['shell','am','force-stop',pkg]);
   run(['shell','am','start','-n',pkg+'/com.fabioara.um.MainActivity']);
   c=await attach();
+  // The API route is still physically removed. Let bundled asset-loader files
+  // finish loading before CDP emulates network loss; CDP can also block local assets.
+  await c.wait('document.readyState==="complete"',45000);
   await c.cmd('Network.enable');
   await c.cmd('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1});
   await c.wait('!!document.querySelector("[data-action=repertoire]")');
@@ -254,7 +263,7 @@ try{
   run(['reverse','tcp:4417','tcp:4417']);
   await c.cmd('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
   await c.click('[data-action=save-answer]:not(:disabled)');
-  await c.wait('!!document.querySelector("[data-answer]")');
+  await c.wait(`document.querySelector('main h1')?.textContent.includes(${JSON.stringify(PROOF_TEXT)})`);
   await c.wait('document.querySelector("[data-ficha-status]")?.textContent.includes("Gravação confirmada")');
   const confirmedReceipt=await call('operation_get',{operationId});
   assert.equal(confirmedReceipt?.status,'confirmed');

@@ -1,0 +1,229 @@
+{
+  "environment": "local-synthetic",
+  "selectedBrowserCases": 43,
+  "wholeHistoricalSuiteClaimed": false,
+  "humanAcceptance": false,
+  "cases": [
+    {
+      "test": "tests/ficha-recovery.browser.ts",
+      "journey": "uma pergunta reutilizável, duas ocasiões pela tela e exclusão somente da segunda resposta",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/ficha-recovery.browser.ts",
+      "journey": "comparar aparelhos preserva texto local, vínculos remotos e cancela a exclusão rejeitada",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/ficha-recovery.browser.ts",
+      "journey": "sem rede e recibo perdido conservam intenção e efeito único depois de reabrir",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/ficha.browser.ts",
+      "journey": "ficha guiada: entrada vazia, pergunta, referência atômica e retomada",
+      "log": "experience-browser-gate.log"
+    },
+    {
+      "test": "tests/ficha.browser.ts",
+      "journey": "escolha de duas respostas pela tela chega ao MCP como a prévia e pode ser revogada",
+      "log": "experience-browser-gate.log"
+    },
+    {
+      "test": "tests/simplicity.browser.ts",
+      "journey": "pedido, edição histórica e autorizações partem de Estudar e retornam à origem",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/account-isolation.browser.ts",
+      "journey": "troca de conta rejeita resposta real atrasada e impede acesso ao cache anterior offline",
+      "log": "experience-browser-gate.log"
+    },
+    {
+      "test": "tests/code-session-recovery.browser.ts",
+      "journey": "código com validação pendente mostra carregamento e preserva conteúdo salvo até a revogação responder",
+      "log": "experience-browser-gate.log"
+    },
+    {
+      "test": "tests/code-session-recovery.browser.ts",
+      "journey": "retorno 403 limpa sessão e cache sem deixar a área principal vazia",
+      "log": "experience-browser-gate.log"
+    },
+    {
+      "test": "tests/code-session-recovery.browser.ts",
+      "journey": "falha de API com conteúdo salvo abre a biblioteca e o curso sem limpar a sessão",
+      "log": "experience-browser-gate.log"
+    },
+    {
+      "test": "tests/code-session-recovery.browser.ts",
+      "journey": "resposta tardia do código anterior não encerra o novo acesso",
+      "log": "experience-browser-gate.log"
+    },
+    {
+      "test": "tests/code-session-recovery.browser.ts",
+      "journey": "revogação atrasada disparada por online não encerra o novo acesso",
+      "log": "experience-browser-gate.log"
+    },
+    {
+      "test": "tests/code-session-recovery.browser.ts",
+      "journey": "timeout após commit recupera o recibo da escrita sem repetir a mutação",
+      "log": "experience-browser-gate.log"
+    },
+    {
+      "test": "tests/course-questionnaire.browser.ts",
+      "journey": "questionário por código: duas gravações, interrupção, retomada e submissão",
+      "log": "experience-browser-gate.log"
+    },
+    {
+      "test": "tests/experience.browser.ts",
+      "journey": "experiência: coleção vazia e rotina cabem antes do toque em 320",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/experience.browser.ts",
+      "journey": "experiência: coleção vazia e rotina cabem antes do toque em 360",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/experience.browser.ts",
+      "journey": "experiência: coleção vazia e rotina cabem antes do toque em 1440",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/experience.browser.ts",
+      "journey": "experiência: coleção compacta, retorno da rolagem, 21 registros e edição inline",
+      "log": "experience-browser-last.log"
+    },
+    {
+      "test": "tests/experience.browser.ts",
+      "journey": "experiência: relação manual nas duas fichas, conferência explícita e retirada segura",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/experience.browser.ts",
+      "journey": "experiência: oito e 28 itens, busca paginada e teclado sem perda durante composição",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/first-access.browser.ts",
+      "journey": "primeiro acesso cria perfil próprio uma vez mesmo após resposta perdida",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/first-access.browser.ts",
+      "journey": "link de preparação preserva destino no login e permite corrigir envio próprio",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/first-access.browser.ts",
+      "journey": "home pagina perfis e estudos e mantém leitura durante nova preparação",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/first-access.browser.ts",
+      "journey": "recuperação consome link real do Auth e nova senha funciona",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/first-access.browser.ts",
+      "journey": "Conta mantém controles e logout quando a consulta de perfis falha",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/first-access.browser.ts",
+      "journey": "envio pendente conserva intenção e recibo após reabrir o formulário",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/frame.browser.ts",
+      "journey": "moldura pintada e controles permanecem no lugar em todos os estados de leitura",
+      "log": "experience-browser-gate-2.log"
+    },
+    {
+      "test": "tests/natural-repertoire.browser.ts",
+      "journey": "comida: identidade e detalhes independentes conservam uma ficha e o texto original",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/natural-repertoire.browser.ts",
+      "journey": "escolha e pergunta em 320/360/390/1440, escuro, 200%, teclado e alvos de toque",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/natural-repertoire.browser.ts",
+      "journey": "colunas e lista ordenada editam linhas sem perder identidade, ordem ou repetição",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/natural-repertoire.browser.ts",
+      "journey": "rascunho de pergunta pertence ao assunto de origem e volta por uma ação",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/natural-repertoire.browser.ts",
+      "journey": "duas autorias e papéis já informados sobrevivem à edição única sem pedir ligação",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/natural-repertoire.browser.ts",
+      "journey": "preferências: trecho opcional, confirmação explícita e fila offline sem perda",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/natural-repertoire.browser.ts",
+      "journey": "buscar assunto mantém o editor ativo durante digitação rápida e composição",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/navigation.browser.ts",
+      "journey": "perfis e concursos reais, duas pendências distintas e reconciliação de edição",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/oauth.browser.ts",
+      "journey": "consentimento real mantém sessão do aplicativo, conecta MCP e revoga pelo Um",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/simplified-drafts.browser.ts",
+      "journey": "rascunhos dos três formatos anteriores abrem pelo trecho, sem menu de versões",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/simplified-repertoire.browser.ts",
+      "journey": "entrada oferece as três ações por texto e teclado",
+      "log": "experience-browser-gate-3.log"
+    },
+    {
+      "test": "tests/navigation.browser.ts",
+      "journey": "navegação: áreas, instâncias, paginação estrita, progresso, persistência e geometria",
+      "log": "experience-browser-final.log"
+    },
+    {
+      "test": "tests/simplified-scopes.browser.ts",
+      "journey": "coleção encontra resposta antiga e respeita escolha explícita entre perfis",
+      "log": "experience-browser-last.log"
+    },
+    {
+      "test": "tests/simplified-scopes.browser.ts",
+      "journey": "código restrito não oferece repertório ou novas preparações",
+      "log": "experience-browser-last.log"
+    },
+    {
+      "test": "tests/simplified-repertoire.browser.ts",
+      "journey": "ficha e coleção com nomes visíveis em 360px",
+      "log": "experience-browser-repertoire-approved.log"
+    },
+    {
+      "test": "tests/simplified-repertoire.browser.ts",
+      "journey": "ficha e coleção com nomes visíveis em 1440px",
+      "log": "experience-browser-repertoire-approved.log"
+    }
+  ],
+  "notes": [
+    "Runs were segmented; only affected failures were repeated.",
+    "Old selectors updated without removing operations.",
+    "Slow scripted journey paced to respect unchanged server rate limit.",
+    "Vite reload during a source edit and host RAM pressure were isolated before reruns."
+  ]
+}
