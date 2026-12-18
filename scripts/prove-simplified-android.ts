@@ -181,6 +181,8 @@ try{
   run(['shell','input','tap',String(Math.round((bounds[0]+bounds[2])/2)),String(Math.round((bounds[1]+bounds[3])/2))]);
   await c.wait('document.activeElement?.matches("[data-field=value]") && innerHeight<'+fullHeight);
   assert.ok(imeShown(),'Teclado nativo não apareceu (dumpsys input_method).');
+  const keyboardGeometry=await c.evaluate(`(()=>{const bs=[...document.querySelectorAll('button')].filter(b=>b.checkVisibility()),errors=[];for(const b of bs){const r=b.getBoundingClientRect(),l=b.querySelector('.icon-button__label');if(!l)continue;const range=document.createRange();range.selectNodeContents(l);for(const t of range.getClientRects())if(t.left<r.left-1||t.right>r.right+1||t.top<r.top-1||t.bottom>r.bottom+1)errors.push('label outside: '+l.textContent);}for(let i=0;i<bs.length;i++)for(let j=i+1;j<bs.length;j++){const a=bs[i].getBoundingClientRect(),b=bs[j].getBoundingClientRect();if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)errors.push('overlap');}return errors;})()`);
+  assert.deepEqual(keyboardGeometry,[],'Button labels and neighbors with native keyboard open.');
   await capture('android-ficha-keyboard');
   typeNative(PROOF_TEXT);
   await c.wait(`document.querySelector("[data-field=value]").value.endsWith(${JSON.stringify(PROOF_TEXT)})`);
@@ -247,7 +249,9 @@ try{
   c=await attach();
   // The API route is still physically removed. Let bundled asset-loader files
   // finish loading before CDP emulates network loss; CDP can also block local assets.
-  await c.wait('document.readyState==="complete"',45000);
+  // readyState does not await bootstrap's dynamic import. The physical API
+  // route remains absent, but packaged scripts must finish before CDP blocks it.
+  await c.wait('!!document.querySelector("[data-action=repertoire]")',45000);
   await c.cmd('Network.enable');
   await c.cmd('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:-1,uploadThroughput:-1});
   await c.wait('!!document.querySelector("[data-action=repertoire]")');
@@ -291,7 +295,7 @@ try{
     proofText:PROOF_TEXT,proofEditAppend:PROOF_EDIT_APPEND,
     pendingStatusBeforeReconnect:pendingStatus,
     targetQuestionId,singleAnswerCount,
-    receiptConfirmed:!!receipt,
+    receiptConfirmed:!!receipt,keyboardButtonGeometry:true,
     result:'pass',
     journeys:['first-touch','choose-family','choose-type','native-keyboard-type','native-back','server-readback','draft-change','offline-force-stop','reopen-draft','reconnect-save','receipt-exactly-once'],
     humanAcceptance:false,
