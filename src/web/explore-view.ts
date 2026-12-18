@@ -303,8 +303,8 @@ export async function mountExplore(root: HTMLElement, api: StudyApi): Promise<()
         ${iconButton('graph', 'Rede', 'mode', 'data-mode="graph" aria-pressed="false"')}
       </div>
       <label class="explore-search">
-        <span class="explore-search-label">Buscar no acervo</span>
-        <input type="search" data-search autocomplete="off" placeholder="Nome, alias…" aria-label="Buscar no acervo" />
+        <span class="explore-search-label">Buscar materiais no acervo</span>
+        <input type="search" data-search autocomplete="off" placeholder="Obra, autor ou assunto…" aria-label="Buscar materiais no acervo" />
       </label>
     </header>
     <details class="explore-filter-panel">
@@ -411,6 +411,7 @@ export async function mountExplore(root: HTMLElement, api: StudyApi): Promise<()
   }
 
   function pagerHtml(total: number, offset: number, baseName: string): string {
+    if (total <= PAGE_SIZE && offset === 0) return '';
     const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
     const page = Math.min(pages, Math.floor(offset / PAGE_SIZE) + 1);
     return `<div class="explore-result-head">
@@ -429,7 +430,7 @@ export async function mountExplore(root: HTMLElement, api: StudyApi): Promise<()
     const total = numOr0(data.total);
     rememberAll(items);
     target.innerHTML = `${pagerHtml(total, state.offset, 'resultados')}
-      ${items.length ? `<ul class="explore-list">${items.map(cardHtml).join('')}</ul>` : '<p class="explore-empty">Nenhuma entidade corresponde aos filtros.</p>'}`;
+      ${items.length ? `<ul class="explore-list">${items.map(cardHtml).join('')}</ul>` : '<p class="explore-empty">Nenhum material corresponde à busca.</p>'}`;
   }
 
   function mapSvgHtml(locations: DocumentedLocation[], items: LibraryEntity[]): string {
@@ -517,6 +518,7 @@ export async function mountExplore(root: HTMLElement, api: StudyApi): Promise<()
       labels.set(location.entityId, location.label || labels.get(location.entityId) || location.entityId);
     }
 
+    if (!total) { target.innerHTML='<p class="explore-empty">Nenhum material corresponde à busca.</p>'; return; }
     target.innerHTML = `${pagerHtml(total, state.offset, 'resultados do mapa')}
       <p class="explore-note">Os locais documentados nesta página aparecem no mapa e na lista abaixo.</p>
       ${mapSvgHtml(locations, items)}
@@ -619,10 +621,10 @@ export async function mountExplore(root: HTMLElement, api: StudyApi): Promise<()
 
     target.innerHTML = `<div class="explore-result-head">
         <p class="explore-result-count">${total} aresta(s) · página ${page} de ${pages} · ${nodes.length} entidade(s) na tela · ${filteredCount} resultado(s) filtrado(s)${filteredTotal > filteredCount ? ` de ${filteredTotal}` : ''}</p>
-        <div class="explore-pager" role="group" aria-label="Paginação da rede">
+        ${total > GRAPH_PAGE_SIZE || state.graphOffset > 0 ? `<div class="explore-pager" role="group" aria-label="Paginação da rede">
           ${iconButton('arrow-left', 'Página anterior da rede', 'graph-prev', state.graphOffset <= 0 ? 'disabled' : '')}
           ${iconButton('arrow-right', 'Próxima página da rede', 'graph-next', state.graphOffset + GRAPH_PAGE_SIZE >= total ? 'disabled' : '')}
-        </div>
+        </div>` : ''}
       </div>
       <p class="explore-note">As linhas representam relações documentadas nesta página. Todas as entidades filtradas continuam na lista, inclusive as sem conexões.</p>
       <div class="explore-graph-wrap">
@@ -843,7 +845,7 @@ export async function mountExplore(root: HTMLElement, api: StudyApi): Promise<()
         );
         if (token !== seq) return;
         renderList(data);
-        setStatus(`${numOr0(data.total)} resultado(s).`);
+        setStatus(numOr0(data.total)?`${numOr0(data.total)} resultado(s).`:'');
       } else if (state.mode === 'map') {
         const data = await abortable<MapData>(
           api('library_map', buildFilters(state.offset, PAGE_SIZE)),
@@ -852,7 +854,7 @@ export async function mountExplore(root: HTMLElement, api: StudyApi): Promise<()
         if (token !== seq) return;
         renderMap(data);
         setStatus(
-          `${numOr0(data.total)} resultado(s); ${arr(data.locations).length} local(is) documentado(s) nesta página.`,
+          numOr0(data.total)?`${numOr0(data.total)} resultado(s); ${arr(data.locations).length} local(is) documentado(s) nesta página.`:'',
         );
         void ensureLand();
       } else {
@@ -866,8 +868,8 @@ export async function mountExplore(root: HTMLElement, api: StudyApi): Promise<()
         const ids = items.map(item => item.id);
         if (!ids.length) {
           target.innerHTML =
-            '<p class="explore-empty">Nenhum resultado filtrado para montar a rede.</p>';
-          setStatus('Nenhuma entidade filtrada.');
+            '<p class="explore-empty">Nenhum material corresponde à busca.</p>';
+          setStatus('');
           return;
         }
         const data = await abortable<GraphData>(

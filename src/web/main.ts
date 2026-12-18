@@ -109,7 +109,7 @@ async function navigation(root:HTMLElement,name:string){
  // are available in the same visual and accessibility update.
  if(target.isConnected)target.innerHTML=html+warning;
  }finally{
-  target.setAttribute('aria-busy','false');
+ target.setAttribute('aria-busy','false');
   // Announce the completed destination, including cards inserted after reads.
   // Do not leave keyboard/accessibility focus on a removed navigation button.
   if(target.isConnected)root.focus({preventScroll:true});
@@ -230,6 +230,7 @@ async function studyHome(root:HTMLElement){
  }
  if(!count)target.innerHTML='<p>Nenhum estudo disponível ainda.</p>'+(!getCodeSession()||getCodeSession()?.repertoireAccess?'<p>Prepare o primeiro estudo. Depois, o conteúdo recebido aparece aqui.</p>':'<p>Este código mostra somente os estudos e questionários que foram liberados para você.</p>');
  if(!getCodeSession()||getCodeSession()?.repertoireAccess)target.insertAdjacentHTML('beforeend',`<div class="prepare-options">${iconButton('plus','Estudar para concurso','preparation-request','data-purpose="contest"')}${iconButton('link','Relacionar assuntos','preparation-request','data-purpose="personal_integration"')}</div>`);
+ if(!getCodeSession())target.insertAdjacentHTML('beforeend',`<details class="study-library"><summary>Consultar materiais</summary><p>Consulte obras, autores, lugares e relações do acervo de estudo.</p>${iconButton('graph','Acervo','explore')}</details>`);
  target.setAttribute('aria-busy','false');
 }
 async function studies(root:HTMLElement){await home(root,'home');}
@@ -240,7 +241,7 @@ async function account(root:HTMLElement){
  root.insertAdjacentHTML('beforeend','<p><a href="https://github.com/fabio-ara/Um/blob/main/docs/privacidade.md" target="_blank" rel="noopener">Privacidade e pedidos sobre dados</a></p>');
  if(getCodeSession()){root.insertAdjacentHTML('beforeend',`<div class="toolbar">${iconButton('sign-out','Sair do acesso por código','code-logout')}</div>`);return;}
  if(!session){dispose=mountAuth(root,'login',()=>void show('home'));return;}
- root.insertAdjacentHTML('beforeend',`<div class="toolbar">${iconButton('graph','Acervo','explore')}</div>`);
+
  root.insertAdjacentHTML('beforeend',`<p>${esc(session.user.email||'Conta autenticada')}</p><section class="card"><h2>Aceitar convite</h2><label class="field">Código do convite<input id="invite" autocomplete="off" value="${esc(new URLSearchParams(location.hash.slice(1)).get('invite')||'')}"></label><div class="submit-row">${iconButton('ready-state','Aceitar convite nesta conta','accept-invite')}</div></section><section class="card"><h2>Autorizações</h2><div id="grants"></div></section><div class="submit-row">${iconButton('sign-out','Sair e limpar dados locais da conta','logout')}</div>`);
  const transfers=await remote('transfer_list',{},accountId);if(!current())return;const pending=transfers.items.filter((t:any)=>t.to_id===accountId&&t.status==='pending');if(pending.length){root.insertAdjacentHTML('beforeend',`<section class="card"><h2>Transferências de perfil</h2><p>Ao aceitar, você assume a administração do perfil existente. Cursos e histórico serão preservados; o administrador anterior perderá acesso.</p>${pending.map((t:any)=>`<p>${esc(t.profile_label)}</p><div class="submit-row"><button data-action="transfer-decline" data-transfer="${t.id}" aria-label="Recusar" class="icon-button icon-button--labeled">${commandIcon('close')}<span class="icon-button__label">Recusar</span></button><button data-action="transfer-accept" data-transfer="${t.id}" aria-label="Aceitar transferência" class="icon-button icon-button--labeled">${commandIcon('ready-state')}<span class="icon-button__label">Aceitar transferência</span></button></div>`).join('')}</section>`);}
  root.insertAdjacentHTML('beforeend','<div id=first-access></div>');
@@ -282,7 +283,7 @@ async function cleanupData(){
  })().finally(()=>{cleanupRunning=null;});return cleanupRunning;
 }
 async function refreshDeletionStatus(root:HTMLElement){const target=root.querySelector('#data-status');if(!target)return;try{const status=await remote('data_status',{},session?.user.id);target.textContent=status.pending?`${status.pending} arquivos aguardam remoção. O acesso a eles já foi retirado.`:'Nenhuma remoção de arquivo pendente nesta conta.';}catch{target.textContent='Conecte-se para conferir a remoção dos arquivos.';}}
-async function explore(root:HTMLElement){root.innerHTML='<h1>Explorar</h1>';dispose=await mountExplore(root,api);}
+async function explore(root:HTMLElement){root.innerHTML='<h1>Acervo de estudo</h1>';dispose=await mountExplore(root,api);}
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target as HTMLElement).id==='study-code'){e.preventDefault();app.querySelector<HTMLButtonElement>('[data-action=code-submit]')?.click();}});
 app.addEventListener('click',async e=>{const button=(e.target as Element).closest<HTMLButtonElement>('[data-action]');if(!button||button.disabled)return;const accountId=session?.user.id,action=button.dataset.action,root=app.querySelector<HTMLElement>('main')!;try{
  if(action==='use-code'){await show('code');return;}
@@ -306,7 +307,7 @@ app.addEventListener('click',async e=>{const button=(e.target as Element).closes
  if(action==='back'){if(subviewBack){subviewBack();return;}await show(screen==='discipline'?'contest':screen==='contest'?'contests':screen==='contests'?'home':screen==='course'?(selectedContest?'contest':'contests'):'home');return;}
  if(action==='contest'){selectedContest=button.dataset.group!;selectedDiscipline=null;await show('contest');return;}
  if(action==='discipline'){selectedDiscipline=button.dataset.discipline!;await show('discipline');return;}
- if(['home','contests','studies','legacy','account','explore','recover'].includes(action!)){if(action==='home'||action==='explore')history.replaceState(null,'',location.pathname+location.search);await show(action!);}
+ if(['home','contests','studies','legacy','account','explore','recover'].includes(action!)){if(action==='home'||action==='explore')history.replaceState(null,'',location.pathname+location.search+(action==='explore'?'#explore':''));await show(action!);}
  if(action==='copy-mcp'){await navigator.clipboard.writeText(mcpUrl);announce('Endereço do Um copiado.');}
  if(action==='create-self'){if(creatingProfile)return;creatingProfile=true;button.disabled=true;try{await createSelfProfile(accountId!);returnHome();}finally{creatingProfile=false;button.disabled=false;}}
  if(action==='theme'){theme=theme==='system'?'light':theme==='light'?'dark':'system';localStorage.setItem('um-theme',theme);setTheme();await show('account');}
@@ -319,7 +320,7 @@ app.addEventListener('click',async e=>{const button=(e.target as Element).closes
  if(action==='form'){location.hash=new URLSearchParams({form:button.dataset.form!}).toString();}
  if(action==='reader'){if(!app.querySelector('[data-action=sync]'))app.querySelector('#connection-status')?.insertAdjacentHTML('afterbegin',iconButton('cloud','Sincronizar','sync','aria-expanded="false" aria-controls="connection-details"'));const {mountReader}=await import('./reader-view.ts');dispose?.();activeClient=await client(profileId!,button.dataset.project!);const readerClient=activeClient;if(navigator.onLine)try{await readerClient.sync();}catch(e){if((e as any)?.status&&((e as any).status<500))throw e;announce('Sem confirmação do serviço. Abrindo o conteúdo disponível neste dispositivo.');}const options={projectId:button.dataset.project!,profileId:profileId!,api:readerClient.api,onExit:()=>void show('home'),onUpdate:async()=>{const result=await readerClient.update();dispose?.();dispose=await mountReader(root,options);announce(result.needsReview?`Estudo atualizado. ${result.needsReview} passagem(ns) precisam de conferência; citações anteriores preservadas.`:'Estudo atualizado; suas respostas, notas e abas foram preservadas.');}};dispose=await mountReader(root,options);}
  }catch(errorValue){error(root,errorValue);}});
-function initialScreen(){const hash=new URLSearchParams(location.hash.slice(1));return recoveryPending?'password':hash.has('authorize')?'authorize':hash.has('invite')?'account':hash.has('form')?'form':hash.has('course')?'course':'home';}
+function initialScreen(){const hash=new URLSearchParams(location.hash.slice(1));return recoveryPending?'password':hash.has('authorize')?'authorize':hash.has('invite')?'account':hash.has('form')?'form':hash.has('course')?'course':hash.has('explore')?'explore':'home';}
 auth.onAuthStateChange((event,next)=>{
  const previous=session?.user.id,changed=previous!==next?.user.id;session=next;if(next?.user.id&&getCodeSession()){const guest=getCodeSession()!;clearCodeSession();void clearAccount(guest.sessionId);}
  if(event==='PASSWORD_RECOVERY')recoveryPending=true;if(event==='SIGNED_OUT')recoveryPending=false;
@@ -330,7 +331,7 @@ auth.onAuthStateChange((event,next)=>{
   if(event!=='INITIAL_SESSION')setTimeout(()=>{void accountCleanup.then(()=>{if(epoch===accountEpoch)return show(initialScreen());}).catch(()=>{if(epoch===accountEpoch)app.innerHTML='<main><p role="alert">Não foi possível concluir a limpeza local. Reabra o aplicativo.</p></main>';});},0);
  }
 });
-window.addEventListener('hashchange',()=>{const hash=new URLSearchParams(location.hash.slice(1));if(['authorize','invite','form','course'].some(key=>hash.has(key)))void show(initialScreen());});
+window.addEventListener('hashchange',()=>{const hash=new URLSearchParams(location.hash.slice(1));if(['authorize','invite','form','course','explore'].some(key=>hash.has(key)))void show(initialScreen());});
 window.addEventListener('online',()=>{
  for(const c of courseClients.values())void c.sync().catch(()=>{});
  const onlineGuest=getCodeSession();

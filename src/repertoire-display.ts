@@ -48,6 +48,7 @@ export const NEUTRAL_PROMPT = 'O que você quer registrar?';
 export const NEUTRAL_VALUE = 'Registro não exibido';
 
 const CONTROL_MEANINGS: Record<string, string> = {
+  selected: 'Selecionado',
   yes: 'Sim',
   no: 'Não',
   none: 'Não informado',
@@ -233,7 +234,7 @@ function presentControl(raw: unknown, context: DisplayContext, declared: Resolve
   if (p.aspectId && !p.fieldId && declared?.aspectLabel) {
     const marker = typeof raw === 'string' ? raw : raw === true ? 'yes' : raw === false ? 'no' : '';
     if (marker === 'selected' || marker === 'yes') {
-      return { text: declared.aspectLabel, known: true };
+      return { text: marker === 'selected' ? 'Selecionado' : 'Sim', known: true };
     }
     if (marker === 'unchecked' || marker === 'no') {
       return { text: 'Não selecionado', known: true };

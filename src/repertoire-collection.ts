@@ -40,7 +40,7 @@ export async function repertoireCollection(db:Transaction,identity:Identity,a:an
   }
   if(['chosen_excerpt','explanation_preferences'].includes(i.provenance?.purpose))continue;
   if(!i.guided_reference_id&&r.membership.some(m=>m.item_id===i.id&&r.groups.some(g=>g.kind==='item'&&g.reference.id===m.entry_id)))continue;
-  rows.push({key:'response:'+i.id,id:i.id,target:'response',kind:'response',label:'Resposta guardada',preview:'',themeId:i.provenance?.themeId,updated:new Date(i.updated_at??i.created_at).toISOString(),parts:[{text:words(i.value),destination:{answerId:i.id,occasionId:null,label:'Resposta'}}]});
+  rows.push({key:'response:'+i.id,id:i.id,target:'response',kind:'response',label:typeof i.provenance?.collectionTitle==='string'?i.provenance.collectionTitle:'Resposta guardada',preview:'',themeId:i.provenance?.themeId,updated:new Date(i.updated_at??i.created_at).toISOString(),parts:[{text:words(i.value),destination:{answerId:i.id,occasionId:null,label:'Resposta'}}]});
  }
  if(holder)for(const s of (await db.query('select * from um.repertoire_stories where profile_id=$1 and deleted_at is null',[a.profileId])).rows)rows.push({key:'story:'+s.id,id:s.id,target:'story',kind:'story',label:s.title||'Lembrança sem título',preview:'',updated:new Date(s.updated_at).toISOString(),parts:[{text:s.title??''},{text:[s.body,s.time_expression].join(' '),destination:{answerId:s.id,occasionId:null,label:'Lembrança'}}]});
  if(holder){
@@ -61,6 +61,9 @@ export async function repertoireCollection(db:Transaction,identity:Identity,a:an
    rows.push({...old,key:old?.key??(f.origin==='reference'?'reference:'+f.source_id:f.origin==='story'?'story:'+f.source_id:f.origin==='memory'?'response:'+f.source_id:'ficha:'+f.id),id:f.id,referenceId:f.id,target:'ficha',origin:f.origin,typeId:f.type_id,kind:old?.kind??type.kind,themeId:old?.themeId??type.collectionId.split('.')[0],label:old?.label??(f.origin==='self'?'Sobre mim':type.label),preview:'',updated:latest,parts});
   }
  }
+ // Neutral distinctions never reuse a private answer as a collection preview.
+ const grouped=new Map<string,CollectionRow[]>();for(const row of rows){const group=grouped.get(row.label)??[];group.push(row);grouped.set(row.label,group);row.parts.push({text:row.label});}
+ for(const group of grouped.values())for(const [n,row] of group.sort((a,b)=>a.key.localeCompare(b.key)).entries())if(group.length>1||['Resposta guardada','Lembrança sem título'].includes(row.label))row.hint=`${new Date(row.updated).toLocaleDateString('pt-BR',{timeZone:'UTC'})} · Registro ${n+1}`;
  const query=fold(a.search),selected=rows.filter(r=>(a.filter==='all'||a.filter==='people'&&['pessoa','personagem','animal','grupo'].includes(r.kind)||a.filter==='places'&&r.kind==='lugar')&&(!a.themeId||r.themeId===a.themeId)&&(!query||r.parts.some(p=>fold(p.text).includes(query)))).sort((x,y)=>y.updated.localeCompare(x.updated)||x.key.localeCompare(y.key));
  ensure(Number((await db.query('select um.memory_epoch($1) epoch',[a.profileId])).rows[0].epoch)===epoch,'COLLECTION_CHANGED','A coleção mudou durante a leitura. Atualize a busca.',409);
  const items=selected.slice(a.offset,a.offset+a.limit).map(({parts,...row})=>{

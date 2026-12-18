@@ -20,6 +20,7 @@ const occasion=z.strictObject({id,expectedRevision:rev.default(0),label:z.string
 const subject={fichaId:id,origin:z.enum(['reference','story','memory','self']).default('reference'),typeId:z.string().max(100).optional(),variant:z.string().max(100).nullable().optional()};
 const option=z.strictObject({id:z.string().min(1).max(100),label:z.string().min(1).max(500)});
 export const fichaSchemas={
+ ficha_title_save:z.strictObject({...write,...subject,expectedRevision:rev,title:z.string().trim().min(1).max(500)}),
  ficha_time_marks:z.strictObject({...scope}),
  ficha_get:z.strictObject({...scope,...subject}),
  ficha_questions:z.strictObject({...scope,...subject,occasionId:id.nullable().default(null),includeArchived:z.boolean().default(false)}),
@@ -55,7 +56,7 @@ async function resolveFicha(db:Transaction,p:string,a:any,allowNew=false){
  }else if(origin==='story'){
   source=(await db.query('select * from um.repertoire_stories where profile_id=$1 and id=$2 and deleted_at is null',[p,sourceId])).rows[0];ensure(source,'NOT_FOUND','Lembrança indisponível.',404);label=source.title||'Lembrança sem título';
  }else if(origin==='memory'){
-  source=(await db.query("select * from um.memory_items where profile_id=$1 and id=$2 and semantic_state<>'deleted'",[p,sourceId])).rows[0];ensure(source&&!['chosen_excerpt','explanation_preferences'].includes(source.provenance?.purpose),'NOT_FOUND','Resposta indisponível.',404);label='Resposta guardada';
+  source=(await db.query("select * from um.memory_items where profile_id=$1 and id=$2 and semantic_state<>'deleted'",[p,sourceId])).rows[0];ensure(source&&!['chosen_excerpt','explanation_preferences'].includes(source.provenance?.purpose),'NOT_FOUND','Resposta indisponível.',404);label=typeof source.provenance?.collectionTitle==='string'?source.provenance.collectionTitle:'Resposta guardada';
  }else{ensure(sourceId===p,'FORBIDDEN','Este registro pertence ao perfil em uso.',403);source=(await db.query('select fields from um.profiles where id=$1',[p])).rows[0];label='Sobre mim';}
  const type=canonicalType(typeId);if(a.variant)questionsFor(typeId,a.variant);
  return {id:a.fichaId,origin,sourceId,typeId,variant:row?.variant??a.variant??null,label,revision:row?.revision??0,reference,source,row,type};
@@ -104,7 +105,7 @@ export async function readFicha(db:Transaction,p:string,a:any):Promise<Ficha>{
  }
  const incoming=(await db.query(`select l.id,l.role,l.answer_id,a.ficha_id,f.origin from um.repertoire_participations l join um.repertoire_answers a on a.id=l.answer_id join um.repertoire_fichas f on f.id=a.ficha_id where l.profile_id=$1 and l.reference_id=$2 and l.deleted_at is null and a.deleted_at is null and f.deleted_at is null order by a.created_at,l.id`,[p,f.sourceId])).rows;
  if(f.origin==='reference'){const oldLinks=(await db.query('select l.id,l.role,s.id story_id,s.title,s.body from um.repertoire_story_links l join um.repertoire_stories s on s.id=l.story_id where l.profile_id=$1 and l.reference_id=$2 and s.deleted_at is null',[p,f.sourceId])).rows;for(const l of oldLinks)incoming.push({id:l.id,role:l.role,answer_id:l.story_id,ficha_id:l.story_id,origin:'story',title:l.title||'Lembrança sem título'});}
- const result={id:f.id,origin:f.origin,sourceId:f.sourceId,typeId:f.typeId,variant:f.variant,label:f.label,revision:f.revision,reference:f.reference,answers,occasions,questions:[...questionsFor(f.typeId,f.variant??undefined),...await privateQuestions(db,p,f,null)],incoming:incoming.map(i=>({origin:i.origin,fichaId:i.ficha_id,answerId:i.answer_id,role:i.role,linkId:i.id,label:i.title??(()=>{const r=refs.find(r=>r.id===i.ficha_id);return r?repertoireSubjectLabel(r.label,r.kind,r.metadata?.chosenTitle):'Lembrança ligada';})()})),epoch:await epoch(db,p)};
+ const result={id:f.id,origin:f.origin,sourceId:f.sourceId,typeId:f.typeId,variant:f.variant,label:f.label,sourceRevision:f.source?.revision,revision:f.revision,reference:f.reference,answers,occasions,questions:[...questionsFor(f.typeId,f.variant??undefined),...await privateQuestions(db,p,f,null)],incoming:incoming.map(i=>({origin:i.origin,fichaId:i.ficha_id,answerId:i.answer_id,role:i.role,linkId:i.id,label:i.title??(()=>{const r=refs.find(r=>r.id===i.ficha_id);return r?repertoireSubjectLabel(r.label,r.kind,r.metadata?.chosenTitle):'Lembrança ligada';})()})),epoch:await epoch(db,p)};
  for(const a of result.answers){const d=presentRepertoireValue(a.value,{question:a.question??{id:a.questionId,prompt:a.prompt,type:a.type},provenance:a.provenance,collectionId:f.reference?.collection_id,referenceLabel:f.label});a.prompt=d.prompt;}
  return result;
 }
@@ -241,6 +242,13 @@ export async function fichaTask(identity:Identity,task:keyof typeof fichaSchemas
   return operation(db,identity,a.operationId,task,a,async()=>{
    ensure(await epoch(db,p,true)===a.expectedEpoch,'MEMORY_EPOCH','O repertório mudou. Compare seu rascunho com a versão salva.',409);
    let result:any;
+   if(task==='ficha_title_save'){
+    const f=await ensureFicha(db,p,a);ensure(['story','memory'].includes(f.origin),'TITLE','Edite a identificação desta referência.');
+    ensure(f.source.revision===a.expectedRevision,'CONFLICT','O registro mudou. Confira antes de renomear.',409);
+    if(f.origin==='story')await db.query('update um.repertoire_stories set title=$3,revision=revision+1,updated_at=now() where profile_id=$1 and id=$2',[p,f.sourceId,a.title]);
+    else await db.query("update um.memory_items set provenance=jsonb_set(provenance,'{collectionTitle}',to_jsonb($3::text)),revision=revision+1,updated_at=now() where profile_id=$1 and id=$2",[p,f.sourceId,a.title]);
+    result={fichaId:f.id,revision:a.expectedRevision+1};
+   }
    if(task==='ficha_answer_save'){
     ensure(!(await db.query('select 1 from um.repertoire_answers where id=$1 and profile_id<>$2',[a.answerId,p])).rowCount,'CONFLICT','A resposta pertence a outro perfil.',409);
     const f=await ensureFicha(db,p,a);for(const ref of a.references)await saveStoryReference(db,p,ref);

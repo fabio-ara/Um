@@ -15,7 +15,7 @@ test('ficha guiada: entrada vazia, pergunta, referência atômica e retomada',as
   await page.setViewportSize({width:360,height:800});await page.goto('/');
   await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
   await page.getByRole('button',{name:'Meu repertório',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Minha coleção',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Meu repertório',exact:true})).toBeVisible();
   await expect(page.getByRole('textbox',{name:'O que você quer contar?',exact:true})).toHaveCount(0);
   await page.screenshot({path:testInfo.outputPath('empty-360.png'),fullPage:false});
   await page.getByRole('button',{name:'Adicionar',exact:true}).click();
@@ -42,7 +42,7 @@ test('ficha guiada: entrada vazia, pergunta, referência atômica e retomada',as
   await expect(page.locator('[data-answer]').filter({hasText:'Azul'})).toBeVisible();
   const saved=await call('repertoire_collection_list',{profileId,search:'Pão de milho',offset:0,limit:20});expect(saved.items).toHaveLength(1);
   const ficha=await call('ficha_get',{profileId,fichaId:saved.items[0].referenceId,origin:'reference'});expect(ficha.answers.find((a:any)=>a.value==='Azul').links[0].role).toBe('preparou');
-  await page.locator('[data-answer]').filter({hasText:'Azul'}).getByRole('button',{name:'Editar resposta: Qual cor você associa a este momento?',exact:true}).click();
+  await page.locator('[data-answer]').filter({hasText:'Azul'}).getByRole('button',{name:'Editar resposta: Qual cor você associa a este momento?',exact:true}).click();await page.getByRole('button',{name:'Corrigir resposta',exact:true}).click();
   await page.getByLabel('Qual cor você associa a este momento?',{exact:true}).fill('Azul, com uma nota ainda local');
   await page.getByRole('button',{name:'Voltar',exact:true}).click();await page.getByRole('button',{name:'Voltar',exact:true}).click();
   await expect(page.getByRole('button',{name:'Continuar rascunho',exact:true})).toBeVisible();

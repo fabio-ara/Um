@@ -1,0 +1,14 @@
+{
+  "result": "pass",
+  "tests": 348,
+  "passed": 346,
+  "failed": 0,
+  "optionalSkipped": 2,
+  "skippedReasons": [
+    "published demo fixture not configured",
+    "real Storage destructive cleanup fixture not configured"
+  ],
+  "schemaChanges": false,
+  "personalImport": false,
+  "humanAcceptance": false
+}

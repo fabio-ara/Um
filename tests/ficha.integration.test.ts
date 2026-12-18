@@ -88,3 +88,18 @@ test('história anterior conserva texto e período dos vínculos em edições po
  const final=await f.call('ficha_get',{profileId:f.profileId,fichaId:storyId,origin:'story'});assert.equal(final.answers[0].original,'Cena fictícia no pátio.');assert.equal(final.answers[0].links[0].time.expression,'Antes da mudança');assert.equal(final.answers[0].links[0].direction,'to');
  const inverse=await f.call('ficha_get',{profileId:f.profileId,fichaId:referenceId});assert.equal(inverse.incoming[0].fichaId,storyId);
 });
+
+test('títulos antigos são privados, recuperáveis e não reescrevem o corpo',async()=>{
+ const f=await fixture(),storyId=uuid();await f.op('story_save',{storyId,expectedRevision:0,body:'Corpo fictício reservado',links:[]});
+ const before=await f.call('ficha_get',{profileId:f.profileId,fichaId:storyId,origin:'story'});
+ const args={profileId:f.profileId,fichaId:storyId,origin:'story',operationId:uuid(),expectedEpoch:await f.epoch(),expectedRevision:before.sourceRevision,title:'Pista neutra'};
+ const saved=await f.call('ficha_title_save',args);assert.deepEqual(await f.call('ficha_title_save',args),saved);
+ const after=await f.call('ficha_get',{profileId:f.profileId,fichaId:storyId,origin:'story'});assert.equal(after.label,'Pista neutra');assert.equal(after.answers[0].value,before.answers[0].value);assert.equal(after.answers[0].original,before.answers[0].original);assert.ok(after.answers[0].history.length);
+ assert.equal((await f.call('repertoire_collection_list',{profileId:f.profileId,search:'Pista neutra'})).total,1);
+ const collection=await f.call('repertoire_collection_list',{profileId:f.profileId});assert.ok(!JSON.stringify(collection).includes('Corpo fictício reservado'));
+ await assert.rejects(execute('ficha_title_save',{...args,operationId:uuid()},f.owner,'mcp'),{code:'FORBIDDEN'});
+ await assert.rejects(f.op('ficha_title_save',{fichaId:storyId,origin:'story',expectedRevision:before.sourceRevision,title:'Conflito'}),{code:'CONFLICT'});
+ const memId=uuid();await ctx.admin.query("insert into um.memory_items(id,profile_id,question_key,kind,semantic_state,value,provenance,private_only) values($1,$2,'synthetic-title','repertoire','answered',$3,$4,true)",[memId,f.profileId,JSON.stringify('selected'),JSON.stringify({origin:'holder_app',fieldId:'literal.detail'})]);
+ const mem=await f.call('ficha_get',{profileId:f.profileId,fichaId:memId,origin:'memory'});await f.op('ficha_title_save',{fichaId:memId,origin:'memory',expectedRevision:mem.sourceRevision,title:'Lembrete neutro'});
+ const final=await f.call('ficha_get',{profileId:f.profileId,fichaId:memId,origin:'memory'});assert.equal(final.label,'Lembrete neutro');assert.equal(final.answers[0].value,'selected');assert.equal(final.answers[0].provenance.fieldId,'literal.detail');assert.ok(final.answers[0].history.some((h:any)=>h.snapshot.value==='selected'&&!h.snapshot.provenance?.collectionTitle));
+});

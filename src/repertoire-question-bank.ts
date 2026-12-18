@@ -456,17 +456,74 @@ for (const type of NEW_TYPES) {
   aliasesByType.set(type.id, [type.id, type.kind, type.label, type.examples].map(fold));
 }
 
-for(const [id,words] of Object.entries({pessoa:['vizinha','vizinho','amigo','amiga'],fase:['mudança','infância'],musica:['canção'],atividade:['faculdade','universidade','escola','curso']}))aliasesByType.set(id,[...(aliasesByType.get(id)??[]),...words.map(fold)]);
+const FLEXION_ALIASES: Record<string, string[]> = {
+  pessoa: ['vizinha', 'vizinho', 'amigo', 'amiga', 'amigos', 'amigas', 'vizinhos', 'vizinhas', 'conhecida', 'conhecido', 'parente', 'parentes', 'familiar', 'familiares', 'mãe', 'mães', 'pai', 'pais', 'avó', 'avós', 'avô', 'avôs', 'irmã', 'irmãs', 'irmão', 'irmãos', 'tia', 'tio', 'prima', 'primo'],
+  animal: ['cachorro', 'cachorra', 'cachorros', 'cachorras', 'cadelas', 'cadela', 'cao', 'caes', 'gato', 'gata', 'gatos', 'gatas', 'bicho', 'bichos', 'pet', 'pets', 'passaro', 'passaros', 'peixe', 'peixes'],
+  grupo: ['turma', 'turmas', 'equipe', 'equipes', 'time', 'times', 'familia', 'familias', 'grupos', 'galera', 'pessoal', 'colegas'],
+  fase: ['mudanca', 'mudancas', 'infancia', 'adolescencia', 'juventude', 'maturidade', 'velhice', 'periodo', 'periodos', 'etapa', 'etapas', 'fases'],
+  rotina: ['habito', 'habitos', 'costume', 'costumes', 'rotinas', 'ritual', 'rituais', 'dia a dia'],
+  habilidade: ['habilidades', 'talento', 'talentos', 'capacidade', 'capacidades', 'aptidao', 'aptidoes', 'saber fazer', 'destreza'],
+  idioma: ['idiomas', 'lingua', 'linguas', 'linguagem', 'linguagens', 'dialeto', 'dialetos', 'fala'],
+  empresa: ['empresas', 'organizacao', 'organizacoes', 'companhia', 'companhias', 'marca', 'marcas', 'firma', 'firmas', 'instituicao', 'instituicoes', 'negocio', 'negocios'],
+  unidade: ['unidades', 'estabelecimento', 'estabelecimentos', 'filial', 'filiais', 'loja', 'lojas', 'escritorio', 'escritorios', 'endereco', 'enderecos', 'sucursal', 'sucursais'],
+  musica: ['musica', 'musicas', 'cancao', 'cancoes', 'canto', 'cantos', 'melodia', 'melodias', 'ritmo', 'ritmos', 'album', 'albuns', 'disco', 'discos'],
+  criador: ['criador', 'criadora', 'criadores', 'criadoras', 'autor', 'autora', 'autores', 'autoras', 'artista', 'artistas', 'compositor', 'compositora', 'compositores', 'compositoras', 'banda', 'bandas', 'cantor', 'cantora', 'cantores', 'cantoras', 'escritor', 'escritora', 'escritores', 'escritoras'],
+  selecao_musical: ['playlist', 'playlists', 'selecao musical', 'selecoes musicais', 'lista de musicas'],
+  audiovisual: ['filme', 'filmes', 'cinema', 'cinemas', 'serie', 'series', 'novela', 'novelas', 'documentario', 'documentarios', 'animacao', 'animacoes', 'desenho', 'desenhos', 'video', 'videos', 'audiovisual'],
+  parte_obra: ['cena', 'cenas', 'capitulo', 'capitulos', 'episodio', 'episodios', 'trecho', 'trechos', 'parte', 'partes'],
+  personagem: ['personagem', 'personagens', 'protagonista', 'protagonistas', 'vilao', 'viloes', 'heroi', 'herois', 'heroina', 'heroinas'],
+  obra_escrita: ['livro', 'livros', 'leitura', 'leituras', 'texto', 'textos', 'poema', 'poemas', 'poesia', 'poesias', 'romance', 'romances', 'conto', 'contos', 'cronica', 'cronicas', 'revista', 'revistas', 'quadrinho', 'quadrinhos'],
+  jogo: ['jogo', 'jogos', 'jogar', 'game', 'games', 'videogame', 'videogames', 'brincadeira', 'brincadeiras', 'tabuleiro', 'cartas'],
+  situacao_jogo: ['fase do jogo', 'fases do jogo', 'partida', 'partidas', 'nivel', 'niveis', 'desafio', 'desafios', 'conquista', 'conquistas'],
+  elemento_jogo: ['item', 'itens', 'arma', 'armas', 'habilidade do jogo', 'carta', 'cartas', 'peca', 'pecas', 'personagem de jogo', 'personagens de jogo'],
+  ideia: ['ideias', 'pensamento', 'pensamentos', 'reflexao', 'reflexoes', 'conceito', 'conceitos', 'opiniao', 'opinioes', 'crenca', 'crencas'],
+  tradicao: ['tradicoes', 'costume', 'costumes', 'festa', 'festas', 'festa popular', 'festas populares', 'ritual', 'rituais', 'comemoracao', 'comemoracoes', 'celebracoes', 'folclore', 'crenca', 'crencas'],
+  comida: ['comida', 'comidas', 'comer', 'alimento', 'alimentos', 'prato', 'pratos', 'culinaria', 'gastronomia', 'sabor', 'sabores', 'doce', 'doces', 'salgado', 'salgados', 'bebida', 'bebidas'],
+  preparo: ['preparo', 'preparos', 'preparar', 'preparacao', 'preparacoes', 'modo de preparo', 'receita', 'receitas', 'cozinhar', 'cozinha', 'culinaria'],
+  lugar: ['lugar', 'lugares', 'local', 'locais', 'endereco', 'enderecos', 'cidade', 'cidades', 'bairro', 'bairros', 'regiao', 'regioes', 'pais', 'paises', 'espaco', 'espacos', 'ambiente', 'ambientes', 'ponto', 'pontos', 'templo', 'templos', 'igreja', 'igrejas', 'restaurante', 'restaurantes', 'lanchonete', 'lanchonetes', 'cafe', 'cafes', 'bar', 'bares', 'loja', 'lojas', 'mercado', 'mercados', 'escola', 'escolas', 'hospital', 'hospitais', 'moradia', 'moradias', 'casa', 'casas', 'apartamento', 'apartamentos', 'residencia', 'residencias', 'lar', 'lares', 'habitat', 'habitacao'],
+  trajeto: ['trajeto', 'trajetos', 'caminho', 'caminhos', 'rota', 'rotas', 'percurso', 'percursos', 'viagem', 'viagens', 'passeio', 'passeios', 'caminhada', 'caminhadas', 'deslocamento', 'deslocamentos', 'itinerario', 'itinerarios'],
+  atividade: ['atividade', 'atividades', 'trabalho', 'trabalhos', 'faculdade', 'universidade', 'escola', 'curso', 'cursos', 'aula', 'aulas', 'estudo', 'estudos', 'profissao', 'profissoes', 'ocupacao', 'ocupacoes', 'oficio', 'oficios', 'tarefa', 'tarefas'],
+  ferramenta: ['ferramenta', 'ferramentas', 'instrumento', 'instrumentos', 'aparelho', 'aparelhos', 'dispositivo', 'dispositivos', 'utensilio', 'utensilios', 'recurso', 'recursos', 'equipamento', 'equipamentos', 'programa', 'programas', 'software', 'softwares', 'aplicativo', 'aplicativos'],
+  projeto: ['projeto', 'projetos', 'planejamento', 'planejamentos', 'plano', 'planos', 'iniciativa', 'iniciativas', 'empreitada', 'empreitadas', 'obra', 'obras', 'trabalho em andamento'],
+  experiencia: ['experiencia', 'experiencias', 'ocasiao', 'ocasioes', 'acontecimento', 'acontecimentos', 'episodio', 'episodios', 'historia', 'historias', 'lembranca', 'lembrancas', 'memoria', 'memorias', 'recordacao', 'recordacoes', 'vivencia', 'vivencias', 'momento', 'momentos'],
+  assunto: ['assunto', 'assuntos', 'tema', 'temas', 'questao', 'questoes', 'materia', 'materias', 'topico', 'topicos', 'conteudo', 'conteudos', 'curiosidade', 'curiosidades', 'interesse', 'interesses'],
+  procedimento: ['procedimento', 'procedimentos', 'processo', 'processos', 'metodo', 'metodos', 'tecnica', 'tecnicas', 'passo', 'passos', 'jeito', 'jeitos'],
+  material: ['material', 'materiais', 'substancia', 'substancias', 'ingrediente', 'ingredientes', 'insumo', 'insumos', 'recurso', 'recursos'],
+  livre: ['livre', 'outro', 'outros', 'outra', 'outras', 'diversos', 'diversas', 'variado', 'variados', 'geral'],
+  perfil: ['perfil', 'eu', 'minha vida', 'vida', 'biografia', 'historia pessoal', 'origem', 'nascimento'],
+};
+
+for (const [id, words] of Object.entries(FLEXION_ALIASES)) {
+  const existing = aliasesByType.get(id) ?? [];
+  aliasesByType.set(id, [...existing, ...words.map(fold)]);
+}
+
+type ScoredType = { type: RepertoireType; score: number };
+
+function scoreAlias(value: string, folded: string): number {
+  if (!value || !folded) return 0;
+  if (value === folded) return 100;
+  if (value.startsWith(folded)) return 80;
+  if (value.includes(folded)) return 50;
+  return 0;
+}
 
 export function findRepertoireTypes(query: string): RepertoireType[] {
   const folded = fold(query);
   if (!folded) return [...repertoireTypes];
-  return repertoireTypes.filter(type => {
+  const scored: ScoredType[] = [];
+  for (const type of repertoireTypes) {
     const family = repertoireFamilies.find(item => item.id === type.family);
     const aliases = aliasesByType.get(type.id) ?? [];
-    const haystack = [type.id, type.label, type.examples, type.kind, family?.label ?? '']
-      .concat(aliases)
-      .map(fold);
-    return haystack.some(value => value.includes(folded));
-  });
+    const exactIds = [type.id, type.kind].map(fold);
+    const labels = [type.label, family?.label ?? ''].map(fold);
+    const examples = fold(type.examples);
+    let score = Math.max(0, ...(FLEXION_ALIASES[type.id] ?? []).map(value => scoreAlias(fold(value), folded) * 1.1));
+    for (const value of exactIds) score = Math.max(score, scoreAlias(value, folded));
+    for (const value of labels) score = Math.max(score, scoreAlias(value, folded) * 0.9);
+    for (const value of aliases) score = Math.max(score, scoreAlias(value, folded) * 0.85);
+    score = Math.max(score, scoreAlias(examples, folded) * 0.6);
+    if (score > 0) scored.push({ type, score });
+  }
+  return scored.sort((a, b) => b.score - a.score).map(item => item.type);
 }

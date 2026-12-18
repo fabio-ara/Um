@@ -12,7 +12,7 @@ async function fixture(page:any){
  const epoch=async()=>(await call('memory_epoch_get',{profileId})).epoch;
  await mkdir('.local/natural-browser',{recursive:true});await page.addInitScript((s:any)=>localStorage.setItem('um-auth-v1',JSON.stringify(s)),account.session);await page.goto('/');await page.getByRole('button',{name:'Meu repertório',exact:true}).click();await page.getByRole('button',{name:'Adicionar',exact:true}).click();return {ctx,profileId,call,epoch};
 }
-async function start(page:any,type:string){await page.getByLabel('Buscar um assunto',{exact:true}).fill(type);await page.locator(`[data-action=type][data-id="${type}"]`).click();}
+async function start(page:any,type:string){await page.getByLabel('Buscar tipo de registro',{exact:true}).fill(type);await page.locator(`[data-action=type][data-id="${type}"]`).click();}
 async function save(page:any){await page.getByRole('button',{name:'Salvar',exact:true}).click();await expect(page.locator('[data-ficha-status]')).toContainText('Gravação confirmada');await expect(page.locator('.ficha-root')).toHaveAttribute('aria-busy','false');}
 async function question(page:any,id:string){if(await page.getByRole('button',{name:'Mais perguntas',exact:true}).isVisible())await page.getByRole('button',{name:'Mais perguntas',exact:true}).click();await page.locator(`[data-action=answer][data-id="${id}"]`).click();}
 
@@ -20,7 +20,7 @@ test('comida: identidade e detalhes independentes conservam uma ficha e o texto 
  const f=await fixture(page);try{
   await start(page,'comida');await page.locator('[data-field=value]').fill('Espaguete ao molho sugo');await save(page);
   for(const [id,value]of [['comida.facet.culinarias','Italiana'],['comida.detail','Lembro do cheiro do molho e de esperar à mesa.']]){await question(page,id);await page.locator('[data-field=value]').fill(value);await save(page);}
-  await page.locator('[data-answer]').filter({hasText:'Lembro do cheiro'}).getByRole('button',{name:/^Editar resposta:/}).click();await page.locator('[data-field=value]').fill('Lembro do cheiro do molho na tarde inventada.');await save(page);
+  await page.locator('[data-answer]').filter({hasText:'Lembro do cheiro'}).getByRole('button',{name:/^Editar resposta:/}).click();await page.getByRole('button',{name:'Corrigir resposta',exact:true}).click();await page.locator('[data-field=value]').fill('Lembro do cheiro do molho na tarde inventada.');await save(page);
   const list=await f.call('repertoire_collection_list',{profileId:f.profileId});expect(list.total).toBe(1);const saved=await f.call('ficha_get',{profileId:f.profileId,fichaId:list.items[0].id});expect(saved.answers).toHaveLength(3);expect(saved.answers[0].value).toBe('Espaguete ao molho sugo');expect(saved.answers[1].value).toBe('Italiana');expect(saved.answers[2].original).toBe('Lembro do cheiro do molho e de esperar à mesa.');expect(saved.answers[2].history.length).toBeGreaterThan(0);
  }finally{await f.ctx.close();}
 });
@@ -78,7 +78,7 @@ test('preferências: trecho opcional, confirmação explícita e fila offline se
 
 test('buscar assunto mantém o editor ativo durante digitação rápida e composição',async({page})=>{
  const f=await fixture(page);try{
-  const search=page.getByLabel('Buscar um assunto',{exact:true});await search.focus();await search.evaluate(el=>{(window as any).__searchInput=el;el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));});
+  const search=page.getByLabel('Buscar tipo de registro',{exact:true});await search.focus();await search.evaluate(el=>{(window as any).__searchInput=el;el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));});
   await page.keyboard.type('comida',{delay:0});await expect(search).toHaveValue('comida');await expect(search).toBeFocused();
   expect(await search.evaluate(el=>el===(window as any).__searchInput)).toBe(true);
   await search.evaluate(el=>el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'comida'})));await expect(page.locator('[data-action="type"][data-id="comida"]')).toBeVisible();

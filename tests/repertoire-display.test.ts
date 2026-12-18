@@ -176,14 +176,14 @@ test('RCO-001 historical question resolves from guided bank', () => {
   assert.notEqual(answer.prompt, NEUTRAL_PROMPT);
 });
 
-test('concrete aspect marker shows the aspect declared label, not generic selected', () => {
+test('marcador de aspecto conserva seleção em português sem repetir enunciado', () => {
   const answer = presentRepertoireValue('selected', {
     provenance: { aspectId: 'coz_pratos.componentes' },
   });
   assert.equal(answer.isControl, true);
   assert.equal(answer.identity, 'control');
   assert.ok(answer.text.length > 0);
-  assert.notEqual(answer.text, 'Selecionado');
+  assert.equal(answer.text, 'Selecionado');
   assert.notEqual(answer.text, NEUTRAL_VALUE);
 });
 

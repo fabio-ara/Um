@@ -221,8 +221,10 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
 
   const editableKeys = (profile: Profile): string[] => {
     const keys = Object.keys(profile.fields || {});
-    if (canEdit(profile) && profile.holderId === null && !keys.includes('description') && !keys.includes('descricao')) {
-      keys.push('description');
+    if (canEdit(profile)) {
+      for (const [key, aliases] of [['name', ['name','nome','displayName','display_name']], ['nickname', ['nickname','apelido']], ['description', ['description','descricao','bio']]] as const) {
+        if (keys.length < 40 && !aliases.some(alias => keys.includes(alias))) keys.push(key);
+      }
     }
     const priority = ['name', 'nome', 'apelido', 'displayName', 'display_name', 'nickname', 'description', 'descricao'];
     return keys.sort((a, b) => {
@@ -277,7 +279,7 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
     </form>`;
   };
 
-  const deletePanel = (profile: Profile, ref: string): string => `<div class="profile-confirm" role="group" aria-label="Confirmar exclusão do perfil">
+  const deletePanel = (profile: Profile, ref: string): string => `<div class="profile-confirm" role="alertdialog" aria-label="Confirmar exclusão definitiva do perfil">
     <p><strong>Excluir “${esc(nickname(profile))}”?</strong></p>
     <p>Esta ação exclui o perfil deste serviço e interrompe o acesso a ele. Não é possível desfazer. Cópias que você exportou para fora do Um não são recolhidas.</p>
     <div class="profile-form-actions">
@@ -342,7 +344,7 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
       actions.push(iconButton('offline', 'Tornar este perfil privado', 'profile-private', `data-profile="${ref}"${disabled}`));
     }
     if (canDelete(profile)) {
-      actions.push(iconButton('trash', 'Excluir este perfil', 'profile-delete', `data-profile="${ref}"${disabled}`));
+
     }
     return `<article class="profile-card" data-card="${ref}">
       <div class="profile-card-head">
@@ -358,7 +360,7 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
       ${canRevokeCreator(profile) ? '<p class="profile-warning">Retirar o acesso do criador não apaga cópias já exportadas ou baixadas.</p>' : ''}
       ${error ? `<p class="profile-error" role="alert">${esc(error)}</p>` : ''}
       ${editing ? editForm(profile, ref) : ''}
-      ${deleting ? deletePanel(profile, ref) : ''}
+      ${canDelete(profile) ? `<details class="profile-removal" ${deleting?'open':''}><summary>Exclusão definitiva do perfil</summary><p>Exclui este perfil e os dados vinculados a ele. Não é possível desfazer.</p>${iconButton('trash', 'Excluir este perfil', 'profile-delete', `data-profile="${ref}"${disabled}`)}${deleting ? deletePanel(profile, ref) : ''}</details>` : ''}
       ${exporting ? exportPanel(profile, ref) : ''}
     </article>`;
   };
@@ -703,19 +705,28 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
     if (action === 'profile-delete' && profile) {
       deleteRef = refFor(profile.id);
       render();
-      focusAction('profile-delete-confirm');
+      focusAction('profile-delete-cancel');
       return;
     }
     if (action === 'profile-delete-cancel') {
       const ref = deleteRef;
       deleteRef = null;
       render();
-      if (ref) focusAction('profile-delete', ref);
+      if (ref) { const trigger=view.querySelector<HTMLButtonElement>(`[data-action="profile-delete"][data-profile="${ref}"]`); const details=trigger?.closest('details'); if(details)details.open=true; trigger?.focus(); }
       return;
     }
     if (action === 'profile-delete-confirm' && profile) {
       void changeControl(profile, 'delete', button);
     }
+  }, {signal: controller.signal});
+
+  view.addEventListener('keydown', event => {
+    if (!deleteRef || event.key !== 'Escape') return;
+    event.preventDefault(); event.stopPropagation();
+    const ref = deleteRef; deleteRef = null; render();
+    const control = view.querySelector<HTMLButtonElement>(`[data-action="profile-delete"][data-profile="${ref}"]`);
+    const details = control?.closest('details'); if (details) details.open = true;
+    control?.focus();
   }, {signal: controller.signal});
 
   view.addEventListener('submit', event => {
