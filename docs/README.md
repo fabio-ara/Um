@@ -1,10 +1,10 @@
 # Documentação do Um
 
-Este índice reúne os guias do **Um 0.9.5**. O [repertório natural](repertorio-natural.md) abre por temas e lista; um nome basta, contexto e lembrança são opcionais. Consulte a revisão distribuída, as provas e os limites em [Estado atual](estado-atual.md) e no [relatório corrente](repertorio-coerente-0.9.5.md). O aceite obrigatório de compreensão humana permanece pendente. Os relatórios anteriores permanecem como histórico.
+Este índice reúne os guias do **Um 0.12.1**. Comece pelo [manual](manual.md), pelos [primeiros passos](primeiros-passos.md) e pela [continuidade pública](continuidade-0.12.1.md). O [relatório de usabilidade](usabilidade-0.12.1.md) descreve esta rodada, o roteiro de conferência e as imagens sintéticas.
 
-O [banco legível](banco-repertorio-concreto.md) apresenta os dez temas e as 33 coleções. O [contrato](repertorio-concreto-contrato.md) explica persistência e autorização. Os temas do repertório não ativam novas áreas de ensino: Concursos permanece como a única área ativa.
+**Meu repertório** reúne a coleção e Adicionar. O preenchimento usa perguntas progressivas, sem IA; respostas, ocasiões, pessoas, personagens e lugares podem ser corrigidos e reutilizados. Guardar dados não os autoriza para cursos. Estudar apresenta estudos e preparações; Consultar materiais abre o Acervo opcional.
 
-**Repertório e memória.** Temas com entrada livre, formulário único e leitura dos relatos preservados. O [contrato do repertório](repertorio-natural-contrato.md) descreve a identidade física, as origens e as permissões; o [plano de memória](plano-memoria-contrato.md) persiste matriz, alvos e associações antes das telas, com paginação. A [matriz de 63 casos de 0.9.1](repertorio-natural-aceite.md) permanece como histórico técnico; a correção da experiência observada está no [relatório 0.9.5](repertorio-coerente-0.9.5.md).
+Os bancos e contratos anteriores continuam como referência de persistência e compatibilidade, não como instruções para navegar por formulários antigos. Automação e inspeção técnica não constituem validação humana.
 
 ## Para começar
 
@@ -17,7 +17,7 @@ O [banco legível](banco-repertorio-concreto.md) apresenta os dez temas e as 33 
 | Como o material deve ensinar | [Pedagogia orientada à compreensão](pedagogia-compreensao.md) |
 | Quais pesquisas fundamentam as decisões e quais são seus limites | [Revisão de literatura](revisao-de-literatura.md), [bibliografia](referencias.md) e [rastreabilidade](rastreabilidade-pedagogica.md) |
 | Como minhas experiências e respostas entram na preparação | [Perfis e questionários](perfis-questionarios.md) |
-| Como registrar, pausar e consultar minhas referências | [Repertório concreto](repertorio-concreto.md) e [banco de perguntas](banco-repertorio-concreto.md) |
+| Como registrar, pausar, corrigir e consultar minhas referências | [Manual](manual.md), [usabilidade 0.12.1](usabilidade-0.12.1.md) e [banco de perguntas](banco-repertorio-concreto.md) |
 | Como o repertório natural e o plano de memória devem funcionar | [Repertório natural](repertorio-natural.md), [contrato do plano](plano-memoria-contrato.md) e [rastreabilidade](rastreabilidade-pedagogica.md) |
 | Como compartilhar, transferir ou remover dados | [Dados e acesso](dados.md) e [privacidade](privacidade.md) |
 | Como uma explicação se transforma em percurso | [Exemplo comentado](exemplo-de-percurso.md) |

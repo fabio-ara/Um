@@ -1,0 +1,11 @@
+{
+  "createdThroughUI": true,
+  "phases": 2,
+  "uncertainAges": true,
+  "homonyms": 2,
+  "animalAlias": true,
+  "sharedPersonEpisodes": 2,
+  "distinctPlaces": 2,
+  "originalTextAndSelectionPreserved": true,
+  "noInferredInverse": true
+}

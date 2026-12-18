@@ -31,6 +31,8 @@ As capturas usam o retorno nativo do navegador ou os bytes do ADB; nenhum downlo
 | Antes da correção | Depois da correção |
 | --- | --- |
 | [Perfis em 360 px](evidencias/0.12.1/before-profile-360.png): rótulos comprimidos em quadrados | [Edição em 360 px](evidencias/0.12.1/after-profile-edit-360.png): campos e comandos legíveis |
-| [Busca por músicas](evidencias/0.12.1/before-search-musicas-360.png): nenhum tipo | Vocabulário com acentos, flexões e prioridade por tipo específico |
+| [Busca por músicas](evidencias/0.12.1/before-search-musicas-360.png): nenhum tipo | [Busca publicada em 360 px](evidencias/0.12.1/after-search-musicas-360.png): plurais e prioridade por tipo específico |
 
 Também foram inspecionados [texto ampliado a 200%](evidencias/0.12.1/after-profile-edit-200-320.png), [diálogo de título](evidencias/0.12.1/after-title-dialog-320.png) e [Acervo em 1440 px](evidencias/0.12.1/after-acervo-1440.png). Todas as imagens contêm dados fictícios.
+
+A coleção foi conferida [em 360 px](evidencias/0.12.1/after-collection-360.png) e [com zoom de 200% em 320 px](evidencias/0.12.1/after-collection-zoom-320.png). Veja também [três ocasiões na mesma ficha](evidencias/0.12.1/after-three-occasions-360.png), [relação na outra referência](evidencias/0.12.1/after-relation-390.png) e [teclado Android aberto](evidencias/0.12.1/android-keyboard.png).

@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "sourceCommit": "5a0a7f5767b62a7b3c7a9bb2f99412c307efee1b",
+  "managementRevision": 39,
+  "downloadedRuntimeSourcesMatching": 85,
+  "entrypointMatching": true,
+  "stagedFiles": 89,
+  "readbackVia": "Supabase management API",
+  "schemaChanges": false
+}

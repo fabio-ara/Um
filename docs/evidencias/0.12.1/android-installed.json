@@ -1,0 +1,12 @@
+{
+  "result": "pass",
+  "fromVersion": "0.11.1",
+  "toVersion": "0.12.1",
+  "versionCode": 33,
+  "method": "adb install -r",
+  "resetOrUninstall": false,
+  "installedSha256": "82d36e2883f3452720e9645a587ae750a99d3afd08fd6748bdf826563727cf88",
+  "previousSha256": "b6ef291330399c6f20e87589adfd6ac2949c53ae1914779fd583b88de87c3bff",
+  "physicalDevice": false,
+  "humanAcceptance": false
+}

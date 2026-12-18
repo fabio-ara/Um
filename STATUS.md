@@ -1,5 +1,15 @@
 # Status da entrega do Um
 
+**18 de dezembro de 2026 — Um 0.12.1 publicado na web, no backend/MCP e no Android.** Cadastro de perfil vazio, comandos legíveis, Acervo opcional, busca por tipos ampliada, contexto durante a resposta e edição com histórico, ocasiões e rascunhos individuais.
+
+Fonte distribuída `5a0a7f5767b62a7b3c7a9bb2f99412c307efee1b`, backend revisão 39, APK código 33 e assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/50217057440) e [Pages](https://github.com/fabio-ara/Um/actions/runs/50218235978) aprovados. Sem migração SQL, reset, importação pessoal ou alteração de dados reais.
+
+[Aplicativo](https://fabio-ara.github.io/Um/) · [APK 0.12.1](https://github.com/fabio-ara/Um/releases/tag/v0.12.1) · [Antes/depois e roteiro](docs/usabilidade-0.12.1.md) · [Continuidade pública](docs/continuidade-0.12.1.md).
+
+346 testes de domínio/integração e 33 cenários distintos de navegador aprovados, além de web hospedada, MCP HTTPS/OAuth e Android 16 em emulador. Duas fixtures de teste opcionais não configuradas. **Sem aceite humano**, aparelho físico ou auditoria integral de leitor de tela. Alcance e limitações estão na continuidade.
+
+## Histórico — experiência 0.12.0
+
 **16 de dezembro de 2026 — Um 0.12.0 publicado na web, no backend/MCP e no Android.** Coleção única, cadastro guiado compacto, leitura sem identificação duplicada e edição no próprio lugar. Perguntas progressivas, relações, tempo, originais e recuperação permanecem; listas não antecipam corpo privado. A autorização continua específica e revogável por curso.
 
 Web e APK: `e6899cce956aa30d3b52e9a85f4f03dbfe386147`. Backend v34: `197b8e0`, com os mesmos 89 arquivos de runtime da revisão final. APK código 32 e assinatura existente. [CI](https://github.com/fabio-ara/Um/actions/runs/49909746107) e [Pages](https://github.com/fabio-ara/Um/actions/runs/49910819801) aprovados. Sem migração SQL, reset ou importação pessoal.

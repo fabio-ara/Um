@@ -1,0 +1,175 @@
+{
+  "result": "pass",
+  "distinctCases": 33,
+  "cases": [
+    {
+      "case": "tests/account-isolation.browser.ts :: troca de conta rejeita resposta real atrasada e impede acesso ao cache anterior offline",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/experience.browser.ts :: experiência: coleção vazia e rotina cabem antes do toque em 320",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/experience.browser.ts :: experiência: coleção vazia e rotina cabem antes do toque em 360",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/experience.browser.ts :: experiência: coleção vazia e rotina cabem antes do toque em 1440",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/experience.browser.ts :: experiência: relação manual nas duas fichas, conferência explícita e retirada segura",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/experience.browser.ts :: experiência: oito e 28 itens, busca paginada e teclado sem perda durante composição",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/experience.browser.ts :: experiência: coleção compacta, retorno da rolagem, 21 registros e edição inline",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/explore.browser.ts :: acervo real local: mapa documentado, incerteza, rede e arte acessíveis em três larguras",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/ficha-recovery.browser.ts :: uma pergunta reutilizável, duas ocasiões pela tela e exclusão somente da segunda resposta",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/ficha-recovery.browser.ts :: comparar aparelhos preserva texto local, vínculos remotos e cancela a exclusão rejeitada",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/ficha-recovery.browser.ts :: sem rede e recibo perdido conservam intenção e efeito único depois de reabrir",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/ficha.browser.ts :: ficha guiada: entrada vazia, pergunta, referência atômica e retomada",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/ficha.browser.ts :: escolha de duas respostas pela tela chega ao MCP como a prévia e pode ser revogada",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/natural-repertoire.browser.ts :: comida: identidade e detalhes independentes conservam uma ficha e o texto original",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/natural-repertoire.browser.ts :: escolha e pergunta em 320/360/390/1440, escuro, 200%, teclado e alvos de toque",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/natural-repertoire.browser.ts :: colunas e lista ordenada editam linhas sem perder identidade, ordem ou repetição",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/natural-repertoire.browser.ts :: rascunho de pergunta pertence ao assunto de origem e volta por uma ação",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/natural-repertoire.browser.ts :: duas autorias e papéis já informados sobrevivem à edição única sem pedir ligação",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/natural-repertoire.browser.ts :: preferências: trecho opcional, confirmação explícita e fila offline sem perda",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/natural-repertoire.browser.ts :: buscar assunto mantém o editor ativo durante digitação rápida e composição",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/profile.browser.ts :: titular edita campos, exporta, revoga criador e exclui perfil pela Conta",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/simplicity.browser.ts :: pedido, edição histórica e autorizações partem de Estudar e retornam à origem",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/simplified-drafts.browser.ts :: rascunhos dos três formatos anteriores abrem pelo trecho, sem menu de versões",
+      "result": "pass",
+      "lastLog": "usability-regression.log"
+    },
+    {
+      "case": "tests/simplified-repertoire.browser.ts :: ficha e coleção com nomes visíveis em 360px",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/simplified-repertoire.browser.ts :: ficha e coleção com nomes visíveis em 1440px",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/simplified-repertoire.browser.ts :: entrada oferece as três ações por texto e teclado",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/simplified-scopes.browser.ts :: coleção encontra resposta antiga e respeita escolha explícita entre perfis",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/simplified-scopes.browser.ts :: código restrito não oferece repertório ou novas preparações",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/usability.browser.ts :: usabilidade: música, filme, prato, três ocasiões, correção, mudança e restauração pela UI",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/usability.browser.ts :: usabilidade: edição sem mudança, dois rascunhos, descarte isolado e reconexão",
+      "result": "pass",
+      "lastLog": "usability-recapture.log"
+    },
+    {
+      "case": "tests/usability.browser.ts :: usabilidade: perfil vazio, controles legíveis e acervo opcional em cinco larguras",
+      "result": "pass",
+      "lastLog": "usability-recapture.log"
+    },
+    {
+      "case": "tests/usability.browser.ts :: usabilidade: marcadores antigos, texto literal, título e retirada recuperável",
+      "result": "pass",
+      "lastLog": "usability-last-browser.log"
+    },
+    {
+      "case": "tests/usability.browser.ts :: usabilidade: infância incerta, homônimos, animal, rotina e visita sem título",
+      "result": "pass",
+      "lastLog": "usability-childhood.log"
+    }
+  ],
+  "accountData": "synthetic only",
+  "sourceCommit": "5a0a7f5767b62a7b3c7a9bb2f99412c307efee1b",
+  "repeatedOnlyAffectedJourneys": true,
+  "humanAcceptance": false
+}

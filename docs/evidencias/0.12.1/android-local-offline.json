@@ -1,0 +1,34 @@
+{
+  "environment": "local-synthetic",
+  "package": "com.fabioara.um.debug",
+  "appMode": "local",
+  "apiBase": "http://localhost:4417",
+  "installed": {
+    "versionName": "0.12.1-debug",
+    "versionCode": "33"
+  },
+  "physicalDevice": false,
+  "android": "16",
+  "proofText": "Prato ficticio usabilidade 0121",
+  "proofEditAppend": " com molho",
+  "pendingStatusBeforeReconnect": "Prato ficticio usabilidade 0121Envio pendenteNome ou descrição da comidaPrato ficticio usabilidade 0121 com molhoSalvarConcluir depoisOcasião e contextoOcasiãoSem ocasião separadaOutra ocasiãoQuando, como você lembraPrecisar a época, se quiserNão lembro quandoUma fase ou ocasião já guardadaSem ligaçãoEm relação a esse marcoSem relação indicadaAntesDepoisDuranteIdade inicial, se souberIdade final, se souberFrequência, se quiserDuração, se quiserComeço conhecidoFim conhecidoAproximadoO que está incerto na época?Origem do que está contandoLembrançaHipóteseRelato de outra pessoaMinha interpretaçãoSem classificaçãoO que está incerto, se quiser indicarContinua qual resposta?NenhumaMudança em relação aNenhumaEstado da respostaRespondidaNão sei ou não lembroPrefiro pularAinda não respondiConferir envio pendente",
+  "targetQuestionId": "identity.label",
+  "singleAnswerCount": 1,
+  "receiptConfirmed": true,
+  "keyboardButtonGeometry": true,
+  "result": "pass",
+  "journeys": [
+    "first-touch",
+    "choose-family",
+    "choose-type",
+    "native-keyboard-type",
+    "native-back",
+    "server-readback",
+    "draft-change",
+    "offline-force-stop",
+    "reopen-draft",
+    "reconnect-save",
+    "receipt-exactly-once"
+  ],
+  "humanAcceptance": false
+}

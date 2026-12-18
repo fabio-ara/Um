@@ -1,0 +1,13 @@
+{
+  "identity": {
+    "product": "Um",
+    "package": "com.fabioara.um",
+    "head": "5a0a7f5767b62a7b3c7a9bb2f99412c307efee1b",
+    "dirty": false,
+    "kind": "release",
+    "apiOrigin": "https://jrfkphuhcseqmratijjr.supabase.co/functions/v1/um-api"
+  },
+  "apk_sha256": "82d36e2883f3452720e9645a587ae750a99d3afd08fd6748bdf826563727cf88",
+  "bytes": 4209601,
+  "certificate_sha256": "c8006ea50cd05f74af7fffae44259767f49f132fc8be151fa034c48b22999b0e"
+}
