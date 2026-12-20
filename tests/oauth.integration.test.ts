@@ -13,7 +13,13 @@ async function register(method='none'){const response=await request('/oauth/regi
 async function authorize(client:any,scope='um.read'){
  const verifier=randomBytes(32).toString('base64url'),state=randomBytes(32).toString('base64url');
  const params={client_id:client.client_id,redirect_uri:redirectUri,response_type:'code',code_challenge:createHash('sha256').update(verifier).digest('base64url'),code_challenge_method:'S256',state,resource,scope};
- const response=await request('/oauth/authorize?'+new URLSearchParams(params));assert.equal(response.status,302);const id=new URLSearchParams(new URL(response.headers.get('location')!).hash.slice(1)).get('authorize')!;return {id,verifier,state,params};
+ const response=await request('/oauth/authorize?'+new URLSearchParams(params));assert.equal(response.status,302);
+ const page=new URL(response.headers.get('location')!);
+ const id=new URLSearchParams(page.hash.slice(1)).get('authorize')!;
+ assert.deepEqual([...page.searchParams.keys()],['conectar']);
+ assert.match(page.searchParams.get('conectar')!,/^[a-f0-9-]{36}$/);
+ assert.ok(id&&!page.search.includes(id)&&!page.search.includes(state));
+ return {id,verifier,state,params};
 }
 async function consent(client:any,scope='um.read'){
  const flow=await authorize(client,scope),account=await ctx.accountSession();const response=await request('/oauth/consent',{request:flow.id,decision:'allow',refresh_token:account.session.refresh_token},account.session.access_token);assert.equal(response.status,200);const callback=new URL((await response.json() as any).redirectUri);assert.equal(callback.searchParams.get('state'),flow.state);return {...flow,account,code:callback.searchParams.get('code')!};

@@ -2,6 +2,7 @@ import {test,expect,type Page} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {localContext} from './local-context.ts';
 import {navigationFixture} from './navigation-fixture.ts';
+import {expectCenteredBrand} from './navigation-helpers.ts';
 
 const dir='.local/frame-proof';
 const configurations=[...([320,360,390,480,1280,1920].map(width=>({width,height:900,font:100}))),{width:320,height:360,font:100},{width:480,height:360,font:200},{width:1920,height:600,font:200}];
@@ -23,6 +24,7 @@ test('moldura pintada e controles permanecem no lugar em todos os estados de lei
    return {fixed,content:{x:r.x,width:r.width},outside,tabs,pager:input&&jump?{inputX:input.x,inputY:input.y,inputHeight:input.height,jumpX:jump.x,jumpY:jump.y,jumpWidth:jump.width,jumpHeight:jump.height}:null,overflow:document.documentElement.scrollWidth>innerWidth,workspaceHeight:document.querySelector('.course-workspace')!.scrollHeight,bodyScroll:scrollY,readingHeight:document.querySelector('.course-reading')!.clientHeight};
   },rectSelectors);
   const key=JSON.stringify(config);
+  await expectCenteredBrand(page);
   if(baseline.has(key))expect(measured.fixed,state+' '+key).toEqual(baseline.get(key));else baseline.set(key,measured.fixed);
   for(const i of [0,1,3]){expect(measured.fixed[i].x).toBe(measured.content.x);expect(measured.fixed[i].width).toBe(measured.content.width);}
   for(const outer of measured.outside){expect(outer.background).toBe('rgba(0, 0, 0, 0)');expect(outer.borders).toEqual(['0px','0px','0px','0px']);}

@@ -1,6 +1,12 @@
 # Histórico de mudanças
 
-## 0.0.1 — candidata local
+## 0.0.1 · Android 35
+
+- A marca ॐ Um fica no centro da tela, inclusive no repertório e no leitor de cursos.
+- As duas etapas de autorização seguem o desenho da entrada. Novas conexões abrem a interface atual mesmo quando outra aba conserva uma versão anterior para uso offline.
+- Pedidos de autorização encerrados orientam a iniciar uma nova conexão.
+
+## 0.0.1 · Android 34
 
 - Editor de relatos e eventos com versões, marcas, fichas, ligações, rascunhos e mapa.
 - Contrato único para operações do aplicativo e do MCP, com autorização pessoal separada da preparação de uma disciplina.
