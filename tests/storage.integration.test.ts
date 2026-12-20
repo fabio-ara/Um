@@ -29,14 +29,12 @@ test('Storage real separa leitura de remoção, preserva comum e limpa órfãos 
   const author=await ctx.account(),holder=await ctx.account(),stranger=await ctx.account();
   const profileId=(await call(author,'profile_create',{operationId:uuid(),fields:{name:'Storage sintético'}})).result.profileId;
   const invitation=await call(author,'invite_create',{operationId:uuid(),profileId});await call(holder,'invite_accept',{operationId:uuid(),token:invitation.token});
-  const projectId=(await call(author,'project_create',{operationId:uuid(),title:'Storage real',metadata:{object:{kind:'theme',workIds:[],subject:'Fixture'},scope:'Fixture própria',language:'pt',audience:'Sintético',configuration:{editorial:{},instructional:{}}}})).result.projectId;
-  await call(author,'participation_add',{operationId:uuid(),projectId,profileId});
   assert.ok((await client(author).upload(`${stranger.id}/${uuid()}`,Buffer.from('negado'))).error);
   const personal=await putFile(author,Buffer.from('Pessoal via Storage real'),'text/plain'),common=await putFile(author,Buffer.from('Comum intacto'),'text/plain'),orphan=await putFile(author,Buffer.from('Upload sem registro'),'text/plain');
-  const physical=()=>execFileSync('docker',['exec','um-storage','find','/var/lib/storage','-type','f'],{encoding:'utf8'});
+  const physical=()=>execFileSync('docker',['exec',process.env.UM_STORAGE_CONTAINER||'um-storage','find','/var/lib/storage','-type','f'],{encoding:'utf8'});
   for(const file of [personal,common,orphan])assert.ok(physical().includes('/'+file.path+'/'));
   assert.ok((await client(author).download(personal.path)).error);
-  await transaction(author,async db=>{await fileRow(db,author,personal,{projectId,profileId},true);await fileRow(db,author,common,{projectId},true);});
+  await transaction(author,async db=>{await fileRow(db,author,personal,{profileId},true);await fileRow(db,author,common,{},true);});
   assert.equal((await getFile(holder,personal.path)).toString(),'Pessoal via Storage real');
   assert.ok((await client(stranger).download(personal.path)).error);assert.ok((await client(holder).createSignedUrl(personal.path,60)).error);
   await client(stranger).remove([personal.path]);assert.equal((await getFile(holder,personal.path)).toString(),'Pessoal via Storage real');

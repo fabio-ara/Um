@@ -2,7 +2,6 @@
 import assert from 'node:assert/strict';
 import {randomUUID as uuid,createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {mkdir,writeFile} from 'node:fs/promises';
 import pg from 'pg';
 import {localContext} from '../tests/local-context.ts';
 import {execute} from '../src/service.ts';
@@ -12,18 +11,22 @@ import {putFile,getFile} from '../src/files.ts';
 import {fileRow} from '../src/sources.ts';
 const ctx=await localContext(),suffix=uuid().replaceAll('-',''),database='um_erasure_restore_'+suffix;
 assert.match(database,/^um_erasure_restore_[a-f0-9]{32}$/);
-const path='.local/proofs/consolidation-erasure';await mkdir(path,{recursive:true});
-const docker=(args:string[],input?:Buffer)=>execFileSync('docker',['exec','-i','um-db-1',...args],{input,maxBuffer:200*1024*1024});
+const target=execFileSync('docker',['ps','--filter','publish=57432','--format','{{.Names}}'],{encoding:'utf8'}).trim();
+assert.match(target,/^[a-z0-9_-]+$/);
+assert.match(execFileSync('docker',['port',target,'5432/tcp'],{encoding:'utf8'}),/127\.0\.0\.1:57432/);
+const docker=(args:string[],input?:Buffer)=>execFileSync('docker',['exec','-i',target,...args],{input,maxBuffer:200*1024*1024});
 const url=new URL(process.env.MIGRATION_DATABASE_URL!);url.pathname='/'+database;
 const restored=new pg.Client({connectionString:url.href});let created=false,connected=false;
 try{
  const owner=await ctx.account(),call=(name:any,args:any)=>execute(name,args,owner,'app') as Promise<any>;
- const retained=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'PR13 sintético',contexto:'Referência sintética a retirar'}})).result.profileId;
+ const retained=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'PR13 sintético'}})).result.profileId;
  const removed=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Perfil sintético a excluir'}})).result.profileId;
  const unaffected=(await call('profile_create',{operationId:uuid(),self:true,fields:{name:'Perfil sintético preservado'}})).result.profileId;
- const memory=(await call('memory_list',{profileId:retained})).items.find((i:any)=>i.question_key==='profile_field:contexto');assert.ok(memory);
+ const memory={id:uuid(),revision:1},dataEpochs=await call('data_epoch_get',{});
+ await call('repertoire_apply',{operationId:uuid(),profileId:retained,dataEpochs,changes:[{id:memory.id,kind:'evento',expectedRevision:0,body:{titulo:'Teste',texto:'Referência sintética a retirar'}}]});
  const prep=(await call('preparation_create',{operationId:uuid(),profileId:retained,title:'Restauração sintética',objective:{purpose:'contest',contest:'Concurso sintético',role:'Analista de Sistemas',discipline:'Banco de Dados',notice:'Edital sintético',noticeVersion:'1',sourceUrls:[]},nextStep:'Autorizar contexto sintético.'})).result;
- await call('preparation_authorize',{operationId:uuid(),preparationId:prep.preparationId,expectedRevision:1,authorAllowed:true,items:[{itemId:memory.id,revision:memory.revision}],recipient:'chatgpt',understandsDisclosure:true});
+ const selection={preparationId:prep.preparationId,expectedRevision:1,authorAllowed:true,items:[{itemId:memory.id,revision:1}]};
+ await call('preparation_authorize',{...selection,operationId:uuid(),previewHash:(await call('preparation_preview',selection)).previewHash,recipient:'chatgpt',understandsDisclosure:true});
  const fixture=await courseFixture(owner,true,{profileId:retained,preparationId:prep.preparationId,contextIds:[memory.id]});await fixture.publish();
  const personalSource=(await call('source_import',{operationId:uuid(),preparationId:prep.preparationId,format:'text',text:'Nota sintética derivada da referência a retirar; nenhuma pessoa real.',metadata:{title:'Derivado sintético PR13',language:'pt',nature:'commentary',extent:'fragment',authors:[],rights:{status:'permission',statement:'Autoria sintética.',evidence:'Fixture isolada.',offlineAllowed:true},provenance:'Prova de restauração de fonte pessoal.'}})).result.sourceId;
  const personalPaths=(await ctx.admin.query('select path from um.files where source_id=$1',[personalSource])).rows.map(r=>r.path);
@@ -34,9 +37,9 @@ try{
  // Current ordinary application sessions cannot invoke replay or read its log.
  await transaction({...owner,channel:'app'},async db=>assert.rejects(db.query('select um.replay_erasure_journal($1)',['[]']),/permission denied/));
  await transaction({...owner,channel:'app'},async db=>assert.rejects(db.query('select * from um.erasure_journal'),/permission denied/));
- const snapshot=docker(['pg_dump','-U','postgres','-d','um','-Fc']);await writeFile(path+'/before.dump',snapshot);
- const epoch=(await call('memory_epoch_get',{profileId:retained})).epoch;
- await call('memory_save',{operationId:uuid(),profileId:retained,itemId:memory.id,questionKey:memory.question_key,kind:memory.kind,expectedRevision:memory.revision,expectedEpoch:epoch,state:'deleted',value:null});
+ const snapshot=docker(['pg_dump','-U','postgres','-d','um','-Fc']);
+ const removal={profileId:retained,dataEpochs,changes:[{id:memory.id,kind:'evento',expectedRevision:1,body:null}]};
+ await call('repertoire_apply',{...removal,operationId:uuid(),seal:(await call('repertoire_preview',removal)).seal});
  await call('profile_control',{operationId:uuid(),profileId:removed,action:'delete'});
  await call('data_cleanup',{operationId:uuid()});await assert.rejects(getFile(owner,file.path));
  const state=(await call('preparation_get',{preparationId:prep.preparationId})).preparation;
@@ -44,17 +47,16 @@ try{
  const entries=(await ctx.admin.query('select * from um.erasure_journal where profile_id=any($1::uuid[]) order by recorded_at,id',[[retained,removed]])).rows;
  assert.ok(entries.some(e=>e.scope==='memory')&&entries.some(e=>e.scope==='profile')&&entries.some(e=>e.scope==='preparation'));
  assert.ok(!JSON.stringify(entries).includes('Referência sintética a retirar'),'journal excludes the removed answer');
- await writeFile(path+'/erasure-journal.private.json',JSON.stringify({exportedAt:new Date().toISOString(),entries},null,2));
  docker(['createdb','-U','postgres','-T','template0',database]);created=true;
  docker(['pg_restore','-U','postgres','-d',database,'--exit-on-error'],snapshot);
  await restored.connect();connected=true;
  assert.equal((await restored.query('select count(*)::int n from um.profiles where id=$1',[removed])).rows[0].n,1);
- assert.equal((await restored.query('select value from um.memory_items where id=$1',[memory.id])).rows[0].value,'Referência sintética a retirar');
+ assert.equal((await restored.query("select body->>'texto' as value from um.entries where id=$1",[memory.id])).rows[0].value,'Referência sintética a retirar');
  await restored.query('begin');await restored.query('select um.replay_erasure_journal($1)',[JSON.stringify(entries)]);await restored.query('commit');
  const verify=async()=>{
   assert.equal((await restored.query('select count(*)::int n from um.profiles where id=$1',[removed])).rows[0].n,0);
-  const m=(await restored.query('select value,semantic_state from um.memory_items where id=$1',[memory.id])).rows[0];assert.equal(m.value,null);assert.equal(m.semantic_state,'deleted');
-  assert.equal((await restored.query("select fields ? 'contexto' present from um.profiles where id=$1",[retained])).rows[0].present,false);
+  assert.equal((await restored.query("select from um.entries where profile_id=$1 and id=$2",[retained,memory.id])).rowCount,0);
+  assert.equal((await restored.query("select from um.entry_versions where profile_id=$1 and id=$2",[retained,memory.id])).rowCount,0);
   assert.equal((await restored.query('select withdrawn from um.course_publications where course_id=$1',[fixture.courseId])).rows[0].withdrawn,true);
   assert.equal((await restored.query('select withdrawn from um.sources where id=$1',[personalSource])).rows[0].withdrawn,true);
   assert.equal((await restored.query('select count(*)::int n from um.files where source_id=$1',[personalSource])).rows[0].n,0);
@@ -67,11 +69,11 @@ try{
  };
  await verify();await restored.query('select um.replay_erasure_journal($1)',[JSON.stringify(entries)]);await verify();
  // An old journal cannot erase a deliberately newer answer after restoration.
- await restored.query("update um.memory_items set value='\"Nova resposta sintética posterior\"',semantic_state='answered',revision=revision+1 where id=$1",[memory.id]);
+ await restored.query("insert into um.entries(profile_id,id,kind,revision,body) values($1,$2,'evento',2,$3)",[retained,memory.id,{titulo:'Retomada',texto:'Nova resposta sintética posterior'}]);
  await restored.query('select um.replay_erasure_journal($1)',[JSON.stringify(entries)]);
- assert.equal((await restored.query('select value from um.memory_items where id=$1',[memory.id])).rows[0].value,'Nova resposta sintética posterior');
- const proof={at:new Date().toISOString(),result:'pass',localOnly:true,syntheticOnly:true,restoredDatabase:database,restoredApiExposed:false,restoredFromActualDump:true,journalEntries:entries.length,journalContainsAnswers:false,repeatSafe:true,checks:['profile absent','memory and source field removed','dependent publication withdrawn','personal source and all controlled file metadata withdrawn with physical deletion tickets','author authorization revoked','file metadata removed and physical deletion ticket retained','original local file bytes removed through product cleanup','unrelated profile byte-equal','shared Auth retained','client cannot replay or read journal','newer synthetic answer survives old replay'],dumpSha256:createHash('sha256').update(snapshot).digest('hex')};
- await writeFile(path+'/proof.json',JSON.stringify(proof,null,2));console.log(JSON.stringify(proof));
+ assert.equal((await restored.query("select body->>'texto' as value from um.entries where id=$1",[memory.id])).rows[0].value,'Nova resposta sintética posterior');
+ const proof={at:new Date().toISOString(),result:'pass',localOnly:true,syntheticOnly:true,restoredDatabase:database,restoredApiExposed:false,restoredFromActualDump:true,journalEntries:entries.length,journalContainsAnswers:false,repeatSafe:true,checks:['profile absent','entry and version removed','dependent publication withdrawn','personal source and all controlled file metadata withdrawn with physical deletion tickets','author authorization revoked','file metadata removed and physical deletion ticket retained','original local file bytes removed through product cleanup','unrelated profile byte-equal','shared Auth retained','client cannot replay or read journal','newer synthetic answer survives old replay'],dumpSha256:createHash('sha256').update(snapshot).digest('hex')};
+ console.log(JSON.stringify(proof));
 }finally{
  if(connected)await restored.end();
  // Only the randomly named database created by this invocation is disposable.

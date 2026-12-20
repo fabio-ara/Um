@@ -217,7 +217,7 @@ test('F43: duas personas publicam e a terceira retoma rascunho interrompido sem 
   async function localHttp(task:string,args:any){
    const response=await fetch('http://127.0.0.1:4417/api/'+task,{
     method:'POST',
-    headers:{
+    headers:{'X-Um-Version':'0.0.1',
      'content-type':'application/json',
      authorization:'Bearer '+sessionC.session.access_token,
     },

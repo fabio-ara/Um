@@ -14,10 +14,8 @@ test('exclusão pessoal nega acesso imediatamente e retoma remoção física sem
  const call=(actor:any,name:any,args:any)=>execute(name,args,actor) as Promise<any>;
  const profileId=(await call(author,'profile_create',{operationId:uuid(),fields:{name:'Retenção sintética'}})).result.profileId;
  const invitation=await call(author,'invite_create',{operationId:uuid(),profileId});await call(holder,'invite_accept',{operationId:uuid(),token:invitation.token});
- const projectId=(await call(author,'project_create',{operationId:uuid(),title:'Retenção',metadata:{object:{kind:'theme',workIds:[],subject:'Fixture'},scope:'Fixture própria',language:'pt',audience:'Sintético',configuration:{editorial:{},instructional:{}}}})).result.projectId;
- await call(author,'participation_add',{operationId:uuid(),projectId,profileId});
  const personal=await putFile(author,Buffer.from('Derivado pessoal sintético'),'text/plain'),common=await putFile(author,Buffer.from('Material comum preservado'),'text/plain');
- await transaction(author,async db=>{await fileRow(db,author,personal,{projectId,profileId},true);await fileRow(db,author,common,{projectId},true);});
+ await transaction(author,async db=>{await fileRow(db,author,personal,{profileId},true);await fileRow(db,author,common,{},true);});
  await assert.rejects(transaction(author,db=>db.query('insert into um.files(path,owner_id,sha256,bytes,media_type,offline_allowed,state) values($1,$2,$3,1,$4,true,$5)',[`${stranger.id}/${uuid()}`,author.id,'fake','text/plain','prepared'])),(e:any)=>e.code==='23514');
  assert.match((await getFile(holder,personal.path)).toString(),/Derivado/);
  const exported=await call(holder,'profile_export',{profileId});assert.equal(exported.format,'um-personal-export/2');assert.equal(exported.sections.find((s:any)=>s.name==='files').total,1);
@@ -29,14 +27,14 @@ test('exclusão pessoal nega acesso imediatamente e retoma remoção física sem
  await transaction(author,db=>db.query('update um.files set offline_allowed=true where path=$1',[personal.path]));
  // A rolled-back SQL transaction must not strand an uploaded object forever.
  const orphan=await putFile(author,Buffer.from('Upload cuja publicação falhou'),'text/plain'),recent=await putFile(author,Buffer.from('Upload ainda em preparação'),'text/plain');
- await assert.rejects(transaction(author,async db=>{await fileRow(db,author,orphan,{projectId},true);throw Error('rollback injected');}),/rollback injected/);
+ await assert.rejects(transaction(author,async db=>{await fileRow(db,author,orphan,{},true);throw Error('rollback injected');}),/rollback injected/);
  const old=new Date(Date.now()-2*86400000);for(const file of [orphan,personal,common])await utimes(resolve('.local/blobs',file.path),old,old);
  await call(holder,'profile_control',{operationId:uuid(),profileId,action:'revoke_creator'});
  assert.equal((await transaction(author,db=>db.query('select path from um.files where path=$1',[personal.path]))).rowCount,0);
  let cursor='',queued=0;do{const scan=(await call(author,'data_orphan_scan',{operationId:uuid(),after:cursor,limit:2})).result;queued+=scan.enqueued;cursor=scan.next||'';}while(cursor);
  assert.equal(queued,1);await access(resolve('.local/blobs',personal.path));await access(resolve('.local/blobs',common.path));await access(resolve('.local/blobs',recent.path));
  await assert.rejects(transaction(stranger,db=>db.query('select um.enqueue_orphan_file($1)',[orphan.path])),/FORBIDDEN/);
- await assert.rejects(transaction(author,db=>fileRow(db,author,orphan,{projectId},true)),/FILE_REMOVAL_PENDING/);
+ await assert.rejects(transaction(author,db=>fileRow(db,author,orphan,{},true)),/FILE_REMOVAL_PENDING/);
  assert.equal((await call(author,'data_cleanup',{operationId:uuid()})).result.removed,1);await assert.rejects(access(resolve('.local/blobs',orphan.path)),(e:any)=>e.code==='ENOENT');
  await rm(resolve('.local/blobs',recent.path));
  const deletion={operationId:uuid(),profileId,action:'delete'},deleted=await call(holder,'profile_control',deletion);

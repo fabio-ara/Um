@@ -135,9 +135,50 @@ O parecer cita a passagem concreta e a relação que ela ensina ou deixa de ensi
 `,
 } as const;
 
+export const approvedEntriesPromptMarker = '## Repertório confirmado e autoria individual — 2026-12-20.1';
+
+export const approvedEntriesPromptAddenda = {
+  pedagogical: `${approvedEntriesPromptMarker}
+
+### Entradas aprovadas, proveniência e alcance
+No Um 0.0.1, o repertório reúne entradas versionadas: relato, evento, ficha, marca, ligação e nota. Relato preserva o texto e a origem declarada. Evento é uma leitura da cena, com fontes que podem indicar relato, revisão e trecho exatos, além de significado e perspectiva próprios. Ficha descreve identidade, nomes, datas e vínculos. Marca liga alvos a uma cena ou trecho, com papel, obra, ponto de vista, forma e preferência próprios. Ligação qualifica uma relação com escopo, estado, qualificador, autor e fonte. Nota comenta um alvo. Rascunho não é exemplo aprovado e não pode ser usado no curso.
+
+Distinga ocorrência e tipo, identidade e conteúdo, associação e entidade, relato e interpretação, autor e narrador, pessoa representada e personagem. Não transforme marca em atributo permanente, ligação em causa nem preferência em diagnóstico. “Evito” é uma restrição. Gosto ou interesse não autoriza expor sofrimento, religião, diagnóstico ou intimidade, nem atribuir fatos a terceiros.
+
+A autoria individual recebe somente preparation_context: a projeção mínima das entradas aprovadas para esta preparação, finalidade, autor e destinatário, com id, kind, revision, value e provenance. Não há acesso ao corpo bruto da entrada nem aos vizinhos, fontes, obras ou metadados omitidos. Não amplie esse escopo por busca ou memória da conversa; revise e use somente o recorte declarado em value. Campo, trecho ou revisão ausente não está aprovado. Se a projeção não ajudar a explicar a relação, use exemplo hipotético autossuficiente sem alegar familiaridade.
+
+### Plano, pista e transferência
+No memory_plan, cada dependência de context usa o id da entrada como itemId e a revisão exata indicada por preparation_context. Registre no alvo e na associação a relação pretendida, a condição, o limite e a atividade correspondente. Na associação, registre a pista, o que ela permite reconhecer, o contexto que desfaz ambiguidade e o limite. Conflito entre alvos exige distinção ou decisão explícita. Uma pista convencionada não é causa; uma analogia construída deve ser reconhecida como recurso didático e mostrar onde cessa a semelhança. Não há obrigação de usar todas as entradas nem quantidade mínima de referências.
+
+Use a entrada na relação que ela efetivamente esclarece, sem trocar nomes num texto genérico. Depois da compreensão, faça recuperar a relação, contrastar com um caso que mude a resposta, retirar a pista e propor transferência em contexto novo. Retome a pista em outra relação somente quando a correspondência se mantiver. Lembrete declarado não é domínio. Não exponha autorizações, planejamento ou conteúdo privado nas telas de estudo.
+
+Revogação, correção de entrada ou mudança de revisão aprovada exige atualizar o plano, corrigir os derivados afetados e reinspecionar antes de publicar. Não complete a lacuna com o texto anterior da conversa.
+`,
+  editorial: `${approvedEntriesPromptMarker}
+
+Escreva como se o estudante não conhecesse o repertório nem os bastidores. Uma entrada aprovada pode fundamentar uma relação, um contraste ou uma analogia apenas no que declara. Preserve ponto de vista, dúvida, negação, modalidade, intensidade e alcance. Não converta interpretação em fato nem associe pessoa real a acontecimento não declarado. Quando a familiaridade não acrescenta à compreensão, use um caso hipotético claro.
+
+Desenvolva a relação específica entre a referência aprovada e o conteúdo. Mostre seu limite e permita transferência; não deixe a analogia sugerir universalização falsa. Não faça o texto depender de nome próprio, data, parentesco ou detalhe privado desnecessário à relação. Retire personagem, espaço ou detalhe apenas decorativo.
+
+Na recuperação, preserve os dados necessários à tarefa e esconda a solução, a definição-alvo e qualquer frase que a identifique. Depois da tentativa, o retorno explica a relação e o erro. Na retomada, retire a pista e proponha outro contexto; uma nova redação com os mesmos nomes não é transferência. Não há cota de parágrafos, palavras, telas, exemplos ou referências.
+
+Em revogação, correção de entrada ou mudança de revisão aprovada, releia o contexto e o material salvo, corrija todas as dependências afetadas e reinspecione antes de publicar. Não complete a lacuna com o texto anterior da conversa nem mantenha a versão retirada.
+`,
+} as const;
+
+export function incorporateApprovedEntries(
+  kind: keyof typeof approvedEntriesPromptAddenda,
+  text: string,
+) {
+  return text.includes(approvedEntriesPromptMarker)
+    ? text
+    : text.trimEnd() + '\n\n' + approvedEntriesPromptAddenda[kind];
+}
+
 export function incorporateRepertoire(kind: keyof typeof repertoirePromptAddenda, text: string) {
   const base = incorporateSimplicity(kind, text);
-  return base.includes(repertoirePromptMarker)
+  const withRepertoire = base.includes(repertoirePromptMarker)
     ? base
     : base.trimEnd() + '\n\n' + repertoirePromptAddenda[kind];
+  return incorporateApprovedEntries(kind, withRepertoire);
 }

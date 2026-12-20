@@ -141,19 +141,20 @@ test('escrita concorrente que aguardou a transação da limpeza não atravessa a
 test('ledger externo reaplica exclusões em backup anterior sem reabrir conteúdo nem aceitar fila antiga',async()=>{
  const owner=await ctx.account();
  const profileId=(await execute('profile_create',{operationId:uuid(),self:true,fields:{name:'Backup sintético'}},owner) as any).result.profileId,itemId=uuid();
- const args={operationId:uuid(),profileId,itemId,expectedRevision:0,expectedEpoch:0,questionKey:'QFP-12',kind:'repertoire',state:'answered',value:'Conteúdo sintético que será retirado',privateOnly:true};
- await execute('memory_save',args,owner);
+ const args={operationId:uuid(),profileId,dataEpochs:await execute('data_epoch_get',{},owner),changes:[{id:itemId,kind:'relato',expectedRevision:0,body:{titulo:'Registro',texto:'Conteúdo sintético que será retirado'}}]};
+ await execute('repertoire_apply',args,owner);
  const oldProfile=(await ctx.admin.query('select to_jsonb(t) r from um.profiles t where id=$1',[profileId])).rows[0].r;
- const oldMemory=(await ctx.admin.query('select to_jsonb(t) r from um.memory_items t where id=$1',[itemId])).rows[0].r;
+ const oldMemory=(await ctx.admin.query('select to_jsonb(t) r from um.entries t where id=$1',[itemId])).rows[0].r;
+ const version=(await ctx.admin.query('select to_jsonb(t) r from um.entry_versions t where id=$1',[itemId])).rows[0].r;
  const campaign=await sealSyntheticReset(ctx,owner.id,profileId);
- assert.ok(campaign.payload.targets.some(t=>t.entity_type==='repertoire_entries'));
- assert.ok(campaign.payload.targets.some(t=>t.entity_type==='repertoire_fragments'));
+ assert.ok(campaign.payload.targets.some(t=>t.entity_type==='entries'));
+ assert.ok(campaign.payload.targets.some(t=>t.entity_type==='entry_versions'));
  await campaign.run();
- assert.equal((await ctx.admin.query('select count(*) n from um.repertoire_entries where profile_id=$1',[profileId])).rows[0].n,'0');
- assert.equal((await ctx.admin.query('select count(*) n from um.repertoire_fragments where profile_id=$1',[profileId])).rows[0].n,'0');
+ assert.equal((await ctx.admin.query('select count(*) n from um.entries where profile_id=$1',[profileId])).rows[0].n,'0');
+ assert.equal((await ctx.admin.query('select count(*) n from um.entry_versions where profile_id=$1',[profileId])).rows[0].n,'0');
  await ctx.admin.query('select um.complete_reset_campaign($1,$2)',[campaign.id,campaign.hash]);
  const ledger=(await ctx.admin.query('select um.export_reset_ledger($1) ledger',[campaign.id])).rows[0].ledger;
- assert.ok(!JSON.stringify(ledger).includes(args.value),'ledger não contém corpos biográficos');
+ assert.ok(!JSON.stringify(ledger).includes(args.changes[0].body.texto),'ledger não contém corpos biográficos');
  // Model a restore of the exact old row images, like pg_restore with triggers
  // suspended by its privileged operator. LocalContext guards the isolated DB;
  // only these two synthetic rows and their own campaign metadata are touched.
@@ -162,21 +163,21 @@ test('ledger externo reaplica exclusões em backup anterior sem reabrir conteúd
   await ctx.admin.query('set local session_replication_role=replica');
   await ctx.admin.query('delete from um.profiles where id=$1',[profileId]);
   await ctx.admin.query('insert into um.profiles select * from jsonb_populate_record(null::um.profiles,$1)',[oldProfile]);
-  await ctx.admin.query('insert into um.memory_items select * from jsonb_populate_record(null::um.memory_items,$1)',[oldMemory]);
+  await ctx.admin.query('insert into um.entries select * from jsonb_populate_record(null::um.entries,$1)',[oldMemory]);
+  await ctx.admin.query('insert into um.entry_versions select * from jsonb_populate_record(null::um.entry_versions,$1)',[version]);
   await ctx.admin.query('delete from um.reset_epochs where campaign_id=$1',[campaign.id]);
   await ctx.admin.query('delete from um.reset_targets where campaign_id=$1',[campaign.id]);
   await ctx.admin.query('delete from um.reset_campaigns where id=$1',[campaign.id]);
   await ctx.admin.query('commit');
  }catch(error){await ctx.admin.query('rollback');throw error;}
- assert.equal((await ctx.admin.query('select value from um.memory_items where id=$1',[itemId])).rows[0].value,args.value);
+ assert.equal((await ctx.admin.query('select body->>\'texto\' as value from um.entries where id=$1',[itemId])).rows[0].value,args.changes[0].body.texto);
  const replay=(await ctx.admin.query('select um.restore_reset_ledger($1) r',[ledger])).rows[0].r;assert.equal(replay.state,'awaiting_files');
- assert.equal((await ctx.admin.query('select count(*) from um.memory_items where id=$1',[itemId])).rows[0].count,'0');
+ assert.equal((await ctx.admin.query('select count(*) from um.entries where id=$1',[itemId])).rows[0].count,'0');
  assert.deepEqual((await ctx.admin.query('select fields from um.profiles where id=$1',[profileId])).rows[0].fields,{});
  await ctx.admin.query('select um.complete_reset_campaign($1,$2)',[campaign.id,campaign.hash]);
- await assert.rejects(execute('memory_save',{...args,operationId:uuid(),expectedEpoch:1},owner),(e:any)=>['DATA_EPOCH_CHANGED','MEMORY_EPOCH'].includes(e.code));
+ await assert.rejects(execute('repertoire_apply',{...args,operationId:uuid(),dataEpochs:{account:0,profiles:{[profileId]:0}}},owner),(e:any)=>['DATA_EPOCH_CHANGED','MEMORY_EPOCH'].includes(e.code));
  const epochs=await execute('data_epoch_get',{},owner) as any;assert.ok(epochs.account>=1);assert.ok(epochs.profiles[profileId]>=1);
- const freshEpoch=(await execute('memory_epoch_get',{profileId},owner) as any).epoch;
- await execute('memory_save',{...args,operationId:uuid(),itemId:uuid(),value:'Dado novo após restauração',expectedEpoch:freshEpoch,dataEpochs:epochs},owner);
+ await execute('repertoire_apply',{...args,operationId:uuid(),changes:[{id:uuid(),kind:'relato',expectedRevision:0,body:{titulo:'Registro',texto:'Dado novo após restauração'}}],dataEpochs:epochs},owner);
  const again=(await ctx.admin.query('select um.restore_reset_ledger($1) r',[ledger])).rows[0].r;assert.equal(again.state,'completed');
- assert.equal((await ctx.admin.query('select value from um.memory_items where profile_id=$1',[profileId])).rows[0].value,'Dado novo após restauração');
+ assert.equal((await ctx.admin.query('select body->>\'texto\' as value from um.entries where profile_id=$1',[profileId])).rows[0].value,'Dado novo após restauração');
 });

@@ -1,130 +1,102 @@
 # Manual do Um
 
-Este guia descreve a versão **Um 0.12.1**; veja [usabilidade e provas](usabilidade-0.12.1.md). Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este manual descreve o **Um 0.0.1**. O Um reúne o estudo de cursos preparados para concursos públicos e uma área pessoal chamada **Meu repertório**. A escrita dos cursos acontece em uma conversa no ChatGPT conectada ao Um. O aplicativo usado para estudar não tem um assistente de inteligência artificial durante a leitura nem produz cursos sozinho em segundo plano.
 
-A entrada mostra **E-mail**, **Senha** e **Entrar**, com **Criar conta** e **Usar código** logo abaixo. Depois de entrar, **Estudar** reúne os cursos, projetos, preparações e questionários pelo nome. **Meu repertório** abre a coleção, com **Adicionar** também no perfil vazio. **Conta** fica em segundo plano. Em **Perfis**, o titular pode editar nome, apelido e descrição mesmo quando ainda não existem campos. A exclusão definitiva aparece separada, com explicação e confirmação. **Estudar → Consultar materiais → Acervo** mantém Lista, Mapa e Rede como consultas opcionais. A ficha conserva respostas, ocasiões, referências, rascunhos e autorizações.
-
-O Um reúne a preparação de cursos personalizados de concursos públicos e o estudo desse material. Em um concurso, o curso corresponde a uma **disciplina real do edital para um perfil**. Também pode existir uma **integração pessoal facultativa**, sem edital, para relacionar referências que a pessoa já conhece. Concurso e cargo agrupam as disciplinas. O índice lista os assuntos e, ao abrir um assunto, apresenta suas telas em sequência. Blocos curriculares, quando existirem, delimitam a compatibilidade do estudo conjunto e não aparecem como um nível separado no índice.
-
-O edital e suas retificações definem a cobertura exigida. A ordem de ensino considera dependências entre conceitos: aquilo que uma explicação pressupõe precisa ter sido desenvolvido antes ou estar suficientemente demonstrado no conhecimento do estudante. A ordem dos itens do edital não precisa ser copiada mecanicamente para a ordem das telas. O processo não se limita a Informática, CETESB ou a um exemplo já produzido; outras disciplinas podem seguir o mesmo percurso. A finalidade é escolhida ao preparar: um estudo de concurso ou a opção facultativa **Relacionar assuntos**.
-
-## Preparar e estudar são momentos diferentes
-
-Na preparação, a conversa no ChatGPT conectado ao Um identifica concurso, cargo, disciplina, fontes e perfil. O assistente consulta o que já está salvo, reúne as respostas necessárias e produz o percurso completo, com explicações, exemplos, atividades, retorno das respostas e referências.
-
-Questionários são respondidos pelo estudante **no Um**. O assistente não deve completar respostas que a pessoa não deu nem inventar respostas como se tivessem sido preenchidas no aplicativo. Também não há geração automática ao fechar a conversa: depois do envio, é preciso pedir na conversa que o assistente recupere as respostas autorizadas e continue a preparação.
-
-Antes de publicar, recupere e releia todo o conteúdo salvo, examine cobertura e encadeamento, registre problemas e confira as correções. A publicação disponibiliza uma edição inteira. Durante a preparação de uma atualização, a edição anterior permanece acessível. Edições têm cartões e progressos distintos; uma correção pequena não cria edição nova. Se for necessário produzir outra edição, ela deve ser relida e publicada por completo.
-
-No estudo, o aplicativo apresenta esse material. Não há tutor de IA respondendo em tempo real, chat pedagógico obrigatório ou agente que produza a próxima aula enquanto você lê. Uma dificuldade percebida pode ser levada à conversa de preparação para orientar uma correção posterior.
+O Um pode ser usado com uma conta ou com um código de acesso. A conta permite administrar perfis, usar o repertório, responder e corrigir questionários e cuidar das autorizações. O código de acesso serve apenas para estudar os cursos e questionários liberados por quem o emitiu; ele não abre **Meu repertório**, não mostra os controles da conta e não permite administrar perfis.
 
 ## Entrar e escolher o perfil
 
-Você pode entrar com sua conta ou usar um código de acesso fornecido por quem preparou seu estudo. A conta permite acessar e, conforme seus direitos, administrar perfis. O código abre um acesso limitado ao estudo compartilhado, sem criar uma conta administrativa.
+Na entrada, informe **E-mail** e **Senha** e use **Entrar**. Se ainda não tiver conta, escolha **Criar conta**; a senha precisa ter pelo menos oito caracteres. Para recuperar o acesso, escolha **Recuperar acesso** e siga o link enviado para o seu e-mail. Ao definir uma nova senha, o link do site também funciona se você estiver usando o Android.
 
-Se a conta ainda não tiver perfil, o aplicativo prepara o perfil próprio. A conversa conectada também pode criar e organizar perfis. Quando houver mais de um, confira qual está selecionado antes de abrir os cursos.
+Para usar um código de acesso, escolha **Usar código** e informe o código em **Código de acesso**. O aplicativo confere o código quando há conexão. Se o código for revogado ou expirar, o aparelho retira os dados locais daquele acesso ao reconectar e mostra um aviso.
 
-O perfil reúne informações duráveis sobre a pessoa. Seus cursos, respostas e histórico se referem a esse perfil. Um perfil de outra pessoa não deve ser usado como se fosse o seu, mesmo que ambos estudem para o mesmo concurso.
+Depois de entrar com conta, a aba **Estudar** mostra **Perfil em uso** quando houver mais de um perfil seu ou autorizado. Confira a escolha antes de abrir cursos e questionários: cada perfil tem seus próprios cursos, respostas, repertório e histórico. Se a conta ainda não tiver perfil, o Um cria um perfil próprio chamado **Meu perfil**.
 
-## Como o curso é personalizado
+Em **Conta** ficam o tema claro ou escuro, o endereço de privacidade, a aceitação de convite, as transferências de perfil, as autorizações de clientes conectados, a remoção de arquivos e a gestão de perfis. Em **Conta → Perfis** você edita o apelido, a descrição e os campos já existentes, exporta os dados do perfil, torna um perfil público privado, retira o acesso do criador ou exclui definitivamente o perfil. A exclusão é irreversível no serviço e não recolhe cópias exportadas por você.
 
-A preparação considera o contexto informado, os conhecimentos declarados, os diagnósticos respondidos e os registros disponíveis. Esses elementos não têm o mesmo significado. Ter trabalhado em um escritório pode oferecer exemplos familiares, mas não comprova conhecer planilhas. Avançar até o fim de um assunto mostra percurso, mas não demonstra domínio de todos os conceitos.
+Uma transferência de perfil é aceita ou recusada em **Conta → Transferências de perfil**. Ela preserva os cursos, o histórico e o progresso, enquanto o administrador anterior perde o acesso. Autorizações de autoria externa concedidas antes da transferência deixam de valer; o novo titular decide o que autorizar novamente.
 
-O estudante pode indicar pessoas, lugares ou episódios de sua vida que gostaria de usar como referência. A pergunta é opcional. Não é necessário fornecer nomes completos, contatos ou detalhes íntimos; também é possível preferir exemplos hipotéticos, apresentados como tais. Uma pessoa mencionada não recebe características ou histórias que o estudante não informou.
+## Estudar
 
-O **repertório é facultativo**. Respostas privadas guardadas no Um não autorizam, por si só, o envio ao ChatGPT. A autorização é dada por preparação, finalidade e autor. Quem opera a conversa poderá ler os dados que forem enviados. A revogação alcança os derivados controlados pelo Um e os caches quando reconectam, mas não apaga magicamente cópias externas, aparelhos desconectados ou material já levado a outro sistema.
+A aba **Estudar** abre **O que você quer estudar?** e lista preparações, cursos publicados e questionários disponíveis para o perfil. Um curso pode ser de uma disciplina de concurso ou uma integração pessoal facultativa. Quando há mais de uma edição publicada, cada edição tem seu próprio cartão e progresso.
 
-A autorização é por referência confirmada: escolher um tema não autoriza todos os itens, e guardar uma resposta no Um não a envia ao ChatGPT. Cada referência pode ser autorizada ou mantida apenas para si; familiaridade declarada não equivale a domínio. Perguntas facultativas podem ser puladas, respondidas como “não sei ou não lembro”, deixadas sem informação por escolha da pessoa ou excluídas, e nenhuma opção vem pré-selecionada. Uma resposta antiga com vários nomes só se divide em referências após confirmação explícita do titular.
+Abra um curso pelo nome para chegar ao **Índice**. Os assuntos mostram o percentual percorrido e abrem em abas próprias. Use **Anterior** e **Próxima** ou digite uma página e use **Ir**. O progresso conta as telas únicas efetivamente percorridas; uma tela longa só é concluída ao alcançar o fim, inclusive na última tela. O percentual descreve o percurso e não comprova domínio.
 
-O [guia de perfis e questionários](perfis-questionarios.md) explica como distinguir declaração, diagnóstico, relato de terceiro e inferência. O [registro da ficha guiada](ficha-guiada-0.11.0.md) descreve a implementação e suas provas.
+As atividades de escolha única ou múltipla pedem uma tentativa antes do retorno. **Responder atividade** registra a resposta e mostra a explicação das alternativas. Atividades de recuperação escondem a explicação até a tentativa; se uma **Retomada** for oferecida, você pode **Responder**, **Pedir ajuda** ou **Continuar sem responder**. Errar não bloqueia o estudo.
 
-## Guardar e reencontrar na ficha guiada
+**Revisar erros** reúne as pendências ainda abertas por conhecimento; um novo erro pode reabrir a pendência correspondente. **Marcar tela** guarda um ponto de interesse e **Marcações** reúne esses pontos. Marcação e erro são registros independentes.
 
-Em **Meu repertório**, toque em **Adicionar**, escolha uma família de assuntos ou use **Buscar tipo de registro**. Você pode começar por uma descrição curta de pessoa, personagem, lugar, experiência, gosto ou habilidade. Não precisa descobrir nomes completos nem informar uma data. Não há IA completando as respostas. No perfil já preenchido, **Adicionar** leva à mesma escolha. **Buscar itens salvos** pesquisa o conteúdo autorizado, enquanto **Buscar tipo de registro** procura maneiras de começar. Sinônimos, plurais e acentos são aceitos; uma busca desconhecida permite **Contar uma lembrança**, sem transformar a busca em resposta. Temas e filtros são opcionais. O título pode ser corrigido nas opções da ficha; itens sem título usam pistas neutras, sem antecipar o relato íntimo.
+**Atividades discursivas opcionais** começa desligado. Se você ativar reflexão ou avaliação discursiva, poderá escrever, salvar rascunho, enviar, corrigir ou excluir sua resposta. A reflexão não recebe gabarito. A avaliação discursiva depende de autorização na preparação e é feita depois pelo autor; o resultado é localizado naquela resposta e não bloqueia o estudo.
 
-Salve a primeira resposta e pare quando quiser. A ficha oferece até três perguntas ainda não respondidas por vez e **Mais perguntas**. **Criar minha pergunta** permite escrever um enunciado, escolher o formato e, em opções adicionais, decidir onde oferecê-lo. A pergunta começa restrita à ficha e abre imediatamente para resposta; você pode concluir sem responder. Cada resposta tem sua própria edição, original e histórico. Alterar uma pergunta conserva o contexto em que as respostas anteriores foram dadas.
+As referências de uma tela abrem uma aba de fonte, com paginação própria. No índice, **Consultar contexto e orientações desta edição** mostra os textos de exemplo autorizados que a edição usou e as orientações pedagógica e editorial aplicadas naquele momento. Se o seu acesso ao curso não permitir consultar todas as referências, a janela avisa.
 
-Use **Outra ocasião** quando o mesmo assunto acontecer novamente. A ocasião começa sem copiar participantes ou época da anterior. **Editar**, junto à resposta, oferece **Corrigir resposta**, **Original e histórico** e **Retirar resposta**. **Registrar mudança**, quando disponível para aquela pergunta, acrescenta uma nova resposta ligada à anterior. Em registros anteriores sem pergunta reutilizável, use **Outra ocasião** para acrescentar algo. Corrigir conserva o original; registrar mudança acrescenta outra resposta. Retirar uma ocasião ou toda a ficha exige uma ação com esse nome e uma confirmação com a quantidade afetada. Cancelar e Enter não confirmam a retirada; desfazer recupera os registros, sem reativar autorizações anteriores. É possível combinar uma época escrita como você lembra, data incompleta, intervalo, idade, frequência e incerteza. Fases e ocasiões podem servir de referência temporal; retirar um marco conserva as palavras escritas. Não é necessário impor uma cronologia completa.
+Quando o curso tiver blocos identificados, o índice também mostra **Estudo conjunto por blocos**. Você pode criar um grupo, entrar com um código de convite, gerar e revogar convites de sete dias, sair do grupo e, se quiser, autorizar a inclusão do seu curso em uma reelaboração conjunta com uma edição própria para você. Colegas veem apenas o nome escolhido e a posição por bloco; não veem suas respostas, referências, notas ou erros. O detalhamento está em [Estudar no Um](estudar.md).
 
-**Quem estava lá?** e **Onde?** abrem a busca de referências no contexto da resposta; **Quando?** abre a época. **Vincular** também busca, permite conferir e cria pessoas, personagens, lugares, animais e grupos. A seleção de palavras é opcional. Informe o papel daquela referência na resposta; a mesma pessoa pode ter papéis diferentes em ocasiões diferentes. Homônimos permanecem separados. Ao editar uma ficha compartilhada, a descrição é atualizada em todos os vínculos, mas o texto original das respostas permanece. **Voltar** retorna à origem e à posição de escrita. Na ficha de uma referência, **Adicionar relação** registra uma relação com outra referência, com papel, época e origem da informação. A relação pode ser consultada pelos dois lados, corrigida, retirada e recuperada sem apagar as fichas.
+## Meu repertório
 
-**Rascunho local**, **Envio pendente** e **Gravação confirmada** distinguem o que está só no aparelho do que o serviço confirmou. Abrir e fechar uma edição sem alterações não cria rascunho. Os rascunhos mostram ficha, pergunta e horário e podem ser retomados individualmente. **Descartar rascunho** exige confirmação e não aparece para envios pendentes ou conflitos. Rascunhos anteriores continuam acessíveis junto à coleção. Se dois aparelhos alterarem a mesma resposta, confira as versões antes de salvar. Em **Mais opções**, **Histórico e privacidade** e **Incorporar relato privado** preservam os caminhos anteriores.
+**Meu repertório** é a área privada do perfil titular. Ela não aparece em um acesso por código e não é enviada automaticamente ao ChatGPT. Para usar algo em um curso, é preciso escolher e autorizar o texto na preparação correspondente.
 
-Na preparação de um curso, **Usar exemplos do meu repertório** permite escolher respostas ou uma ocasião e escrever uma versão do trecho. **Ver texto que chegará ao autor** mostra a projeção exata. **Salvar autorização** confirma o uso para aquele curso; você também pode seguir sem repertório ou retirar a autorização. Alterações pertinentes nas fontes invalidam os usos anteriores. O autor não recebe acesso à coleção privada.
+Em **Meus registros**, as abas **Eventos**, **Fichas** e **Relatos** reúnem o que você registrou. Use a busca **Buscar nos registros** e os filtros para reencontrar conteúdo. Em Eventos, o botão **Conexões** abre o mapa das relações, com os modos **Círculos** e **Rede**, a busca no grafo e os controles de zoom e arraste.
 
-Antes de produzir telas de um curso novo, a autoria deve salvar no servidor uma matriz do conteúdo e um plano global de alvos, fontes, versões, apoios e recuperação. O estudante não preenche essa matriz. A preparação pode usar uma referência autorizada quando ela ensina uma relação; também pode usar explicação, contraste ou exercício autossuficiente quando o repertório não ajuda. A escolha é feita para a finalidade, a disciplina e o objetivo, e não por uma classificação fixa da pessoa.
+- **Novo relato** abre um texto corrido, com título opcional. Você pode ler o relato na íntegra, editar, consultar versões anteriores e separar parágrafos ou frases em eventos. O relato original permanece.
+- **Novo evento** registra uma cena com título e texto, com a pergunta **O que aconteceu?**. Você pode marcar palavras do texto, indicar **Eu participei**, escolher uma perspectiva, escrever **Por que guardar esta lembrança?**, acrescentar anotações e ligar o evento a outros.
+- **Nova ficha** identifica uma pessoa, lugar, época ou coisa em **Quem**, **Onde**, **Quando** ou **O quê**. Ela pode ser um indivíduo ou um tipo, ter outros nomes, categoria, descrição e, quando for o caso, datas, idade, semestre, época ou hábito. A ficha mostra relações, tipos e casos, lugares internos e eventos em que aparece.
+- Uma **Marcação** escolhe uma palavra ou expressão do evento e indica um ou mais alvos: a ficha, o papel, uma obra, o ponto de vista, a forma e uma preferência opcional (**Gosto**, **Interesse** ou **Evito**). Em uma dúvida, você pode indicar mais de um alvo alternativo sem preferência; isso não confirma uma identidade.
+- Uma **Ligação** registra uma relação entre registros, por exemplo parte, antes, depois, mesma ocasião, tipo ou exemplar, com qualificador, estado, autor ou fonte quando fizer sentido. A relação também aparece do outro lado quando aplicável.
+- Uma **Nota** guarda um comentário breve ligado a uma entrada. **Rascunhos** guardam edições ainda não confirmadas e nunca são aprovados para um curso.
 
-A [ficha guiada](ficha-guiada-0.11.0.md) registra o modelo atual e a compatibilidade com os dados anteriores; a matriz, os alvos exatos e a paginação do servidor estão no [contrato do plano de memória](plano-memoria-contrato.md).
+O aplicativo diferencia o que está guardado apenas neste aparelho, aguardando confirmação, do que já foi confirmado pelo serviço. Quando disponível, **Desfazer** recupera a última alteração; uma exclusão definitiva não pode ser desfeita e pode retirar versões e derivados ligados à entrada. Editar uma entrada cria uma nova revisão e suspende as autorizações e derivados que dependiam da revisão anterior até que o titular autorize novamente a versão nova. Veja [Perfis, repertório e questionários](perfis-questionarios.md) para os controles detalhados.
 
-## O que esperar das explicações
+## Preparar um curso pelo ChatGPT
 
-Uma explicação deve permitir acompanhar os passos do raciocínio. O texto pode partir de uma situação concreta, mostrar uma relação e chegar à definição técnica que permite reconhecer o conceito em outros casos. Cada parágrafo desenvolve uma ideia ou relação coerente; cada tela constrói um entendimento identificável, que pode exigir comparar mais de um conceito. Não há número obrigatório de palavras, frases ou telas.
+Em **Estudar**, use **Estudar para concurso** ou **Relacionar assuntos** para criar uma preparação. Preencha o que já sabe sobre concurso, cargo, disciplina, edital ou objetivo. A preparação fica salva no Um e pode ser reaberta pelo nome, ainda que o curso ainda não exista.
 
-A terminologia acadêmica e técnica é preservada e explicada. Tabelas e diagramas são usados quando ajudam a comparar, organizar ou acompanhar uma relação. O essencial deve estar no percurso principal; consultar uma fonte não deve ser condição para entender uma explicação incompleta.
+Na preparação, **Usar entradas do meu repertório** é opcional. O autor ou autora que receberá o material aparece identificado. Marque **Permitir que este autor prepare o estudo** para autorizar a escrita e escolha as entradas que deseja compartilhar. Use **Conferir texto recortado** para ver cada trecho mínimo e **Ver prévia real** para conferir exatamente o que o autor receberá antes de **Salvar autorização**. Também é possível seguir com **Continuar sem repertório** e não compartilhar nenhum exemplo pessoal.
 
-O [guia pedagógico](pedagogia-compreensao.md) apresenta exemplos de desenvolvimento e critérios para reconhecer explicações insuficientes.
+O texto enviado é uma projeção mínima da entrada, de até 500 caracteres, e não o corpo completo da ficha, do relato ou do evento. Ela não inclui rascunhos, identificadores de vínculos, obras, fontes ou familiares. Uma autorização vale para a revisão exata da entrada, para aquela preparação, finalidade e autor. Se a entrada mudar ou for excluída, ou se você retirar a autorização com **Retirar autorização**, os conteúdos derivados controlados pelo Um são suspensos ou retirados e a nova versão precisa ser autorizada de novo.
 
-## Percorrer o curso
+Separadamente, você pode autorizar **a avaliação posterior de respostas discursivas avaliativas** e **o uso de tentativas, apoios e percurso para preparar novas explicações e atividades**. Essas opções ficam em **Respostas de atividades e percurso de estudo** e não são necessárias para estudar nem para autorizar a escrita sem esses dados.
 
-Na aba **Estudar**, abra o curso desejado pelo nome. O curso abre pelo **índice**. Escolha um assunto para começar ou retomar a posição registrada.
+A partir da autorização, o assistente na conversa conectada investiga edital, retificações, fontes e direitos de uso, planeja o percurso, prepara explicações, atividades e retornos e revisa o material antes de publicar uma edição completa. Se um exemplo autorizado não ajudar a explicar a relação, o curso deve usar uma situação hipotética autossuficiente, deixando claro que é hipotética. O autor não deve inventar fatos pessoais, expor dados íntimos ou apresentar inferência como declaração do estudante.
 
-O caminho principal é **Estudar → curso → índice**. Preparações e questionários aparecem na mesma aba. A retomada do estudo acontece no Um, e a autoria, na conversa conectada. Os links antigos continuam abrindo seus conteúdos.
+Depois de responder a um questionário ou mudar o que foi autorizado, volte à conversa e peça a continuação. Não há produção automática ao fechar a conversa nem ao enviar o questionário. Uma atualização pode gerar uma nova edição, mantendo a anterior disponível durante a preparação; se uma fonte ou autorização for alterada, a edição dependente pode ser retirada do acesso e precisar de uma nova revisão. O guia [Preparar e revisar um curso](preparar-cursos.md) explica o processo e seus limites.
 
-O assunto aparece em uma aba. A mesma área pode manter assuntos de cursos diferentes do perfil selecionado e fontes abertas para consulta. O título, a página e a identificação do curso ajudam a distinguir as abas. Cada clique em um assunto pelo índice abre outra aba; selecionar uma aba existente volta àquela instância.
+## Responder questionários
 
-As setas inferiores percorrem as telas do assunto. O campo de página permite ir diretamente a um número válido; confirme pelo controle ao lado ou por Enter. Esse salto não marca as telas intermediárias como percorridas. O progresso conta **telas únicas efetivamente percorridas**; saltar da página 2 para a 8 não completa as páginas 3 a 7. Em textos longos, é preciso alcançar o fim para registrar a conclusão, inclusive na última tela.
+Os questionários são preparados pelo autor da conversa conectada. Eles podem aparecer em **Perguntas e respostas**, dentro da preparação, ou como questionário disponível em **Estudar**.
 
-Voltar ao assunto recupera a posição registrada. Além disso, atividades de recuperação previamente preparadas podem reaparecer depois de uma distância de telas lógicas únicas percorridas na mesma edição. Essa distância não é um calendário nem uma fórmula comprovada de aprendizagem. O percentual é informação de percurso, não nota.
+O questionário mostra uma pergunta por vez e informa **Pergunta X de Y no percurso atual. O percurso pode mudar conforme suas respostas.** Use **Pergunta anterior** e **Próxima pergunta** para navegar. Perguntas de texto são opcionais; perguntas de escolha podem ser obrigatórias. Use **Salvar rascunho** para guardar o preenchimento e **Enviar respostas** para confirmar. Depois de enviar, **Corrigir respostas enviadas** permite revisar e enviar uma correção.
 
-## Responder, revisar e marcar
+Um rascunho não é um envio. Sem conexão, o envio pode ficar pendente neste aparelho e o campo fica bloqueado até a situação ser conferida. As respostas ficam no questionário de origem; elas não viram automaticamente entradas do repertório nem são entregues ao autor na conversa. Se você quiser usar uma informação da sua resposta como exemplo, registre uma entrada no repertório e autorize-a na preparação. O assistente não deve preencher respostas em seu lugar nem imaginar uma submissão que você não fez.
 
-As atividades são preparadas junto do curso. Algumas pedem aplicar uma relação a uma situação nova; outras pedem recuperar um conhecimento sem receber antecipadamente a informação procurada. Depois da tentativa, o retorno explica as alternativas, inclusive quando a resposta está correta.
+## Consentimentos, clientes conectados por MCP e privacidade
 
-Errar não bloqueia o avanço. A área **Revisar erros** reúne pendências ligadas ao conhecimento correspondente. Acertar uma delas resolve aquela pendência; não apaga erros de outros conhecimentos. Um novo erro pode reabrir a necessidade de revisão. As **marcações** são voluntárias e independentes dos erros: uma tela pode estar marcada sem conter erro, ou ter erro pendente sem estar marcada.
+A conversa no ChatGPT se conecta ao Um por uma conexão MCP. Quando um cliente pede para se conectar, abre a tela **Conectar ao Um**, com o nome do cliente, o destino da autorização e o nível de permissão pedido. O cliente pode pedir somente leitura ou leitura e alteração dos dados do Um que você pode acessar. Use **Autorizar conexão** ou **Negar conexão**. Em **Conta → Autorizações** você vê os clientes autorizados e pode usar **Revogar cliente**.
 
-As atividades discursivas do curso começam **desligadas por padrão**. A reflexão não recebe gabarito. A avaliação discursiva pode ser autorizada depois, em lote, para as respostas avaliativas daquele estudo, inclusive as enviadas posteriormente, e não bloqueia o estudo. A avaliação é feita em rodada autoral; não espere correção automática enquanto lê.
+O acesso de um cliente ao seu repertório pessoal é separado da autorização do cliente e da autorização de um curso. Ele aparece em **Conta → Autorizações**, na seção **Repertório de** cada perfil, e dura 24 horas. Conforme o cliente, você pode **Permitir leitura**, **Escolher um relato** para dar acesso somente a um relato ou **Permitir edição**; também pode **Revogar acesso**. Antes de gravar alterações propostas pelo cliente no repertório, o Um mostra o conjunto e pede **Autorizar este conjunto** ou **Descartar proposta**.
 
-## Fontes, estudo sem conexão e sincronização
+Guardar algo no Um não autoriza o envio ao ChatGPT. A autorização de curso é dada por preparação, autor, finalidade e revisão, depois de você conferir a prévia. A revogação retira os derivados controlados pelo Um e é aplicada nos aparelhos quando reconectam, mas não apaga cópias já exportadas, conversas anteriores ou material levado a outro serviço. Você pode exportar os dados do perfil em partes JSON e copiá-los para a área de transferência; arquivos preparados podem ter restrições de cópia. A exclusão definitiva do perfil não recolhe essas cópias externas.
 
-As referências de uma tela abrem fontes em abas de consulta. Volte à aba do assunto para continuar. O material disponível e as possibilidades de acesso dependem das fontes preparadas e de seus direitos de uso.
+Não é necessário fornecer endereço, documento, saúde ou detalhes íntimos para usar o Um. Se mencionar outras pessoas, prefira apelidos ou relações e evite dados que não sejam necessários ao exemplo. O responsável e o contato para pedidos sobre dados estão em [Privacidade e pedidos sobre dados](privacidade.md).
 
-O estudo sem conexão depende de conteúdo armazenado e de direitos que permitam sua conservação. Abrir um material online não garante disponibilidade offline. A primeira abertura de um curso, uma fonte ainda não obtida ou uma atualização podem exigir rede. O controle **Sincronizar** informa a situação da conexão e dos registros locais.
+## Sem conexão e sincronização
 
+O uso sem conexão depende do conteúdo que já foi carregado neste aparelho e dos direitos registrados para cada fonte. O aplicativo guarda localmente, por conta ou sessão e perfil, o material permitido que foi aberto e as alterações ainda não confirmadas. Não há um botão de baixar o curso inteiro; cursos, fontes, imagens ou arquivos ainda não carregados podem exigir conexão.
 
-Posição de tela, progresso, tentativas e marcações podem acompanhar a sincronização. A organização das abas e suas posições de rolagem permanecem locais ao dispositivo. Antes de trocar de aparelho ou sair, conecte o aparelho usado no estudo e confira a sincronização. Limpar dados do navegador, desinstalar o aplicativo ou perder o dispositivo pode eliminar registros ainda não enviados; sair da conta também limpa os dados locais naquele aparelho.
+Alterações feitas sem rede em cursos, questionários, respostas discursivas e no repertório ficam pendentes neste aparelho. Ao voltar a conexão, o aplicativo tenta confirmá-las e recupera recibos de operações cuja resposta se perdeu. Se os dados mudaram em outro aparelho, pode aparecer um conflito para você conferir antes de reenviar.
 
-## Estudo conjunto por blocos
+Use **Sincronizar** no cabeçalho do curso, ou a área de conexão, para ver se há operações aguardando confirmação ou revisão. Quando uma revogação, uma nova revisão ou uma limpeza de dados invalida o conteúdo local, o aplicativo retira as cópias antigas e avisa. Uma alteração feita antes de uma limpeza que não chegou a ser confirmada pode aparecer em **Rascunhos preservados neste aparelho**, para copiar ou excluir; ela não é reenviada automaticamente. Antes de trocar de aparelho, apagar os dados do navegador, desinstalar o aplicativo ou sair da conta, sincronize o que ainda estiver pendente. Veja os detalhes em [Estudar no Um](estudar.md).
 
-Quando o curso tiver blocos identificados, o estudo conjunto associa grupos por **blocos compatíveis**, sem exigir que todos estejam no mesmo ponto nem esperar que todos avancem juntos. Cada pessoa segue no próprio ritmo. Colegas veem apenas o nome escolhido e a posição por bloco; não recebem suas respostas, referências ou outros dados privados. A associação permanece até você sair. Uma posição offline ou antiga é apresentada como última posição conhecida, não como presença atual.
+## Limites e cuidados
 
-## Preparar para outra pessoa
+O Um ajuda a organizar e estudar um curso, mas não substitui a responsabilidade de conferir fontes, condições do edital e o próprio entendimento. O percentual de telas, um acerto isolado, uma declaração de interesse ou uma avaliação discursiva localizada não demonstram domínio geral da disciplina. O aplicativo não faz diagnóstico de personalidade, crença, saúde ou capacidade a partir do repertório.
 
-Quem administra uma conta pode preparar cursos para perfis de terceiros. O relato do administrador deve ser identificado como relato; não substitui as respostas da pessoa. Ela pode responder ao questionário no Um e estudar com o acesso recebido.
+Como não há tutor de inteligência artificial durante o estudo, uma dúvida que exija explicação nova deve ser levada à conversa de preparação para orientar uma correção ou uma nova edição. A autoria pode ser recusada, retirada ou refeita; estudar sem compartilhar dados pessoais é uma opção normal.
 
-O código de estudo é limitado e pode ser revogado. Se a pessoa passar a usar uma conta, uma transferência permite assumir o mesmo perfil mediante aceite autenticado. Cursos e histórico permanecem ligados a ele, sem mesclar outro perfil. Por padrão, o administrador anterior perde o acesso. Consulte [dados e acesso](dados.md) antes de compartilhar, transferir ou excluir um perfil.
+## Outros guias
 
-## Pedir ajustes ao curso
-
-Descreva o ponto em que deixou de compreender: qual termo apareceu sem explicação, qual relação ficou implícita ou qual atividade apenas repetiu a definição. Informe curso, assunto e tela em linguagem comum. O assistente conectado pode recuperar o material salvo para examinar o problema.
-
-Se a dificuldade se repetir, peça a revisão das orientações de produção e do percurso inteiro. Melhorar uma tela isolada não corrige um padrão de redação aplicado às demais. A nova edição precisa ser relida e publicada por completo.
-
-## Documentação e implementação devem caminhar juntas
-
-**Toda mudança de funcionamento ou de orientação pedagógica deve atualizar, na mesma entrega, a documentação afetada, tanto no repositório local quanto no GitHub, antes da publicação.** Isso inclui manual, primeiros passos, guias de estudo, preparação, estado atual e exemplos pertinentes. Depois de publicar, a documentação deve ser conferida contra a versão efetivamente distribuída e corrigida se nomes de controles, caminhos, condições de acesso, efeitos sobre dados ou explicação pedagógica tiverem deixado de corresponder. A regra vale para toda mudança de implementação, não apenas para grandes lançamentos.
-
-Quem mantém o Um deve conferir se nomes de controles, caminhos de navegação, condições de acesso, efeitos sobre dados e explicação pedagógica continuam correspondendo ao produto. A documentação deve distinguir função disponível, condição de uso, limitação e proposta futura. Uma funcionalidade planejada não deve ser anunciada como pronta.
-
-Exemplos precisam ser hipotéticos ou autorizados e não devem expor perfis reais. Registros históricos conservam sua data e passam a ser identificados como histórico. Corrigir a documentação não autoriza mudar cursos, respostas, prompts ativos ou dados de estudantes. A documentação pública não deve publicar identificadores pessoais, registros privados de limpeza ou biografias de estudantes; use cenários sintéticos e remova esses dados.
-
-Para continuar, veja [primeiros passos](primeiros-passos.md), [estudo](estudar.md), [dados e acesso](dados.md) e [preparação e revisão](preparar-cursos.md).
-
-## Fundamentação e limites
-
-A [revisão de literatura](revisao-de-literatura.md) reúne a pesquisa desta consolidação e a base consultada no AraLearn. A [bibliografia](referencias.md) identifica as fontes e os limites de acesso; a [rastreabilidade pedagógica](rastreabilidade-pedagogica.md) liga evidências e decisões. O intervalo em telas, a integração pessoal e o indicador de blocos são decisões do Um a avaliar, não resultados de eficácia demonstrados por essas referências. O [relatório da consolidação 0.5](consolidacao-0.5.0.md) registra o fechamento da entrega.
-
-## Histórico — repertório guiado, 7/12/2026
-
-O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.1. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.1.md) distingue publicação, testes e a autoria concluída no ChatGPT e retomada em outra conversa.
-
-O [relatório 0.7.1](repertorio-guiado-0.7.1.md) e a [matriz focal](repertorio-guiado-aceite.md) registram os testes locais e hospedados, as identidades publicadas e o ciclo autoral concluído no ChatGPT.
+- [Primeiros passos no Um](primeiros-passos.md)
+- [Estudar no Um](estudar.md)
+- [Perfis, repertório e questionários](perfis-questionarios.md)
+- [Preparar e revisar um curso](preparar-cursos.md)
+- [Privacidade e pedidos sobre dados](privacidade.md)

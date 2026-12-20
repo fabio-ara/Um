@@ -14,11 +14,8 @@ export async function localContext(options:{closePool?:boolean}={}){
  async function account(){return (await accountSession()).identity;}
  async function close(){
   try{
-  // A fixture can share sources across its synthetic accounts. Remove all
-  // fixture projects before any source, so cross-account FKs remain valid.
-  for(const i of identities)await admin.query('delete from um.projects where owner_id=$1',[i.id]);
   for(const i of identities)await admin.query('delete from um.profiles where creator_id=$1 or holder_id=$1',[i.id]);
-  for(const i of identities){await admin.query('delete from um.sources where owner_id=$1',[i.id]);await admin.query('delete from um.files where owner_id=$1',[i.id]);await admin.query('delete from um.catalog where account_id=$1',[i.id]);}
+  for(const i of identities){await admin.query('delete from um.sources where owner_id=$1',[i.id]);await admin.query('delete from um.files where owner_id=$1',[i.id]);}
   // Fixture cleanup uses its local admin connection, including identities whose
   // sessions were deliberately revoked by a test. It is not a product GC proof.
   if((await admin.query("select to_regclass('um.file_deletions') as relation")).rows[0].relation){

@@ -1,72 +1,82 @@
 # Estudar no Um
 
-Este guia acompanha o **Um 0.12.0**. Consulte provas e limites em [Estado atual](estado-atual.md).
-
-O leitor apresenta um curso já preparado. Você pode acompanhar explicações, responder às atividades, consultar fontes e retomar o estudo sem manter uma conversa de IA aberta.
+O **Um 0.0.1** apresenta cursos já preparados. Você acompanha explicações, responde atividades, consulta fontes e retoma o estudo sem precisar manter uma conversa de inteligência artificial aberta. A escrita e a revisão do curso acontecem em outra conversa, no ChatGPT conectado ao Um; o aplicativo de estudo não gera conteúdo durante a leitura.
 
 ## Encontrar o curso
 
-Entre com sua conta ou com o código de acesso recebido. Quando houver mais de um perfil, confira a seleção em **Perfil em uso**. A aba **Estudar** mostra cursos, projetos, preparações e questionários pelo nome. Abra a edição desejada para ver o índice. Os links anteriores continuam funcionando.
+Entre com sua conta ou use o código de acesso recebido. Com conta, confira **Perfil em uso** quando houver mais de um perfil. A aba **Estudar** abre **O que você quer estudar?**, com as preparações, os cursos publicados e os questionários disponíveis para o perfil.
 
-O curso abre pelo índice. Os assuntos mostram o percentual percorrido, e cada um abre na posição registrada para a retomada, quando existente. O índice permite escolher por onde continuar sem marcar automaticamente os assuntos não percorridos. As telas de um assunto são percorridas em sequência; blocos curriculares, quando existirem, são usados para verificar compatibilidade no estudo conjunto e não formam um nível separado do índice. O percentual do assunto não equivale a domínio de todos os conceitos.
+Um curso pode corresponder a uma disciplina real de concurso, agrupada por concurso e cargo, ou a uma integração pessoal facultativa. Quando houver mais de uma edição publicada, cada uma aparece em um cartão próprio, com o número de telas percorridas, o percentual e, se for o caso, o aviso **Última edição aberta neste dispositivo** ou a indicação de revisão focal. Abra a edição desejada para ver o índice.
+
+O curso começa pelo **Índice**, com os assuntos e o percentual percorrido. Abrir um assunto leva à posição registrada para retomada, quando houver; escolher outro assunto não marca os anteriores como percorridos.
 
 ## Entender as abas
 
-Cada aba mantém uma instância de um assunto ou de uma fonte. Você pode consultar uma fonte e voltar ao assunto, ou manter assuntos de cursos diferentes do mesmo perfil abertos.
+Cada assunto aberto fica em uma aba própria. Você pode manter assuntos de cursos diferentes do mesmo perfil abertos e consultar uma fonte ao lado de um assunto, alternando entre as abas.
 
-Selecionar uma aba existente retorna àquela instância. Cada clique em um assunto pelo índice abre outra aba do mesmo assunto; elas podem estar em páginas diferentes. O título, a página e o nome do curso ajudam a distingui-las.
-
-Use o fechamento da própria aba para encerrá-la. Fechar a aba ativa retorna ao índice; isso não exclui o curso nem apaga o que já foi salvo. Ao reabrir um assunto, a retomada usa sua posição registrada.
-
-Quando muitas abas ocuparem a faixa, desloque-a horizontalmente por gesto ou roda horizontal do mouse/trackpad. A aba ativa é trazida para a área visível. Pelo teclado, com foco nas abas, use as setas para mudar o foco, Home ou End para os extremos e Enter para ativar a escolhida.
+Cada clique em um assunto do índice abre outra aba; escolher uma aba existente volta àquela instância. O título, a página, o curso e a edição ajudam a distinguir abas parecidas. Use o fechamento da própria aba para encerrá-la. Fechar a aba ativa volta ao índice e não apaga o progresso. Ao reabrir um assunto, a retomada usa a posição registrada. Quando houver muitas abas, a faixa pode ser deslocada e a aba ativa é trazida para a área visível.
 
 ## Ler e avançar
 
-O cabeçalho, as abas e o rodapé permanecem estáveis. Se a explicação for longa, role a área de leitura. Não é necessário diminuir a fonte para fazer a tela caber inteira.
+O cabeçalho, as abas e o rodapé permanecem disponíveis enquanto a área de leitura rola. Não é preciso diminuir a fonte para fazer uma tela longa caber inteira.
 
-As setas inferiores vão à tela anterior ou seguinte do assunto. O número de página permite um salto direto: digite uma página entre a primeira e a última e confirme pelo controle ao lado ou por Enter. Valores fora desse intervalo não são um destino válido.
+Use **Anterior** e **Próxima** no rodapé para mudar de tela dentro do assunto. O campo de página permite saltar para uma página válida: digite o número e use **Ir** ou Enter. Um salto não marca as páginas intermediárias como percorridas.
 
-O progresso registra **telas únicas efetivamente percorridas**. Em uma tela longa, alcance o fim do conteúdo para concluir sua passagem. Isso também vale para a última tela, que não tem uma próxima página para servir de sinal de avanço. Saltar da página 2 para a 8 não completa as páginas 3 a 7. As atividades de recuperação podem reaparecer após uma distância de telas lógicas únicas percorridas na mesma edição, conforme parâmetros preparados. Esse intervalo não é um calendário nem uma fórmula comprovada; o percentual não certifica que você já sabe resolver todas as questões.
+O progresso registra **telas únicas efetivamente percorridas**. Para concluir uma tela longa, alcance o fim do conteúdo; isso vale também para a última tela. As atividades de recuperação podem reaparecer em uma aba **Retomada** depois de uma distância de telas percorridas na mesma edição, conforme o que foi preparado para aquele curso. Esse intervalo não é um calendário nem uma fórmula comprovada, e o percentual não certifica domínio de todos os conceitos.
 
 ## Responder às atividades
 
-Nas atividades de escolha única, marque uma alternativa; quando o enunciado pedir, marque todas as alternativas corretas. Depois use **Responder atividade**. O retorno aparece após a tentativa e explica as opções. Leia-o também após um acerto: ele mostra distinções que podem fazer diferença em outro problema.
+Quando houver uma atividade na tela, leia o enunciado e marque uma ou mais alternativas conforme o pedido. Em uma escolha única, marque uma alternativa; quando o enunciado pedir todas as corretas, use as caixas de seleção. Depois use **Responder atividade**. O retorno aparece após a tentativa e explica as alternativas, inclusive quando a resposta está correta.
 
-Uma atividade de aplicação usa o que foi aprendido em uma situação nova. Uma atividade de recuperação pede que você tente lembrar antes de receber a explicação procurada. O curso deve preparar esses dois tipos de prática de acordo com sua finalidade, sem exigir uma pergunta em toda tela. Errar não impede continuar lendo; o erro é registrado para que você possa voltar ao conhecimento correspondente.
+Uma atividade de aplicação pede para usar a relação aprendida em uma situação nova. Uma atividade de recuperação pede para lembrar antes de receber a explicação procurada: nesse caso, a tela mostra **Recuperação de memória** e oculta o texto e o título da explicação até a tentativa. Errar não impede continuar; a tentativa fica registrada para a revisão.
+
+Se a aba **Retomada** oferecer uma atividade preparada, você pode escolher **Responder**, **Pedir ajuda** ou **Continuar sem responder**. Depois do retorno, use **Continuar** para seguir o assunto.
 
 ## Revisar erros e guardar telas
 
-Na revisão de uma aplicação, a tabela, o trecho de código ou a situação necessários para responder continuam visíveis. Na recuperação de memória, a explicação permanece oculta até a tentativa; o retorno permite conferir depois tanto a resposta quanto a explicação.
+No índice, **Revisar erros** abre as pendências ainda abertas do curso. A lista não repete cada resposta errada: uma pendência corresponde a um conhecimento a retomar. Acertar uma atividade sobre aquele conhecimento resolve a pendência; um novo erro pode reabri-la. Se uma atividade de uma edição anterior não existir na edição atual, o aplicativo pode indicar que aquele vínculo antigo está indisponível, sem atribuir seu histórico a outro conteúdo.
 
-Use **Revisar erros** para abrir as pendências do curso. A revisão não é uma lista de todas as respostas incorretas já dadas: representa erros ainda não resolvidos, sem multiplicar a mesma pendência a cada tentativa. Se você erra uma atividade sobre classificação e outra sobre filtragem, acertar a de classificação resolve aquela pendência; a de filtragem continua aberta até ser resolvida. Um novo erro pode reabrir a pendência correspondente. O histórico de tentativas permanece; se uma atividade de edição anterior não estiver disponível na edição atual, o aplicativo pode indicar essa situação em vez de atribuir seu histórico a outro conteúdo.
-
-Use **Marcar tela** para registrar voluntariamente um ponto de interesse. O mesmo controle permite desmarcar. A área **Marcações** reúne essas escolhas. Uma marcação não indica necessariamente dúvida ou erro; você pode marcar uma comparação útil, um exemplo ou uma explicação que deseja reler, e pode resolver um erro sem remover a marcação. São registros independentes.
+**Marcar tela** registra um ponto de interesse e transforma-se em **Desmarcar** quando a tela já está marcada. A área **Marcações**, no índice, reúne essas escolhas. Marcação e erro são registros independentes: você pode marcar uma explicação útil ou uma comparação e continuar sem pendência, ou resolver um erro mantendo a marcação.
 
 ## Atividades discursivas
 
-As atividades discursivas do curso começam **desligadas por padrão**. No índice, abra **Atividades discursivas opcionais** para mostrar ou ocultar reflexões e avaliações discursivas e use **Salvar preferências**. A reflexão não recebe gabarito. A avaliação discursiva é feita depois pelo autor, quando você autoriza o envio no Um; essa autorização pode ser dada em lote para as respostas avaliativas daquele estudo, inclusive as enviadas posteriormente, e não bloqueia o estudo. Você pode salvar rascunho, enviar depois ou continuar sem escrever. Relatos livres no repertório são outra coisa e continuam permitidos.
+As atividades discursivas do curso começam **desligadas por padrão**. No índice, abra **Atividades discursivas opcionais**, marque **Mostrar atividades de reflexão** ou **Mostrar atividades de avaliação discursiva** e use **Salvar preferências**.
 
-## Consultar fontes
+As duas modalidades são opcionais. Em uma reflexão, você pode escrever uma resposta pessoal, salvar rascunho, enviar depois ou continuar sem escrever; a reflexão não recebe gabarito. Em uma avaliação discursiva, a resposta pode receber uma avaliação posterior do autor quando você autorizar esse uso na preparação. O resultado é formativo e limitado à resposta e aos critérios daquela atividade; estudar não depende de esperar a avaliação.
 
-As referências ao final de uma tela abrem o material de consulta em uma aba de fonte. Navegue pelas passagens disponíveis e volte à aba do assunto para continuar o estudo. A identificação da referência ajuda a conferir de onde vem uma afirmação ou um exemplo. O curso deve desenvolver sua explicação principal; a fonte permite conferir e aprofundar, não deveria ser indispensável para preencher uma relação que o texto omitiu.
+Use **Salvar rascunho** ou **Enviar resposta**. Uma resposta já enviada pode ser corrigida com **Confirmar correção** ou excluída com **Excluir resposta**. Quando houver uma avaliação disponível, ela mostra o resultado, os critérios e os limites, e você pode usar **Pedir revisão da avaliação** para indicar o que deseja que seja revisto.
+
+## Consultar fontes e o contexto da edição
+
+As referências ao final de uma tela abrem uma aba de fonte com o trecho citado. Use os controles de paginação da fonte para avançar ou voltar pelas passagens disponíveis e retorne à aba do assunto para continuar. A fonte ajuda a conferir e aprofundar o que foi ensinado; o texto principal deve ser compreensível sem depender dela para preencher uma relação omitida.
+
+No índice, **Consultar contexto e orientações desta edição** mostra os textos de referência autorizados que foram usados na edição e as orientações pedagógica e editorial que valiam naquele momento. Se o seu acesso não permitir consultar todas as referências, aparece um aviso; o titular pode vê-las em **Meu repertório**. Essa janela também informa que os textos aplicados não são uma certificação de qualidade e que cópias já recebidas fora do Um não podem ser apagadas pelo aplicativo.
 
 ## Estudo conjunto por blocos
 
-Quando o curso tiver blocos identificados, o estudo conjunto associa grupos por **blocos compatíveis**, sem esperar que todos estejam no mesmo ponto. Cada pessoa avança no próprio ritmo. Colegas veem somente o nome escolhido e a posição por bloco; não recebem suas respostas, referências ou outros dados privados. A associação permanece até você sair. Estar no mesmo número de página não significa estar no mesmo bloco; uma posição offline ou antiga é a última posição conhecida, não presença atual. Convites de grupo podem ter validade limitada e ser revogados pelo responsável.
+Quando o curso tiver uma estrutura de blocos identificada, o índice mostra **Estudo conjunto por blocos**. Escolha um nome para aparecer no grupo, dê um nome ao grupo e use **Criar grupo**, ou informe um código de convite e use **Entrar no grupo**.
 
-## Retomar e sincronizar
+Cada pessoa avança no próprio ritmo. Os colegas veem apenas o nome escolhido, a quantidade de telas concluídas no bloco e a indicação de posição recente ou de última posição conhecida. Eles não recebem suas respostas, referências, notas ou outros dados privados. Estar no mesmo número de página não significa estar no mesmo bloco, e uma posição offline ou antiga não indica presença atual.
 
-O Um sincroniza registros como posição de tela, progresso, tentativas e marcações. A continuidade entre dispositivos depende de esses registros chegarem ao serviço. Use **Sincronizar** para conferir a situação e conecte o dispositivo antes de trocar de aparelho ou sair da conta.
+Quem criou o grupo pode gerar um convite válido por sete dias e revogá-lo. Use **Sair do grupo** para encerrar sua associação. Se o curso tiver uma preparação associada, você também pode marcar **Permitir que o autor desta preparação inclua meu curso numa reelaboração conjunta, com uma edição própria para mim** e salvar essa autorização; ela é facultativa e não compartilha suas respostas com colegas.
 
-A organização das abas e suas posições de rolagem ficam no armazenamento local daquele dispositivo. Não espere encontrar em outro aparelho exatamente o mesmo conjunto de abas abertas. Sem rede, você pode continuar com o material armazenado quando seus direitos permitem esse uso. Abrir um conteúdo online não garante que ele será conservado para uso offline; fontes, imagens ou cursos ainda não carregados podem exigir conexão, e fontes com restrições de conservação também podem impedir o armazenamento do curso.
+Sem conexão, não é possível alterar o compartilhamento do grupo; o estudo individual continua disponível. Ao reconectar ou voltar ao aplicativo, confira a situação exibida para o grupo.
 
+## Retomar, sincronizar e usar sem conexão
 
-Uma edição ou questionário ainda não carregado recebe um aviso para abrir com conexão. Os outros cursos salvos continuam disponíveis. Ao recuperar a conexão, reabra a edição indicada para carregá-la; o aviso não significa que seu progresso foi apagado.
+O Um guarda posição de tela, progresso, tentativas, marcações, respostas discursivas e questionários quando esses registros chegam ao serviço. Use **Sincronizar**, no cabeçalho do curso, para abrir **Conexão e dados locais**, conferir se há operações aguardando confirmação ou revisão e ver o estado da conexão. Antes de trocar de aparelho ou sair da conta, sincronize o aparelho usado.
 
-Se apagar os dados do navegador, desinstalar o aplicativo ou sair da conta antes de sincronizar, registros ainda locais podem se perder. O aplicativo não consegue recuperar de outro dispositivo uma alteração que nunca foi enviada.
+O uso sem conexão depende do conteúdo que já foi aberto neste aparelho e dos direitos registrados para cada fonte. O aplicativo não oferece um botão para baixar o curso inteiro: ele guarda o que pode ser conservado à medida que o conteúdo é carregado. Abrir um material online não garante que ele estará disponível depois sem rede. Cursos, fontes, imagens ou arquivos ainda não carregados podem exigir conexão, e uma fonte com restrição de conservação pode impedir que o curso inteiro fique disponível offline.
+
+Sem conexão, você pode continuar lendo o material disponível e algumas alterações ficam neste aparelho até o envio. Rascunhos, respostas discursivas e envios de questionário pendentes aparecem identificados. Ao voltar a conexão, o aplicativo tenta confirmar essas operações e recupera recibos de envios cuja resposta se perdeu. Se uma operação foi feita com dados que mudaram em outro aparelho, ela pode ficar em conflito e precisa ser revista antes de reenviar.
+
+Quando uma revogação de acesso, uma mudança de autorização ou uma limpeza de dados invalida o que estava guardado, o aplicativo retira as cópias locais antigas e avisa que as referências ou autorizações mudaram. Se uma alteração local ainda não confirmada tiver sido feita antes de uma limpeza, ela pode aparecer em **Rascunhos preservados neste aparelho**, na área de conexão, para você copiar ou excluir; ela não é reenviada automaticamente. Ao usar um código de acesso, a validação do código ocorre quando há conexão; se o código for revogado, o aparelho limpa os dados daquele acesso ao reconectar.
+
+Apagar os dados do navegador, desinstalar o aplicativo ou sair da conta antes de sincronizar pode eliminar registros ainda locais. O Um não consegue recuperar de outro dispositivo uma alteração que nunca foi enviada.
 
 ## Quando uma explicação estiver confusa
 
-Leve à preparação da disciplina o curso, o assunto e a tela em que a dificuldade apareceu. Dizer “não entendi como essa conclusão sai do exemplo” ou “este termo aparece antes de ser explicado” ajuda a localizar o problema. Peça que o assistente consulte o conteúdo salvo e examine o restante da sequência, especialmente quando a dificuldade se repete. A autoria ocorre na conversa conectada e exige autorização explícita; a retomada do estudo permanece no Um. Não há geração automática em segundo plano. Uma edição revisada deve manter o rigor e corrigir o desenvolvimento da explicação, sem apenas encurtá-la.
 
-Veja também [pedagogia](pedagogia-compreensao.md), [preparação e revisão](preparar-cursos.md), [manual](manual.md) e [relatório da consolidação](consolidacao-0.5.0.md).
+Leve a dificuldade à conversa de preparação do curso: informe o assunto, a tela e o que não ficou claro. A conversa pode consultar o conteúdo salvo e as orientações da edição, e uma revisão deve corrigir a explicação e as telas afetadas. O estudo continua disponível no Um; a autoria não acontece dentro da tela de estudo nem em segundo plano.
+
+Veja também [Preparar e revisar um curso](preparar-cursos.md), [Perfis e questionários](perfis-questionarios.md), [Manual do Um](manual.md) e [Privacidade e pedidos sobre dados](privacidade.md).

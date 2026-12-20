@@ -1,3 +1,4 @@
+import {proofRoot} from './output.ts';
 import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {createServer} from 'node:https';
@@ -9,7 +10,7 @@ import {courseFixture} from './course-fixture.ts';
 test.use({ignoreHTTPSErrors:true}); // Only the test-owned loopback image server.
 
 test('texto, tabela, código, fórmula e imagens reais mantêm leitura segura a 320px e fonte ampliada',async({page})=>{
- const dir='.local/proofs/v3/renderer';await mkdir(dir,{recursive:true});
+ const dir=`${proofRoot}/web/v3/renderer`;await mkdir(dir,{recursive:true});
  const openssl=process.env.UM_TEST_OPENSSL||(existsSync('C:/Program Files/Git/usr/bin/openssl.exe')?'C:/Program Files/Git/usr/bin/openssl.exe':'openssl');
  execFileSync(openssl,['req','-x509','-newkey','rsa:2048','-nodes','-days','1','-subj','/CN=localhost','-addext','subjectAltName=IP:127.0.0.1','-keyout',dir+'/key.pem','-out',dir+'/cert.pem'],{stdio:'ignore'});
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160"><rect width="480" height="160" fill="#ffffff"/><rect x="20" y="40" width="130" height="70" rx="8" fill="#e2e8f0" stroke="#172554"/><path d="M150 75 H320 L305 65 M320 75 L305 85" stroke="#172554" fill="none" stroke-width="3"/><rect x="325" y="40" width="130" height="70" rx="8" fill="#e2e8f0" stroke="#172554"/><g fill="#172554" font-family="sans-serif" font-size="22" text-anchor="middle"><text x="85" y="82">Entrada</text><text x="390" y="82">Saída</text></g></svg>';

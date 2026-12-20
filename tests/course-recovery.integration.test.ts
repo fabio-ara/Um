@@ -1,0 +1,62 @@
+import {test,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID as uuid} from 'node:crypto';
+import {localContext} from './local-context.ts';
+import {execute} from '../src/service.ts';
+import {courseFixture} from './course-fixture.ts';
+
+const ctx=await localContext();after(ctx.close);
+
+test('correção após revogação reutiliza a mesma preparação, curso e edição e preserva progresso seguro',async()=>{
+ const owner=await ctx.account();
+ const app=(task:any,args:any={})=>execute(task,args,owner,'app') as Promise<any>;
+ const mcp=(task:any,args:any={})=>execute(task,args,owner,'mcp') as Promise<any>;
+ const profileId=(await app('profile_create',{operationId:uuid(),self:true,fields:{name:'Recuperação sintética'}})).result.profileId;
+ async function entry(text:string){
+  const id=uuid(),changes=[{id,kind:'relato',expectedRevision:0,body:{titulo:'Nota recuperável',texto:text}}];
+  const preview=await app('repertoire_preview',{profileId,changes,dataEpochs:await app('data_epoch_get',{})});
+  await app('repertoire_apply',{profileId,operationId:uuid(),changes:preview.changes,seal:preview.seal,dataEpochs:await app('data_epoch_get',{})});
+  return id;
+ }
+ const keptEntry=await entry('Referência mantida no plano.'),revokedEntry=await entry('Referência a retirar do curso.');
+ const objective={purpose:'contest',contest:'Concurso sintético',role:'Analista de Sistemas',discipline:'Banco de Dados',notice:'Edital sintético',noticeVersion:'1',sourceUrls:[]};
+ const preparationId=(await app('preparation_create',{operationId:uuid(),profileId,title:'Recuperação sintética',objective,nextStep:'Preparar.'})).result.preparationId;
+ const items=[{itemId:keptEntry,revision:1},{itemId:revokedEntry,revision:1}];
+ let p=(await app('preparation_get',{preparationId})).preparation;
+ let selection={preparationId,expectedRevision:p.revision,authorAllowed:true,items};
+ let preview=await app('preparation_preview',selection);
+ await app('preparation_authorize',{...selection,operationId:uuid(),previewHash:preview.previewHash,recipient:'chatgpt',understandsDisclosure:true});
+ const f=await courseFixture(owner,true,{profileId,preparationId,contextIds:[revokedEntry]});
+ await f.publish();
+ const initial=await app('course_get',{courseId:f.courseId}),editionId=initial.package.editionId;
+ assert.deepEqual(initial.package.contextManifest,[{id:revokedEntry,revision:1}]);
+ await app('course_study_event',{operationId:uuid(),courseId:f.courseId,publicationRevision:1,event:{kind:'visited',screenId:f.screenId}});
+ p=(await app('preparation_get',{preparationId})).preparation;
+ selection={preparationId,expectedRevision:p.revision,authorAllowed:true,items:[{itemId:keptEntry,revision:1}]};
+ preview=await app('preparation_preview',selection);
+ await app('preparation_authorize',{...selection,operationId:uuid(),previewHash:preview.previewHash,recipient:'chatgpt',understandsDisclosure:true});
+ await assert.rejects(app('course_get',{courseId:f.courseId,publicationRevision:1}),(e:any)=>e.code==='CONTEXT_REVOKED');
+ const progressAfterRevoke=await app('course_study_get',{courseId:f.courseId});
+ assert.equal(Object.keys(progressAfterRevoke.data.visited??{}).length,1,'O progresso seguro permanece após a revogação.');
+ await mcp('course_update',{operationId:uuid(),courseId:f.courseId,expectedRevision:initial.course.revision,title:'Banco de Dados — corrigido',metadata:initial.course.metadata});
+ const draft=await mcp('course_draft_create',{operationId:uuid(),courseId:f.courseId,editionId,expectedPublishedRevision:1,useCurrentPrompts:true,changeKind:'conceptual',changeReason:'Correção na mesma edição após retirada de uma referência do exemplo.',editionTitle:'Edição corrigida',nextStep:'Corrigir a unidade.'});
+ assert.equal(draft.result.editionId,editionId);
+ const draftId=draft.result.draftId as string;
+ const screens=f.screens.map((screen:any,index:number)=>index===0?{...screen,blocks:[...screen.blocks,{type:'text',text:'Correção sintética sem o exemplo revogado.'}]}:screen);
+ await mcp('course_draft_save',{operationId:uuid(),draftId,expectedRevision:1,plan:f.plan,screens,nextStep:'Revisar a correção.'});
+ await mcp('course_production_complete',{operationId:uuid(),draftId,expectedRevision:2});
+ await mcp('course_review_read',{operationId:uuid(),draftId,expectedRevision:2});
+ await mcp('course_inspect',{operationId:uuid(),draftId,expectedRevision:2,report:await f.reportFor(2,draftId)});
+ const published=await mcp('course_publish',{operationId:uuid(),draftId,expectedRevision:2});
+ assert.equal(published.result.revision,2);
+ assert.equal(published.result.courseId,f.courseId);
+ assert.equal(published.result.editionId,editionId);
+ const recovered=await app('course_get',{courseId:f.courseId,publicationRevision:2});
+ assert.equal(recovered.package.courseId,f.courseId);
+ assert.equal(recovered.package.editionId,editionId);
+ assert.deepEqual(recovered.package.contextManifest,[]);
+ assert.match(JSON.stringify(recovered.package.screens),/Correção sintética sem o exemplo revogado/);
+ await assert.rejects(app('course_get',{courseId:f.courseId,publicationRevision:1}),(e:any)=>e.code==='CONTEXT_REVOKED');
+ const progressFinal=await app('course_study_get',{courseId:f.courseId});
+ assert.deepEqual(progressFinal.data,progressAfterRevoke.data);
+});

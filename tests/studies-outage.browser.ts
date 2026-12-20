@@ -7,14 +7,14 @@ import {openStudies,openContestEditions} from './navigation-helpers.ts';
 test.setTimeout(60000);
 async function home(page:Page){if(!await page.getByRole('button',{name:'Estudar',exact:true}).isVisible())await page.getByRole('button',{name:'Início',exact:true}).click();await openContestEditions(page);}
 
-test('biblioteca por código conserva cursos e repertório durante falha de rede com indicador online',async({page})=>{
+test('biblioteca por código conserva cursos e isola o repertório durante falha de rede com indicador online',async({page})=>{
  const ctx=await localContext({closePool:false}),owner=await ctx.account(),f=await courseFixture(owner,false);
  try{
   await f.publish();
-  const issued=await f.call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId],questionnaireIds:[],repertoireAccess:true});
+  const issued=await f.call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId],questionnaireIds:[]});
   await page.goto('/');await page.getByRole('button',{name:'Usar código',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(issued.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await openStudies(page);await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toBeVisible();
+  await openStudies(page);await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toHaveCount(0);
   await home(page);
   const open=()=>page.locator(`[data-action="open-course"][data-course="${f.courseId}"]`);
   await expect(open()).toBeVisible();
@@ -25,7 +25,7 @@ test('biblioteca por código conserva cursos e repertório durante falha de rede
   await expect(open()).toBeVisible();await expect(page.getByRole('alert')).toHaveCount(0);
   await open().click();await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
   await page.unroute('**/api/**');
-  await f.call('study_code_update',{operationId:uuid(),profileId:f.profileId,codeId:issued.result.codeId,expectedRevision:1,courseIds:[],questionnaireIds:[],repertoireAccess:false,revoked:true});
+  await f.call('study_code_update',{operationId:uuid(),profileId:f.profileId,codeId:issued.result.codeId,expectedRevision:1,courseIds:[],questionnaireIds:[],revoked:true});
   await page.reload();await expect(page.getByRole('button',{name:'Usar código',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>localStorage.getItem('um-study-session-v2'))).toBeNull();
  }finally{await ctx.close();}
@@ -38,7 +38,7 @@ test('edição não carregada e questionários sem cache não escondem cursos di
   await f.publish();await other.publish();
   await page.route('**/api/course_get',route=>route.request().postDataJSON().courseId===other.courseId?route.abort('failed'):route.continue());
   await page.route('**/api/questionnaire_list',route=>route.abort('failed'));
-  const issued=await f.call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId,other.courseId],questionnaireIds:[],repertoireAccess:true});
+  const issued=await f.call('study_code_create',{operationId:uuid(),profileId:f.profileId,courseIds:[f.courseId,other.courseId],questionnaireIds:[]});
   await page.goto('/');await page.getByRole('button',{name:'Usar código',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(issued.code);await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
   await openContestEditions(page);
@@ -68,7 +68,7 @@ test('edição não carregada e questionários sem cache não escondem cursos di
 test('conta abre curso salvo sem exigir cache prévio de projetos anteriores',async({page})=>{
  const ctx=await localContext({closePool:false}),account=await ctx.accountSession(),f=await courseFixture(account.identity);
  try{
-  await f.publish();await page.route('**/api/project_list',route=>route.abort('failed'));await page.goto('/');
+  await f.publish();await page.goto('/');
   await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();
   await openContestEditions(page);
 

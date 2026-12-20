@@ -174,6 +174,50 @@ test('a listagem aplica offset zero e limite cinquenta por padrão', () => {
   );
 });
 
+test('o plano e os registros não repetem a mesma entrada aprovada no contexto', () => {
+  const ref = {
+    itemId: CONTEXT_ITEM_ID,
+    revision: 1,
+  };
+
+  assert.equal(
+    memoryPlanSchemas.plan.safeParse({
+      ...validPlan,
+      context: [ref, ref],
+    }).success,
+    false,
+  );
+
+  assert.equal(
+    memoryPlanSchemas.target.safeParse({
+      ...baseTarget,
+      context: [ref, { ...ref, revision: 2 }],
+    }).success,
+    false,
+  );
+
+  assert.equal(
+    memoryPlanSchemas.association.safeParse({
+      id: TARGET_C,
+      expectedRevision: 0,
+      targetIds: [TARGET_A],
+      targetRevisions: { [TARGET_A]: 1 },
+      cue: 'Pista sintética',
+      meaning: 'Relação sintética',
+      distinguishingContext: 'Contexto sintético',
+      nature: 'convention',
+      reason: 'Teste de unicidade',
+      limitations: 'Sem generalização',
+      conflictResolution: '',
+      context: [ref, ref],
+      sourceIds: ['edital-principal'],
+      status: 'proposed',
+      screenIds: [],
+    }).success,
+    false,
+  );
+});
+
 test('a mesma cue e contexto com alvos diferentes produz conflito', () => {
   const conflicts = findCueConflicts([
     {

@@ -1,53 +1,13 @@
-# Documentação do Um
+# Documentação do Um 0.0.1
 
-Este índice reúne os guias do **Um 0.12.1**. Comece pelo [manual](manual.md), pelos [primeiros passos](primeiros-passos.md) e pela [continuidade pública](continuidade-0.12.1.md). O [relatório de usabilidade](usabilidade-0.12.1.md) descreve esta rodada, o roteiro de conferência e as imagens sintéticas.
-
-**Meu repertório** reúne a coleção e Adicionar. O preenchimento usa perguntas progressivas, sem IA; respostas, ocasiões, pessoas, personagens e lugares podem ser corrigidos e reutilizados. Guardar dados não os autoriza para cursos. Estudar apresenta estudos e preparações; Consultar materiais abre o Acervo opcional.
-
-Os bancos e contratos anteriores continuam como referência de persistência e compatibilidade, não como instruções para navegar por formulários antigos. Automação e inspeção técnica não constituem validação humana.
-
-## Para começar
-
-| Quero entender | Leia |
+| Para fazer o quê | Guia |
 | --- | --- |
-| O que é o Um e como suas partes se relacionam | [Manual do Um](manual.md) |
-| Como iniciar meu primeiro estudo | [Primeiros passos](primeiros-passos.md) |
-| Como usar o leitor e retomar meu estudo | [Guia de estudo](estudar.md) |
-| Como preparar e revisar um curso pelo ChatGPT | [Guia de preparação](preparar-cursos.md) |
-| Como o material deve ensinar | [Pedagogia orientada à compreensão](pedagogia-compreensao.md) |
-| Quais pesquisas fundamentam as decisões e quais são seus limites | [Revisão de literatura](revisao-de-literatura.md), [bibliografia](referencias.md) e [rastreabilidade](rastreabilidade-pedagogica.md) |
-| Como minhas experiências e respostas entram na preparação | [Perfis e questionários](perfis-questionarios.md) |
-| Como registrar, pausar, corrigir e consultar minhas referências | [Manual](manual.md), [usabilidade 0.12.1](usabilidade-0.12.1.md) e [banco de perguntas](banco-repertorio-concreto.md) |
-| Como o repertório natural e o plano de memória devem funcionar | [Repertório natural](repertorio-natural.md), [contrato do plano](plano-memoria-contrato.md) e [rastreabilidade](rastreabilidade-pedagogica.md) |
-| Como compartilhar, transferir ou remover dados | [Dados e acesso](dados.md) e [privacidade](privacidade.md) |
-| Como uma explicação se transforma em percurso | [Exemplo comentado](exemplo-de-percurso.md) |
-| O que está disponível hoje | [Estado atual](estado-atual.md) |
+| Entrar, escrever e retomar um relato | [Primeiros passos](primeiros-passos.md) e [Manual](manual.md) |
+| Estudar e retomar um curso | [Estudar](estudar.md) |
+| Preencher dados e escolher o que compartilhar | [Perfis e questionários](perfis-questionarios.md) e [Privacidade](privacidade.md) |
+| Preparar uma disciplina | [Preparar cursos](preparar-cursos.md) e [Autoria pelo MCP](autoria-mcp.md) |
+| Planejar a explicação e as atividades | [Compreensão](pedagogia-compreensao.md) e [Referências](referencias.md) |
+| Desenvolver o produto | [Arquitetura](arquitetura.md), [Dados](dados.md) e [Backend](backend.md) |
+| Validar e promover uma revisão | [Validação e entrega](validacao-entrega.md) |
 
-## Manter a documentação junto do produto
-
-O [manual](manual.md#documentação-e-implementação-devem-caminhar-juntas) estabelece a regra: uma mudança de funcionamento ou pedagogia deve vir acompanhada da atualização dos guias afetados, na mesma entrega. Exemplos e instruções precisam corresponder ao que o estudante e quem prepara o curso encontram de fato.
-
-## Referências técnicas e histórico
-
-As referências abaixo são voltadas à manutenção ou ao registro das entregas. Elas não substituem os guias de uso e não devem ser lidas como promessa de funções futuras.
-
-- [Relatório 0.8.1](repertorio-concreto-0.8.0.md) e [matriz de 41 casos](repertorio-concreto-aceite.md): repertório concreto, autoria real, preservação e publicação.
-- [Relatório 0.7.1](repertorio-guiado-0.7.1.md) e [matriz de 42 casos](repertorio-guiado-aceite.md): histórico da atualização anterior e limites de homologação.
-- [Relatório 0.6.0](concursos-simplicidade-0.6.0.md) e [matriz de 78 casos](aceite-concursos-simplicidade.md): histórico da campanha anterior e do descarte temporário bloqueado, que não foi repetido.
-- [Contrato de cursos](cursos-mcp.md), [backend](backend.md), [arquitetura](arquitetura.md) e [validação](validacao-entrega.md).
-- [Contrato do repertório natural](repertorio-natural-contrato.md) e [plano de memória](plano-memoria-contrato.md): contratos publicados; [relatório 0.9.1](repertorio-natural-0.9.1.md) e [casos de verificação](repertorio-natural-aceite.md).
-- [Autoria do leitor anterior](autoria-mcp.md) e [demonstração antiga de Humanidades](demonstracao.md): caminhos preservados, distintos do curso integral atual.
-- [Evolução inicial de concursos](evolucao-concursos.md): registro histórico da preparação da versão 0.2.0.
-- [Relatório de aceite v3](aceite-v3/RELATORIO_FINAL_MODELO.md): evidências e avaliações da entrega então examinada.
-- [Relatório da consolidação 0.5](consolidacao-0.5.0.md): fechamento e evidências históricas daquela entrega.
-- [Histórico das orientações pedagógicas](historico/pedagogia-20261129.md) e [estado registrado até 0.3.0](historico/estado-ate-0.3.0.md).
-- [Matriz de 94 critérios](aceite-consolidacao.md), [evidências por camada](evidencias-consolidacao.md) e [inventário de artefatos](artefatos-consolidacao.json).
-- [Versão publicada e canais de distribuição](../STATUS.md).
-
-Os registros históricos conservam suas datas e seus limites. Uma prova antiga de funcionamento não demonstra, por si só, a qualidade de um curso novo.
-
-## Histórico — repertório guiado, 7/12/2026
-
-O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.1. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.1.md) distingue publicação, testes e a autoria concluída no ChatGPT e retomada em outra conversa.
-
-O [relatório 0.7.1](repertorio-guiado-0.7.1.md) e a [matriz focal](repertorio-guiado-aceite.md) registram os testes locais e hospedados, as identidades publicadas e o ciclo autoral concluído no ChatGPT.
+Os demais documentos datados, planos de transição e materiais de versões já publicadas são registros históricos. As instruções operacionais desta revisão estão nos guias acima.

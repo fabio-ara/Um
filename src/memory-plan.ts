@@ -4,12 +4,41 @@ import {transaction,operation,contentHash,type Transaction} from './db.ts';
 import {ensure} from './errors.ts';
 import {selectedMemoryContext} from './preparations.ts';
 import {memoryPlanSchemas as contract,findCueConflicts,validateTargetChange,type MemoryPlan} from './memory-plan-contract.ts';
+import type {Kind} from './entries.ts';
 const page={preparationId:id,expectedRevision:z.number().int().positive(),offset:z.number().int().nonnegative().default(0),limit:z.number().int().min(1).max(100).default(50)};
 export const memoryPlanSchemas={memory_plan_save:contract.memoryPlanSave,memory_plan_get:contract.memoryPlanGet,memory_plan_matrix:z.strictObject(page),memory_plan_records:contract.memoryPlanRecords,memory_plan_record_get:contract.memoryPlanRecordGet,memory_plan_record_uses:z.strictObject({...page,recordId:id,kind:z.enum(['target','association']),recordRevision:z.number().int().positive().optional()}),memory_plan_batch_save:contract.memoryPlanBatchSave};
 export const memoryPlanReadTasks=new Set(['memory_plan_get','memory_plan_matrix','memory_plan_records','memory_plan_record_get','memory_plan_record_uses']);
-async function authorizeContext(db:Transaction,prep:string,manifest:any[]){
- const selected=await selectedMemoryContext(db,prep,manifest.map(m=>m.itemId));
- ensure(manifest.every(m=>selected.some(s=>s.id===m.itemId&&s.revision===m.revision)),'CONTEXT_REVOKED','Contexto não autorizado ou revisado.',409);
+const approvedKinds=new Set<Kind>(['relato','evento','ficha','marca','ligacao','nota']);
+type ContextRef={itemId:string;revision:number};
+export type ApprovedProjection={id:string;revision:number;kind?:Kind;[key:string]:any};
+function normaliseContext(manifest:readonly ContextRef[]=[]){
+ const result=new Map<string,number>();
+ for(const ref of manifest){const old=result.get(ref.itemId);ensure(old===undefined||old===ref.revision,'CONTEXT_REVOKED','Dependências usam revisões diferentes.',409);result.set(ref.itemId,ref.revision);}
+ return [...result].map(([itemId,revision])=>({itemId,revision})).sort((a,b)=>a.itemId.localeCompare(b.itemId));
+}
+/** Reads only entries currently approved for this preparation; drafts never enter an authored derivative. */
+export async function selectedApprovedEntries(db:Transaction,prep:string,ids?:string[]):Promise<ApprovedProjection[]>{
+ if(ids&&!ids.length)return [];
+ ensure(!ids||new Set(ids).size===ids.length,'DUPLICATE','Entrada repetida na seleção de contexto.');
+ const selected=await selectedMemoryContext(db,prep,ids) as ApprovedProjection[];
+ ensure(Array.isArray(selected)&&selected.every(item=>item&&typeof item.id==='string'&&Number.isInteger(item.revision)&&item.revision>0),'CONTEXT_REVOKED','Projeção de repertório inválida para esta preparação.',409);
+ ensure(!ids||ids.every(id=>selected.some(entry=>entry.id===id)),'CONTEXT_REVOKED','Contexto não aprovado ou retirado desta preparação.',409);
+ ensure(selected.every(entry=>entry.kind===undefined||approvedKinds.has(entry.kind)),'CONTEXT_REVOKED','Rascunho ou entrada não aprovada não integra a projeção desta preparação.',409);
+ return selected;
+}
+export async function approvedContextEntries(db:Transaction,prep:string,manifest:readonly ContextRef[]=[]):Promise<ApprovedProjection[]>{
+ const refs=normaliseContext(manifest);if(!refs.length)return [];
+ const entries=await selectedApprovedEntries(db,prep,refs.map(ref=>ref.itemId));
+ return refs.map(ref=>{
+  const entry=entries.find(candidate=>candidate.id===ref.itemId);
+  ensure(entry&&entry.revision===ref.revision,'CONTEXT_REVOKED','Contexto não autorizado ou revisado.',409);
+  return entry;
+ });
+}
+async function authorizeContext(db:Transaction,prep:string,manifest:readonly ContextRef[]=[]){await approvedContextEntries(db,prep,manifest);}
+async function contextAllowed(db:Transaction,prep:string,manifest:readonly ContextRef[]=[]){
+ try{await authorizeContext(db,prep,manifest);return true;}
+ catch(error){if((error as {code?:string})?.code==='CONTEXT_REVOKED')return false;throw error;}
 }
 async function head(db:Transaction,prep:string,lock=false){return (await db.query('select * from um.memory_plans where preparation_id=$1'+(lock?' for update':''),[prep])).rows[0];}
 const recordSql='select * from um.memory_plan_records where preparation_id=$1 and kind=$2 and id=$3';
@@ -23,7 +52,7 @@ async function history(db:Transaction,h:any){await db.query('insert into um.memo
 async function bump(db:Transaction,h:any,nextStep:string,body=h.body){await history(db,h);await db.query('update um.memory_plans set revision=revision+1,body=$2,updated_at=now() where preparation_id=$1',[h.preparation_id,{...body,nextStep}]);}
 export async function memoryPlanSummary(db:Transaction,preparationId:string){
  const h=await head(db,preparationId);if(!h||h.body.withdrawn)return null;
- const counts=(await db.query("select kind,body->>'status' as status,count(*)::int as count from um.memory_plan_records where preparation_id=$1 group by kind,body->>'status'",[preparationId])).rows;
+ const counts=(await db.query("select kind,body->>'status' as status,count(*)::int as count from um.memory_plan_records where preparation_id=$1 and not body ? 'withdrawn' group by kind,body->>'status'",[preparationId])).rows;
  return {revision:h.revision,strategy:h.body.strategy,scope:h.body.scope,nextStep:h.body.nextStep,counts,matrixCount:h.body.matrix.length,matrixTask:'memory_plan_matrix',recordsTask:'memory_plan_records',disclosure:'Contagens e registros limitados ao contexto atualmente autorizado; ausência de acesso não é lacuna pessoal.'};
 }
 export async function memoryPlanTask(identity:Identity,task:keyof typeof memoryPlanSchemas,input:unknown):Promise<unknown>{
@@ -34,6 +63,7 @@ export async function memoryPlanTask(identity:Identity,task:keyof typeof memoryP
   if(memoryPlanReadTasks.has(task)){
    const h=await head(db,p.id);ensure(h&&!h.body.withdrawn,'NOT_FOUND','Plano indisponível.',404);
    if(a.expectedRevision!==undefined)ensure(h.revision===a.expectedRevision,'CONFLICT','O plano mudou. Retome pela revisão atual.',409);
+    ensure(await contextAllowed(db,p.id,h.context??[]),'NOT_FOUND','Plano indisponível: uma entrada aprovada mudou ou foi retirada.',404);
    if(task==='memory_plan_get'){const {matrix,...body}=h.body;return {preparationId:p.id,revision:h.revision,plan:body,summary:await memoryPlanSummary(db,p.id),matrix:{total:matrix.length,nextOffset:0,task:'memory_plan_matrix'},complete:false};}
    if(task==='memory_plan_matrix'){const all=h.body.matrix;return {revision:h.revision,items:all.slice(a.offset,a.offset+a.limit),total:all.length,offset:a.offset,nextOffset:a.offset+a.limit<all.length?a.offset+a.limit:null};}
    if(task==='memory_plan_record_uses'){
@@ -44,10 +74,11 @@ export async function memoryPlanTask(identity:Identity,task:keyof typeof memoryP
    if(task==='memory_plan_record_get'){
     const sql=a.revision?'select * from um.memory_plan_record_history where preparation_id=$1 and kind=$2 and id=$3 and revision=$4':recordSql;
     const row=(await db.query(sql,a.revision?[p.id,a.kind,a.recordId,a.revision]:[p.id,a.kind,a.recordId])).rows[0]??(a.revision?(await db.query(recordSql+' and revision=$4',[p.id,a.kind,a.recordId,a.revision])).rows[0]:null);
-    ensure(row&&!row.body.withdrawn,'NOT_FOUND','Registro indisponível.',404);return {planRevision:h.revision,record:row,usesTask:'memory_plan_record_uses'};
+    ensure(row&&!row.body.withdrawn&&await contextAllowed(db,p.id,row.context??[]),'NOT_FOUND','Registro indisponível.',404);return {planRevision:h.revision,record:row,usesTask:'memory_plan_record_uses'};
    }
    const all=(await db.query('select count(*)::int n from um.memory_plan_records where preparation_id=$1 and kind=$2',[p.id,a.kind])).rows[0].n;
-   const result=(await db.query('select * from um.memory_plan_records where preparation_id=$1 and kind=$2 order by id limit $3 offset $4',[p.id,a.kind,a.limit,a.offset])).rows;
+   const raw=(await db.query('select * from um.memory_plan_records where preparation_id=$1 and kind=$2 order by id limit $3 offset $4',[p.id,a.kind,a.limit,a.offset])).rows;
+   const result=[];for(const row of raw){if(!row.body?.withdrawn&&await contextAllowed(db,p.id,row.context??[]))result.push(row);}
    return {revision:h.revision,items:result,total:all,offset:a.offset,nextOffset:a.offset+a.limit<all?a.offset+a.limit:null,authorization:'current_scope_only'};
   }
   return operation(db,identity,a.operationId,task,a,async()=>{
@@ -97,21 +128,25 @@ export async function memoryPlanTask(identity:Identity,task:keyof typeof memoryP
 export async function memoryPlanSnapshot(db:Transaction,preparationId:string){
  const h=await head(db,preparationId);if(!h||h.body.withdrawn)return undefined;
  const records=(await db.query("select id,kind,revision,body,context from um.memory_plan_records where preparation_id=$1 and not body ? 'withdrawn' and body->>'status'<>'superseded' order by kind,id",[preparationId])).rows;
- return {revision:h.revision,hash:contentHash(h.body),context:mergeContext(h.context,...records.map(r=>r.context)),records:records.map(r=>({id:r.id,kind:r.kind,revision:r.revision,hash:contentHash(r.body)}))};
+ const context=mergeContext(h.context,...records.map(r=>r.context));
+ await authorizeContext(db,preparationId,context);
+ return {revision:h.revision,hash:contentHash(h.body),context,records:records.map(r=>({id:r.id,kind:r.kind,revision:r.revision,hash:contentHash(r.body)}))};
 }
 export async function requireMemoryPlan(db:Transaction,c:any,screens:any[],complete=false){
  if(!c.preparation_id)return;
  const p=(await db.query('select memory_planning_required,purpose from um.preparations where id=$1',[c.preparation_id])).rows[0];if(!p?.memory_planning_required||p.purpose!=='contest')return;
  const h=await head(db,c.preparation_id);ensure(h&&!h.body.withdrawn,'PLAN_REQUIRED','Salve a matriz e o plano global antes das telas.',409);
- const targets=(await db.query("select id,revision,body from um.memory_plan_records where preparation_id=$1 and kind='target' and not body ? 'withdrawn' and body->>'status'<>'superseded'",[c.preparation_id])).rows;
+ const targets=(await db.query("select id,revision,body,context from um.memory_plan_records where preparation_id=$1 and kind='target' and not body ? 'withdrawn' and body->>'status'<>'superseded'",[c.preparation_id])).rows;
  // plan_revision records when a row was written, not the latest batch revision.
  // Readiness is determined by its current matrix membership and source hashes.
  ensure(h.body.sources.length>0&&h.body.sources.every((s:any)=>s.state==='verified')&&h.body.matrix.every((m:any)=>m.gaps.length===0&&m.sourceIds.length>0),'COVERAGE','Há fontes ou lacunas curriculares pendentes.',409);
  ensure(h.body.matrix.every((m:any)=>targets.some(t=>t.body.programItemId===m.id&&t.body.blockId===m.blockId))&&targets.every(t=>h.body.matrix.some((m:any)=>m.id===t.body.programItemId&&m.blockId===t.body.blockId)),'COVERAGE','Detalhe a matriz inteira e retire explicitamente os alvos fora do escopo antes das telas.',409);
  ensure(targets.every(t=>t.body.sourceIds.length>0&&contentHash(t.body.sourceSnapshot)===contentHash(sourceSnapshot(h.body,t.body.sourceIds))),'SOURCE_REVISION','Fontes do plano mudaram. Confira e revisione os alvos afetados.',409);
- const associations=(await db.query("select body from um.memory_plan_records where preparation_id=$1 and kind='association' and body->>'status'<>'superseded'",[c.preparation_id])).rows.map(r=>r.body);
- ensure(associations.every(a=>contentHash(a.sourceSnapshot)===contentHash(sourceSnapshot(h.body,a.sourceIds))),'SOURCE_REVISION','Fontes das associações mudaram. Confira os apoios afetados.',409);
- ensure(associations.every(a=>a.targetIds.every((id:string)=>targets.some(t=>t.id===id&&a.targetRevisions[id]===t.revision))),'TARGET_REVISION','Reveja os apoios afetados por nova versão factual.',409);
+ const associations=(await db.query("select body,context from um.memory_plan_records where preparation_id=$1 and kind='association' and body->>'status'<>'superseded'",[c.preparation_id])).rows;
+ await authorizeContext(db,c.preparation_id,[...(h.context??[]),...targets.flatMap((t:any)=>t.context??[]),...associations.flatMap((a:any)=>a.context??[])]);
+ const bodies=associations.map((a:any)=>a.body);
+ ensure(bodies.every((a:any)=>contentHash(a.sourceSnapshot)===contentHash(sourceSnapshot(h.body,a.sourceIds))),'SOURCE_REVISION','Fontes das associações mudaram. Confira os apoios afetados.',409);
+ ensure(bodies.every((a:any)=>a.targetIds.every((id:string)=>targets.some((t:any)=>t.id===id&&a.targetRevisions[id]===t.revision))),'TARGET_REVISION','Reveja os apoios afetados por nova versão factual.',409);
  for(const s of screens){ensure(s.knowledgeIds.every((id:string)=>targets.some(t=>t.id===id)),'TARGET_REQUIRED','Vincule os conhecimentos da tela aos alvos persistidos antes da redação.',409);}
  if(complete){
   ensure(h.body.sources.every((s:any)=>s.state==='verified')&&h.body.matrix.every((m:any)=>m.gaps.length===0),'COVERAGE','Há fontes ou lacunas curriculares pendentes.',409);
@@ -119,8 +154,9 @@ export async function requireMemoryPlan(db:Transaction,c:any,screens:any[],compl
   ensure(targets.every(t=>contentHash(t.body.sourceSnapshot)===contentHash(sourceSnapshot(h.body,t.body.sourceIds))),'SOURCE_REVISION','Fontes do plano mudaram. Confira e revisione os alvos afetados.',409);
   const activities=screens.flatMap(s=>[s.activity,s.reviewActivity,...(s.retrievalVariants??[])]).filter(Boolean);
   ensure(targets.every(t=>t.body.activityIds.every((id:string)=>activities.some(a=>a.id===id&&a.knowledgeId===t.id))),'ACTIVITY_LINK','Uma atividade indicada no alvo não está presente ou pertence a outro conhecimento.',409);
-  ensure(associations.every(a=>a.targetIds.every((id:string)=>targets.some(t=>t.id===id&&a.targetRevisions[id]===t.revision))),'TARGET_REVISION','Reveja os apoios afetados por nova versão factual.',409);
-  ensure(associations.every(a=>a.screenIds.every((id:string)=>screens.some(s=>s.id===id&&a.targetIds.some((t:string)=>s.knowledgeIds.includes(t))))),'ASSOCIATION_LINK','Um apoio indica tela ausente ou sem o alvo correspondente.',409);
+  ensure(bodies.every((a:any)=>a.targetIds.every((id:string)=>targets.some((t:any)=>t.id===id&&a.targetRevisions[id]===t.revision))),'TARGET_REVISION','Reveja os apoios afetados por nova versão factual.',409);
+  ensure(bodies.every((a:any)=>a.screenIds.every((id:string)=>screens.some(s=>s.id===id&&a.targetIds.some((t:string)=>s.knowledgeIds.includes(t))))),'ASSOCIATION_LINK','Um apoio indica tela ausente ou sem o alvo correspondente.',409);
+  ensure(bodies.every((a:any)=>a.status!=='presented'||a.screenIds.length>0),'ASSOCIATION_LINK','Uma pista marcada como apresentada precisa indicar a tela em que aparece.',409);
  }
  return {revision:h.revision,hash:contentHash(h.body)};
 }

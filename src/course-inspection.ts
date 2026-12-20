@@ -29,6 +29,11 @@ function unique<T>(items:T[],key:(x:T)=>string){const map=new Map(items.map(x=>[
 /** Structural evidence only: the author must judge the actual saved content. */
 export async function validateCourseInspection(db:Transaction,d:any,rows:{id:string;hash:string}[],plan:CoursePlan,fingerprint:string,value:unknown){
  const r=courseInspectionSchema.parse(value),screens=unique(r.screens,x=>x.screenId),requirements=unique(r.requirements,x=>x.requirementId),sources=unique(r.sources,x=>x.sourceId),findings=unique(r.findings,x=>x.findingId);
+ const manifest=d.inputs?.memory??[];
+ ensure(Array.isArray(manifest)&&manifest.every((ref:any)=>typeof ref.id==='string'&&Number.isInteger(ref.revision)&&ref.revision>0),'CONTEXT_REVOKED','O manifesto de contexto da edição está inválido. Atualize as entradas e reinspecione.',409);
+ ensure(new Set(manifest.map((ref:any)=>ref.id)).size===manifest.length,'CONTEXT_REVOKED','O manifesto de contexto contém a mesma entrada mais de uma vez.',409);
+ const planContext=d.inputs?.memoryPlan?.context??[];
+ ensure(Array.isArray(planContext)&&planContext.every((ref:any)=>manifest.some((entry:any)=>entry.id===ref.itemId&&entry.revision===ref.revision)),'CONTEXT_REVOKED','O parecer exige que todo contexto do plano conste na revisão aprovada da edição.',409);
  ensure(screens.size===rows.length&&rows.every(x=>screens.get(x.id)?.hash===x.hash),'REVIEW_COVERAGE','O parecer deve examinar cada tela na versão atual.',409);
  ensure(requirements.size===plan.requirements.length,'REVIEW_COVERAGE','O parecer deve examinar cada item do edital.',409);
  for(const requirement of plan.requirements){

@@ -1,7 +1,6 @@
 import type {QueuedOperation} from '../contracts.ts';
 import type {OfflineStore} from './offline.ts';
 import {escapeHtml as esc,iconButton,announce,confirmRemoval} from './dom.ts';
-import {memoryLabel,memoryValue} from './memory-display.ts';
 
 function readable(value:unknown):string{
  if(value==null)return '';
@@ -12,12 +11,9 @@ function readable(value:unknown):string{
 }
 function description(op:QueuedOperation){
  const a=op.arguments;
- if(op.task==='memory_save'){
-  const item={question_key:String(a.questionKey),value:a.value,revision:Number(a.expectedRevision)};
-  return {title:memoryLabel(item),text:memoryValue(item)};
- }
- const titles:Record<string,string>={questionnaire_draft:'Rascunho de questionário',questionnaire_submit:'Respostas ao questionário',form_draft:'Rascunho de formulário',form_submit:'Respostas ao formulário',discourse_save:'Resposta escrita',note_save:'Anotação',course_study_event:'Registro de estudo'};
- return {title:titles[op.task]??'Alteração local',text:readable(a.answers??a.body??a.text??a.value)||'Este registro de estudo foi conservado. O conteúdo anterior não será restaurado automaticamente.'};
+
+ const titles:Record<string,string>={questionnaire_draft:'Rascunho de questionário',questionnaire_submit:'Respostas ao questionário',repertoire_apply:'Alteração do repertório',discourse_save:'Resposta escrita',note_save:'Anotação',course_study_event:'Registro de estudo'};
+ return {title:titles[op.task]??'Alteração local',text:readable((Array.isArray(a.changes)?a.changes.map(c=>c.body?.texto??c.body):undefined)??a.answers??a.body??a.text??a.value)||'Este registro de estudo foi conservado. O conteúdo anterior não será restaurado automaticamente.'};
 }
 /** A rare recovery area, outside the first question/normal study path. No old
  * payload receives new permissions or an automatic replay from this view. */

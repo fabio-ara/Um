@@ -19,7 +19,7 @@ const json=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,
 async function boundedBody(request:Request,limit:number){const reader=request.body?.getReader(),chunks:Uint8Array[]=[];let size=0;if(reader)for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>limit){await reader.cancel();throw new AppError('TOO_LARGE','Solicitação muito grande.',413);}chunks.push(value);}return Buffer.concat(chunks);}
 
 /** One request implementation for Node and Supabase's Web Standard runtime. */
-export async function httpHandler(request:Request,context:{clientAddress?:string}={}):Promise<Response>{
+export async function httpHandler(request:Request,context:{clientAddress?:string;revision?:string}={}):Promise<Response>{
  const headers=new Headers({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Vary':'Origin'});
  const finish=(response:Response)=>{const combined=new Headers(response.headers);for(const [k,v]of headers)combined.set(k,v);return new Response(response.body,{status:response.status,statusText:response.statusText,headers:combined});};
  try{
@@ -27,9 +27,9 @@ export async function httpHandler(request:Request,context:{clientAddress?:string
   ensure(!config.local||url.host===base.host,'INVALID_HOST','Host inválido.',403);
   ensure(!prefix||url.pathname===prefix||url.pathname.startsWith(prefix+'/'),'NOT_FOUND','Rota inexistente.',404);
   const path=url.pathname.slice(prefix.length)||'/',origin=request.headers.get('origin');ensure(!origin||allowed.has(origin),'INVALID_ORIGIN','Origem não autorizada.',403);
-  if(origin){headers.set('Access-Control-Allow-Origin',origin);headers.set('Access-Control-Allow-Methods',config.local&&path.startsWith('/auth/v1/')?'GET, POST, PUT, DELETE, OPTIONS':'GET, POST, DELETE, OPTIONS');headers.set('Access-Control-Allow-Headers','authorization, content-type, apikey, x-client-info, x-supabase-api-version, mcp-protocol-version, mcp-session-id');headers.set('Access-Control-Expose-Headers','WWW-Authenticate, mcp-session-id, mcp-protocol-version');}
+  if(origin){headers.set('Access-Control-Allow-Origin',origin);headers.set('Access-Control-Allow-Methods',config.local&&path.startsWith('/auth/v1/')?'GET, POST, PUT, DELETE, OPTIONS':'GET, POST, DELETE, OPTIONS');headers.set('Access-Control-Allow-Headers','authorization, content-type, apikey, x-um-version, x-client-info, x-supabase-api-version, mcp-protocol-version, mcp-session-id');headers.set('Access-Control-Expose-Headers','WWW-Authenticate, mcp-session-id, mcp-protocol-version');}
   if(request.method==='OPTIONS')return finish(new Response(null,{status:204}));
-  if(request.method==='GET'&&path==='/health'){await pool.query('select 1');return finish(json({status:'ok',name:'Um',version:config.version}));}
+  if(request.method==='GET'&&path==='/health'){await pool.query('select 1');return finish(json({status:'ok',name:'Um',version:config.version,revision:context.revision}));}
   if(request.method==='GET'&&path==='/api/config')return finish(json({name:'Um',version:config.version,local:config.local,appUrl:config.origin,supabaseUrl:config.local?config.apiOrigin:config.storageUrl,publishableKey:config.local?'local-publishable-placeholder':config.storageKey,mcpUrl:config.apiOrigin+'/mcp'}));
   if(request.method==='GET'&&['/.well-known/oauth-protected-resource','/.well-known/oauth-protected-resource/mcp'].includes(path))return finish(json({resource:config.apiOrigin+'/mcp',authorization_servers:[config.apiOrigin],scopes_supported:['um.read','um.write'],bearer_methods_supported:['header']}));
   const oauth=await oauthHandler(request);if(oauth)return finish(oauth);
@@ -40,6 +40,9 @@ export async function httpHandler(request:Request,context:{clientAddress?:string
    const safe=new Headers();for(const key of ['content-type','location','retry-after']){const value=response.headers.get(key);if(value)safe.set(key,value);}return finish(new Response(response.body,{status:response.status,headers:safe}));
   }
   ensure(path.startsWith('/api/')||path==='/mcp','NOT_FOUND','Rota inexistente.',404);
+  if(path.startsWith('/api/')){
+   ensure(request.headers.get('x-um-version')===config.version,'UPDATE_REQUIRED','Atualize o Um e reabra o aplicativo para continuar.',426);
+  }
   if(path==='/api/study_code_exchange'&&request.method==='POST'){
    await limitStudyExchange(context.clientAddress);
    let body:unknown;try{body=JSON.parse((await boundedBody(request,2048)).toString('utf8'));}catch{throw new AppError('VALIDATION','Informe um código de estudo válido.',400);}

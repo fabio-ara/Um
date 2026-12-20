@@ -41,8 +41,11 @@ test('epoch invalidado remove definição e submissão do questionário sem repo
   await call('questionnaire_save',{operationId:uuid(),profileId,questionnaireId,courseId:null,expectedRevision:0,questions:[{id:'context',type:'text',prompt:'Qual contexto deve ser revogado?',required:false}],purposeByQuestion:{context:'Comprovar remoção do cache após epoch.'},planningReference:'Revogação sintética proporcional.'});
   await call('questionnaire_publish',{operationId:uuid(),questionnaireId,expectedRevision:1});
   await page.goto('/');await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);await page.getByRole('button',{name:'Entrar',exact:true}).click();await expect(page.getByRole('button',{name:'Estudar',exact:true})).toBeVisible();await openStudies(page);await page.getByRole('button',{name:'Responder questionário'}).click();await expect(page.getByRole('textbox',{name:/contexto deve ser revogado/i})).toBeVisible();
-  const itemId=uuid();await call('memory_save',{operationId:uuid(),profileId,itemId,expectedRevision:0,expectedEpoch:Number((await call('memory_epoch_get',{profileId})).epoch),questionKey:'QFP-06',kind:'repertoire',state:'answered',value:'Referência sintética removida.'});
-  await call('memory_save',{operationId:uuid(),profileId,itemId,expectedRevision:1,expectedEpoch:Number((await call('memory_epoch_get',{profileId})).epoch),questionKey:'QFP-06',kind:'repertoire',state:'deleted',value:null});
+  const itemId=uuid(),base={profileId,dataEpochs:await call('data_epoch_get',{})};
+  await call('repertoire_apply',{...base,operationId:uuid(),changes:[{id:itemId,kind:'evento',expectedRevision:0,body:{titulo:'Estudo',texto:'Uma mudança.'}}]});
+  const changes=[{id:itemId,kind:'evento',expectedRevision:1,body:null}];
+  const {seal}=await call('repertoire_preview',{...base,changes});
+  await call('repertoire_apply',{...base,operationId:uuid(),changes,seal});
   expect(Number((await call('memory_epoch_get',{profileId})).epoch)).toBeGreaterThanOrEqual(1);
   await page.evaluate(()=>window.dispatchEvent(new Event('online')));
   await expect.poll(()=>page.evaluate(async()=>new Promise<boolean>((resolve,reject)=>{const request=indexedDB.open('um-offline-v1');request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,read=db.transaction('records').objectStore('records').getAll();read.onerror=()=>{db.close();reject(read.error);};read.onsuccess=()=>{const retained=read.result.some((row:any)=>String(row.id).includes('course-cache:questionnaire_get:')&&row.value?.definition);db.close();resolve(retained);};};}),{timeout:12000})).toBe(false);
@@ -62,8 +65,11 @@ test('questionnaire_get em voo não repovoa o cache quando o epoch muda',async({
   await page.route('**/api/questionnaire_get',async route=>{const response=await route.fetch();if(!held){held=true;await gate;}await route.fulfill({response});});
   const submitting=page.getByRole('button',{name:'Enviar respostas',exact:true}).click();
   await expect.poll(()=>held,{timeout:10000}).toBe(true);
-  const itemId=uuid();await call('memory_save',{operationId:uuid(),profileId,itemId,expectedRevision:0,expectedEpoch:Number((await call('memory_epoch_get',{profileId})).epoch),questionKey:'QFP-06',kind:'repertoire',state:'answered',value:'Mudança sintética de epoch.'});
-  await call('memory_save',{operationId:uuid(),profileId,itemId,expectedRevision:1,expectedEpoch:Number((await call('memory_epoch_get',{profileId})).epoch),questionKey:'QFP-06',kind:'repertoire',state:'deleted',value:null});
+  const itemId=uuid(),base={profileId,dataEpochs:await call('data_epoch_get',{})};
+  await call('repertoire_apply',{...base,operationId:uuid(),changes:[{id:itemId,kind:'evento',expectedRevision:0,body:{titulo:'Estudo',texto:'Uma mudança.'}}]});
+  const changes=[{id:itemId,kind:'evento',expectedRevision:1,body:null}];
+  const {seal}=await call('repertoire_preview',{...base,changes});
+  await call('repertoire_apply',{...base,operationId:uuid(),changes,seal});
   release();await submitting;
   expect(Number((await call('memory_epoch_get',{profileId})).epoch)).toBeGreaterThanOrEqual(1);
   await expect.poll(()=>page.evaluate(async()=>new Promise<boolean>((resolve,reject)=>{const request=indexedDB.open('um-offline-v1');request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,read=db.transaction('records').objectStore('records').getAll();read.onerror=()=>{db.close();reject(read.error);};read.onsuccess=()=>{const retained=read.result.some((row:any)=>String(row.id).includes('course-cache:questionnaire_get:')&&row.value?.definition);db.close();resolve(retained);};};}),{timeout:12000})).toBe(false);
