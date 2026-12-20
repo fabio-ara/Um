@@ -1,4 +1,4 @@
-import {requireMemoryPlan,memoryPlanSnapshot} from './memory-plan.ts';
+import {requireMemoryPlan,memoryPlanSnapshot,selectedApprovedEntries} from './memory-plan.ts';
 import {incorporateRepertoire} from './course-prompt-responsibilities.ts';
 import {validateActivityAnswerKey} from './activity-answer.ts';
 import {z} from 'zod';
@@ -14,7 +14,6 @@ import {courseInspectionSchema,validateCourseInspection,inspectionFindings} from
 import {profilePreparationGuide,courseReviewGuide,courseProductionGuide} from './course-authoring-guide.ts';
 import {editionRow,validateEditorialRevision} from './course-editions.ts';
 import {validateCurriculum} from './curriculum.ts';
-import {selectedMemoryContext} from './preparations.ts';
 const title=z.string().trim().min(1).max(500),text=z.string().trim().min(1).max(12000);
 const page={offset:z.number().int().nonnegative().default(0),limit:z.number().int().min(1).max(50).default(20)};
 const promptPageInput={textOffset:z.number().int().nonnegative().default(0),textLimit:z.number().int().min(256).max(12000).default(6000),expectedHash:z.string().regex(/^[a-f0-9]{64}$/).optional()};
@@ -48,6 +47,9 @@ export async function coursePackage(db:Transaction,courseId:string,version?:numb
  const c=await courseRow(db,courseId);const row=(await db.query('select p.package,p.withdrawn,p.edition_id,e.ordinal,e.title as edition_title,e.scope from um.course_publications p join um.course_editions e on e.id=p.edition_id where p.course_id=$1 and p.revision=$2',[c.id,version??c.active_revision])).rows[0];ensure(row,'NOT_FOUND','Curso ainda não publicado.',404);ensure(!row.withdrawn,'CONTEXT_REVOKED','Esta edição foi retirada porque uma referência pessoal deixou de estar autorizada.',403);
  const allowed=(await db.query('select * from um.course_source_permissions($1)',[c.id])).rows;
  const pkg=row.package;ensure(Object.keys(pkg.sourceRevisions).every(id=>allowed.some(s=>s.id===id)),'RIGHTS','Uma fonte deste curso deixou de estar autorizada.',403);
+ const manifest=pkg.contextManifest??[];
+ ensure(Array.isArray(manifest)&&manifest.every((ref:any)=>typeof ref.id==='string'&&Number.isInteger(ref.revision)&&ref.revision>0)&&new Set(manifest.map((ref:any)=>ref.id)).size===manifest.length,'CONTEXT_REVOKED','O manifesto de referências desta publicação está inválido.',403);
+ ensure(!manifest.length||c.preparation_id,'CONTEXT_REVOKED','Esta publicação não conserva a preparação que autorizou suas referências.',403);
  return {...pkg,editionId:row.edition_id,editionOrdinal:row.ordinal,editionTitle:row.edition_title,editionScope:row.scope,offlineAllowed:pkg.offlineAllowed&&allowed.every(s=>s.offline_allowed)} as CoursePackage&{sourceDocuments:any[]};
 }
 async function validateRecipientSources(db:Transaction,c:any){
@@ -82,7 +84,13 @@ async function inputs(db:Transaction,c:any,contextIds?:string[]):Promise<CourseI
  const p=(await db.query('select revision from um.profiles where id=$1',[c.profile_id])).rows[0];
  const sources=(await db.query('select s.id,s.revision,s.memory_context from um.sources s join um.course_sources cs on cs.source_id=s.id where cs.course_id=$1 and s.id=any($2::uuid[]) order by s.id',[c.id,c.metadata.sourceIds])).rows;
  ensure(sources.length===c.metadata.sourceIds.length,'SOURCE_REQUIRED','Fontes indisponíveis.',409);
- if(c.preparation_id){const memoryPlan=await memoryPlanSnapshot(db,c.preparation_id);const studyEvidence=(await db.query('select study_evidence_allowed from um.preparations where id=$1',[c.preparation_id])).rows[0].study_evidence_allowed;const ids=[...new Set([...(contextIds??[]),...(memoryPlan?.context.map(m=>m.itemId)??[]),...sources.flatMap(s=>(s.memory_context??[]).map((m:any)=>m.id as string))])];const memory=await selectedMemoryContext(db,c.preparation_id,ids);return {preparationId:c.preparation_id,...(memoryPlan?{memoryPlan}:{}),...(studyEvidence?{studyEvidence:true}:{}),courseRevision:c.revision,sourceRevisions:Object.fromEntries(sources.map(s=>[s.id,s.revision])),memory:memory.map(m=>({id:m.id,revision:m.revision}))};}
+ if(c.preparation_id){
+  const memoryPlan=await memoryPlanSnapshot(db,c.preparation_id),studyEvidence=(await db.query('select study_evidence_allowed from um.preparations where id=$1',[c.preparation_id])).rows[0].study_evidence_allowed;
+  const ids=[...new Set([...(contextIds??[]),...(memoryPlan?.context.map(m=>m.itemId)??[]),...sources.flatMap(s=>(s.memory_context??[]).map((m:any)=>m.id as string))])];
+  const memory=await selectedApprovedEntries(db,c.preparation_id,ids);
+  for(const ref of memoryPlan?.context??[])ensure(memory.some(entry=>entry.id===ref.itemId&&entry.revision===ref.revision),'CONTEXT_REVOKED','O plano depende de uma entrada não aprovada na revisão exata.',409);
+  return {preparationId:c.preparation_id,...(memoryPlan?{memoryPlan}:{}),...(studyEvidence?{studyEvidence:true}:{}),courseRevision:c.revision,sourceRevisions:Object.fromEntries(sources.map(s=>[s.id,s.revision])),memory:memory.map(({id,revision})=>({id,revision})).sort((a,b)=>a.id.localeCompare(b.id)||a.revision-b.revision)};
+ }
  return {profileRevision:p.revision,courseRevision:c.revision,sourceRevisions:Object.fromEntries(sources.map(s=>[s.id,s.revision])),submissions:(await db.query('select id,form_revision from um.questionnaire_answers where profile_id=$1 order by created_at,id',[c.profile_id])).rows};
 }
 async function trackMemory(db:Transaction,draftId:string,entries:{id:string;revision:number}[]=[]){
@@ -94,10 +102,10 @@ async function items(db:Transaction,draftId:string){return (await db.query('sele
 const learningContent=(s:CourseScreen)=>({blocks:s.blocks,knowledgeIds:s.knowledgeIds,activity:s.activity,discourse:s.discourse,reviewActivity:s.reviewActivity,retrievalVariants:s.retrievalVariants,learningRevision:s.learningRevision??1});
 export function learningHashes(screens:CourseScreen[],previous?:CoursePackage){
  return Object.fromEntries(screens.map(s=>{
-  const old=previous?.screens.find(x=>x.id===s.id),hash=contentHash(learningContent(s));
+  const old=previous?.screens?.find(x=>x.id===s.id),prior=old&&previous?.screenHashes?.[s.id],hash=contentHash(learningContent(s));
   // Keep valid historical credit for identical learning content, including 0.2
   // packages. Changing an explanation/question invalidates credit automatically.
-  return [s.id,old&&contentHash(learningContent(old))===hash?previous!.screenHashes[s.id]:contentHash({id:s.id,content:hash})];
+  return [s.id,old&&prior&&contentHash(learningContent(old))===hash?prior:contentHash({id:s.id,content:hash})];
  }));
 }
 export function validateCourse(plan:CoursePlan,screens:CourseScreen[]){
@@ -157,8 +165,11 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
   }
   if(task==='course_context_get'){
    ensure((await db.query('select um.course_student($1) as allowed',[a.courseId])).rows[0].allowed,'FORBIDDEN','Este contexto é consultado pelo estudante no Um.',403);
-   const pkg=await coursePackage(db,a.courseId,a.publicationRevision),publication=(await db.query('select prompts from um.course_publications where course_id=$1 and revision=$2',[a.courseId,a.publicationRevision])).rows[0];
-   const manifest=pkg.contextManifest??[],items=(await db.query('select id,revision,value,provenance from um.memory_items where id=any($1::uuid[])',[manifest.map(m=>m.id)])).rows.filter(m=>manifest.some(ref=>ref.id===m.id&&ref.revision===m.revision));
+   const c=await courseRow(db,a.courseId),pkg=await coursePackage(db,a.courseId,a.publicationRevision),publication=(await db.query('select prompts from um.course_publications where course_id=$1 and revision=$2',[a.courseId,a.publicationRevision])).rows[0];
+   const manifest=pkg.contextManifest??[];
+   ensure(!manifest.length||c.preparation_id,'CONTEXT_REVOKED','Esta publicação não conserva a preparação que autorizou suas referências.',403);
+   const projected=manifest.length?await selectedApprovedEntries(db,c.preparation_id,manifest.map(ref=>ref.id)):[];
+   const items=manifest.map(ref=>projected.find(item=>item.id===ref.id&&item.revision===ref.revision)).filter(Boolean);
    return {courseId:a.courseId,editionId:pkg.editionId,publicationRevision:pkg.revision,prompts:publication.prompts,context:items,contextItems:manifest.length,limitedContext:items.length<manifest.length,notice:'Textos e referências aplicados a esta publicação. Eles não são uma certificação de qualidade. Cópias já recebidas fora do Um não podem ser apagadas pelo aplicativo.'};
   }
   if(task==='course_get'){
@@ -246,6 +257,7 @@ export async function courseTask(identity:Identity,task:keyof typeof courseSchem
    }
    if(task==='course_inspect'){
     const read=(await db.query('select item_id,hash from um.course_reads where draft_id=$1 and reader_id=$2 and revision=$3',[d.id,identity.id,d.revision])).rows;ensure(rows.every(r=>read.some(x=>x.item_id===r.id&&x.hash===r.hash)),'READ_REQUIRED','Releia integralmente os itens atuais antes do parecer.',409);
+    ensure(contentHash(await inputs(db,c,d.inputs.memory?.map((m:any)=>m.id)))===contentHash(d.inputs),'STALE_INPUTS','As entradas aprovadas ou fontes mudaram. Atualize o currículo, releia e reinspecione.',409);
     await validateCourseInspection(db,d,rows,plan,fingerprint,a.report);
     const r=(await db.query('insert into um.course_inspections(draft_id,revision,content_hash,report) values($1,$2,$3,$4) returning id',[d.id,d.revision,fingerprint,JSON.stringify(a.report)])).rows[0];
     const blocked=a.report.findings.some((f:any)=>f.blocking);

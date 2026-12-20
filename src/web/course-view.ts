@@ -6,7 +6,7 @@ import {discourseSettings,discourseQuestion} from './discourse-view.ts';
 import {pendingRetrieval,retrievalVariants} from '../course-retrieval.ts';
 import './course-view.css';
 import './course-renderer.css';
-import {escapeHtml as esc,iconButton,announce,type StudyApi} from './dom.ts';
+import {escapeHtml as esc,iconButton,announce,confirmRemoval,type StudyApi} from './dom.ts';
 import {renderCourseBlocks,renderCourseMarkdown} from './course-renderer.ts';
 import {parsePageInput,reconcileTab,type ReaderTab as Tab} from './course-navigation.ts';
 import type {CoursePackage,CourseScreen,CourseActivity} from '../course-contracts.ts';
@@ -135,11 +135,14 @@ export async function mountCourseWorkspace(root:HTMLElement,options:{courseId:st
   if(action==='c-source'){await save();let offset=0,found:any;for(;;offset+=50){found=await api('course_source_get',{courseId,publicationRevision:t.revision,sourceId:target.dataset.source!,offset,limit:50});if(disposed)return;if(found.blocks.some((b:any)=>b.id===target.dataset.element)||offset+50>=found.total)break;}const source:Tab={id:crypto.randomUUID(),kind:'source',courseId,editionId:t.editionId,sourceId:target.dataset.source!,sourceOffset:offset,revision:t.revision,title:found.title,scroll:0};tabs.push(source);active=source.id;mode='reader';await persistTabs();await draw(true);return;}
   if(t.kind==='source'&&(action==='c-prev'||action==='c-next')){t.sourceOffset=Math.max(0,(t.sourceOffset??0)+(action==='c-next'?50:-50));t.scroll=0;await persistTabs();await draw(true);return;}
   if(!screen)return;
-  if(['c-discourse-save','c-discourse-submit','c-discourse-review'].includes(action!)){
+  if(['c-discourse-save','c-discourse-submit','c-discourse-review','c-discourse-withdraw'].includes(action!)){
    const pkg=packageFor(t),existing=discourseResponses.get(progressKey(pkg))?.find(r=>r.screen_id===screen.id&&r.activity_id===screen.discourse?.id);
-   if(action==='c-discourse-review'){await api('discourse_review',{operationId:crypto.randomUUID(),responseId:existing.id,expectedRevision:existing.revision,reason:content.querySelector<HTMLTextAreaElement>('#discourse-review-reason')!.value});}
+   if(action==='c-discourse-withdraw'){
+    if(!existing||!await confirmRemoval('Excluir o texto e as avaliações desta resposta?',target))return;
+    await api('discourse_withdraw',{operationId:crypto.randomUUID(),responseId:existing.id,expectedRevision:existing.revision});
+   }else if(action==='c-discourse-review'){await api('discourse_review',{operationId:crypto.randomUUID(),responseId:existing.id,expectedRevision:existing.revision,reason:content.querySelector<HTMLTextAreaElement>('#discourse-review-reason')!.value});}
    else{const key=pkg.editionId+':'+screen.id,body=content.querySelector<HTMLTextAreaElement>('#discourse-answer')!.value;let responseId=existing?.id??discourseIds.get(key);if(!responseId){responseId=crypto.randomUUID();discourseIds.set(key,responseId);}await api('discourse_save',{operationId:crypto.randomUUID(),responseId,courseId:t.courseId,publicationRevision:t.revision,screenId:screen.id,activityId:screen.discourse!.id,expectedRevision:existing?.revision??0,expectedEpoch:Number(await store.record('memory-epoch')??0),body,state:action==='c-discourse-submit'?'submitted':'draft'});}
-   discourseResponses.set(progressKey(pkg),(await api('discourse_responses',{courseId:t.courseId,editionId:pkg.editionId})).items);await save();await draw();announce('Resposta registrada. Você pode continuar estudando.');return;
+   discourseResponses.set(progressKey(pkg),(await api('discourse_responses',{courseId:t.courseId,editionId:pkg.editionId})).items);await save();await draw();announce(action==='c-discourse-withdraw'?'Resposta excluída.':'Resposta registrada. Você pode continuar estudando.');return;
   }
   if(action==='c-bookmark'){await save();await event('bookmark',t,screen,{selected:!progress.get(progressKey(selectedPackage()))?.bookmarks?.[screen.id]});await draw();return;}
   if(action==='c-retrieval-dismiss'){retrievalFeedback.delete(t.id);await draw(true);return;}

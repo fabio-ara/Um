@@ -18,14 +18,12 @@ export const sourceSchemas={
  source_locate:z.strictObject({sourceId:id,sourceRevision:revision,elementId:z.string().min(1).max(500)}),
  source_index_build:z.strictObject({operationId:id,sourceId:id,sourceRevision:revision}),
  source_import:z.strictObject({operationId:id,metadata,preparationId:id.optional().describe('Obrigatório para notas ou materiais que usem referências pessoais; vincula todas as referências autorizadas nesta preparação e sua revogação. Omitir somente para fonte curricular independente.'),format:z.enum(['text','markdown','html','pdf','docx','pptx','epub','url','structured']),text:z.string().max(4000000).optional(),file:hostFileSchema.optional(),url:z.url().max(2000).optional(),blocks:z.array(blockSchema).max(20000).optional(),webInclusionConfirmed:z.boolean().default(false)}),
- source_attach:z.strictObject({operationId:id,projectId:id,sourceId:id}),
- source_detach:z.strictObject({operationId:id,projectId:id,sourceId:id}),
  source_delete:z.strictObject({operationId:id,sourceId:id,expectedRevision:revision}),
  source_revise:z.strictObject({operationId:id,sourceId:id,expectedRevision:revision,blocks:z.array(z.strictObject({id:z.string().min(1).max(500),...blockSchema.shape})).min(1).max(20000).optional(),metadata:metadata.optional(),reason:z.string().min(1).max(2000)}).refine(a=>a.blocks!==undefined||a.metadata!==undefined,'Informe texto ou metadados revisados.'),
 };
 export const sourceReadTasks=new Set(['source_list','source_get','source_locate','source_history']);
-export async function fileRow(db:Transaction,identity:Identity,file:Awaited<ReturnType<typeof putFile>>,scope:{sourceId?:string;projectId?:string;profileId?:string},offlineAllowed:boolean,state:'prepared'|'published'='published'){
- await db.query('insert into um.files(path,owner_id,source_id,project_id,profile_id,sha256,bytes,media_type,offline_allowed,state) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)',[file.path,identity.id,scope.sourceId||null,scope.projectId||null,scope.profileId||null,file.sha256,file.bytes,file.mediaType,offlineAllowed,state]);
+export async function fileRow(db:Transaction,identity:Identity,file:Awaited<ReturnType<typeof putFile>>,scope:{sourceId?:string;profileId?:string},offlineAllowed:boolean,state:'prepared'|'published'='published'){
+ await db.query('insert into um.files(path,owner_id,source_id,profile_id,sha256,bytes,media_type,offline_allowed,state) values($1,$2,$3,$4,$5,$6,$7,$8,$9)',[file.path,identity.id,scope.sourceId||null,scope.profileId||null,file.sha256,file.bytes,file.mediaType,offlineAllowed,state]);
 }
 async function sourceRow(identity:Identity,sourceId:string,sourceRevision?:number){
  return transaction(identity,async db=>{
@@ -77,21 +75,11 @@ export async function sourceTask(identity:Identity,task:keyof typeof sourceSchem
   return sourcePage(identity,args.sourceId,row.revision,offset,1);
  }
  if(task==='source_index_build'){
-  const row=await sourceRow(identity,args.sourceId,args.sourceRevision);await transaction(identity,async db=>ensure((await db.query('select um.source_mutation_access($1) as allowed',[args.sourceId])).rows[0].allowed,'FORBIDDEN','A administração desta fonte não está autorizada.',403));
+  await sourceRow(identity,args.sourceId,args.sourceRevision);await transaction(identity,async db=>ensure((await db.query('select um.source_mutation_access($1) as allowed',[args.sourceId])).rows[0].allowed,'FORBIDDEN','A administração desta fonte não está autorizada.',403));
   const prior=await transaction(identity,db=>priorOperation(db,identity,args.operationId,task,args));if(prior)return prior;
   const source=await sourceView(identity,args.sourceId,args.sourceRevision);
   return transaction(identity,db=>operation(db,identity,args.operationId,task,args,async()=>{await indexSource(db,identity,source.id,source.revision,source.blocks,source.metadata.rights.offlineAllowed);return {sourceId:source.id,revision:source.revision,indexed:true};}));
  }
- if(task==='source_attach')return transaction(identity,db=>operation(db,identity,args.operationId,task,args,async()=>{
-  ensure((await db.query('select um.lock_source($1) as revision',[args.sourceId])).rows[0].revision,'NOT_FOUND','Fonte indisponível.',404);
-  ensure((await db.query('select id from um.projects where id=$1 and owner_id=$2 for update',[args.projectId,identity.id])).rowCount,'FORBIDDEN','Só o autor altera as fontes do projeto.',403);
-  await db.query('insert into um.project_sources(project_id,source_id) values($1,$2) on conflict do nothing',[args.projectId,args.sourceId]);return {projectId:args.projectId,sourceId:args.sourceId};
- }));
- if(task==='source_detach')return transaction(identity,db=>operation(db,identity,args.operationId,task,args,async()=>{
-  ensure((await db.query('select id from um.projects where id=$1 and owner_id=$2 for update',[args.projectId,identity.id])).rowCount,'FORBIDDEN','Só o autor altera as fontes do projeto.',403);
-  ensure(!(await db.query('select um.source_link_published($1,$2) as used',[args.projectId,args.sourceId])).rows[0].used,'SOURCE_IN_USE','Fonte usada em publicação preservada. Prepare outro projeto para mudar esse alcance.',409);
-  await db.query('delete from um.project_sources where project_id=$1 and source_id=$2',[args.projectId,args.sourceId]);return {projectId:args.projectId,sourceId:args.sourceId,detached:true};
- }));
  if(task==='source_delete'){
   try{return await transaction(identity,db=>operation(db,identity,args.operationId,task,args,async()=>{
    const row=(await db.query('delete from um.sources where id=$1 and um.source_mutation_access(id) and revision=$2 returning id',[args.sourceId,args.expectedRevision])).rows[0];ensure(row,'CONFLICT','Fonte indisponível ou alterada. Releia antes de excluir.',409);return {sourceId:row.id,deleted:true};

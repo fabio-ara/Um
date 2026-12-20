@@ -1,63 +1,23 @@
-> **Referência de manutenção.** Para o funcionamento do produto e sua pedagogia, comece pelo [manual do Um](manual.md).
+# Instalação e corte
 
-# Backend e provas locais
+Use o [ambiente local](../README.md) em uma instância dedicada. O executável `scripts/migrate.ts` restringe a execução direta a `APP_MODE=local` e ao banco `um` em `127.0.0.1:57432`. O serviço da aplicação usa um papel de privilégios limitados. A conexão administrativa é exclusiva da instalação e das tarefas de manutenção.
 
-O adaptador `supabase/functions/um-api/index.ts` compartilha o contrato HTTP/MCP
-do servidor Node. Prepare com `npx tsx scripts/stage-edge.ts` e confira com Deno
-usando o `deno.json` gerado e o lock versionado. A publicação exige a candidata
-revisada e limpa, identificada por `UM_CANDIDATE_SHA`; preparar não publica.
+## Base vazia
 
-O gateway hospedado encaminha o caminho com o nome da função, sem `/functions/v1`.
-O adaptador restaura a URL pública antes do handler compartilhado, preservando
-corpo, autorização e query de OAuth. Somente o prefixo da função configurada é
-traduzido; rotas de outras funções não são aceitas. Veja o [contrato de roteamento
-do Supabase](https://supabase.com/docs/guides/functions/http-methods).
+A única base SQL está em `supabase/migrations`. Ela instala o esquema privado do Um, as políticas e as funções. Autenticação e Storage são serviços da plataforma. O executor registra o resumo da base e os dois modelos internos de orientação de curso. Não há criação de conta, perfil, curso, relato ou arquivo de demonstração. Execute o instalador completo, pois aplicar somente a definição do esquema deixa o diário e as orientações sem inicialização.
 
-Configuração hospedada: `SUPABASE_URL`, chave pública `SUPABASE_ANON_KEY` ou
-`SUPABASE_PUBLISHABLE_KEY`, conexão de banco do servidor e `UM_OAUTH_ENCRYPTION_KEY`
-(32 bytes aleatórios em base64url). `APP_ORIGIN` aponta para o Pages do Um;
-`API_ORIGIN` aponta para a função Um. Chaves administrativas são rejeitadas na
-configuração pública. Segredos ficam no ambiente de execução, fora do frontend.
+## Base existente
 
-No Supabase, `SUPABASE_DB_URL` já é fornecida ao runtime. A migração de papel
-hospedado permite que sua conexão `postgres` assuma `um_oauth_server` durante
-as transações do broker. Esse papel não tem login e não é concedido a `anon`
-ou `authenticated`; as operações do usuário continuam assumindo `authenticated`
-com as claims verificadas. Não alterar credenciais ou hooks dos outros produtos.
+Antes do corte, suspenda escritores e filas de manutenção, inventarie o diário, as sessões, os perfis e os objetos, e faça cópia consistente do banco e dos arquivos. Valide uma restauração isolada. Não altere um diário divergente para forçar a conversão.
 
-Antes de qualquer migração no projeto compartilhado, confira o inventário, faça
-backup de todos os schemas de domínio e Auth/Storage e copie os objetos pela API.
-Restaure em uma instância isolada e compare cada tabela por contagem e SHA256,
-incluindo metadados de versões que a CLI pode omitir. Validadores `CHECK` que
-consultam catálogos precisam ser restaurados após os dados; preserve definições,
-estado dos gatilhos e revalide as chaves estrangeiras. Ensaie todas as migrações
-Um e as políticas Storage, verificando a conservação das estruturas anteriores.
+A origem reconhecida é o diário de 118 migrações do histórico de desenvolvimento. Em uma transação, o executor confere o diário e bloqueia os registros necessários, cria as tabelas de destino, captura os consentimentos vigentes, converte o repertório e os questionários, confere o progresso por edição, instala as projeções e recompõe as regras de retenção. Os arquivos de corte em `scripts` só participam dessa transformação.
 
-Rollback de aplicação volta a uma revisão previamente compatível da função e do
-frontend. Não remova o schema Um, objetos ou dados criados após a publicação.
-Uma incompatibilidade de dados exige correção aditiva; não restaure um snapshot
-por cima de dados novos. Hooks de Auth e produtos irmãos não são parte do deploy.
+Um projeto sem destino unívoco, uma citação incompatível com a origem, uma autorização sem correspondência verificável ou um progresso divergente interrompem a transação. Investigue o inventário e ensaie a transformação específica em uma cópia. O executor compara os totais por titular e os metadados dos arquivos antes de confirmar.
 
-Para a prova local de Storage, inicialize primeiro o compose e as migrações Um.
-`scripts/local-storage-setup.ts` gera configuração privada para Storage API
-`public.ecr.aws/supabase/storage-api:v1.73.1`, na rede `um_default`, porta local
-4422 e volume exclusivo. Aplique `scripts/local-storage-bootstrap.sql` somente
-ao banco local `um`, seguido de `supabase/storage/um-private.sql` e
-`supabase/storage/um-private-hardening.sql`, nessa ordem. O bootstrap
-reproduz os papéis internos do Supabase; não é uma migração hospedada.
+Um trecho que já passou a ser exclusivamente privado após a retirada de uma autorização conserva a redação e a revisão em um rascunho de relato. Ele fica fora das opções de autoria. Uma concessão ativa para esse trecho bloqueia a transformação.
 
-Execute `tests/storage.integration.test.ts` com `UM_STORAGE_PROOF=1`. A prova usa
-Auth/PostgreSQL/Storage reais, um prefixo HTTP local e uma interrupção explícita
-para verificar retomada. Uma política permissiva adicional simula um produto
-vizinho e confirma que a política restritiva Um continua exigindo sua autorização.
-A prova também inspeciona o volume do contêiner `um-storage`.
-`tests/oauth.browser.ts` aceita `UM_PROOF_API_ORIGIN` e `UM_PROOF_APP_ORIGIN` para
-exercitar o mesmo fluxo no Node e no Deno. Carregue `.env` ao iniciar o executor
-das provas de navegador. Nenhuma dessas provas substitui o host ChatGPT, backend
-hospedado ou APK assinado.
+Com o Storage inicializado, a transação aplica `supabase/storage/um-private.sql` e compara o inventário do bucket do Um. Ela recusa inicialização parcial, bucket incompatível e colisão de políticas. Confira também os bytes pelo cliente autenticado. O ensaio com armazenamento em disco cobre um caminho diferente.
 
-## Repertório guiado — 7/12/2026
+## Recuperação
 
-O [contrato aditivo](repertorio-guiado-contrato.md) especifica as instâncias, os snapshots de pergunta, o histórico, a fila existente e a fronteira app/MCP. Não substitui os gates de revisão exata nem certifica publicação.
-
-O backend hospedado desta entrega é `um-api` v21, fonte `e92afca`, versão 0.7.0. As três migrações guiadas foram aplicadas no projeto existente, com RLS e preservação de dados conferidas. A atualização final `4c4ef67` corrige somente clientes. [Identidades, recuperação e limites](repertorio-guiado-0.7.0.md#2-identidade-e-preservação).
+Antes da confirmação, reverta toda a transação em caso de divergência. Após a confirmação, mantenha os escritores fechados até verificar login, titularidade, revogação, progresso, leitura de objetos e repetição de operações em duas sessões. Se a validação falhar, recupere a cópia coerente do banco e dos objetos, reaplique as exclusões legítimas posteriores à cópia e valide novamente. Preserve as operações locais pendentes para conciliação.

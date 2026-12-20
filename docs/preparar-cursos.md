@@ -1,108 +1,83 @@
-# Preparar e revisar um curso pelo ChatGPT
+# Preparar e revisar um curso
 
-Este guia descreve o **Um 0.12.0**. Consulte a versão distribuída, as provas e os limites em [Estado atual](estado-atual.md).
+Este guia descreve o **Um 0.0.1**. A preparação de um curso acontece em duas partes: você registra o objetivo e as autorizações no Um, e a escrita do material acontece em uma conversa com o ChatGPT conectado ao Um por uma autorização MCP. O aplicativo de estudo não gera aulas em tempo real nem mantém um agente produzindo em segundo plano.
 
-A preparação reúne informações sobre o estudante e a disciplina para produzir um curso integral. Ela acontece na conversa com o ChatGPT conectado ao Um. O aplicativo apresenta o material preparado e recebe os registros do estudo.
+## Começar uma preparação
 
-## Preparação persistente antes do curso
+Na aba **Estudar**, use **Estudar para concurso** ou **Relacionar assuntos**. A primeira opção serve para uma disciplina real de concurso; a segunda é uma integração pessoal facultativa, para relacionar referências que você já conhece, sem edital ou cargo inventados.
 
-A preparação é registrada no Um antes de existir um curso publicado. Ela tem perfil, título, finalidade, próximo passo, estado e revisão. Pode ficar em estados como perguntas, pronta, escrita, revisão, pausada ou publicada; o estado publicado só deve ser usado depois da revisão e integração previstas. O trabalho salvo pode ser retomado em outra conversa conectada à mesma conta. A retomada do estudo e das respostas é feita no Um; a autoria acontece na conversa conectada e exige autorização explícita do titular em **Uso das minhas referências**. É possível autorizar a autoria sem compartilhar repertório.
+Na tela de pedido, preencha os campos que já conhece. Em **Estudar para concurso**, há campos para **Concurso**, **Cargo**, **Disciplina** e, em **Acrescentar objetivo ou edital (opcional)**, o **Link do edital** e **O que deseja preparar?**. Em **Integração pessoal facultativa**, informe **O que deseja relacionar?**. Você pode deixar em branco o que ainda não sabe e salvar. A preparação fica guardada antes de existir um curso publicado.
 
-Comece pela aba **Estudar** e confira **Perfil em uso**. **Estudar para concurso** inicia uma preparação de concurso; **Relacionar assuntos** inicia a integração pessoal facultativa, com finalidade explícita e sem edital ou cargo fictícios. Preparações existentes aparecem pelo nome. O curso completo exige cargo, disciplina, edital e versão confirmados pelo autor, com fontes pertinentes; a solicitação inicial pode anteceder essa investigação.
+Uma preparação existente aparece na lista de **Estudar** e pode ser reaberta por **Abrir preparação e respostas**. Ela conserva o objetivo, as perguntas, as respostas, as autorizações, o curso associado, a etapa e a próxima ação. O título e os dados podem ser conferidos no próprio aplicativo; para produzir ou continuar o conteúdo, leve o identificador dessa preparação à conversa conectada.
 
-**Usar exemplos do meu repertório** é opcional. A lista mostra identificações; **Conferir conteúdo** abre uma fonte específica. Escolha respostas ou ocasião, adapte a versão textual e use **Ver texto que chegará ao autor** antes de confirmar. A prévia é o mesmo contexto entregue pelo MCP. Guardar uma resposta não autoriza seu envio. É possível seguir sem repertório e revogar depois; uma alteração relevante da fonte invalida os derivados controlados pelo Um. O MCP não ganha acesso às fichas privadas.
+## Autorizar a escrita e escolher exemplos
 
-Apresente exemplos que ensinem uma relação específica e explicitem onde a comparação termina. Retire a pista pessoal e teste a relação em outro contexto. Só use tentativas de estudo autorizadas para adaptar a atividade seguinte; familiaridade e avanço não comprovam domínio. [A prova local de listas](experiencia-0.12.0.md) compara uma edição com trecho musical autorizado e outra sem repertório, sem publicar cursos reais.
+Abra a preparação. Você pode usar **Usar entradas do meu repertório** ou **Continuar sem repertório**. Estudar não exige compartilhar dados pessoais, e o autor pode preparar o curso sem nenhum exemplo do seu repertório.
 
-## Definir a disciplina e o perfil
+Na tela **Usar entradas do meu repertório**, confira primeiro a identificação do autor ou autora que receberá o material. Marque **Permitir que este autor prepare o estudo** para autorizar a escrita do curso. Sem essa marcação, nenhuma entrada pessoal pode ser escolhida.
 
-Comece pelo concurso, cargo, edital e retificações. Confira qual é a disciplina real e quais conteúdos a compõem. Um tópico como Banco de Dados pode integrar uma disciplina mais ampla; seu nome isolado não autoriza tratá-lo como toda a cobertura exigida.
+Dentro de **Respostas de atividades e percurso de estudo** existem duas autorizações separadas, ambas opcionais:
 
-Selecione o perfil correto e recupere as informações já existentes e autorizadas para essa preparação. Considere contexto pessoal, conhecimentos declarados, respostas de diagnóstico e histórico como evidências diferentes. Não peça novamente o que já está respondido e não deduza domínio de profissão, formação ou percentual percorrido. Se uma resposta antiga contiver vários nomes, a divisão é apenas uma proposta até que o titular confirme explicitamente; o relato original é preservado e a autorização é por referência.
+- **Autorizar a avaliação posterior das minhas respostas discursivas avaliativas, incluindo as que eu enviar depois.** Isso permite que o autor avalie, depois, respostas discursivas que você enviar no curso. A reflexão pessoal não recebe gabarito e não é tratada como prova de domínio.
+- **Autorizar o uso de tentativas, apoios e percurso para preparar novas explicações e atividades.** Isso permite usar evidências do seu estudo, como tentativas e retomadas, em uma revisão ou nova edição do curso. Um acerto ou um percentual não demonstra domínio geral.
 
-Quando fizer falta uma informação que muda a preparação, formule uma pergunta pertinente. O repertório geral pode ser conhecido antes de existir um curso. O diagnóstico de conhecimentos pertence à disciplina correspondente. Veja [perfis e questionários](perfis-questionarios.md).
+Se quiser usar exemplos do repertório, pesquise em **Buscar entrada no repertório**. A lista mostra as entradas disponíveis do perfil, com o tipo e a revisão. Use **Conferir texto recortado** para ver o trecho mínimo que poderá ser compartilhado; depois marque as entradas desejadas. Você pode abrir **Meu repertório** para criar ou editar uma entrada antes de voltar à preparação.
 
-## Orientações permanentes e responsabilidades
+O que chega ao autor não é o corpo completo das entradas. O Um prepara uma projeção mínima, com no máximo 500 caracteres, a partir do tipo da entrada:
 
-O Um mantém dois textos de orientação permanente e amadurecidos: **pedagógico** e **editorial**. Eles orientam automaticamente a preparação, e o par aplicado fica registrado na edição. Na retomada, o assistente deve recuperar os textos daquela preparação e lê-los integralmente.
+- **Relato** e **Evento**: o texto do relato ou do evento, recortado;
+- **Ficha**: somente o nome principal, sem outros nomes, descrição, vínculos de parentesco nem identificadores de fichas relacionadas;
+- **Marcação**: o papel, a forma, o ponto de vista e a preferência declarada, sem identificadores do evento, da ficha ou da obra;
+- **Ligação**: a relação, o qualificador, o estado, o autor e a fonte declarados, sem os identificadores das pontas;
+- **Nota**: o texto da nota, recortado.
 
-Esses dois prompts distribuem responsabilidades de investigação, memória, produção pedagógica, revisão editorial e avaliação, sem exigir uma coleção de prompts por curso nem cinco painéis separados. Você pode pedir para consultar ou alterar as orientações ativas. Se houver um problema recorrente de condensação ou de conceitos sem preparação, a correção deve alcançar essas instruções e o modo de produzir o percurso, além das telas afetadas. Alterar o padrão não reescreve material antigo; para aplicar uma orientação nova a um curso existente, peça uma atualização que a adote deliberadamente, conservando a edição anterior durante o trabalho.
+**Rascunhos nunca são aprovados.** Também não são enviados identificadores de vizinhos, fontes, obras, familiares ou outros dados que não estejam nesse recorte.
 
-## Planejar por entendimentos
+Use **Ver prévia real** para conferir exatamente o que o autor receberá: os mesmos textos, na mesma revisão, que aparecerão no contexto da conversa. A prévia lista as entradas selecionadas e avisa quando alguma entrada não está disponível ou foi alterada e ficou fora da seleção. Se a seleção ou as permissões mudarem, revise a prévia e use **Salvar autorização** novamente para confirmar a nova proposta.
 
-O planejamento relaciona cada exigência da disciplina ao que o estudante deverá conseguir explicar, distinguir ou fazer. Em seguida, organiza os pré-requisitos: o que precisa ser compreendido antes de determinado termo, procedimento ou comparação.
+Quando você salva uma autorização idêntica e a seleção não mudou, o Um apenas confirma que ela já está salva, sem pedir que você faça tudo de novo. Para retirar o acesso, use **Retirar autorização** e confirme em **Salvar autorização**. Você pode manter ou retirar cada entrada a qualquer momento.
 
-Uma lista de títulos não demonstra cobertura. Um item só está adequadamente desenvolvido quando o percurso ensina os conhecimentos necessários, com exemplos, condições e atividades pertinentes. A ordem de ensino pode diferir da ordem do edital, desde que a cobertura permaneça íntegra e verificável.
+Cada autorização vale para a revisão exata da entrada e para aquela preparação, finalidade e autor. Se a entrada for editada, excluída ou tiver uma nova revisão, a autorização antiga deixa de valer. O mesmo acontece quando você retira o acesso: os conteúdos e derivados controlados pelo Um que dependeram dela, como rascunhos, publicações e questionários vinculados, são suspensos ou retirados e precisam de uma nova preparação ou autorização. Cópias que já saíram do Um, inclusive conversas anteriores, não podem ser apagadas pelo aplicativo.
 
-O curso é personalizado desde o início. Fontes e componentes úteis podem ser reutilizados, mas o percurso deve fazer sentido para aquele perfil inteiro, sem exigir uma base comum obrigatória seguida de explicações pessoais à parte. Integração pessoal é facultativa e não substitui a cobertura de um concurso quando essa é a finalidade.
+Para conectar um cliente ao Um, é preciso passar pela tela **Conectar ao Um**, que informa o nome do cliente, o destino e o nível de permissão pedido. Autorizar o cliente não é o mesmo que autorizar o repertório inteiro: em **Conta → Autorizações**, o acesso de um cliente ao repertório pessoal é uma permissão separada, com duração de 24 horas e opções para permitir leitura, escolher um único relato ou permitir edição quando o cliente tiver escrita. As alterações propostas por esse cliente aparecem para você conferir e só são gravadas com **Autorizar este conjunto**.
 
-## Produzir o material completo
+## O que o autor prepara
 
-Prepare índice, telas, explicações, exemplos, representações, questões, gabaritos, retornos e fontes. O conteúdo necessário ao estudo deve estar pronto antes da publicação. A etapa de estudo não deve depender de gerar uma explicação adicional em tempo real.
+Ao receber a preparação, o assistente consulta somente o contexto autorizado e o que já está salvo sobre aquele curso. Não deve pedir novamente uma informação que você já respondeu e autorizou. A partir daí, a preparação segue estas etapas:
 
-Desenvolva as relações necessárias à compreensão e preserve os termos exigidos na prova. Uma tela deve construir um entendimento, sem acumular assuntos apenas porque pertencem à mesma categoria. Uma atividade de aplicação precisa exigir raciocínio novo; uma atividade de recuperação não pode antecipar a informação procurada.
+1. **Definir o escopo.** Conferir concurso, cargo, edital, retificações, disciplina e fontes. Se o pedido for uma integração pessoal, respeitar a finalidade própria e não inventar edital ou cargo.
+2. **Planejar a cobertura.** Relacionar o que o estudante deverá compreender, distinguir, recordar ou aplicar. Organizar o encadeamento dos conceitos para que cada explicação encontre os pré-requisitos já desenvolvidos. A ordem do edital não precisa ser copiada mecanicamente, mas a cobertura exigida precisa permanecer inteira.
+3. **Preparar o material.** Escrever explicações, exemplos, comparações, definições, limites, atividades, retornos e fontes. Cada tela deve ensinar uma relação identificável, e não apenas reunir frases sobre o mesmo tema. Atividades de aplicação devem exigir usar a relação em uma situação nova; atividades de recuperação não podem mostrar a resposta antes da tentativa.
+4. **Usar os exemplos com cuidado.** Uma entrada aprovada pode ilustrar uma relação, um contraste ou uma analogia. O autor deve explicitar o que a comparação ensina e onde ela deixa de valer. Se o exemplo pessoal não ajudar, ele deve usar uma situação hipotética autossuficiente, apresentada como tal. A escolha de uma entrada não autoriza expor fatos íntimos, dados de terceiros, religião, diagnóstico ou características presumidas da pessoa.
+5. **Revisar e publicar.** O autor precisa reler o conteúdo integral da edição, conferir cobertura, encadeamento, fontes e direitos de uso, registrar e corrigir problemas e publicar a edição completa. Publicar uma edição não apaga automaticamente a anterior.
 
-As fontes devem ser identificadas com precisão e usadas de acordo com os direitos disponíveis. Se uma questão é autoral, não a apresente como questão oficial de uma banca. Se um exemplo é hipotético, deixe isso reconhecível. Não publique dados pessoais desnecessários nos exemplos.
+As fontes devem ser identificadas com precisão e usadas conforme os direitos disponíveis. Uma questão autoral não deve ser apresentada como questão oficial de banca; um exemplo hipotético deve ser reconhecido como hipotético. O autor não deve completar lacunas com fatos pessoais inventados nem apresentar uma inferência como se fosse uma declaração sua.
 
-Confira também se o estudante pode receber as fontes usadas. O autor conseguir abrir um material de uso privado não concede esse direito a outra pessoa. O Um verifica essa condição ao concluir a produção e novamente ao publicar. Corrija uma classificação somente com fundamento nos direitos reais; se o material não puder ser entregue, use outra fonte autorizada e refaça a revisão afetada.
+As orientações pedagógica e editorial aplicadas a uma edição ficam guardadas com ela. Quando o curso é atualizado, uma correção editorial preserva a decisão didática, enquanto uma nova edição pode mudar a explicação, a comparação ou os apoios para responder a novas evidências. A edição anterior continua disponível durante a preparação da nova.
 
-## Reler tudo o que foi salvo
+## Atividades discursivas e avaliação
 
-A releitura precisa alcançar o conteúdo integral da edição, incluindo a última tela, as atividades e seus retornos. Não basta confiar no texto que o assistente se recorda de ter produzido ou reler apenas o começo que recebeu uma correção.
+As atividades discursivas do curso começam desligadas. O estudante pode ativá-las no índice do curso. Uma reflexão é pessoal e não recebe gabarito; uma avaliação discursiva depende da autorização dada na preparação, inclusive para respostas enviadas depois, e é feita posteriormente pelo autor.
 
-Examine, pelo menos, estas relações:
+A avaliação deve se limitar à resposta e aos critérios daquela atividade, citar a evidência encontrada, dizer quando ela é insuficiente e declarar seus limites. O estudante pode continuar estudando sem esperar a avaliação e pode pedir revisão do parecer no próprio curso. O resultado é formativo e localizado; não é um diagnóstico geral da pessoa.
 
-| Pergunta de revisão | Problema que ajuda a encontrar |
-| --- | --- |
-| O estudante já tem condições de entender o próximo termo? | Pré-requisito omitido ou ordem inadequada. |
-| O texto explica como se chega à conclusão? | Salto de raciocínio escondido por uma frase curta. |
-| Qual critério permite reconhecer o conceito em outro caso? | Exemplo sem generalização suficiente. |
-| Este acréscimo resolve a mesma questão da tela? | Outro assunto anexado sem desenvolvimento. |
-| A atividade exige aplicar ou lembrar? | Localização da resposta no texto anterior. |
-| O retorno explica corretamente todas as distinções relevantes? | Gabarito certo acompanhado de explicação errada. |
-| A sequência desenvolve toda a disciplina? | Cobertura apenas declarada por títulos. |
+## Interromper, responder e retomar
 
-Registre achados concretos, com a passagem examinada e a razão da correção. Depois de alterar o conteúdo, recupere a versão modificada e confira as relações com as telas próximas. Se o conteúdo muda depois de um parecer, a revisão anterior não vale automaticamente para o novo texto.
+Se o estudante responder a um questionário, isso não inicia automaticamente a próxima etapa da produção. Volte à conversa conectada e peça ao assistente que retome a preparação. O questionário fica guardado no Um, e as respostas não são transformadas automaticamente em entradas do repertório nem entregues ao autor sem uma autorização própria.
 
-## Discursivas e avaliação
+Se quiser que uma informação da sua resposta seja usada como exemplo, registre-a em **Meu repertório** ou escolha uma entrada existente e autorize a projeção na preparação. Se o curso já estiver publicado, uma mudança de fonte, uma revisão de entrada ou uma autorização diferente pode retirar a edição afetada do acesso e exigir uma nova preparação.
 
-Atividades discursivas de curso são opcionais e começam desligadas por padrão. A reflexão pessoal não tem gabarito e não deve ser tratada como prova de domínio. A avaliação discursiva usa rubrica, resposta e evidência literal; pode ser feita em lote, com abstenção quando faltar evidência e com revisão solicitada pelo estudante sem bloquear o estudo. O resultado é formativo e localizado, não uma verdade definitiva sobre a pessoa.
+O trabalho pode ser interrompido a qualquer momento. Em outra conversa conectada à mesma conta, peça que o assistente recupere a preparação existente, o objetivo e somente o contexto autorizado. Uma autorização salva continua valendo enquanto a seleção, a revisão e as permissões não mudarem; não é necessário reenviar tudo a cada retomada. Se a preparação estiver sem autorização de escrita, o assistente não deve produzi-la nem retomá-la em segundo plano.
 
-## Publicar, atualizar e distinguir edições
+Exemplos de pedidos úteis:
 
-A publicação disponibiliza a edição completa, com fontes, cobertura e revisão. Não publique uma sequência incompleta como se o restante fosse produzido durante o estudo. Consulte as identidades verificadas de web e Android no [estado atual](estado-atual.md).
+- “Recupere esta preparação e use somente as entradas que eu autorizei.”
+- “Confira o edital e as retificações antes de planejar a disciplina.”
+- “Explique a relação com um exemplo autorizado e mostre onde a comparação deixa de valer.”
+- “Releia o curso salvo, corrija as passagens problematicamente e prepare a nova edição.”
 
-Uma atualização preserva o acesso à edição anterior enquanto é preparada. O histórico de estudo não deve ser apagado para introduzir a nova edição. Quando uma tela ou atividade muda ou deixa de existir, o aplicativo conserva o histórico e pode indicar que um vínculo antigo está indisponível.
+## Limites da preparação
 
-Uma correção editorial ajusta texto, representação ou legibilidade sem mudar deliberadamente a decisão didática. Uma nova edição tem cartão e progresso próprios, começando sem leitura herdada. Ela responde a evidências com mudança didática útil, como outra explicação, representação, comparação ou apoio, e não apenas paráfrase superficial. Retomadas por distância em telas estudadas são uma política de produto a avaliar; não equivalem a calendário, intervalo temporal ou fórmula ótima.
+O Um não promete que um curso personalizado basta para aprender, nem que usar uma lembrança pessoal torne a explicação mais eficaz. A autoria deve priorizar a clareza da relação ensinada e a possibilidade de o estudante resolver um caso novo sem a pista. O estudante pode estudar sem compartilhar repertório, recusar um exemplo, corrigir uma entrada ou retirar uma autorização; a preparação deve continuar possível com exemplos autossuficientes.
 
-## Interromper e retomar
-
-Se o trabalho for longo, salve o que foi produzido e registre a próxima etapa. Em outra conversa conectada à mesma conta, peça a recuperação da preparação existente. A retomada deve usar o conteúdo salvo, os achados e o par de orientações daquela edição.
-
-Depois de o estudante enviar um questionário, é preciso voltar à conversa e solicitar continuação. O Um não mantém um agente de fundo que complete a autoria automaticamente.
-
-Ao retomar, identifique a preparação e peça que o assistente consulte o objetivo e somente o contexto autorizado. O nome do curso, o edital e o objetivo não são repetidos na solicitação. A autoria exige autorização explícita e não é retomada automaticamente em segundo plano.
-
-Pedidos úteis:
-
-- “Recupere minha preparação e as referências que autorizei antes de perguntar algo novo.”
-- “Prepare toda a disciplina do edital, ordenando os conceitos pelos pré-requisitos.”
-- “O texto está curto, mas omite relações. Examine as orientações de produção e todas as telas afetadas.”
-- “Retome a preparação salva, confira o que falta e releia a edição inteira antes de publicar.”
-
-Para os critérios de escrita, consulte a [pedagogia do Um](pedagogia-compreensao.md). Para o repertório e os questionários, consulte [perfis e questionários](perfis-questionarios.md). Para os limites das alegações, veja a [revisão de literatura](revisao-de-literatura.md), as [referências](referencias.md) e o [relatório da consolidação](consolidacao-0.5.0.md).
-
-## Histórico: repertório guiado — 7/12/2026
-
-O [guia do repertório guiado](repertorio-guiado.md) descreve os cartões de temas, as perguntas opcionais, a distinção entre rascunho e confirmação, a retomada e os controles de uso da versão 0.7.0. A atualização preserva os registros anteriores, sem novo reset. Confirmar uma resposta offline a salva no aparelho; após o recibo do servidor, a mensagem informa a sincronização. O [relatório da entrega](repertorio-guiado-0.7.1.md) distingue publicação, testes e autoria concluída no ChatGPT, com retomada em nova conversa.
-
-## Usar o repertório concreto na autoria
-
-O [repertório concreto](repertorio-concreto.md) começa pela lista de referências e permite aprofundá-las separadamente. Seus dez temas não ativam áreas curriculares novas: são fontes possíveis de exemplos para o concurso. O estudante escolhe o que contar no Um; o autor recupera somente itens confirmados e autorizados para aquela preparação.
-
-Autorizar o nome não libera pessoas, lugares ou detalhes associados. Um aspecto marcado sem texto informa apenas a seleção: não demonstra que a pessoa explicou uma relação, nem autoriza o assistente a completá-la. Interesse, lembrança e preferência de uso continuam diferentes de domínio e de autorização.
-
-Antes de usar uma referência, confira o relato exato e a informação disponível. Mostre uma relação familiar pertinente, desenvolva o conceito técnico, explicite os limites da comparação e aplique-o em outro contexto. Ingredientes não são automaticamente um algoritmo; um personagem não é automaticamente uma chave de banco de dados. Se a correspondência não ajudar, escolha outra referência autorizada ou um exemplo novo autossuficiente, claramente apresentado como hipótese.
-
-Mudanças de referência retiram a autorização da revisão afetada. Um rascunho antigo precisa ter seus vínculos conferidos novamente antes de publicar. Os prompts pedagógico e editorial maduros continuam aplicados e registrados por edição; esta mudança de formulário não reescreve cursos existentes.
+Consulte também [Perfis, repertório e questionários](perfis-questionarios.md), [Estudar no Um](estudar.md), [Manual do Um](manual.md) e [Privacidade e pedidos sobre dados](privacidade.md).

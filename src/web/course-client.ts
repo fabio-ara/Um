@@ -1,4 +1,4 @@
-import {fichaReadTasks,fichaWriteTasks} from '../repertoire-ficha-types.ts';
+import type {Entry,Change} from '../entries.ts';
 import {applyActivityAnswer} from '../activity-answer.ts';
 import {openOffline,type OfflineStore} from './offline.ts';
 import type {CoursePackage} from '../course-contracts.ts';
@@ -7,10 +7,32 @@ import {AppError} from '../errors.ts';
 import type {DataEpochs} from './data-epochs.ts';
 import {applyRetrieval,retrievalVariants,studyActivity} from '../course-retrieval.ts';
 type SyncResult={refreshed:Set<string>;invalidated:boolean};
-const reads=new Set<string>([...fichaReadTasks,'preparation_candidates','repertoire_collection_list','story_list','story_get','story_reference_list','course_list','course_context_get','course_get','course_source_get','course_study_get','course_attempts','questionnaire_list','questionnaire_get','preparation_list','preparation_get','repertoire_bank','memory_list','memory_epoch_get','discourse_settings_get','discourse_responses','group_list','group_get','guided_bank','guided_reference_list','guided_reference_get','concrete_bank','concrete_reference_list','concrete_reference_get','natural_bank','natural_reference_list','natural_reference_get','natural_earlier_list','natural_earlier_get','explanation_preferences_get']);
-const writes=new Set<string>([...fichaWriteTasks,'story_save','story_reference_save','story_delete','course_study_event','questionnaire_draft','questionnaire_submit','memory_save','memory_reference_confirm','discourse_save','guided_answer_save','guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_entry_save','natural_entry_privacy','natural_entry_delete','natural_theme_answer_save','natural_legacy_save','natural_presentation_save','explanation_preferences_save']);
+const reads=new Set<string>(['repertoire_get','repertoire_history','repertoire_search','repertoire_list','preparation_candidates','course_list','course_context_get','course_get','course_source_get','course_study_get','course_attempts','questionnaire_list','questionnaire_get','preparation_list','preparation_get','memory_epoch_get','discourse_settings_get','discourse_responses','group_list','group_get']);
+const writes=new Set<string>(['course_study_event','questionnaire_draft','questionnaire_submit','discourse_save','repertoire_apply']);
+// Offline, show the same pending intentions the sync queue will submit. Never
+// project a conflict or resurrect a record kept only for reset recovery.
+async function pendingEntries(store:OfflineStore,task:string,args:Record<string,any>,cached:any){
+ if(task!=='repertoire_list'&&task!=='repertoire_get'||args.revision||args.relatedId||args.text)return cached;
+ const queued=(await store.operations()).filter(op=>op.task==='repertoire_apply'&&!op.retainedAfterReset&&['pending','uncertain'].includes(op.state));
+ if(!queued.length)return cached;
+ const rows=new Map<string,Entry>();
+ if(task==='repertoire_list')for(const row of cached?.items??[])rows.set(row.id,row);
+ else if(cached)rows.set(cached.id,cached);
+ for(const op of queued){
+  const changes=op.arguments.changes as Change[]|undefined;
+  for(const c of changes??[]){
+   if(args.kind&&args.kind!==c.kind||args.id&&args.id!==c.id||args.cursor&&args.cursor>=c.id||cached?.nextCursor&&c.id>cached.nextCursor)continue;
+   if((rows.get(c.id)?.revision??0)>c.expectedRevision)continue;
+   if(!c.body)rows.delete(c.id);
+   else rows.set(c.id,{id:c.id,kind:c.kind,revision:c.expectedRevision+1,body:c.body} as Entry);
+  }
+ }
+ if(task==='repertoire_get')return rows.get(args.id);
+ if(!cached&&!rows.size)return undefined;
+ return {items:[...rows.values()].sort((a,b)=>a.id.localeCompare(b.id)),nextCursor:cached?.nextCursor??null,pending:true};
+}
 export async function courseClient(accountId:string,profileId:string,send:StudyApi){
- const store=await openOffline(accountId,profileId);let closed=false;
+ const store=await openOffline(accountId,profileId);let closed=false,savedLibrary=false;
  const key=(task:string,args:Record<string,unknown>)=>'course-cache:'+task+':'+JSON.stringify(args);
  const questionnaireKey=(questionnaireId:string)=>key('questionnaire_get',{questionnaireId});
  async function refreshQuestionnaire(questionnaireId:string,observedEpoch:number):Promise<'refreshed'|'invalidated'|'unavailable'>{
@@ -31,12 +53,6 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
   }
  }
  let syncing:Promise<SyncResult>|null=null;
- async function withPendingMemory(task:string,result:any){
-  if(task!=='memory_list')return result;
-  const pending=(await store.operations()).filter(o=>['local','pending','uncertain'].includes(o.state)&&o.arguments.profileId===profileId);
-  const pendingSaves=pending.filter(o=>o.task==='memory_save').map(o=>o.arguments),pendingReferenceSplits=pending.filter(o=>o.task==='memory_reference_confirm').map(o=>o.arguments);
-  return {...result,pendingSaves,pendingReferenceSplits};
- }
  async function sync():Promise<SyncResult>{if(closed||!navigator.onLine)return {refreshed:new Set(),invalidated:false};if(syncing)return syncing;syncing=(async()=>{
    const epochs=await send('data_epoch_get',{}) as DataEpochs,priorEpochs=await store.record('data-epochs') as DataEpochs|null;
    const reset=priorEpochs!==null&&Number(epochs.profiles[profileId]??0)!==Number(priorEpochs.profiles[profileId]??0);
@@ -65,10 +81,16 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
   })().finally(()=>{syncing=null;});return syncing;}
  async function api(task:string,args:Record<string,any>):Promise<any>{
   if(closed)throw Error('Perfil fechado.');
+  if(task.startsWith('repertoire_')&&!reads.has(task)&&task!=='repertoire_preview'&&!args.operationId)args={...args,operationId:crypto.randomUUID()};
+  if(task==='repertoire_apply'&&navigator.onLine){
+    const receipt=await send(task,args);
+    await store.invalidateMemory(receipt.result.epoch);
+    return receipt;
+  }
   const cacheKey=key(task,args);
   if(reads.has(task)){
    try{if(!navigator.onLine)throw new AppError('OFFLINE','Sem conexão.',503);await sync();const observedMemory=Number(await store.record('memory-epoch'));const result=await send(task,args);if(closed)throw Error('Perfil fechado.');
-    if(task==='course_list'){const previous=await store.record(cacheKey) as any;if(previous?.items?.some((p:any)=>!result.items.some((c:any)=>c.id===p.id))){await store.discardCourseReads();}}
+    if(task==='course_list'){savedLibrary=false;const previous=await store.record(cacheKey) as any;if(previous?.items?.some((p:any)=>!result.items.some((c:any)=>c.id===p.id))){await store.discardCourseReads();}}
     const restricted=task==='course_get'&&result.package&&!result.package.offlineAllowed||task==='course_source_get'&&!result.rights?.offlineAllowed;
     if(restricted)await store.discardCourseReads();else{
      if(!await store.putRecordAtMemoryEpoch(cacheKey,result,observedMemory))throw new AppError('DATA_EPOCH_CHANGED','O contexto mudou durante a consulta. Reabra o estudo.',409);
@@ -78,8 +100,8 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
       if(pkg.editionId)await store.putRecordAtMemoryEpoch(key('course_get',{courseId:pkg.courseId,publicationRevision:pkg.revision,editionId:pkg.editionId}),result,observedMemory);
      }
     }
-    return withPendingMemory(task,result);
-   }catch(e){const status=(e as any).status;if([401,403,404].includes(status)){if(status===401)await store.clear();else await store.discardCourseReads();throw e;}if(status&&status<500)throw e;const cached=await store.record(cacheKey);if(cached)return withPendingMemory(task,cached);throw e;}
+    return result;
+   }catch(e){const status=(e as any).status;if([401,403,404].includes(status)){if(status===401)await store.clear();else await store.discardCourseReads();throw e;}if(status&&status<500)throw e;const cached=await pendingEntries(store,task,args,await store.record(cacheKey));if(cached){if(task==='course_list')savedLibrary=true;return cached;}throw e;}
   }
   if(!writes.has(task))return send(task,args);
   if(args.dataEpochs===undefined){
@@ -105,7 +127,7 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
   }else if(task==='discourse_save'){
    const cached=await store.record(key('course_get',{courseId:args.courseId,publicationRevision:args.publicationRevision})) as any;
    if(cached?.package){const responseKey=key('discourse_responses',{courseId:args.courseId,editionId:cached.package.editionId}),previous=await store.record(responseKey) as any;records[responseKey]={items:[...(previous?.items??[]).filter((r:any)=>r.id!==args.responseId),{id:args.responseId,screen_id:args.screenId,activity_id:args.activityId,revision:args.expectedRevision+1,body:args.body,state:args.state,status:'pending',pending:true,evaluations:[]}]};}
-  }else if(!fichaWriteTasks.includes(task as any)&&!['story_save','story_reference_save','story_delete','memory_save','memory_reference_confirm','guided_answer_save','guided_reference_delete','guided_reference_privacy','concrete_inventory_save','concrete_details_save','natural_inventory_save','natural_details_save','natural_entry_save','natural_entry_privacy','natural_entry_delete','natural_theme_answer_save','natural_legacy_save','natural_presentation_save','explanation_preferences_save'].includes(task)){
+  }else if(task==='questionnaire_submit'||task==='questionnaire_draft'){
    const formKey=key('questionnaire_get',{questionnaireId:args.questionnaireId}),cached=await store.record(formKey) as any;
    if(cached)records[formKey]={...cached,...(task==='questionnaire_draft'?{draft:{revision:args.expectedRevision+1,answers:args.answers}}:{pendingSubmission:args})};
   }
@@ -114,5 +136,5 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
   const queued=(await store.operations()).find(o=>o.id===op.id);if(queued&&['conflict','error'].includes(queued.state))throw new AppError('CONFLICT',queued.error||'Confira a alteração pendente.',409);
   return {operationId:op.id,status:'pending',result:{draftRevision:args.expectedRevision+1},feedback};
  }
- return {api,store,sync,close(){closed=true;store.close();}};
+ return {api,store,sync,get savedLibrary(){return savedLibrary;},close(){closed=true;store.close();}};
 }

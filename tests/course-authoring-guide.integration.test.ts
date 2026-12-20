@@ -6,7 +6,7 @@ import {courseFixture} from './course-fixture.ts';
 import {authoringGuideVersion} from '../src/course-authoring-guide.ts';
 import {coursePromptTemplateRevision} from '../src/course-prompts.ts';
 import {promptHash,defaultCoursePrompts} from '../src/course-prompts.ts';
-import {consolidationPromptMarker} from '../src/course-prompt-responsibilities.ts';
+import {consolidationPromptMarker,approvedEntriesPromptMarker} from '../src/course-prompt-responsibilities.ts';
 const ctx=await localContext();after(ctx.close);
 test('responsabilidades novas alcançam override e snapshot exato sem reescrever a publicação anterior',async()=>{
  const f=await courseFixture(await ctx.account());await f.publish();
@@ -23,6 +23,7 @@ test('perfil oferece referências opcionais sem criar respostas ou recusa; a omi
  const context=await f.call('profile_context',{profileId:f.profileId});
  assert.equal(context.preparationGuide.version,authoringGuideVersion);
  assert.equal(context.preparationGuide.personalReferences.optional,true);
+ assert.match(context.preparationGuide.concreteRepertoire.kinds,/rascunho nunca é aprovado/);
  assert.equal(context.submissions.length,0);
  const questionnaireId=uuid();
  await f.call('questionnaire_save',{operationId:uuid(),questionnaireId,profileId:f.profileId,courseId:null,expectedRevision:0,questions:[{id:'references',type:'text',prompt:context.preparationGuide.personalReferences.question,required:false}],purposeByQuestion:{references:'Obter contexto autorizado para exemplos; pular é permitido.'},planningReference:'Convite opcional sintético; nenhuma resposta inferida.',maxQuestions:1});
@@ -40,6 +41,8 @@ test('orientação de revisão acompanha todas as páginas e retomadas sem subst
  const f=await courseFixture(await ctx.account());
  const prompts=await f.call('course_prompt_get',{});
  assert.equal(prompts.current.pedagogical.templateRevision,coursePromptTemplateRevision);
+ assert.ok(prompts.current.pedagogical.text.includes(approvedEntriesPromptMarker));
+ assert.ok(prompts.current.editorial.text.includes(approvedEntriesPromptMarker));
  assert.equal(prompts.preparationGuide.version,authoringGuideVersion);
  await f.call('course_production_complete',{operationId:uuid(),draftId:f.draftId,expectedRevision:2});
  const args={operationId:uuid(),draftId:f.draftId,expectedRevision:2,offset:0,limit:1};
@@ -48,6 +51,7 @@ test('orientação de revisão acompanha todas as páginas e retomadas sem subst
  assert.equal(first.items.length,1);assert.equal(first.reviewGuide.version,authoringGuideVersion);
  assert.ok(first.reviewGuide.screenAssessment.some((question:string)=>question.includes('Cada parágrafo')));
  assert.ok(first.reviewGuide.screenAssessment.some((question:string)=>question.includes('conhecer, decidir ou fazer')));
+ assert.ok(first.reviewGuide.screenAssessment.some((question:string)=>question.includes('revisão aprovada')));
  await assert.rejects(f.call('course_inspect',{operationId:uuid(),draftId:f.draftId,expectedRevision:2,report:f.report}),/Releia/);
  const last=await f.call('course_review_read',{...args,operationId:uuid(),offset:1});
  assert.equal(last.items.length,1);assert.deepEqual(last.reviewGuide,first.reviewGuide);

@@ -17,7 +17,6 @@ function form(questions: Question[], maxQuestions: number | undefined = 6): Form
   return {
     id: 'form-1',
     revision: 1,
-    projectId: 'project-1',
     profileId: 'profile-1',
     questions,
     purposeByQuestion: {},

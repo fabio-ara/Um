@@ -102,6 +102,12 @@
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-bottom-tappable: env(safe-area-inset-bottom, 0px);
+  --control-height: var(--tap);
+  --control-font-size: 0.875rem;
+  --radius-card: 14px;
+  --radius-sheet: 18px;
+  --brand-mark: #0b705e;
+  --brand-ink: #14372f;
 
   /* Decisões semânticas do modo claro. */
   --surface-canvas: var(--color-gray-25);
@@ -217,6 +223,8 @@
   --scrollbar-thumb: var(--color-gray-525);
   --scrollbar-thumb-hover: var(--color-gray-475);
   --theme-color: var(--color-gray-900);
+  --brand-mark: #6ad6b9;
+  --brand-ink: #f0f3f6;
   --data-series-1: var(--color-blue-300);
   --data-series-2: var(--color-orange-300);
   --data-series-3: var(--color-cyan-300);

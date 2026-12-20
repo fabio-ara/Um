@@ -189,8 +189,7 @@ test('discursivas: consentimento, PR32 formal/informal e F24 mudança material d
  assert.equal((await call('discourse_batch',{preparationId},'mcp')).items.length,0,'voltar a rascunho retira acesso à resposta antiga');
  assert.ok((await call('preparation_context',{preparationId},'mcp')).items.every((item:any)=>item.provenance?.responseId!==responseId),'apenas a resposta retirada sai do contexto');
  await call('discourse_save',{...answer,operationId:uuid(),expectedRevision:2,expectedEpoch:await epoch()});
- const memory=(await call('memory_list',{profileId})).items.find((i:any)=>i.question_key==='discourse:'+responseId);
- await call('memory_save',{operationId:uuid(),profileId,itemId:memory.id,questionKey:memory.question_key,kind:memory.kind,state:'deleted',value:null,expectedRevision:memory.revision,expectedEpoch:await epoch()});
+ await call('discourse_withdraw',{operationId:uuid(),responseId,expectedRevision:3});
  const removed=(await call('discourse_responses',{courseId:f.courseId,editionId:pkg.editionId})).items.find((item:any)=>item.id===responseId);assert.ok(removed);assert.equal(removed.body,'');assert.equal(removed.evaluations.length,0);assert.equal(removed.status,'withdrawn');
  assert.equal((await call('discourse_batch',{preparationId},'mcp')).items.length,0);
 });

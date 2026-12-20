@@ -1,6 +1,5 @@
 import {renderUiIcon as commandIcon} from './icons.js';
 import './profile-view.css';
-import {renderUiIcon} from './icons.js';
 import type {Profile} from '../contracts.ts';
 import {announce,escapeHtml as esc,iconButton} from './dom.ts';
 

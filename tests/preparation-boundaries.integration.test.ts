@@ -39,7 +39,7 @@ async function http(
 ):Promise<any>{
  const response=await fetch(apiBase+'/api/'+task,{
   method:'POST',
-  headers:{
+  headers:{'X-Um-Version':'0.0.1',
    'content-type':'application/json',
    authorization:'Bearer '+actor.session.access_token,
   },
@@ -57,7 +57,7 @@ async function httpFailure(
 ){
  const response=await fetch(apiBase+'/api/'+task,{
   method:'POST',
-  headers:{
+  headers:{'X-Um-Version':'0.0.1',
    'content-type':'application/json',
    authorization:'Bearer '+actor.session.access_token,
   },

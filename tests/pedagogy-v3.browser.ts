@@ -1,9 +1,10 @@
+import {proofRoot} from './output.ts';
 import {test,expect} from '@playwright/test';
 import {randomUUID as uuid} from 'node:crypto';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {localContext} from './local-context.ts';
 import {courseFixture} from './course-fixture.ts';
-const dir='.local/proofs/v3/pedagogy';
+const dir=`${proofRoot}/web/v3/pedagogy`;
 test('PED-F06–09/F16: aplicação e recuperação reais; mutante acessível é detectado',async({page})=>{
  test.setTimeout(60000);const ctx=await localContext({closePool:false}),f=await courseFixture(await ctx.account());
  const cases=JSON.parse(await readFile('docs/aceite-v3/casos-pedagogicos.json','utf8')).cases,sql=cases.find((c:any)=>c.id==='PED-F06').candidate,recall=cases.find((c:any)=>c.id==='PED-F07').candidate;

@@ -21,9 +21,31 @@ const memoryOperationSchema = z.enum([
 ]);
 
 const planContextSchema = z.strictObject({
+  // `itemId` conserva o nome do contrato de preparação e recebe o UUID
+  // estável da entrada aprovada em `src/entries.ts`; `revision` é a revisão
+  // exata autorizada para a preparação.
   itemId: id,
   revision: positiveRevision,
 });
+
+const contextRefsSchema = z
+  .array(planContextSchema)
+  .max(100)
+  .superRefine((refs, context) => {
+    const seen = new Set<string>();
+
+    for (const [index, ref] of refs.entries()) {
+      if (seen.has(ref.itemId)) {
+        context.addIssue({
+          code: 'custom',
+          path: [index, 'itemId'],
+          message:
+            'Cada entrada aprovada pode aparecer uma única vez no mesmo contexto.',
+        });
+      }
+      seen.add(ref.itemId);
+    }
+  });
 
 const strategySchema = z.union([
   z.strictObject({
@@ -86,7 +108,7 @@ const memoryPlanSchema = z
     boardEvidence: z.array(boardEvidenceSchema).max(500),
     limitations: z.array(text).max(100),
     nextStep: text,
-    context: z.array(planContextSchema).max(100),
+    context: contextRefsSchema,
   })
   .superRefine((plan, context) => {
     const expected = strategyForPurpose(plan.purpose);
@@ -126,7 +148,7 @@ const memoryTargetSchema = z.strictObject({
     'detail_missing',
     'self_contained',
   ]),
-  context: z.array(planContextSchema),
+  context: contextRefsSchema,
   activityIds: z.array(id),
   status: z.enum(['planned', 'detailed', 'produced', 'reviewed', 'superseded']),
 });
@@ -143,7 +165,7 @@ const memoryAssociationSchema = z.strictObject({
   reason: text,
   limitations: text,
   conflictResolution: z.string().max(TEXT_MAX),
-  context: z.array(planContextSchema),
+  context: contextRefsSchema,
   sourceIds: z.array(reference),
   status: z.enum(['proposed', 'presented', 'superseded']),
   screenIds: z.array(id),

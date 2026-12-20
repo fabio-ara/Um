@@ -13,7 +13,7 @@ const address=(last:number)=>`2001:db8:${randomUUID().slice(0,4)}::${last}`;
 async function fillBuckets(hash:string,attempts:number){await ctx.admin.query(`insert into um.study_exchange_source_limits(bucket,source_hash,attempts)
  select b,$1,$2 from generate_series(floor(extract(epoch from clock_timestamp())/60)::bigint,floor(extract(epoch from clock_timestamp())/60)::bigint+1) b
  on conflict(bucket,source_hash) do update set attempts=excluded.attempts`,[hash,attempts]);}
-const request=(code:string,headers:Record<string,string>={})=>new Request('http://127.0.0.1:4417/api/study_code_exchange',{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify({code})});
+const request=(code:string,headers:Record<string,string>={})=>new Request('http://127.0.0.1:4417/api/study_code_exchange',{method:'POST',headers:{'X-Um-Version':'0.0.1','content-type':'application/json',...headers},body:JSON.stringify({code})});
 
 test('invalid attempts are bounded per source before validation; another source can use a valid code',async()=>{
  const owner=await ctx.account(),f=await courseFixture(owner,false),issued=await f.call('study_code_create',{operationId:randomUUID(),profileId:f.profileId,courseIds:[f.courseId],questionnaireIds:[]});
@@ -24,7 +24,7 @@ test('invalid attempts are bounded per source before validation; another source 
   const blocked=await httpHandler(request(issued.code,{'cf-connecting-ip':good,'x-forwarded-for':good}),{clientAddress:bad});assert.equal(blocked.status,429);assert.equal(blocked.headers.get('retry-after'),'60');
   const allowed=await httpHandler(request(issued.code),{clientAddress:good});assert.equal(allowed.status,200);
   const student=(await allowed.json() as any).data;assert.equal(student.profileId,f.profileId);
-  const admin=await httpHandler(new Request('http://127.0.0.1:4417/api/profile_list',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+student.token},body:'{}'}),{clientAddress:good});assert.equal(admin.status,403);
+  const admin=await httpHandler(new Request('http://127.0.0.1:4417/api/profile_list',{method:'POST',headers:{'X-Um-Version':'0.0.1','content-type':'application/json',authorization:'Bearer '+student.token},body:'{}'}),{clientAddress:good});assert.equal(admin.status,403);
   const expired=studySourceDigest(address(4));await ctx.admin.query('insert into um.study_exchange_source_limits values(floor(extract(epoch from clock_timestamp())/60)::bigint-3,$1,61)',[expired]);
   assert.equal((await ctx.admin.query('select um.consume_study_exchange_attempt($1) allowed',[expired])).rows[0].allowed,true,'Expired fixed UTC-minute budget resets');await ctx.admin.query('delete from um.study_exchange_source_limits where source_hash=$1',[expired]);
   assert.equal(studySourceDigest('::ffff:192.0.2.1'),studySourceDigest('192.0.2.1'));
@@ -51,6 +51,6 @@ test('Node adapter takes the socket peer and ignores forged forwarding headers',
  try{
   await new Promise<void>(resolve=>server.once('listening',resolve));const port=(server.address() as any).port;
   config.apiOrigin=`http://127.0.0.1:${port}`;
-  const response=await fetch(config.apiOrigin+'/api/study_code_exchange',{method:'POST',headers:{'content-type':'application/json','cf-connecting-ip':'192.0.2.99','x-forwarded-for':'198.51.100.23'},body:'{"code":"x"}'});assert.equal(response.status,429);
+  const response=await fetch(config.apiOrigin+'/api/study_code_exchange',{method:'POST',headers:{'X-Um-Version':'0.0.1','content-type':'application/json','cf-connecting-ip':'192.0.2.99','x-forwarded-for':'198.51.100.23'},body:'{"code":"x"}'});assert.equal(response.status,429);
  }finally{config.apiOrigin=originalOrigin;await new Promise<void>((resolve,reject)=>server.close(e=>e?reject(e):resolve()));await ctx.admin.query('delete from um.study_exchange_source_limits where source_hash=$1',[digest]);}
 });

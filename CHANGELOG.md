@@ -1,5 +1,15 @@
 # Histórico de mudanças
 
+## 0.0.1 — candidata local
+
+- Editor de relatos e eventos com versões, marcas, fichas, ligações, rascunhos e mapa.
+- Contrato único para operações do aplicativo e do MCP, com autorização pessoal separada da preparação de uma disciplina.
+- Estudo por edição, perguntas sobre o que falta esclarecer e seleção de trechos com retirada dos derivados.
+- Instalação vazia e transformação transacional da estrutura anterior. O corte requer validação específica no ambiente de destino.
+- Numeração pública reiniciada em 0.0.1. O Android mantém a identidade de distribuição e avança para o código 34.
+
+As entradas a seguir conservam a numeração original de cada entrega.
+
 ## 0.10.1 — publicada em 15 de dezembro de 2026
 
 Entrada direta, abas Estudar e Meu repertório e ações com nomes visíveis. Escrita livre junto da coleção, busca autorizada com paginação consistente, catálogos acessíveis vazios, vínculos contextuais e retomada explícita. Preparação com escolha/adaptação de trecho, prévia exata e revogação. Preservação de legado, histórico, conflitos e offline. [Provas e disponibilidade](docs/simplificacao-0.10.1.md).

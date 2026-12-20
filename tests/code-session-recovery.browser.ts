@@ -11,13 +11,13 @@ async function setupCachedCodeStudy(page:import('@playwright/test').Page){
   await fixture.publish();
   const issued=await fixture.call('study_code_create',{
    operationId:uuid(),profileId:fixture.profileId,courseIds:[fixture.courseId],
-   questionnaireIds:[],repertoireAccess:true,
+   questionnaireIds:[],
   });
   await page.goto('/');
   await page.getByRole('button',{name:'Usar código',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(issued.code);
   await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'Verificando acesso ao código',exact:true})).toHaveCount(0);
   await expect(page.locator('main')).not.toBeEmpty();
   await openContestEditions(page);
@@ -45,7 +45,7 @@ test('código com validação pendente mostra carregamento e preserva conteúdo 
   await page.route(validation,()=>new Promise<void>(()=>{}));
   await fixture.call('study_code_update',{
    operationId:uuid(),profileId:fixture.profileId,codeId:issued.result.codeId,
-   expectedRevision:1,courseIds:[fixture.courseId],questionnaireIds:[],repertoireAccess:true,revoked:true,
+   expectedRevision:1,courseIds:[fixture.courseId],questionnaireIds:[],revoked:true,
   });
   await page.reload();
   await expect(page.getByRole('heading',{name:'Verificando acesso ao código',exact:true})).toBeVisible();
@@ -67,7 +67,7 @@ test('retorno 403 limpa sessão e cache sem deixar a área principal vazia',asyn
   const {ctx,fixture,issued}=setup;
   await fixture.call('study_code_update',{
    operationId:uuid(),profileId:fixture.profileId,codeId:issued.result.codeId,
-   expectedRevision:1,courseIds:[fixture.courseId],questionnaireIds:[],repertoireAccess:true,revoked:true,
+   expectedRevision:1,courseIds:[fixture.courseId],questionnaireIds:[],revoked:true,
   });
   await page.reload();
   await expect(page.getByRole('button',{name:'Usar código',exact:true})).toBeVisible({timeout:10000});
@@ -76,9 +76,9 @@ test('retorno 403 limpa sessão e cache sem deixar a área principal vazia',asyn
   expect(await page.evaluate(()=>localStorage.getItem('um-study-session-v2'))).toBeNull();
   const counts=await page.evaluate(async()=>{
    const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open('um-offline-v1');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
-   try{return await Promise.all(['packages','heads','operations','records'].map(name=>new Promise<number>((resolve,reject)=>{const r=db.transaction(name).objectStore(name).count();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);})))}finally{db.close();}
+   try{return await Promise.all(['operations','records'].map(name=>new Promise<number>((resolve,reject)=>{const r=db.transaction(name).objectStore(name).count();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);})))}finally{db.close();}
   });
-  expect(counts).toEqual([0,0,0,0]);
+  expect(counts).toEqual([0,0]);
  }finally{await setup.ctx.close();}
 });
 
@@ -107,7 +107,7 @@ test('resposta tardia do código anterior não encerra o novo acesso',async({pag
   const {ctx,fixture}=setup;
   const second=await fixture.call('study_code_create',{
    operationId:uuid(),profileId:fixture.profileId,courseIds:[fixture.courseId],
-   questionnaireIds:[],repertoireAccess:true,
+   questionnaireIds:[],
   });
   let held=false,release=()=>{};
   await page.route('**/api/study_session_get',async route=>{
@@ -124,7 +124,8 @@ test('resposta tardia do código anterior não encerra o novo acesso',async({pag
   await page.getByRole('button',{name:'Usar código',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(second.code);
   await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toHaveCount(0);
+  await expect(page.locator('.study-home')).toBeVisible();
   const current=await page.evaluate(()=>JSON.parse(localStorage.getItem('um-study-session-v2')||'null')?.sessionId);
   expect(current).toBeTruthy();
   release();
@@ -141,7 +142,7 @@ test('revogação atrasada disparada por online não encerra o novo acesso',asyn
   const {ctx,fixture}=setup;
   const second=await fixture.call('study_code_create',{
    operationId:uuid(),profileId:fixture.profileId,courseIds:[fixture.courseId],
-   questionnaireIds:[],repertoireAccess:true,
+   questionnaireIds:[],
   });
   let held=false,release=()=>{};
   await page.route('**/api/study_session_get',async route=>{
@@ -158,7 +159,8 @@ test('revogação atrasada disparada por online não encerra o novo acesso',asyn
   await page.getByRole('button',{name:'Usar código',exact:true}).click();
   await page.getByLabel('Código de acesso',{exact:true}).fill(second.code);
   await page.getByRole('button',{name:'Abrir meu estudo',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Meu repertório',exact:true})).toHaveCount(0);
+  await expect(page.locator('.study-home')).toBeVisible();
   const current=await page.evaluate(()=>JSON.parse(localStorage.getItem('um-study-session-v2')||'null')?.sessionId);
   release();
   await page.waitForTimeout(1000);
@@ -176,13 +178,13 @@ test('timeout após commit recupera o recibo da escrita sem repetir a mutação'
   await page.getByRole('button',{name:'Abrir Banco de Dados — Edição 1',exact:true}).click();
   await page.locator('[data-action="c-topic"]').first().click();
   await expect(page.getByLabel('Página',{exact:true})).toBeVisible();
-  let committed=false,committedAt=0,release=()=>{},operationId='',duplicates=0,receiptReads=0;
+  let committed=false,startedAt=0,release=()=>{},operationId='',duplicates=0,receiptReads=0;
   await page.route('**/api/course_study_event',async route=>{
    const body=route.request().postDataJSON() as any;
    if(body.event?.kind!=='bookmark'){await route.continue();return;}
    if(committed){duplicates++;await route.continue();return;}
    operationId=body.operationId;
-   const response=await route.fetch();committed=true;committedAt=Date.now();
+   startedAt=Date.now();const response=await route.fetch();committed=true;
    await new Promise<void>(resolve=>{release=resolve;});
    await route.fulfill({response}).catch(()=>{});
   });
@@ -206,7 +208,7 @@ test('timeout após commit recupera o recibo da escrita sem repetir a mutação'
   // must use operation_get and confirm the already committed write without
   // sending course_study_event again.
   await expect.poll(operationState,{timeout:20000}).toBe('confirmed');
-  expect(Date.now()-committedAt).toBeGreaterThanOrEqual(7500);
+  expect(Date.now()-startedAt).toBeGreaterThanOrEqual(7500);
   expect(receiptReads).toBeGreaterThan(0);
   expect(duplicates).toBe(0);
   const stored=await ctx.admin.query('select count(*)::integer as n from um.study_operations where id=$1',[operationId]);
