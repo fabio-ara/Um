@@ -21,7 +21,7 @@ async function measure(page:Page) {
    const name=e.tagName+' '+(e.dataset.action||e.id||e.className||e.getAttribute('name')||'');
    const v=[r.left,r.top+Number(e.closest('.shell')?.scrollTop??0),r.width,r.height].map(round);
    rects.push([name,...v,s.backgroundColor,s.color]);
-   if(e.matches('header.topbar,nav.primary-tabs,main#main') && (Math.abs(r.width-expected)>.5 || Math.abs(2*r.x+r.width-shell.clientWidth)>1))
+   if(e.matches('header.topbar,nav.primary-tabs,main#main') && (Math.abs(r.width-expected)>.5 || Math.abs(2*r.x+r.width-innerWidth)>1))
     bad.push(name+' alinhamento '+v.join(',')+' largura esperada '+expected);
    if(e.matches('header.topbar')&&Number.parseFloat(getComputedStyle(document.documentElement).fontSize)===16&&Math.abs(r.height-56)>.5)
     bad.push(name+' altura do cabeçalho '+r.height);

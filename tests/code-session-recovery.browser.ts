@@ -25,7 +25,7 @@ async function setupCachedCodeStudy(page:import('@playwright/test').Page){
   await expect(open).toBeVisible();
   await open.click();
   await expect(page.getByRole('tabpanel',{name:'Índice do curso',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Início',exact:true}).click();
+  await page.getByRole('button',{name:'Estudar',exact:true}).click();
   await expect(page.locator('.study-home')).toBeVisible();
   return {ctx,fixture,issued};
  }catch(error){

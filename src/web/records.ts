@@ -5,12 +5,10 @@ import './records.css';
 
 type Api=(task:string,args:Record<string,any>)=>Promise<any>;
 type Opts={
-  profileLabel?:string;
   profileId:string;
   api:Api;
-  store?:unknown;
   onExit?:()=>void;
-  onBackChange?:(back:(()=>void)|null)=>void;
+  onBackChange?:(back:()=>void,internal:boolean)=>void;
 };
 type Axis='quem'|'onde'|'quando'|'oque';
 type Screen=
@@ -368,7 +366,6 @@ class Repo{
 
 let rootEl=null as unknown as HTMLElement;
 let wrapEl=null as unknown as HTMLElement;
-let toolbarEl=null as unknown as HTMLDivElement;
 let flashEl=null as unknown as HTMLDivElement;
 let viewEl=null as unknown as HTMLDivElement;
 let dialogEl=null as unknown as HTMLDialogElement;
@@ -617,29 +614,13 @@ function bindListboxEvents(ctl:AbortController){
   try{(window as any).visualViewport?.addEventListener('resize',positionListbox,opt);(window as any).visualViewport?.addEventListener('scroll',positionListbox,opt);}catch{}
 }
 
-function hasInternalBack(){
-  if(trail.some(screenValid))return true;
-  return screen.v!=='write';
-}
-function toolbarHtml(){
-  const s=screen;
-  const nav:string[]=[];
-  const draftAberto=draftEvent&&draftEvent.changed&&s.v!=='write';
-  const resume=draftAberto?icoBtn('resume-draft','pen','Retomar rascunho de evento'):'';
-  if(s.v==='list'){
-    if(s.tab==='fichas')nav.push(icoBtn('new-ficha','plus','Nova ficha'));
-    else if(s.tab==='eventos')nav.push(icoBtn('new-event','plus','Novo evento'));
-  }else{
-    nav.push(icoBtn('open-list','book','Meus registros'));
-  }
-  if(s.v!=='map')nav.push(icoBtn('more-menu','more','Mais opções'));
-  const back=hasInternalBack()?icoBtn('internal-back','back','Voltar'):'';
-  return '<div class="rec-top"><div class="rec-start">'+back+resume+'</div>'+
-    '<button type="button" class="brand" data-rec="exit-records" aria-label="Um — voltar a Estudar" title="Voltar a Estudar">Um</button>'+
-    '<div class="rec-nav nav" role="group" aria-label="Ações do repertório">'+nav.join('')+'</div></div>';
-}
-function renderToolbar(){
-  toolbarEl.innerHTML=toolbarHtml();
+function recordTitle(title:string,actions=''){
+  const isList=screen.v==='list';
+  const resume=draftEvent?.changed&&screen.v!=='write'?icoBtn('resume-draft','pen','Retomar rascunho de evento'):'';
+  const list=isList?'':icoBtn('open-list','book','Meus registros');
+  return '<div class="section-title rec-title"><h1 tabindex="-1">'+esc(title)+'</h1>'+
+    '<div class="rec-nav" role="group" aria-label="Ações do repertório">'+
+    actions+resume+list+icoBtn('more-menu','more','Mais opções')+'</div></div>';
 }
 function renderFlash(){
   const msg=flashMsg||pendingNotice;
@@ -655,7 +636,7 @@ function screenValid(sc:Screen):boolean{
   return false;
 }
 function updateBack(){
-  try{currentOpts?.onBackChange?.(()=>{void handleBack().catch(e=>presentError(e,'page'));});}catch{}
+  currentOpts.onBackChange?.(()=>{void handleBack().catch(e=>presentError(e,'page'));},!isRootScreen());
 }
 async function persistActiveDraftBeforeLeaving(){
   if(screen.v==='write'&&draftEvent&&draftEvent.changed)await persistEventDraft();
@@ -694,7 +675,6 @@ function backInternal(){
     render();
   }
 }
-function goBack(){backInternal();}
 function jump(next:Screen,push=true){
   if(next.v==='event'&&draftEvent?.id&&draftEvent.id===next.id)next={v:'write'};
   if(next.v==='write'&&draftEvent?.id&&!draftEvent.changed)next={v:'write'};
@@ -708,13 +688,12 @@ function render(){
   if(screen.v!=='map')teardownMap();
   closeSheet();
   if(profileBlocked){
-    toolbarEl.innerHTML='';flashEl.innerHTML='';
+    flashEl.innerHTML='';
     wrapEl.dataset.screen='blocked';
     wrapEl.classList.remove('records-root--map');
-    viewEl.innerHTML='<div class="titulo14"><h1 tabindex="-1">Perfil indisponível</h1></div><p class="rec-alert" role="alert">'+esc(profileBlockedMessage)+'</p><p class="rec-muted">Este perfil não está mais disponível para esta conta. Volte e escolha outro perfil ou entre novamente.</p><div class="actions">'+btn('exit-profile','Voltar')+'</div>';
+    viewEl.innerHTML='<div class="section-title"><h1 tabindex="-1">Perfil indisponível</h1></div><p class="rec-alert" role="alert">'+esc(profileBlockedMessage)+'</p><p class="rec-muted">Este perfil não está mais disponível para esta conta. Volte e escolha outro perfil ou entre novamente.</p><div class="actions">'+btn('exit-profile','Voltar')+'</div>';
     updateBack();return;
   }
-  renderToolbar();
   renderFlash();
   wrapEl.dataset.screen=screen.v==='list'?('list-'+screen.tab):screen.v;
   wrapEl.classList.toggle('records-root--map',screen.v==='map');
@@ -786,7 +765,6 @@ async function startMap(){
     const dispose=await mountConnections(host,{
       profileId:currentOpts.profileId,
       api:(name:string,args:any)=>currentOpts.api(name,args),
-      onBack:()=>{if(screen.v==='map')goBack();else{trail.push({v:'map'});goBack();}},
       open:(entry:Entry)=>{
         if(!entry?.id)return;
         repo.put(entry);
@@ -816,7 +794,8 @@ function teardownMap(){
 
 function listScreenHtml(){
   const tab=(screen as any).tab as 'eventos'|'fichas'|'relatos';
-  const titleRow=tab==='relatos'?'<div class="titulo14"><h1 tabindex="-1">Meus registros</h1>'+actionBtn('new-relato','Novo relato','plus')+'</div>':'<h1 tabindex="-1">Meus registros</h1>';
+  const titleRow=recordTitle('Meus registros',tab==='relatos'?actionBtn('new-relato','Novo relato','plus'):
+    tab==='eventos'?icoBtn('new-event','plus','Novo evento'):icoBtn('new-ficha','plus','Nova ficha'));
   const tabs='<div class="tabs" role="group" aria-label="Tipo de registro">'+['Eventos','Fichas','Relatos'].map((t,i)=>'<button type="button" data-rec="tab:'+i+'" aria-pressed="'+((tab==='relatos'?2:tab==='fichas'?1:0)===i)+'">'+t+'</button>').join('')+'</div>';
   const mapLine=tab==='eventos'?'<div class="between rec-list-tools"><button type="button" class="ghost" data-rec="open-map">'+svg('map')+'Conexões</button></div>':'';
   const search='<input type="search" id="find8" value="'+esc(listQuery)+'" aria-label="Buscar nos registros" placeholder="Buscar por nome ou palavras">';
@@ -1460,7 +1439,7 @@ function findUniqueWordSpan(text:string,name:string,axis:Axis,excludeMarks:MarkD
 function writeScreenHtml(){
   if(!draftEvent)draftEvent=emptyEventDraft();
   const d=draftEvent,editing=!!d.id,parent=d.originId?repo.get(d.originId):null;
-  return (editing?'<div class="titulo14"><h1 tabindex="-1">Editar evento</h1></div>':'<div class="titulo14"><h1 tabindex="-1">Novo evento</h1>'+actionBtn('open-new-relato','Relato livre','page')+'</div>')+
+  return (editing?recordTitle('Editar evento'):recordTitle('Novo evento',actionBtn('open-new-relato','Relato livre','page')))+
     (parent?noticeHtml('A partir de “'+(parent.body?.titulo||parent.body?.nome||'registro')+'”'):'')+
     inputHtml('evName','Título',d.title,'Um título curto')+
     '<label for="body">O que aconteceu?</label>'+
@@ -1568,7 +1547,7 @@ function eventScreenHtml(id:string){
   const persp=b.perspectiva?'<button type="button" class="ghost rec-persp" data-rec="event-perspective:'+id+'">'+svg('book')+esc(PERSPECTIVAS[b.perspectiva]||b.perspectiva)+'</button>':'';
   const meaning=b.significado?.trim()?'<button type="button" class="sentido14" data-rec="event-meaning:'+id+'">'+svg('heart')+'<span>'+esc(b.significado)+'</span></button>':'';
   const hasOther=repo.byKind('evento').some(x=>x.id!==id);
-  return '<div class="titulo14"><h1 tabindex="-1">'+esc(b.titulo||'Evento')+'</h1>'+icoBtn('edit-event:'+id,'pen','Editar evento')+'</div>'+
+  return recordTitle(b.titulo||'Evento',icoBtn('edit-event:'+id,'pen','Editar evento'))+
     persp+
     '<div class="escrita14">'+passageHtml(eventText,marks,true)+toolsHtml()+'<div id="rec-hints">'+contextHintsHtmlFor(eventRefsMap(e),id)+'</div></div>'+
     (epoca||'')+
@@ -2736,7 +2715,7 @@ function refScreenHtml(id:string){
   const mentions=eventsForFicha(id);
   const obras=relatedObras(id);
   return '<div class="kicker tipoEixo">'+kicker+'</div>'+
-    '<div class="titulo14"><h1 tabindex="-1">'+esc(b.nome)+'</h1>'+icoBtn('edit-ficha:'+id,'pen','Editar ficha')+'</div>'+
+    recordTitle(b.nome,icoBtn('edit-ficha:'+id,'pen','Editar ficha'))+
     (b.pista?noticeHtml(b.pista):'')+
     nomes+
     '<div class="between">'+actionBtn('ficha-nome-add:'+id,'Outro nome','plus')+actionBtn('ficha-link-new:'+id,'Relacionar','link')+'</div>'+
@@ -3502,7 +3481,7 @@ function relatoScreenHtml(id:string){
   ensureRelatoHistory(id);
   const text=String(f.body?.texto||'');
   const eventos=fonteEventos(id);
-  const title='<div class="titulo14"><h1 tabindex="-1">'+esc(f.body?.titulo||'Relato')+'</h1>'+icoBtn('edit-relato:'+id,'pen','Editar relato')+icoBtn('delete-relato:'+id,'trash','Excluir relato')+'</div>';
+  const title=recordTitle(f.body?.titulo||'Relato',icoBtn('edit-relato:'+id,'pen','Editar relato')+icoBtn('delete-relato:'+id,'trash','Excluir relato'));
   const eventosHtml=eventos.length?'<h3>Eventos deste relato · '+eventos.length+'</h3>'+stackHtml(eventos.map(ev=>{
     const fs=(ev.body?.fontes||[]).filter((x:any)=>x.relato===id);
     const versao=fs.length&&fs.some((x:any)=>x.revision!==f.revision)?'Versão '+unique(fs.map((x:any)=>x.revision)).join(', ')+' · ':'';
@@ -3517,7 +3496,7 @@ function relatoScreenHtml(id:string){
 function redacaoScreenHtml(){
   if(!relDraft)relDraft={title:'',text:'',dirty:false};
   const d=relDraft;
-  return '<h1 class="rec-page-title" tabindex="-1">'+esc(d.destino?'Editar relato':'Novo relato')+'</h1>'+
+  return recordTitle(d.destino?'Editar relato':'Novo relato')+
     '<label for="nomeTexto15">Título</label><input id="nomeTexto15" maxlength="240" value="'+esc(d.title)+'" autocomplete="off" placeholder="Opcional">'+
     '<label for="texto15">Relato</label><textarea id="texto15" rows="12" maxlength="1000000" placeholder="Escreva ou cole o texto aqui.">'+esc(d.text)+'</textarea>'+
     primaryBtn('save-relato',d.destino?'Salvar alterações':'Salvar relato','yes')+
@@ -4025,12 +4004,6 @@ async function handleRecAction(raw:string){
   if(raw==='undo'){await undoLast();return;}
   flashMsg='';undoOp=null;
   if(raw==='exit-profile'){resolvePendingSheet(false);closeSheet();void exitToStudies();return;}
-  if(raw==='exit-records'){closeSheet();void exitToStudies();return;}
-  if(raw==='internal-back'){
-    closeSheet();
-    void persistActiveDraftBeforeLeaving().then(()=>{if(!disposed)backInternal();});
-    return;
-  }
   if(a==='tab'){
     const tab=b==='2'?'relatos':b==='1'?'fichas':'eventos';
     listQuery='';searchQuery=null;searchResults=null;searchCursor=null;searchError='';
@@ -4081,7 +4054,7 @@ async function handleRecAction(raw:string){
     try{await repo.ensureKind('ficha');}catch{}
     if(!disposed)openFichaEditor();return;
   }
-  if(raw==='new-relato'||raw==='open-new-relato'){await startNewRelato();return;}
+  if(raw==='new-relato'||raw==='open-new-relato'){await persistActiveDraftBeforeLeaving();await startNewRelato();return;}
   if(raw==='resume-draft'){if(draftEvent){screen={v:'write'};render();}return;}
   if(raw==='resume-rel-draft'){if(relDraft){screen={v:'redacao'};render();}return;}
   if(a==='resume-rasc'){
@@ -4404,7 +4377,7 @@ function toggleSelfDraft(){
   d.changed=true;updateWriteDynamic();
 }
 function resetRecordsModule(){
-  rootEl=null as any;wrapEl=null as any;toolbarEl=null as any;flashEl=null as any;viewEl=null as any;dialogEl=null as any;
+  rootEl=null as any;wrapEl=null as any;flashEl=null as any;viewEl=null as any;dialogEl=null as any;
   currentOpts=null as any;repo=null as any;
   clearTimeout(findTimer);pageIntent++;
   listState=null;screen={v:'write'};trail=[];flashMsg='';undoOp=null;listQuery='';draftEvent=null;relDraft=null;
@@ -4412,12 +4385,6 @@ function resetRecordsModule(){
   skippedHints=new Set();dismissedDates=new Set();historyCache=new Map();historyLoading=new Set();mapDispose=null;sheetState=null;
   profileBlocked=false;profileBlockedMessage='';pendingNotice='';pendingSheetResolve=null;loadingKey='';editorDataRequested=false;mirrorObserver=null;
   failedKeys=new Set();lastLoadError='';
-}
-function syncShellGutter(){
-  if(!wrapEl||!rootEl)return;
-  const shell=rootEl.closest('.shell') as HTMLElement|null;
-  const gutter=shell?Math.max(0,shell.offsetWidth-shell.clientWidth):0;
-  wrapEl.style.setProperty('--rec-gutter',gutter+'px');
 }
 function resetApiGuard(e:unknown,task:string){
   const err=e as any,status=err?.status,code=String(err?.code||''),msg=String(err?.message||'');
@@ -4427,7 +4394,7 @@ function resetApiGuard(e:unknown,task:string){
   return false;
 }
 
-export async function mountRepertoire(root:HTMLElement,opts:Opts):Promise<()=>void>{
+export function mountRepertoire(root:HTMLElement,opts:Opts){
   resetRecordsModule();
   disposed=false;
   rootEl=root;currentOpts=opts;
@@ -4447,8 +4414,7 @@ export async function mountRepertoire(root:HTMLElement,opts:Opts):Promise<()=>vo
   root.innerHTML='';
   wrapEl=document.createElement('section');
   wrapEl.className='records-root';
-  wrapEl.innerHTML='<div id="rec-toolbar"></div><div id="rec-flash"></div><div id="rec-view"></div>';
-  toolbarEl=wrapEl.querySelector('#rec-toolbar') as HTMLDivElement;
+  wrapEl.innerHTML='<div id="rec-flash"></div><div id="rec-view"></div>';
   flashEl=wrapEl.querySelector('#rec-flash') as HTMLDivElement;
   viewEl=wrapEl.querySelector('#rec-view') as HTMLDivElement;
   dialogEl=document.createElement('dialog');
@@ -4456,12 +4422,10 @@ export async function mountRepertoire(root:HTMLElement,opts:Opts):Promise<()=>vo
   dialogEl.setAttribute('aria-labelledby','rec-sheet-title');
   wrapEl.appendChild(dialogEl);
   root.appendChild(wrapEl);
-  syncShellGutter();
   draftEvent=emptyEventDraft();
   screen={v:'write'};trail=[];
   bindListboxEvents(abortCtl);
   const listenOpt={signal:abortCtl.signal};
-  window.addEventListener('resize',syncShellGutter,listenOpt);
   wrapEl.addEventListener('click',(ev)=>{
     const target=ev.target as Element|null;if(!target)return;
     const btnEl=target.closest('[data-rec]') as HTMLElement|null;
@@ -4494,8 +4458,7 @@ export async function mountRepertoire(root:HTMLElement,opts:Opts):Promise<()=>vo
     if(screen.v==='event'||screen.v==='ref'||screen.v==='relato'||screen.v==='list')render();
   },listenOpt);
   render();
-  await Promise.resolve();
-  return ()=>{
+  return {beforeLeave:persistActiveDraftBeforeLeaving,dispose(){
     if(disposed)return;
     disposed=true;
     try{teardownMap();}catch{}
@@ -4504,9 +4467,8 @@ export async function mountRepertoire(root:HTMLElement,opts:Opts):Promise<()=>vo
     try{if(pendingSheetResolve){const r=pendingSheetResolve;pendingSheetResolve=null;r(false);}}catch{}
     try{abortCtl?.abort();}catch{}
     try{mirrorObserver?.disconnect?.();}catch{}
-    const cp=currentOpts,oldWrap=wrapEl;
+    const oldWrap=wrapEl;
     try{oldWrap?.remove();}catch{}
     resetRecordsModule();
-    try{cp?.onBackChange?.(null);}catch{}
-  };
+  }};
 }

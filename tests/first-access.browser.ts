@@ -48,6 +48,7 @@ test('Conta mantém controles e logout quando a consulta de perfis falha',async(
  try{
   await page.goto('/');await login(page,account.credentials);await expect(page.locator('.study-home')).toBeVisible();
   await page.route('**/api/profile_list',route=>route.abort('failed'));await page.getByRole('button',{name:'Conta',exact:true}).click();
+  await page.getByText('Aceitar convite',{exact:true}).click();
   await expect(page.getByRole('button',{name:'Aceitar convite nesta conta',exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Autorizações',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Sair e limpar dados locais da conta',exact:true}).click();await expect(page.getByRole('button',{name:'Entrar',exact:true})).toBeVisible();
  }finally{await ctx.close();}
