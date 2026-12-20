@@ -625,7 +625,7 @@ function toolbarHtml(){
   const s=screen;
   const nav:string[]=[];
   const draftAberto=draftEvent&&draftEvent.changed&&s.v!=='write';
-  if(draftAberto)nav.push(icoBtn('resume-draft','pen','Retomar rascunho de evento'));
+  const resume=draftAberto?icoBtn('resume-draft','pen','Retomar rascunho de evento'):'';
   if(s.v==='list'){
     if(s.tab==='fichas')nav.push(icoBtn('new-ficha','plus','Nova ficha'));
     else if(s.tab==='eventos')nav.push(icoBtn('new-event','plus','Novo evento'));
@@ -634,8 +634,8 @@ function toolbarHtml(){
   }
   if(s.v!=='map')nav.push(icoBtn('more-menu','more','Mais opções'));
   const back=hasInternalBack()?icoBtn('internal-back','back','Voltar'):'';
-  return '<div class="rec-top">'+back+
-    '<button type="button" class="rec-brand" data-rec="exit-records" aria-label="Um — voltar a Estudar" title="Voltar a Estudar"><span class="rec-brand-mark" aria-hidden="true"></span><span class="rec-brand-name">Um</span></button>'+
+  return '<div class="rec-top"><div class="rec-start">'+back+resume+'</div>'+
+    '<button type="button" class="brand" data-rec="exit-records" aria-label="Um — voltar a Estudar" title="Voltar a Estudar">Um</button>'+
     '<div class="rec-nav nav" role="group" aria-label="Ações do repertório">'+nav.join('')+'</div></div>';
 }
 function renderToolbar(){

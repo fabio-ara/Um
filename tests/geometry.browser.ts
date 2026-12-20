@@ -4,6 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {proofRoot} from './output.ts';
 import {localContext} from './local-context.ts';
 import {execute} from '../src/service.ts';
+import {expectCenteredBrand} from './navigation-helpers.ts';
 
 const sizes = [[320,480],[360,640],[390,844],[768,1024],[844,390],[568,320],[1024,600],[320,600,200]];
 const dir=proofRoot+'/web/geometry';
@@ -59,6 +60,7 @@ test('controles, cores e dimensões da entrada até o questionário',async({page
    await page.setViewportSize({width,height});
    await page.evaluate(async f=>{document.documentElement.style.fontSize=f+'%';await document.fonts.ready;document.querySelector('.shell')?.scrollTo(0,0);},font);
    const result=await measure(page);
+   await expectCenteredBrand(page);
    evidence.push({view,width,height,font,...result});
    for(const x of result.bad)errors.push([view,width,font,x].join(' '));
    if(width===390||width===320&&font===200||result.bad.length&&width===320)await page.screenshot({path:dir+'/'+[view,width,height,font].join('-')+'.png'});

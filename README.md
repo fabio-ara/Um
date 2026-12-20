@@ -2,7 +2,7 @@
 
 O Um reúne o repertório pessoal e o estudo de disciplinas de concursos. Em **Meu repertório**, cada pessoa escreve no próprio ritmo, relaciona lembranças e decide quais trechos podem ajudar na preparação de um curso. Em **Estudar**, ela retoma uma disciplina, responde ao questionário ou abre uma nova preparação.
 
-A versão deste checkout é **0.0.1**, candidata local. O aplicativo funciona no navegador e no Android. A escrita e o estudo podem ser feitos sem IA. A conexão MCP permite organizar registros mediante autorização e produzir um curso individual a partir de fontes e objetivos.
+A versão deste checkout é **0.0.1**. O aplicativo funciona no navegador e no Android. A escrita e o estudo podem ser feitos sem IA. A conexão MCP permite organizar registros mediante autorização e produzir um curso individual a partir de fontes e objetivos.
 
 [Manual](docs/manual.md) · [Primeiros passos](docs/primeiros-passos.md) · [Preparar cursos](docs/preparar-cursos.md) · [Documentação técnica](docs/README.md)
 

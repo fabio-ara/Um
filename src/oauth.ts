@@ -79,7 +79,12 @@ export async function oauthHandler(request:Request):Promise<Response|null>{
   if(request.method==='GET'&&path==='/oauth/authorize'){
    const a=z.object({client_id:z.uuid(),redirect_uri:z.string().max(2048),response_type:z.literal('code'),code_challenge:credential,code_challenge_method:z.literal('S256'),state:z.string().min(1).max(2048),resource:z.literal(resource()),scope:z.string().max(100).default('um.read')}).parse(query(url));const access=permission(a.scope),id=opaque();
    await serverTransaction(async db=>{const client=(await db.query('select * from um.oauth_clients where id=$1',[a.client_id])).rows[0];ensure(client?.redirect_uris.includes(a.redirect_uri),'invalid_request','Redirecionamento não registrado.');await db.query("delete from um.oauth_requests where expires_at<now()-interval '1 day'");const recent=(await db.query('select count(*)::int count from um.oauth_requests where client_id=$1 and expires_at>now()',[a.client_id])).rows[0].count;ensure(recent<30,'temporarily_unavailable','Aguarde para iniciar outra autorização.',429);await db.query("insert into um.oauth_requests values($1,$2,$3,now()+interval '10 minutes',null)",[digest(id),a.client_id,JSON.stringify({...a,permission:access})]);});
-   const destination=new URL(config.origin);destination.hash=new URLSearchParams({authorize:id}).toString();return redirect(destination.href);
+   // An authorization must open today's HTML even while another tab keeps
+   // an older offline shell active. Only the fragment carries the request.
+   const destination=new URL(config.origin);
+   destination.searchParams.set('conectar',randomUUID());
+   destination.hash=new URLSearchParams({authorize:id}).toString();
+   return redirect(destination.href);
   }
   if(request.method==='POST'&&path==='/oauth/request'){
    const id=z.strictObject({request:credential}).parse(await body(request)).request;const row=(await serverTransaction(db=>db.query('select r.request,c.name from um.oauth_requests r join um.oauth_clients c on c.id=r.client_id where r.id_hash=$1 and r.used_at is null and r.expires_at>now()',[digest(id)]))).rows[0];ensure(row&&row.request.resource===resource(),'invalid_request','Solicitação expirada, utilizada ou destinada a outro recurso.');return reply({clientName:row.name,redirectUri:row.request.redirect_uri,permission:row.request.permission,resource:row.request.resource});

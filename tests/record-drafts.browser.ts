@@ -2,6 +2,7 @@ import {test,expect} from '@playwright/test';
 import {localContext} from './local-context.ts';
 import {execute} from '../src/service.ts';
 import type {Entry} from '../src/entries.ts';
+import {expectCenteredBrand} from './navigation-helpers.ts';
 
 test('rascunhos independentes preservam texto, notas, fichas e marcas em nova sessão',async({page})=>{
  test.setTimeout(85000);
@@ -17,6 +18,7 @@ test('rascunhos independentes preservam texto, notas, fichas e marcas em nova se
   await page.locator('[data-action=signin]').click();
   await page.locator('[data-action=repertoire]').click();
   await page.locator('#evName').fill('Passagem');
+  await expectCenteredBrand(page);
   const profileId=(await execute('profile_list',{},identity) as any).items[0].id;
   const all=async()=>(await execute('repertoire_list',{profileId},identity) as {items:Entry[]}).items;
   await page.locator('#body').fill('Eu li o cartaz na estação.');
@@ -41,6 +43,7 @@ test('rascunhos independentes preservam texto, notas, fichas e marcas em nova se
   await page.reload();
   await page.locator('[data-action=repertoire]').click();
   await go('open-list');
+  await expectCenteredBrand(page);
   await go('resume-rasc:rascunho:'+first.id);
   await expect(page.locator('#eu10')).toBeChecked();
   await expect(page.locator('#body')).toHaveValue('Eu li o cartaz na estação.');

@@ -10,14 +10,14 @@ button:disabled{opacity:.55;cursor:default}
 :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 /* One principal scroller for every route, with a stable reserved gutter. */
-.shell{width:100%;max-width:none;height:100dvh;margin-inline:auto;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;padding:calc(env(safe-area-inset-top) + 0px) calc(var(--app-inline-padding) + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(var(--app-inline-padding) + env(safe-area-inset-left))}
+.shell{container:header / inline-size;--header-inset:var(--app-inline-padding);width:100%;max-width:none;height:100dvh;margin-inline:auto;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;padding:calc(env(safe-area-inset-top) + 0px) calc(var(--app-inline-padding) + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(var(--app-inline-padding) + env(safe-area-inset-left))}
 .shell>.topbar,.shell>#connection-status,.shell>main:not(.course-main){width:100%;max-width:var(--form-width);margin-inline:auto}
 @media(max-width:360px){:root{--app-inline-padding:12px}}
 /* Header: balanced side columns keep the title stable; utilities wrap downward, never past two rows. */
-.topbar{container:header / inline-size;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--gap-action);min-height:56px;border-bottom:1px solid var(--surface-subtle)}
-.topbar:has(.back-actions:empty) .brand{grid-column:1 / 3;grid-row:1;justify-self:start}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--gap-action);min-height:56px;border-bottom:1px solid var(--surface-subtle)}
 .topbar .back-actions:empty{display:none}
-.brand{grid-column:2;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;font-size:1.25rem;font-weight:650;letter-spacing:-.55px;line-height:1.2;margin:0;text-align:center;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* Keep the mark on the viewport axis, including the reserved scrollbar and safe insets. */
+.brand{grid-column:2;grid-row:1;justify-self:center;translate:calc(50vw - 50cqw - var(--header-inset) - env(safe-area-inset-left)) 0;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;font-size:1.25rem;font-weight:650;letter-spacing:-.55px;line-height:1.2;margin:0;text-align:center;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .brand::before{content:"";display:block;flex:0 0 auto;inline-size:1.55em;block-size:1.55em;background:var(--brand-icon) center/contain no-repeat}
 .back-actions{grid-column:1;justify-self:start;display:flex;align-items:center;gap:var(--gap-action);min-width:0;flex-wrap:nowrap}
 .top-actions{grid-column:3;justify-self:end;display:flex;align-items:center;gap:var(--gap-action);flex-wrap:wrap;max-width:100%}
@@ -163,6 +163,6 @@ button:is([data-action=revoke],[data-action=prep-revoke],[data-action=reset-disc
  .topbar .icon-button{padding-inline:6px}
 }
 @container header (max-width:13rem){
- .topbar .brand{font-size:0;line-height:0}
- .topbar .brand::before{width:32px;height:32px}
+ .topbar .brand{font-size:20px}
+ .topbar{gap:4px}
 }

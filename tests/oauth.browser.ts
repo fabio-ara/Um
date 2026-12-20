@@ -1,5 +1,5 @@
 import {proofRoot} from './output.ts';
-import {openStudies} from './navigation-helpers.ts';
+import {expectCenteredBrand,openStudies} from './navigation-helpers.ts';
 import {test,expect} from '@playwright/test';
 import {randomBytes,createHash} from 'node:crypto';
 import {mkdir} from 'node:fs/promises';
@@ -56,6 +56,7 @@ test('pedido vencido encerra a conexão antes da senha, na aprovação e ao reab
  }
  async function ended(){
   await expect(page.getByRole('heading',{name:'Solicitação encerrada'})).toBeVisible();
+  await expectCenteredBrand(page);
   await expect(page.locator('input,button[data-action^="consent-"]')).toHaveCount(0);
  }
  async function login(){
@@ -72,6 +73,7 @@ test('pedido vencido encerra a conexão antes da senha, na aprovação e ao reab
   await expect(page.getByText(redirect,{exact:true})).toBeVisible();
   for(const [width,height] of [[320,480],[568,320],[390,844],[1024,720]]){
    await page.setViewportSize({width,height});
+   await expectCenteredBrand(page);
    const fits=await page.locator('.shell').evaluate(shell=>{
     const rect=shell.getBoundingClientRect();
     return shell.scrollWidth<=shell.clientWidth&&Array.from(shell.querySelectorAll('button,input,summary,details,h2')).every(el=>{
@@ -87,6 +89,7 @@ test('pedido vencido encerra a conexão antes da senha, na aprovação e ao reab
   await page.reload();await ended();
   await open();await login();
   await expect(page.getByRole('button',{name:'Autorizar conexão'})).toBeVisible();
+  await expectCenteredBrand(page);
   expect(logins).toBe(1);
   await expire();await page.getByRole('button',{name:'Autorizar conexão'}).click();await ended();
   expect((await ctx.admin.query('select 1 from um.oauth_grants where client_id=$1',[clientId])).rowCount).toBe(0);

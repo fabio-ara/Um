@@ -164,6 +164,7 @@
   --rec-papel:var(--surface-raised);
 }
 .shell:has(.records-root){
+  --header-inset:0px;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
 }
 .shell:has(.records-root) > .topbar,
@@ -253,13 +254,11 @@
 .records-root .tabs{display:flex;gap:2px;background:var(--rec-panel-bg);border-radius:11px;padding:3px;margin:6px 0 10px;overflow-x:auto}
 .records-root .tabs>button{flex:1;background:none;border:none;color:var(--rec-muted);border-radius:8px;padding:6px 4px;min-width:max-content;min-height:40px;font-size:14px}
 .records-root .tabs button[aria-pressed=true]{background:var(--rec-surface);color:var(--rec-accent-ink);box-shadow:var(--rec-shadow-tab);font-weight:600}
-.records-root .rec-top{display:flex;align-items:center;gap:4px;min-height:56px;height:auto;margin:0 0 12px;border-bottom:1px solid var(--rec-line);padding:0}
-.records-root .rec-brand{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;min-height:44px;background:none;border:0;padding:0;color:var(--brand-ink,var(--rec-ink));font-family:inherit;font-weight:650;font-size:20px;line-height:1;letter-spacing:-.55px;text-align:left;border-radius:0}
-.records-root .rec-brand:hover{background:transparent!important;border-color:transparent!important;color:var(--brand-ink,var(--rec-ink))}
-.records-root .rec-brand-mark{width:1.1em;height:1.35em;min-width:1.1em;font-size:1.875rem;line-height:1.35;background:var(--brand-icon,currentColor) center/1.04em 1.04em no-repeat;flex:none}
-.records-root .rec-brand-name{white-space:nowrap}
+.records-root .rec-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;min-height:56px;margin:0 0 12px;border-bottom:1px solid var(--rec-line)}
+.records-root .rec-start{display:flex;align-items:center;justify-self:start}
+.records-root .rec-top .brand{background:none;border:0;padding:0;color:var(--brand-ink,var(--rec-ink));font-family:inherit;font-weight:650;font-size:20px;line-height:1.2}
 .records-root .rec-back,.records-root [data-rec="internal-back"]{color:var(--rec-muted);margin-left:-10px;flex:none}
-.records-root .rec-nav{margin-left:auto;margin-right:-6px;display:flex;align-items:center;gap:1px;flex-wrap:nowrap}
+.records-root .rec-nav{justify-self:end;margin-right:-6px;display:flex;align-items:center;gap:1px;flex-wrap:nowrap}
 .records-root .rec-nav .icon{color:var(--rec-muted)}
 .records-root .titulo14{display:flex;align-items:center;gap:2px;margin:0 -6px 9px 0;flex-wrap:wrap}
 .records-root .titulo14 h1{flex:1;margin:0;font-size:18px;line-height:1.35;text-wrap:balance}
