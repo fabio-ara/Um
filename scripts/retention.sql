@@ -1,3 +1,7 @@
+-- Deleting a source cascades to files and revisions through independent
+-- foreign keys. Check the page references after both cascades have finished.
+alter table um.source_pages alter constraint source_pages_file_path_fkey deferrable initially deferred;
+
 -- Evaluative submissions stay attached to their edition, with one body.
 create or replace function um.discourse_author(target uuid) returns boolean language sql stable security definer set search_path=pg_catalog as $$
  select exists(select 1 from um.discourse_responses r join um.courses c on c.id=r.course_id join um.preparations p on p.id=c.preparation_id

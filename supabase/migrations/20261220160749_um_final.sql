@@ -3150,7 +3150,7 @@ ALTER TABLE ONLY um.source_block_index
     ADD CONSTRAINT source_block_index_source_id_revision_page_number_fkey FOREIGN KEY (source_id, revision, page_number) REFERENCES um.source_pages(source_id, revision, page_number) ON DELETE CASCADE;
 
 ALTER TABLE ONLY um.source_pages
-    ADD CONSTRAINT source_pages_file_path_fkey FOREIGN KEY (file_path) REFERENCES um.files(path);
+    ADD CONSTRAINT source_pages_file_path_fkey FOREIGN KEY (file_path) REFERENCES um.files(path) DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE ONLY um.source_pages
     ADD CONSTRAINT source_pages_source_id_revision_fkey FOREIGN KEY (source_id, revision) REFERENCES um.source_revisions(source_id, revision) ON DELETE CASCADE;
