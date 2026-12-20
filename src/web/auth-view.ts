@@ -2,11 +2,13 @@ import {renderUiIcon as commandIcon} from './icons.js';
 import {auth,appUrl,requireAccount} from './api.ts';
 import {iconButton,announce} from './dom.ts';
 
+export const loginFields='<label class="field">E-mail<input type="email" name="email" autocomplete="username" required></label><label class="field">Senha<input type="password" name="password" autocomplete="current-password" required></label>';
+
 export function mountAuth(root:HTMLElement,mode:'login'|'signup'|'recover'|'password',onDone:()=>void,accountId?:string){
  const controller=new AbortController(),{signal}=controller;
  const view=document.createElement('section');root.appendChild(view);
  if(mode==='password'&&!accountId){view.innerHTML='<p role="alert">O link de recuperação não está ativo. Solicite um novo link para recuperar o acesso.</p>'+iconButton('key','Solicitar recuperação de senha','recover');return ()=>controller.abort();}
- view.innerHTML=mode==='login'?`<form id="login"><label class="field">E-mail<input type="email" name="email" autocomplete="username" required></label><label class="field">Senha<input type="password" name="password" autocomplete="current-password" required></label><div class="submit-row">${iconButton('sign-in','Entrar','signin')}</div><p role="status" id="auth-status"></p></form><div class="auth-alternatives">${iconButton('','Criar conta','create-account')}${iconButton('','Usar código','use-code')}</div><p>Esqueceu a senha?</p>${iconButton('key','Recuperar acesso','recover')}`:
+ view.innerHTML=mode==='login'?`<form id="login">${loginFields}<div class="submit-row">${iconButton('sign-in','Entrar','signin','',{submit:true})}</div><p role="status" id="auth-status"></p></form><div class="auth-alternatives">${iconButton('','Criar conta','create-account')}${iconButton('','Usar código','use-code')}</div><p>Esqueceu a senha?</p>${iconButton('key','Recuperar acesso','recover')}`:
  mode==='signup'?`<p>Escolha o e-mail e a senha da sua conta.</p><form><label class="field">E-mail<input type="email" name="email" autocomplete="username" required></label><label class="field">Senha<input type="password" name="password" autocomplete="new-password" required minlength="8"></label><p class="muted">Use pelo menos oito caracteres.</p><div class="submit-row"><button type="submit" data-action="signup" aria-label="Criar conta" title="Criar conta" class="icon-button icon-button--labeled">${commandIcon('plus')}<span class="icon-button__label">Criar conta</span></button></div><p role="status" id="auth-status"></p></form>${iconButton('account','Já tenho conta','account')}`:
  mode==='recover'?`<h2>Recuperar acesso</h2><p>Informe o e-mail da sua conta. O link permite escolher uma nova senha no site do Um, também se você estiver usando o Android.</p><form><label class="field">E-mail<input type="email" name="email" autocomplete="username" required></label><div class="submit-row">${iconButton('ready-state','Enviar link de recuperação','send-recovery')}</div><p role="status" id="auth-status"></p></form>`:
  `<h2>Escolher nova senha</h2><form><label class="field">Nova senha<input type="password" name="password" autocomplete="new-password" required minlength="8"></label><label class="field">Confirmar nova senha<input type="password" name="confirm" autocomplete="new-password" required minlength="8"></label><div class="submit-row">${iconButton('save','Salvar nova senha','save-password')}</div><p role="status" id="auth-status"></p></form>`;
@@ -33,7 +35,7 @@ export function mountAuth(root:HTMLElement,mode:'login'|'signup'|'recover'|'pass
   finally{busy=false;if(!signal.aborted)form.querySelectorAll('button').forEach(b=>b.disabled=false);}
  };
  form.addEventListener('submit',e=>{e.preventDefault();void run(mode==='recover'?'send-recovery':mode==='password'?'save-password':mode==='signup'?'signup':'signin');},{signal});
- const clickAction=mode==='login'?'signin':mode==='recover'?'send-recovery':mode==='password'?'save-password':null;
+ const clickAction=mode==='recover'?'send-recovery':mode==='password'?'save-password':null;
  form.addEventListener('click',e=>{
   if(!clickAction||!(e.target instanceof Element))return;
   const button=e.target.closest<HTMLButtonElement>('button[data-action]');
