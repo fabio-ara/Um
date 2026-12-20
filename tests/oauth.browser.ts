@@ -2,7 +2,7 @@ import {proofRoot} from './output.ts';
 import {openStudies} from './navigation-helpers.ts';
 import {test,expect} from '@playwright/test';
 import {randomBytes,createHash} from 'node:crypto';
-import {readFile,mkdir} from 'node:fs/promises';
+import {mkdir} from 'node:fs/promises';
 import {localContext} from './local-context.ts';
 const origin=process.env.UM_PROOF_API_ORIGIN||'http://127.0.0.1:4417',resource=origin+'/mcp';
 test('consentimento real mantém sessão do aplicativo, conecta MCP e revoga pelo Um',async({page})=>{
@@ -32,4 +32,67 @@ test('consentimento real mantém sessão do aplicativo, conecta MCP e revoga pel
   const revoke=await fetch(origin+'/api/account_grant_set',{method:'POST',headers:{'X-Um-Version':'0.0.1',Authorization:'Bearer '+account.session.access_token,'content-type':'application/json'},body:JSON.stringify({operationId:crypto.randomUUID(),clientId,permission:'revoke'})});expect(revoke.status).toBe(200);
   const denied=await fetch(resource,{method:'POST',headers:{Authorization:'Bearer '+token,'content-type':'application/json',Accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:2,method:'tools/list'})});expect(denied.status).toBe(401);
  }finally{await page.close();if(clientId)await ctx.admin.query('delete from um.oauth_clients where id=$1',[clientId]);await ctx.close();}
+});
+
+test('pedido vencido encerra a conexão antes da senha, na aprovação e ao reabrir o link',async({page})=>{
+ const ctx=await localContext({closePool:false}),account=await ctx.accountSession();
+ const redirect='https://client.example.test/'+('x'.repeat(130));
+ const clientName='Conexão '+('A'.repeat(105));
+ let clientId='',logins=0;
+ page.on('request',r=>{if(r.url().includes('/token?grant_type=password'))logins++;});
+ async function open(){
+  const params={client_id:clientId,redirect_uri:redirect,response_type:'code',
+   code_challenge:createHash('sha256').update(randomBytes(32)).digest('base64url'),
+   code_challenge_method:'S256',state:randomBytes(24).toString('base64url'),resource,scope:'um.read'};
+  const result=await fetch(origin+'/oauth/authorize?'+new URLSearchParams(params),{redirect:'manual'});
+  expect(result.status).toBe(302);
+  await page.goto(result.headers.get('location')!);
+  await expect(page.getByRole('heading',{name:clientName})).toBeVisible();
+  await expect(page.getByText(/somente ler seus dados/)).toBeVisible();
+ }
+ async function expire(){
+  const result=await ctx.admin.query("update um.oauth_requests set expires_at=now()-interval '1 second' where client_id=$1 and expires_at>now()",[clientId]);
+  expect(result.rowCount).toBe(1);
+ }
+ async function ended(){
+  await expect(page.getByRole('heading',{name:'Solicitação encerrada'})).toBeVisible();
+  await expect(page.locator('input,button[data-action^="consent-"]')).toHaveCount(0);
+ }
+ async function login(){
+  await page.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);
+  await page.getByLabel('Senha',{exact:true}).fill(account.credentials.password);
+  await page.getByLabel('Senha',{exact:true}).press('Enter');
+ }
+ try{
+  const reg=await fetch(origin+'/oauth/register',{method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({client_name:clientName,redirect_uris:[redirect],token_endpoint_auth_method:'none'})});
+  expect(reg.status).toBe(201);clientId=(await reg.json() as any).client_id;
+  await open();
+  await page.locator('.consent-client summary').click();
+  await expect(page.getByText(redirect,{exact:true})).toBeVisible();
+  for(const [width,height] of [[320,480],[568,320],[390,844],[1024,720]]){
+   await page.setViewportSize({width,height});
+   const fits=await page.locator('.shell').evaluate(shell=>{
+    const rect=shell.getBoundingClientRect();
+    return shell.scrollWidth<=shell.clientWidth&&Array.from(shell.querySelectorAll('button,input,summary,details,h2')).every(el=>{
+     const box=el.getBoundingClientRect();
+     return box.left>=rect.left&&box.right<=rect.left+shell.clientWidth+.5&&el.scrollWidth<=el.clientWidth+1&&
+      (!el.matches('button,input,summary')||box.height>=44);
+    });
+   });
+   expect(fits,'Largura '+width).toBe(true);
+  }
+  await expire();await login();await ended();
+  expect(logins).toBe(0);
+  await page.reload();await ended();
+  await open();await login();
+  await expect(page.getByRole('button',{name:'Autorizar conexão'})).toBeVisible();
+  expect(logins).toBe(1);
+  await expire();await page.getByRole('button',{name:'Autorizar conexão'}).click();await ended();
+  expect((await ctx.admin.query('select 1 from um.oauth_grants where client_id=$1',[clientId])).rowCount).toBe(0);
+ }finally{
+  await page.close();
+  if(clientId)await ctx.admin.query('delete from um.oauth_clients where id=$1',[clientId]);
+  await ctx.close();
+ }
 });

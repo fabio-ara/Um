@@ -2,14 +2,14 @@ import {renderUiIcon} from './icons.js';
 
 export const escapeHtml=(v:unknown)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 
-export type IconButtonOptions={iconOnly?:boolean;visibleLabel?:string};
+export type IconButtonOptions={iconOnly?:boolean;visibleLabel?:string;submit?:boolean};
 
 export function iconButton(
  name:string|null|undefined,
  label:string,
  action:string,
  extra='',
- {iconOnly=false,visibleLabel=label}:IconButtonOptions={},
+ {iconOnly=false,visibleLabel=label,submit=false}:IconButtonOptions={},
 ):string{
  const accessible=visibleLabel!==label&&!label.includes(visibleLabel)?`${visibleLabel}: ${label}`:label;
  const safeLabel=escapeHtml(accessible),safeAction=escapeHtml(action);
@@ -23,7 +23,7 @@ export function iconButton(
  const className=symbolOnly?'icon-button icon-button--icon-only':'icon-button icon-button--labeled';
  const extraAttrs=extra.trim();
  const visible=symbolOnly?'':`<span class="icon-button__label">${escapeHtml(labelText)}</span>`;
- return `<button type="button" class="${className}" aria-label="${safeLabel}" title="${safeLabel}" data-action="${safeAction}"${extraAttrs?` ${extraAttrs}`:''}>${icon}${visible}</button>`;
+ return `<button type="${submit?'submit':'button'}" class="${className}" aria-label="${safeLabel}" title="${safeLabel}" data-action="${safeAction}"${extraAttrs?` ${extraAttrs}`:''}>${icon}${visible}</button>`;
 }
 
 export function renderBody(text:string){return text.split(/\n\s*\n/).map(p=>`<p dir="auto">${escapeHtml(p).replaceAll('\n','<br>')}</p>`).join('');}
