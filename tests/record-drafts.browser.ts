@@ -26,7 +26,7 @@ test('rascunhos independentes preservam texto, notas, fichas e marcas em nova se
   await go('more-menu');await go('more-notes');
   const note='  Texto da nota com espaços.  ';
   await page.locator('#noteTexto').fill(note);
-  await go('note-save');await go('exit-records');
+  await go('note-save');await page.locator('[data-action=studies]').click();
   await expect(page.locator('.study-home')).toBeVisible();
   const [first]=await all();expect(first.kind).toBe('rascunho');
   expect(first.body.detalhes.alteracoes.map((e:Entry)=>e.kind).sort()).toEqual(['ficha','marca','nota']);
@@ -35,7 +35,7 @@ test('rascunhos independentes preservam texto, notas, fichas e marcas em nova se
    await go('open-new-relato');
    await page.locator('#nomeTexto15').fill('Relato '+i);
    await page.locator('#texto15').fill('Texto '+i);
-   await go('exit-records');
+   await page.locator('[data-action=studies]').click();
    await expect(page.locator('.study-home')).toBeVisible();
    await page.locator('[data-action=repertoire]').click();
   }

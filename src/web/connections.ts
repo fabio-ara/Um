@@ -48,7 +48,6 @@ import './connections.css';
 export type ConnectionMountOptions = {
   profileId: string;
   api: (name: string, args: any) => Promise<any>;
-  onBack: () => void;
   open: (entry: Entry) => void;
 };
 
@@ -131,7 +130,6 @@ function entryTitleById(id: unknown): string {
 
 const styles = (): string => `
     <header class="connections-head">
-      <button type="button" class="icon-button icon-button--labeled" data-conn="back" aria-label="Voltar" title="Voltar">${icon('arrow-left')}<span class="icon-button__label">Voltar</span></button>
       <div class="connections-title">
         <h1>Conexões</h1>
         <p class="connections-subtitle" data-conn="subtitle">Escolha um evento para abrir suas conexões.</p>
@@ -1833,10 +1831,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     if (!target || !section.contains(target)) return;
     const action = target.dataset.conn;
     if (!action) return;
-    if (action !== 'back') panelFocus = false;
-    else options.onBack();
-
-    if (action === 'back') return;
+    panelFocus = false;
     if (action === 'clear-event-search') {
       clearPickerSearch();
       return;

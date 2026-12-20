@@ -55,7 +55,7 @@ test('duas cenas do mesmo parágrafo preservam a primeira revisão, CRLF e posi�
   ];
   const preview=await execute('repertoire_preview',{profileId,changes,dataEpochs},identity) as any;
   await execute('repertoire_apply',{profileId,changes,operationId:uuid(),dataEpochs,seal:preview.seal},identity);
-  await action('exit-records').click();await expect(page.locator('.study-home')).toBeVisible();
+  await page.locator('[data-action=studies]').click();await expect(page.locator('.study-home')).toBeVisible();
   await page.locator('[data-action=repertoire]').click();
   await action('open-list').click();await action('tab:2').click();await action('relato:'+id).click();
   await action('delete-relato:'+id).click();await action('sheet-confirm').click();

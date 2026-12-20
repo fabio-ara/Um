@@ -12,9 +12,9 @@ import {parsePageInput,reconcileTab,type ReaderTab as Tab} from './course-naviga
 import type {CoursePackage,CourseScreen,CourseActivity} from '../course-contracts.ts';
 import type {OfflineStore} from './offline.ts';
 
-export async function mountCourseWorkspace(root:HTMLElement,options:{courseId:string;editionId?:string;profileId:string;api:StudyApi;store:OfflineStore;onExit:(metadata?:{contest:string;role:string})=>void;onHome?:()=>void;onAccount?:()=>void;onSync?:()=>Promise<string>}){
+export async function mountCourseWorkspace(root:HTMLElement,options:{courseId:string;editionId?:string;profileId:string;api:StudyApi;store:OfflineStore;onSync?:()=>Promise<string>}){
  const {api,store}=options,controller=new AbortController(),{signal}=controller;
- let tabs=(await store.record('course-tabs') as Tab[]|null)??[],active:string|null=null,courseId=options.courseId,publicationRevision=0,mode:'index'|'reader'|'review'|'marks'='index',disposed=false,busy=false,leaving=false;
+ let tabs=(await store.record('course-tabs') as Tab[]|null)??[],active:string|null=null,courseId=options.courseId,publicationRevision=0,mode:'index'|'reader'|'review'|'marks'='index',disposed=false,busy=false;
  let pendingEvents:Promise<unknown>=Promise.resolve();
  const discoursePreferences=new Map<string,any>(),discourseResponses=new Map<string,any[]>(),discourseIds=new Map<string,string>();
  const groups=studyGroups(api,signal,text=>{const node=root.querySelector<HTMLElement>('.course-group-status');if(node){node.textContent=text;node.title=text;}});
@@ -46,8 +46,8 @@ export async function mountCourseWorkspace(root:HTMLElement,options:{courseId:st
  const persistTabs=()=>disposed?Promise.resolve():store.putRecord('course-tabs',[...tabs,...deferred]);
  await persistTabs();
  root.classList.add('course-main');
- root.innerHTML=`<section class="course-workspace"><header class="course-header" aria-label="Estudo"><div class="course-header-controls">${iconButton('arrow-left','Voltar','c-back')}${iconButton('home','Início','c-home')}<span class="brand">Um</span>${iconButton('cloud','Sincronizar','c-sync')}${iconButton('account','Conta e perfis','c-account','',{visibleLabel:'Conta'})}</div></header><div class="course-tabbar" role="tablist" aria-label="Índice, assuntos e fontes"><div class="course-tabbar-controls" role="presentation"><button type="button" role="tab" class="course-index-tab icon-button icon-button--labeled" data-action="c-index" aria-controls="course-panel" aria-label="Índice">${commandIcon('book-open')}<span class="icon-button__label">Índice</span></button><div class="course-tabs" role="presentation"></div></div></div><div id="course-panel" class="course-reading" role="tabpanel" tabindex="-1"><div class="course-content"></div></div><footer class="course-footer"><div class="course-footer-controls">${iconButton('arrow-left','Tela anterior','c-prev','',{visibleLabel:'Anterior'})}<div class="course-position"></div>${iconButton('bookmark','Marcar tela','c-bookmark','',{visibleLabel:'Marcar'})}${iconButton('arrow-right','Próxima tela','c-next','',{visibleLabel:'Próxima'})}<p class="course-group-status" aria-label="Posição compartilhada"></p></div></footer><dialog class="course-sync"><h2>Conexão e dados locais</h2><p class="course-sync-message" role="status"></p>${iconButton('close','Fechar conexão','c-sync-close')}</dialog><dialog class="course-context"><div class="context-body"></div><button type="button" data-action="c-context-close" aria-label="Fechar" class="icon-button icon-button--labeled">${commandIcon('close')}<span class="icon-button__label">Fechar</span></button></dialog><p class="course-status sr-only" role="status"></p></section>`;
- const reading=root.querySelector<HTMLElement>('.course-reading')!,content=root.querySelector<HTMLElement>('.course-content')!,tabstrip=root.querySelector<HTMLElement>('.course-tabs')!,tabbar=root.querySelector<HTMLElement>('.course-tabbar')!,position=root.querySelector<HTMLElement>('.course-position')!;
+ root.innerHTML=`<section class="course-workspace"><div class="course-tabbar"><div class="course-tabbar-controls">${iconButton('cloud','Sincronizar','c-sync','',{iconOnly:true})}<div class="course-tablist" role="tablist" aria-label="Índice, assuntos e fontes"><button type="button" role="tab" class="course-index-tab icon-button icon-button--labeled" data-action="c-index" aria-controls="course-panel" aria-label="Índice">${commandIcon('book-open')}<span class="icon-button__label">Índice</span></button><div class="course-tabs" role="presentation"></div></div></div></div><div id="course-panel" class="course-reading" role="tabpanel" tabindex="-1"><div class="course-content"></div></div><footer class="course-footer"><div class="course-footer-controls">${iconButton('arrow-left','Tela anterior','c-prev','',{visibleLabel:'Anterior'})}<div class="course-position"></div>${iconButton('bookmark','Marcar tela','c-bookmark','',{visibleLabel:'Marcar'})}${iconButton('arrow-right','Próxima tela','c-next','',{visibleLabel:'Próxima'})}<p class="course-group-status" aria-label="Posição compartilhada"></p></div></footer><dialog class="course-sync"><h2>Conexão e dados locais</h2><p class="course-sync-message" role="status"></p>${iconButton('close','Fechar conexão','c-sync-close')}</dialog><dialog class="course-context"><div class="context-body"></div><button type="button" data-action="c-context-close" aria-label="Fechar" class="icon-button icon-button--labeled">${commandIcon('close')}<span class="icon-button__label">Fechar</span></button></dialog><p class="course-status sr-only" role="status"></p></section>`;
+ const reading=root.querySelector<HTMLElement>('.course-reading')!,content=root.querySelector<HTMLElement>('.course-content')!,tabstrip=root.querySelector<HTMLElement>('.course-tabs')!,tabbar=root.querySelector<HTMLElement>('.course-tablist')!,position=root.querySelector<HTMLElement>('.course-position')!;
  const current=()=>tabs.find(t=>t.id===active);
  const button=(action:string)=>root.querySelector<HTMLButtonElement>(`[data-action="${action}"]`)!;
  const save=async()=>{const t=current();if(t&&mode==='reader')t.scroll=reading.scrollTop;await persistTabs();};
@@ -117,9 +117,8 @@ export async function mountCourseWorkspace(root:HTMLElement,options:{courseId:st
  async function openScreen(screenId:string,review=false,reviewActivityId?:string){const pkg=selectedPackage()!,s=pkg.screens.find(s=>s.id===screenId);if(!s)throw Error('Tela indisponível.');const topic=pkg.plan.topics.find(t=>t.id===s.topicId)!;await save();const t:Tab={id:crypto.randomUUID(),kind:'topic',courseId,editionId:pkg.editionId,topicId:topic.id,screenId,revision:pkg.revision,title:review?'Revisão · '+topic.title:topic.title,scroll:0,review,reviewActivityId};tabs.push(t);active=t.id;mode='reader';await remember(t);await persistTabs();await draw(true);}
  async function navigate(t:Tab,index:number){const {ids}=pageOf(t);if(index<0||index>=ids.length)return;for(const q of offered(t))await event('retrieval',t,screenFor(t)!,{variantId:q.id,action:'continue'});retrievalFeedback.delete(t.id);t.screenId=ids[index];t.scroll=0;await remember(t);await persistTabs();await draw(true);}
  async function act(target:HTMLElement){
-  if(disposed||leaving)return;const action=target.dataset.action,t=current();
+  if(disposed)return;const action=target.dataset.action,t=current();
   if(await groups.handle(target,content,selectedPackage().courseId)){await draw();return;}
-  if(action==='c-back'||action==='c-home'||action==='c-account'){leaving=true;root.querySelectorAll<HTMLButtonElement>('.course-header button').forEach(b=>b.disabled=true);try{await save();if(disposed)return;if(action==='c-back')options.onExit(selectedPackage()!.metadata);else (action==='c-home'?options.onHome??options.onExit:options.onAccount??options.onExit)();}catch(e){leaving=false;root.querySelectorAll<HTMLButtonElement>('.course-header button').forEach(b=>b.disabled=false);throw e;}return;}
   if(action==='c-context-close'){root.querySelector<HTMLDialogElement>('.course-context')!.close();return;}
   if(action==='c-context'){const pkg=selectedPackage(),r=await api('course_context_get',{courseId:pkg.courseId,publicationRevision:pkg.revision});root.querySelector('.context-body')!.innerHTML=`<h2>Contexto e orientações desta edição</h2><p>${esc(r.notice)}</p>${r.limitedContext?'<p>Este acesso não permite consultar todas as referências. O titular pode vê-las em seu repertório.</p>':''}${r.context.map((item:any)=>`<article><p>${esc(item.provenance?.questionPrompt??'Referência autorizada')}</p><p>${esc(typeof item.value==='string'?item.value:JSON.stringify(item.value))}</p></article>`).join('')}${['pedagogical','editorial'].map(kind=>`<details><summary>${kind==='pedagogical'?'Orientação pedagógica':'Orientação editorial'}</summary><pre>${esc(r.prompts[kind]?.text??'Snapshot indisponível nesta publicação histórica.')}</pre></details>`).join('')}`;root.querySelector<HTMLDialogElement>('.course-context')!.showModal();return;}
   if(action==='c-sync'){const message=await options.onSync?.();if(disposed)return;root.querySelector('.course-sync-message')!.textContent=message??'Conectado';const dialog=root.querySelector<HTMLDialogElement>('.course-sync')!;dialog.querySelector('[data-reset-recovery]')?.remove();const recovery=document.createElement('div');recovery.dataset.resetRecovery='';dialog.append(recovery);await mountResetRecovery(recovery,options.store);dialog.showModal();return;}
@@ -150,10 +149,11 @@ export async function mountCourseWorkspace(root:HTMLElement,options:{courseId:st
   if(action==='c-jump'){const index=validatePage();if(index!==null){position.querySelector('input')?.blur();await navigate(t,index);}return;}
   if(action==='c-prev'||action==='c-next'){if(!t.review)await navigate(t,pageOf(t).index+(action==='c-next'?1:-1));}
  }
+ let command=Promise.resolve();
  function run(target:HTMLElement){
   if(disposed||busy||(target instanceof HTMLButtonElement&&target.disabled))return;
   const before=structuredClone({tabs,active,courseId,publicationRevision,mode});busy=true;root.setAttribute('aria-busy','true');
-  void pendingEvents.then(()=>act(target)).catch(async e=>{if(disposed)return;({tabs,active,courseId,publicationRevision,mode}=before);try{await persistTabs();await draw();}catch{}announce(e.message);content.insertAdjacentHTML('afterbegin',`<p role="alert" class="error">${esc(e.message)}</p>`);}).finally(()=>{busy=false;if(!disposed)root.setAttribute('aria-busy','false');});
+  command=pendingEvents.then(()=>act(target)).catch(async e=>{if(disposed)return;({tabs,active,courseId,publicationRevision,mode}=before);try{await persistTabs();await draw();}catch{}announce(e.message);content.insertAdjacentHTML('afterbegin',`<p role="alert" class="error">${esc(e.message)}</p>`);}).finally(()=>{busy=false;if(!disposed)root.setAttribute('aria-busy','false');});
  }
 
  root.addEventListener('keydown',e=>{if((e.target as HTMLElement).id==='course-page'&&e.key==='Enter'){e.preventDefault();if(validatePage()!==null)run(button('c-jump'));}},{signal});
@@ -163,5 +163,13 @@ export async function mountCourseWorkspace(root:HTMLElement,options:{courseId:st
  tabbar.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const all=[...tabbar.querySelectorAll<HTMLButtonElement>('[role=tab]')],i=all.indexOf(document.activeElement as HTMLButtonElement);if(i<0)return;e.preventDefault();all[e.key==='Home'?0:e.key==='End'?all.length-1:(i+(e.key==='ArrowRight'?1:all.length-1))%all.length]?.focus();},{signal});
  const tabsObserver=new ResizeObserver(revealActiveTab);tabsObserver.observe(tabstrip);
  for(const name of ['pagehide','um-flush'])window.addEventListener(name,()=>void save().catch(()=>{}),{signal});
- await draw();return (discard=false)=>{if(disposed)return;if(!discard)void save().catch(()=>{});disposed=true;tabsObserver.disconnect();endObserver.disconnect();controller.abort();root.classList.remove('course-main');};
+ await draw();
+ return {
+  async beforeLeave(){
+   await command;
+   await pendingEvents;
+   if(!disposed)await save();
+  },
+  dispose(discard=false){if(disposed)return;if(!discard)void save().catch(()=>{});disposed=true;tabsObserver.disconnect();endObserver.disconnect();controller.abort();root.classList.remove('course-main');}
+ };
 }

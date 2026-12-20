@@ -29,7 +29,51 @@ test('consentimento real mantém sessão do aplicativo, conecta MCP e revoga pel
   const refused=await rpc('tools/call',{name:'repertoire_list',arguments:{profileId:crypto.randomUUID()}});expect(refused.result.isError).toBe(true);expect(refused.result.structuredContent.error.code).toBe('FORBIDDEN');
   const called=await rpc('tools/call',{name:'capabilities',arguments:{}});expect(called.result.structuredContent.data.version).toBe('0.0.1');
   expect(called.result.structuredContent.data.tasks.sort()).toEqual(listed.result.tools.map((t:any)=>t.name).sort());
-  const revoke=await fetch(origin+'/api/account_grant_set',{method:'POST',headers:{'X-Um-Version':'0.0.1',Authorization:'Bearer '+account.session.access_token,'content-type':'application/json'},body:JSON.stringify({operationId:crypto.randomUUID(),clientId,permission:'revoke'})});expect(revoke.status).toBe(200);
+  // Use a fresh browser session for the consenting user. The visitor's session stays untouched.
+  const signed=await page.context().browser()!.newPage({viewport:{width:390,height:844}});
+  try{
+   await signed.goto(process.env.UM_PROOF_APP_ORIGIN||'http://127.0.0.1:4419');
+   await signed.getByLabel('E-mail',{exact:true}).fill(account.credentials.email);
+   await signed.getByLabel('Senha',{exact:true}).fill(account.credentials.password);
+   await signed.locator('[data-action=signin]').click();
+   await expect(signed.locator('#studies')).toHaveAttribute('aria-busy','false');
+   await signed.locator('[data-action=account]').click();
+   const app=signed.locator('.access-card');
+   const expand=()=>app.locator('summary').click();
+   const access=app.getByLabel('Acesso ao repertório');
+   const save=app.locator('[data-action=access-save]');
+   const dialog=signed.getByRole('dialog');
+   const click=(name:string)=>dialog.locator('[data-confirm='+name+']').click();
+   await expect(app).toHaveCount(1);
+   await expand();
+   await access.selectOption('write');await save.click();
+   await expect(app.locator('summary')).toContainText('Leitura e edição até');
+   for(const width of [320,390,1280]){
+    await signed.setViewportSize({width,height:860});
+    await expectCenteredBrand(signed);
+    await signed.screenshot({path:proofRoot+'/web/autorizacoes-'+width+'.png'});
+   }
+   await expand();
+   await signed.setViewportSize({width:320,height:480});
+   await access.selectOption('source');
+   await expect(app.locator('.source-picker')).toContainText('Nenhum relato salvo');
+   await expect(save).toBeDisabled();
+   await access.selectOption('read');await save.click();
+   await expect(app.locator('summary')).toContainText('Somente leitura até');
+   await expand();
+   await access.selectOption('revoke');await save.click();
+   await click('cancel');await expect(app.locator('summary')).toContainText('Somente leitura até');
+   await save.click();await click('remove');
+   await expect(app.locator('summary')).toContainText('Sem acesso ao repertório');
+   await signed.reload();await signed.locator('[data-action=account]').click();
+   await expect(app.locator('summary')).toContainText('Sem acesso ao repertório');
+   await expand();await expect(save).toBeDisabled();
+   const disconnect=app.locator('[data-action=access-disconnect]');
+   await disconnect.click();await click('cancel');await expect(disconnect).toBeVisible();
+   expect((await rpc('tools/call',{name:'capabilities',arguments:{}})).result.structuredContent.ok).toBe(true);
+   await disconnect.click();await click('remove');
+   await expect(signed.locator('#grants')).toContainText('Nenhum aplicativo conectado.');
+  }finally{await signed.close();}
   const denied=await fetch(resource,{method:'POST',headers:{Authorization:'Bearer '+token,'content-type':'application/json',Accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:2,method:'tools/list'})});expect(denied.status).toBe(401);
  }finally{await page.close();if(clientId)await ctx.admin.query('delete from um.oauth_clients where id=$1',[clientId]);await ctx.close();}
 });
@@ -78,7 +122,7 @@ test('pedido vencido encerra a conexão antes da senha, na aprovação e ao reab
     const rect=shell.getBoundingClientRect();
     return shell.scrollWidth<=shell.clientWidth&&Array.from(shell.querySelectorAll('button,input,summary,details,h2')).every(el=>{
      const box=el.getBoundingClientRect();
-     return box.left>=rect.left&&box.right<=rect.left+shell.clientWidth+.5&&el.scrollWidth<=el.clientWidth+1&&
+     return box.left>=rect.left+shell.clientLeft-.5&&box.right<=rect.left+shell.clientLeft+shell.clientWidth+.5&&el.scrollWidth<=el.clientWidth+1&&
       (!el.matches('button,input,summary')||box.height>=44);
     });
    });

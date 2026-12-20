@@ -6,6 +6,7 @@ import {announce,escapeHtml as esc,iconButton} from './dom.ts';
 export interface ProfileViewOptions {
   accountId: string;
   api: (task: string, args: Record<string, unknown>) => Promise<any>;
+  onProfiles: (profiles: Profile[]) => void;
   onInvalidated: (profileId: string) => Promise<void>;
 }
 
@@ -40,9 +41,9 @@ function labelFor(key: string): string {
   return FIELD_LABELS[key] ?? key.replace(/[_-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
-function nickname(profile: Profile): string {
+export function profileName(profile: Profile, accountId: string): string {
   const fields = profile.fields || {};
-  return fields.name || fields.nome || fields.apelido || fields.displayName || fields.display_name || fields.nickname || 'Perfil sem apelido';
+  return fields.name || fields.nome || fields.apelido || fields.displayName || fields.display_name || fields.nickname || (profile.holderId===accountId?'Meu perfil':'Perfil compartilhado');
 }
 
 function descriptionOf(profile: Profile): string {
@@ -98,6 +99,7 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
     }
   };
   const accountId = options.accountId;
+  const nickname = (profile:Profile)=>profileName(profile,accountId);
   const controller = new AbortController();
   const view = document.createElement('section');
   const headingId = `profile-view-title-${++mountSequence}`;
@@ -251,17 +253,6 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
     return 'Acesso autorizado';
   };
 
-  const badges = (profile: Profile): string => {
-    const items: string[] = [];
-    if (isCreator(profile)) items.push('<span class="profile-badge creator">Criador</span>');
-    if (isHolder(profile)) items.push('<span class="profile-badge holder">Titular</span>');
-    if (isCreator(profile) && !profile.holderId) items.push('<span class="profile-badge">Sem titular</span>');
-    if (isCreator(profile) && profile.holderId && !isHolder(profile)) items.push('<span class="profile-badge">Titular em outra conta</span>');
-    if (isHolder(profile) && !isCreator(profile)) items.push('<span class="profile-badge">Criado por outra conta</span>');
-    if (isCreator(profile) && profile.creatorAccess === false) items.push('<span class="profile-badge">Acesso do criador retirado</span>');
-    return items.join('');
-  };
-
   const editForm = (profile: Profile, ref: string): string => {
     const draft = drafts.get(profile.id) || {...profile.fields};
     const fields = editableKeys(profile).map(key => fieldControl(key, String(draft[key] ?? ''))).join('');
@@ -331,10 +322,10 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
     const disabled = busy ? ' disabled' : '';
     const actions: string[] = [];
     if (canEdit(profile)) {
-      actions.push(iconButton('edit', editing ? 'Fechar edição deste perfil' : 'Editar este perfil', 'profile-edit', `data-profile="${ref}" aria-pressed="${editing}"${disabled}`));
+      actions.push(iconButton('edit', editing ? 'Fechar edição deste perfil' : 'Editar este perfil', 'profile-edit', `data-profile="${ref}" aria-pressed="${editing}"${disabled}`,{visibleLabel:editing?'Fechar edição':'Editar'}));
     }
     if (canExport(profile)) {
-      actions.push(iconButton('book-open', 'Exportar dados deste perfil', 'profile-export', `data-profile="${ref}" aria-pressed="${exporting}"${disabled}`));
+      actions.push(iconButton('book-open', 'Exportar dados deste perfil', 'profile-export', `data-profile="${ref}" aria-pressed="${exporting}"${disabled}`,{visibleLabel:'Exportar'}));
     }
     if (canRevokeCreator(profile)) {
       actions.push(iconButton('sign-out', 'Retirar acesso do criador', 'profile-revoke', `data-profile="${ref}"${disabled}`));
@@ -342,15 +333,11 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
     if (canMakePrivate(profile)) {
       actions.push(iconButton('offline', 'Tornar este perfil privado', 'profile-private', `data-profile="${ref}"${disabled}`));
     }
-    if (canDelete(profile)) {
-
-    }
-    return `<article class="profile-card" data-card="${ref}">
+    return `<article class="card profile-card" data-card="${ref}">
       <div class="profile-card-head">
         <div class="profile-identity">
           <h3 class="profile-name">${esc(nickname(profile))}</h3>
-          <div class="profile-badges">${badges(profile)}</div>
-          <p class="profile-meta">${esc(roleText(profile))} · ${profile.visibility === 'public' ? 'Público' : 'Privado'}${!canEdit(profile) && !canManage(profile) ? ' · Somente leitura' : ''}</p>
+          <p class="profile-meta">${esc(roleText(profile))}${isCreator(profile)&&profile.creatorAccess===false?' · Acesso do criador retirado':''} · ${profile.visibility === 'public' ? 'Público' : 'Privado'}${!canEdit(profile) && !canManage(profile) ? ' · Somente leitura' : ''}</p>
         </div>
         ${actions.length ? `<div class="profile-actions">${actions.join('')}</div>` : ''}
       </div>
@@ -367,17 +354,13 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
   const render = () => {
     if (disposed) return;
     view.innerHTML = `<div class="profile-view-head">
-      <div>
-        <h2 id="${headingId}" tabindex="-1">Perfis</h2>
-        <p class="muted">Seus dados e os perfis que você pode acompanhar.</p>
-      </div>
+      <h2 id="${headingId}" tabindex="-1">Perfis</h2>
     </div>
     <p class="profile-status" data-status role="status" aria-live="polite">${esc(statusMessage)}</p>
     ${loadError ? `<div class="profile-load-error" role="alert"><p>${esc(loadError)}</p><button type="button" class="profile-button icon-button icon-button--labeled" data-action="profile-reload" aria-label="Tentar novamente">${commandIcon('reset')}<span class="icon-button__label">Tentar novamente</span></button></div>` : ''}
     ${!loaded && !loadError ? '<p class="profile-empty" role="status">Carregando perfis…</p>' : ''}
     <div class="profile-list">${profiles.map(card).join('')}</div>
     ${loaded && !profiles.length && !loadError ? '<p class="profile-empty">Nenhum perfil próprio ou autorizado nesta conta.</p>' : ''}`;
-    for(const button of view.querySelectorAll<HTMLButtonElement>('button.profile-button')){const label=button.getAttribute('aria-label')||button.textContent?.trim()||'Ação';button.setAttribute('aria-label',label);button.title=label;button.classList.add('icon-button','icon-button--labeled');button.innerHTML='<span class="icon-button__label">'+esc(label)+'</span>';}
   };
 
   const rebuildIndex = () => {
@@ -436,11 +419,13 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
       loaded = true;
       setStatus('');
       render();
+      options.onProfiles(profiles);
     } catch (error) {
       if (controller.signal.aborted) return;
       loadError = messageOf(error);
       loaded = true;
       render();
+      options.onProfiles([]);
       announce(loadError);
     }
   };
@@ -503,6 +488,7 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
       editRef = null;
       finishBusy(submit);
       setStatus('Alterações do perfil salvas.');
+      options.onProfiles(profiles);
       render();
       focusAction('profile-edit', refFor(profile.id));
     } catch (error) {
@@ -540,6 +526,7 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
         if (deleteRef === ref) deleteRef = null;
         if (exportRef === ref) exportRef = null;
         rebuildIndex();
+        options.onProfiles(profiles);
       }
 
       const clean = await invalidate(profile.id);

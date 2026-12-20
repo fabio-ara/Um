@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 0.0.1 · Android 36
+
+- Estudar, Meu repertório, Conta e o leitor de cursos compartilham o cabeçalho e a navegação. O editor guarda o rascunho ao trocar de área.
+- Os perfis ocupam a largura do formulário. A Conta reúne as permissões de cada aplicativo em um só lugar e diferencia a retirada de acesso ao repertório da desconexão da conta.
+- O tema pode mudar sem fechar a edição. A opção de retomar a remoção de arquivos aparece quando há pendências.
+
 ## 0.0.1 · Android 35
 
 - A marca ॐ Um fica no centro da tela, inclusive no repertório e no leitor de cursos.
