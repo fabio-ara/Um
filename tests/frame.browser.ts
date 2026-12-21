@@ -55,7 +55,7 @@ test('moldura pintada e controles permanecem no lugar em todos os estados de lei
   await action(page,'c-sync');await expect(page.getByRole('dialog')).toContainText('Não foi possível confirmar a sincronização.');await expect(page.getByRole('dialog')).toContainText('Aguarde antes de enviar mais operações.');await page.getByRole('button',{name:'Fechar conexão',exact:true}).click();await page.unroute('**/api/data_epoch_get');
   await page.getByRole('tab',{name:'Índice',exact:true}).focus();await page.keyboard.press('Enter');await idle(page);await expect(page.locator('.course-reading')).toBeFocused();
   await expect(page.locator('.course-reading')).toHaveCSS('outline-style','none');await expect(page.locator('.course-content')).toHaveCSS('outline-style','solid');
-  const focus=await page.locator('.course-content').boundingBox();expect(focus!.width).toBe(760);await page.screenshot({path:dir+'/keyboard-focus-1920.png'});
+  const focus=await page.locator('.course-content').boundingBox();expect(focus!.width).toBe(960);await page.screenshot({path:dir+'/keyboard-focus-1920.png'});
   await writeFile(dir+'/frame-geometry.json',JSON.stringify(rows,null,2));
  }finally{await ctx.close();}
 });

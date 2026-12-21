@@ -21,7 +21,6 @@ const sections={
  editionProgress:'select edition_id as id,* from um.course_edition_progress where profile_id=$1',
  courses:'select * from um.courses where profile_id=$1',
  coursePublications:"select p.course_id::text||':'||p.revision::text as id,p.* from um.course_publications p join um.courses c on c.id=p.course_id where c.profile_id=$1",
- courseProgress:'select edition_id as id,* from um.course_edition_progress where profile_id=$1',
  courseAttempts:'select * from um.course_attempts where profile_id=$1',
  questionnaires:'select * from um.questionnaires where profile_id=$1',
  questionnaireVersions:"select qv.questionnaire_id::text||':'||qv.revision::text as id,qv.* from um.questionnaire_versions qv join um.questionnaires q on q.id=qv.questionnaire_id where q.profile_id=$1",
@@ -66,6 +65,6 @@ export async function personalExportTask(identity:Identity,task:keyof typeof per
    const stat=(await db.query(`select count(*)::int total,md5(coalesce(string_agg(md5(to_jsonb(e)::text),'' order by e.id),'')) signature from (${sections[name]}) e`,[a.profileId])).rows[0];
    inventory.push({name,...stat});
   }
-  return {format:'um-personal-export/2',exportedAt:new Date().toISOString(),profile,sections:inventory.map(({name,total})=>({name,total})),snapshot:contentHash({profile,inventory}),retention:{personal:'Perfil, formulários, respostas, estado, apoios e justificativas são dados desta exportação.',preparedFiles:'Arquivos preparados são obtidos separadamente quando os direitos permitem. O índice registra as restrições.',externalCopies:'Cópias exportadas para fora do Um não podem ser recolhidas pelo serviço.'}};
+  return {format:'um-personal-export/2',exportedAt:new Date().toISOString(),profile,sections:inventory.map(({name,total})=>({name,total})),snapshot:contentHash({profile,inventory}),retention:{personal:'Perfil, repertório, preparações, respostas discursivas, cursos, questionários e progresso de estudo são dados desta exportação.',preparedFiles:'Arquivos preparados são obtidos separadamente quando os direitos permitem. O índice registra as restrições.',externalCopies:'Cópias exportadas para fora do Um não podem ser recolhidas pelo serviço.'}};
  });
 }

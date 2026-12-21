@@ -7,7 +7,7 @@ import './style.css';
 import {auth,remote,mcpUrl,recoveryLink,requireAccount} from './api.ts';
 import {gettingStarted,allPages} from './getting-started.ts';
 import {mountAuth} from './auth-view.ts';
-import {escapeHtml as esc,iconButton,announce} from './dom.ts';
+import {escapeHtml as esc,iconButton,announce,fitSheet} from './dom.ts';
 import {mountPreparation,preparationStatus} from './preparation-view.ts';
 import {mountForm} from './form-view.ts';
 import {mountProfiles,profileName} from './profile-view.ts';
@@ -22,6 +22,10 @@ import {contestTree,contestDisciplineCard,contestCard,editionCard} from './navig
 import {installIconHints} from './icon-hints.ts';
 import type {Session} from '@supabase/supabase-js';
 installIconHints();
+window.addEventListener('resize',()=>{
+ document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach(fitSheet);
+});
+
 const app=document.getElementById('app')!;let session:Session|null=null,profileId:string|null=null,dispose:((discard?:boolean)=>void)|undefined,screen='home';
 const clients=new Map<string,Awaited<ReturnType<typeof studyClient>>>();
 let activeCourseClient:Awaited<ReturnType<typeof courseClient>>|null=null,selectedContest:string|null=null,selectedDiscipline:string|null=null;
@@ -32,7 +36,10 @@ async function coursesClient(profile:string){const guest=getCodeSession(),accoun
 let accountEpoch=0,accountCleanup:Promise<void>=Promise.resolve(),recoveryPending=recoveryLink,creatingProfile=false;
 async function client(profile='account'){const accountId=session?.user.id,epoch=accountEpoch;if(!accountId)throw Error('Entre na conta.');await accountCleanup;if(epoch!==accountEpoch)throw Error('A conta mudou. Reabra o estudo.');const key=[accountId,profile].join(':');let value=clients.get(key);if(!value){value=await studyClient(accountId,profile);if(epoch!==accountEpoch){value.close();throw Error('A conta mudou. Reabra o estudo.');}clients.set(key,value);}return value;}
 async function api(task:string,args:Record<string,unknown>){return (await client()).api(task,args);}
-let theme=localStorage.getItem('um-theme')||'system';function setTheme(){const dark=theme==='dark'||theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.colorMode=dark?'dark':'light';}setTheme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setTheme);
+const themeNames={system:'Sistema',light:'Claro',dark:'Escuro'};
+const storedTheme=localStorage.getItem('um-theme');
+let theme:keyof typeof themeNames=storedTheme==='light'||storedTheme==='dark'?storedTheme:'system';
+function setTheme(){const dark=theme==='dark'||theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.colorMode=dark?'dark':'light';}setTheme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setTheme);
 let beforeLeave:(()=>Promise<void>)|null=null;
 let accountOrigin:'home'|'repertoire'='home';
 let leaving=false;
@@ -266,7 +273,7 @@ async function studyHome(root:HTMLElement,profile:string){
 }
 
 function themeAction(){
- return iconButton('theme-'+theme,'Tema: '+({system:'sistema',light:'claro',dark:'escuro'}[theme]||'sistema'),'theme');
+ return iconButton('theme-'+theme,'Tema '+themeNames[theme],'theme','',{visibleLabel:themeNames[theme]});
 }
 
 async function account(root:HTMLElement){

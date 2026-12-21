@@ -65,7 +65,7 @@
 .course-index small{color:var(--muted);white-space:nowrap}
 .course-course-pick{background:none;color:var(--accent);border:0;font:inherit;font-weight:600;min-height:44px;text-align:start;padding:4px}
 .course-review-item{margin:12px 0}
-.course-citations{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.course-citations{display:grid;grid-template-columns:var(--action-columns);gap:var(--gap-action);margin-top:28px}
 .course-citations button{min-height:44px;border:1px solid var(--border);border-radius:8px;padding:8px 12px;background:var(--surface);color:var(--action-primary)}
 .course-feedback{border:1px solid var(--border);border-radius:12px;background:var(--surface-subtle);padding:14px}
 .course-workspace button[aria-pressed=true]{background:var(--accent);color:var(--text-on-action)}
@@ -73,8 +73,10 @@
 .course-activity .option input{margin-top:4px}
 .course-workspace button:focus-visible,.course-content :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .course-tabbar button:focus-visible{outline-offset:-3px}
-.course-sync{max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);padding:20px}
-.course-sync::backdrop{background:var(--surface-overlay)}
+.course-sync-message:only-of-type,.context-body>p:first-child{margin:0}
+.context-body>:last-child{margin-bottom:0}
+.context-body > details{margin-top:var(--gap-action)}
+.context-body summary{cursor:pointer;min-height:var(--tap);padding-block:10px;font-weight:500}
 
 @media(max-width:40rem){
   .course-footer-controls .icon-button svg{display:none}
@@ -95,4 +97,4 @@
 .course-group-status{grid-column:1/-1;margin:0;min-width:0;height:1.4em;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem;color:var(--muted)}
 .study-groups{margin-top:1.5rem}.study-groups button{min-height:44px;padding:8px 12px;margin:4px 0;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--action-primary);font:inherit}
 
-.course-context{width:min(760px,95vw);max-height:90dvh;overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px}.course-context pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.course-context button{min-height:44px}
+.course-context pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.course-context button{min-height:44px}

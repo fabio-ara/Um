@@ -4,17 +4,17 @@ Use o [ambiente local](../README.md) em uma instância dedicada. O executável `
 
 ## Base vazia
 
-A única base SQL está em `supabase/migrations`. Ela instala o esquema privado do Um, as políticas e as funções. Autenticação e Storage são serviços da plataforma. O executor registra o resumo da base e os dois modelos internos de orientação de curso. Não há criação de conta, perfil, curso, relato ou arquivo de demonstração. Execute o instalador completo, pois aplicar somente a definição do esquema deixa o diário e as orientações sem inicialização.
+O instalador percorre `supabase/migrations` em ordem. A primeira migração cria o esquema privado do Um, suas políticas e funções. O instalador registra o resumo de cada arquivo e cria os dois modelos internos de orientação de curso uma única vez. Uma instalação nova começa sem contas, perfis, cursos, relatos ou arquivos de demonstração.
 
 ## Base existente
 
-Antes do corte, suspenda escritores e filas de manutenção, inventarie o diário, as sessões, os perfis e os objetos, e faça cópia consistente do banco e dos arquivos. Valide uma restauração isolada. Não altere um diário divergente para forçar a conversão.
+Antes de atualizar uma instalação em uso, suspenda os escritores e a manutenção, inventarie o diário, as sessões, os perfis e os objetos. Faça uma cópia consistente do banco e dos arquivos e valide uma restauração isolada.
 
-A origem reconhecida é o diário de 118 migrações do histórico de desenvolvimento. Em uma transação, o executor confere o diário e bloqueia os registros necessários, cria as tabelas de destino, captura os consentimentos vigentes, converte o repertório e os questionários, confere o progresso por edição, instala as projeções e recompõe as regras de retenção. Os arquivos de corte em `scripts` só participam dessa transformação.
+O instalador exige que o diário contenha a base consolidada e verifica cada arquivo aplicado desde essa base. Uma lacuna, alteração de conteúdo ou migração desconhecida nessa sequência interrompe a transação. O histórico anterior fica arquivado. Uma instalação que ainda carece da base consolidada exige análise separada.
 
-Um projeto sem destino unívoco, uma citação incompatível com a origem, uma autorização sem correspondência verificável ou um progresso divergente interrompem a transação. Investigue o inventário e ensaie a transformação específica em uma cópia. O executor compara os totais por titular e os metadados dos arquivos antes de confirmar.
+As tentativas guardam a edição, a seleção completa e o apoio recebido. A atualização preserva uma escolha individual se faltar a lista de opções e interrompe o processo se as escolhas divergirem. Verifique previamente as origens das respostas e os tipos de apoio existentes. Atualize o serviço junto com o esquema, pois a versão anterior ainda escreve na coluna de escolha individual.
 
-Um trecho que já passou a ser exclusivamente privado após a retirada de uma autorização conserva a redação e a revisão em um rascunho de relato. Ele fica fora das opções de autoria. Uma concessão ativa para esse trecho bloqueia a transformação.
+A instalação não importa respostas como fichas ou anotações. A exclusão de conteúdo do repertório segue a autorização do titular e o diário de exclusões. A atualização local do navegador preserva as operações atuais e os recibos pendentes, descarta dados de tarefas retiradas e renova o cache do repertório.
 
 Com o Storage inicializado, a transação aplica `supabase/storage/um-private.sql` e compara o inventário do bucket do Um. Ela recusa inicialização parcial, bucket incompatível e colisão de políticas. Confira também os bytes pelo cliente autenticado. O ensaio com armazenamento em disco cobre um caminho diferente.
 

@@ -1,3 +1,4 @@
+import {noteClassLabel,relationLabel} from './entry-labels.ts';
 import type {Kind} from './entries.ts';
 
 /** Entradas que podem integrar um contexto autorizado. Rascunhos nunca são aprovados. */
@@ -72,8 +73,8 @@ export function entryLabel(kind: Kind | string, body: any): string {
     case 'evento': return clean(body.titulo) || 'Evento';
     case 'ficha': return clean(body.nome) || 'Ficha';
     case 'marca': return 'Marcação';
-    case 'ligacao': return clean(body.rel) ? `Ligação · ${clean(body.rel)}` : 'Ligação';
-    case 'nota': return clean(body.classe) ? `Nota · ${clean(body.classe)}` : 'Nota';
+    case 'ligacao': return clean(body.rel) ? `Ligação · ${relationLabel(body.rel)}` : 'Ligação';
+    case 'nota': return ['Nota',noteClassLabel(body.classe)].filter(Boolean).join(' · ');
     case 'rascunho': return clean(body.titulo) || 'Rascunho';
     default: return 'Registro do repertório';
   }

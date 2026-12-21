@@ -1,6 +1,21 @@
+import {sheetHeader,showSheet} from './dom.ts';
+import {isQuestionKey} from '../entry-category.ts';
 import {eventDetails,restoreDetails} from './event-draft.ts';
 import type {Entry,Kind,Change,DraftDetails} from '../entries.ts';
 import {mountConnections} from './connections.ts';
+import {
+  entryKindLabel,
+  fichaClassLabel,
+  fichaTypeLabel,
+  inverseRelationLabel,
+  isInternalNoteClass,
+  noteClassForSave,
+  noteClassLabel,
+  perspectiveLabel,
+  relationLabel,
+  relationStateLabel,
+  roleLabel,
+} from '../entry-labels.ts';
 import './records.css';
 
 type Api=(task:string,args:Record<string,any>)=>Promise<any>;
@@ -64,12 +79,10 @@ const AXES:Axis[]=['quem','onde','quando','oque'];
 const AXIS_NAME:Record<Axis,string>={quem:'Quem',onde:'Onde',quando:'Quando',oque:'O quê'};
 const AXIS_ICON:Record<Axis,string>={quem:'who',onde:'where',quando:'when',oque:'other'};
 const PREF_LABEL:Record<string,string>={gosto:'Gosto',interesse:'Tenho interesse',evito:'Evito'};
-const PERSPECTIVAS:Record<string,string>={lembranca:'Lembrança',relato:'Relato de outra pessoa',interpretacao:'Interpretação',hipotese:'Hipótese',ficcao:'Ficção'};
-const KIND_LABEL:Record<Kind,string>={relato:'Relato',evento:'Evento',ficha:'Ficha',marca:'Marcação',ligacao:'Ligação',nota:'Nota',rascunho:'Rascunho'};
-const TIPO_RELS=['subtipo','exemplar','é um tipo de','é exemplar de'];
-
-const ORDER_INV:Record<string,string>={'antes':'Aconteceu depois de','depois':'Aconteceu antes de','parte':'Inclui','durante':'Aconteceu durante','mesma ocasiao':'Na mesma ocasião de','mesma ocasião':'Na mesma ocasião de','faz parte de':'Inclui'};
-const TEMPO_LABEL:Record<string,string>={parte:'Faz parte de',antes:'Aconteceu antes de',depois:'Aconteceu depois de',durante:'Aconteceu durante','mesma ocasiao':'Na mesma ocasião de','mesma ocasião':'Na mesma ocasião de'};
+const PERSPECTIVAS:Record<string,string>=Object.fromEntries(
+  ['lembranca','relato','interpretacao','hipotese','ficcao'].map(key=>[key,perspectiveLabel(key)])
+);
+const TIPO_RELS=['subtipo','exemplar'];
 
 const GLYPH:Record<string,string>={
   scene:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',
@@ -91,6 +104,7 @@ const GLYPH:Record<string,string>={
   heart:'M12 21 4 13C-3 5 7 0 12 7c5-7 15-2 8 6z',
   book:'M12 6c-3-2-6-2-10-2v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4 0-7 0-10 2v14',
   page:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h4',
+  filters:'M3 6h4m6 0h8M3 18h9m6 0h3M13 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
   map:'M5 3a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM19 3a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM12 15a3 3 0 1 1 0 6 3 3 0 1 1 0-6ZM8 6h8M6 9l5 6m2 0 5-6',
   help:'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20ZM9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.2',
   trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
@@ -119,21 +133,13 @@ const lineHtml=(a:string,b='')=>'<div class="between">'+a+b+'</div>';
 const noticeHtml=(t:string)=>'<div class="scope">'+esc(t)+'</div>';
 const inputHtml=(id:string,label:string,value='',placeholder='')=>'<label for="'+esc(id)+'">'+esc(label)+'</label><input id="'+esc(id)+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'" autocomplete="off">';
 
-function uuid():string{
-  try{const c=globalThis.crypto as any;if(c?.randomUUID)return c.randomUUID();}catch{}
-  const b=new Uint8Array(16);
-  try{(globalThis.crypto as any)?.getRandomValues?.(b);}catch{}
-  if(!b.some(Boolean))for(let i=0;i<16;i++)b[i]=Math.floor(Math.random()*256);
-  b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
-  const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
-  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
-}
+const uuid=():string=>crypto.randomUUID();
 const norm=(t:unknown)=>String(t??'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/\s+/g,' ').trim();
 const sameText=(a:unknown,b:unknown)=>norm(a)===norm(b);
 const shortText=(t:unknown,n=60)=>{const s=String(t??'');return s.length>n?s.slice(0,n-1)+'…':s;};
 const unique=<T,>(arr:T[])=>[...new Set(arr)];
 const trimOpt=(t:unknown)=>{const s=String(t??'').trim();return s?s:undefined;};
-const clone=<T,>(v:T):T=>v===undefined?v:JSON.parse(JSON.stringify(v));
+const clone=<T,>(value:T):T=>structuredClone(value);
 const elId=(id:string):HTMLElement|null=>document.getElementById(id) as HTMLElement|null;
 
 function parseIso(s:string):Date|null{
@@ -425,7 +431,7 @@ export type EventDraft={
 };
 type RelatoDraft={rascunhoId?:string;rascunhoRevision?:number;destino?:string;base?:number;title:string;text:string;dirty:boolean};
 type FilterState={ficha:string;obra:string;papel:string;nome:string;pontoDeVista:string;perspectiva:string;texto:string;incertas:string;descendentes:boolean;contidos:boolean;herdar:boolean;rel:string;estado:string;eixo:string};
-let filters:FilterState={ficha:'',obra:'',papel:'',nome:'',pontoDeVista:'',perspectiva:'',texto:'',incertas:'',descendentes:false,contidos:false,herdar:false,rel:'',estado:'',eixo:''};
+let filters=defaultFilters();
 let searchResults:Entry[]|null=null;
 let searchCursor:string|null=null;
 let searchQuery:Record<string,any>|null=null;
@@ -452,13 +458,20 @@ function closeSheet(){
   dialogEl.innerHTML='';
   sheetState=null;
 }
-function openSheet(title:string,body:string){
+function openSheet(title:string,body:string,{scroll,confirmation=false,step=''}:{scroll?:number;confirmation?:boolean;step?:string}={}){
+  const samePanel=dialogEl.open&&dialogEl.dataset.step===step&&dialogEl.querySelector('#rec-sheet-title')?.textContent===title;
+  const top=scroll??(samePanel?dialogEl.scrollTop:0);
+  const active=samePanel&&dialogEl.contains(document.activeElement)?document.activeElement as HTMLElement:null;
+  const key=active?.id?'#'+CSS.escape(active.id):active?.dataset.rec?'[data-rec="'+CSS.escape(active.dataset.rec)+'"]':null;
+  dialogEl.dataset.step=step;
   closeListbox();
-  dialogEl.innerHTML='<div class="sheettop"><h2 id="rec-sheet-title" tabindex="-1">'+esc(title)+'</h2>'+icoBtn('sheet-close','close','Fechar')+'</div><div class="sheetbody">'+body+'</div>';
-  if(!dialogEl.open)dialogEl.showModal();
-  dialogEl.scrollTop=0;
-  const h=dialogEl.querySelector('#rec-sheet-title') as HTMLElement|null;
-  h?.focus({preventScroll:true});
+  const close=confirmation?'':icoBtn('sheet-close','close','Fechar');
+  dialogEl.innerHTML=sheetHeader(title,'rec-sheet-title',close)+'<div class="sheetbody">'+body+'</div>';
+  showSheet(dialogEl,samePanel);
+  dialogEl.scrollTop=top;
+  const focus=confirmation?'[data-rec="sheet-cancel"]':'#rec-sheet-title';
+  const restored=key&&dialogEl.querySelector<HTMLElement>(key);
+  (restored||dialogEl.querySelector<HTMLElement>(focus))?.focus({preventScroll:true});
 }
 function sheetAlert(msg:string){
   const target=dialogEl.querySelector('#rec-err') as HTMLElement|null;
@@ -470,11 +483,21 @@ function pageAlert(msg:string){
   const target=viewEl.querySelector('#rec-page-alert') as HTMLElement|null;
   if(target){target.textContent=msg;target.scrollIntoView({block:'nearest'});}
 }
-function comboboxHtml(id:string,title:string,items:Record<string,string>|Array<[string,string]>,value=''){
-  const pairs:Array<[string,string]>=Array.isArray(items)?items.map(([k,v])=>[String(k),String(v??'')]):Object.entries(items).map(([k,v])=>[String(k),String(v??'')]);
-  const chosen=pairs.find(([k])=>k===String(value))||pairs[0]||['',''];
+function comboboxHtml(id:string,title:string,items:Record<string,string>|Array<[string,string]>|null,value=''){
+  const pairs:Array<[string,string]>=Array.isArray(items)?items.map(([k,v])=>[String(k),String(v??'')]):Object.entries(items??{}).map(([k,v])=>[String(k),String(v??'')]);
+  const chosen=pairs.find(([k])=>k===String(value))||pairs[0]||['',items===null?'Carregando…':''];
   return '<label id="rot-'+esc(id)+'" for="'+esc(id)+'">'+esc(title)+'</label>'+
     '<button type="button" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-labelledby="rot-'+esc(id)+'" class="campoSelect" id="'+esc(id)+'" value="'+esc(chosen[0])+'" data-items="'+esc(JSON.stringify(pairs))+'"'+(pairs.length?'':' disabled')+'><span>'+esc(chosen[1])+'</span>'+svg('go')+'</button>';
+}
+// Uma resposta tardia só atualiza as opções. Os campos em edição continuam montados.
+function updateChoices(id:string,items:Record<string,string>,value?:string){
+  const field=elId(id) as HTMLButtonElement|null;
+  if(!field)return;
+  const selected=value??field.value;
+  field.dataset.items=JSON.stringify(Object.entries(items));
+  field.value=Object.hasOwn(items,selected)?selected:'';
+  field.querySelector('span')!.textContent=items[field.value];
+  field.disabled=false;
 }
 function valOf(id:string):string{const e=elId(id) as HTMLInputElement|null;return e?.value?.trim()||'';}
 function rawVal(id:string):string{const e=elId(id) as HTMLInputElement|null;return e?.value??'';}
@@ -682,21 +705,25 @@ function jump(next:Screen,push=true){
   if(trail.length>50)trail=trail.slice(-50);
   screen=next;render();
 }
-function scrollTop(){try{const shell=rootEl.closest('.shell') as HTMLElement|null;if(shell)shell.scrollTo({top:0});else window.scrollTo(0,0);}catch{}}
+let renderedScreen:Screen|null=null;
 function render(){
   if(disposed)return;
+  const sameScreen=renderedScreen===screen;
+  const shell=rootEl.closest('.shell');
+  const scroll=sameScreen?shell?.scrollTop:0;
+  const active=sameScreen&&viewEl.contains(document.activeElement)?document.activeElement as HTMLElement:null;
+  const action=active?.dataset.rec;
+  renderedScreen=screen;
   if(screen.v!=='map')teardownMap();
   closeSheet();
   if(profileBlocked){
     flashEl.innerHTML='';
     wrapEl.dataset.screen='blocked';
-    wrapEl.classList.remove('records-root--map');
     viewEl.innerHTML='<div class="section-title"><h1 tabindex="-1">Perfil indisponível</h1></div><p class="rec-alert" role="alert">'+esc(profileBlockedMessage)+'</p><p class="rec-muted">Este perfil não está mais disponível para esta conta. Volte e escolha outro perfil ou entre novamente.</p><div class="actions">'+btn('exit-profile','Voltar')+'</div>';
     updateBack();return;
   }
   renderFlash();
   wrapEl.dataset.screen=screen.v==='list'?('list-'+screen.tab):screen.v;
-  wrapEl.classList.toggle('records-root--map',screen.v==='map');
   if(screen.v==='map'){
     viewEl.innerHTML='<div id="rec-map-host" class="rec-map-host"></div><div id="rec-page-alert" class="rec-alert" role="alert"></div>';
     void startMap();
@@ -722,24 +749,6 @@ function render(){
     }else viewEl.innerHTML=loadingHtml();
   }else if(screen.v==='list'){
     viewEl.innerHTML=listScreenHtml();
-    const filtersBox=viewEl.querySelector<HTMLDetailsElement>('.rec-filters');
-    if(filtersBox&&!repo.loaded.has('ficha')){
-      const owner=repo;
-      const load=async()=>{
-        if(!filtersBox.open||owner.loaded.has('ficha'))return;
-        try{
-          await owner.ensureKind('ficha');
-          if(!filtersBox.isConnected||owner!==repo)return;
-          const frame=document.createElement('template');frame.innerHTML=filtersPanelHtml();
-          for(const id of ['rec-f-ficha','rec-f-obra']){
-            const picker=frame.content.querySelector('#'+id);
-            if(picker)filtersBox.querySelector('#'+id)?.replaceWith(picker);
-          }
-        }catch(error){if(filtersBox.isConnected)pageAlert(conflictMessage(error));}
-      };
-      filtersBox.addEventListener('toggle',load);
-      if(filtersBox.open)void load();
-    }
     fillList();
   }else if(screen.v==='relato'){
     const key='relato:'+screen.id,has=!!repo.get(screen.id);
@@ -752,10 +761,11 @@ function render(){
   }else if(screen.v==='redacao'){
     viewEl.innerHTML=redacaoScreenHtml();
   }
-  scrollTop();
   updateBack();
-  const h=viewEl.querySelector('h1') as HTMLElement|null;
-  h?.focus({preventScroll:true});
+  if(shell)shell.scrollTop=scroll??0;
+  const next=action&&viewEl.querySelector<HTMLElement>('[data-rec="'+CSS.escape(action)+'"]');
+  if(next)next.focus({preventScroll:true});
+  else if(!sameScreen)viewEl.querySelector<HTMLElement>('h1')?.focus({preventScroll:true});
 }
 async function startMap(){
   const host=elId('rec-map-host');
@@ -765,6 +775,8 @@ async function startMap(){
     const dispose=await mountConnections(host,{
       profileId:currentOpts.profileId,
       api:(name:string,args:any)=>currentOpts.api(name,args),
+      editFilters:openFilters,
+      newEventButton:primaryBtn('new-event','Novo evento','plus'),
       open:(entry:Entry)=>{
         if(!entry?.id)return;
         repo.put(entry);
@@ -797,56 +809,76 @@ function listScreenHtml(){
   const titleRow=recordTitle('Meus registros',tab==='relatos'?actionBtn('new-relato','Novo relato','plus'):
     tab==='eventos'?icoBtn('new-event','plus','Novo evento'):icoBtn('new-ficha','plus','Nova ficha'));
   const tabs='<div class="tabs" role="group" aria-label="Tipo de registro">'+['Eventos','Fichas','Relatos'].map((t,i)=>'<button type="button" data-rec="tab:'+i+'" aria-pressed="'+((tab==='relatos'?2:tab==='fichas'?1:0)===i)+'">'+t+'</button>').join('')+'</div>';
-  const mapLine=tab==='eventos'?'<div class="between rec-list-tools"><button type="button" class="ghost" data-rec="open-map">'+svg('map')+'Conexões</button></div>':'';
+  const mapLine=tab==='eventos'?'<div class="between rec-list-tools">'+btn('open-map','Conexões','','map')+
+    btn('event-filters',searchQuery?'Filtros ('+Object.keys(searchQuery).length+')':'Filtros','','filters')+'</div>':'';
   const search='<input type="search" id="find8" value="'+esc(listQuery)+'" aria-label="Buscar nos registros" placeholder="Buscar por nome ou palavras">';
-  const filterPanel=tab==='eventos'?filtersPanelHtml():'';
-  return titleRow+tabs+mapLine+search+filterPanel+'<div id="results" aria-live="polite"></div><div id="rec-page-alert" class="rec-alert" role="alert"></div>';
+  return titleRow+tabs+mapLine+search+'<div id="results" aria-live="polite"></div><div id="rec-page-alert" class="rec-alert" role="alert"></div>';
 }
-function fichaOptionsHtml(includeEmpty='Todos',onlyType?:boolean){
-  const list=repo.byKind('ficha').filter(e=>!onlyType||e.body?.tipo).slice().sort((a,b)=>String(a.body?.nome||'').localeCompare(String(b.body?.nome||''),'pt-BR'));
-  const items:Record<string,string>={};
-  if(includeEmpty!=null)items['']=includeEmpty;
-  for(const f of list)items[f.id]=(f.body?.nome||'Ficha')+(f.body?.tipo?' · Tipo':'');
-  return items;
+function filterFichas(){
+  const list=repo.byKind('ficha').sort((a,b)=>String(a.body?.nome||'').localeCompare(String(b.body?.nome||''),'pt-BR'));
+  const fichas:Record<string,string>={'':'Qualquer ficha'},obras:Record<string,string>={'':'Qualquer obra'};
+  for(const f of list){
+    fichas[f.id]=(f.body?.nome||'Ficha')+(f.body?.tipo?' · Tipo':'');
+    if(f.body?.eixo==='oque'&&sameText(f.body?.classe,'obra'))obras[f.id]=f.body?.nome||'Obra';
+  }
+  return {fichas,obras};
+}
+async function openFilters(query:Record<string,any>|null,apply:(query:Record<string,any>|null)=>void){
+  const owner=repo;
+  const state={type:'filters',apply};
+  sheetState=state;
+  filters={...defaultFilters(),...query,incertas:query?.incertas===undefined?'':String(query.incertas)};
+  openSheet('Filtros de eventos',filtersPanelHtml());
+  const submit=dialogEl.querySelector<HTMLButtonElement>('[data-rec="run-search"]')!;
+  submit.disabled=true;
+  try{await owner.ensureKind('ficha');}catch{ /* Text search remains available offline. */ }
+  if(disposed||owner!==repo||state!==sheetState)return;
+  const {fichas,obras}=filterFichas();
+  updateChoices('rec-f-ficha',fichas,filters.ficha);
+  updateChoices('rec-f-obra',obras,filters.obra);
+  submit.disabled=false;
+  if(owner.unavailable.has('ficha'))sheetAlert('Algumas fichas estão indisponíveis neste aparelho.');
 }
 function filtersPanelHtml(){
-  const fichas=fichaOptionsHtml('Qualquer ficha');
-  const obras:Record<string,string>={};obras['']='Qualquer obra';
-  for(const f of repo.byKind('ficha'))if(f.body?.eixo==='oque'&&sameText(f.body?.classe,'obra'))obras[f.id]=f.body?.nome||'Obra';
-  const roles:Record<string,string>={'':'Qualquer papel','participou':'Participou','mencionada':'Mencionada','lugar':'Lugar','na cena':'Na cena','obra':'Obra','periodo':'Período','presenca sentida':'Presença sentida','personagem':'Personagem','assunto':'Assunto'};
+  const roles:Record<string,string>={'':'Qualquer papel'};
+  for(const [key] of Object.values(ROLE_OPTIONS).flat())roles[key]=roleLabel(key);
   const persp:Record<string,string>={'':'Qualquer perspectiva',...PERSPECTIVAS};
   const incertas:Record<string,string>={'':'Tanto faz','true':'Incluir dúvidas','false':'Só confirmados'};
   const eixos:Record<string,string>={'':'Qualquer eixo','quem':'Quem','onde':'Onde','quando':'Quando','oque':'O quê'};
-  return '<details class="rec-filters" '+(searchQuery?'open':'')+'><summary>Filtros de consulta</summary>'+
-    '<div class="qgrid12">'+
-    '<div>'+comboboxHtml('rec-f-ficha','Ficha',fichas,filters.ficha)+'</div>'+
+  const estados=Object.assign(Object.create(null) as Record<string,string>,{'':'Qualquer situação','afirmado':'Confirmada','confirmado':'Confirmada','afirmacao':'Confirmada','hipotese':'Hipótese'});
+  if(filters.estado&&!Object.hasOwn(estados,filters.estado))estados[filters.estado]=relationStateLabel(filters.estado);
+  return '<div class="rec-filters">'+
+    '<div class="filter-fields">'+
+    '<div>'+comboboxHtml('rec-f-ficha','Ficha',null)+'</div>'+
     '<div>'+comboboxHtml('rec-f-eixo','Eixo',eixos,filters.eixo)+'</div>'+
-    '<div>'+comboboxHtml('rec-f-obra','Obra',obras,filters.obra)+'</div>'+
+    '<div>'+comboboxHtml('rec-f-obra','Obra',null)+'</div>'+
     '<div>'+comboboxHtml('rec-f-papel','Papel',roles,filters.papel)+'</div>'+
     '<div>'+inputHtml('rec-f-nome','Nome ou apelido',filters.nome,'Ex. meu tio')+'</div>'+
     '<div>'+inputHtml('rec-f-texto','Texto',filters.texto,'Palavra ou expressão')+'</div>'+
     '<div>'+comboboxHtml('rec-f-perspectiva','Perspectiva',persp,filters.perspectiva)+'</div>'+
     '<div>'+comboboxHtml('rec-f-incertas','Marcações em dúvida',incertas,filters.incertas)+'</div>'+
     '<div>'+inputHtml('rec-f-pdv','Ponto de vista',filters.pontoDeVista,'Ex. Narrador')+'</div>'+
-    '<div>'+inputHtml('rec-f-rel','Relação',filters.rel,'Ex. parte, antes, evoca')+'</div>'+
-    '<div>'+inputHtml('rec-f-estado','Estado da relação',filters.estado,'Ex. afirmado')+'</div>'+
+    '<div>'+inputHtml('rec-f-rel','Relação',filters.rel,'Ex. faz parte de, antes, evoca')+'</div>'+
+    '<div>'+comboboxHtml('rec-f-estado','Situação da relação',estados,filters.estado)+'</div>'+
     '</div>'+
     '<div class="chips rec-checks">'+
     '<label class="check9"><input type="checkbox" id="rec-f-desc" '+(filters.descendentes?'checked':'')+'>Incluir descendentes</label>'+
     '<label class="check9"><input type="checkbox" id="rec-f-cont" '+(filters.contidos?'checked':'')+'>Incluir contidos</label>'+
     '<label class="check9"><input type="checkbox" id="rec-f-herd" '+(filters.herdar?'checked':'')+'>Herdar época</label>'+
     '</div>'+
-    '<div class="between"><button type="button" class="ghost" data-rec="clear-filters">Limpar filtros</button>'+primaryBtn('run-search','Buscar','search')+'</div>'+
-    '</details>';
+    '<div class="actions">'+actionBtn('clear-filters','Limpar filtros')+primaryBtn('run-search','Aplicar filtros','search')+'</div></div>';
 }
 function resultTitle(e:Entry):string{
   const b=e.body||{};
   if(e.kind==='ficha')return b.nome||'Ficha';
-  if(e.kind==='relato'||e.kind==='evento'||e.kind==='rascunho')return b.titulo||shortText(b.texto||b.nome||'',52);
-  if(e.kind==='marca')return 'Marcação · '+(repo.get(b.evento)?.body?.titulo||'evento');
-  if(e.kind==='nota')return shortText(b.texto,52);
-  if(e.kind==='ligacao')return (b.rel||'Relação')+' · '+resultTitle(repo.get(b.de)||({kind:'ficha',body:{nome:'?'}} as any));
-  return KIND_LABEL[e.kind]||'Registro';
+  if(e.kind==='relato'||e.kind==='evento'||e.kind==='rascunho')return b.titulo||shortText(b.texto||b.nome||'',52)||entryKindLabel(e.kind);
+  if(e.kind==='marca')return 'Marcação · '+(repo.get(b.evento)?.body?.titulo||'Evento não indicado');
+  if(e.kind==='nota')return shortText(b.texto,52)||'Nota sem texto';
+  if(e.kind==='ligacao'){
+    const other=resultTitle(repo.get(b.de)||({kind:'ficha',body:{nome:'Registro não indicado'}} as any));
+    return relationLabel(b.rel)+' · '+other;
+  }
+  return entryKindLabel(e.kind);
 }
 function fillList(){
   const target=elId('results');if(!target||screen.v!=='list')return;
@@ -923,7 +955,7 @@ function eventDraftRowHtml(){
 function itemFichaHtml(action:string,e:Entry,sub=''){
   const b=e.body||{},axis=(b.eixo||'oque') as Axis;
   const tipo=b.tipo?'<span class="seloTipo">Tipo</span>':'';
-  const desc=sub||[sameText(b.pista,b.nome)?'':b.pista,b.classe?capitalize(b.classe):'',b.nomes?.length?'Também: '+b.nomes.slice(0,2).join(', '):''].filter(Boolean).join(' · ');
+  const desc=sub||[sameText(b.pista,b.nome)?'':b.pista,fichaClassLabel(b.classe),b.nomes?.length?'Também: '+b.nomes.slice(0,2).join(', '):''].filter(Boolean).join(' · ');
   return '<button type="button" class="listrow itemFicha" data-rec="'+esc(action)+'">'+(b.tipo?'<span class="pic camada">'+svg('group')+'</span>':picIcon(axis))+'<span class="text"><span>'+esc(b.nome||'Ficha')+'</span>'+tipo+(desc?'<small>'+esc(desc)+'</small>':'')+'</span>'+svg('go')+'</button>';
 }
 function fichaSearchText(e:Entry){
@@ -961,7 +993,7 @@ function renderSearchResults(target:HTMLElement){
     if(e.kind==='evento')return rowHtml('event:'+e.id,e.body?.titulo||'Evento',shortText(e.body?.texto,95),'scene');
     if(e.kind==='ficha')return itemFichaHtml('ref:'+e.id,e);
     if(e.kind==='relato')return rowHtml('relato:'+e.id,e.body?.titulo||'Relato',shortText(e.body?.texto,88),'page');
-    return rowHtml('entry:'+e.id,resultTitle(e),KIND_LABEL[e.kind],e.kind==='marca'?'tag':e.kind==='ligacao'?'link':e.kind==='rascunho'?'pen':'detail');
+    return rowHtml('entry:'+e.id,resultTitle(e),entryKindLabel(e.kind),e.kind==='marca'?'tag':e.kind==='ligacao'?'link':e.kind==='rascunho'?'pen':'detail');
   }).join('');
   html=stackHtml(html)||'<p class="rec-muted">Nenhum resultado encontrado.</p>';
   if(searchError)html+='<p class="rec-alert" role="alert">'+esc(searchError)+'</p>';
@@ -987,9 +1019,10 @@ function buildSearchQuery(){
   if(filters.herdar)q.herdar=true;
   return q;
 }
-async function runSearch(){
-  searchQuery=buildSearchQuery();
-  if(!Object.keys(searchQuery).length){searchResults=null;searchCursor=null;searchError='';render();return;}
+async function runSearch(query:Record<string,any>|null){
+  listQuery='';
+  searchQuery=query;
+  if(!searchQuery){searchResults=null;searchCursor=null;searchError='';render();return;}
   searchLoading=true;searchError='';searchResults=null;searchCursor=null;
   render();
   try{
@@ -1014,8 +1047,6 @@ async function moreSearch(){
   searchLoading=false;
   if(!disposed&&screen.v==='list')fillList();
 }
-function capitalize(t:string){return t?t.charAt(0).toUpperCase()+t.slice(1):'';}
-
 let loadingKey='';
 let editorDataRequested=false;
 let failedKeys=new Set<string>();
@@ -1127,7 +1158,10 @@ function cleanRascunhoBody(b:RascunhoBody):RascunhoBody{
   return out;
 }
 function cleanRelatoBody(b:RelatoBody):RelatoBody{return {titulo:(b.titulo||'').trim(),texto:b.texto};}
-function cleanNotaBody(b:NotaBody):NotaBody{return {em:b.em,texto:b.texto||'',classe:(b.classe||'observacao').trim()||'observacao'};}
+function cleanNotaBody(b:NotaBody):NotaBody{
+  const raw=(b.classe||'').trim();
+  return {em:b.em,texto:b.texto||'',classe:isQuestionKey(raw)?noteClassForSave(raw):(raw||'observacao')};
+}
 
 function marcaBodyFromDraft(m:MarkDraft,eventId:string,text:string):MarcaBody{
   let recorte:Recorte|null=null;
@@ -1464,10 +1498,9 @@ function syncMirrorSize(){
 }
 function setupMirror(){
   const ta=elId('body') as HTMLTextAreaElement|null,ink=elId('rec-ink');if(!ta||!ink)return;
-  try{if(mirrorObserver)mirrorObserver.disconnect();}catch{}
-  if(typeof ResizeObserver==='function'){
-    try{mirrorObserver=new ResizeObserver(()=>{if(elId('body')===ta)syncMirrorSize();});mirrorObserver.observe(ta);}catch{}
-  }
+  mirrorObserver?.disconnect();
+  mirrorObserver=new ResizeObserver(()=>{if(elId('body')===ta)syncMirrorSize();});
+  mirrorObserver.observe(ta);
   syncMirrorSize();
 }
 function refreshMirror(){
@@ -1544,7 +1577,7 @@ function eventScreenHtml(id:string){
   }).join('');
   const fontes=b.fontes?.length?'<button type="button" class="linha14" data-rec="event-fontes:'+id+'">'+svg('page')+'<span>Trecho original</span><span class="conta14">'+b.fontes.length+'</span>'+svg('go')+'</button>':'';
   const notesRow='<button type="button" class="linha14" data-rec="event-notes:'+id+'">'+svg('detail')+'<span>'+(notes.length?'Anotações':'Adicionar nota')+'</span>'+(notes.length?'<span class="conta14">'+notes.length+'</span>':'')+svg(notes.length?'go':'plus')+'</button>';
-  const persp=b.perspectiva?'<button type="button" class="ghost rec-persp" data-rec="event-perspective:'+id+'">'+svg('book')+esc(PERSPECTIVAS[b.perspectiva]||b.perspectiva)+'</button>':'';
+  const persp=b.perspectiva?'<button type="button" class="ghost rec-persp" data-rec="event-perspective:'+id+'">'+svg('book')+esc(perspectiveLabel(b.perspectiva))+'</button>':'';
   const meaning=b.significado?.trim()?'<button type="button" class="sentido14" data-rec="event-meaning:'+id+'">'+svg('heart')+'<span>'+esc(b.significado)+'</span></button>':'';
   const hasOther=repo.byKind('evento').some(x=>x.id!==id);
   return recordTitle(b.titulo||'Evento',icoBtn('edit-event:'+id,'pen','Editar evento'))+
@@ -1557,24 +1590,13 @@ function eventScreenHtml(id:string){
       (relN?'<button type="button" class="linha14" data-rec="event-related:'+id+'">'+svg('link')+'<span>Eventos relacionados</span><span class="conta14">'+relN+'</span>'+svg('go')+'</button>':'')+
       fontes+notesRow+'</section>'+
     timeRelationHtml(e)+
-    '<div class="fila14">'+(hasOther?'<button type="button" class="ghost" data-rec="event-link-menu:'+id+'">'+svg('link')+'Ligar evento</button>':'<span></span>')+
+    '<div class="event-tools">'+(hasOther?'<button type="button" class="ghost" data-rec="event-link-menu:'+id+'">'+svg('link')+'Ligar evento</button>':'<span></span>')+
       '<div>'+icoBtn('open-map','map','Ver conexões')+icoBtn('event-related:'+id,'clock','Ver no tempo')+'</div></div>'+
     primaryBtn('new-event','Novo evento','plus')+
     '<div id="rec-page-alert" class="rec-alert" role="alert"></div>';
 }
-function inverseRel(rel:string){
-  const k=norm(rel);
-  if(ORDER_INV[rel])return ORDER_INV[rel];
-  if(ORDER_INV[k])return ORDER_INV[k];
-  if(k==='faz parte de')return 'Inclui';
-  if(k==='lembrei a partir de')return 'Lembrança derivada';
-  if(k==='inspirou')return 'Inspirado por';
-  return rel;
-}
-
 function tempoLabel(rel:string,outgoing:boolean){
-  if(outgoing)return TEMPO_LABEL[rel]||TEMPO_LABEL[norm(rel)]||capitalize(rel);
-  return inverseRel(rel);
+  return outgoing?relationLabel(rel):inverseRelationLabel(rel);
 }
 function timeRelationHtml(e:Entry){
   const id=e.id;
@@ -1614,7 +1636,7 @@ function neighborsOfEvent(id:string):{event:Entry;direct:{link:Entry;label:strin
   for(const l of linksInvolving(id)){
     const b=l.body as LigacaoBody;const otherId=b.de===id?b.para:b.de;
     if(otherId===id||!isEventId(otherId))continue;
-    const out=b.de===id,label=out?(TEMPO_LABEL[b.rel]||capitalize(b.rel)):inverseRel(b.rel);
+    const out=b.de===id,label=out?relationLabel(b.rel):inverseRelationLabel(b.rel);
     if(!directMap.has(otherId))directMap.set(otherId,[]);
     directMap.get(otherId)!.push({link:l,label,incoming:!out});
   }
@@ -1635,7 +1657,7 @@ function draftNeighbors(d:EventDraft){
     if(other.id===id)continue;
     const refs=eventRefsMap(other);
     const common=[...mine.keys()].filter(k=>refs.has(k)).map(k=>fichaBodyById(k)?.nome||k);
-    const direct=d.links.filter(l=>l.para===other.id).map(l=>({label:l.rel}));
+    const direct=d.links.filter(l=>l.para===other.id).map(l=>({label:relationLabel(l.rel)}));
     if(common.length||direct.length)res.push({event:other,common:unique(common),direct});
   }
   return res.sort((a,b)=>(b.direct.length-a.direct.length)||(b.common.length-a.common.length));
@@ -1650,7 +1672,7 @@ function eventFontesHtml(id:string){
       '<p class="rec-trecho">'+esc(f.trecho)+'</p>'+
       (rel?'<div class="between"><span></span><button type="button" class="ghost" data-rec="relato:'+rel.id+'">Abrir relato</button></div>':'')+'</article>';
   }).join('');
-  return '<p class="rec-muted">Citações preservadas da revisão usada ao criar esta cena.</p>'+(rows?stackHtml(rows):'<p class="rec-muted">Nenhum trecho citado.</p>')+actionBtn('sheet-cancel','Voltar','back');
+  return '<p class="rec-muted">Citações preservadas da revisão usada ao criar esta cena.</p>'+(rows?stackHtml(rows):'<p class="rec-muted">Nenhum trecho citado.</p>');
 }
 async function openFontesSheet(id:string){
   try{await repo.ensureKind('relato');}catch{}
@@ -1678,11 +1700,11 @@ function changeDescription(ch:Change,before:Entry|undefined){
   let name='';
   if(ch.kind==='relato'||ch.kind==='evento')name=b.titulo||'';
   else if(ch.kind==='ficha')name=b.nome||'';
-  else if(ch.kind==='marca')name='Marcação em '+(repo.get(b.evento)?.body?.titulo||'evento');
-  else if(ch.kind==='ligacao')name=(b.rel||'Relação')+' · '+(repo.get(b.de)?.body?.nome||repo.get(b.de)?.body?.titulo||'registro');
+  else if(ch.kind==='marca')name='Marcação em '+(repo.get(b.evento)?.body?.titulo||'evento não indicado');
+  else if(ch.kind==='ligacao')name=relationLabel(b.rel)+' · '+(repo.get(b.de)?.body?.nome||repo.get(b.de)?.body?.titulo||'registro não indicado');
   else if(ch.kind==='nota')name=shortText(b.texto||before?.body?.texto||'',60);
   else if(ch.kind==='rascunho')name=b.titulo||shortText(b.texto||'',50)||'Rascunho';
-  return name||KIND_LABEL[ch.kind];
+  return name||entryKindLabel(ch.kind);
 }
 function changesSummaryHtml(changes:Change[],before:Entry[]){
   const beforeMap=new Map(before.map(e=>[e.id,e]));
@@ -1696,7 +1718,7 @@ function changesSummaryHtml(changes:Change[],before:Entry[]){
       const oldText=old?.body?.texto;
       if(oldText&&ch.body!==null&&oldText!==ch.body.texto)detail='Texto anterior · '+shortText(oldText,120);
     }
-    return '<div class="rec-preview-row"><span class="rec-badge '+(ch.body===null?'remove':ch.expectedRevision===0?'create':'update')+'">'+act+'</span><span class="rec-preview-text"><b>'+esc(name)+'</b>'+(detail?'<small>'+esc(detail)+'</small>':'')+'<small>'+KIND_LABEL[ch.kind]+'</small></span></div>';
+    return '<div class="rec-preview-row"><span class="rec-badge '+(ch.body===null?'remove':ch.expectedRevision===0?'create':'update')+'">'+act+'</span><span class="rec-preview-text"><b>'+esc(name)+'</b>'+(detail?'<small>'+esc(detail)+'</small>':'')+'<small>'+entryKindLabel(ch.kind)+'</small></span></div>';
   }).join('');
   return '<div class="rec-counts"><span>Criar '+counts.create+'</span><span>Atualizar '+counts.update+'</span><span>Excluir '+counts.remove+'</span></div>'+stackHtml(rows);
 }
@@ -1706,7 +1728,7 @@ function askSheet(title:string,bodyHtml:string,yesLabel='Confirmar',danger=false
   return new Promise(resolve=>{
     if(pendingSheetResolve){const old=pendingSheetResolve;pendingSheetResolve=null;old(false);}
     pendingSheetResolve=(v:any)=>{resolve(!!v);};
-    openSheet(title,bodyHtml+'<div class="actions">'+btn('sheet-cancel','Cancelar')+btn('sheet-confirm',yesLabel,danger?'danger solid':'primary')+'</div>');
+    openSheet(title,bodyHtml+'<div class="actions">'+btn('sheet-cancel','Cancelar')+btn('sheet-confirm',yesLabel,danger?'danger solid':'primary')+'</div>',{confirmation:true});
   });
 }
 function receiptState(receipt:any):'confirmed'|'pending'|'error'{
@@ -1795,20 +1817,17 @@ async function undoLast(){
   }catch(e){setFlash(conflictMessage(e));render();}
 }
 
+const roleChoices=(axis:Axis,keys:string[]):[string,string][]=>keys.map(key=>[key,roleLabel(key,axis)]);
 const ROLE_OPTIONS:Record<Axis,[string,string][]>={
-  quem:[['participou','Participou'],['mencionada','Foi mencionado'],['presenca sentida','Presença sentida'],['personagem','Personagem de uma obra'],['autoria','Autoria'],['dedicatoria','Dedicatória'],['na obra','Na obra'],['em aberto','Em aberto']],
-  onde:[['lugar','Lugar'],['meio','Meio de comunicação'],['mencionada','Só foi citado'],['cenario','Cenário da obra'],['em aberto','Em aberto']],
-  quando:[['periodo','Período'],['data','Data precisa'],['recorrencia','Recorrência'],['epoca aproximada','Época aproximada'],['mencionada','Época mencionada'],['data relativa','Data relativa'],['em aberto','Em aberto']],
-  oque:[['na cena','Na cena'],['obra','Obra'],['assunto','Assunto'],['instrumento','Instrumento'],['ideia','Ideia'],['conceito na obra','Conceito na obra'],['na obra','Na obra'],['em aberto','Em aberto']]
+  quem:roleChoices('quem',['participou','mencionada','presenca sentida','personagem','autoria','dedicatoria','na obra','em aberto']),
+  onde:roleChoices('onde',['lugar','meio','mencionada','cenario','em aberto']),
+  quando:roleChoices('quando',['periodo','data','recorrencia','epoca aproximada','mencionada','data relativa','em aberto']),
+  oque:roleChoices('oque',['na cena','obra','assunto','instrumento','ideia','conceito na obra','na obra','em aberto'])
 };
 const OBRA_ROLES=new Set(['personagem','presenca sentida','autoria','dedicatoria','na obra','conceito na obra','cenario']);
 const PRONOME_RX=/^(ele|ela|eles|elas|ali|lá|aqui|naquela época|aquilo|isto|isso|dela|dele|nós|nos|conosco|a gente|vocês|ambos|ambas|todos|todas)$/iu;
 const PLURAL_RX=/^(?:nós|nos|conosco|a gente|vocês|eles|elas|deles|delas|nelas|neles|com elas|com eles|ambos|ambas|os dois|as duas|todos|todas)$/iu;
 function isPronoun(t:string){const s=String(t||'').trim();return PRONOME_RX.test(s)||PLURAL_RX.test(s)||/^(nós|eles|elas|vocês)\s+(dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|\d+)$/iu.test(s);}
-function roleLabel(papel:string){
-  for(const axis of AXES){const hit=ROLE_OPTIONS[axis].find(([k])=>k===papel);if(hit)return hit[1];}
-  return capitalize(papel||'');
-}
 function defaultClasse(axis:Axis,_tipo=false){
   if(axis==='quem')return 'pessoa';
   if(axis==='onde')return 'lugar';
@@ -2018,14 +2037,14 @@ function alvoHtml(s:MarkSession,a:Alvo,i:number){
   const f=fichaServiceBody(a.id,s);const axis=s.axis;
   const multi=s.alvos.length>1;
   const ficha=fichaEntryById(a.id)||{id:a.id,body:{nome:'Ficha',eixo:axis,classe:'objeto',tipo:false} as FichaBody};
-  const sub=[ficha.body.classe?capitalize(ficha.body.classe):'',ficha.body.pista||'',ficha.body.tipo?'Tipo':''].filter(Boolean).join(' · ');
-  const titulo=(ficha.body.tipo?'<span class="pic camada">'+svg('group')+'</span>':picIcon(ficha.body.eixo))+'<span class="resumoFicha"><b>'+esc(ficha.body.nome)+'</b>'+(ficha.body.tipo?'<span class="seloTipo">Tipo</span>':'')+(sub?'<small>'+esc(sub)+'</small>':'')+(multi?'<small>'+esc(roleLabel(a.papel))+'</small>':'')+'</span>';
+  const sub=[fichaClassLabel(ficha.body.classe),ficha.body.pista||'',ficha.body.tipo?'Tipo':''].filter(Boolean).join(' · ');
+  const titulo=(ficha.body.tipo?'<span class="pic camada">'+svg('group')+'</span>':picIcon(ficha.body.eixo))+'<span class="resumoFicha"><b>'+esc(ficha.body.nome)+'</b>'+(ficha.body.tipo?'<span class="seloTipo">Tipo</span>':'')+(sub?'<small>'+esc(sub)+'</small>':'')+(multi?'<small>'+esc(roleLabel(a.papel,axis))+'</small>':'')+'</span>';
   const retirar=icoBtn('mark-rm-ref:'+i,'close','Retirar '+ficha.body.nome);
   const forceRole=OBRA_ROLES.has(norm(a.papel))||a.papel==='outro papel'||!!a.obra;
-  const roleItems:Record<string,string>={};
+  const roleItems:Record<string,string>=Object.create(null) as Record<string,string>;
   for(const [k,v] of ROLE_OPTIONS[axis])roleItems[k]=v;
   roleItems['outro papel']='Outro papel…';
-  if(a.papel&&!roleItems[a.papel])roleItems[a.papel]=capitalize(a.papel);
+  if(a.papel&&!Object.hasOwn(roleItems,a.papel))roleItems[a.papel]=roleLabel(a.papel,axis);
   const currentRole=a.papel||ROLE_OPTIONS[axis][0][0];
   const obraBlock=(OBRA_ROLES.has(norm(currentRole))||a.obra)?'<div class="papel13 semFicha">'+comboboxHtml('work'+i,'Obra',workSelectOptionsHtml(s,a.obra||''),a.obra&&a.obra.startsWith('__new__:')?'__new__':a.obra||'')+'</div>'+(a.obra?.startsWith('__new__:')?'<label for="workNew'+i+'">Título ou descrição</label><input id="workNew'+i+'" value="'+esc(a.obra.slice(8))+'" autocomplete="off">':'<label class="rec-sr" for="workNew'+i+'">Nova obra</label><input id="workNew'+i+'" class="rec-new-work" value="" placeholder="Nova obra, se escolher acima" autocomplete="off">'):'';
   const nomesBody=(f?.nomes||[]).join('\n');
@@ -2061,7 +2080,7 @@ function matchListHtml(s:MarkSession){
   const q=s.search.trim();
   const span=markSpanText(s);
   const exact=q?allFichasForUi().filter(f=>f.body.eixo===s.axis&&(sameText(f.body.nome,q)||(f.body.nomes||[]).some(n=>sameText(n,q))||sameText(f.body.pista,q))):[];
-  const rows=matched.map(f=>'<button type="button" class="listrow" data-rec="mark-pick:'+f.id+'">'+(f.body.tipo?'<span class="pic camada">'+svg('group')+'</span>':picIcon(f.body.eixo))+'<span class="text">'+esc(f.body.nome)+(f.body.tipo?'<span class="seloTipo">Tipo</span>':'')+'<small>'+esc([f.body.classe?capitalize(f.body.classe):'',f.body.pista||'',...(f.body.nomes||[]).slice(0,2)].filter(Boolean).join(' · '))+'</small></span>'+svg('go')+'</button>').join('');
+  const rows=matched.map(f=>'<button type="button" class="listrow" data-rec="mark-pick:'+f.id+'">'+(f.body.tipo?'<span class="pic camada">'+svg('group')+'</span>':picIcon(f.body.eixo))+'<span class="text">'+esc(f.body.nome)+(f.body.tipo?'<span class="seloTipo">Tipo</span>':'')+'<small>'+esc([fichaClassLabel(f.body.classe),f.body.pista||'',...(f.body.nomes||[]).slice(0,2)].filter(Boolean).join(' · '))+'</small></span>'+svg('go')+'</button>').join('');
   let html='';
   const selfAxis=s.axis==='quem'&&!allFichasForUi().some(f=>f.body.eu===true)&&(!q||sameText(q,'Eu'));
   if(selfAxis)html+='<button type="button" class="tiny who" data-rec="mark-self">'+svg('plus')+'Eu</button>';
@@ -2111,7 +2130,6 @@ function wordsHtml(s:MarkSession){
   }).join('');
 }
 function markSheetHtml(s:MarkSession){
-  takeNoop();
   const span=markSpanText(s);
   const lookup=s.adding||!s.alvos.length;
   const searchLabel=s.axis==='quem'?'Nome ou descrição':s.axis==='onde'?'Lugar ou meio':s.axis==='quando'?'Idade, data ou fase':'Obra, objeto ou ideia';
@@ -2123,13 +2141,10 @@ function markSheetHtml(s:MarkSession){
   const confirm=s.alvos.length&&!lookup?primaryBtn('mark-confirm',s.original?'Salvar marcação':'Marcar no evento','yes'):'';
   return '<div class="marcar13">'+wordsBlock+controls+'<div'+(lookup?' hidden':'')+'>'+modeBlock+lista+(s.axis==='quando'&&s.alvos.length?actionBtn('mark-edit-quando','Editar ocasião','when'):'')+addBtn+'</div><div class="confirm9"><div id="rec-err" role="alert" class="rec-alert"></div>'+confirm+'</div></div>';
 }
-function takeNoop(){}
 function renderMarkSheet(focusId?:string,keepScroll=true){
   const s=sheetState?.type==='mark'?sheetState.session as MarkSession:null;if(!s)return;
   const scroll=dialogEl.scrollTop;
-  dialogEl.innerHTML='<div class="sheettop"><h2 id="rec-sheet-title" tabindex="-1">'+esc(markTitle(s))+'</h2>'+icoBtn('sheet-close','close','Fechar')+'</div><div class="sheetbody">'+markSheetHtml(s)+'</div>';
-  if(!dialogEl.open)dialogEl.showModal();
-  if(keepScroll)dialogEl.scrollTop=scroll;
+  openSheet(markTitle(s),markSheetHtml(s),{scroll:keepScroll?scroll:0});
   const f=focusId?elId(focusId):null;if(f)f.focus({preventScroll:true});
   else if(sheetState?.focusInput){const inp=elId(sheetState.focusInput) as HTMLInputElement|null;inp?.focus({preventScroll:true});sheetState.focusInput='';}
 }
@@ -2291,8 +2306,7 @@ function openQuandoNew(mode:'draft'|'event',pos?:{l:number;r:number}|null){
   const eventId=mode==='draft'?(draftEvent?.id||draftEvent?.newId||''):(screen as any).id;
   const p=pos===undefined?null:pos;
   sheetState={type:'quando',state:{mode,eventId,text,step:'menu',pos:p?{l:p.l,r:p.r}:null,search:''} as QuandoState};
-  void repo.ensureKind('ficha').then(()=>{if(sheetState?.type==='quando')renderQuando();}).catch(()=>{});
-  renderQuando();
+  startQuando();
 }
 function openQuandoFromHint(l:number,r:number){
   const d=draftEvent;if(!d)return;
@@ -2300,8 +2314,7 @@ function openQuandoFromHint(l:number,r:number){
   if(!parsed)return;
   const kind:QuandoState['kind']=parsed.kind==='idade'?'idade':parsed.kind==='semestre'?'semestre':'periodo';
   sheetState={type:'quando',state:{mode:'draft',eventId:d.id||d.newId,text:d.text,step:'form',kind,pos:{l,r},prefill:parsed as DataMencao,search:''} as QuandoState};
-  void repo.ensureKind('ficha').then(()=>{if(sheetState?.type==='quando')renderQuando();}).catch(()=>{});
-  renderQuando();
+  startQuando();
 }
 function openQuandoForMark(markId:string,mode:'draft'|'event',eventId:string,text:string){
   let alvoId='';
@@ -2329,17 +2342,22 @@ function openQuandoForMark(markId:string,mode:'draft'|'event',eventId:string,tex
     const me=repo.get(markId);const sp=me?spanDeRecorte(text,(me.body as MarcaBody).recorte):null;state.pos=sp?{l:sp.l,r:sp.r}:null;
   }
   sheetState={type:'quando',state};
-  void repo.ensureKind('ficha').then(()=>{if(sheetState?.type==='quando')renderQuando();}).catch(()=>{});
+  startQuando();
+}
+function startQuando(){
+  const current=sheetState;
   renderQuando();
+  if(repo.loaded.has('ficha'))return;
+  void repo.ensureKind('ficha').then(()=>{
+    if(current===sheetState&&current?.type==='quando'&&current.state.step==='menu')renderQuando();
+  }).catch(()=>{});
 }
 function renderQuando(){
   if(sheetState?.type!=='quando')return;
   const q=sheetState.state as QuandoState;
   const title=q.step==='form'?(q.kind==='evento'?'Outro evento':q.kind==='idade'?'Com que idade?':q.kind==='semestre'?'Qual semestre?':q.kind==='habito'?'Época ou hábito':'Quando foi?'):q.step==='saved'?'Épocas salvas':'Quando foi?';
   const body=q.step==='saved'?quandoSavedHtml(q):q.step==='form'?quandoFormHtml(q):quandoMenuHtml(q);
-  dialogEl.innerHTML='<div class="sheettop"><h2 id="rec-sheet-title" tabindex="-1">'+esc(title)+'</h2>'+icoBtn('sheet-close','close','Fechar')+'</div><div class="sheetbody">'+body+'</div>';
-  if(!dialogEl.open)dialogEl.showModal();
-  dialogEl.scrollTop=0;
+  openSheet(title,body,{step:q.step});
 }
 function quandoWordsBlock(q:QuandoState){
   if(!q.text.trim())return '';
@@ -2363,10 +2381,9 @@ function quandoMenuHtml(q:QuandoState){
   const hasSaved=repo.byKind('ficha').some(f=>f.body?.eixo==='quando');
   return quandoWordsBlock(q)+
     (hints.length?'<div class="stack">'+hints.map(h=>rowHtml('when-sug:'+h.l+':'+h.r,shortText(h.texto,50),'Data reconhecida no texto','when')).join('')+'</div>':'')+
-    '<div class="qgrid12">'+modes.map(m=>'<button type="button" class="qopc12" data-rec="when-mode:'+m.k+'">'+svg(m.i)+esc(m.t)+'</button>').join('')+'</div>'+
+    '<div class="time-options">'+modes.map(m=>'<button type="button" data-rec="when-mode:'+m.k+'">'+svg(m.i)+esc(m.t)+'</button>').join('')+'</div>'+
     (hasSaved?'<button type="button" class="listrow" data-rec="when-saved">'+svg('list')+'<span class="text">Usar uma ocasião salva<small>Escolher uma época, idade ou hábito</small></span>'+svg('go')+'</button>':'')+
-    (q.markId?'<div class="between"><button type="button" class="ghost danger" data-rec="when-remove">'+svg('trash')+'Retirar marcação</button></div>':'')+
-    '<div class="actions">'+btn('sheet-cancel','Cancelar')+'</div>';
+    (q.markId?'<div class="between"><button type="button" class="ghost danger" data-rec="when-remove">'+svg('trash')+'Retirar marcação</button></div>':'');
 }
 function quandoFichaBase(q:QuandoState,body?:FichaBody|null){
   const base=(q.editingFicha?fichaBodyById(q.editingFicha):q.editingNewFicha?fichaBodyById(q.editingNewFicha):body)||null;
@@ -2410,10 +2427,10 @@ function quandoFormHtml(q:QuandoState){
     fields='<div class="dupla12"><div>'+inputHtml('whenAno','Ano',ano===''?'':String(ano),'aaaa')+'</div><div>'+comboboxHtml('whenSem','Semestre',{'1':'1º semestre','2':'2º semestre'},String(sem))+'</div></div>'+
       '<label class="check9 estimada"><input type="checkbox" id="whenAprox" '+(farop?'checked':'')+'>É uma estimativa</label>';
   }else{
-    fields=inputHtml('whenNome','Nome do hábito ou época',existing?.nome||q.prefill?.texto||'Ex. Aos domingos')+
+    fields=inputHtml('whenName','Nome do hábito ou época',nameVal,'Ex. Aos domingos')+
       (existing?.estimativa||q.prefill?.estimativa?'<label class="check9 estimada"><input type="checkbox" id="whenAprox" checked>É uma estimativa</label>':'<label class="check9 estimada"><input type="checkbox" id="whenAprox">É uma estimativa</label>');
   }
-  const nameField=kind==='evento'?'':inputHtml('whenName','Nome da ocasião',nameVal,nameVal?'':'Opcional: será gerado a partir da data');
+  const nameField=kind==='evento'||kind==='habito'?'':inputHtml('whenName','Nome da ocasião',nameVal,'Opcional');
   const intro=(q.editingFicha||q.editingNewFicha)?'<div class="scope">Editando “'+esc(existing?.nome||'ocasião')+'”. A mudança vale para todos os eventos que usam esta ocasião.</div>':'';
   const spanBox=q.pos?noticeHtml('“'+q.text.slice(q.pos.l,q.pos.r)+'”'):(q.markId?'':'');
   return intro+spanBox+fields+nameField+'<div id="rec-err" role="alert" class="rec-alert"></div>'+
@@ -2640,7 +2657,7 @@ function fichaMentionLabels(evId:string,fid:string){
       const span=spanDeRecorte(String(repo.get(evId)?.body?.texto||''),b.recorte);
       const parts=[];
       if(b.modo==='duvida')parts.push('Uma das possibilidades');
-      else parts.push(roleLabel(a.papel));
+      else parts.push(roleLabel(a.papel,axisOfFicha(a.id)));
       const pref=prefSummary(a);if(pref)parts.push(pref);
       if(a.obra&&a.obra!==fid)parts.push(fichaBodyById(a.obra)?.nome||'Obra');
       if(a.id===fid&&span){const expr=String(repo.get(evId)?.body?.texto||'').slice(span.l,span.r);if(expr&&!sameText(expr,fichaBodyById(fid)?.nome||''))parts.push('“'+expr+'”');}
@@ -2660,7 +2677,7 @@ function relatedObras(fid:string){
         const other=a.id===fid?a.obra:a.obra===fid?a.id:'';
         if(!other)continue;
         if(!map.has(other))map.set(other,new Set());
-        map.get(other)!.add([roleLabel(a.papel),a.pontoDeVista,ev.body?.titulo].filter(Boolean).join(' · '));
+        map.get(other)!.add([roleLabel(a.papel,axisOfFicha(a.id)),a.pontoDeVista,ev.body?.titulo].filter(Boolean).join(' · '));
       }
     }
   }
@@ -2670,7 +2687,8 @@ function refScreenHtml(id:string){
   const e=repo.get(id);if(!e||e.kind!=='ficha')return '<h1 tabindex="-1">Ficha</h1><p class="rec-muted">Esta ficha não está disponível.</p><div id="rec-page-alert" class="rec-alert" role="alert"></div>';
   const b=e.body as FichaBody;
   const axis=b.eixo;
-  const kicker=(b.tipo?'<span class="pic camada">'+svg('group')+'</span>':picIcon(axis))+'<span>'+esc((b.tipo?'Tipo · ':'')+AXIS_NAME[axis])+(b.classe?' · '+esc(capitalize(b.classe)):'')+'</span>';
+  const classe=fichaClassLabel(b.classe);
+  const kicker=(b.tipo?'<span class="pic camada">'+svg('group')+'</span>':picIcon(axis))+'<span>'+esc((b.tipo?'Tipo · ':'')+AXIS_NAME[axis])+(classe?' · '+esc(classe):'')+'</span>';
   const nomes=b.nomes?.length?'<h3>Outras formas de dizer</h3>'+stackHtml(b.nomes.map((n,i)=>'<div class="pair">'+rowHtml('ficha-nome-row:'+id+':'+i,n,'','pen')+icoBtn('ficha-nome-rm:'+id+':'+i,'close','Retirar '+n)+'</div>').join('')):'';
   let dataHtml='';
   if(axis==='quando'){
@@ -2690,7 +2708,7 @@ function refScreenHtml(id:string){
     const childRows=hier.incoming.map(l=>{
       const t=repo.get(l.body.de);
       if(!t)return '';
-      const sub=quandoDetalhe(fichaBodyById(t.id)||{})||capitalize(l.body.rel);
+      const sub=quandoDetalhe(fichaBodyById(t.id)||{})||relationLabel(l.body.rel);
       return rowHtml('ref:'+t.id,fichaBodyById(t.id)?.nome||'Ficha',sub,axis==='onde'?'where':'when');
     }).join('');
     hierHtml='<h3>'+(axis==='onde'?'Em que lugar fica':'Dentro de')+'</h3>'+
@@ -2702,7 +2720,7 @@ function refScreenHtml(id:string){
   const linksHtml=otherLinks.length?'<h3>Relações</h3>'+stackHtml(otherLinks.map(l=>{
     const bd=l.body as LigacaoBody,out=bd.de===id,otherId=out?bd.para:bd.de,other=fichaBodyById(otherId);
     const title=other?.nome||repo.get(otherId)?.body?.titulo||'Registro';
-    const sub=[out?bd.rel:inverseRel(bd.rel),bd.qualificador,bd.fonte].filter(Boolean).join(' · ');
+    const sub=[out?relationLabel(bd.rel):inverseRelationLabel(bd.rel),bd.qualificador,relationStateLabel(bd.estado),bd.fonte].filter(Boolean).join(' · ');
     return '<div class="pair">'+rowHtml((isEventId(otherId)?'event:':'ref:')+otherId,title,sub,other?(other.tipo?'group':AXIS_ICON[other.eixo]):'link')+icoBtn('edit-link:'+l.id,'pen','Editar relação')+'</div>';
   }).join('')):'';
   const types=typeLinksOf(id);
@@ -2726,7 +2744,7 @@ function refScreenHtml(id:string){
     (mentions.length?'<h3>Eventos em que aparece</h3>'+stackHtml(mentions.map(ev=>rowHtml('event:'+ev.id,ev.body?.titulo||'Evento',fichaMentionLabels(ev.id,id).join(' / '),'scene')).join('')):'')+
     (obras.length?'<h3>'+((norm(b.classe)==='obra'||obras.some(o=>o.ficha&&norm(o.ficha.body.classe)==='obra'))?'Na obra':'Obras')+'</h3>'+stackHtml(obras.map(o=>o.ficha?rowHtml('ref:'+o.ficha.id,o.ficha.body.nome,o.origens.join(' / '),o.ficha.body.tipo?'group':AXIS_ICON[o.ficha.body.eixo]):'').join('')):'')+
     notesAction(id)+
-    '<div class="between rec-ficha-actions">'+actionBtn('ficha-connect:'+id,'Ver conexões','map')+primaryBtn('new-event-from:'+id,'Novo evento','plus')+'</div>'+
+    '<div class="actions rec-ficha-actions">'+actionBtn('ficha-connect:'+id,'Ver conexões','map')+primaryBtn('new-event-from:'+id,'Novo evento','plus')+'</div>'+
     '<div id="rec-page-alert" class="rec-alert" role="alert"></div>';
 }
 type FichaEditState={id?:string;body:FichaBody;modoQ:'periodo'|'idade'|'semestre'|'habito'};
@@ -2747,12 +2765,12 @@ function renderFichaEditor(){
   const st=sheetState?.type==='ficha-edit'?sheetState.state as FichaEditState:null;if(!st)return;
   const prevScroll=dialogEl.scrollTop;
   const b=st.body,axis=b.eixo;
-  const classeOpts:Record<string,string>={};
-  for(const c of unique([...(CLASSE_OPTS[axis]||[]),b.classe||'']))if(c)classeOpts[c]=capitalize(c);
-  const scopeOpts={item:b.tipo?'Tipo':'Em particular',type:'Só o tipo'};
+  const classeOpts:Record<string,string>=Object.create(null) as Record<string,string>;
+  for(const c of unique([...(CLASSE_OPTS[axis]||[]),b.classe||'']))if(c)classeOpts[c]=fichaClassLabel(c);
+  const scopeOpts={item:fichaTypeLabel(b.tipo),type:'Só o tipo'};
   let qfields='';
   if(axis==='quando'){
-    qfields='<div class="qgrid12">'+['periodo:Data ou período','idade:Idade','semestre:Semestre','habito:Época ou hábito'].map(x=>{const [k,t]=x.split(':');return '<button type="button" class="qopc12" data-rec="ficha-qmodo:'+k+'" aria-pressed="'+(st.modoQ===k)+'">'+svg(k==='habito'?'pen':'when')+esc(t)+'</button>';}).join('')+'</div>';
+    qfields='<div class="time-options">'+['periodo:Data ou período','idade:Idade','semestre:Semestre','habito:Época ou hábito'].map(x=>{const [k,t]=x.split(':');return '<button type="button" data-rec="ficha-qmodo:'+k+'" aria-pressed="'+(st.modoQ===k)+'">'+svg(k==='habito'?'pen':'when')+esc(t)+'</button>';}).join('')+'</div>';
     if(st.modoQ==='periodo'){
       const fimInc=b.fim&&b.inicio&&b.fim!==nextDay(b.inicio)?prevDay(b.fim):'';
       qfields+='<label for="refInicio">Data inicial</label><input type="date" id="refInicio" value="'+esc(b.inicio||'')+'">'+
@@ -2779,10 +2797,8 @@ function renderFichaEditor(){
     qfields+
     '<label for="refNomes">Outros nomes (um por linha)</label><textarea id="refNomes" rows="2" placeholder="Ex. meu tio">'+esc((b.nomes||[]).join('\n'))+'</textarea>'+
     '<div id="rec-err" role="alert" class="rec-alert"></div>'+
-    '<div class="actions">'+btn('sheet-cancel','Cancelar')+btn('ficha-save',st.id?'Salvar alterações':'Criar ficha','primary','yes')+'</div></div>';
-  dialogEl.innerHTML='<div class="sheettop"><h2 id="rec-sheet-title" tabindex="-1">'+esc(st.id?'Editar ficha':'Nova ficha')+'</h2>'+icoBtn('sheet-close','close','Fechar')+'</div><div class="sheetbody">'+bodyHtml+'</div>';
-  if(!dialogEl.open)dialogEl.showModal();
-  dialogEl.scrollTop=prevScroll;
+    '<div class="actions">'+btn('ficha-save',st.id?'Salvar alterações':'Criar ficha','primary','yes')+'</div></div>';
+  openSheet(st.id?'Editar ficha':'Nova ficha',bodyHtml,{scroll:prevScroll});
 }
 function takeFichaEditorFields(){
   const st=sheetState?.type==='ficha-edit'?sheetState.state as FichaEditState:null;if(!st)return null;
@@ -2884,10 +2900,10 @@ function openFichaNomeSheet(id:string,index?:number){
   if(index!=null){
     const nome=(b.nomes||[])[index]||'';
     sheetState={fichaId:id,type:'ficha-nome',index};
-    openSheet('Editar outro nome',inputHtml('newNome','Outro nome',nome)+'<div id="rec-err" role="alert" class="rec-alert"></div><div class="actions">'+dangerBtn('ficha-nome-del','Excluir')+btn('sheet-cancel','Cancelar')+primaryBtn('ficha-nome-save','Salvar')+'</div>');
+    openSheet('Editar outro nome',inputHtml('newNome','Outro nome',nome)+'<div id="rec-err" role="alert" class="rec-alert"></div><div class="actions">'+dangerBtn('ficha-nome-del','Excluir')+primaryBtn('ficha-nome-save','Salvar')+'</div>');
   }else{
     sheetState={fichaId:id,type:'ficha-nome'};
-    openSheet('Outro nome para a mesma ficha',noticeHtml(b.nome)+inputHtml('newNome','Como você também se refere a isso?','')+'<div id="rec-err" role="alert" class="rec-alert"></div><div class="actions">'+btn('sheet-cancel','Cancelar')+primaryBtn('ficha-nome-save','Salvar')+'</div>');
+    openSheet('Outro nome para a mesma ficha',noticeHtml(b.nome)+inputHtml('newNome','Como você também se refere a isso?','')+'<div id="rec-err" role="alert" class="rec-alert"></div><div class="actions">'+primaryBtn('ficha-nome-save','Salvar')+'</div>');
   }
 }
 async function saveFichaNomeEdit(index?:number){
@@ -2932,7 +2948,7 @@ function renderParentSheet(){
   const hits=pool.filter(f=>!q||fichaSearchText({id:f.id,kind:'ficha',revision:1,body:f.body} as any).includes(q)||norm(quandoDetalhe(f.body)).includes(q)).slice(0,30);
   const rows=hits.map(f=>({...f})).map(f=>{
     const already=existing.has(f.id);
-    return already?'':rowHtml('ficha-parent-use:'+f.id,f.body.nome,[quandoDetalhe(f.body),f.body.classe?capitalize(f.body.classe):'',f.body.tipo?'Tipo':''].filter(Boolean).join(' · '),f.body.tipo?'group':AXIS_ICON[f.body.eixo]);
+    return already?'':rowHtml('ficha-parent-use:'+f.id,f.body.nome,[quandoDetalhe(f.body),fichaClassLabel(f.body.classe),f.body.tipo?'Tipo':''].filter(Boolean).join(' · '),f.body.tipo?'group':AXIS_ICON[f.body.eixo]);
   }).join('');
   const label=st.axis==='onde'?'Fica em':'Dentro de';
   const title=st.axis==='onde'?'Qual é o lugar maior?':'Qual é a época mais ampla?';
@@ -2942,10 +2958,8 @@ function renderParentSheet(){
     '<details class="rec-new-parent"'+(q&&!hits.some(f=>sameText(f.body.nome,st.search))?' open':'')+'><summary>Criar nova ficha</summary>'+
     inputHtml('parentNovo','Nome da nova ficha',st.search,'Ex. '+(st.axis==='onde'?'Cidade':'Período'))+
     '<button type="button" class="tiny" data-rec="ficha-parent-create">'+svg('plus')+'Criar e ligar</button></details>'+
-    '<div id="rec-err" role="alert" class="rec-alert"></div>'+
-    '<div class="actions">'+btn('sheet-cancel','Cancelar')+'</div>';
-  dialogEl.innerHTML='<div class="sheettop"><h2 id="rec-sheet-title" tabindex="-1">'+esc(label)+'</h2>'+icoBtn('sheet-close','close','Fechar')+'</div><div class="sheetbody">'+bodyHtml+'</div>';
-  if(!dialogEl.open)dialogEl.showModal();
+    '<div id="rec-err" role="alert" class="rec-alert"></div>';
+  openSheet(label,bodyHtml);
 }
 async function useParentFicha(parentId:string){
   const st=sheetState?.type==='ficha-parent'?sheetState.state as ParentSheetState:null;if(!st)return;
@@ -2976,7 +2990,7 @@ async function createParentFicha(){
 function openTypeSheet(id:string){
   const e=repo.get(id);if(!e||e.kind!=='ficha')return;
   sheetState={type:'ficha-type',fichaId:id,search:''};
-  openSheet(e.body.tipo?'Tipo mais geral':'De que tipo?',noticeHtml(e.body.nome)+inputHtml('typeBusca','Nome do tipo','','Buscar ou criar')+'<div id="typeLista"></div><div id="rec-err" role="alert" class="rec-alert"></div><div class="actions">'+btn('sheet-cancel','Cancelar')+'</div>');
+  openSheet(e.body.tipo?'Tipo mais geral':'De que tipo?',noticeHtml(e.body.nome)+inputHtml('typeBusca','Nome do tipo','','Buscar ou criar')+'<div id="typeLista"></div><div id="rec-err" role="alert" class="rec-alert"></div>');
   renderTypeList();
 }
 function renderTypeList(){
@@ -2995,7 +3009,7 @@ function renderTypeList(){
   };
   const candidates=types.filter(t=>!typeLinksOf(f.id).out.some(l=>l.body.para===t.id)&&!wouldCycle(t.id));
   const hits=candidates.filter(t=>!q||fichaSearchText(t).includes(q)).sort((a,b)=>Number(b.body?.tipo)-Number(a.body?.tipo)||String(a.body?.nome).localeCompare(String(b.body?.nome),'pt-BR')).slice(0,30);
-  const rows=hits.map(t=>rowHtml('ficha-type-use:'+t.id,t.body?.nome||'Tipo',[t.body?.tipo?'Tipo':'Ficha',t.body?.pista||'',capitalize(t.body?.classe||'')].filter(Boolean).join(' · '),t.body?.tipo?'group':AXIS_ICON[b.eixo])).join('');
+  const rows=hits.map(t=>rowHtml('ficha-type-use:'+t.id,t.body?.nome||'Tipo',[t.body?.tipo?'Tipo':'Ficha',t.body?.pista||'',fichaClassLabel(t.body?.classe||'')].filter(Boolean).join(' · '),t.body?.tipo?'group':AXIS_ICON[b.eixo])).join('');
   const list=elId('typeLista');
   if(list)list.innerHTML=(q&&!hits.some(t=>sameText(t.body?.nome,q))?primaryBtn('ficha-type-create','Criar tipo “'+shortText(rawVal('typeBusca')||st.search,40)+'”','plus'):'')+
     (rows?stackHtml(rows):'<small>Nenhum tipo disponível.</small>')+
@@ -3030,8 +3044,6 @@ async function createTypeLink(){
   }catch(e){presentError(e,'sheet');}
 }
 
-const NOTE_CLASSES:Record<string,string>={observacao:'Observação',significado:'Significado',descricao:'Descrição',interpretacao:'Interpretação'};
-function noteClassLabel(c:string){return NOTE_CLASSES[c]||capitalize(c);}
 function notesAction(id:string){
   const n=notesOn(id).length;
   return actionBtn('event-notes:'+id,n?'Anotações · '+n:'Adicionar nota','detail');
@@ -3040,12 +3052,12 @@ function relatedNotes(id:string){
   const rows=[
     ...marksOfEvent(id).map(m=>{
       const b=m.body as MarcaBody;
-      const what=b.alvos.map(a=>fichaBodyById(a.id)?.nome||a.papel).join(', ');
+      const what=b.alvos.map(a=>fichaBodyById(a.id)?.nome||roleLabel(a.papel,axisOfFicha(a.id))).join(', ');
       const title=b.recorte?('“'+shortText(b.recorte.trecho,42)+'” · '+what):what;
       return rowHtml('event-notes:'+m.id,title,'Marcação · '+notesOn(m.id).length,'detail');
     }),
     ...linksInvolving(id).map(l=>rowHtml('event-notes:'+l.id,
-      [linkSubjectName(l.body.de),l.body.rel,linkSubjectName(l.body.para)].join(' · '),
+      [linkSubjectName(l.body.de),relationLabel(l.body.rel),linkSubjectName(l.body.para)].join(' · '),
       'Ligação · '+notesOn(l.id).length,'link'))
   ];
   return rows.length?'<details><summary>Notas de marcações e ligações</summary>'+stackHtml(rows.join(''))+'</details>':'';
@@ -3055,13 +3067,13 @@ function openNotesSheet(mode:'draft'|'event',eventId:string){
     const notes=(draftEvent?.notes||[]).filter(n=>!n.deleted);
     if(!notes.length){openNoteEditor('draft',eventId);return;}
     sheetState={type:'notes',mode,eventId};
-    openSheet('Anotações',stackHtml(notes.map(n=>rowHtml('note-open-draft:'+n.id,shortText(n.texto,50),noteClassLabel(n.classe),'detail','','pen')).join(''))+actionBtn('note-add-draft','Adicionar nota','plus')+'<div class="actions">'+btn('sheet-cancel','Voltar')+'</div>');
+    openSheet('Anotações',stackHtml(notes.map(n=>rowHtml('note-open-draft:'+n.id,shortText(n.texto,50),noteClassLabel(n.classe),'detail','','pen')).join(''))+actionBtn('note-add-draft','Adicionar nota','plus'));
     return;
   }
   const notes=notesOn(eventId);
   if(!notes.length){openNoteEditor('event',eventId);return;}
   sheetState={type:'notes',mode,eventId};
-  openSheet('Anotações',stackHtml(notes.map(n=>rowHtml('note-open:'+n.id,shortText(n.body?.texto||'',50),noteClassLabel(n.body?.classe||'observacao'),'detail','','pen')).join(''))+actionBtn('note-add:'+eventId,'Adicionar nota','plus')+'<div class="actions">'+btn('sheet-cancel','Voltar')+'</div>');
+  openSheet('Anotações',stackHtml(notes.map(n=>rowHtml('note-open:'+n.id,shortText(n.body?.texto||'',50),noteClassLabel(n.body?.classe),'detail','','pen')).join(''))+actionBtn('note-add:'+eventId,'Adicionar nota','plus'));
 }
 function openNoteEditor(mode:'draft'|'event',eventId:string,noteId?:string){
   let texto='',classe='observacao',existing=false;
@@ -3072,22 +3084,20 @@ function openNoteEditor(mode:'draft'|'event',eventId:string,noteId?:string){
     const n=noteId?repo.get(noteId):null;
     if(n&&n.kind==='nota'){texto=n.body?.texto||'';classe=n.body?.classe||'observacao';existing=true;eventId=n.body?.em||eventId;}
   }
-  const opts:Record<string,string>={...NOTE_CLASSES};
-  if(!opts[classe])opts[classe]=capitalize(classe);
-  sheetState={type:'note-edit',mode,eventId,noteId:existing?noteId:null,newId:uuid()};
+  sheetState={type:'note-edit',mode,eventId,classe,noteId:existing?noteId:null,newId:uuid()};
   openSheet(existing?'Editar nota':'Adicionar nota',
     '<label for="noteTexto">Nota</label><textarea id="noteTexto" rows="4" placeholder="Escreva um detalhe da lembrança.">'+esc(texto)+'</textarea>'+
-    comboboxHtml('noteClasse','Classe',opts,classe)+
-    inputHtml('noteOutra','Outra classe (opcional)','','Se quiser usar outro nome')+
+    inputHtml('noteClasseLivre','Categoria (opcional)',noteClassLabel(classe),'Use suas palavras')+
     '<div id="rec-err" role="alert" class="rec-alert"></div>'+
-    '<div class="actions">'+(existing?dangerBtn('note-delete','Excluir'):'')+btn('sheet-cancel','Cancelar')+primaryBtn('note-save','Salvar')+'</div>');
+    '<div class="actions">'+(existing?dangerBtn('note-delete','Excluir'):'')+primaryBtn('note-save','Salvar')+'</div>');
 }
 async function saveNoteEditor(){
   if(sheetState?.type!=='note-edit')return;
   const st=sheetState,texto=rawVal('noteTexto');
   if(!texto.trim()){sheetAlert('Escreva a nota.');return;}
-  const outra=rawVal('noteOutra').trim();
-  const classe=(outra||valOf('noteClasse')||'observacao').trim()||'observacao';
+  const categoria=rawVal('noteClasseLivre').trim();
+  if(categoria&&isQuestionKey(categoria)){sheetAlert('Use um nome simples para a categoria, sem códigos separados por ponto.');return;}
+  const classe=!categoria&&isInternalNoteClass(st.classe)?st.classe:noteClassForSave(categoria);
   if(st.mode==='draft'&&draftEvent){
     const d=draftEvent;
     if(st.noteId){
@@ -3129,7 +3139,7 @@ function openMeaningSheet(mode:'draft'|'event',eventId:string){
   sheetState={type:'meaning',mode,eventId};
   openSheet('O que ficou com você?',noticeHtml(mode==='draft'?(draftEvent?.title||'Novo evento'):(repo.get(eventId)?.body?.titulo||'Evento'))+
     '<label for="meaningInput">Por que você quer guardar esta lembrança?</label><textarea id="meaningInput" rows="4">'+esc(value)+'</textarea>'+
-    '<div id="rec-err" role="alert" class="rec-alert"></div><div class="actions">'+btn('sheet-cancel','Cancelar')+primaryBtn('meaning-save','Salvar')+'</div>');
+    '<div id="rec-err" role="alert" class="rec-alert"></div><div class="actions">'+primaryBtn('meaning-save','Salvar')+'</div>');
 }
 async function saveMeaningSheet(){
   if(sheetState?.type!=='meaning')return;
@@ -3148,10 +3158,10 @@ async function saveMeaningSheet(){
 }
 function openPerspectiveSheet(mode:'draft'|'event',eventId:string){
   const current=mode==='draft'?(draftEvent?.perspective||''):(repo.get(eventId)?.body?.perspectiva||'');
-  const opts:Record<string,string>={'':'Sem classificação',...PERSPECTIVAS};
-  if(current&&!opts[current])opts[current]=current;
+  const opts=Object.assign(Object.create(null) as Record<string,string>,{'':'Sem classificação'},PERSPECTIVAS);
+  if(current&&!Object.hasOwn(opts,current))opts[current]=perspectiveLabel(current);
   sheetState={type:'perspective',mode,eventId};
-  openSheet('Como você conta esta cena?',comboboxHtml('perspectivaSel','Perspectiva',opts,current)+'<div id="rec-err" role="alert" class="rec-alert"></div><div class="actions">'+btn('sheet-cancel','Cancelar')+primaryBtn('perspective-save','Salvar','yes')+'</div>');
+  openSheet('Como você conta esta cena?',comboboxHtml('perspectivaSel','Perspectiva',opts,current)+'<div id="rec-err" role="alert" class="rec-alert"></div><div class="actions">'+primaryBtn('perspective-save','Salvar','yes')+'</div>');
 }
 async function savePerspectiveSheet(){
   if(sheetState?.type!=='perspective')return;
@@ -3170,7 +3180,7 @@ async function savePerspectiveSheet(){
 
 function fichaGroupUsageHtml(groups:{ficha:{id:string;body:FichaBody};usos:{action:string;texto:string;detalhe:string}[]}[]){
   return groups.map(g=>'<article class="ref14">'+
-    '<button type="button" class="listrow itemFicha" data-rec="ref:'+g.ficha.id+'">'+(g.ficha.body.tipo?'<span class="pic camada">'+svg('group')+'</span>':picIcon(g.ficha.body.eixo))+'<span class="text"><span>'+esc(g.ficha.body.nome)+'</span>'+(g.ficha.body.tipo?'<span class="seloTipo">Tipo</span>':'')+'<small>'+esc([g.ficha.body.classe?capitalize(g.ficha.body.classe):'',g.ficha.body.pista||''].filter(Boolean).join(' · '))+'</small></span>'+svg('go')+'</button>'+
+    '<button type="button" class="listrow itemFicha" data-rec="ref:'+g.ficha.id+'">'+(g.ficha.body.tipo?'<span class="pic camada">'+svg('group')+'</span>':picIcon(g.ficha.body.eixo))+'<span class="text"><span>'+esc(g.ficha.body.nome)+'</span>'+(g.ficha.body.tipo?'<span class="seloTipo">Tipo</span>':'')+'<small>'+esc([fichaClassLabel(g.ficha.body.classe),g.ficha.body.pista||''].filter(Boolean).join(' · '))+'</small></span>'+svg('go')+'</button>'+
     g.usos.map(u=>'<button type="button" class="uso14" data-rec="'+u.action+'"><span>'+esc(u.texto)+(u.detalhe?'<small>'+esc(u.detalhe)+'</small>':'')+'</span>'+svg('pen')+'</button>').join('')+
     '</article>').join('');
 }
@@ -3183,7 +3193,7 @@ function draftUsageGroups(){
     for(const a of m.alvos){
       const body=fichaBodyById(a.id);if(!body)continue;
       if(!map.has(a.id))map.set(a.id,{ficha:{id:a.id,body},usos:[]});
-      const detalhe=[roleLabel(a.papel),prefSummary(a),a.obra?fichaBodyById(a.obra)?.nome:'',a.pontoDeVista].filter(Boolean).join(' · ');
+      const detalhe=[roleLabel(a.papel,axisOfFicha(a.id)),prefSummary(a),a.obra?fichaBodyById(a.obra)?.nome:'',a.pontoDeVista].filter(Boolean).join(' · ');
       const action=markAxisOf(m)==='quando'?'draft-quando:'+m.id:'draft-mark:'+m.id;
       map.get(a.id)!.usos.push({action,texto:span?'“'+span+'”':'Cena inteira',detalhe});
     }
@@ -3197,7 +3207,7 @@ function openDraftRefsSheet(){
   const pendHtml=pend.length?'<h3>A conferir</h3>'+stackHtml(pend.map(m=>rowHtml('draft-mark:'+m.id,m.was||shortText(d.text.slice(Math.max(0,0),0),20)||'Trecho alterado',markAxisOf(m)==='quando'?'Rever ocasião':'Rever trecho',AXIS_ICON[markAxisOf(m)],'warning','pen')).join('')):'';
   const duvidas=d.marks.filter(m=>!m.deleted&&!m.review&&m.modo==='duvida');
   const duvidasHtml=duvidas.length?'<h3>Em dúvida</h3>'+stackHtml(duvidas.map(m=>rowHtml('draft-mark:'+m.id,shortText(d.text.slice(m.l,m.r)||'Cena inteira',40),m.alvos.map(a=>fichaBodyById(a.id)?.nome||'').filter(Boolean).join(' ou '),AXIS_ICON[markAxisOf(m)],'','pen')).join('')):'';
-  openSheet('Marcações e referências',(groups.length?fichaGroupUsageHtml(groups):'<p class="rec-muted">Nenhuma marcação neste rascunho.</p>')+pendHtml+duvidasHtml+'<div class="actions">'+btn('sheet-cancel','Voltar')+'</div>');
+  openSheet('Marcações e referências',(groups.length?fichaGroupUsageHtml(groups):'<p class="rec-muted">Nenhuma marcação neste rascunho.</p>')+pendHtml+duvidasHtml);
 }
 function eventUsageGroups(eventId:string){
   const text=String(repo.get(eventId)?.body?.texto||'');
@@ -3207,7 +3217,7 @@ function eventUsageGroups(eventId:string){
     for(const a of b.alvos){
       const body=fichaBodyById(a.id);if(!body)continue;
       if(!map.has(a.id))map.set(a.id,{ficha:{id:a.id,body},usos:[]});
-      const detalhe=[roleLabel(a.papel),prefSummary(a),a.obra?fichaBodyById(a.obra)?.nome:'',a.pontoDeVista].filter(Boolean).join(' · ');
+      const detalhe=[roleLabel(a.papel,axisOfFicha(a.id)),prefSummary(a),a.obra?fichaBodyById(a.obra)?.nome:'',a.pontoDeVista].filter(Boolean).join(' · ');
       map.get(a.id)!.usos.push({action:axisOfFicha(a.id)==='quando'?'mark:'+me.id:'mark:'+me.id,texto:sp?'“'+text.slice(sp.l,sp.r)+'”':'Cena inteira',detalhe});
     }
   }
@@ -3218,14 +3228,14 @@ function openEventRefsSheet(eventId:string){
   const groups=eventUsageGroups(eventId);
   const duvidas=marks.filter(m=>(m.body as MarcaBody).modo==='duvida');
   const duvHtml=duvidas.length?'<h3>A confirmar</h3>'+stackHtml(duvidas.map(m=>{const b=m.body as MarcaBody;const sp=spanDeRecorte(String(repo.get(eventId)?.body?.texto||''),b.recorte);return rowHtml('mark:'+m.id,sp?String(repo.get(eventId)?.body?.texto||'').slice(sp.l,sp.r):'Cena inteira',b.alvos.map(a=>fichaBodyById(a.id)?.nome||'?').join(' ou '),AXIS_ICON[axisOfFicha(b.alvos[0]?.id||'')],'warning','pen');}).join('')):'';
-  openSheet('Marcações e referências',(groups.length?fichaGroupUsageHtml(groups):'<p class="rec-muted">Nenhuma marcação neste evento.</p>')+duvHtml+'<div class="actions">'+btn('sheet-cancel','Voltar')+'</div>');
+  openSheet('Marcações e referências',(groups.length?fichaGroupUsageHtml(groups):'<p class="rec-muted">Nenhuma marcação neste evento.</p>')+duvHtml);
 }
 function openPeekSheet(eventId:string){
   const e=repo.get(eventId);if(!e||e.kind!=='evento')return;
   const rel=neighborsOfEvent(eventId).find(n=>n.event.id===eventId);
   openSheet(e.body?.titulo||'Evento',passageHtml(e.body?.texto||'',marksOfEvent(eventId),false)+
     (rel?'<small>'+esc([...rel.direct.map(d=>d.label),...rel.common].join(' · '))+'</small>':'')+
-    '<div class="actions">'+btn('sheet-cancel','Voltar','ghost','back')+btn('event:'+eventId,'Abrir evento','primary','go')+'</div>');
+    '<div class="actions">'+btn('event:'+eventId,'Abrir evento','primary','go')+'</div>');
 }
 function relatedListHtml(items:{event:Entry;direct:{link:Entry;label:string;incoming:boolean}[];common:{text:string;link:Entry}[]}[],query=''){
   const q=norm(query);
@@ -3242,21 +3252,21 @@ function relatedListHtml(items:{event:Entry;direct:{link:Entry;label:string;inco
 function openEventRelatedSheet(eventId:string){
   const base=neighborsOfEvent(eventId).map(n=>({event:n.event,direct:n.direct,common:n.common.map(c=>({text:c,link:null as any}))}));
   sheetState={type:'related',eventId,base};
-  openSheet('Eventos relacionados',(base.length>10?inputHtml('relSearch','Buscar evento ou referência','','Digite para filtrar'):'')+'<div id="rec-related-list">'+relatedListHtml(base)+'</div><div class="actions">'+btn('sheet-cancel','Voltar')+'</div>');
+  openSheet('Eventos relacionados',(base.length>10?inputHtml('relSearch','Buscar evento ou referência','','Digite para filtrar'):'')+'<div id="rec-related-list">'+relatedListHtml(base)+'</div>');
 }
 function openDraftRelatedSheet(){
   if(!draftEvent)return;
   const base=draftNeighbors(draftEvent).map(n=>({event:n.event,direct:n.direct.map(d=>({link:null as any,label:d.label,incoming:false})),common:n.common.map(c=>({text:c,link:null as any}))}));
   sheetState={type:'related',base};
-  openSheet('Eventos relacionados',(base.length>10?inputHtml('relSearch','Buscar evento ou referência','','Digite para filtrar'):'')+'<div id="rec-related-list">'+relatedListHtml(base)+'</div><div class="actions">'+btn('sheet-cancel','Voltar')+'</div>');
+  openSheet('Eventos relacionados',(base.length>10?inputHtml('relSearch','Buscar evento ou referência','','Digite para filtrar'):'')+'<div id="rec-related-list">'+relatedListHtml(base)+'</div>');
 }
 function openHintsSheet(axis:Axis){
   const isDraft=screen.v==='write'&&draftEvent;
   const eventId=isDraft?(draftEvent!.id||draftEvent!.newId):(screen.v==='event'?(screen as any).id:'');
   const anchors=isDraft?draftRefsMap(draftEvent!):(repo.get(eventId)?eventRefsMap(repo.get(eventId)!):new Map());
   const opts=contextOptions(axis,anchors,eventId);
-  openSheet('Sugestões · '+AXIS_NAME[axis],(opts.length?stackHtml(opts.map(o=>rowHtml('suggest:'+axis+':'+o.id,o.body.nome,[capitalize(o.body.classe||''),o.body.pista||'',o.ev.body?.titulo||''].filter(Boolean).join(' · '),AXIS_ICON[axis])).join('')):'<p class="rec-muted">Nenhuma sugestão.</p>')+
-    '<div class="actions">'+actionBtn('hint-skip:'+axis,'Ocultar sugestões de '+AXIS_NAME[axis])+btn('sheet-cancel','Voltar')+'</div>');
+  openSheet('Sugestões · '+AXIS_NAME[axis],(opts.length?stackHtml(opts.map(o=>rowHtml('suggest:'+axis+':'+o.id,o.body.nome,[fichaClassLabel(o.body.classe),o.body.pista||'',o.ev.body?.titulo||''].filter(Boolean).join(' · '),AXIS_ICON[axis])).join('')):'<p class="rec-muted">Nenhuma sugestão.</p>')+
+    '<div class="actions">'+actionBtn('hint-skip:'+axis,'Ocultar sugestões de '+AXIS_NAME[axis])+'</div>');
 }
 function suggestFichaPick(axis:Axis,id:string){
   const body=fichaBodyById(id);if(!body)return;
@@ -3300,7 +3310,12 @@ function openLinkEditor(opts:{deId:string;linkId?:string;paraId?:string;rel?:str
   const needed:Kind[]=targetKind==='event'?['evento']:targetKind==='ref'?['ficha']:['evento','ficha'];
   const missing=needed.filter(k=>!repo.loaded.has(k));
   renderLinkEditor();
-  if(missing.length)void repo.ensureKinds(missing).then(()=>{if(sheetState?.type==='link'){takeLinkFields();renderLinkEditor();}}).catch(()=>{});
+  if(missing.length)void repo.ensureKinds(missing).then(()=>{
+    if(sheetState?.type!=='link'||sheetState.state!==state)return;
+    const list=elId('linkTargets');
+    if(list)list.innerHTML=linkTargetsHtml(state);
+    updateChoices('linkEscopo',linkScopes(state));
+  }).catch(()=>{});
 }
 function takeLinkFields(){
   if(sheetState?.type!=='link')return;
@@ -3328,9 +3343,16 @@ function linkTargetsHtml(st:LinkEditState){
   const list=linkCandidates(st);
   return list.length?stackHtml(list.map(e=>{
     const isEv=e.kind==='evento';
-    const sub=isEv?shortText(e.body?.texto||'',55):[capitalize(e.body?.classe||''),...(e.body?.nomes||[]).slice(0,1)].filter(Boolean).join(' · ');
+    const sub=isEv?shortText(e.body?.texto||'',55):[fichaClassLabel(e.body?.classe),...(e.body?.nomes||[]).slice(0,1)].filter(Boolean).join(' · ');
     return rowHtml('link-pick:'+e.id,isEv?(e.body?.titulo||'Evento'):(e.body?.nome||'Ficha'),sub,isEv?'scene':(e.body?.tipo?'group':AXIS_ICON[(e.body?.eixo as Axis)||'oque']));
   }).join('')):'<p class="rec-muted">Nenhum destino encontrado.</p>';
+}
+function linkScopes(st:LinkEditState){
+  const escopoOpts=Object.assign(Object.create(null) as Record<string,string>,{'':'Sem escopo'});
+  for(const ev of repo.byKind('evento'))if(ev.id!==st.deId)escopoOpts[ev.id]='Evento · '+(ev.body?.titulo||'');
+  for(const f of repo.byKind('ficha'))if(f.id!==st.deId)escopoOpts[f.id]='Ficha · '+(f.body?.nome||'');
+  if(st.escopo&&!Object.hasOwn(escopoOpts,st.escopo))escopoOpts[st.escopo]=linkSubjectName(st.escopo);
+  return escopoOpts;
 }
 function renderLinkEditor(){
   if(sheetState?.type!=='link')return;
@@ -3338,10 +3360,8 @@ function renderLinkEditor(){
   const subject=linkSubjectName(st.deId);
   const verbs=(st.targetKind==='event'?LINK_VERBS.event:st.deId&&fichaBodyById(st.deId)?LINK_VERBS.ref:LINK_VERBS.event);
   const verbButtons=verbs.map(([k,label])=>'<button type="button" class="tiny" data-rec="link-verb:'+k+'">'+esc(label)+'</button>').join('');
-  const escopoOpts:Record<string,string>={'':'Sem escopo'};
-  for(const ev of repo.byKind('evento'))if(ev.id!==st.deId)escopoOpts[ev.id]='Evento · '+(ev.body?.titulo||'');
-  for(const f of repo.byKind('ficha'))if(f.id!==st.deId)escopoOpts[f.id]='Ficha · '+(f.body?.nome||'');
-  if(st.escopo&&!escopoOpts[st.escopo])escopoOpts[st.escopo]=linkSubjectName(st.escopo);
+  const estadoOpts=Object.assign(Object.create(null) as Record<string,string>,{'':'Não informar','afirmado':'Confirmada','confirmado':'Confirmada','afirmacao':'Confirmada','hipotese':'Hipótese'});
+  if(st.estado&&!Object.hasOwn(estadoOpts,st.estado))estadoOpts[st.estado]=relationStateLabel(st.estado);
   const chosen=st.paraId?repo.get(st.paraId)||fichaEntryById(st.paraId):null;
   const chosenName=chosen?linkSubjectName(st.paraId):'';
   const bodyHtml='<div class="scope">De: '+esc(subject)+'</div>'+
@@ -3351,16 +3371,15 @@ function renderLinkEditor(){
     '<label for="linkSearch">Buscar '+(st.targetKind==='event'?'evento':'destino')+'</label><input type="search" id="linkSearch" value="'+esc(st.search)+'" placeholder="Nome ou trecho" autocomplete="off">'+
     '<div id="linkTargets" class="rec-targets">'+linkTargetsHtml(st)+'</div>'+
     '<details class="rec-link-extra"><summary>Mais detalhes</summary>'+
-    comboboxHtml('linkEscopo','Escopo (opcional)',escopoOpts,st.escopo)+
-    inputHtml('link-estado','Estado (opcional)',st.estado,'Ex. afirmado, hipótese')+
-    inputHtml('link-qualificador','Qualificador (opcional)',st.qualificador,'Ex. na leitura')+
-    inputHtml('link-autor','Autor da afirmação (opcional)',st.autor,'Ex. Narrador')+
+    comboboxHtml('linkEscopo','Ocasião (opcional)',linkScopes(st),st.escopo)+
+    comboboxHtml('link-estado','Situação (opcional)',estadoOpts,st.estado)+
+    inputHtml('link-qualificador','Detalhe da relação (opcional)',st.qualificador,'Ex. na leitura')+
+    inputHtml('link-autor','Autoria (opcional)',st.autor,'Ex. Narrador')+
     inputHtml('link-fonte','Fonte (opcional)',st.fonte,'Ex. Minha avó contou')+
     '</details>'+
     '<div id="rec-err" role="alert" class="rec-alert"></div>'+
-    '<div class="actions">'+(st.linkId?dangerBtn('link-delete','Excluir'):'')+btn('sheet-cancel','Cancelar')+primaryBtn('link-save',st.linkId?'Salvar ligação':'Salvar ligação','yes')+'</div>';
-  dialogEl.innerHTML='<div class="sheettop"><h2 id="rec-sheet-title" tabindex="-1">'+esc(st.title)+'</h2>'+icoBtn('sheet-close','close','Fechar')+'</div><div class="sheetbody">'+bodyHtml+'</div>';
-  if(!dialogEl.open)dialogEl.showModal();
+    '<div class="actions">'+(st.linkId?dangerBtn('link-delete','Excluir'):'')+primaryBtn('link-save','Salvar ligação','yes')+'</div>';
+  openSheet(st.title,bodyHtml);
 }
 function linkCycleCheck(deId:string,paraId:string,rel:string){
   const k=norm(rel);
@@ -3419,7 +3438,7 @@ function openEventLinkMenu(eventId:string,mode:'draft'|'event'){
     ['lembrei','Lembrei a partir de…','Ligar a uma lembrança anterior','link'],
     ['outra','Outra relação','Escrever e escolher o destino','link']
   ];
-  openSheet('Ligar evento',noticeHtml(subject)+stackHtml(rows.map(([rel,label,sub,ic])=>rowHtml('event-link-rel:'+mode+':'+rel+':'+eventId,label,sub,ic)).join(''))+'<div class="actions">'+btn('sheet-cancel','Cancelar')+'</div>');
+  openSheet('Ligar evento',noticeHtml(subject)+stackHtml(rows.map(([rel,label,sub,ic])=>rowHtml('event-link-rel:'+mode+':'+rel+':'+eventId,label,sub,ic)).join('')));
 }
 function linkVerbSet(rel:string){
   const input=elId('linkRel') as HTMLInputElement|null;
@@ -3607,7 +3626,7 @@ function openSeparateRelatoSheet(id:string,manual=false){
      actionBtn('relato-mark','Adicionar trecho','plus')
     :actionBtn('relato-manual','Escolher trechos no texto','pen');
   openSheet('Criar eventos',choice+'<div id="rec-slices" aria-live="polite">'+opts.map(sliceRow).join('')+'</div>'+
-    '<div id="rec-err" role="alert" class="rec-alert"></div><div class="actions">'+btn('sheet-cancel','Cancelar')+
+    '<div id="rec-err" role="alert" class="rec-alert"></div><div class="actions">'+
     primaryBtn('relato-split-confirm','Criar selecionados','yes')+'</div>');
   if(manual)(elId('relato-fonte') as HTMLTextAreaElement).value=f.body.texto;
 }
@@ -3660,12 +3679,12 @@ async function openRelatoVersion(id:string,rev:number){
   if(!v||v.revision!==rev){
     try{v=await repo.getRevision(id,rev);}catch(e){pageAlert(conflictMessage(e));return;}
   }
-  openSheet('Versão '+rev,smallHtml((v.body?.titulo||'Relato'))+'<article class="literal15">'+esc(v.body?.texto||'')+'</article><div class="actions">'+btn('sheet-cancel','Voltar')+'</div>');
+  openSheet('Versão '+rev,smallHtml((v.body?.titulo||'Relato'))+'<article class="literal15">'+esc(v.body?.texto||'')+'</article>');
 }
 function smallHtml(t:string){return '<small>'+esc(t)+'</small>';}
 function openRelatoFull(id:string){
   const f=repo.get(id);if(!f)return;
-  openSheet(f.body?.titulo||'Relato','<article class="literal15">'+esc(f.body?.texto||'')+'</article><div class="actions">'+btn('sheet-cancel','Voltar')+'</div>');
+  openSheet(f.body?.titulo||'Relato','<article class="literal15">'+esc(f.body?.texto||'')+'</article>');
 }
 
 type PendState={ids:string[];texts:Map<string,string>;resolved:Map<string,Recorte|null|'delete'>;index:number;firstWord:{l:number;r:number}|null;selection:{l:number;r:number}|null;changes:Change[];messages:string[]};
@@ -3690,7 +3709,7 @@ function resolvePendencies(pendencias:string[],changes:Change[]):Promise<Change[
       resolve(v as Change[]);
     };
     if(!ids.length){
-      openSheet('Esclarecer antes de salvar',(messages.length?stackHtml(messages.map(m=>'<p>'+esc(m)+'</p>').join('')):'<p>Não foi possível esclarecer as pendências.</p>')+'<div class="actions">'+btn('sheet-cancel','Voltar')+'</div>');
+      openSheet('Esclarecer antes de salvar',(messages.length?stackHtml(messages.map(m=>'<p>'+esc(m)+'</p>').join('')):'<p>Não foi possível esclarecer as pendências.</p>'));
       return;
     }
     sheetState={type:'pendency',state:{ids,texts,resolved:new Map(),index:0,firstWord:null,selection:null,changes,messages} as PendState};
@@ -3722,10 +3741,8 @@ function renderPendSheet(){
     '<small>Marcação '+(st.index+1)+' de '+st.ids.length+(body?.recorte?' · Trecho anterior: “'+body.recorte.trecho+'”':'')+'</small>'+
     '<details class="rec-pend-words" open><summary>'+(selText?'“'+esc(shortText(selText,72))+'”':'Escolher trecho no texto atualizado')+'</summary><div class="words">'+words+'</div></details>'+
     '<div id="rec-err" role="alert" class="rec-alert"></div>'+
-    '<div class="actions">'+dangerBtn('pend-delete','Retirar marcação')+btn('pend-none','Cena inteira')+(st.selection?primaryBtn('pend-use','Usar trecho selecionado','yes'):'')+'</div>'+
-    '<div class="between"><button type="button" class="ghost" data-rec="sheet-cancel">Cancelar</button></div>';
-  dialogEl.innerHTML='<div class="sheettop"><h2 id="rec-sheet-title" tabindex="-1">Confira as marcações</h2>'+icoBtn('sheet-close','close','Fechar')+'</div><div class="sheetbody">'+bodyHtml+'</div>';
-  if(!dialogEl.open)dialogEl.showModal();
+    '<div class="actions">'+dangerBtn('pend-delete','Retirar marcação')+btn('pend-none','Cena inteira')+(st.selection?primaryBtn('pend-use','Usar trecho selecionado','yes'):'')+'</div>';
+  openSheet('Confira as marcações',bodyHtml);
 }
 function applyPendencyResolutions(st:PendState):Change[]{
   const out=st.changes.map(c=>({...c,body:c.body===null?null:clone(c.body)}));
@@ -3897,26 +3914,26 @@ async function openHistorySheet(id:string,more=false){
     if(disposed||owner!==repo)return;
     historyCache.set(id,items);
     const rows=items.map(it=>rowHtml('hist-ver:'+id+':'+it.revision,'Revisão '+it.revision,shortTitleOf(it),it.kind==='ficha'?'group':it.kind==='relato'?'page':'scene')).join('');
-    openSheet('Histórico de versões',(rows?stackHtml(rows):'<p class="rec-muted">Nenhuma versão anterior.</p>')+(repo.earlier.has(id)?btn('older-history:'+id,'Versões mais antigas'):'')+'<div class="actions">'+btn('sheet-cancel','Voltar')+'</div>');
+    openSheet('Histórico de versões',(rows?stackHtml(rows):'<p class="rec-muted">Nenhuma versão anterior.</p>')+(repo.earlier.has(id)?btn('older-history:'+id,'Versões mais antigas'):''));
   }catch(e){presentError(e,'sheet');}
 }
 function shortTitleOf(e:Entry){
   const b=e.body||{};
-  return shortText(b.titulo||b.nome||b.texto||b.rel||b.nome||KIND_LABEL[e.kind]||'',60);
+  return shortText(b.titulo||b.nome||b.texto||(e.kind==='ligacao'?relationLabel(b.rel):'')||entryKindLabel(e.kind),60);
 }
 async function openHistoryVersion(id:string,rev:number){
   try{
     const e=await repo.getRevision(id,rev);
     const b=e.body||{};
     let html='';
-    if(e.kind==='evento')html='<h3>'+esc(b.titulo||'Evento')+'</h3><article class="literal15">'+esc(b.texto||'')+'</article>'+(b.significado?'<p><b>Significado:</b> '+esc(b.significado)+'</p>':'')+(b.perspectiva?'<p><small>Perspectiva: '+esc(PERSPECTIVAS[b.perspectiva]||b.perspectiva)+'</small></p>':'');
-    else if(e.kind==='ficha')html='<h3>'+esc(b.nome||'Ficha')+'</h3><p>'+esc([b.tipo?'Tipo':'Ficha',capitalize(b.classe||''),b.pista,quandoDetalhe(b)].filter(Boolean).join(' · '))+'</p>'+((b.nomes||[]).length?'<p><small>Outros nomes: '+esc(b.nomes.join(', '))+'</small></p>':'');
+    if(e.kind==='evento')html='<h3>'+esc(b.titulo||'Evento')+'</h3><article class="literal15">'+esc(b.texto||'')+'</article>'+(b.significado?'<p><b>Significado:</b> '+esc(b.significado)+'</p>':'')+(b.perspectiva?'<p><small>Perspectiva: '+esc(perspectiveLabel(b.perspectiva))+'</small></p>':'');
+    else if(e.kind==='ficha')html='<h3>'+esc(b.nome||'Ficha')+'</h3><p>'+esc([fichaTypeLabel(b.tipo),fichaClassLabel(b.classe),b.pista,quandoDetalhe(b)].filter(Boolean).join(' · '))+'</p>'+((b.nomes||[]).length?'<p><small>Outros nomes: '+esc(b.nomes.join(', '))+'</small></p>':'');
     else if(e.kind==='relato')html='<h3>'+esc(b.titulo||'Relato')+'</h3><article class="literal15">'+esc(b.texto||'')+'</article>';
-    else if(e.kind==='marca')html='<p>'+esc(b.modo==='duvida'?'Marcação em dúvida':'Marcação')+(b.recorte?' · “'+esc(b.recorte.trecho)+'”':' · Cena inteira')+'</p><p><small>'+esc((b.alvos||[]).map((a:Alvo)=>roleLabel(a.papel)+' · '+(a.id===a.obra?'':(fichaBodyById(a.id)?.nome||''))).join(' / '))+'</small></p>';
-    else if(e.kind==='ligacao')html='<p>'+esc((b.de?linkSubjectName(b.de):'')+' — '+(b.rel||'')+' — '+(b.para?linkSubjectName(b.para):''))+'</p>';
+    else if(e.kind==='marca')html='<p>'+esc(b.modo==='duvida'?'Marcação em dúvida':'Marcação')+(b.recorte?' · “'+esc(b.recorte.trecho)+'”':' · Cena inteira')+'</p><p><small>'+esc((b.alvos||[]).map((a:Alvo)=>roleLabel(a.papel,axisOfFicha(a.id))+' · '+(a.id===a.obra?'':(fichaBodyById(a.id)?.nome||''))).join(' / '))+'</small></p>';
+    else if(e.kind==='ligacao')html='<p>'+esc((b.de?linkSubjectName(b.de):'')+' — '+relationLabel(b.rel)+' — '+(b.para?linkSubjectName(b.para):''))+'</p>';
     else if(e.kind==='nota')html='<p>'+esc(b.texto||'')+'</p>';
     else if(e.kind==='rascunho')html='<h3>'+esc(b.titulo||'Rascunho')+'</h3><article class="literal15">'+esc(b.texto||'')+'</article>';
-    openSheet('Revisão '+rev,html+'<div class="actions">'+btn('sheet-cancel','Voltar')+'</div>');
+    openSheet('Revisão '+rev,html);
   }catch(err){presentError(err,'sheet');}
 }
 function openHelpSheet(){
@@ -3929,19 +3946,19 @@ function openHelpSheet(){
     ['Relatos e cenas','Em <b>Relatos</b>, salve um texto. <b>Separar em eventos</b> cria somente os parágrafos escolhidos e confirmados; cada cena cita a versão usada do relato.'],
     ['Exclusão e histórico','Excluir é definitivo. Ao apagar um relato, os eventos já criados permanecem sem o vínculo com o texto. As versões anteriores ficam no histórico dos registros.']
   ];
-  openSheet('Como usar',guias.map(([t,x])=>'<details><summary>'+esc(t)+'</summary><p>'+x+'</p></details>').join('')+'<div class="actions">'+btn('sheet-cancel','Fechar')+'</div>');
+  openSheet('Como usar',guias.map(([t,x])=>'<details><summary>'+esc(t)+'</summary><p>'+x+'</p></details>').join(''));
 }
 function openMoreMenu(){
   const s=screen;let rows='';
   if(s.v==='write'&&draftEvent){
-    rows+=rowHtml('more-perspective','Perspectiva',PERSPECTIVAS[draftEvent.perspective||'']||'Sem classificação','book');
+    rows+=rowHtml('more-perspective','Perspectiva',perspectiveLabel(draftEvent.perspective),'book');
     rows+=rowHtml('more-notes','Anotações',draftEvent.notes.filter(n=>!n.deleted).length?String(draftEvent.notes.filter(n=>!n.deleted).length):'Adicionar nota','detail');
     rows+=rowHtml('more-help','Como usar','','help');
     if(draftEvent.changed||draftEvent.id||draftEvent.rascunhoId)rows+=rowHtml('discard-draft',draftEvent.id?'Cancelar edição':'Descartar rascunho','','close','danger');
   }else if(s.v==='event'){
     const e=repo.get(s.id);
     if(e){
-      rows+=rowHtml('event-perspective:'+s.id,'Perspectiva',PERSPECTIVAS[e.body?.perspectiva||'']||'Sem classificação','book');
+      rows+=rowHtml('event-perspective:'+s.id,'Perspectiva',perspectiveLabel(e.body?.perspectiva),'book');
       rows+=rowHtml('edit-event:'+s.id,'Editar evento','','pen');
       rows+=rowHtml('event-notes:'+s.id,'Anotações',String(notesOn(s.id).length),'detail');
       rows+=rowHtml('more-history:'+s.id,'Histórico de versões','','clock');
@@ -3968,7 +3985,7 @@ function openMoreMenu(){
   }else if(s.v==='list'){
     rows+=rowHtml('more-help','Como usar','','help');
   }
-  openSheet('Mais opções',stackHtml(rows)+((s.v==='event'||s.v==='ref')?relatedNotes(s.id):'')+'<div class="actions">'+btn('sheet-cancel','Fechar')+'</div>');
+  openSheet('Mais opções',stackHtml(rows)+((s.v==='event'||s.v==='ref')?relatedNotes(s.id):''));
 }
 async function openEntryId(id:string){
   let e=repo.get(id);
@@ -4023,8 +4040,14 @@ async function handleRecAction(raw:string){
   if(a==='older-relato'){ensureRelatoHistory(b,true);return;}
   if(a==='more-history'){closeSheet();await openHistorySheet(b);return;}
   if(a==='hist-ver'){await openHistoryVersion(b,Number(c));return;}
-  if(a==='clear-filters'){filters=defaultFilters();searchQuery=null;searchResults=null;searchCursor=null;searchError='';render();return;}
-  if(raw==='run-search'){await runSearch();return;}
+  if(raw==='event-filters'){await openFilters(searchQuery,runSearch);return;}
+  if((raw==='clear-filters'||raw==='run-search')&&sheetState?.type==='filters'){
+    const {apply}=sheetState;
+    const query=buildSearchQuery();
+    closeSheet();
+    await apply(raw==='run-search'&&Object.keys(query).length?query:null);
+    return;
+  }
   if(a==='more-events'){const target=elId('results');if(target)await showEventPage(target,b);return;}
   if(raw==='more-search'){await moreSearch();return;}
   if(a==='entry'){await openEntryId(b);return;}
@@ -4270,7 +4293,11 @@ function handleRecInput(ev:Event){
   const id=target.id,value=(target as HTMLInputElement).value;
   if(id==='find8'){
     listQuery=value;
-    if(searchQuery){searchQuery=null;searchResults=null;searchCursor=null;searchError='';}
+    if(searchQuery){
+      searchQuery=null;searchResults=null;searchCursor=null;searchError='';
+      const button=viewEl.querySelector('[data-rec="event-filters"]');
+      if(button)button.outerHTML=btn('event-filters','Filtros','','filters');
+    }
     clearTimeout(findTimer);
     const owner=repo;
     findTimer=window.setTimeout(()=>{if(repo===owner&&screen.v==='list'&&!disposed)fillList();},130);
@@ -4450,7 +4477,9 @@ export function mountRepertoire(root:HTMLElement,opts:Opts){
     handleDialogCancel();
   },listenOpt);
   dialogEl.addEventListener('click',(ev)=>{
-    if(ev.target===dialogEl){resolvePendingSheet(false);closeSheet();}
+    if(ev.target!==dialogEl)return;
+    const bounds=dialogEl.getBoundingClientRect();
+    if(ev.clientX<bounds.left||ev.clientX>bounds.right||ev.clientY<bounds.top||ev.clientY>bounds.bottom)handleDialogCancel();
   },listenOpt);
   window.addEventListener('online',()=>{
     if(disposed)return;

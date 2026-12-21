@@ -2,28 +2,19 @@ export function renderUiIcon(iconName, className = "ui-icon") {
   const classes = `${className}`.trim();
 
   const toolPaths = {
+    filters: '<path d="M2 4h4m3 0h5M2 12h6m3 0h3"/><circle cx="7" cy="4" r="2"/><circle cx="10" cy="12" r="2"/>',
     help: '<circle cx="8" cy="8" r="6.5"/><path d="M6 5a2 2 0 1 1 3 2c-1 .6-1 1-1 2M8 12h.01"/>',
     link: '<path d="m6 10 4-4M6 5l2-2a3 3 0 0 1 4 4l-2 2M10 11l-2 2a3 3 0 0 1-4-4l2-2"/>',
     history: '<path d="M2 7a6 6 0 1 1 1 5M2 2v5h5M8 4v4l3 2"/>',
     more: '<circle cx="3" cy="8" r=".8"/><circle cx="8" cy="8" r=".8"/><circle cx="13" cy="8" r=".8"/>',
-    recipe: '<path d="M3 1v6M1 1v4q0 2 2 2t2-2V1M3 7v8M11 1v14M11 1c5 3 5 7 0 7"/>',
-    film: '<rect x="1" y="2" width="14" height="12" rx="1"/><path d="M5 2v12M11 2v12M1 6h4M1 10h4M11 6h4M11 10h4"/>',
-    game: '<rect x="1" y="4" width="14" height="9" rx="3"/><path d="M3 8h4M5 6v4M10 8h.1M12 10h.1"/>',
-    idea: '<path d="M5 11C0 7 3 1 8 1s8 6 3 10M5 11h6v3H5zM6 16h4"/>',
     'clipboard-list': '<rect x="3" y="2.5" width="10" height="12" rx="1.5"/><rect x="6" y="1" width="4" height="3" rx="1"/><path d="M6 7h4M6 10h4M6 13h3"/>',
     landmark: '<path d="m1 6 7-4 7 4H1zm1 8h12M4 8v4M8 8v4M12 8v4"/>',
-    palette: '<path d="M8 1a7 7 0 1 0 0 14h1c2 0 2-2 1-3s1-2 3-2C17 10 14 1 8 1z"/><circle cx="4" cy="7" r=".6"/><circle cx="7" cy="4" r=".6"/><circle cx="11" cy="5" r=".6"/>',
-    atom: '<ellipse cx="8" cy="8" rx="7" ry="3"/><ellipse cx="8" cy="8" rx="7" ry="3" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="3" transform="rotate(120 8 8)"/><circle cx="8" cy="8" r=".6"/>',
-    sigma: '<path d="M13 2H3l6 6-6 6h10"/>',
     list: '<path d="M5 3h9M5 8h9M5 13h9M2 3h.1M2 8h.1M2 13h.1"/>',
     plus: '<path d="M8 2v12M2 8h12"/>',
     close: '<path d="M3 3l10 10M13 3L3 13"/>',
     bookmark: '<path d="M4 2h8v12l-4-3-4 3z"/>',
-    audio: '<path d="M2 6h3l4-3v10l-4-3H2zM11 5a5 5 0 0 1 0 6M13 3a8 8 0 0 1 0 10"/>',
-    calculator: '<rect x="3" y="1.5" width="10" height="13" rx="1.5"/><path d="M5 4h6M5 7h1M10 7h1M5 10h1M10 10h1M5 12h1M10 12h1"/>',
     'book-open': '<path d="M8 4C6 2 3 2 1 3v10c2-1 5-1 7 1 2-2 5-2 7-1V3c-2-1-5-1-7 1v10"/>',
     'book-text': '<path d="M4 2h9v12H4a2 2 0 0 1 0-4h9M2 12V4a2 2 0 0 1 2-2M6 5h4M6 7h4"/>',
-    languages: '<path d="M1 3h8M5 1v2M3 3c0 4 3 6 6 7M8 3c0 4-3 7-6 8M8 14l3-8 3 8M9 11h4"/>'
   };
   if (Object.hasOwn(toolPaths, iconName)) {
     return `<svg class="${classes}" viewBox="0 0 16 16" aria-hidden="true" focusable="false"` +
@@ -44,40 +35,6 @@ export function renderUiIcon(iconName, className = "ui-icon") {
     return (
       '<svg class="' + classes + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
       '<path d="M2.2 7.1 8 2.3l5.8 4.8v6.2H9.9V9.5H6.1v3.8H2.2z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "sparkles") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M6.2 1.7l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" fill="currentColor"></path>' +
-      '<path d="M11.8 7.2l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="currentColor"></path>' +
-      '<path d="M4.1 10.7l.4 1.2 1.2.4-1.2.4-.4 1.2-.4-1.2-1.2-.4 1.2-.4z" fill="currentColor"></path>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "experiment") {
-    return (
-      '<svg class="' + classes + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M6.1 2.1h3.8M7 2.1v3.4l-3.4 6a1.5 1.5 0 0 0 1.3 2.3h6.2a1.5 1.5 0 0 0 1.3-2.3L9 5.5V2.1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>' +
-      '<path d="M5.3 9.2h5.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>' +
-      '<circle cx="7" cy="11.2" r=".7" fill="currentColor"></circle>' +
-      '<circle cx="9.6" cy="10.5" r=".55" fill="currentColor"></circle>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "folder") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M2.2 4.4h4l1.1 1.3h6.5v6.1a1.4 1.4 0 0 1-1.4 1.4H3.6a1.4 1.4 0 0 1-1.4-1.4z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"></path>' +
-      '<path d="M2.2 5.7V4.2a1.2 1.2 0 0 1 1.2-1.2h3.1l1.1 1.4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path>' +
       "</svg>"
     );
   }
@@ -115,20 +72,6 @@ export function renderUiIcon(iconName, className = "ui-icon") {
     );
   }
 
-  if (iconName === "study") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<circle cx="3.2" cy="12.3" r="1.1" fill="currentColor"></circle>' +
-      '<circle cx="8" cy="7.9" r="1.1" fill="currentColor"></circle>' +
-      '<circle cx="12.8" cy="3.5" r="1.1" fill="currentColor"></circle>' +
-      '<path d="M4.2 11.4l2.9-2.7M8.9 7l2.9-2.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>' +
-      '<path d="M2.6 3.6h3.2M2.6 6.2h2.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.72"></path>' +
-      "</svg>"
-    );
-  }
-
   if (iconName === "graph") {
     return (
       '<svg class="' +
@@ -143,16 +86,6 @@ export function renderUiIcon(iconName, className = "ui-icon") {
     );
   }
 
-  if (iconName === "add") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M8 3.1v9.8M3.1 8h9.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>' +
-      "</svg>"
-    );
-  }
-
   if (iconName === "save") {
     return (
       '<svg class="' +
@@ -161,17 +94,6 @@ export function renderUiIcon(iconName, className = "ui-icon") {
       '<path d="M3.2 2.8h8l1.6 1.6v8.8H3.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path>' +
       '<path d="M5 2.8v3.2h5V2.8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"></path>' +
       '<rect x="5.1" y="9" width="5.8" height="2.8" rx="0.6" fill="none" stroke="currentColor" stroke-width="1.1"></rect>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "upload") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M8 10.8V2.7M4.9 5.8L8 2.7l3.1 3.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path>' +
-      '<path d="M3 9.4v3.1c0 .6.5 1.1 1.1 1.1h7.8c.6 0 1.1-.5 1.1-1.1V9.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>' +
       "</svg>"
     );
   }
@@ -196,62 +118,12 @@ export function renderUiIcon(iconName, className = "ui-icon") {
     );
   }
 
-  if (iconName === "intent") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"></circle>' +
-      '<circle cx="8" cy="8" r="1.2" fill="currentColor"></circle>' +
-      '<path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "prompt") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M3.2 3.2h9.6v7.1H7.1L4 12.8v-2.5H3.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path>' +
-      '<path d="M5.6 5.8h4.8M5.6 8h3.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path>' +
-      "</svg>"
-    );
-  }
-
   if (iconName === "title") {
     return (
       '<svg class="' +
       classes +
       '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
       '<path d="M3 4.1h10M3 8h7.2M3 11.9h10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "microsequence") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<rect x="2.7" y="4.6" width="4.9" height="7.9" rx="0.9" transform="rotate(-16 5.15 8.55)" fill="none" stroke="currentColor" stroke-width="1.05"></rect>' +
-      '<rect x="5.55" y="3.35" width="4.9" height="8.35" rx="0.9" fill="none" stroke="currentColor" stroke-width="1.15"></rect>' +
-      '<rect x="8.3" y="4.55" width="4.9" height="7.9" rx="0.9" transform="rotate(16 10.75 8.5)" fill="none" stroke="currentColor" stroke-width="1.05"></rect>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "reposition") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M3.2 5.2h7.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>' +
-      '<path d="M8.5 3.3l2 1.9-2 2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>' +
-      '<path d="M12.8 10.8H5.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>' +
-      '<path d="M7.5 8.8l-2 2 2 1.9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>' +
-      '<circle cx="3.2" cy="5.2" r="1" fill="currentColor"></circle>' +
-      '<circle cx="12.8" cy="10.8" r="1" fill="currentColor"></circle>' +
       "</svg>"
     );
   }
@@ -281,15 +153,6 @@ export function renderUiIcon(iconName, className = "ui-icon") {
     );
   }
 
-  if (iconName === "mail") {
-    return (
-      '<svg class="' + classes + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<rect x="2.2" y="3.5" width="11.6" height="9" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.2"></rect>' +
-      '<path d="M3.1 4.5L8 8.4l4.9-3.9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>' +
-      "</svg>"
-    );
-  }
-
   if (iconName === "key") {
     return (
       '<svg class="' + classes + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
@@ -304,15 +167,6 @@ export function renderUiIcon(iconName, className = "ui-icon") {
       '<svg class="' + classes + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
       '<rect x="5.2" y="4.8" width="7.7" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"></rect>' +
       '<path d="M10.8 4.8V3.6a1.2 1.2 0 0 0-1.2-1.2H3.8a1.2 1.2 0 0 0-1.2 1.2v6.1a1.2 1.2 0 0 0 1.2 1.2h1.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "rotate") {
-    return (
-      '<svg class="' + classes + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M12.8 5.7A5.2 5.2 0 1 0 13 9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>' +
-      '<path d="M9.8 5.6h3.1V2.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>' +
       "</svg>"
     );
   }
@@ -355,66 +209,6 @@ export function renderUiIcon(iconName, className = "ui-icon") {
     );
   }
 
-  if (iconName === "study-unit") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<rect x="4.2" y="2.3" width="7.6" height="11.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.25"></rect>' +
-      '<path d="M5.8 5.1h4.4M5.8 7.3h4.4M5.8 9.5h2.9" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"></path>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "progress") {
-    return (
-      '<svg class="' +
-      `${classes} ui-icon-progress`.trim() +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<circle cx="8" cy="8" r="4.8" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.45"></circle>' +
-      '<path d="M8 3.2a4.8 4.8 0 0 1 4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>' +
-      '<circle cx="8" cy="8" r="1.05" fill="currentColor"></circle>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "module") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<rect x="3" y="3" width="10" height="3.7" rx="0.9" fill="none" stroke="currentColor" stroke-width="1.15"></rect>' +
-      '<rect x="3" y="9.3" width="10" height="3.7" rx="0.9" fill="none" stroke="currentColor" stroke-width="1.15"></rect>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "lesson") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M4.2 2.5h5l2.6 2.6v8.4H4.2z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"></path>' +
-      '<path d="M9.2 2.5v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"></path>' +
-      '<path d="M5.7 7.1h4.6M5.7 9.2h4.6M5.7 11.3h3.2" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"></path>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "draft-state") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<g transform="translate(0 1)">' +
-      '<path d="M3.3 11.9l1.3-4.2L10 2.3a1.3 1.3 0 0 1 1.9 0l1.8 1.8a1.3 1.3 0 0 1 0 1.9L8.3 11.4 4 12.7z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"></path>' +
-      '<path d="M9.1 3.2l3.7 3.7" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"></path>' +
-      '<path d="M3 13h10" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.72"></path>' +
-      "</g>" +
-      "</svg>"
-    );
-  }
-
   if (iconName === "ready-state") {
     return (
       '<svg class="' +
@@ -423,19 +217,6 @@ export function renderUiIcon(iconName, className = "ui-icon") {
       '<g transform="translate(0 1)">' +
       '<circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.15" opacity="0.5"></circle>' +
       '<path d="M5.1 8.1l1.9 1.9 3.8-4.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>' +
-      "</g>" +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "excluded-state") {
-    return (
-      '<svg class="' +
-      classes +
-      '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<g transform="translate(0 1)">' +
-      '<circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.15" opacity="0.58"></circle>' +
-      '<path d="M6.2 5.4v5.2M9.8 5.4v5.2" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"></path>' +
       "</g>" +
       "</svg>"
     );
@@ -458,29 +239,6 @@ export function renderUiIcon(iconName, className = "ui-icon") {
     return (
       '<svg class="' + classes + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
       '<path d="M4.2 2.4h7.6v11.2L8 11.2l-3.8 2.4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "info") {
-    return `<svg class="${classes}" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">` +
-      '<circle cx="8" cy="8" r="6"/><path d="M8 7v4"/><circle cx="8" cy="4.5" r=".65" fill="currentColor" stroke="none"/></svg>';
-  }
-
-  if (iconName === "more") {
-    return (
-      '<svg class="' + classes + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<circle cx="3.2" cy="8" r="1.1" fill="currentColor"></circle>' +
-      '<circle cx="8" cy="8" r="1.1" fill="currentColor"></circle>' +
-      '<circle cx="12.8" cy="8" r="1.1" fill="currentColor"></circle>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "play") {
-    return (
-      '<svg class="' + classes + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M5.2 3.1l7.1 4.9-7.1 4.9z" fill="currentColor" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"></path>' +
       "</svg>"
     );
   }
@@ -513,22 +271,6 @@ export function renderUiIcon(iconName, className = "ui-icon") {
       '<rect x="9.2" y="2.3" width="4.5" height="4.5" rx=".8" fill="none" stroke="currentColor" stroke-width="1.2"></rect>' +
       '<rect x="2.3" y="9.2" width="4.5" height="4.5" rx=".8" fill="none" stroke="currentColor" stroke-width="1.2"></rect>' +
       '<rect x="9.2" y="9.2" width="4.5" height="4.5" rx=".8" fill="none" stroke="currentColor" stroke-width="1.2"></rect>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "drag") {
-    return (
-      '<svg class="' + classes + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M4 4.3h8M4 8h8M4 11.7h8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>' +
-      "</svg>"
-    );
-  }
-
-  if (iconName === "download") {
-    return (
-      '<svg class="' + classes + '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
-      '<path d="M8 2.7v8.1M4.9 7.8L8 10.9l3.1-3.1M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"></path>' +
       "</svg>"
     );
   }

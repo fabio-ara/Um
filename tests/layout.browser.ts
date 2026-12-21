@@ -16,7 +16,7 @@ test('cabeçalho, abas e rodapé acompanham a leitura, fontes, revisão e marca�
   for(const i of [5,7])expect(Math.abs(rects[i].left-rects[0].left),view+' left '+i).toBeLessThan(1);
   for(const i of [4,6])expect(Math.abs(rects[i].right-rects[0].right),view+' right '+i).toBeLessThan(1);
   for(const i of [1,2]){expect(rects[i].left,view+' header in bounds '+i).toBeGreaterThanOrEqual(rects[0].left-1);expect(rects[i].right,view+' header in bounds '+i).toBeLessThanOrEqual(rects[0].right+1);}
-  expect(rects[0].width).toBeLessThanOrEqual(760);for(const i of [1,2,3,5,6])expect(rects[i].width,view+' min 44 '+i).toBeGreaterThanOrEqual(44);
+  expect(rects[0].width).toBeLessThanOrEqual(960);if(width>=1024)expect(rects[0].width).toBe(960);for(const i of [1,2,3,5,6])expect(rects[i].width,view+' min 44 '+i).toBeGreaterThanOrEqual(44);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await expect(page.getByRole('tab',{name:'Índice',exact:true})).toBeInViewport();measurements.push({view,width,rects});
   if(width===320||width===1920)await page.screenshot({path:`${dir}/${view}-${width}.png`});
  }}

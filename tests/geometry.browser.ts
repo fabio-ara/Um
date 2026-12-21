@@ -6,14 +6,14 @@ import {localContext} from './local-context.ts';
 import {execute} from '../src/service.ts';
 import {expectCenteredBrand} from './navigation-helpers.ts';
 
-const sizes = [[320,480],[360,640],[390,844],[768,1024],[844,390],[568,320],[1024,600],[320,600,200]];
+const sizes = [[320,480],[360,640],[390,844],[768,1024],[844,390],[568,320],[1024,600],[1440,900],[320,600,200]];
 const dir=proofRoot+'/web/geometry';
 
 async function measure(page:Page) {
  return page.evaluate(()=>{
   const controls='button,input,select,textarea,label,legend,summary,form,fieldset,dialog,.card,.icon-button__label,.section-title,nav,header,main,.shell';
   const shell=document.querySelector<HTMLElement>('.shell')!;
-  const expected=Math.min(430,shell.clientWidth-(innerWidth<=360?24:32));
+  const expected=Math.min(960,shell.clientWidth-(innerWidth<=360?24:32));
   const visible=[...document.querySelectorAll<HTMLElement>(controls)].filter(e=>e.getClientRects().length);
   const bad:string[]=[],rects=[];const round=(v:number)=>Math.round(v*100)/100;
   for(const e of visible){

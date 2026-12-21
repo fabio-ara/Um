@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## 0.0.1 · Android 37
+
+- As telas aproveitam mais espaço no computador. Conexões segue a largura da navegação e usa os mesmos filtros de Meus registros.
+- Os painéis mantêm a posição ao abrir uma seção. O conteúdo rola dentro do painel, e o botão de fechar fica ao alcance.
+- A Conta, os formulários e os botões compartilham tamanhos e espaçamentos. As anotações usam nomes legíveis.
+- Carregar fichas preserva os campos em edição. Época ou hábito usa um único campo para o nome da ocasião.
+
 ## 0.0.1 · Android 36
 
 - Estudar, Meu repertório, Conta e o leitor de cursos compartilham o cabeçalho e a navegação. O editor guarda o rascunho ao trocar de área.

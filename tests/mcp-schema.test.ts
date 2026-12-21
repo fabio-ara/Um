@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mcpHandler} from '../src/mcp.ts';
 import {guidance} from '../src/guidance.ts';
+import {descriptions} from '../src/service.ts';
 import {readFileSync} from 'node:fs';
 
 test('a identidade MCP corresponde à versão do aplicativo',async()=>{
@@ -33,6 +34,8 @@ test('o catálogo MCP não exporta padrões dependentes de flags Unicode ausente
  assert.ok(!tools.some((t:any)=>['form_draft','form_submit','questionnaire_draft','questionnaire_submit','memory_save','preparation_authorize','discourse_save','account_grant_set','transfer_accept','study_session_get'].includes(t.name)));
  assert.ok(tools.some((t:any)=>t.name==='data_epoch_get'));
  assert.ok(!tools.some((t:any)=>['authoring_save','bundle_publish','natural_bank','guided_bank','repertoire_grant','repertoire_confirm'].includes(t.name)));
+ assert.doesNotMatch(descriptions.profile_edit,/legado/i);
+ assert.doesNotMatch(JSON.stringify(tools),/legacy_unknown|holder_chat/i);
  for(const tool of tools.filter((t:any)=>!t.annotations.readOnlyHint))assert.ok(tool.inputSchema.properties.dataEpochs,tool.name+' must preserve the original write generation');
  assert.match(guidance,/mesmo operationId e dataEpochs/);
 });

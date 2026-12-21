@@ -10,7 +10,7 @@
 .account-view .card[hidden]{display:none}
 .account-view :is(section:not(.card),#grants,.profile-list,.account-footer){display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap-action)}
 .account-footer a{display:flex;align-items:center;min-height:var(--tap);font-size:.875rem;color:var(--accent)}
-.account-view :is(.icon-button,select){width:100%}
+.account-view :is(.icon-button--labeled,select){width:100%}
 .account-view .submit-row{margin-bottom:0}
 .account-view summary{cursor:pointer;display:flex;align-items:center;gap:var(--gap-action);min-height:var(--tap);font-size:.875rem;color:var(--action-primary);font-weight:500;line-height:1.35}
 .account-view summary::-webkit-details-marker{display:none}
@@ -21,7 +21,7 @@
 .access-card summary{gap:12px;color:var(--text)}
 .access-card summary small{display:block;margin-top:4px;font-weight:400}
 .access-symbol{display:grid;place-items:center;flex:0 0 40px;height:40px;color:var(--action-primary);background:var(--action-primary-subtle);border-radius:var(--radius-control)}
-.access-card[open] summary{padding-bottom:12px;border-bottom:1px solid var(--border)}
+.access-card[open]>summary{box-shadow:0 1px var(--border)}
 .access-card[open]>p,.access-field,.access-card button,.access-proposal button,#file-removal button{margin-top:var(--gap-action)}
 .access-field{padding-bottom:4px}
 .access-field+.access-field{border-top:1px solid var(--border)}
@@ -39,7 +39,7 @@
   color:var(--text-secondary,var(--muted,#656d76));
   white-space:pre-wrap;
 }
-.profile-actions,.profile-form-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr));gap:var(--gap-action)}
+.profile-actions,.profile-form-actions{display:grid;grid-template-columns:var(--action-columns);gap:var(--gap-action)}
 .profile-actions .icon-button[aria-pressed=true]{color:var(--action-primary);background:var(--surface-selection)}
 .profile-warning{
   margin-top:10px!important;
@@ -127,4 +127,11 @@
 .profile-removal[open]{margin-bottom:0}
 .profile-card .profile-removal summary{color:var(--status-danger)}
 .profile-card .profile-removal summary::after{border-color:currentColor}
-.profile-removal>p{margin-block:8px}
+.profile-removal-action{display:grid;grid-template-columns:minmax(0,1fr) var(--tap);align-items:center;gap:var(--gap-group);padding-top:var(--gap-action)}
+.profile-removal-action button{color:var(--status-danger)}
+.profile-confirm>p+p,.profile-export>p+p{margin-top:var(--gap-action)}
+.profile-confirm .profile-form-actions{margin-top:var(--gap-group)}
+@container header (min-width:42rem){
+  .profile-card-head{grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center}
+  .profile-actions{grid-template-columns:repeat(2,minmax(8rem,1fr))}
+}

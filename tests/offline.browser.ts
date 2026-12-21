@@ -223,3 +223,144 @@ test("AppError CONFLICT vira conflict, NOT_FOUND vira error e não são reenviad
   ]);
   expect(result.second).toEqual(result.first);
 });
+
+test("atualização v1 e v2 limpa o legado e preserva intenções, estudo e barreiras de reset", async ({ page }) => {
+  await boot(page);
+  const result = await page.evaluate(async () => {
+    const H = (window as unknown as Record<string, any>).__offlineTest;
+    const offline = await H.load();
+    const dbName = "um-offline-v1";
+    const account = "legacy account/1";
+    const profile = "legacy profile/1";
+    const createdAt = "2026-12-20T12:00:00.000Z";
+    const prefix = `a/${encodeURIComponent(account)}/p/${encodeURIComponent(profile)}`;
+    const opKey = (id: string) => `${prefix}/o/${encodeURIComponent(id)}`;
+    const recordKey = (id: string) => `${prefix}/r/${encodeURIComponent(id)}`;
+    const operation = (id: string, task: string, state: string, args: Record<string, unknown>, extra: Record<string, unknown> = {}) => ({
+      key: opKey(id), id, accountId: account, profileId: profile, task, arguments: args, state, createdAt, ...extra,
+    });
+    const record = (id: string, value: unknown) => ({ key: recordKey(id), id, value });
+    const operations = [
+      operation("current-repertoire", "repertoire_apply", "pending", {
+        operationId: "current-repertoire", profileId: profile,
+        changes: [{ id: "entry-1", kind: "relato", expectedRevision: 1, body: { titulo: "Registro", texto: "Texto atual" } }],
+      }, { queueOrder: 1 }),
+      operation("current-study", "course_study_event", "pending", {
+        operationId: "current-study", courseId: "course-1", publicationRevision: 1, event: { kind: "visited", screenId: "screen-1" },
+      }, { queueOrder: 2 }),
+      operation("recoverable", "questionnaire_submit", "uncertain", {
+        operationId: "recoverable", questionnaireId: "questionnaire-1", formRevision: 1, expectedEpoch: 2,
+        answers: { q1: "Resposta pendente" }, origin: "account_app",
+      }, { queueOrder: 3, claimToken: "claim-1", claimedAt: 100 }),
+      operation("receipt", "repertoire_apply", "confirmed", { operationId: "receipt" }, { queueOrder: 4, receiptOnly: true }),
+      operation("retained", "repertoire_apply", "conflict", {
+        operationId: "retained", profileId: profile,
+        changes: [{ id: "entry-2", kind: "relato", expectedRevision: 0, body: { titulo: "Depois", texto: "Rascunho posterior ao corte" } }],
+      }, { queueOrder: 5, retainedAfterReset: true, error: "Rascunho posterior ao corte." }),
+      operation("retired-memory", "memory_save", "pending", { operationId: "retired-memory" }, { queueOrder: 6 }),
+      operation("retired-note", "note_save", "pending", { text: "Nota antiga" }, { queueOrder: 7 }),
+      operation("retired-guided", "guided_answer_save", "conflict", { value: "Resposta guiada" }, { queueOrder: 8, retainedAfterReset: true }),
+      operation("retired-form", "form_submit", "uncertain", { operationId: "retired-form" }, { queueOrder: 9, receiptOnly: true }),
+      operation("invalid-repertoire", "repertoire_apply", "conflict", { value: { texto: "Conversão antiga" } }, { retainedAfterReset: true }),
+    ];
+    const records = [
+      record("data-epochs", { account: 1, profiles: { [profile]: 2 }, resetCutoffs: { [profile]: "2026-12-19T00:00:00.000Z" } }),
+      record("memory-epoch", 3),
+      record("internal:queue-order", 5),
+      record("course-tabs", [{ courseId: "course-1", screenId: "screen-2" }]),
+      record("course-last-edition:course-1", "edition-1"),
+      record("course-cache:course_study_get:" + JSON.stringify({ courseId: "course-1" }), { data: { visited: { a: true } } }),
+      record("course-cache:questionnaire_get:" + JSON.stringify({ questionnaireId: "questionnaire-1" }), { id: "questionnaire-1" }),
+      record("course-cache:repertoire_list:{}", { items: [{ old: true }] }),
+      record("course-cache:memory_list:" + JSON.stringify({ profileId: profile }), { items: [{ old: true }] }),
+      record("course-cache:guided_reference_list:" + JSON.stringify({ profileId: profile }), { items: [{ old: true }] }),
+      record("guided-workspace", { drafts: { old: true } }),
+      record("concrete-workspace:2", { inventories: { old: true } }),
+      record("explanation-draft:old", { text: "antigo" }),
+      record("receipt:old-operation", { confirmed: true }),
+      record("intent:create-self", { operationId: "intent-1", fields: { name: "Perfil local" }, self: true }),
+    ];
+    const deleteDatabase = () => new Promise<void>((resolve, reject) => {
+      const request = indexedDB.deleteDatabase(dbName);
+      request.onsuccess = () => resolve();
+      request.onerror = () => reject(request.error);
+      request.onblocked = () => reject(new Error("Exclusão do banco de fixture bloqueada."));
+    });
+    const seed = (version: number) => new Promise<void>((resolve, reject) => {
+      const request = indexedDB.open(dbName, version);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        const names = version === 1 ? ["packages", "heads", "operations", "records"] : ["operations", "records"];
+        for (const name of names) db.createObjectStore(name, { keyPath: "key" });
+        const tx = request.transaction!;
+        for (const row of operations) tx.objectStore("operations").put(row);
+        for (const row of records) tx.objectStore("records").put(row);
+        if (version === 1) {
+          tx.objectStore("packages").put({ key: `${prefix}/k/common/old`, accountId: account, profileId: profile });
+          tx.objectStore("heads").put({ key: `${prefix}/h/common/old`, scope: "common", projectId: "old", revision: 1, installedAt: 1 });
+        }
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => { request.result.close(); resolve(); };
+    });
+    const results = [];
+    for (const legacyVersion of [1, 2]) {
+      await deleteDatabase();
+      await seed(legacyVersion);
+      const store = await offline.openOffline(account, profile);
+      const keptOperations = (await store.operations()).map((op: any) => ({ id: op.id, task: op.task, state: op.state, retained: op.retainedAfterReset === true }));
+      const kept = {
+        dataEpochs: await store.record("data-epochs") !== null,
+        memoryEpoch: await store.record("memory-epoch"),
+        queueOrder: await store.record("internal:queue-order"),
+        tabs: await store.record("course-tabs") !== null,
+        lastEdition: await store.record("course-last-edition:course-1"),
+        studyCache: await store.record("course-cache:course_study_get:" + JSON.stringify({ courseId: "course-1" })) !== null,
+        questionnaireCache: await store.record("course-cache:questionnaire_get:" + JSON.stringify({ questionnaireId: "questionnaire-1" })) !== null,
+        createSelf: await store.record("intent:create-self") !== null,
+      };
+      const removed = {
+        repertoire: await store.record("course-cache:repertoire_list:{}") === null,
+        incompatibleMemory: await store.record("course-cache:memory_list:" + JSON.stringify({ profileId: profile })) === null,
+        incompatibleGuided: await store.record("course-cache:guided_reference_list:" + JSON.stringify({ profileId: profile })) === null,
+        guidedWorkspace: await store.record("guided-workspace") === null,
+        concreteWorkspace: await store.record("concrete-workspace:2") === null,
+        explanationDraft: await store.record("explanation-draft:old") === null,
+        oldReceipt: await store.record("receipt:old-operation") === null,
+      };
+      store.close();
+      const storage = await new Promise<{ version: number; stores: string[]; rawOperations: number; rawRecords: number }>((resolve, reject) => {
+        const request = indexedDB.open(dbName);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction(["operations", "records"]);
+          const opCount = tx.objectStore("operations").count();
+          const recCount = tx.objectStore("records").count();
+          tx.oncomplete = () => {
+            const info = { version: db.version, stores: [...db.objectStoreNames].sort(), rawOperations: opCount.result, rawRecords: recCount.result };
+            db.close();
+            resolve(info);
+          };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        };
+      });
+      results.push({ legacyVersion, keptOperations, kept, removed, storage });
+      await deleteDatabase();
+    }
+    return results;
+  });
+
+  for (const scenario of result) {
+    expect(scenario.storage).toEqual({ version: 3, stores: ["operations", "records"], rawOperations: 5, rawRecords: 8 });
+    expect(scenario.keptOperations).toEqual([
+      { id: "current-repertoire", task: "repertoire_apply", state: "pending", retained: false },
+      { id: "current-study", task: "course_study_event", state: "pending", retained: false },
+      { id: "recoverable", task: "questionnaire_submit", state: "uncertain", retained: false },
+      { id: "receipt", task: "repertoire_apply", state: "confirmed", retained: false },
+      { id: "retained", task: "repertoire_apply", state: "conflict", retained: true },
+    ]);
+    expect(scenario.kept).toEqual({ dataEpochs: true, memoryEpoch: 3, queueOrder: 5, tabs: true, lastEdition: "edition-1", studyCache: true, questionnaireCache: true, createSelf: true });
+    expect(scenario.removed).toEqual({ repertoire: true, incompatibleMemory: true, incompatibleGuided: true, guidedWorkspace: true, concreteWorkspace: true, explanationDraft: true, oldReceipt: true });
+  }
+});

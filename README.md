@@ -19,7 +19,7 @@ npm run db:migrate
 
 Abra um terminal para `npm run dev` e outro para `npm run web`. Acesse [o aplicativo local](http://127.0.0.1:4419) e crie uma conta de teste. A instalação começa vazia. O navegador recebe a configuração da API. As credenciais de administração ficam fora do cliente.
 
-Em uma base já utilizada, consulte primeiro o [procedimento de corte](docs/backend.md). O comando de migração é exclusivo do ambiente local e pode transformar o esquema existente em uma única transação.
+Em uma base já utilizada, consulte primeiro o [procedimento de corte](docs/backend.md). O instalador local aplica as migrações pendentes da base atual em uma transação. Uma instalação anterior à consolidação precisa de inventário próprio.
 
 ## Desenvolvimento
 

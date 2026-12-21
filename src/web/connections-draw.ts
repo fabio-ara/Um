@@ -294,12 +294,13 @@ function drawNetwork(
     emptyMessage(scene, ctx, 'Nenhum evento carregado.');
     return index;
   }
-  const baseScale = Math.min(width, height) * 0.42;
+  const scaleX = width * 0.42 * scene.zoom;
+  const scaleY = height * 0.42 * scene.zoom;
   const screen = new Map<string, { x: number; y: number; r: number }>();
   for (const node of graph.nodes) {
     const position = scene.networkPositions.get(node.id) ?? { x: 0, y: 0 };
-    const x = width / 2 + scene.panX + position.x * baseScale * scene.zoom;
-    const y = height / 2 + scene.panY + position.y * baseScale * scene.zoom;
+    const x = width / 2 + scene.panX + position.x * scaleX;
+    const y = height / 2 + scene.panY + position.y * scaleY;
     const r = clamp(4.6 * Math.sqrt(scene.zoom), 3.1, 8.2) + (node.id === graph.rootId ? 0.7 : 0);
     screen.set(node.id, { x, y, r });
   }
