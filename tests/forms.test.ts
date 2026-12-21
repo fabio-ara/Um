@@ -318,7 +318,7 @@ test('equals, in e present têm forma e valores verificáveis', () => {
   );
 });
 
-test('orçamento excessivo é detectado e o padrão de produto é seis', () => {
+test('orçamento excessivo é detectado e exige maxQuestions explícito', () => {
   const sharedPath = [
     question('gate', 'single_choice', { options: options('a', 'b') }),
     question('d1', 'text', {
@@ -337,40 +337,17 @@ test('orçamento excessivo é detectado e o padrão de produto é seis', () => {
 
   const sevenSimple = Array.from({ length: 7 }, (_, index) => question(`q${index}`, 'text'));
   assert.throws(() => validateForm(form(sevenSimple, undefined)), AppError);
-  assert.doesNotThrow(() => validateForm(form(sevenSimple.slice(0, 6), undefined)));
+  assert.throws(() => validateForm({ ...form(sevenSimple, 7), maxQuestions: undefined as unknown as number }), AppError);
 });
 
-test('limites de maxQuestions, total de perguntas e familiarityReferences', () => {
+test('limites de maxQuestions e total de perguntas', () => {
   assert.throws(() => validateForm(form([question('q', 'text')], 0)), AppError);
   assert.throws(() => validateForm(form([question('q', 'text')], 33)), AppError);
   assert.throws(() => validateForm(form([question('q', 'text')], 1.5)), AppError);
   assert.doesNotThrow(() => validateForm(form([question('q', 'text')], 1)));
 
-  const tooMany = Array.from({ length: 65 }, (_, index) => question(`q${index}`, 'text'));
+  const tooMany = Array.from({ length: 33 }, (_, index) => question(`q${index}`, 'text'));
   assert.throws(() => validateForm(form(tooMany, 32)), AppError);
-
-  assert.doesNotThrow(() =>
-    validateForm(
-      form([question('known', 'text', { familiarityReferences: ['a', 'b', 'c'] })], 1)
-    )
-  );
-  assert.throws(
-    () =>
-      validateForm(
-        form([question('known', 'text', { familiarityReferences: ['a', 'b', 'c', 'd'] })], 1)
-      ),
-    AppError
-  );
-  assert.throws(
-    () =>
-      validateForm(
-        form(
-          [question('known', 'text', { familiarityReferences: ['a', 1 as unknown as string] })],
-          1
-        )
-      ),
-    AppError
-  );
 });
 
 test('submissão exige só obrigatórias visíveis, aceita recusa e rejeita resposta ativa inválida', () => {

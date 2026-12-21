@@ -1,4 +1,7 @@
 import type { Entry } from '../entries.ts';
+import { fichaClassLabel, fichaTypeLabel, relationLabel } from '../entry-labels.ts';
+
+export { relationLabel } from '../entry-labels.ts';
 
 export type Axis = 'all' | 'who' | 'where' | 'when' | 'other';
 export type AxisKey = Exclude<Axis, 'all'>;
@@ -292,18 +295,9 @@ export function fichaAxis(entry?: Entry | null): AxisKey {
 export function fichaSubtitle(entry?: Entry | null): string {
   const body = entry?.body ?? {};
   const parts: string[] = [];
-  const classeLabels: Record<string, string> = {
-    periodo: 'Período',
-    recorrencia: 'Recorrência',
-    proposicao: 'Proposição',
-    simbolo: 'Símbolo',
-    pratica: 'Prática',
-  };
-  if (typeof body.classe === 'string' && body.classe.trim()) {
-    const classe = body.classe.trim();
-    parts.push(classeLabels[normalizeText(classe)] ?? classe.charAt(0).toLocaleUpperCase('pt-BR') + classe.slice(1));
-  }
-  if (body.tipo === true) parts.push('tipo');
+  const classe = fichaClassLabel(body.classe);
+  if (classe) parts.push(classe);
+  if (body.tipo === true) parts.push(fichaTypeLabel(true));
   if (body.eu === true) parts.push('Eu');
   const brDate = (value: unknown) => {
     const match = typeof value === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(value) : null;
@@ -321,39 +315,6 @@ export function fichaSubtitle(entry?: Entry | null): string {
 function linkIsAffirmed(link: Entry): boolean {
   const state = normalizeText(link.body?.estado);
   return !state || ['afirmado', 'confirmado', 'afirmacao'].includes(state);
-}
-
-export function relationLabel(rel: unknown): string {
-  const raw = String(rel ?? '').trim();
-  if (!raw) return 'Ligação';
-  const normalized = normalizeText(raw);
-  const known: Record<string, string> = {
-    subtipo: 'É tipo de',
-    exemplar: 'É exemplar de',
-    dentro: 'Está dentro de',
-    parte: 'Faz parte de',
-    antes: 'Aconteceu antes de',
-    depois: 'Aconteceu depois de',
-    durante: 'Aconteceu durante',
-    'mesma ocasiao': 'Na mesma ocasião de',
-    lembrei: 'Lembrei a partir de',
-    relacionado: 'Relacionado a',
-    evoca: 'Evoca',
-    onde: 'Onde',
-    inspirou: 'Inspirou',
-    inspira: 'Inspirou',
-    contem: 'Contém',
-    'contém': 'Contém',
-    inclui: 'Inclui',
-    tipo: 'É tipo de',
-    'faz parte de': 'Faz parte de',
-    'aconteceu antes de': 'Aconteceu antes de',
-    'aconteceu depois de': 'Aconteceu depois de',
-    'fica em': 'Fica em',
-  };
-  if (known[normalized]) return known[normalized];
-  const plain = raw.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
-  return plain ? plain.charAt(0).toLocaleUpperCase('pt-BR') + plain.slice(1) : 'Ligação';
 }
 
 export function projectEntries(entries: Iterable<Entry>): Projection {
@@ -1147,9 +1108,9 @@ function fichaParents(projection: Projection): Map<string, string> {
     const to = typeof body.para === 'string' ? body.para : '';
     if (!from || !to || from === to || !projection.fichas.has(from) || !projection.fichas.has(to)) continue;
     const rel = normalizeText(body.rel);
-    if (['subtipo', 'exemplar', 'e um tipo de', 'e exemplar de', 'dentro', 'parte', 'mais amplo', 'broader', 'fica em', 'pertence a', 'subclasse de', 'especializacao de', 'faz parte de'].includes(rel)) {
+    if (['subtipo', 'exemplar', 'dentro', 'parte', 'fica em', 'faz parte de'].includes(rel)) {
       if (!parents.has(from)) parents.set(from, to);
-    } else if (['tipo', 'inclui', 'contem', 'contém', 'engloba', 'classe de'].includes(rel)) {
+    } else if (['tipo', 'inclui', 'contem', 'contém'].includes(rel)) {
       if (!parents.has(to)) parents.set(to, from);
     }
   }
@@ -1209,8 +1170,8 @@ export function buildCircles(graph: Graph, projection: Projection): CircleLayout
       const to = typeof body.para === 'string' ? body.para : '';
       if (!nodesById.has(from) || !nodesById.has(to)) continue;
       const rel = normalizeText(body.rel);
-      if (['parte', 'faz parte de', 'componente de', 'inclui em'].includes(rel)) addContainer(from, to);
-      else if (['contem', 'contém', 'inclui', 'composto por'].includes(rel)) addContainer(to, from);
+      if (['parte', 'faz parte de'].includes(rel)) addContainer(from, to);
+      else if (['contem', 'contém', 'inclui'].includes(rel)) addContainer(to, from);
     }
     for (const list of containers.values()) list.sort((a, b) => nodesById.get(a)!.name.localeCompare(nodesById.get(b)!.name, 'pt-BR') || a.localeCompare(b));
     const eventGroups = new Map<string, CircleGroup>();

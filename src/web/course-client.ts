@@ -1,6 +1,6 @@
 import type {Entry,Change} from '../entries.ts';
 import {applyActivityAnswer} from '../activity-answer.ts';
-import {openOffline,type OfflineStore} from './offline.ts';
+import {openOffline,offlineWrites,type OfflineStore} from './offline.ts';
 import type {CoursePackage} from '../course-contracts.ts';
 import type {StudyApi} from './dom.ts';
 import {AppError} from '../errors.ts';
@@ -8,7 +8,7 @@ import type {DataEpochs} from './data-epochs.ts';
 import {applyRetrieval,retrievalVariants,studyActivity} from '../course-retrieval.ts';
 type SyncResult={refreshed:Set<string>;invalidated:boolean};
 const reads=new Set<string>(['repertoire_get','repertoire_history','repertoire_search','repertoire_list','preparation_candidates','course_list','course_context_get','course_get','course_source_get','course_study_get','course_attempts','questionnaire_list','questionnaire_get','preparation_list','preparation_get','memory_epoch_get','discourse_settings_get','discourse_responses','group_list','group_get']);
-const writes=new Set<string>(['course_study_event','questionnaire_draft','questionnaire_submit','discourse_save','repertoire_apply']);
+
 // Offline, show the same pending intentions the sync queue will submit. Never
 // project a conflict or resurrect a record kept only for reset recovery.
 async function pendingEntries(store:OfflineStore,task:string,args:Record<string,any>,cached:any){
@@ -103,7 +103,7 @@ export async function courseClient(accountId:string,profileId:string,send:StudyA
     return result;
    }catch(e){const status=(e as any).status;if([401,403,404].includes(status)){if(status===401)await store.clear();else await store.discardCourseReads();throw e;}if(status&&status<500)throw e;const cached=await pendingEntries(store,task,args,await store.record(cacheKey));if(cached){if(task==='course_list')savedLibrary=true;return cached;}throw e;}
   }
-  if(!writes.has(task))return send(task,args);
+  if(!offlineWrites.has(task))return send(task,args);
   if(args.dataEpochs===undefined){
    const epochs=await store.record('data-epochs')??(navigator.onLine?await send('data_epoch_get',{}):{account:0,profiles:{}});
    args={...args,dataEpochs:epochs};

@@ -4,30 +4,11 @@ import {escapeHtml as esc,announce,confirmRemoval,iconButton} from './dom.ts';
 import {renderUiIcon} from './icons.js';
 import type {Profile} from '../contracts.ts';
 import type {Entry} from '../entries.ts';
+import {review,type EntryProposal} from './entry-preview.ts';
 
 type Client={client_id:string;name:string;permission:string;active:boolean};
 type Grant={client_id:string;permission:string;source_id?:string;expires_at:string};
-type Permissions={profile:Profile;grants:Grant[];previews:{client_id:string;seal:string;plan:unknown}[]};
-const labels:Record<string,string>={relato:'Relato',evento:'Evento',ficha:'Ficha',marca:'Marcação',nota:'Nota',ligacao:'Ligação',rascunho:'Rascunho',
- titulo:'Título',texto:'Texto',perspectiva:'Ponto de vista',significado:'Significado',fontes:'Origem',alvos:'Alvos',papel:'Papel',obra:'Obra',
- trecho:'Passagem',de:'De',ate:'Até',nome:'Nome',id:'Ficha',para:'Para',rel:'Relação',alvoId:'Alvo',preferencia:'Preferência',recorte:'Trecho'};
-function describe(value:any,names:Map<string,string>):string{
- if(value==null)return 'Sem trecho';
- if(typeof value!=='object')return esc(names.get(value)??String(value));
- if(Array.isArray(value))return value.map(v=>'<p>'+describe(v,names)+'</p>').join('');
- return Object.entries(value).map(([key,v])=>'<div><strong>'+esc(labels[key]??key)+'</strong> '+describe(v,names)+'</div>').join('');
-}
-function review(plan:any){
- const names=new Map<string,string>();
- for(const c of [...plan.before,...plan.changes])names.set(c.id,c.body?.titulo??c.body?.nome??labels[c.kind]);
- return plan.changes.map((change:any)=>{
-  const before=plan.before.find((r:Entry)=>r.id===change.id);
-  return '<details><summary>'+esc((change.body?before?'Editar ':'Criar ':'Excluir ')+labels[change.kind])+'</summary>'+
-   (before?'<h4>Antes</h4>'+describe(before.body,names):'')+
-   (change.body?'<h4>Depois</h4>'+describe(change.body,names):'<p>Exclusão definitiva, incluindo versões.</p>')+'</details>';
- }).join('');
-}
-
+type Permissions={profile:Profile;grants:Grant[];previews:{client_id:string;seal:string;plan:EntryProposal}[]};
 function accessLabel(grant?:Grant){
  if(!grant)return 'Sem acesso ao repertório';
  const mode=grant.source_id?'Leitura de um relato':grant.permission==='write'?'Leitura e edição':'Somente leitura';

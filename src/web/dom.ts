@@ -26,6 +26,37 @@ export function iconButton(
  return `<button type="${submit?'submit':'button'}" class="${className}" aria-label="${safeLabel}" title="${safeLabel}" data-action="${safeAction}"${extraAttrs?` ${extraAttrs}`:''}>${icon}${visible}</button>`;
 }
 
+/** O título é o ponto de entrada do teclado. Confirmações usam as próprias ações. */
+export function sheetHeader(title:string,id:string,closeButton=''){
+ return `<header class="sheet-header"><h2 id="${escapeHtml(id)}" tabindex="-1">${escapeHtml(title)}</h2>${closeButton}</header>`;
+}
+
+/** O conteúdo cresce dentro do painel. A barra convencional ocupa parte da
+ * margem direita. Barras sobrepostas, como as do Android, não ocupam espaço. */
+export function fitSheet(dialog:HTMLDialogElement){
+ dialog.style.setProperty('--scrollbar-space',(dialog.offsetWidth-dialog.clientWidth)+'px');
+ dialog.style.removeProperty('height');
+ dialog.style.height=dialog.getBoundingClientRect().height+'px';
+}
+
+export function showSheet(dialog:HTMLDialogElement,keepSize=false){
+ const opening=!dialog.open;
+ if(opening)dialog.showModal();
+ if(opening||!keepSize)fitSheet(dialog);
+ // Mudanças no tamanho de texto também exigem novo encaixe. Observar o
+ // cabeçalho evita recalcular a moldura ao expandir o conteúdo abaixo dele.
+ const heading=dialog.querySelector('.sheet-header');
+ if(!heading)return;
+ let height=heading.clientHeight;
+ const resize=new ResizeObserver(()=>{
+  if(!heading.isConnected||!dialog.open){resize.disconnect();return;}
+  if(height===heading.clientHeight)return;
+  height=heading.clientHeight;
+  fitSheet(dialog);
+ });
+ resize.observe(heading);
+}
+
 export function renderBody(text:string){return text.split(/\n\s*\n/).map(p=>`<p dir="auto">${escapeHtml(p).replaceAll('\n','<br>')}</p>`).join('');}
 
 export function announce(text:string){const live=document.getElementById('live');if(live)live.textContent=text;}
@@ -48,7 +79,7 @@ export function confirmRemoval(message:string,trigger:HTMLElement,signal?:AbortS
    if(settled)return;settled=true;
    signal?.removeEventListener('abort',abort);
    dialog.remove();
-   if(trigger.isConnected)trigger.focus();
+   if(trigger.isConnected)trigger.focus({preventScroll:true});
    resolve(accepted);
   };
   const abort=()=>{if(!dialog.open){finish(false);return;}try{dialog.close('cancel');}catch{finish(false);}};
@@ -65,6 +96,6 @@ export function confirmRemoval(message:string,trigger:HTMLElement,signal?:AbortS
   dialog.addEventListener('close',()=>finish(dialog.returnValue==='remove'),{once:true});
   signal?.addEventListener('abort',abort,{once:true});
   document.body.append(dialog);
-  dialog.showModal();
+  showSheet(dialog);
  });
 }

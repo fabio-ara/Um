@@ -28,6 +28,29 @@ const FIELD_LABELS: Record<string, string> = {
   pronouns: 'Pronomes',
   language: 'Idioma',
 };
+const EXPORT_SECTION_LABELS: Record<string, string> = {
+  entries: 'Entradas do repertório',
+  entryVersions: 'Histórico das entradas',
+  entryLinks: 'Ligações do repertório',
+  preparationGrants: 'Autorizações de preparação',
+  memoryPlans: 'Planos de memória',
+  memoryPlanHistory: 'Histórico dos planos',
+  memoryPlanRecords: 'Alvos e registros do plano',
+  memoryPlanRecordHistory: 'Histórico dos registros do plano',
+  preparations: 'Preparações',
+  discourseResponses: 'Respostas discursivas',
+  discourseEvaluations: 'Avaliações discursivas',
+  courseEditions: 'Edições dos cursos',
+  editionProgress: 'Progresso das edições',
+  courses: 'Cursos',
+  coursePublications: 'Publicações dos cursos',
+  courseAttempts: 'Tentativas de estudo',
+  questionnaires: 'Questionários',
+  questionnaireVersions: 'Versões dos questionários',
+  questionnaireAnswers: 'Respostas dos questionários',
+  questionnaireDrafts: 'Rascunhos dos questionários',
+  files: 'Arquivos',
+};
 
 let mountSequence = 0;
 
@@ -271,7 +294,7 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
 
   const deletePanel = (profile: Profile, ref: string): string => `<div class="profile-confirm" role="alertdialog" aria-label="Confirmar exclusão definitiva do perfil">
     <p><strong>Excluir “${esc(nickname(profile))}”?</strong></p>
-    <p>Esta ação exclui o perfil deste serviço e interrompe o acesso a ele. Não é possível desfazer. Cópias que você exportou para fora do Um não são recolhidas.</p>
+    <p class="muted">Os dados vinculados ao perfil serão excluídos. Não é possível desfazer. Cópias já exportadas ficam fora do Um.</p>
     <div class="profile-form-actions">
       <button type="button" class="profile-button danger icon-button icon-button--labeled" data-action="profile-delete-confirm" data-profile="${ref}" aria-label="Excluir definitivamente">${commandIcon('trash')}<span class="icon-button__label">Excluir definitivamente</span></button>
       <button type="button" class="profile-button icon-button icon-button--labeled" data-action="profile-delete-cancel" aria-label="Cancelar">${commandIcon('close')}<span class="icon-button__label">Cancelar</span></button>
@@ -299,7 +322,7 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
     }
     return `<div class="profile-export" role="region" aria-label="Exportação JSON deste perfil">
       <p class="muted">Exportação em partes de até 100 itens. O índice informa todas as partes; os arquivos preparados podem ter restrições de cópia. Se os dados mudarem, reinicie a exportação.</p>
-      <label class="field">Parte<select data-export-section>${(exportManifests.get(profile.id)?.sections||[]).map((s:any)=>`<option value="${esc(s.name)}" ${exportSelections.get(profile.id)?.section===s.name?'selected':''}>${esc(({participations:'Estudos associados',forms:'Formulários',formHistory:'Versões de formulários',submissions:'Respostas enviadas',records:'Notas, práticas e estado',bundles:'Apoios preparados',reasons:'Justificativas',comments:'Comentários compartilhados',observations:'Observações',files:'Arquivos'} as Record<string,string>)[s.name]||s.name)} · ${s.total} itens</option>`).join('')}</select></label>
+      <label class="field">Parte<select data-export-section>${(exportManifests.get(profile.id)?.sections||[]).map((s:any)=>`<option value="${esc(s.name)}" ${exportSelections.get(profile.id)?.section===s.name?'selected':''}>${esc(EXPORT_SECTION_LABELS[s.name]||'Outros dados')} · ${s.total} itens</option>`).join('')}</select></label>
       <label class="field">Página<input data-export-page type="number" min="1" value="${exportSelections.get(profile.id)?.page||1}" step="1"></label>
       ${iconButton('book-open','Exibir parte da exportação','profile-export-page',`data-profile="${ref}"`)}
       ${(exportFiles.get(profile.id)||[]).map((f,i)=>`<p>Arquivo ${i+1} · ${esc(f.media_type)} · ${esc(f.bytes)} bytes${f.offline_allowed?iconButton('book-open',`Exibir conteúdo do arquivo ${i+1}`,'profile-export-file',`data-profile="${ref}" data-file-index="${i}"`):' · cópia não autorizada pelos direitos registrados'}</p>`).join('')}
@@ -346,7 +369,13 @@ export async function mountProfiles(root: HTMLElement, options: ProfileViewOptio
       ${canRevokeCreator(profile) ? '<p class="profile-warning">Retirar o acesso do criador não apaga cópias já exportadas ou baixadas.</p>' : ''}
       ${error ? `<p class="profile-error" role="alert">${esc(error)}</p>` : ''}
       ${editing ? editForm(profile, ref) : ''}
-      ${canDelete(profile) ? `<details class="profile-removal" ${deleting?'open':''}><summary>Exclusão definitiva do perfil</summary><p>Exclui este perfil e os dados vinculados a ele. Não é possível desfazer.</p>${iconButton('trash', 'Excluir este perfil', 'profile-delete', `data-profile="${ref}"${disabled}`)}${deleting ? deletePanel(profile, ref) : ''}</details>` : ''}
+      ${canDelete(profile) ? `<details class="profile-removal" ${deleting?'open':''}>
+        <summary>Exclusão definitiva do perfil</summary>
+        ${deleting ? deletePanel(profile, ref) : `<div class="profile-removal-action">
+          <p class="muted" id="remove-${ref}">Exclui este perfil e os dados vinculados a ele. Não é possível desfazer.</p>
+          ${iconButton('trash', 'Excluir este perfil', 'profile-delete', `data-profile="${ref}" aria-describedby="remove-${ref}"${disabled}`,{iconOnly:true})}
+        </div>`}
+      </details>` : ''}
       ${exporting ? exportPanel(profile, ref) : ''}
     </article>`;
   };

@@ -40,14 +40,14 @@ export async function questionnaireTask(identity:Identity,task:keyof typeof ques
    ensure((await db.query('select um.profile_admin($1) as allowed',[a.profileId])).rows[0].allowed,'FORBIDDEN','Contexto indisponível.',403);
    const submissions=(await db.query('select * from um.questionnaire_answers where profile_id=$1 and ($2::uuid is null or questionnaire_id=$2) order by created_at,id limit $3 offset $4',[a.profileId,a.questionnaireId??null,a.limit,a.offset])).rows;
    if(task==='questionnaire_answers')return {items:submissions,offset:a.offset,limit:a.limit};
-   return {preparationGuide:profilePreparationGuide,profile:(await db.query('select id,fields,field_evidence,revision from um.profiles where id=$1',[a.profileId])).rows[0],submissions,courses:(await db.query('select c.id,c.title,c.metadata,c.active_revision,p.data as progress from um.courses c left join um.course_publications pub on pub.course_id=c.id and pub.revision=c.active_revision and not pub.withdrawn left join um.course_edition_progress p on p.edition_id=pub.edition_id and p.profile_id=c.profile_id where c.profile_id=$1 order by c.id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,attempts:(await db.query('select course_id,screen_id,knowledge_id,correct,review,created_at from um.course_attempts where profile_id=$1 order by created_at,id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,offset:a.offset,limit:a.limit,interpretation:'A procedência dos campos distingue contexto, conhecimento declarado, relato do administrador, inferência e legado sem origem conhecida. Diagnósticos e tentativas são evidências próprias; telas percorridas não demonstram domínio.',derivedData:'Cursos e respostas podem repetir informações pessoais. profile_edit permite remover explicitamente cursos e respostas derivados; fontes independentes exigem tratamento próprio.'};
+   return {preparationGuide:profilePreparationGuide,profile:(await db.query('select id,fields,field_evidence,revision from um.profiles where id=$1',[a.profileId])).rows[0],submissions,courses:(await db.query('select c.id,c.title,c.metadata,c.active_revision,p.data as progress from um.courses c left join um.course_publications pub on pub.course_id=c.id and pub.revision=c.active_revision and not pub.withdrawn left join um.course_edition_progress p on p.edition_id=pub.edition_id and p.profile_id=c.profile_id where c.profile_id=$1 order by c.id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,attempts:(await db.query('select course_id,screen_id,knowledge_id,correct,review,created_at from um.course_attempts where profile_id=$1 order by created_at,id limit $2 offset $3',[a.profileId,a.limit,a.offset])).rows,offset:a.offset,limit:a.limit,interpretation:'A procedência dos campos distingue contexto, conhecimento declarado, relato do administrador e inferência. Diagnósticos e tentativas são evidências próprias; telas percorridas não demonstram domínio.',derivedData:'Cursos e respostas podem repetir informações pessoais. profile_edit permite remover explicitamente cursos e respostas derivados; fontes independentes exigem tratamento próprio.'};
   }
   const form=a.questionnaireId?(await db.query('select * from um.questionnaires where id=$1',[a.questionnaireId])).rows[0]:null;
   if(task!=='questionnaire_save'&&a.questionnaireId)ensure(form,'NOT_FOUND','Questionário indisponível.',404);
   if(task==='questionnaire_get'){
    if(form.definition?.withdrawn)return {definition:null,published:false,withdrawn:true,draft:null,submission:null};
    const draft=(await db.query('select revision,form_revision,answers from um.questionnaire_drafts where questionnaire_id=$1',[form.id])).rows[0];
-   const submission=(await db.query("select id,form_revision,answers from um.questionnaire_answers where questionnaire_id=$1 and origin<>'administrator_report' order by created_at desc,id desc limit 1",[form.id])).rows[0];
+   const submission=(await db.query('select id,form_revision,answers from um.questionnaire_answers where questionnaire_id=$1 order by created_at desc,id desc limit 1',[form.id])).rows[0];
    return {definition:form.definition,published:form.published,draft:draft&&draft.form_revision===form.revision?draft:null,submission:submission?{...submission,formRevision:submission.form_revision}:null};
   }
   return operation(db,identity,a.operationId,task,a,async()=>{
@@ -94,9 +94,8 @@ export async function questionnaireTask(identity:Identity,task:keyof typeof ques
    ensure(identity.study?a.origin==='study_session':holder&&a.origin==='account_app','RESPONDENT','Identifique corretamente a origem das respostas.',403);
    const normalized=validateSubmission(form.definition,a.answers);
    const r=(await db.query('insert into um.questionnaire_answers(questionnaire_id,profile_id,form_revision,origin,respondent_id,answers) values($1,$2,$3,$4,$5,$6) returning id',[form.id,form.profile_id,form.revision,a.origin,identity.id,JSON.stringify(normalized)])).rows[0];
-   // The immutable answer row is the source of record: no memory_items copy,
-   // no invented scene and no implicit mastery. Only explicit preparation_grants
-   // expose repertoire entries to an author.
+   // The immutable answer row is the source of record. Only explicit
+   // preparation grants expose selected repertoire entries to an author.
    await db.query('delete from um.questionnaire_drafts where questionnaire_id=$1',[form.id]);
    return {questionnaireId:form.id,profileId:form.profile_id,submissionId:r.id};
   });

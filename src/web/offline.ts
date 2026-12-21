@@ -3,13 +3,21 @@ import { AppError } from "../errors.ts";
 import type {DataEpochs} from './data-epochs.ts';
 
 const DB_NAME = "um-offline-v1";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const STORES = ["operations", "records"] as const;
 type StoreName = (typeof STORES)[number];
 
 const STALE_CLAIM_MS = 120_000;
 
 const OPERATION_STATES = new Set(["local", "pending", "confirmed", "error", "conflict", "uncertain"]);
+export const offlineWrites: ReadonlySet<string> = new Set([
+  "course_study_event",
+  "questionnaire_draft",
+  "questionnaire_submit",
+  "discourse_save",
+  "repertoire_apply",
+]);
+const COMPATIBLE_STUDY_CACHE = /^(?:course_|questionnaire_|group_|discourse_)/;
 
 
 type OperationRow = QueuedOperation & {
@@ -62,6 +70,14 @@ function withLock<T>(key: string, fn: () => Promise<T>): Promise<T> {
 
 function encodePart(value: string): string {
   return encodeURIComponent(value);
+}
+
+function decodePart(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
 }
 
 function partitionPrefix(accountId: string, profileId: string): string {
@@ -133,42 +149,47 @@ function sameIntent(a: Pick<QueuedOperation, "task" | "arguments">, b: Pick<Queu
   return a.task === b.task && JSON.stringify(a.arguments) === JSON.stringify(b.arguments);
 }
 
+// A troca de modelo acontece uma vez, na própria transação de atualização.
+// Preserve a fila atual, sua ordem e os recibos em todas as partições.
+function upgradeToV3(tx: IDBTransaction): void {
+  const operations = tx.objectStore("operations").openCursor();
+  operations.onsuccess = () => {
+    const cursor = operations.result;
+    if (!cursor) return;
+    const row = cursor.value as OperationRow;
+    if (!offlineWrites.has(row.task)) cursor.delete();
+    else if (row.task === "repertoire_apply" && !row.receiptOnly &&
+      !(Array.isArray(row.arguments?.changes) && row.arguments.changes.length)) {
+      if (row.state === "uncertain" || row.claimToken) {
+        cursor.update({...row, arguments: {operationId: row.id}, receiptOnly: true});
+      } else cursor.delete();
+    }
+    cursor.continue();
+  };
+
+  const records = tx.objectStore("records").openCursor();
+  records.onsuccess = () => {
+    const cursor = records.result;
+    if (!cursor) return;
+    const id: string = cursor.value.id ?? decodePart(String(cursor.key).split("/r/")[1] ?? "");
+    if (/^(?:guided-|(?:concrete-)?workspace:|explanation-draft:|read:|receipt:)/.test(id) ||
+      (id.startsWith("course-cache:") && !COMPATIBLE_STUDY_CACHE.test(id.split(":")[1]))) cursor.delete();
+    cursor.continue();
+  };
+}
+
 function openDb(): Promise<IDBDatabase> {
   if (typeof indexedDB === "undefined") fail("IDB_UNAVAILABLE", "IndexedDB is not available", 500);
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
     request.onupgradeneeded = (event) => {
       const db = request.result;
-      if(event.oldVersion===1){
-        // Keep valid queued intentions byte for byte. Unsupported submissions are
-        // retained for the owner to read, never transmitted to a different contract.
-        const tx=request.transaction!;
-        const ops=tx.objectStore('operations').openCursor();
-        ops.onsuccess=()=>{
-          const c=ops.result;if(!c)return;
-          const row=c.value as OperationRow;
-          if(!['questionnaire_draft','questionnaire_submit','course_study_event','discourse_save'].includes(row.task)){
-            if(row.state==='confirmed')c.delete();
-            else c.update({...row,state:'conflict',retainedAfterReset:true,claimToken:undefined,claimedAt:undefined,error:'Alteração anterior à atualização. Confira o conteúdo neste aparelho.'});
-          }
-          c.continue();
-        };
-        const records=tx.objectStore('records').openCursor();
-        records.onsuccess=()=>{
-          const c=records.result;if(!c)return;
-          const name=String(c.key).split('/r/')[1]||'';
-          if(name.includes('workspace:')||name.includes('guided-')){
-            const id=crypto.randomUUID(),parts=String(c.key).split('/');
-            tx.objectStore('operations').put({key:parts.slice(0,4).join('/')+'/o/'+id,id,accountId:decodeURIComponent(parts[1]),profileId:decodeURIComponent(parts[3]),state:'conflict',retainedAfterReset:true,task:'repertoire_apply',arguments:{value:c.value.value},createdAt:new Date().toISOString()});
-            c.delete();
-          }else if(name.startsWith('course-cache:')&&!/^course-cache:(course_|questionnaire_|group_|discourse_)/.test(name))c.delete();
-          c.continue();
-        };
-      }
-      for(const store of ['packages','heads'])if(db.objectStoreNames.contains(store))db.deleteObjectStore(store);
+      const tx = request.transaction!;
+      for (const store of ["packages", "heads"]) if (db.objectStoreNames.contains(store)) db.deleteObjectStore(store);
       for (const store of STORES) {
         if (!db.objectStoreNames.contains(store)) db.createObjectStore(store, { keyPath: "key" });
       }
+      if (event.oldVersion > 0 && event.oldVersion < 3) upgradeToV3(tx);
     };
     request.onsuccess = () => {request.result.onversionchange=()=>request.result.close();resolve(request.result);};
     request.onerror = () => reject(request.error ?? new AppError("IDB_OPEN_FAILED", "could not open IndexedDB", 500));
@@ -489,10 +510,7 @@ class OfflineStoreImpl implements OfflineStore {
 
         const id = row.id;
         const key = this.operationKey(id);
-        const token =
-          typeof crypto.randomUUID === "function"
-            ? crypto.randomUUID()
-            : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+        const token = crypto.randomUUID();
         const claim = await this.claim(key, token, Date.now());
         if (claim.status === "busy") break;
         if (claim.status !== "claimed") continue;

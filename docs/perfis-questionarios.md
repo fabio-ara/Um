@@ -48,7 +48,7 @@ Na área **Meus registros**, use as abas **Eventos**, **Fichas** e **Relatos**, 
 
 Para guardar algo, use **Novo evento**, **Novo relato** ou **Nova ficha** e salve. O aplicativo distingue uma edição guardada neste aparelho, aguardando confirmação, de uma gravação confirmada pelo serviço. Desfazer aparece quando disponível; uma exclusão definitiva não pode ser desfeita. Antes de confirmar uma exclusão, o Um mostra o que depende dela, inclusive versões e derivados que possam ser retirados ou invalidados.
 
-Na aba **Eventos**, **Conexões** abre o mapa do repertório. Nele, use **Círculos** ou **Rede**, alterne entre **Vizinhos** e **Rede inteira**, busque eventos ou fichas e use **Como ler** e **Como interpretar os modos** para entender a visualização. Os dados são carregados por páginas; use **Carregar mais** quando houver. Um evento pode aparecer em mais de um círculo, mas continua sendo contado uma única vez.
+Na aba **Eventos**, abra **Conexões**. Escolha um evento com a busca ou com **Filtros**. No mapa, use **Círculos** ou **Rede**, alterne entre **Vizinhos** e **Rede inteira** e consulte **Ajuda** para entender a visualização. Use **Carregar mais conexões** quando disponível. Um evento pode aparecer em mais de um círculo, mas continua sendo contado uma única vez.
 
 Alterar uma entrada cria uma nova revisão. Autorizações de preparação ligadas à revisão anterior e os conteúdos derivados controlados pelo Um são suspensos; para continuar usando a nova versão em um curso, o titular precisa autorizar novamente na preparação. Excluir uma entrada também retira seus derivados e pode remover fontes e arquivos pessoais vinculados.
 

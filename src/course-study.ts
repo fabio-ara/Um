@@ -40,7 +40,7 @@ export async function courseStudyTask(identity:Identity,task:keyof typeof course
    if(a.event.kind==='attempt'||a.event.kind==='retrieval'&&a.event.action==='answer'){
     const q=a.event.kind==='retrieval'?retrievalVariants(pkg).find(v=>v.id===a.event.variantId):studyActivity(pkg,a.event);ensure(q&&(a.event.kind==='retrieval'||q.id===a.event.activityId),'SCOPE','Atividade indisponível.');
     const graded=applyActivityAnswer(data,pkg,q,a.event),{correct,support}=graded;
-    await db.query('insert into um.course_attempts(id,course_id,profile_id,publication_revision,screen_id,knowledge_id,activity_id,activity_revision,option_id,correct,review,snapshot,edition_id,option_ids,support) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)',[a.operationId,c.id,c.profile_id,pkg.revision,screen.id,q.knowledgeId,q.id,q.revision,a.event.optionId??null,correct,a.event.kind==='retrieval'||a.event.review,JSON.stringify(q),pkg.editionId,JSON.stringify(graded.optionIds),support]);
+    await db.query('insert into um.course_attempts(id,course_id,profile_id,publication_revision,screen_id,knowledge_id,activity_id,activity_revision,correct,review,snapshot,edition_id,option_ids,support) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)',[a.operationId,c.id,c.profile_id,pkg.revision,screen.id,q.knowledgeId,q.id,q.revision,correct,a.event.kind==='retrieval'||a.event.review,JSON.stringify(q),pkg.editionId,JSON.stringify(graded.optionIds),support]);
 
    }
    await db.query('insert into um.course_edition_progress(edition_id,course_id,profile_id,data) values($1,$2,$3,$4) on conflict(edition_id) do update set data=excluded.data,revision=um.course_edition_progress.revision+1',[pkg.editionId,c.id,c.profile_id,JSON.stringify(data)]);

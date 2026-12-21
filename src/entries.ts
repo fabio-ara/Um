@@ -1,3 +1,4 @@
+import {isQuestionKey} from './entry-category.ts';
 import {z} from 'zod';
 import {id,revision} from './contracts.ts';
 
@@ -25,7 +26,7 @@ const records={
     inicio:z.iso.date().optional(),fim:z.iso.date().optional()}),
   marca:z.strictObject({evento:id,recorte:range.nullable(),modo:z.enum(['conjunto','duvida']),alvos:z.array(target).min(1).max(250)}),
   ligacao:z.strictObject({de:id,para:id,rel:label,escopo:id.optional(),estado:opt,qualificador:opt,autor:opt,fonte:opt}),
-  nota:z.strictObject({em:id,texto:exact,classe:label}),
+  nota:z.strictObject({em:id,texto:exact,classe:label.refine(s=>!isQuestionKey(s),'Use uma categoria em palavras.')}),
 };
 const shape={id,expectedRevision:point};
 const recordChange=<K extends keyof typeof records>(kind:K)=>z.strictObject({...shape,kind:z.literal(kind),body:records[kind].nullable()});

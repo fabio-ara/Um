@@ -257,7 +257,7 @@ async function dynamicMetrics(page: Page) {
     const strip = view.querySelector<HTMLElement>('.connections-tabs')!;
     const activeTab = strip.querySelector<HTMLElement>('[aria-selected="true"]')!;
     const canvas = view.querySelector<HTMLElement>('.connections-canvas')!;
-    const help = view.querySelector<HTMLDetailsElement>('.connections-help')!;
+    const help = view.querySelector<HTMLElement>('.connections-help-body')!;
     const list = view.querySelector<HTMLDetailsElement>('.connections-list')!;
     const results = view.querySelector<HTMLElement>('[data-conn="graph-results"]')!;
     const box = (element: Element) => {
@@ -290,8 +290,8 @@ async function dynamicMetrics(page: Page) {
         activeInView: activeBox.left >= stripBox.left - 1 && activeBox.right <= stripBox.right + 1,
       },
       overlays: {
-        helpOpen: help.open,
-        helpVisible: help.open && box(help.querySelector('.connections-help-body')!).height > 0,
+        helpOpen: !help.hidden,
+        helpVisible: !help.hidden && box(help).height > 0,
         resultsOpen: !results.hidden,
         resultsHeight: results.getBoundingClientRect().height,
         listOpen: list.open,
@@ -301,6 +301,44 @@ async function dynamicMetrics(page: Page) {
     };
   });
 }
+
+async function aligned(page: Page) {
+  const layout=await page.evaluate(()=>{
+    const shell=document.querySelector<HTMLElement>('.shell')!;
+    const items=['.topbar','.primary-tabs','#main','.connections-view'].map(selector=>{
+      const element=document.querySelector<HTMLElement>(selector)!;
+      const rect=element.getBoundingClientRect();
+      return {left:rect.x,width:rect.width,overflow:element.scrollWidth-element.clientWidth};
+    });
+    return {items,available:shell.clientWidth-2*parseFloat(getComputedStyle(shell).paddingLeft)};
+  });
+  for(const item of layout.items){
+    expect(Math.abs(item.width-Math.min(layout.available,960))).toBeLessThan(1);
+    expect(Math.abs(item.left-layout.items[0].left)).toBeLessThan(1);
+    expect(item.overflow).toBeLessThanOrEqual(1);
+  }
+}
+
+test('Conexões sem registros abre o editor e mantém o alinhamento da navegação',async({page})=>{
+  const ctx=await localContext({closePool:false});
+  try{
+    const account=await ctx.accountSession();
+    await execute('profile_create',{operationId:uuid(),fields:{name:'Pessoa sem eventos'},self:true},account.identity);
+    await mkdir(outputDir,{recursive:true});
+    await login(page,account.credentials);
+    await openConnections(page);
+    const create=page.getByRole('button',{name:'Novo evento',exact:true});
+    await expect(create).toBeVisible();
+    await expect(page.locator('.connections-view')).not.toContainText(/Escolha um evento|Nenhum evento ainda|Busca estruturada|Como ler|UUID|MCP/);
+    for(const width of [320,390,768,1440,1920]){
+      await page.setViewportSize({width,height:840});
+      await aligned(page);
+      if(width===390||width===1440)await page.screenshot({path:`${outputDir}/vazio-${width}.png`});
+    }
+    await create.click();
+    await expect(page.locator('.records-root[data-screen="write"]')).toBeVisible();
+  }finally{await ctx.close();}
+});
 
 test('mapa real de conexões: rede, zoom, abas, círculos, realce e telas estreitas', async ({page}) => {
   test.setTimeout(240000);
@@ -323,6 +361,23 @@ test('mapa real de conexões: rede, zoom, abas, círculos, realce e telas estrei
     // Picker paginado, busca direta e abertura do mapa real.
     const pickEvent = page.locator('[data-conn="picker-results"] [data-conn="pick-event"]');
     await expect(pickEvent).toHaveCount(20, {timeout: 20000});
+    await aligned(page);
+    await page.getByRole('button',{name:'Filtros',exact:true}).click();
+    const filters=page.getByRole('dialog');
+    await expect(filters.getByRole('combobox',{name:'Ficha',exact:true})).toBeVisible();
+    await expect(filters).not.toContainText(/MCP|UUID|estruturada/);
+    for(const width of [320,390,1280]){
+      await page.setViewportSize({width,height:812});
+      expect(await filters.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+      await page.screenshot({path:`${outputDir}/filtros-${width}.png`});
+    }
+    await filters.getByRole('combobox',{name:'Ficha',exact:true}).click();
+    await page.getByRole('option',{name:'Ana Ribeiro',exact:true}).click();
+    await filters.getByRole('button',{name:'Aplicar filtros'}).click();
+    await expect(pickEvent.filter({hasText:'Oficina de leitura'})).toHaveCount(1);
+    await page.getByRole('button',{name:'Filtros (1)',exact:true}).click();
+    await filters.getByRole('button',{name:'Limpar filtros'}).click();
+    await expect(pickEvent).toHaveCount(20);
     const more = page.getByRole('button', {name: 'Carregar mais eventos', exact: true});
     await expect(more).toBeVisible();
     await more.click();
@@ -339,6 +394,7 @@ test('mapa real de conexões: rede, zoom, abas, círculos, realce e telas estrei
     await pickEvent.first().click();
     await expect(page.locator('[data-conn="map"]')).toBeVisible();
     await waitMapIdle(page);
+    await aligned(page);
     await expect(page.locator('[data-conn="panel"]')).toContainText('Conexões de “Oficina de leitura — cena raiz”');
 
     // Cinco abas com ícone e rótulo, em ordem estável.
@@ -381,7 +437,7 @@ test('mapa real de conexões: rede, zoom, abas, círculos, realce e telas estrei
     await page.mouse.move(canvasBox!.x + canvasBox!.width / 2 + 46, canvasBox!.y + canvasBox!.height / 2 + 24, {steps: 4});
     await page.mouse.up();
     await expect(zoomText).toHaveText('100%');
-    await page.getByRole('button', {name: 'Enquadrar grafo', exact: true}).click();
+    await page.getByRole('button', {name: 'Enquadrar mapa', exact: true}).click();
     await expect(zoomText).toHaveText('100%');
 
     // Realce de todas as conexões dos extremos de uma ligação real.
@@ -422,7 +478,7 @@ test('mapa real de conexões: rede, zoom, abas, círculos, realce e telas estrei
     await winterGroup.click();
     await expect(page.locator('[data-conn="trail"]')).toContainText('Inverno de 2025');
     await expect(page.locator('[data-conn="panel"]')).toContainText('Eventos neste círculo');
-    await expect(page.locator('[data-conn="count"]')).toContainText('ocorrência(s)');
+    await expect(page.locator('[data-conn="count"]')).toContainText('ocorrências');
     await page.screenshot({path: `${outputDir}/06-circulos-inverno-1280.png`});
     await page.getByRole('button', {name: 'Voltar no mapa', exact: true}).click();
     await expect(page.locator('[data-conn="trail"]')).toContainText('Ano de 2025');
@@ -449,13 +505,13 @@ test('mapa real de conexões: rede, zoom, abas, círculos, realce e telas estrei
     // Rede inteira sob demanda e retorno aos vizinhos.
     await page.getByRole('button', {name: 'Rede inteira', exact: true}).click();
     await waitMapIdle(page);
-    await expect(page.locator('[data-conn="count"]')).toContainText(`${seed.eventTitles.length} evento(s)`, {timeout: 20000});
-    await expect(page.locator('[data-conn="loadmore"]')).toContainText('rede inteira');
+    await expect(page.locator('[data-conn="count"]')).toContainText(`${seed.eventTitles.length} eventos`, {timeout: 20000});
+    await expect(page.locator('[data-conn="loadmore"]')).toBeHidden();
     await page.getByRole('button', {name: 'Vizinhos', exact: true}).click();
     await waitMapIdle(page);
 
     // Busca no grafo e inclusão opcional de “Eu”.
-    const graphSearch = page.getByLabel('Buscar no grafo', {exact: true});
+    const graphSearch = page.getByLabel('Buscar no mapa', {exact: true});
     await graphSearch.fill('Inverno');
     await expect(page.locator('[data-conn="graph-results"]')).toBeVisible();
     await expect(page.locator('[data-conn="graph-results"] [data-conn="server-search"]')).toBeVisible();
@@ -474,7 +530,7 @@ test('mapa real de conexões: rede, zoom, abas, círculos, realce e telas estrei
       await page.locator('.shell').evaluate(element => element.scrollTo({top: 0}));
       if (width === 320) {
         await openTab(page, 'Todas');
-        await page.getByRole('button', {name: 'Enquadrar grafo', exact: true}).click();
+        await page.getByRole('button', {name: 'Enquadrar mapa', exact: true}).click();
       } else if (width === 360) {
         await openTab(page, 'Quando');
       } else {
@@ -533,9 +589,9 @@ test('mapa real de conexões: rede, zoom, abas, círculos, realce e telas estrei
       expect(landscape.smallControls).toEqual([]);
       if (viewport.width === 844) await page.screenshot({path: `${outputDir}/09-paisagem-844x320.png`});
     }
-    await page.locator('.connections-help > summary').click();
+    await page.getByRole('button', {name:'Ajuda', exact:true}).click();
     await expect(page.locator('.connections-help-body')).toBeVisible();
-    await page.getByLabel('Buscar no grafo', {exact: true}).fill('Inverno');
+    await page.getByLabel('Buscar no mapa', {exact: true}).fill('Inverno');
     await expect(page.locator('[data-conn="graph-results"]')).toBeVisible();
     await page.locator('.connections-list > summary').click();
     await expect(page.locator('[data-conn="node-list"]')).toBeVisible();
@@ -553,8 +609,8 @@ test('mapa real de conexões: rede, zoom, abas, círculos, realce e telas estrei
     await page.locator('.shell').evaluate(element => element.scrollTo({top: 0}));
     await page.screenshot({path: `${outputDir}/10-paisagem-overlays-480x320.png`});
     await page.locator('.connections-list > summary').click();
-    await page.locator('.connections-help > summary').click();
-    await page.getByLabel('Buscar no grafo', {exact: true}).fill('');
+    await page.getByRole('button', {name:'Ajuda', exact:true}).click();
+    await page.getByLabel('Buscar no mapa', {exact: true}).fill('');
     await expect(page.locator('[data-conn="graph-results"]')).toBeHidden();
 
     // Texto ampliado a 200% em tela estreita, com abas roláveis, painel e overlays abertos.
@@ -573,9 +629,9 @@ test('mapa real de conexões: rede, zoom, abas, círculos, realce e telas estrei
     expect(zoomed.tabs.activeInView).toBe(true);
     expect(zoomed.smallControls).toEqual([]);
     await page.screenshot({path: `${outputDir}/11-texto200-320.png`});
-    await page.locator('.connections-help > summary').click();
+    await page.getByRole('button', {name:'Ajuda', exact:true}).click();
     await expect(page.locator('.connections-help-body')).toBeVisible();
-    await page.getByLabel('Buscar no grafo', {exact: true}).fill('Inverno');
+    await page.getByLabel('Buscar no mapa', {exact: true}).fill('Inverno');
     await expect(page.locator('[data-conn="graph-results"]')).toBeVisible();
     await page.locator('.connections-list > summary').click();
     await expect(page.locator('[data-conn="node-list"]')).toBeVisible();
@@ -595,8 +651,8 @@ test('mapa real de conexões: rede, zoom, abas, círculos, realce e telas estrei
     await page.locator('.connections-canvas-wrap').scrollIntoViewIfNeeded();
     await page.screenshot({path: `${outputDir}/13-texto200-320-canvas.png`});
     await page.locator('.connections-list > summary').click();
-    await page.locator('.connections-help > summary').click();
-    await page.getByLabel('Buscar no grafo', {exact: true}).fill('');
+    await page.getByRole('button', {name:'Ajuda', exact:true}).click();
+    await page.getByLabel('Buscar no mapa', {exact: true}).fill('');
     await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
     expect(pageErrors).toEqual([]);
     await writeFile(`${outputDir}/metrics.json`, JSON.stringify(metrics, null, 2));

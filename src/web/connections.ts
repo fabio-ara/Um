@@ -1,6 +1,7 @@
 import type { Entry } from '../entries.ts';
 import { renderUiIcon as icon } from './icons.js';
-import { escapeHtml as esc, announce } from './dom.ts';
+import { noteClassLabel, perspectiveLabel, roleLabel, relationStateLabel } from '../entry-labels.ts';
+import { escapeHtml as esc, announce, iconButton } from './dom.ts';
 import {
   AXES,
   AXIS_EMPTY,
@@ -49,6 +50,8 @@ export type ConnectionMountOptions = {
   profileId: string;
   api: (name: string, args: any) => Promise<any>;
   open: (entry: Entry) => void;
+  editFilters: (query: StructuredQuery | null, apply: (query: StructuredQuery | null) => void) => void;
+  newEventButton: string;
 };
 
 type Camera = { zoom: number; panX: number; panY: number };
@@ -74,32 +77,14 @@ const EVENTS_PER_FICHA_STEP = 14;
 const CONTEXT_BATCH = 12;
 const MAX_QUEUED_CONTEXTS = 420;
 
-const KIND_LABELS: Record<string, string> = {
-  relato: 'Relato',
-  evento: 'Evento',
-  ficha: 'Ficha',
-  marca: 'Marcação',
-  ligacao: 'Ligação',
-  nota: 'Nota',
-  rascunho: 'Rascunho',
-};
-
-const PERSPECTIVE_LABELS: Record<string, string> = {
-  lembranca: 'Lembrança',
-  relato: 'Relato de outra pessoa',
-  interpretacao: 'Interpretação',
-  hipotese: 'Hipótese',
-  ficcao: 'Ficção',
-};
-
-function capitalizeLabel(value: string): string {
-  return value ? value.charAt(0).toLocaleUpperCase('pt-BR') + value.slice(1) : value;
+function total(n: number, singular: string, plural = singular + 's') {
+  return n + ' ' + (n === 1 ? singular : plural);
 }
 
 function messageOf(error: unknown): string {
-  if (error instanceof Error && error.message) return error.message;
-  if (typeof error === 'string' && error) return error;
-  return 'Não foi possível carregar as conexões.';
+  if (!navigator.onLine) return 'Sem conexão. Tente novamente quando estiver online.';
+  if ((error as {status?:number})?.status === 403) return 'Acesso ao repertório indisponível.';
+  return 'Não foi possível carregar as conexões. Tente novamente.';
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -111,80 +96,37 @@ function lowerFirst(value: string): string {
   return value.charAt(0).toLocaleLowerCase('pt-BR') + value.slice(1);
 }
 
-function entryTitle(entry: Entry): string {
-  const body = entry.body ?? {};
-  if (entry.kind === 'evento') return eventTitle(entry);
-  if (entry.kind === 'ficha') return fichaTitle(entry);
-  if (typeof body.titulo === 'string' && body.titulo.trim()) return body.titulo.trim();
-  if (typeof body.nome === 'string' && body.nome.trim()) return body.nome.trim();
-  if (typeof body.texto === 'string' && body.texto.trim()) return truncateText(body.texto.replace(/\s+/g, ' '), 90);
-  if (entry.kind === 'ligacao') return `${entryTitleById(body.de)} — ${body.rel ?? 'ligação'} → ${entryTitleById(body.para)}`;
-  return KIND_LABELS[entry.kind] ?? entry.kind;
-}
-
-let lookupEntries: ((id: string) => Entry | undefined) | null = null;
-function entryTitleById(id: unknown): string {
-  const entry = typeof id === 'string' ? lookupEntries?.(id) : undefined;
-  return entry ? entryTitle(entry) : typeof id === 'string' ? 'registro' : 'registro';
-}
-
-const styles = (): string => `
+const markup = (newEventButton:string): string => `
     <header class="connections-head">
       <div class="connections-title">
         <h1>Conexões</h1>
-        <p class="connections-subtitle" data-conn="subtitle">Escolha um evento para abrir suas conexões.</p>
+        <p class="connections-subtitle" data-conn="subtitle" hidden></p>
       </div>
-      <details class="connections-help">
-        <summary>Como ler</summary>
-        <div class="connections-help-body">
-          <p><b>Pontos e círculos.</b> Cada ponto é um evento. Quando um evento se refere a mais de uma ficha, ele pode aparecer em mais de um círculo; o total de eventos continua único.</p>
-          <p><b>Quem, Onde, Quando e O quê.</b> Cada aba reúne apenas as fichas daquele eixo. “Todas” também mostra as relações registradas diretamente entre eventos.</p>
-          <p><b>Linhas e realce.</b> Linhas contínuas indicam uma ficha em comum; linhas tracejadas indicam uma relação registrada. Com uma ligação selecionada, verde e laranja reúnem todas as conexões de cada extremidade; roxo compartilhado aparece nas que pertencem às duas.</p>
-          <p><b>Leitura sob demanda.</b> Listas e redes chegam por páginas. “Vizinhos” amplia o evento central e seus próximos passos; “Rede inteira” cresce somente com as páginas que você pedir.</p>
-        </div>
-      </details>
+      ${iconButton('help','Ajuda','map-help','data-conn="help" aria-controls="connections-guide" aria-expanded="false"')}
     </header>
+    <div class="connections-help-body card" id="connections-guide" data-conn="guide" hidden>
+      <p><b>Rede</b> · Cada ponto é um evento. Uma linha contínua indica uma ficha em comum. Uma linha tracejada indica uma relação entre eventos.</p>
+      <p><b>Círculos</b> · Os eventos se agrupam por ficha. Um evento pode aparecer em vários círculos. Use o caminho acima do mapa para voltar.</p>
+      <p><b>Vizinhos</b> · Veja conexões a até dois passos do evento. Em <b>Rede inteira</b>, use “Carregar mais eventos” para ampliar a rede.</p>
+      <p>Ao selecionar uma linha, verde e laranja distinguem as conexões dos dois eventos. Roxo indica as que eles têm em comum.</p>
+      <p>Arraste o mapa ou use as setas. Para ampliar ou reduzir, use dois dedos, a roda do mouse ou as teclas + e −. A tecla 0 reenquadra o mapa.</p>
+    </div>
     <p class="connections-error" role="alert" data-conn="error" hidden></p>
 
     <div class="connections-picker" data-conn="picker">
-      <div class="connections-picker-search">
+      <div class="connections-picker-search" data-conn="search-bar">
         <label class="field"><span>Buscar eventos</span><input type="search" data-conn="event-search" placeholder="Título ou trecho do evento" autocomplete="off" aria-label="Buscar eventos por título ou trecho"></label>
-        <button type="button" class="icon-button icon-button--labeled" data-conn="clear-event-search" aria-label="Limpar busca de eventos" hidden>${icon('close')}<span class="icon-button__label">Limpar busca</span></button>
+        ${iconButton('close','Limpar busca de eventos','map-clear','data-conn="clear-event-search" hidden',{iconOnly:true})}
+        ${iconButton('filters','Filtros','map-filters','data-conn="filters" aria-haspopup="dialog"')}
+      </div>
+      <div class="connections-empty" data-conn="empty" hidden>
+        <p class="connections-muted">Nenhum evento</p>
+        ${newEventButton}
       </div>
       <p class="connections-status" role="status" data-conn="picker-status">Carregando eventos…</p>
       <p class="connections-error" role="alert" data-conn="picker-error" hidden></p>
       <div class="connections-result-list" data-conn="picker-results"></div>
       <div class="connections-pager" data-conn="picker-pager"></div>
-
-      <details class="connections-structured">
-        <summary>Busca estruturada</summary>
-        <form class="connections-structured-form" data-conn="structured-form">
-          <p class="connections-muted">Combine os campos que quiser. A busca usa o mesmo contrato de consulta do aplicativo e do MCP.</p>
-          <div class="connections-form-grid">
-            <label class="field">Nome ou expressão<input name="nome" autocomplete="off" placeholder="Ex.: meu tio"></label>
-            <label class="field">Papel<input name="papel" autocomplete="off" placeholder="Ex.: participou"></label>
-            <label class="field">Ficha (UUID)<input name="ficha" autocomplete="off" spellcheck="false"></label>
-            <label class="field">Obra (UUID)<input name="obra" autocomplete="off" spellcheck="false"></label>
-            <label class="field">Texto<input name="texto" autocomplete="off"></label>
-            <label class="field">Relação<input name="rel" autocomplete="off" placeholder="Ex.: parte"></label>
-            <label class="field">Estado<input name="estado" autocomplete="off"></label>
-            <label class="field">Ponto de vista<input name="pontoDeVista" autocomplete="off"></label>
-            <label class="field">Perspectiva<input name="perspectiva" autocomplete="off"></label>
-            <label class="field">Eixo<select name="eixo"><option value="">Todos</option><option value="quem">Quem</option><option value="onde">Onde</option><option value="quando">Quando</option><option value="oque">O quê</option></select></label>
-          </div>
-          <div class="connections-checks">
-            <label class="connections-check"><input type="checkbox" name="incertas"> Incluir incertas</label>
-            <label class="connections-check"><input type="checkbox" name="descendentes"> Incluir descendentes</label>
-            <label class="connections-check"><input type="checkbox" name="contidos"> Incluir contidos</label>
-            <label class="connections-check"><input type="checkbox" name="herdar"> Herdar contexto</label>
-          </div>
-          <div class="connections-form-actions"><button type="submit" class="icon-button icon-button--labeled" aria-label="Executar busca estruturada">${icon('search')}<span class="icon-button__label">Buscar</span></button></div>
-        </form>
-        <p class="connections-status" role="status" data-conn="structured-status" hidden></p>
-        <p class="connections-error" role="alert" data-conn="structured-error" hidden></p>
-        <div class="connections-result-list" data-conn="structured-results"></div>
-        <div class="connections-pager" data-conn="structured-pager"></div>
-      </details>
     </div>
 
     <div class="connections-map" data-conn="map" id="conn-graph-panel" role="tabpanel" aria-labelledby="conn-tab-all" hidden>
@@ -192,7 +134,7 @@ const styles = (): string => `
         ${AXES.map((tab, index) => `<button type="button" role="tab" class="connections-tab" data-conn="axis" data-axis="${tab.key}" id="conn-tab-${tab.key}" aria-controls="conn-graph-panel" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${icon(tab.icon)}<span>${esc(tab.label)}</span></button>`).join('')}
       </div>
       <div class="connections-toolbar">
-        <label class="connections-map-search"><span class="sr-only">Buscar no grafo</span><input type="search" data-conn="graph-search" placeholder="Buscar no grafo" autocomplete="off" aria-label="Buscar no grafo"></label>
+        <label class="connections-map-search"><span class="sr-only">Buscar no mapa</span><input type="search" data-conn="graph-search" placeholder="Buscar no mapa" autocomplete="off" aria-label="Buscar no mapa"></label>
         <div class="connections-segment" role="group" aria-label="Modo de visualização">
           <button type="button" data-conn="mode" data-mode="circles" aria-pressed="false">Círculos</button>
           <button type="button" data-conn="mode" data-mode="network" aria-pressed="true">Rede</button>
@@ -207,13 +149,13 @@ const styles = (): string => `
       <div class="connections-search-results" data-conn="graph-results" hidden></div>
       <nav class="connections-trail" aria-label="Caminho no mapa" data-conn="trail"></nav>
       <div class="connections-canvas-wrap">
-        <canvas class="connections-canvas" data-conn="canvas" tabindex="0" aria-label="Grafo de conexões"></canvas>
+        <canvas class="connections-canvas" data-conn="canvas" tabindex="0" aria-label="Mapa de conexões"></canvas>
         <div class="connections-canvas-bar">
           <span class="connections-count" data-conn="count" aria-live="polite"></span>
           <span class="connections-zoom" data-conn="zoom">100%</span>
           <div class="connections-zoom-controls" role="group" aria-label="Zoom e enquadramento">
             <button type="button" data-conn="zoom-out" aria-label="Diminuir zoom" title="Diminuir zoom">−</button>
-            <button type="button" data-conn="fit" aria-label="Enquadrar grafo" title="Enquadrar grafo">⤢</button>
+            <button type="button" data-conn="fit" aria-label="Enquadrar mapa" title="Enquadrar mapa">⤢</button>
             <button type="button" data-conn="zoom-in" aria-label="Aumentar zoom" title="Aumentar zoom">+</button>
           </div>
         </div>
@@ -222,31 +164,16 @@ const styles = (): string => `
       <div class="connections-panel" data-conn="panel" tabindex="-1" aria-live="polite"></div>
       <label class="connections-self" data-conn="self-wrap" hidden><input type="checkbox" data-conn="self" checked><span>Incluir “Eu” nas conexões</span></label>
       <details class="connections-list"><summary>Lista de eventos e ligações</summary><div data-conn="node-list"></div></details>
-      <details class="connections-legend">
-        <summary>Como interpretar os modos</summary>
-        <p>Em <b>Círculos</b>, cada círculo reúne os eventos que usam a mesma ficha; um evento pode aparecer em mais de um círculo. Use os círculos para entrar e o caminho acima para voltar.</p>
-        <p>Em <b>Rede</b>, pontos são eventos e linhas tracejadas são relações registradas. Ao selecionar uma ligação, verde e laranja distinguem todas as conexões de cada extremidade; roxo compartilhado aparece nas que pertencem às duas.</p>
-        <p>Os dados são carregados por páginas. “Vizinhos” traz o evento central e até dois passos de conexão; “Rede inteira” amplia somente o que já foi carregado. Use “Carregar mais” para continuar.</p>
-        <p>O toque e o ponteiro permitem arrastar; a pinça e a roda ampliam. Com o foco no mapa, setas deslocam, <b>+</b> e <b>−</b> ampliam e <b>0</b> reenquadra.</p>
-      </details>
     </div>`;
 
 export function mountConnections(root: HTMLElement, options: ConnectionMountOptions): () => void {
   const store = new ConnectionsStore({ profileId: options.profileId, api: options.api });
-  const lookup = (id: string) => store.get(id);
-  lookupEntries = lookup;
   const section = document.createElement('section');
   section.className = 'connections-view';
-  section.innerHTML = styles().trim();
+  section.innerHTML = markup(options.newEventButton).trim();
   root.replaceChildren(section);
   const controller = new AbortController();
   const signal = controller.signal;
-  const requestFrame = typeof window.requestAnimationFrame === 'function'
-    ? window.requestAnimationFrame.bind(window)
-    : (callback: FrameRequestCallback) => window.setTimeout(() => callback(Date.now()), 16);
-  const cancelFrame = typeof window.cancelAnimationFrame === 'function'
-    ? window.cancelAnimationFrame.bind(window)
-    : (handle: number) => window.clearTimeout(handle);
   const $ = <T extends HTMLElement>(name: string) => section.querySelector<T>(`[data-conn="${name}"]`)!;
   const refs = {
     subtitle: $<HTMLElement>('subtitle'),
@@ -258,11 +185,11 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     pickerError: $<HTMLElement>('picker-error'),
     pickerResults: $<HTMLElement>('picker-results'),
     pickerPager: $<HTMLElement>('picker-pager'),
-    structuredForm: $<HTMLFormElement>('structured-form'),
-    structuredStatus: $<HTMLElement>('structured-status'),
-    structuredError: $<HTMLElement>('structured-error'),
-    structuredResults: $<HTMLElement>('structured-results'),
-    structuredPager: $<HTMLElement>('structured-pager'),
+    help: $<HTMLButtonElement>('help'),
+    guide: $<HTMLElement>('guide'),
+    filters: $<HTMLButtonElement>('filters'),
+    empty: $<HTMLElement>('empty'),
+    searchBar: $<HTMLElement>('search-bar'),
     map: $<HTMLElement>('map'),
     graphSearch: $<HTMLInputElement>('graph-search'),
     graphResults: $<HTMLElement>('graph-results'),
@@ -318,13 +245,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
   let pickerQuery = '';
   let pickerList: Entry[] = [];
 
-  // Structured search state.
-  let structuredToken = 0;
-  let structuredQuery: StructuredQuery | null = null;
-  let structuredCursor: string | null = null;
-  let structuredLoading = false;
-  let structuredError = '';
-  let structuredItems: Entry[] = [];
+  let filterQuery: StructuredQuery | null = null;
 
   // Graph search state.
   let graphSearchTerm = '';
@@ -387,7 +308,6 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     refs.error.hidden = !error;
     refs.error.textContent = error;
     renderPicker();
-    renderStructured();
     renderMapStatus();
   }
 
@@ -414,11 +334,8 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     refs.map.hidden = view !== 'map';
     refs.map.dataset.mode = mode;
     const rootEntry = currentRoot();
-    refs.subtitle.textContent = view === 'picker'
-      ? 'Escolha um evento para abrir suas conexões.'
-      : rootEntry
-        ? `${eventTitle(rootEntry)} · ${AXIS_LABELS[axis]}`
-        : 'Abrindo conexões…';
+    refs.subtitle.hidden = view === 'picker' || !rootEntry;
+    refs.subtitle.textContent = rootEntry ? eventTitle(rootEntry) : '';
     section.querySelectorAll<HTMLButtonElement>('[data-conn="axis"]').forEach(button => {
       const active = button.dataset.axis === axis;
       button.setAttribute('aria-selected', String(active));
@@ -457,13 +374,15 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     refs.pickerError.hidden = !pickerError;
     refs.pickerError.textContent = pickerError;
     const count = pickerList.length;
-    refs.pickerStatus.textContent = pickerLoading
-      ? (pickerList.length ? `Buscando mais eventos… ${count} carregado(s).` : 'Carregando eventos…')
-      : pickerError
-        ? ''
-        : pickerQuery
-          ? count ? `${count} evento(s) encontrado(s)${pickerCursor ? ' · há mais páginas' : ''}.` : 'Nenhum evento corresponde à busca.'
-          : count ? `${count} evento(s) carregado(s)${pickerCursor ? ' · há mais páginas' : ''}.` : 'Nenhum evento ainda. Crie um evento no repertório para vê-lo aqui.';
+    const empty = !pickerLoading && !pickerError && !pickerQuery && !filterQuery && !count;
+    refs.empty.hidden = !empty;
+    refs.searchBar.hidden = empty;
+    const filterCount = Object.keys(filterQuery ?? {}).length;
+    refs.filters.querySelector('.icon-button__label')!.textContent = filterCount ? `Filtros (${filterCount})` : 'Filtros';
+    refs.filters.setAttribute('aria-label', refs.filters.textContent!);
+    refs.pickerStatus.textContent = pickerLoading ? 'Buscando eventos…'
+      : pickerError || empty || count ? '' : 'Nenhum evento encontrado.';
+    refs.pickerStatus.hidden = !refs.pickerStatus.textContent;
     refs.pickerResults.innerHTML = pickerList.map(entry => {
       const title = eventTitle(entry);
       const excerpt = truncateText(String(entry.body?.texto ?? '').replace(/\s+/g, ' ').trim(), 160);
@@ -485,7 +404,10 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     pickerLoading = true;
     renderPicker();
     try {
-      const page = await store.listEvents({ text: pickerQuery, cursor: pickerCursor, limit: PICKER_PAGE });
+      const pageOptions = { cursor: pickerCursor, limit: PICKER_PAGE };
+      const page = filterQuery
+        ? await store.search(filterQuery, pageOptions)
+        : await store.listEvents({ text: pickerQuery, ...pageOptions });
       if (disposed || token !== pickerToken) return;
       const known = new Set(pickerList.map(item => item.id));
       for (const item of page.items) if (!known.has(item.id)) pickerList.push(item);
@@ -517,82 +439,6 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     refs.eventSearch.value = '';
     pickerQuery = '';
     void loadPickerPage(true);
-  }
-
-  // Structured search ------------------------------------------------------
-
-  function structuredQueryFromForm(): StructuredQuery {
-    const data = new FormData(refs.structuredForm);
-    const query: StructuredQuery = {};
-    const strings: Array<keyof Pick<StructuredQuery, 'ficha' | 'obra' | 'papel' | 'nome' | 'pontoDeVista' | 'perspectiva' | 'texto' | 'rel' | 'estado' | 'eixo'>> = ['ficha', 'obra', 'papel', 'nome', 'pontoDeVista', 'perspectiva', 'texto', 'rel', 'estado', 'eixo'];
-    for (const key of strings) {
-      const value = String(data.get(key) ?? '').trim();
-      if (value) (query as Record<string, unknown>)[key] = value;
-    }
-    for (const key of ['incertas', 'descendentes', 'contidos', 'herdar'] as const) {
-      if (data.get(key) === 'on') query[key] = true;
-    }
-    return query;
-  }
-
-  function renderStructured() {
-    refs.structuredError.hidden = !structuredError;
-    refs.structuredError.textContent = structuredError;
-    refs.structuredStatus.hidden = !structuredLoading && !structuredItems.length;
-    refs.structuredStatus.textContent = structuredLoading
-      ? 'Buscando registros…'
-      : structuredItems.length
-        ? `${structuredItems.length} registro(s) carregado(s)${structuredCursor ? ' · há mais páginas' : ''}.`
-        : '';
-    refs.structuredResults.innerHTML = structuredItems.map(entry => {
-      const title = entryTitle(entry);
-      const kind = KIND_LABELS[entry.kind] ?? entry.kind;
-      const excerpt = typeof entry.body?.texto === 'string' && entry.kind !== 'evento'
-        ? truncateText(entry.body.texto.replace(/\s+/g, ' '), 100)
-        : '';
-      let primary = '';
-      if (entry.kind === 'evento') {
-        primary = `<button type="button" class="connections-event-open" data-conn="pick-event" data-id="${esc(entry.id)}" aria-label="Abrir conexões de ${esc(title)}"><span class="connections-event-title">${esc(title)}</span><span class="connections-kind">${esc(kind)}</span>${excerpt ? `<span class="connections-event-excerpt">${esc(excerpt)}</span>` : ''}</button>`;
-      } else if (entry.kind === 'ficha') {
-        primary = `<button type="button" class="connections-event-open" data-conn="structured-ficha" data-id="${esc(entry.id)}" aria-label="Buscar eventos ligados à ficha ${esc(title)}"><span class="connections-event-title">${esc(title)}</span><span class="connections-kind">${esc(kind)}</span><span class="connections-event-excerpt">Buscar eventos ligados a esta ficha</span></button>`;
-      } else {
-        primary = `<button type="button" class="connections-event-open" data-conn="open-entry" data-id="${esc(entry.id)}" aria-label="Abrir ${esc(title)}"><span class="connections-event-title">${esc(title)}</span><span class="connections-kind">${esc(kind)}</span>${excerpt ? `<span class="connections-event-excerpt">${esc(excerpt)}</span>` : ''}</button>`;
-      }
-      const secondary = entry.kind === 'evento' || entry.kind === 'ficha'
-        ? `<button type="button" class="connections-small-action" data-conn="open-entry" data-id="${esc(entry.id)}" aria-label="Abrir registro ${esc(title)}">Abrir registro</button>`
-        : '';
-      return `<article class="connections-event-row"><div class="connections-structured-row">${primary}${secondary}</div></article>`;
-    }).join('');
-    refs.structuredPager.innerHTML = structuredCursor
-      ? `<button type="button" class="icon-button icon-button--labeled" data-conn="structured-more" aria-label="Carregar mais resultados estruturados" ${structuredLoading ? 'disabled' : ''}>${icon('arrow-down')}<span class="icon-button__label">${structuredLoading ? 'Buscando…' : 'Mais resultados'}</span></button>`
-      : '';
-  }
-
-  async function runStructured(reset: boolean) {
-    if (!structuredQuery) return;
-    const token = reset ? ++structuredToken : structuredToken;
-    if (!reset && structuredLoading) return;
-    if (reset) {
-      structuredCursor = null;
-      structuredItems = [];
-      structuredError = '';
-    }
-    structuredLoading = true;
-    renderStructured();
-    try {
-      const page = await store.search(structuredQuery, { cursor: structuredCursor, limit: 20 });
-      if (disposed || token !== structuredToken) return;
-      structuredItems.push(...page.items);
-      structuredCursor = page.nextCursor;
-      structuredError = '';
-    } catch (failure) {
-      if (token === structuredToken) structuredError = messageOf(failure);
-    } finally {
-      if (!disposed && token === structuredToken) {
-        structuredLoading = false;
-        renderStructured();
-      }
-    }
   }
 
   // Data loading -----------------------------------------------------------
@@ -966,15 +812,15 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
       return;
     }
     refs.count.textContent = mode === 'circles' && circles
-      ? `${circles.uniqueCount} evento(s)${circles.copies ? ` · ${circles.totalOccurrences} ocorrência(s)` : ''}`
-      : `${graph.nodes.length} evento(s) · ${graph.edges.length} ligação(ões)`;
+      ? `${total(circles.uniqueCount, 'evento')}${circles.copies ? ` · ${total(circles.totalOccurrences, 'ocorrência')}` : ''}`
+      : `${total(graph.nodes.length, 'evento')} · ${total(graph.edges.length, 'ligação', 'ligações')}`;
     refs.zoom.textContent = `${Math.round(camera.zoom * 100)}%`;
   }
 
   function updateCanvasLabel() {
     const rootEntry = currentRoot();
     const rootName = rootEntry ? eventTitle(rootEntry) : 'evento';
-    refs.canvas.setAttribute('aria-label', `Grafo de conexões de ${rootName}, ${AXIS_LABELS[axis]}, modo ${mode === 'circles' ? 'círculos' : 'rede'}. Use as setas para deslocar, mais e menos para ampliar e zero para reenquadrar. Os eventos e ligações também estão disponíveis no painel e na lista.`);
+    refs.canvas.setAttribute('aria-label', `Mapa de conexões de ${rootName}, ${AXIS_LABELS[axis]}, modo ${mode === 'circles' ? 'círculos' : 'rede'}. Use as setas para deslocar, mais e menos para ampliar e zero para reenquadrar. Os eventos e ligações também estão disponíveis no painel e na lista.`);
   }
 
   // Trail and selection ----------------------------------------------------
@@ -1173,16 +1019,11 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     if (scope === 'wide') {
       if (!wideDone) {
         html = `<button type="button" class="icon-button icon-button--labeled" data-conn="load-more" aria-label="Carregar mais eventos" ${busy ? 'disabled' : ''}>${icon('arrow-down')}<span class="icon-button__label">${busy ? 'Carregando…' : 'Carregar mais eventos'}</span></button>`;
-      } else {
-        html = `<p class="connections-muted">${graph?.nodes.length ?? 0} evento(s) carregado(s) na rede inteira.</p>`;
       }
     } else if (canLoadMoreLocal()) {
       html = `<button type="button" class="icon-button icon-button--labeled" data-conn="load-more" aria-label="Carregar mais conexões" ${busy ? 'disabled' : ''}>${icon('arrow-down')}<span class="icon-button__label">${busy ? 'Carregando…' : 'Carregar mais conexões'}</span></button>`;
-    } else if (graph) {
-      html = '<p class="connections-muted">Conexões carregadas sob demanda neste eixo.</p>';
     }
-    if (graph?.truncated) html += '<p class="connections-muted">O limite de desenho foi atingido; a lista e a busca continuam sob demanda.</p>';
-    if (graph?.reduced) html += '<p class="connections-muted">Há grupos muito grandes: a rede reduz linhas secundárias, mas o painel mantém todas as conexões do evento selecionado.</p>';
+    refs.loadmore.hidden = !html;
     refs.loadmore.innerHTML = html;
   }
 
@@ -1194,7 +1035,9 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     const node = graph?.nodeById.get(id);
     if (node) return node.name;
     const entry = store.get(id);
-    if (entry) return entry.kind === 'evento' ? eventTitle(entry) : entryTitle(entry);
+    if (entry?.kind === 'evento') return eventTitle(entry);
+    if (entry?.kind === 'ficha') return fichaTitle(entry);
+    if (entry?.body.titulo) return entry.body.titulo;
     return 'registro';
   }
 
@@ -1204,7 +1047,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     const extras: string[] = [];
     if (reason.subFichaName) extras.push(`por ${reason.subFichaName}`);
     if (reason.qualifier) extras.push(reason.qualifier);
-    if (reason.status) extras.push(`estado: ${reason.status}`);
+    if (reason.status) extras.push(`${relationStateLabel(reason.status)}`);
     if (reason.scope) extras.push(`ocasião: ${entryName(reason.scope)}`);
     return `“${from}” ${lowerFirst(reason.label)} “${to}”${extras.length ? ` (${extras.join(' · ')})` : ''}`;
   }
@@ -1237,7 +1080,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
       const ficha = store.get(ref.fichaId);
       const details: string[] = [];
       const roles = [...new Set(ref.targets.map(target => target.papel).filter(Boolean))];
-      if (roles.length) details.push(roles.map(capitalizeLabel).join(', '));
+      if (roles.length) details.push(roles.map(role => roleLabel(role)).join(', '));
       const forms = [...new Set(ref.targets.map(target => target.forma).filter((value): value is string => !!value))];
       if (forms.length) details.push(forms.slice(0, 2).map(value => `“${truncateText(value, 26)}”`).join(', '));
       const preferences = ref.targets.map(target => target.preferencia).filter((value): value is NonNullable<typeof value> => !!value);
@@ -1256,7 +1099,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
   function notesHtml(entryId: string): string {
     const notes = projection.notesByEntry.get(entryId) ?? [];
     if (!notes.length) return '';
-    return `<div class="connections-notes">${notes.slice(0, 6).map(note => `<p class="connections-note"><b>${esc(note.body?.classe ?? 'Nota')}</b> ${esc(truncateText(note.body?.texto ?? '', 220))}</p>`).join('')}</div>`;
+    return `<div class="connections-notes">${notes.slice(0, 6).map(note => `<p class="connections-note"><b>${esc(noteClassLabel(note.body?.classe) || 'Nota')}</b> ${esc(truncateText(note.body?.texto ?? '', 220))}</p>`).join('')}</div>`;
   }
 
   function nodeCardHtml(node: GraphNode, extra = '', actions = true): string {
@@ -1270,7 +1113,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
       <button type="button" class="connections-card-open" data-conn="open-event" data-id="${esc(node.id)}" aria-label="Abrir evento ${esc(node.name)}">${esc(node.name)}</button>
       <p class="connections-card-excerpt">${esc(node.excerpt || 'Sem texto adicional.')}</p>
       ${typeof node.entry.body?.significado === 'string' && node.entry.body.significado.trim() ? `<p class="connections-card-context"><b>Significado:</b> ${esc(truncateText(node.entry.body.significado, 220))}</p>` : ''}
-      ${typeof node.entry.body?.perspectiva === 'string' && node.entry.body.perspectiva.trim() ? `<p class="connections-card-context"><b>Perspectiva:</b> ${esc(PERSPECTIVE_LABELS[node.entry.body.perspectiva.trim()] ?? truncateText(node.entry.body.perspectiva, 140))}</p>` : ''}
+      ${typeof node.entry.body?.perspectiva === 'string' && node.entry.body.perspectiva.trim() ? `<p class="connections-card-context"><b>Perspectiva:</b> ${esc(truncateText(perspectiveLabel(node.entry.body.perspectiva), 140))}</p>` : ''}
       ${extra}
       ${referencesHtml(node)}
       ${notesHtml(node.id)}
@@ -1284,7 +1127,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
 
   function connectionsListHtml(nodeId: string, excludeId?: string): string {
     const summaries = connectionSummaries(graph!, nodeId).filter(summary => summary.otherId !== excludeId);
-    if (!summaries.length) return '<p class="connections-muted">Sem outras conexões carregadas.</p>';
+    if (!summaries.length) return '<p class="connections-muted">Sem outras conexões.</p>';
     const rows = summaries.slice(0, panelLimit).map(summary => {
       const other = graph!.nodeById.get(summary.otherId);
       if (!other) return '';
@@ -1306,7 +1149,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
 
   function subgroupsHtml(branch: CircleGroup): string {
     if (!branch.children.length) return '';
-    return `<div class="connections-subgroups">${branch.children.map(child => `<button type="button" class="connections-subgroup-button" data-conn="enter-group" data-key="${esc(child.key)}"><span>${esc(child.title)}</span><small>${child.memberIds.size} evento(s)</small></button>`).join('')}</div>`;
+    return `<div class="connections-subgroups">${branch.children.map(child => `<button type="button" class="connections-subgroup-button" data-conn="enter-group" data-key="${esc(child.key)}"><span>${esc(child.title)}</span><small>${total(child.memberIds.size, 'evento')}</small></button>`).join('')}</div>`;
   }
 
   function renderPanel() {
@@ -1315,7 +1158,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     panelFocus = false;
     const rootEntry = currentRoot();
     if (!centeredId || !rootEntry) {
-      refs.panel.innerHTML = '<p class="connections-muted">Escolha um evento para abrir suas conexões.</p>';
+      refs.panel.replaceChildren();
       return;
     }
     if (!graph || !highlight) {
@@ -1360,7 +1203,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
       const ficha = branch.fichaId ? store.get(branch.fichaId) : undefined;
       html += `<section class="connections-card connections-group-card">`;
       html += `<h2 class="connections-panel-heading" data-panel-focus tabindex="-1">${esc(branch.title || 'Círculo')}</h2>`;
-      html += `<p class="connections-muted">${esc([branch.subtitle, `${branch.memberIds.size} evento(s)`].filter(Boolean).join(' · '))}</p>`;
+      html += `<p class="connections-muted">${esc([branch.subtitle, `${total(branch.memberIds.size, 'evento')}`].filter(Boolean).join(' · '))}</p>`;
       if (chain.length > 2) html += `<div class="connections-path-row">${chain.slice(1).map((group, index) => `${index ? '<span aria-hidden="true">›</span>' : ''}${group.key === branch.key ? `<b>${esc(group.title)}</b>` : `<button type="button" class="connections-small-action" data-conn="enter-group" data-key="${esc(group.key)}">${esc(group.title)}</button>`}`).join('')}</div>`;
       if (ficha) html += `<div class="connections-card-actions"><button type="button" class="connections-small-action" data-conn="open-entry" data-id="${esc(ficha.id)}">Abrir ficha</button></div>`;
       if (branch.children.length) html += `<h3 class="connections-subheading">Dentro deste círculo</h3>${subgroupsHtml(branch)}`;
@@ -1380,8 +1223,8 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
       }
       nodes.sort((a, b) => Number(b.id === centeredId) - Number(a.id === centeredId) || a.name.localeCompare(b.name, 'pt-BR'));
       html += `<h2 class="connections-panel-heading" data-panel-focus tabindex="-1">Conexões de “${esc(rootName)}”</h2>`;
-      const stats = [`${graph.nodes.length} evento(s)`, `${graph.edges.length} ligação(ões)`];
-      if (circles?.copies) stats.push(`${circles.totalOccurrences} ocorrência(s) nos círculos`);
+      const stats = [`${total(graph.nodes.length, 'evento')}`, `${total(graph.edges.length, 'ligação', 'ligações')}`];
+      if (circles?.copies) stats.push(`${total(circles.totalOccurrences, 'ocorrência')} nos círculos`);
       if (circles?.outside.length) stats.push(`${circles.outside.length} fora deste eixo`);
       html += `<p class="connections-muted">${esc(stats.join(' · '))}</p>`;
       if (mode === 'circles' && circles) {
@@ -1408,9 +1251,9 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     const rows = nodes.map(node => {
       const summaries = connectionSummaries(graph!, node.id);
       const links = summaries.slice(0, 6).map(summary => entryName(summary.otherId)).join(', ');
-      return `<article class="connections-list-row"><button type="button" data-conn="select-node" data-node="${esc(node.id)}" class="connections-list-name">${esc(node.name)}</button><small>${links ? `Ligado a: ${esc(links)}${summaries.length > 6 ? ` e mais ${summaries.length - 6}` : ''}` : 'Sem outras conexões carregadas.'}</small><button type="button" class="connections-small-action" data-conn="open-event" data-id="${esc(node.id)}">Abrir evento</button></article>`;
+      return `<article class="connections-list-row"><button type="button" data-conn="select-node" data-node="${esc(node.id)}" class="connections-list-name">${esc(node.name)}</button><small>${links ? `Ligado a: ${esc(links)}${summaries.length > 6 ? ` e mais ${summaries.length - 6}` : ''}` : 'Sem outras conexões.'}</small><button type="button" class="connections-small-action" data-conn="open-event" data-id="${esc(node.id)}">Abrir evento</button></article>`;
     }).join('');
-    const extra = graph.nodes.length > nodes.length ? `<p class="connections-muted">Mostrando ${nodes.length} de ${graph.nodes.length} eventos carregados. Use a busca ou os cartões para os demais.</p>` : '';
+    const extra = graph.nodes.length > nodes.length ? `<p class="connections-muted">Mostrando ${nodes.length} de ${graph.nodes.length} eventos.</p>` : '';
     const edgeNodes = graph.edges.slice(0, 80);
     const edgeRows = edgeNodes.map(edge => {
       const a = graph!.nodeById.get(edge.a)?.name ?? 'Evento';
@@ -1418,8 +1261,8 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
       const reasons = edge.reasons.slice(0, 2).map(reason => reason.kind === 'shared' ? reason.fichaName : reason.label).join(' · ');
       return `<article class="connections-list-row"><button type="button" class="connections-list-name" data-conn="select-edge" data-edge="${esc(edge.id)}" aria-label="Selecionar ligação entre ${esc(a)} e ${esc(b)}">${esc(a)} ↔ ${esc(b)}</button><small>${esc(reasons || (edge.direct ? 'Relação registrada' : 'Ficha em comum'))}</small></article>`;
     }).join('');
-    const edgeExtra = graph.edges.length > edgeNodes.length ? `<p class="connections-muted">Mostrando ${edgeNodes.length} de ${graph.edges.length} ligações carregadas.</p>` : '';
-    refs.nodeList.innerHTML = rows + extra + `<h3 class="connections-subheading">Ligações (${graph.edges.length})</h3>${edgeRows || '<p class="connections-muted">Nenhuma ligação carregada neste eixo.</p>'}${edgeExtra}`;
+    const edgeExtra = graph.edges.length > edgeNodes.length ? `<p class="connections-muted">Mostrando ${edgeNodes.length} de ${graph.edges.length} ligações.</p>` : '';
+    refs.nodeList.innerHTML = rows + extra + `<h3 class="connections-subheading">Ligações (${graph.edges.length})</h3>${edgeRows || '<p class="connections-muted">Nenhuma ligação neste eixo.</p>'}${edgeExtra}`;
   }
 
   // Graph search -----------------------------------------------------------
@@ -1454,22 +1297,22 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
       const nodes = matchNodes(graph, term).slice(0, 6);
       const groups = circles ? matchGroups(circles, term).slice(0, 6) : [];
       for (const group of groups) {
-        parts.push(`<button type="button" class="connections-search-row" data-conn="search-group" data-key="${esc(group.key)}"><span>${esc(group.title)}</span><small>${esc(`${group.memberIds.size} evento(s) · ${lineageOf(group).slice(1).map(item => item.title).join(' › ')}`)}</small></button>`);
+        parts.push(`<button type="button" class="connections-search-row" data-conn="search-group" data-key="${esc(group.key)}"><span>${esc(group.title)}</span><small>${esc(`${total(group.memberIds.size, 'evento')} · ${lineageOf(group).slice(1).map(item => item.title).join(' › ')}`)}</small></button>`);
       }
       for (const node of nodes) {
         parts.push(`<button type="button" class="connections-search-row" data-conn="select-node" data-node="${esc(node.id)}"><span>${esc(node.name)}</span><small>${esc(node.excerpt || 'Evento')}</small></button>`);
       }
-      if (!nodes.length && !groups.length) parts.push('<p class="connections-muted">Nenhum evento ou grupo carregado corresponde à busca.</p>');
-      parts.push(`<button type="button" class="connections-small-action" data-conn="server-search" aria-label="Buscar no acervo por ${esc(term)}">Buscar “${esc(truncateText(term, 42))}” no acervo</button>`);
+      if (!nodes.length && !groups.length) parts.push('<p class="connections-muted">Nenhum resultado no mapa.</p>');
+      parts.push(`<button type="button" class="connections-small-action" data-conn="server-search" aria-label="Buscar no repertório por ${esc(term)}">Buscar “${esc(truncateText(term, 42))}” no repertório</button>`);
     }
     if (showServer) {
       parts.push('<div class="connections-server-search">');
-      if (serverSearchLoading) parts.push('<p class="connections-muted" role="status">Buscando no acervo…</p>');
+      if (serverSearchLoading) parts.push('<p class="connections-muted" role="status">Buscando no repertório…</p>');
       if (serverSearchError) parts.push(`<p class="connections-error" role="alert">${esc(serverSearchError)}</p>`);
       if (serverSearchItems.length) {
         parts.push(...serverSearchItems.map(entry => `<button type="button" class="connections-search-row" data-conn="open-map-event" data-id="${esc(entry.id)}"><span>${esc(eventTitle(entry))}</span><small>${esc(truncateText(String(entry.body?.texto ?? '').replace(/\s+/g, ' '), 110))}</small></button>`));
-      } else if (!serverSearchLoading && serverSearchTerm && !serverSearchError) parts.push('<p class="connections-muted">Nenhum evento encontrado no acervo.</p>');
-      if (serverSearchCursor) parts.push(`<button type="button" class="connections-small-action" data-conn="server-more" ${serverSearchLoading ? 'disabled' : ''}>Mais resultados do acervo</button>`);
+      } else if (!serverSearchLoading && serverSearchTerm && !serverSearchError) parts.push('<p class="connections-muted">Nenhum evento encontrado no repertório.</p>');
+      if (serverSearchCursor) parts.push(`<button type="button" class="connections-small-action" data-conn="server-more" ${serverSearchLoading ? 'disabled' : ''}>Mais resultados do repertório</button>`);
       parts.push('</div>');
     }
     refs.graphResults.innerHTML = parts.join('');
@@ -1562,7 +1405,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
 
   function scheduleDraw() {
     if (disposed || drawFrame !== null) return;
-    drawFrame = requestFrame(drawNow);
+    drawFrame = requestAnimationFrame(drawNow);
   }
 
   function zoomAt(nextZoom: number, anchorX = drawWidth / 2, anchorY = drawHeight / 2) {
@@ -1768,6 +1611,7 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
   // Events -----------------------------------------------------------------
 
   refs.eventSearch.addEventListener('input', () => {
+    filterQuery = null;
     pickerQuery = refs.eventSearch.value.trim();
     refs.clearEventSearch.hidden = !pickerQuery;
     pickerToken += 1;
@@ -1813,17 +1657,17 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     pendingFichaEvents.clear();
     rebuild();
   }, { signal });
-  refs.structuredForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const query = structuredQueryFromForm();
-    if (!Object.keys(query).length) {
-      structuredError = 'Informe ao menos um filtro para a busca estruturada.';
-      renderStructured();
-      return;
-    }
-    structuredQuery = query;
-    structuredError = '';
-    void runStructured(true);
+  refs.help.addEventListener('click', () => {
+    refs.guide.hidden = !refs.guide.hidden;
+    refs.help.setAttribute('aria-expanded', String(!refs.guide.hidden));
+  }, { signal });
+
+  refs.filters.addEventListener('click', () => {
+    options.editFilters(filterQuery, query => {
+      if (disposed) return;
+      filterQuery = query;
+      clearPickerSearch();
+    });
   }, { signal });
 
   section.addEventListener('click', event => {
@@ -1849,19 +1693,6 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     }
     if (action === 'picker-more') {
       void loadPickerPage(false);
-      return;
-    }
-    if (action === 'structured-more') {
-      void runStructured(false);
-      return;
-    }
-    if (action === 'structured-ficha') {
-      const id = target.dataset.id ?? '';
-      const fichaField = refs.structuredForm.elements.namedItem('ficha');
-      if (fichaField instanceof HTMLInputElement) fichaField.value = id;
-      structuredQuery = { ficha: id };
-      structuredError = '';
-      void runStructured(true);
       return;
     }
     if (action === 'axis') {
@@ -1993,16 +1824,14 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
 
   // Observers and lifecycle ------------------------------------------------
 
-  const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => { revealActiveTab(); scheduleDraw(); }) : null;
-  resizeObserver?.observe(refs.canvas);
+  const resizeObserver = new ResizeObserver(() => { revealActiveTab(); scheduleDraw(); });
+  resizeObserver.observe(refs.canvas);
   const onResize = () => { revealActiveTab(); scheduleDraw(); };
   window.addEventListener('resize', onResize, { signal });
   const themeObserver = typeof MutationObserver !== 'undefined' ? new MutationObserver(() => scheduleDraw()) : null;
   themeObserver?.observe(document.documentElement, { attributes: true, attributeFilter: ['data-color-mode'] });
 
   renderHeader();
-  renderPicker();
-  renderStructured();
   renderLoadMore();
   renderPanel();
   renderA11yList();
@@ -2013,20 +1842,18 @@ export function mountConnections(root: HTMLElement, options: ConnectionMountOpti
     disposed = true;
     mapGeneration += 1;
     pickerToken += 1;
-    structuredToken += 1;
     serverSearchToken += 1;
     if (drawFrame !== null) {
-      cancelFrame(drawFrame);
+      cancelAnimationFrame(drawFrame);
       drawFrame = null;
     }
     if (pickerTimer !== null) {
       window.clearTimeout(pickerTimer);
       pickerTimer = null;
     }
-    resizeObserver?.disconnect();
+    resizeObserver.disconnect();
     themeObserver?.disconnect();
     controller.abort();
     section.remove();
-    if (lookupEntries === lookup) lookupEntries = null;
   };
 }

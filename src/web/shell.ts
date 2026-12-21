@@ -5,7 +5,7 @@ type Area='studies'|'repertoire'|'account';
 export function selectArea(app:HTMLElement,area:Area,back:boolean){
  const bar=app.querySelector<HTMLElement>('.back-actions');
  if(bar){
-  if(back&&!bar.firstChild)bar.innerHTML=iconButton('arrow-left','Voltar','back');
+  if(back&&!bar.firstChild)bar.innerHTML=iconButton('arrow-left','Voltar','back','',{iconOnly:true});
   if(!back)bar.replaceChildren();
  }
  for(const button of app.querySelectorAll<HTMLButtonElement>('.primary-tabs button,.top-actions button')){
@@ -21,7 +21,7 @@ export function openShell(app:HTMLElement,screen:string,access:'account'|'code'|
    <header class="topbar">
     <div class="back-actions"></div>
     <div class="brand">Um</div>
-    <div class="top-actions">${signed?iconButton('account','Conta','account'):''}</div>
+    <div class="top-actions">${signed?iconButton('account','Conta','account','',{iconOnly:true}):''}</div>
    </header>
    ${signed?`<nav class="primary-tabs" aria-label="Áreas do Um">
     ${iconButton('book-open','Estudar','studies')}

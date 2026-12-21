@@ -1,10 +1,7 @@
 import type { Answers, Condition, FormDefinition, Question } from './contracts.ts';
 import { ensure } from './errors.ts';
 
-const DEFAULT_MAX_QUESTIONS = 6;
-const HARD_MAX_QUESTIONS = 64;
-const MAX_FAMILIARITY_REFERENCES = 3;
-const MAX_QUESTION_BUDGET = 32;
+const MAX_QUESTIONS = 32;
 
 // Sentinel used only while exploring the form's possible paths. It is never
 // returned to callers and never written into a draft.
@@ -210,22 +207,6 @@ function validateQuestion(question: Question, seen: Map<string, Question>, ids: 
     }
   }
 
-  if (question.familiarityReferences !== undefined) {
-    ensure(
-      Array.isArray(question.familiarityReferences) &&
-        question.familiarityReferences.length <= MAX_FAMILIARITY_REFERENCES,
-      'INVALID_FAMILIARITY_REFERENCES',
-      `familiarityReferences deve ter no máximo ${MAX_FAMILIARITY_REFERENCES} itens: ${question.id}.`
-    );
-    for (const reference of question.familiarityReferences) {
-      ensure(
-        typeof reference === 'string' && reference.trim().length > 0,
-        'INVALID_FAMILIARITY_REFERENCES',
-        `Referência de familiaridade inválida: ${question.id}.`
-      );
-    }
-  }
-
   if (question.showWhen !== undefined) {
     validateCondition(question.showWhen, seen);
   }
@@ -303,20 +284,19 @@ function exceedsQuestionBudget(questions: Question[], limit: number): boolean {
  * Validates the shape and the conditional budget of a form definition.
  */
 export function validateForm(form: FormDefinition): void {
-  ensure(form !== null && typeof form === 'object', 'INVALID_FORM', 'Formulário inválido.');
-  ensure(Array.isArray(form.questions), 'INVALID_FORM', 'Formulário sem perguntas.');
+  ensure(form !== null && typeof form === 'object', 'INVALID_FORM', 'Questionário inválido.');
+  ensure(Array.isArray(form.questions), 'INVALID_FORM', 'Questionário sem perguntas.');
   ensure(
-    form.questions.length <= HARD_MAX_QUESTIONS,
+    form.questions.length <= MAX_QUESTIONS,
     'FORM_TOO_LARGE',
-    `O formulário excede ${HARD_MAX_QUESTIONS} perguntas.`
+    `O questionário excede ${MAX_QUESTIONS} perguntas.`
   );
 
-  const rawLimit = (form as { maxQuestions?: unknown }).maxQuestions;
-  const limit = rawLimit === undefined ? DEFAULT_MAX_QUESTIONS : rawLimit;
+  const limit = (form as { maxQuestions?: unknown }).maxQuestions;
   ensure(
-    typeof limit === 'number' && Number.isInteger(limit) && limit >= 1 && limit <= MAX_QUESTION_BUDGET,
+    typeof limit === 'number' && Number.isInteger(limit) && limit >= 1 && limit <= MAX_QUESTIONS,
     'INVALID_MAX_QUESTIONS',
-    `maxQuestions deve ser inteiro entre 1 e ${MAX_QUESTION_BUDGET}.`
+    `maxQuestions deve ser inteiro entre 1 e ${MAX_QUESTIONS}.`
   );
 
   const seen = new Map<string, Question>();

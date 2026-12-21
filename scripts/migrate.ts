@@ -7,34 +7,6 @@ import {defaultCoursePrompts,coursePromptTemplateRevision,promptHash} from '../s
 const sha=(s:string)=>createHash('sha256').update(s).digest('hex');
 const ledger='um.schema_migrations';
 
-async function profileInventory(db:pg.Client){
- const result=await db.query(`select p.id,p.holder_id,p.creator_id,
-   (select count(*) from um.courses c where c.profile_id=p.id) courses,
-   (select count(*) from um.course_editions e join um.courses c on c.id=e.course_id where c.profile_id=p.id) editions,
-   (select count(*) from um.course_edition_progress g join um.courses c on c.id=g.course_id where c.profile_id=p.id) edition_progress,
-   (select count(*) from um.course_attempts a join um.courses c on c.id=a.course_id where c.profile_id=p.id) attempts,
-   (select count(*) from um.study_codes s where s.profile_id=p.id) rights,
-   (select count(*) from um.files f where f.profile_id=p.id) files
-   from um.profiles p order by p.id`);
- return result.rows;
-}
-async function upgrade(db:pg.Client){
- // Source bytes are in the original Git revision. No old SQL is executed.
- const records=(await db.query('select name,sha256 from '+ledger+' order by name collate "C"')).rows;
- const origin=sha(JSON.stringify(records.map(r=>[r.name,r.sha256])));
- if(origin!=='c1804e51a1557c1ced35ba4b25218ad5154e8e2bef2258f12cb91c599a3b5191')throw Error('Diário diferente da origem verificada. Interrompa o corte e confira as migrações.');
- await db.query('lock table um.profiles, um.courses, um.files, um.study_codes in access exclusive mode');
- const before=await profileInventory(db);
- const objects=(await db.query('select path,owner_id,profile_id,sha256,bytes,state from um.files order by path')).rows;
- for(const file of ['entries','capture-grants','cut-repertoire','cut-study','projections','retention']){
-  await db.query(await readFile('scripts/'+file+'.sql','utf8'));
- }
- const after=await profileInventory(db);
- if(JSON.stringify(before)!==JSON.stringify(after))throw Error('O inventário por perfil divergiu. Corte cancelado.');
- if(JSON.stringify(objects)!==JSON.stringify((await db.query('select path,owner_id,profile_id,sha256,bytes,state from um.files order by path')).rows))throw Error('Titularidade ou conteúdo de arquivo alterado.');
- console.log('Integridade conferida em %d perfis e %d arquivos.',before.length,objects.length);
-}
-
 async function storage(db:pg.Client){
  const available=(await db.query("select to_regclass('storage.objects') as objects, to_regclass('storage.buckets') as buckets")).rows[0];
  if(!available.objects&&!available.buckets)return;
@@ -47,31 +19,33 @@ async function storage(db:pg.Client){
 }
 
 export async function migrate(db:pg.Client){
- const [name,...extra]=(await readdir('supabase/migrations')).filter(n=>n.endsWith('.sql'));
- if(!name||extra.length)throw Error('Esperada a base única do Um.');
- const sql=await readFile('supabase/migrations/'+name,'utf8');
- if(!sql.trim())throw Error('Base não gerada.');
+ const names=(await readdir('supabase/migrations')).filter(n=>n.endsWith('.sql')).sort();
+ if(!names.length)throw Error('Não há migrações do Um.');
  await db.query('begin');
  try{
   await db.query("select pg_advisory_xact_lock(hashtextextended('um:migration',0))");
   const exists=(await db.query("select to_regclass('um.schema_migrations') as ledger, to_regnamespace('um') as domain")).rows[0];
-  if(exists.ledger){
-   const applied=(await db.query('select sha256 from '+ledger+' where name=$1',[name])).rows[0];
-   if(applied){
-    if(applied.sha256!==sha(sql))throw Error('Base aplicada foi modificada.');
-    await storage(db);await db.query('commit');return;
+  if(exists.domain&&!exists.ledger)throw Error('Esquema sem diário. Confira a instalação antes de continuar.');
+  // O arquivo da base consolidada inicia a sequência verificável. O histórico
+  // anterior ao marco permanece no diário e não é executado novamente.
+  const applied=exists.ledger?(await db.query('select name,sha256 from '+ledger+' where name collate "C">=$1 order by name collate "C"',[names[0]])).rows:[];
+  if(exists.ledger&&(!applied.length||applied.some((r,i)=>r.name!==names[i])))throw Error('Diário incompatível com o esquema atual do Um.');
+  for(const [i,name] of names.entries()){
+   const sql=await readFile('supabase/migrations/'+name,'utf8');
+   if(!sql.trim())throw Error('Migração vazia: '+name);
+   const digest=sha(sql);
+   if(i<applied.length){
+    if(applied[i].sha256!==digest)throw Error('Migração aplicada foi modificada: '+name);
+    continue;
    }
-   await upgrade(db);
-  }else{
-   if(exists.domain)throw Error('Esquema sem diário. Inventarie antes do corte.');
    await db.query(sql);
+   if(i===0)for(const [kind,body] of Object.entries(defaultCoursePrompts)){
+    await db.query('insert into um.course_prompt_templates(kind,revision,body,sha256) values($1,$2,$3,$4)',[kind,coursePromptTemplateRevision,body,promptHash(body)]);
+   }
+   await db.query('insert into '+ledger+' values($1,$2)',[name,digest]);
   }
   await storage(db);
-  for(const [kind,body] of Object.entries(defaultCoursePrompts)){
-   await db.query('insert into um.course_prompt_templates(kind,revision,body,sha256) values($1,$2,$3,$4)',[kind,coursePromptTemplateRevision,body,promptHash(body)]);
-  }
-  await db.query('insert into '+ledger+' values($1,$2)',[name,sha(sql)]);
-  await db.query('commit');console.log('Aplicada '+name);
+  await db.query('commit');console.log('Migrações aplicadas: %d.',names.length-applied.length);
  }catch(e){await db.query('rollback');throw e;}
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
